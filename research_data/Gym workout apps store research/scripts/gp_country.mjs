@@ -28,7 +28,8 @@ const ALIASES = {
   CN: ['china', 'p.r. china', 'pr china', "people's republic of china", 'prc', 'mainland china', '中国', '中國', '中华人民共和国'],
   TW: ['taiwan', 'taiwan (r.o.c.)', 'taiwan r.o.c.', 'taiwan, province of china', '台灣', '臺灣', '台湾', '中華民國'],
   KR: ['south korea', 'korea', 'republic of korea', 'korea, republic of', 'korea (south)', '대한민국', '한국', '韩国', '韓国'],
-  JP: ['japan', '日本'],
+  JP: ['japan', '日本', '일본'],
+  PS: ['palestine', 'state of palestine', 'palestinian territories'],
   TR: ['turkey', 'türkiye', 'turkiye', 'türkiye cumhuriyeti'],
   CZ: ['czech republic', 'czechia', 'česká republika', 'česko'],
   RU: ['russia', 'russian federation', 'россия', 'российская федерация'],
@@ -167,6 +168,8 @@ export function countryFromAddress(address) {
   }
   // 5. US state abbreviation + ZIP at the end ("Austin, TX 78701")
   if (/\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\s+\d{5}(-\d{4})?\s*$/.test(parts[parts.length - 1])) return out('US', 'us_state_zip');
+  // 6. German postal code + major city when the listing omits the country ("80331 München")
+  if (/^\d{5}\s+(münchen|berlin|hamburg|köln|frankfurt|stuttgart|düsseldorf)\b/i.test(parts[parts.length - 1])) return out('DE', 'de_postcode_city');
   return null;
 }
 

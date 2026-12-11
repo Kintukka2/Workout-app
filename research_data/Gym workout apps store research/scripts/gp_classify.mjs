@@ -254,7 +254,7 @@ function ruleClassify(app, hvp) {
       else if (hasAI(title) || RX.ai.test(d.slice(0, 500))) r = { segment: 'ai_planner', subsegment: 'ai_planner', basis: `${r.basis}>description:ai` };
     }
   }
-  if (!r && d && fitnessGenre) r = rulesOn(`${d.slice(0, 600)} `, title, 'description');
+  if (!r && d && (genre === 'HEALTH_AND_FITNESS' || genre === '')) r = rulesOn(`${d.slice(0, 600)} `, title, 'description');
   if (!r) {
     if (genre === 'HEALTH_AND_FITNESS' && RX.workout.test(`${t} ${s}`)) r = { segment: 'other_fitness', subsegment: 'general_fitness', basis: 'fallback:fitness_genre' };
     else if (genre === 'HEALTH_AND_FITNESS' || genre === 'MEDICAL') r = { segment: 'out_of_scope', subsegment: 'health_other', basis: 'fallback:health_genre' };

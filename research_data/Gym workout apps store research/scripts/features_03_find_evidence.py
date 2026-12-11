@@ -197,8 +197,15 @@ def main():
         for feat, pats in FEATURES.items():
             hits = []
             for r in by_app[app]:
-                # at most two snippets per source so that every source keeps a quote
-                for kw, snip in snippets(r["text"], pats, width)[:2]:
+                # at most two snippets per source so that every source keeps a quote;
+                # on vendor pages skip the title / navigation block when the body also matches
+                text = r["text"]
+                found = snippets(text, pats, width)
+                if r["source_id"].startswith("site_") and len(text) > 1500:
+                    body = snippets(text[700:], pats, width)
+                    if body:
+                        found = body
+                for kw, snip in found[:2]:
                     hits.append({"source_id": r["source_id"], "url": r["url"], "kw": kw, "snippet": snip,
                                  "neg": bool(NEG.search(snip))})
             rows.append({"app": app, "feature": feat, "n_hits": len(hits), "hits": hits})

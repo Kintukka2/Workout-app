@@ -46,7 +46,7 @@ PUB = {
         acquisition="Store search and cross-promotion inside a 46-app portfolio of keyword-titled variants [INF from store data]",
         revenue_company="not found",
         revenue_estimate="Home Workout: USD 100K/month App Store band, 100K+ downloads/month [3P: Adapty library, Dec 2026]; 27.0M downloads worldwide in 2025, -16.7% [3P: AppTweak, note 03]",
-        reputation_legal="No regulator or court action found. Play flagship scores 4.82-4.93, one-star share 0.7-2.1% [SR]",
+        reputation_legal="No regulator or court action found. Six lead Play apps score 4.82-4.93 with one-star shares of 0.7-2.1% [SR]",
         sources="https://play.google.com/store/apps/developer?id=Leap+Fitness+Group ; https://apps.apple.com/us/developer/id1687598595 ; https://leap.app/ ; https://www.statista.com/statistics/1268215/top-grossing-leap-fitness-group-apps-worldwide/ ; notes 03, 04"),
     "welltech": dict(
         publisher="Welltech (WELLTECH APPS LIMITED)",

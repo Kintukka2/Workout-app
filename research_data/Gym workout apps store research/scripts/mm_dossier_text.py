@@ -189,7 +189,8 @@ at Home" (14.6M installs) holds six strength keywords on Google Play [SR].
 **Revenue.** Company-stated: not found. Estimates: Home Workout about $100K a month on the App Store with 100K+ downloads [3P: Adapty library, Dec 2026, in note 03];
 27.0M downloads worldwide in 2025, −16.7% [3P: AppTweak, in note 03].
 
-**Reputation.** Play scores 4.82–4.93 with one-star shares of 0.7–2.1% on the flagships [SR]. No regulator, court or platform action found.
+**Reputation.** Play scores 4.82–4.93 with one-star shares of 0.7–2.1% on the six lead apps (Home Workout, the gym tracker, Six Pack, the two Lose Weight
+apps, Dumbbell Workout) [SR]. No regulator, court or platform action found.
 
 **Simple Design Ltd. and EZ Health.** Simple Design: 38 Play apps, 1.63B installs, of which 605M in Health & Fitness (Period Calendar 228M, Lose Weight 137M,
 Pedometer 65M, Buttocks Workout 63M, 7 Minute Workout 26M); the largest app is a video downloader (335M) [SR]. EZ Health: 13 apps released 2023–26, 98M installs;

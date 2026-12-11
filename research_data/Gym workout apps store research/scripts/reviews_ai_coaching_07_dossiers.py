@@ -168,7 +168,7 @@ D = {
         "complaints": ["Reviews exchanged for a free trial or code", "Price drops each time checkout is cancelled; add-on e-book charged at checkout", "Refund only with proof of 15 days' use; cancellation by e-mail",
                        "Generator ignores equipment and chosen muscles", "Advertising does not match the product"],
         "requests": ["Equipment settings", "Set session length and move rest days", "Female demonstrator", "Reordering exercises", "Nutrition guidance"],
-        "incidents": ["Incentivised 5-star reviews described by reviewers on both stores (2025-2026)", "Add-on e-book charge ($34.95) reported November 2026", "Identical long review text posted twice (11 July and 12 October 2026)"],
+        "incidents": ["Incentivised 5-star reviews described by reviewers on both stores (2025-2026)", "Add-on e-book charge ($34.95) reported November 2026", "A long 5-star review of 11 July 2026 reappears almost verbatim on 12 October 2026 with filler characters appended"],
         "trend_note": "4.7 on both stores, driven by very short 5-star reviews (89% five-star on Google Play, median 10 characters).",
         "reply_note": "Replies to 29% of 4-5 star and none of the 1-2 star Google Play reviews in the feed.",
     },

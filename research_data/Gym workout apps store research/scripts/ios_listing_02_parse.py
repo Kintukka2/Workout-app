@@ -17,10 +17,23 @@ Parses the JSON embedded in every cached App Store listing page
 
 Everything comes from the listing page itself; nothing is estimated here except
 the billing period of an in-app purchase, which the page does not expose and
-which is inferred (column period_basis says how).
+which is inferred. Column period_basis says how:
+  iap_name               a period word in the product name ("Pro Yearly")
+  apple_offer_text       Apple's offer line on a promoted product
+                         ("Free for 1 week, then $59.99/year after trial.")
+  description_price      the description ties that exact price to a period
+  pricing_matrix_note04  exact match to a price verified by the pricing job
+                         (../pricing/pricing_matrix.csv)
+  us_same_name           AU / GB product whose name has one period in the US list
+  not_inferable          none of the above (inferred_period = unknown)
 
-Privacy: e-mail addresses inside descriptions and release notes are replaced by
-"[email]" before anything is written.
+Two traps handled here: the developer's subtitle is the lockup field
+"developerTagline" (the "subtitle" slot falls back to the category name when an
+app has no subtitle), and the page shows the average rating rounded to one
+decimal (rating_avg_from_histogram is recomputed from the star counts).
+
+Privacy: e-mail addresses and @handles inside descriptions, release notes and
+event texts are replaced by "[email]" / "[handle]" before anything is written.
 """
 import csv
 import datetime as dt

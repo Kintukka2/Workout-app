@@ -937,7 +937,7 @@ Sources: [App Store reviews](https://apps.apple.com/us/app/id6471547318?see-all=
 **Notable incidents**
 1. Incentivised 5-star reviews described by reviewers on both stores (2025-2026)
 2. Add-on e-book charge ($34.95) reported November 2026
-3. Identical long review text posted twice (11 July and 12 October 2026)
+3. A long 5-star review of 11 July 2026 reappears almost verbatim on 12 October 2026 with filler characters appended
 
 **Recent rating trend.** 4.7 on both stores, driven by very short 5-star reviews (89% five-star on Google Play, median 10 characters).
 

@@ -135,7 +135,7 @@ def iap_lines(keys):
     out = []
     for r in comp:
         if r["publisher_key"] in keys and r["ios_iap_list"]:
-            out.append("- %s — App Store in-app purchases shown (US, 11 Dec 2026): %s. [SR]" % (r["flagship_app"][:60], r["ios_iap_list"]))
+            out.append("- %s — App Store in-app purchases shown (US, 11 Dec 2026): %s. [SR]" % (r["flagship_app"], r["ios_iap_list"]))
     return "\n".join(out)
 
 

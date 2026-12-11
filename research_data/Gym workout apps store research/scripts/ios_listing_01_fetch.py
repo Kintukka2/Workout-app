@@ -4,8 +4,9 @@
 Builds the app set from ../ios/ios_universe.csv and fetches the public App Store
 listing page https://apps.apple.com/{cc}/app/id{app_id} for
 
-  * US: every app in the set, and
-  * AU + GB: the 80 largest apps (by US rating count) of the three core segments.
+  * US: every app in the set,
+  * AU + GB: the 80 largest apps (by US rating count) of the three core segments,
+  * GB only, as a fallback: apps the universe marks as not sold on the US store.
 
 App set (segments / tiers are the harvesters' classification):
   * every tier-1 and tier-2 app in strength_tracker, ai_planner, programs_coaching
@@ -15,13 +16,17 @@ App set (segments / tiers are the harvesters' classification):
 
 Politeness / access rules (see ../README.md):
   * only the public listing page is requested (no Search API, no private API);
-  * one connection, one request every PAUSE seconds (default 1.6 s);
+  * one connection, one request every PAUSE seconds (default 3.5 s; the run of
+    11 Dec 2026 started at 1.6 s and was slowed after the first HTTP 429);
   * 60 s back-off on 403 / 429 / 5xx, at most 3 retries;
   * one gzip copy per page is cached OUTSIDE the repo under RAW_DIR, a rerun never
     refetches a cached page;
   * pages already downloaded today by the pricing job (scratchpad/html) are
     imported instead of being requested again (logged as source=reused_cache);
   * default curl user agent, no disguise.
+
+The app set is frozen once written (other jobs rebuild the universe during the
+day); set IOS_LISTING_REBUILD_SET=1 to rebuild it from the current universe.
 
 Outputs
   ../ios_listing/ios_listing_app_set.csv      the app set with the AU/GB flag
@@ -47,7 +52,7 @@ PAGES_DIR = os.path.join(RAW_DIR, "pages")
 FETCH_LOG = os.path.join(RAW_DIR, "fetch_log.jsonl")
 REUSE_DIR = os.environ.get(
     "IOS_LISTING_REUSE_DIR", "/tmp/claude-0/s/464126820108/scratchpad/html")
-PAUSE = float(os.environ.get("IOS_LISTING_PAUSE", "1.6"))
+PAUSE = float(os.environ.get("IOS_LISTING_PAUSE", "3.5"))
 MARK = 'id="serialized-server-data"'
 
 CORE_SEGMENTS = ["strength_tracker", "ai_planner", "programs_coaching"]

@@ -374,7 +374,7 @@ are one group is an inference, not a confirmed fact. EZ Health (Hong Kong, site 
 | Fitness Coach: Weight Loss | – / – | – | 16.5M / 312K / 4.92 | 0.6% | yes | – | – | – / – | – / – | – (–) | 1 (0) |
 
 - Home Workout - No Equipment — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $39.99 | One year $49.99 | Premium Monthly no free trial $9.99 | Premium Annual $23.99 | Premium Yearly $69.99 | Annual subscription $29.99 | Monthly subscription $14.99 | Yearly membership $59.99 | Premium Monthly $9.99 | Annual Premium $27.99. [SR]
-- Gym Workout Tracker: Gym Log (App Store: Gym Workout Planner — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $29.99. [SR]
+- Gym Workout Tracker: Gym Log (App Store: Gym Workout Planner & Gym Log) — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $29.99. [SR]
 - Six Pack in 30 Days — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $29.99 | Premium Yearly $59.99 | Premium Yearly $29.99 | Premium Yearly $39.99 | Premium Monthly $9.99 | Premium Monthly $19.99 | Premium Yearly $23.99 | Remove ads $5.99 | Premium Yearly $19.99 | Premium Yearly $59.99. [SR]
 - Lose Weight App for Women — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $39.99 | Premium Yearly $39.99 | Roczna subskrypcja $23.99 | Premium Monthly $14.99 | Premium Monthly $9.99 | Premium Quarterly $24.99 |  Premium Yearly $39.99. [SR]
 - Lose Weight App for Men — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $39.99 | Premium Yearly $49.99 | Premium Yearly $29.99 | Premium Monthly $9.99 | Premium Monthly $19.99 | Premium Quarterly $29.99 | Premium Yearly $49.99 | Remove Ads $5.99. [SR]
@@ -403,7 +403,8 @@ at Home" (14.6M installs) holds six strength keywords on Google Play [SR].
 **Revenue.** Company-stated: not found. Estimates: Home Workout about $100K a month on the App Store with 100K+ downloads [3P: Adapty library, Dec 2026, in note 03];
 27.0M downloads worldwide in 2025, −16.7% [3P: AppTweak, in note 03].
 
-**Reputation.** Play scores 4.82–4.93 with one-star shares of 0.7–2.1% on the flagships [SR]. No regulator, court or platform action found.
+**Reputation.** Play scores 4.82–4.93 with one-star shares of 0.7–2.1% on the six lead apps (Home Workout, the gym tracker, Six Pack, the two Lose Weight
+apps, Dumbbell Workout) [SR]. No regulator, court or platform action found.
 
 **Simple Design Ltd. and EZ Health.** Simple Design: 38 Play apps, 1.63B installs, of which 605M in Health & Fitness (Period Calendar 228M, Lose Weight 137M,
 Pedometer 65M, Buttocks Workout 63M, 7 Minute Workout 26M); the largest app is a video downloader (335M) [SR]. EZ Health: 13 apps released 2023–26, 98M installs;
@@ -1053,7 +1054,7 @@ To Progress") [CS, [vgfit.com](https://vgfit.com/)]. Founders, city, headcount: 
 | ProFit: Workout Planner | 43K / 4.57 | 5.9% | 4.5M / 28K / 4.27 | 14.7% | no | 25+ | 20 | – / – | – / – | 4 (3) | 0 (0) |
 | Shapy | 13K / 4.71 | 2.7% | 738K / 2.2K / 4.33 | 9.8% | no | 1 | 1 | – / – | – / – | 0 (0) | 0 (0) |
 
-- Fitness & Bodybuilding (App Store: Fitness & Bodybuilding Pr — App Store in-app purchases shown (US, 11 Dec 2026): Premium $9.99 | Premium $9.99 | Premium $59.99 | Premium $119.99. [SR]
+- Fitness & Bodybuilding (App Store: Fitness & Bodybuilding Pro) — App Store in-app purchases shown (US, 11 Dec 2026): Premium $9.99 | Premium $9.99 | Premium $59.99 | Premium $119.99. [SR]
 - ProFit: Workout Planner — App Store in-app purchases shown (US, 11 Dec 2026): Weekly Plan (Try it now) $3.99 | Weekly Plan (Only now) $3.99 | Monthly Plan (GIVE IT A GO) $15.99 | 3 Months Plan (SEE RESULTS) $49.99 | Weekly Plan (One Time Offer) $2.99 | Yearly Plan (KEEP RESULTS) $79.99 | 3 Months Plan (See results) $49.99 | Weekly Plan (One Time Offer) $5.49 | Yearly Plan (Keep results) $79.99 | Weekly Plan (Try it now) $7.49. [SR]
 - Shapy — App Store in-app purchases shown (US, 11 Dec 2026): Premium Weekly Plan $6.99 | Premium Weekly Plan $6.99 | Give it a go (Monthly Plan) $19.99 | Keep Results (Yearly Plan) $59.99 | Give it a go $19.99 | Premium Weekly Plan $5.99 | See results (3 Months Plan) $29.99 | Prolong Results(6 Months Plan) $99.00. [SR]
 

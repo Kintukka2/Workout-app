@@ -258,7 +258,7 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Weaknesses.**
 
-- The social layer divides users: "It has a strong social media hook"; the community section "feels pushed" (note 06).
+- The social layer divides users: "It has a strong social media hook"; a four-star review says the community section feels pushed (note 06, paraphrase).
 - No automatic progression for self-written routines: "you have to work out your own progression" (note 06); "no long-term programs" (BarBend) and "less sophisticated progression" (Alpha Progression's comparison) (note 07).
 - "Interface is nothing special" (Zapier, note 07).
 - Apple Watch reliability: a featured Australian review (1 Jul 2026, three stars) reports sync "breaking during almost every workout" for three months [S, [AU page](https://apps.apple.com/au/app/id1458862350)]; "none of these apps have provided a good experience on the Apple Watch" (note 06).
@@ -1231,6 +1231,6 @@ Sources: iOS and Play datasets for ratings and installs; App Store pages (US and
 ## Scripts and derived files
 
 - `DATA/scripts/profiles_strength_01_store_facts.py`: builds per-app fact sheets from the datasets.
-- `DATA/scripts/profiles_strength_02_appstore_pages.py`: parses cached App Store pages (fetches only missing ones; 22 US pages fetched for this job at one request per six seconds).
+- `DATA/scripts/profiles_strength_02_appstore_pages.py`: parses cached App Store pages (fetches only missing ones; 15 US pages were fetched for this job at one request per six seconds, the rest came from the pricing job's cache).
 - `DATA/scripts/profiles_strength_03_export_tables.py`: writes `strength_trackers_version_history.csv` and `strength_trackers_appstore_pages.csv` (e-mail addresses and @handles removed).
 - `DATA/scripts/profiles_strength_04_build_comparison.py`: writes `strength_trackers_comparison.csv`; its `CURATED` block holds the researcher-entered fields with sources.

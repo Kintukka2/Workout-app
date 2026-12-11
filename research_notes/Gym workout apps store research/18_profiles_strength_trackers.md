@@ -111,7 +111,30 @@ Each leader owns one idea; none combines fast logging, user-editable automatic p
 ### Gaps
 - Founders, staff and funding for Strong, Liftoff and Setgraph: not found. No third-party revenue estimate for RepCount, FitNotes, Symmetry or StrengthLog.
 
-## 4. Brief profiles and the long tail
+## 4. Recent trajectory and growth channels (2025-2026)
+
+### Takeaway
+The leaders ship weekly and copy each other within a quarter; growth comes from a channel each app owns, not from paid search.
+
+### Cited findings
+Dates are App Store release dates [S, `strength_trackers_version_history.csv`] unless tagged.
+- **Hevy:** Trainer (18 Feb 2026 [C]); full-detail Strava sync (June [C, [July update](https://www.hevyapp.com/community-updates/july-26/)]); injury management in Trainer (6 Aug); send workouts to ChatGPT and Claude (3 Sep); rebuilt notes (13 Oct); gym profiles (28 Oct); Claude connector and analytics opt-out (20 Nov); redesigned watch app (5 Dec).
+- **Strong:** widgets (28 May 2026); Live Activity rest timers (12 Aug); formatted notes and faster Live Sync (19 Nov). Four of five releases from 23 Feb to 16 Apr fixed PRO not unlocking.
+- **JEFIT:** periodization for self-built plans (18 Aug 2026); Liquid Glass redesign (3 Sep); swap explanations (21 Sep); automatic sync (10 Nov); Claude (26 Nov) and ChatGPT (3 Dec).
+- **Liftoff:** ranks on 500+ exercises free (Aug 2026); Apple Watch (8 Sep); plan and schedule builder (27 Nov).
+- **Boostcamp:** AI program creation (14 Mar 2026); Community (25 Jul); Auto Progression (2 Oct); Apple Watch and Smart Workouts (2 Dec).
+- **Symmetry:** imports and offline mode (29 Jun 2026); supersets (17 Aug); rep ranges and RPE (15 Oct); year recap (9 Dec).
+- **StrengthLog:** Strength Levels (17 Feb 2026); redesign and calendar (14 Sep); friends, MCP and Strava (19 Oct); a menu change reversed on 9 Dec after complaints.
+- **MacroFactor Workouts:** 24 releases since 12 Jan 2026; Live Activity (12 May); new splits and periodization schemes (30 Sep); 500 exercise videos (2 Dec).
+- **Growth channels credited:** follow graph and store algorithms on about $15K of lifetime ads (Hevy, note 10); TikTok and Reels (Liftoff, note 11; Symmetry [C]); a Reddit launch and coach programs (Boostcamp [C, [About](https://www.boostcamp.app/about)]); cross-sell to a nutrition audience (MacroFactor, note 05); content sites (StrengthLog, JEFIT with 33,143 sitemap URLs, note 10); Android search and 37 languages (Lyfta [S]).
+
+### Inferences
+- A feature lead lasts about a quarter: Liftoff added a watch app and plans within three months; Boostcamp added community, progression and a watch app in five.
+
+### Gaps
+- The 25-version limit hides 2025 for Hevy, JEFIT, Liftoff, Lyfta and Symmetry; Lyfta's release notes are boilerplate.
+
+## 5. Brief profiles and the long tail
 
 ### Takeaway
 The second tier is national, Android-heavy or indie; it shows prices and tactics rather than threats.
@@ -132,7 +155,7 @@ Store facts [S, both datasets and US App Store pages listed in the dossier].
 ### Gaps
 - B-list apps were read from store pages only; their sites were not opened.
 
-## 5. Where the segment is heading and what nobody serves well
+## 6. Where the segment is heading and what nobody serves well
 
 ### Takeaway
 Convergence on "log plus coach plus ranks plus feed" leaves room at the edges: control, privacy, portability and non-Apple wearables.
@@ -155,7 +178,7 @@ Gaps, drawing on notes 06 and 08:
 ### Gaps
 - No usage data shows how many users want each gap filled; the evidence is community comments and store reviews.
 
-## 6. Threats and lessons for a new entrant
+## 7. Threats and lessons for a new entrant
 
 ### Takeaway
 Do not attack the middle: Hevy is cheaper, broader and faster than a new team can be.

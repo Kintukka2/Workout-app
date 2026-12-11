@@ -8,7 +8,7 @@ Inputs
   scripts/features_coding/sources_registry.txt
   <work>/corpus/corpus.jsonl, evidence.jsonl  (features_02 / features_03 output; optional -
                                               used only to attach a verbatim evidence quote)
-  <work>/manifest_all.tsv                     cached vendor pages (source id -> URL)
+  scripts/features_coding/vendor_page_manifest.tsv   cached vendor pages (app, source id, URL)
 Outputs (DATA/features/)
   feature_matrix.csv      one row per app x feature (30 x 74), "unknown" where nothing was found
   feature_matrix_wide.csv one row per feature, one column per app (y / p / n / ? or text)
@@ -142,6 +142,9 @@ FEATURES = [
     ("price", "commercial", "Price (US)", "text"),
     ("lifetime_option", "commercial", "Lifetime option", "bool"),
 ]
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+# snippets that carry a user testimonial (store description quotes, review walls) are dropped
+TESTIMONIAL = re.compile(r"(App Store [Rr]eview|Google Play [Rr]eview|on Appstore|\"author\"|[”\"] ?[–-] ?[A-Z]\w+|— ?[A-Z]\w+ [A-Z]\w+|[A-Z]\w+ [A-Z]\w+ - [A-Z][\w-]+ |★★)")
 FEAT = {f[0]: f for f in FEATURES}
 APP = {a[0]: a for a in APPS}
 BOOL_VALUES = {"yes", "partial", "no", "unknown"}
@@ -176,13 +179,16 @@ def load_registry():
 
 
 def load_manifest(work):
+    """Cached vendor pages: (app, source id) -> URL. The work-dir manifest also holds the
+    local cache paths; a path-free copy is kept in features_coding/ so that the matrix can
+    be rebuilt (without evidence quotes) when the scratch cache is gone."""
     man = {}
-    p = os.path.join(work, "manifest_all.tsv")
-    if os.path.exists(p):
-        for line in open(p, encoding="utf-8"):
-            q = line.rstrip("\n").split("\t")
-            if len(q) >= 4:
-                man[(q[0], q[1])] = q[2]
+    for p in (os.path.join(CODING, "vendor_page_manifest.tsv"), os.path.join(work, "manifest_all.tsv")):
+        if os.path.exists(p):
+            for line in open(p, encoding="utf-8"):
+                q = line.rstrip("\n").split("\t")
+                if len(q) >= 3:
+                    man[(q[0], q[1])] = q[2]
     return man
 
 
@@ -285,6 +291,10 @@ def main():
                 cs_keys = [k for k in keys if corpus_sid(a[0], k, man)]
                 if cs_keys and len(cs_keys) == len(keys):
                     problems.append("NOQUOTE %s %s (%s) %s" % (a[0], f[0], ";".join(keys), detail[:60]))
+            # privacy rule (README section 2): no e-mail addresses, no reviewer names in files
+            quote = EMAIL.sub("[email removed]", quote)
+            if TESTIMONIAL.search(quote):
+                quote = ""
             if value == "unknown" and not detail:
                 detail = "No statement found in the store listings, vendor pages or help articles checked"
             rows.append({"app": a[1], "feature": f[0], "value": value, "source": " ; ".join(urls),

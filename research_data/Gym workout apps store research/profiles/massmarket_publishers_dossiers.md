@@ -102,7 +102,18 @@ Scripts: `scripts/mm_*.py`, `scripts/mm_02_fetch_play.mjs`. Tables: `profiles/ma
 - Ad income on Android: 43 of Leap's 46 Play apps, 35 of Simple Design's 38 and 10 of EZ Health's 13 carry the "contains ads" flag; none of Welltech's,
   BetterMe's, AMO's or Enerjoy's does [SR].
 
-**2.6 Android versus iOS in one table**
+**2.6 Listing signals: privacy labels, Watch apps, in-app events**
+
+- Of the 40 US App Store listings fetched for this file, 35 declare "Data Used to Track You"; 19 of them include purchase data, four include contact
+  information (Muscle Booster, Muscle Booster Coach, Fitify, Simple) and four include Health & Fitness data (Gymverse, JustFit, Seven, Luni's Fitness Coach).
+  No tracking is declared by Down Dog HIIT, Sworkit, BodBot, 7 Minute Workout (Bytesize) and ABISHKKING's Home Workout for Men
+  [SR, `massmarket_flagship_app_store_pages.csv`].
+- 17 of the 40 list an Apple Watch app (Gymverse, BetterMe, Home Workout, Muscle Booster, FitCoach, Fitify, Simple, JustFit, LazyFit, Seven among them) [SR].
+- Eight had an in-app event live on 11 Dec 2026: Gymverse "Back in the Gym", Home Workout "Train Strong, Live Strong", Yoga-Go "20-Day December Reset",
+  Muscle Booster "Protect Your Progress", Workout for Women "Christmas Workout for Women", 7 Minute Workout "Christmas Moves in 7 Minutes", Luni's
+  "December Fitness Challenge" and Muscle Monster "Sweat Together" [SR].
+
+**2.7 Android versus iOS in one table**
 
 | Publisher | Play apps / max installs | Play apps with ads | App Store apps / US ratings | Flagship: Play ratings (world) vs App Store ratings (US) |
 |---|---|---|---|---|
@@ -354,6 +365,13 @@ are one group is an inference, not a confirmed fact. EZ Health (Hong Kong, site 
 | Lose Weight App for Women | 2.4K / 4.8 | 2.6% | 134.2M / 1.2M / 4.86 | 1.9% | yes | 1 | 17 | – / – | 197 / – | 0 (0) | 3 (0) |
 | Lose Weight App for Men | 3.0K / 4.71 | 4.7% | 133.4M / 2.8M / 4.93 | 0.7% | yes | 1 | 17 | – / – | – / – | 0 (0) | 2 (0) |
 | Dumbbell Workout at Home | – / – | – | 14.6M / 193K / 4.85 | 1.8% | yes | – | – | – / – | – / – | – (–) | 6 (5) |
+| Lose Belly Fat - Abs Workout | – / – | – | 108.8M / 518K / 4.76 | 3.0% | yes | – | – | – / – | – / – | – (–) | 2 (0) |
+| Workout for Women: Fitness App | – / – | – | 100.7M / 844K / 4.85 | 1.9% | yes | – | – | – / – | – / 200 | – (–) | 0 (0) |
+| Height Increase Workout | – / – | – | 100.7M / 788K / 4.92 | 0.7% | yes | – | – | – / – | – / – | – (–) | 0 (0) |
+| Arm Workout - Biceps Exercise | – / – | – | 73.6M / 513K / 4.93 | 0.8% | yes | – | – | – / – | – / – | – (–) | 0 (0) |
+| 30 Day Fitness Challenge | – / – | – | 49.2M / 550K / 4.79 | 2.6% | yes | – | – | – / – | – / – | – (–) | 0 (0) |
+| Workout for Women at home | – / – | – | 18.7M / 227K / 4.93 | 0.4% | yes | – | – | – / – | – / – | – (–) | 0 (0) |
+| Fitness Coach: Weight Loss | – / – | – | 16.5M / 312K / 4.92 | 0.6% | yes | – | – | – / – | – / – | – (–) | 1 (0) |
 
 - Home Workout - No Equipment — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $39.99 | One year $49.99 | Premium Monthly no free trial $9.99 | Premium Annual $23.99 | Premium Yearly $69.99 | Annual subscription $29.99 | Monthly subscription $14.99 | Yearly membership $59.99 | Premium Monthly $9.99 | Annual Premium $27.99. [SR]
 - Gym Workout Tracker: Gym Log (App Store: Gym Workout Planner — App Store in-app purchases shown (US, 11 Dec 2026): Premium Yearly $29.99. [SR]
@@ -1204,7 +1222,7 @@ Philippines: US free #3 and Canada #1 on about 1.4K ratings). All figures [SR], 
 
 | File (in `research_data/Gym workout apps store research/profiles/`) | Content |
 |---|---|
-| `massmarket_publishers_comparison.csv` | One row per publisher and flagship app (59 rows): store metrics, charts, gym keywords, prices, research fields with labels |
+| `massmarket_publishers_comparison.csv` | One row per publisher and flagship app (66 rows): store metrics, charts, gym keywords, prices, research fields with labels |
 | `massmarket_portfolio_google_play.csv` | Every app on the profiled publishers' Play developer pages (293 rows) |
 | `massmarket_portfolio_app_store.csv` | Every app on their App Store developer accounts (339 rows) |
 | `massmarket_portfolio_summary.csv` | App counts and sums per developer account |

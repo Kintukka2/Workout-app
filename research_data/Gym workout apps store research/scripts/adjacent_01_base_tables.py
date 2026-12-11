@@ -8,7 +8,7 @@ step 2 (adjacent_02_build.py) can be rerun from the repo alone:
                                        app the iOS harvester looked up, read from the harvester's raw
                                        itunes.apple.com/lookup cache (the CA / DE columns of ios_universe.csv
                                        were still mostly empty when this job started), plus a handful of ids
-                                       this job looked up itself (Polar Flow, wger, Olympic-lifting apps)
+                                       this job looked up itself (Polar Flow, wger, Olympic-lifting and Hyrox apps)
   ios_listing_iap_adjacent.csv         in-app purchase names and prices parsed from App Store listing pages
                                        fetched by adjacent_ios_listing_fetch.py (one row per IAP item)
   gp_extra_apps.csv                    Google Play listing fields for packages that are not in
@@ -61,7 +61,7 @@ def ios_counts():
                                last_update=(a.get("currentVersionReleaseDate") or "")[:10],
                                price=a.get("price"), currency=a.get("currency"))
     # ids looked up by this job (same endpoint, 5 storefronts)
-    for fn in ("extra_parsed.json", "oly_parsed.json"):
+    for fn in ("extra_parsed.json", "oly_parsed.json", "hyrox_parsed.json"):
         p = os.path.join(ADJ_RAW, "ios_lookup", fn)
         if not os.path.exists(p):
             continue

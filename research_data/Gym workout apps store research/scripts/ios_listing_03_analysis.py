@@ -1025,6 +1025,115 @@ paid = us[us.is_free == 0][["title", "segment", "tier", "offer_button", "rating_
 save(paid, "summary_paid_download_apps.csv")
 out("\nPaid-download apps (%d):\n" % len(paid) + md_table(paid, floatfmt="%.0f"))
 
+# --------------------------------------------------------------------------
+# 9. File index of ../ios_listing (row counts use a CSV reader: notes are multi-line)
+# --------------------------------------------------------------------------
+FILE_DESCRIPTIONS = {
+    'ios_app_events.csv':
+        'In-app event cards live on the page (title, kind, start, end)',
+    'ios_iap_prices.csv':
+        'One row per in-app purchase shown on a page: app, country, rank, IAP name, price, currency, inferred billing period and the basis of the inference',
+    'ios_listing_app_set.csv':
+        'The 242 apps (selection rule, segment, tier, AU/GB flag) taken from ios/ios_universe.csv on 11 Dec 2026',
+    'ios_listing_teardown.csv':
+        'One row per app and country (US 242, AU 80, GB 82): every fact parsed from the listing page - title, subtitle, seller, price, rating histogram, age rating, chart badge, size, languages, compatibility, media counts, description metrics, current version, privacy summary, events, shelves; rows with fetch_status=not_found are 404 pages',
+    'ios_listing_text_corpus.jsonl.gz':
+        'Title, subtitle and full description per app and country (e-mail addresses and @handles redacted)',
+    'ios_privacy_labels.csv':
+        'App, privacy type, data category, purposes and data types (one row per app x type x category)',
+    'ios_privacy_labels_detail.csv':
+        'App, privacy type, purpose, data category, data type (most detailed level)',
+    'ios_promoted_iap.csv':
+        "Promoted in-app purchases (Subscriptions / In-App Purchases shelves) with product identifier, price and Apple's own offer line (period and free-trial length)",
+    'ios_similar_apps.csv':
+        "'You Might Also Like' apps shown on each page (rank, app id, title, subtitle)",
+    'ios_version_history.csv':
+        'Version history exposed on the page (at most 25 versions per app): version, release date and time (UTC), release-note text, generic-note flag, theme flags',
+    'summary_country_comparison.csv':
+        'US / AU / GB rating count, average and chart badge for the 80-app subset',
+    'summary_coverage.csv':
+        'Pages with data by segment and country',
+    'summary_description_by_segment.csv':
+        'Description length and structure by segment',
+    'summary_developer_portfolios.csv':
+        "Developer accounts, apps in the set, 'More by this developer' shelf size",
+    'summary_iap_au_gb_vs_us.csv':
+        'AU and GB price numerals relative to US by period (highest listed price per app and period), with ECB exchange rates',
+    'summary_iap_au_gb_vs_us_pairs.csv':
+        'The app x period price pairs behind the previous table',
+    'summary_iap_au_gb_vs_us_unique_name_pairs.csv':
+        'SKU pairs matched by a product name that is unique in both storefront lists',
+    'summary_iap_core_segments_by_tier.csv':
+        'Core segments split by tier: headline prices, lifetime and weekly counts',
+    'summary_iap_lifetime.csv':
+        'Apps listing a lifetime product and the multiple of the annual price',
+    'summary_iap_monthly_vs_annual_by_segment.csv':
+        'Annual price versus 12 x monthly by segment',
+    'summary_iap_per_app.csv':
+        'Per app (US): SKUs listed, distinct prices, lowest / highest price per period, lifetime-to-annual multiple, annual discount, price-testing flag',
+    'summary_iap_periods_offered_by_segment.csv':
+        'Share of apps showing a weekly / monthly / quarterly / semiannual / annual / lifetime product',
+    'summary_iap_price_points_by_segment.csv':
+        'Price-point distribution by segment and period (US$, deduplicated app x price)',
+    'summary_iap_sku_count_by_segment.csv':
+        'SKUs per app, share at the 10-item cap, share with several prices for one period',
+    'summary_media_by_segment.csv':
+        'Screenshots, preview videos, events, promoted IAPs, accessibility labels, featuring by segment',
+    'summary_paid_download_apps.csv':
+        'Apps with an upfront price',
+    'summary_privacy_by_segment.csv':
+        'Privacy types, categories and purposes by segment',
+    'summary_privacy_per_app.csv':
+        'Per app privacy flags: types, categories by type, purposes',
+    'summary_product_facts_by_segment.csv':
+        'Size, languages, age rating, minimum iOS, device support, category, chart badge by segment',
+    'summary_ratings_by_count_bucket.csv':
+        'Average rating and 1-star share by rating-count bucket',
+    'summary_ratings_by_count_bucket_core_segments.csv':
+        'Same, for the three core segments',
+    'summary_ratings_by_segment.csv':
+        'Rating count, average, histogram shares and count-average correlation by segment',
+    'summary_release_cadence_by_segment.csv':
+        'Release cadence by segment and tier',
+    'summary_release_cadence_per_app.csv':
+        'Per app: versions exposed, releases in the last 365 days, truncation flag, annualised rate, median gap, days since last release, share of generic notes',
+    'summary_release_note_themes_2026.csv':
+        'Share of distinct 2026 release notes and of apps mentioning each theme, by segment',
+    'summary_release_stale_apps.csv':
+        'Apps with no release in the last 6 months',
+    'summary_similar_apps_most_shown.csv':
+        "Apps most often shown in 'You Might Also Like' across the set",
+    'summary_subtitle_formulas.csv':
+        'Subtitle formula counts by segment',
+    'summary_title_subtitle_by_segment.csv':
+        'Title / subtitle length and pattern statistics by segment',
+    'summary_title_subtitle_per_app.csv':
+        'Title, subtitle, lengths, separator, subtitle formula, AI flag per app',
+    'summary_title_subtitle_words.csv':
+        'Most frequent title and subtitle words by segment (apps using the word)',
+}
+
+csv.field_size_limit(10 ** 9)
+index_rows = []
+for fname in sorted(os.listdir(OUT_DIR)):
+    if fname == "ios_listing_file_index.csv":
+        continue
+    fpath = os.path.join(OUT_DIR, fname)
+    if fname.endswith(".csv"):
+        with open(fpath, encoding="utf-8", newline="") as fh:
+            n_rows = sum(1 for _ in csv.reader(fh)) - 1
+    elif fname.endswith(".gz"):
+        with gzip.open(fpath, "rt", encoding="utf-8") as fh:
+            n_rows = sum(1 for _ in fh)
+    else:
+        n_rows = ""
+    index_rows.append({"file": fname, "rows": n_rows, "kb": round(os.path.getsize(fpath) / 1024.0, 1),
+                       "description": FILE_DESCRIPTIONS.get(fname, "")})
+with open(os.path.join(OUT_DIR, "ios_listing_file_index.csv"), "w", newline="", encoding="utf-8") as fh:
+    w = csv.DictWriter(fh, fieldnames=["file", "rows", "kb", "description"])
+    w.writeheader()
+    w.writerows(index_rows)
+
 os.makedirs(os.path.dirname(DIGEST), exist_ok=True)
 with open(DIGEST, "w", encoding="utf-8") as f:
     f.write("\n".join(digest) + "\n")

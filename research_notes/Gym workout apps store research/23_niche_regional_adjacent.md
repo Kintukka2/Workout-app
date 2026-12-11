@@ -29,7 +29,7 @@ Leaders as US App Store ratings / Play installs [SR]; segment totals use the har
 | Niche (iOS apps, US ratings · Play apps, installs) | Leaders | Price [SR unless noted] |
 |---|---|---|
 | CrossFit / WOD (250, 116,175 · 7, 4.1M) | SugarWOD 91,191 / 600,861; SmartWOD Timer 54,034 / 2.50M; Wodify 17,069 / 409,161 | SugarWOD, Wodify: no in-app purchases; SmartWOD $2.99/month |
-| Programme-specific | StrongLifts 77,003 / 2.38M; 531 Strength 11,703 / 21,282; nSuns 4,905; 5/3/1 logger 3,254 / 250,066 (Play listing matched by inference) | StrongLifts $11.99/month, $59.99/year (note 04); 531 Strength unlocks $1.99–6.99 |
+| Programme-specific | StrongLifts 77,003 / 2.38M; 531 Strength 11,703 / 21,282; nSuns 4,905; 5/3/1 logger 3,254 / 250,066 (Play listing matched by inference); Starting Strength Legacy 2,561 / 32,599; GZCL logger 233 / 7,849 | StrongLifts $11.99/month, $59.99/year (note 04); 531 Strength unlocks $1.99–6.99 |
 | Calisthenics (276, 101,958 · 37, 20.4M) | Thenx 12,455 / 3.59M; Heria Pro 7,554 / 2.71M; Calisteniapp 1,693 / 3.30M; Thenics 1,004 / 8.18M | $9–20/month, $60–120/year; Thenics $3.99/month |
 | Bodybuilding (selected by name) | Bodybuilding.com 29,169 / 771,067; Muscle & Motion 7,806 / 1.86M; VGFIT Fitness & Bodybuilding 6,455 / 19.7M | BodyFit $6.99–9.99/month; RP Hypertrophy $34.99/month (note 04) |
 | Powerlifting (65, 30,509 · 68 incl. calculators, 1.26M) | JuggernautAI 5,653 / 103,635; Powerlift Pro 316; Sheiko Gold 192 / 23,152 | JuggernautAI $34.99/month (note 04) |
@@ -38,7 +38,7 @@ Leaders as US App Store ratings / Play installs [SR]; segment totals use the har
 | Olympic weightlifting (8 dedicated apps found) | Super Weightlifting 136; WL Analysis 46; StrengthMark 15 | WL Analysis $8.99 one-off |
 
 - SugarWOD: box-published workouts and whiteboard leaderboards; "2900+ boxes", "500,000 affiliate athletes" [CS] — [listing](https://apps.apple.com/us/app/id665516348).
-- ROXFIT: station splits, predicted finish, pacing against a past race, ticket alerts; "700,000+ athletes" on the listing, "600,000+" on its site [CS, conflicting] — [listing](https://apps.apple.com/us/app/id6476465403), [site](https://www.roxfit.app/).
+- ROXFIT: station splits, predicted finish, pacing against a past race, ticket alerts; "700,000+ athletes" on the listing, "600,000+" on its site [CS, conflicting] — [listing](https://apps.apple.com/us/app/id6476465403), [site](https://www.roxfit.app/). The official HYROX race app (mika:timing) has 2 US and 6 GB ratings and 9,581 Play installs [SR] — [lookup](https://itunes.apple.com/lookup?id=6502047751&country=gb).
 - Programme-specific scale: eleven dedicated apps total 104,286 US ratings, 74% of it StrongLifts; on Play 2.87M installs, 83% StrongLifts [SR/INF] — `niche_leaders.csv`.
 - Absorption: of 152 general trackers, planners and programme apps with 1,000+ US ratings, 11 name a classic programme in their US description — Strong (Starting Strength, StrongLifts), Boostcamp (5/3/1, nSuns, GZCL, PPL, PHUL), Lyfta (PPL); Hevy, Liftoff and JEFIT name none [SR/INF] — `program_mentions_in_listings.csv`.
 - Boostcamp: "nSuns, GZCLP, 5/3/1, Reddit PPL, PHUL, PHAT, or 130+ coach programs" (listing), "14,000+ free programs" (site) [CS]; 11,372 US ratings, 725,516 installs [SR] — [listing](https://apps.apple.com/us/app/id1529354455), [site](https://www.boostcamp.app/).
@@ -86,12 +86,12 @@ Baseline [INF]: across 362 large apps the median storefront-to-US rating ratio i
 
 | Market | Local leaders [SR] | Operators [SR] | Local price [SR] |
 |---|---|---|---|
-| Germany (DE vs US iOS ratings) | Gymondo 72,092 vs 901; Freeletics 53,163 vs 22,302; Alpha Progression 12,372 vs 2,367; MCI 2,977 (DE grossing #6) | Urban Sports Club 79,787; Hansefit 47,848; EGYM Wellpass (free #3) | Gymondo €14.99/month; Alpha Progression €12.99/month, €79.99/year |
+| Germany (DE vs US iOS ratings) | Gymondo 72,092 vs 901; Freeletics 53,163 vs 22,302; Alpha Progression 12,372 vs 2,367; MyFitCoach 5,606 vs 6,909; MCI 2,977 (DE grossing #6) | Urban Sports Club 79,787; Hansefit 47,848; EGYM Wellpass (free #3) | Gymondo €14.99/month; Alpha Progression €12.99/month, €79.99/year |
 | UK (GB vs US) | Fiit 40,700 vs none; The Body Coach 39,800 vs 373 (grossing #6); SHREDDY 12,521; EvolveYou 10,206 | PureGym 233,267; The Gym Group 127,049; David Lloyd 83,521 | Body Coach £14.99/month, £89.99/year; Fiit £19.99/month |
 | Canada | no local-majority app above 1,300 CA ratings; Liftoff's Play developer country is Canada | GoodLife Fitness (free #10) | – |
 | India (Play) | cult.fit 17.1M installs (free #33); Pro Gym Workout 11.8M; FITTR 4.0M | cult.fit is itself a chain | cult.fit pass $9.99/month, $22.49/year (US storefront) |
 | Brazil (Play) | Gym WP 10.2M (grossing #12); Befit 1.9M (grossing #3, released Oct 2025); Queima Diária 2.5M (grossing #23); BTFIT 3.0M, score 3.87, no chart | Smart Fit 14.4M; Wellhub (free #2); TotalPass (free #4); Next Fit (free #11) | BTFIT $9.99/month (US storefront) |
-| Asia | Keep (China) 16,542 US ratings; Keep Trainer 8.6M installs, no chart; Planfit 1.43M; BurnFit 591,069 | – | Keep $2.99/month, $29.99/year (US storefront) |
+| Asia and Russia | Keep (China) 16,542 US ratings; Keep Trainer 8.6M installs, no chart; Planfit 1.43M; BurnFit 591,069; GymUp 1.05M installs, 28 US iOS ratings | – | Keep $2.99/month, $29.99/year (US storefront) |
 
 Sources: `regional_leaders.csv`; [lookup GB](https://itunes.apple.com/lookup?id=1502129212,588860938&country=gb); [DE listing](https://apps.apple.com/de/app/id1011796416); [Play IN](https://play.google.com/store/apps/category/HEALTH_AND_FITNESS?hl=en&gl=in); [Play BR](https://play.google.com/store/apps/category/HEALTH_AND_FITNESS?hl=en&gl=br).
 

@@ -111,7 +111,18 @@ MACHINE = """## 2. How the machine works
 - Ad income on Android: 43 of Leap's 46 Play apps, 35 of Simple Design's 38 and 10 of EZ Health's 13 carry the "contains ads" flag; none of Welltech's,
   BetterMe's, AMO's or Enerjoy's does [SR].
 
-**2.6 Android versus iOS in one table**
+**2.6 Listing signals: privacy labels, Watch apps, in-app events**
+
+- Of the 40 US App Store listings fetched for this file, 35 declare "Data Used to Track You"; 19 of them include purchase data, four include contact
+  information (Muscle Booster, Muscle Booster Coach, Fitify, Simple) and four include Health & Fitness data (Gymverse, JustFit, Seven, Luni's Fitness Coach).
+  No tracking is declared by Down Dog HIIT, Sworkit, BodBot, 7 Minute Workout (Bytesize) and ABISHKKING's Home Workout for Men
+  [SR, `massmarket_flagship_app_store_pages.csv`].
+- 17 of the 40 list an Apple Watch app (Gymverse, BetterMe, Home Workout, Muscle Booster, FitCoach, Fitify, Simple, JustFit, LazyFit, Seven among them) [SR].
+- Eight had an in-app event live on 11 Dec 2026: Gymverse "Back in the Gym", Home Workout "Train Strong, Live Strong", Yoga-Go "20-Day December Reset",
+  Muscle Booster "Protect Your Progress", Workout for Women "Christmas Workout for Women", 7 Minute Workout "Christmas Moves in 7 Minutes", Luni's
+  "December Fitness Challenge" and Muscle Monster "Sweat Together" [SR].
+
+**2.7 Android versus iOS in one table**
 
 | Publisher | Play apps / max installs | Play apps with ads | App Store apps / US ratings | Flagship: Play ratings (world) vs App Store ratings (US) |
 |---|---|---|---|---|
@@ -608,7 +619,7 @@ FOOTER = """
 
 | File (in `research_data/Gym workout apps store research/profiles/`) | Content |
 |---|---|
-| `massmarket_publishers_comparison.csv` | One row per publisher and flagship app (59 rows): store metrics, charts, gym keywords, prices, research fields with labels |
+| `massmarket_publishers_comparison.csv` | One row per publisher and flagship app (66 rows): store metrics, charts, gym keywords, prices, research fields with labels |
 | `massmarket_portfolio_google_play.csv` | Every app on the profiled publishers' Play developer pages (293 rows) |
 | `massmarket_portfolio_app_store.csv` | Every app on their App Store developer accounts (339 rows) |
 | `massmarket_portfolio_summary.csv` | App counts and sums per developer account |

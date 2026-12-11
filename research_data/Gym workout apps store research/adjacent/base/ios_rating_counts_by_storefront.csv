@@ -4716,6 +4716,7 @@ app_id,name,seller,segment,subsegment,in_universe,ratings_us,ratings_gb,ratings_
 6812764518,Calc Plus - Calculator,Neue Software Studio,,,0,7,0,0,0,0,4.71429,0,0,0,0,2026-10-08,2026-10-19,0.0,USD,harvester_lookup_cache
 6814828065,RepDuel: 1v1 Push Up Battles,SCREENFED LLC,niche_discipline,calisthenics,1,7,1,0,0,0,4.71429,5,0,0,0,2026-10-08,2026-11-11,0.0,USD,harvester_lookup_cache
 6837150259,CubeLens: Cube Solver & Timer,Vinmedia Pte. Ltd.,,games,0,7,0,0,0,0,5,0,0,0,0,2026-11-23,2026-12-10,0.0,USD,harvester_lookup_cache
+6740463360,Hyrox Timer,Appipe,,,0,7,1,0,0,3,4.14286,5,0,0,5,2025-06-30,2026-09-17,0.0,USD,adjacent_lookup
 390275254,HeavyCalc Pro,"Calculated Industries, Inc.",,,0,6,0,0,2,0,3,0,0,3,0,2010-09-08,2026-02-03,39.99,USD,harvester_lookup_cache
 419593144,i.Run FREE - GPS Running Coach for Fitness and ...,Hendrik Schweppe,other_fitness,running,1,6,2,2,2,,3.83333,5,5,3,,2011-02-20,2015-06-16,0.0,USD,harvester_lookup_cache
 509556043,Shootility SightSet,Xiscan Limited,,,0,6,1,1,1,2,3.5,5,5,5,3,2012-03-16,2021-09-14,8.99,USD,harvester_lookup_cache
@@ -6175,6 +6176,7 @@ app_id,name,seller,segment,subsegment,in_universe,ratings_us,ratings_gb,ratings_
 6751191087,Fitocracy - Workout Planner,Rhonda Wilcox,programs_coaching,,1,2,1,2,1,0,3,1,4.5,5,0,2026-05-15,2026-09-27,0.0,USD,harvester_lookup_cache
 6771871132,LiftDay: Gym Streak Tracker,Streamlined Studios,strength_tracker,,1,2,0,1,0,0,4.5,0,1,0,0,2026-05-26,2026-12-08,0.0,USD,harvester_lookup_cache
 6799775464,VERA: AI Running Coach,VERA Labs OU,other_fitness,running,1,2,2,0,0,4,5,5,0,0,5,2026-08-22,2026-12-10,0.0,USD,harvester_lookup_cache
+6502047751,HYROX Races Season 26/27,Mika timing GmbH,,,0,2,6,0,0,5,3,3.5,0,0,5,2024-05-31,2026-10-24,0.0,USD,adjacent_lookup
 286319444,Calculator,"Byte Works, Inc.",,,0,1,2,2,2,1,4,4,2,1,1,2019-02-12,2024-10-01,1.99,USD,harvester_lookup_cache
 299139129,5x5 Shogi (MiniShogi) K55,義一 Kakinoki,,games,0,1,,0,1,,5,,0,5,,2008-12-11,2015-09-25,2.99,USD,harvester_lookup_cache
 319433472,Nutrients Canada,Benoit Bousquet,nutrition_adjacent,,1,1,1,0,4,0,1,5,0,3.25,0,2009-06-17,2026-11-22,2.99,USD,harvester_lookup_cache

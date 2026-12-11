@@ -128,8 +128,8 @@ NICHE = [
      "Chat-style AI coach and adaptive hybrid plan", "Solo developer (UK per Play listing)"),
     ("hyrox_hybrid", "TrainRox", "6743495052", "com.stellarapps.workout", "$2.99-9.99/month, $24.99-69.99/year", S,
      "Fitness-race plans and simulations", "Spanish studio that also ships a WOD app"),
-    ("hyrox_hybrid", "HYROX Races (official results app, Play)", "", "de.mikatiming.hyrox", "free, ad-supported", "store-reported (Google Play listing, 11 Dec 2026)",
-     "Official race tracking and results by the timing provider", "Event utility by mika:timing"),
+    ("hyrox_hybrid", "HYROX Races (official results app)", "6502047751", "de.mikatiming.hyrox", "free; ad-supported on Play", "store-reported (Google Play listing and iTunes lookup, 11 Dec 2026)",
+     "Official race tracking and results by the timing provider", "Event utility by mika:timing; listed under Sports on the App Store"),
     ("hyrox_hybrid", "HYROX Academy (Play)", "", "com.lemonsystems.hyrox", "free", "store-reported (Google Play listing, 11 Dec 2026)",
      "Official education / certification app", "Event-owner utility"),
     # ---------------- calisthenics ----------------

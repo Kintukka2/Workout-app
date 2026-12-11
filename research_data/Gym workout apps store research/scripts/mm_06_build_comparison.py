@@ -219,6 +219,13 @@ ROWS = [
     ("leap", "A", "Lose Weight App for Women", "1502526521", "loseweightapp.loseweightappforwomen.womenworkoutathome", "Weight-loss home plans; no gym content"),
     ("leap", "A", "Lose Weight App for Men", "1460546771", "menloseweight.loseweightappformen.weightlossformen", "Weight-loss home plans; no gym content"),
     ("leap", "A", "Dumbbell Workout at Home", "", "dumbbellworkout.dumbbellapp.homeworkout", "30-day dumbbell plans; no per-set logging claimed"),
+    ("leap", "A", "Lose Belly Fat - Abs Workout", "", "losebellyfat.flatstomach.absworkout.fatburning", "Body-part home plan; no gym content (iOS counterpart in massmarket_portfolio_app_store.csv)"),
+    ("leap", "A", "Workout for Women: Fitness App", "", "women.workout.female.fitness", "Women's home plans; no gym content"),
+    ("leap", "A", "Height Increase Workout", "", "increaseheightworkout.heightincreaseexercise.tallerexercise", "Stretching plan marketed for height; no gym content"),
+    ("leap", "A", "Arm Workout - Biceps Exercise", "", "armworkout.armworkoutformen.armexercises", "Body-part home plan; no gym content"),
+    ("leap", "A", "30 Day Fitness Challenge", "", "com.popularapp.thirtydayfitnesschallenge", "30-day home challenges; not the Bending Spoons app of similar name"),
+    ("leap", "A", "Workout for Women at home", "", "workoutforwomen.femalefitness.womenworkout.loseweight", "Women's home plans; ads only, no IAP"),
+    ("leap", "A", "Fitness Coach: Weight Loss", "", "fitnesscoach.workoutplanner.weightloss", "Plan-led weight-loss coach; rank 1 for 'fitness coach' on Google Play US"),
     ("welltech", "A", "Muscle Booster", "1446447749", "musclebooster.workout.home.gym.abs.loseweight", "Generated plans for gym or home by equipment; guided player with rest timer and Apple Watch; no free logging tier"),
     ("welltech", "A", "FitCoach", "1438092960", "net.workout.lose.weight.fitness.fit.coach", "Home weight-loss plans; no gym content"),
     ("welltech", "A", "Yoga-Go", "1361619409", "net.beginners.weight.loss.workout.women.yoga.go", "Yoga, tai chi, pilates; no gym content"),
@@ -373,6 +380,9 @@ for key, lst, label, ios_id, gp_id, gym in ROWS:
                    ios_us_rating="4.4 [3P: Adapty library]", ios_last_update="listing unavailable on 11 Dec 2026 (HTTP 404; lookup empty in 14 storefronts)")
     if key == "bendingspoons":
         row.update(gp_app_id="not found on Google Play (com.bendingspoons.thirtydayfitness returned 404; store search did not return it)")
+    if "Adapty library" in row["revenue_third_party_estimate"] and "adapty_paywall_library" not in row["sources"]:
+        # revenue bands were read from the library's listing pages by the market-size job (note 03)
+        row["sources"] += " ; market/adapty_paywall_library_hf_revenue_bands_2026-12.csv"
     row.update(pub_summary(key) if key != "other_tier1" else {})
     out.append(row)
 

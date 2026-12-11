@@ -75,7 +75,7 @@ function scrub(text, userName, isReply) {
   if (isReply) {
     const name = String(userName || '').trim();
     if (name && !GENERIC_NAMES.has(name.toLowerCase())) {
-      if (name.length >= 3) out = out.replace(new RegExp(escapeRe(name), 'giu'), '[name]');
+      if (name.length >= 3) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, 'giu'), '[name]');
       const tokens = name.split(/[^\p{L}]+/u).filter((t) => t.length >= 2);
       let head = out.slice(0, 60);
       let tail = out.slice(60);

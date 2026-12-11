@@ -99,10 +99,27 @@ settings subscriptions subscription account payments profile menu home workout w
 yogago walkfit omo fasteasy enerjoy fitness22 gymverse amo harna unimeal""".split())
 
 
+# A display name that is only part of the name used in the greeting leaves a remnant ("Hi [name]xyz Surname, ...").
+REPLY_REMNANT_RE = re.compile(r"^(\s*(?:Hi|Hello|Hey|Dear|Hiya|Hola)[ ,]+)(?:[A-Z][^\s,!.:\[]*\s+)?\[name\][^\s,!.:]*"
+                              r"(?:\s+[A-Z][^\s,!.:]*){0,2}(?=\s*[,!.:])")
+
+
+SENTENCE_STARTERS = REPLY_NOT_NAME | set("""making the we your please it this i our you as if for unfortunately however could can
+to in on at a an sorry hello hi apologies regarding just that there while when with after before once also kindly rest each all
+any no yes thanks thank im i'm we're we’re were what how why who which let us may will would should they these those my here
+since because although though still now today yesterday recently currently based per upon from by of or not""".split())
+
+
 def clean_reply(s):
     s = clean(s)
     if not s:
         return s
+    s = REPLY_REMNANT_RE.sub(lambda m: m.group(1) + "[name]", s)
+    head, tail = s[:80], s[80:]
+    head = re.sub(r"\[name\][A-Za-z'\u2019-]+", "[name]", head)                      # letters glued to the blank
+    head = re.sub(r"\[name\](\s+)([A-Z][a-z'\u2019-]+)",                             # "[name] Surname"
+                  lambda m: m.group(0) if m.group(2).lower() in SENTENCE_STARTERS else "[name]", head)
+    s = head + tail
     m = REPLY_GREETING_RE.match(s)
     if m and m.group(2).lower() not in REPLY_NOT_NAME:
         s = m.group(1) + "[name]" + s[m.end():]

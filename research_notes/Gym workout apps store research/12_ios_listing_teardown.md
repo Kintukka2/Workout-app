@@ -12,9 +12,9 @@ Labels: **[S]** read from an App Store listing page (store-reported) · **[I]** 
 - **Price testing.** 58% of the 192 purchase lists fill all 10 slots; 67% of mass-market apps and 65% of AI planners show two or more prices for one billing period, against 40% of trackers [I].
 - **Regional prices.** Australian numerals run a median 1.52× the US numeral, matching the exchange rate (1.519). UK numerals equal the US numeral in 48% of matched products, which puts the median UK price about 30% above the exchange-rate equivalent [I].
 - **Cadence.** The median app shipped 16 releases in 12 months; 63% of tier-1 core apps ship 24 or more, tier-2 apps a median 12. AI planners release every 8.9 days, trackers every 10.0, program apps every 14.8 [I].
-- **Stale apps.** 37 apps (16%) had no release in six months, 23 (10%) none in twelve; Nike Training Club last shipped on 19 May 2026 [S/I].
+- **Stale apps.** 37 apps (15%) had no release in six months, 23 (10%) none in twelve; Nike Training Club last shipped on 19 May 2026 [S/I].
 - **Release notes.** 28.6% of 2026 releases carry a content-free "bug fixes" note (trackers 14%, gym chains 52%). Of trackers with 2026 notes, 63% mention programs, 53% social features, 39% AI, 39% Apple Watch, 37% Live Activities, 33% widgets [I].
-- **Privacy.** "Data Used to Track You" is declared by 93% of mass-market apps, 75% of AI planners, 56% of program apps and 30% of trackers; six of nine tier-1 trackers, Strong and Hevy included, declare none [S/I].
+- **Privacy.** "Data Used to Track You" is declared by 93% of mass-market apps, 75% of AI planners, 57% of program apps and 30% of trackers; six of nine tier-1 trackers, Strong and Hevy included, declare none [S/I].
 - **Listing text.** 50 apps use all 30 title characters and 50 all 30 subtitle characters; 10% have no subtitle. "AI" is in the title or subtitle of 68% of AI planners and 2% of trackers. Median 8 screenshots; 8% show a preview video [I].
 - **Product facts.** Median size 161 MB; 53% ship one language; 42% have an Apple Watch app (AI planners 71%, trackers 52%); 25% require iOS 17 or later; 14 charge upfront [I].
 - **Ratings.** Median average 4.78, median 1-star share 1.8%, 72% of apps at 4.7 or higher; rating volume barely predicts the average (Spearman 0.10) [I].
@@ -75,7 +75,7 @@ Leaders ship weekly or faster and laggards have stopped. A new tracker competes 
 
 | Segment | Apps | Median releases, last 365 days | Median days between releases | ≥24 a year % | None in 6 months % | None in 12 months % |
 |---|---|---|---|---|---|---|
-| Strength tracker | 56 | 16.5 | 10.0 | 38 | 18 | 12 |
+| Strength tracker | 56 | 16.5 | 10.0 | 38 | 18 | 13 |
 | AI planner | 27 | 23 | 8.9 | 48 | 11 | 0 |
 | Programs / coaching | 92 | 13 | 14.8 | 25 | 17 | 11 |
 | Mass-market home | 30 | 16 | 15.8 | 33 | 17 | 13 |
@@ -84,7 +84,7 @@ Leaders ship weekly or faster and laggards have stopped. A new tracker competes 
 | Wearable / equipment | 12 | 25+ | 12.3 | 75 | 0 | 0 |
 | Core segments, tier 1 | 38 | 25+ | 9.3 | 63 | 3 | 0 |
 | Core segments, tier 2 | 137 | 12 | 13.9 | 24 | 20 | 12 |
-| All | 239 | 16 | 13.9 | 34 | 16 | 10 |
+| All | 239 | 16 | 14.0 | 34 | 15 | 10 |
 
 - Fastest shippers, 25 releases since the date shown [S]: [Logr](https://apps.apple.com/us/app/id6809832168) 29 Sep 2026 (median gap 2.6 days), [Gript](https://apps.apple.com/us/app/id6760785452) 9 Sep (3.1), [fin](https://apps.apple.com/us/app/id6797734161) 1 Sep (3.4), [Planfit](https://apps.apple.com/us/app/id1511876936) 14 Sep (3.5), [JEFIT](https://apps.apple.com/us/app/id449810000) 11 Aug (4.9), [Liftoff](https://apps.apple.com/us/app/id6448081563) 14 Aug (5.1), [Hevy](https://apps.apple.com/us/app/id1458862350) 21 Jul (6.2). [Fitbod](https://apps.apple.com/us/app/id1041517543) ships every 7.9 days, [Strong](https://apps.apple.com/us/app/id464254577) every 19.1.
 - No release in six months, 37 apps [S] (`summary_release_stale_apps.csv`): [Nike Training Club](https://apps.apple.com/us/app/id301521403) (19 May 2026), [30 Day Fitness](https://apps.apple.com/us/app/id1099771240) (30 Mar 2026), [Fitlist](https://apps.apple.com/us/app/id696350076) (27 Mar 2026), [Iron](https://apps.apple.com/us/app/id1479893244) (29 Sep 2022).
@@ -94,12 +94,12 @@ Leaders ship weekly or faster and laggards have stopped. A new tracker competes 
 | Theme | Distinct notes (of 1,714) | Apps (of 216) | Tracker apps % | AI planner apps % | Program apps % | Mass-market apps % |
 |---|---|---|---|---|---|---|
 | AI | 93 | 39 | 39 | 41 | 7 | 4 |
-| Apple Watch | 153 | 45 | 39 | 37 | 12 | 4 |
+| Apple Watch | 152 | 45 | 39 | 37 | 12 | 4 |
 | Widgets | 57 | 27 | 33 | 11 | 4 | 4 |
 | Live Activities / Dynamic Island | 45 | 28 | 37 | 15 | 6 | 4 |
-| HealthKit / Apple Health | 74 | 39 | 29 | 33 | 12 | 4 |
+| HealthKit / Apple Health | 73 | 39 | 29 | 33 | 12 | 4 |
 | Social (friends, feed, sharing, challenges) | 285 | 85 | 53 | 56 | 39 | 23 |
-| Programs / routines / plans | 353 | 98 | 63 | 67 | 42 | 35 |
+| Programs / routines / plans | 353 | 98 | 63 | 67 | 41 | 35 |
 | Bug fixes / performance | 1,178 | 203 | 92 | 100 | 90 | 96 |
 
 - Other tracker themes (share of tracker apps): exercises or library 76%, charts and stats 61%, timers 57%, export or import 49%, sync or backup 47%, iOS 26–27 or Liquid Glass 29% [I].
@@ -122,14 +122,14 @@ Developer-declared labels, not verified by Apple [S/I] (`summary_privacy_by_segm
 
 | Segment | Apps | Used to track you % | Linked to you % | Not linked % | Not collected % | Health & fitness, linked % | Identifiers used to track % | Third-party advertising purpose % |
 |---|---|---|---|---|---|---|---|---|
-| Strength tracker | 56 | 30 | 64 | 62 | 12 | 46 | 20 | 14 |
+| Strength tracker | 56 | 30 | 64 | 63 | 13 | 46 | 20 | 14 |
 | AI planner | 28 | 75 | 96 | 64 | 0 | 68 | 64 | 25 |
-| Programs / coaching | 92 | 56 | 83 | 60 | 8 | 35 | 36 | 18 |
+| Programs / coaching | 92 | 57 | 83 | 60 | 8 | 35 | 36 | 18 |
 | Mass-market home | 30 | 93 | 83 | 67 | 0 | 67 | 80 | 47 |
 | Gym chain | 12 | 33 | 92 | 67 | 8 | 42 | 17 | 8 |
 | Coaching platform B2B | 10 | 20 | 80 | 50 | 10 | 50 | 10 | 0 |
 | Wearable / equipment | 12 | 25 | 83 | 75 | 8 | 67 | 8 | 17 |
-| All | 240 | 53 | 80 | 62 | 7 | 48 | 38 | 20 |
+| All | 240 | 53 | 80 | 63 | 7 | 48 | 38 | 20 |
 
 - Categories collected for any purpose, all apps: identifiers 78%, diagnostics 77%, usage data 75%, contact info 73%, health and fitness 61% (trackers 57%, AI planners 86%), user content 49%, location 33% (trackers 14%, gym chains 67%), purchases 29% [I].
 - Used to track, all apps: identifiers 38%, usage data 28%, purchases 13%, contact info 10%, location 6%, health and fitness 3% [I].
@@ -153,13 +153,13 @@ Trackers and mass-market apps fill both 30-character fields with generic keyword
 
 | Segment | Median title chars | Title ≥28 chars % | Median subtitle chars (if any) | No subtitle % | "AI" in title or subtitle % | Median iPhone screenshots | All 10 screenshots % | Preview video % | Median description chars |
 |---|---|---|---|---|---|---|---|---|---|
-| Strength tracker | 29 | 55 | 29 | 4 | 2 | 8 | 36 | 14 | 2,920 |
-| AI planner | 28 | 64 | 28 | 0 | 68 | 9 | 43 | 4 | 2,777 |
+| Strength tracker | 29 | 55 | 29 | 4 | 2 | 8 | 36 | 14 | 2,921 |
+| AI planner | 29 | 64 | 28 | 0 | 68 | 9 | 43 | 4 | 2,777 |
 | Programs / coaching | 24 | 38 | 28 | 12 | 1 | 8 | 21 | 8 | 2,722 |
-| Mass-market home | 29 | 77 | 28 | 0 | 3 | 8 | 20 | 7 | 2,870 |
+| Mass-market home | 29 | 77 | 28 | 0 | 3 | 8 | 20 | 7 | 2,871 |
 | Gym chain | 15 | 17 | 27 | 33 | 0 | 6.5 | 17 | 17 | 1,359 |
 | Coaching platform B2B | 16 | 30 | 26 | 40 | 0 | 6.5 | 0 | 0 | 1,035 |
-| Wearable / equipment | 10 | 8 | 26 | 33 | 0 | 8.5 | 8 | 0 | 3,346 |
+| Wearable / equipment | 10 | 8 | 27 | 33 | 0 | 8.5 | 8 | 0 | 3,346 |
 | All | 27 | 47 | 28 | 10 | 9 | 8 | 25 | 8 | 2,722 |
 
 - Title words, apps using each, brand words removed [I] (`summary_title_subtitle_words.csv`): all — workout 77, fitness 47, gym 38, tracker 28, planner 24; trackers — workout 32 of 56, tracker 26, gym 20, log 10; AI planners — workout 16 of 28, planner 11, AI 11.
@@ -187,7 +187,7 @@ The typical competitor is a 160 MB, English-only, free iPhone app in Health & Fi
 |---|---|---|---|---|---|---|---|
 | Strength tracker | 162 | 2 | 50 | 36 | 55 | 52 | 7 |
 | AI planner | 186 | 4.5 | 43 | 36 | 54 | 71 | 7 |
-| Programs / coaching | 120 | 1 | 74 | 17 | 60 | 29 | 6 |
+| Programs / coaching | 120 | 1 | 74 | 17 | 60 | 29 | 7 |
 | Mass-market home | 299 | 13 | 17 | 17 | 63 | 43 | 10 |
 | Gym chain | 176 | 1 | 58 | 42 | 17 | 42 | 42 |
 | Coaching platform B2B | 95 | 1 | 70 | 0 | 70 | 10 | 20 |

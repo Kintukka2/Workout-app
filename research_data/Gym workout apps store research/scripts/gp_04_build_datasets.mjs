@@ -56,6 +56,17 @@ for (const def of chartDefs) {
     if (!a.seen_title || def.country === 'us') { a.seen_title = clean(r.title); a.seen_developer = clean(r.developer); }
   });
 }
+// Optional second chart snapshot (gp_01_fetch_charts.mjs --tag=recheck): logged only, as a stability check.
+for (const def of chartDefs) {
+  const a = readJson(chartFile(def.scope, def.collection, def.country));
+  const b = readJson(chartFile(def.scope, def.collection, def.country, 'recheck'));
+  if (!a || !b) continue;
+  const ia = a.results.map((r) => r.appId);
+  const ib = b.results.map((r) => r.appId);
+  const top50 = ia.slice(0, 50).filter((x) => ib.slice(0, 50).includes(x)).length;
+  const top10 = ia.slice(0, 10).filter((x) => ib.slice(0, 10).includes(x)).length;
+  logRows.push({ type: 'chart_recheck', scope: def.scope, country: def.country, collection: COLLECTION_LABEL[def.collection], keyword: '', requested: b.num_requested, returned: b.count, status: b.status, fetched_at_utc: b.fetched_at, note: `second snapshot; first returned ${a.count}; shared apps in top 10: ${top10}/${Math.min(10, ia.length)}, in top 50: ${top50}/${Math.min(50, ia.length)}` });
+}
 const nCharts = writeCsv(path.join(OUT_DIR, 'gp_charts.csv'), ['country', 'collection', 'scope', 'rank', 'app_id', 'title', 'developer'], chartRows);
 
 // ---------------------------------------------------------------------------------------------------------
@@ -152,7 +163,7 @@ for (const a of [...apps.values()].sort((x, y) => x.app_id.localeCompare(y.app_i
     developer_country_iso2: country?.iso2 ?? '',
     genre: d?.genre ?? '',
     genre_id: d?.genreId ?? '',
-    installs: d?.installs ?? '',
+    installs_bucket: d?.installs ?? '',
     min_installs: d?.minInstalls ?? '',
     max_installs: d?.maxInstalls ?? '',
     score: typeof d?.score === 'number' ? Math.round(d.score * 1000) / 1000 : '',
@@ -260,7 +271,7 @@ const uni = master.map((m) => m.row).filter((r) => r.in_universe)
     developer_country: r.developer_country,
     segment: r.segment,
     tier: r.tier,
-    installs: r.installs,
+    installs_bucket: r.installs_bucket,
     max_installs: r.max_installs,
     ratings: r.ratings,
     score: r.score,
@@ -268,6 +279,7 @@ const uni = master.map((m) => m.row).filter((r) => r.in_universe)
     best_hf_free_country: r.best_hf_free_country,
     best_hf_grossing_rank: r.best_hf_grossing_rank,
     best_hf_grossing_country: r.best_hf_grossing_country,
+    best_hf_paid_rank: r.best_hf_paid_rank,
     hf_free_us: r.hf_free_us,
     hf_grossing_us: r.hf_grossing_us,
     keywords_top10: r.keywords_top10,

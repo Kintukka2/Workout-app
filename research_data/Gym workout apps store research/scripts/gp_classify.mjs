@@ -171,7 +171,7 @@ function rulesOn(text, rawTitle, level) {
   // health / nutrition products that mention weight loss or muscles but no workout vocabulary
   if (is('nutrition') && !is('tracker') && !/(workout|exercise|gym|training|trainer|fitness (app|coach|challenge))/.test(t)) return out('nutrition_adjacent', subNutrition(t), 'nutrition_first');
   if (is('womens') && !/(workout|exercise|gym|training)/.test(t)) return out('out_of_scope', 'womens_health', 'womens');
-  if (is('medical') && !/(workout|gym|training|fitness)/.test(t)) return out('out_of_scope', 'health_medical', 'medical');
+  if (is('medical') && !/(workout|gym|training|fitness)/.test(t) && !niche && !is('gymStrict') && !is('tracker')) return out('out_of_scope', 'health_medical', 'medical');
 
   // niche disciplines and tools
   if (is('powerlifting')) return out('niche_discipline', 'powerlifting_calculators', 'powerlifting');

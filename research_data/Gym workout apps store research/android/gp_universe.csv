@@ -1,0 +1,776 @@
+app_id,title,developer,developer_country,segment,tier,installs_bucket,max_installs,ratings,score,best_hf_free_rank,best_hf_free_country,best_hf_grossing_rank,best_hf_grossing_country,best_hf_paid_rank,hf_free_us,hf_grossing_us,keywords_top10,released,updated,subsegment,core_training_app,free,offers_iap,ad_supported
+com.sec.android.app.shealth,Samsung Health,"Samsung Electronics Co., Ltd.",South Korea,wearable_platform_equipment,1,"1,000,000,000+",2299465564,1585666,3.102,47,in,,,,106,,4,2015-04-07,2026-11-24,brand_platform,false,true,false,false
+com.google.android.apps.healthdata,Health Connect,Google LLC,United States,wearable_platform_equipment,1,"500,000,000+",986999788,96098,2.584,46,in,,,,,,0,2022-11-10,2026-12-09,brand_platform,false,true,false,false
+com.google.android.apps.fitness,Google Fit: Activity Tracking,Google LLC,United States,wearable_platform_equipment,1,"100,000,000+",376818162,688723,3.457,10,in,,,,53,,6,2014-10-28,2026-11-13,brand_platform,false,true,false,false
+com.fitbit.FitbitMobile,Google Health (Fitbit),Google LLC,United States,wearable_platform_equipment,1,"100,000,000+",323523313,1338751,3.608,17,us,1,us,,17,1,7,2012-03-16,2026-12-07,brand_platform,false,true,true,false
+homeworkout.homeworkouts.noequipment,Home Workout - No Equipment,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",304898110,4067606,4.862,22,in,30,br,,57,69,36,2017-11-08,2026-12-03,home_generic,true,true,true,true
+sixpack.sixpackabs.absworkout,Six Pack in 30 Days,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",213300341,2870858,4.923,63,br,,,,194,,5,2018-01-09,2026-11-26,home_generic,true,true,true,true
+in.sweatco.app,Sweatcoin・Walking Step Counter,Sweatco Ltd,United Kingdom,other_fitness,1,"100,000,000+",165191116,3252750,4.479,2,in,19,in,,49,136,0,2017-04-09,2026-12-09,walking_steps,false,true,true,true
+com.xiaomi.hm.health,Zepp Life,"Anhui Huami Information Technology Co.,Ltd.",China,wearable_platform_equipment,1,"100,000,000+",145154063,2736973,3.831,,,,,,,,0,2014-10-07,2026-12-08,brand_platform,false,true,true,true
+com.strava,"Strava: Run, Bike, Walk",Strava Inc.,United States,other_fitness,1,"100,000,000+",140188087,1233426,4.604,3,br,1,gb,,11,3,5,2011-06-09,2026-12-10,running,false,true,true,false
+com.myfitnesspal.android,MyFitnessPal: Calorie Counter,"MyFitnessPal, Inc.",United States,nutrition_adjacent,1,"100,000,000+",137718462,2923513,4.414,15,au,2,us,,22,2,4,2010-04-26,2026-12-04,calorie_macro,false,true,true,true
+loseweight.weightloss.workout.fitness,Lose Weight - Weight Loss App,Simple Design Ltd.,Hong Kong,massmarket_home_workout,1,"100,000,000+",136734330,1252973,4.89,119,br,,,,,,0,2017-07-31,2026-11-18,home_generic,true,true,true,true
+loseweightapp.loseweightappforwomen.womenworkoutathome,Lose Weight App for Women,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",134224275,1235804,4.861,87,br,,,,197,,5,2019-10-31,2026-11-09,home_generic,true,true,true,true
+menloseweight.loseweightappformen.weightlossformen,Lose Weight App for Men,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",133375692,2783520,4.932,98,in,,,,,,4,2019-03-07,2026-12-07,home_generic,true,true,true,true
+com.google.android.wearable.app,Wear OS by Google Smartwatch,Google LLC,United States,wearable_platform_equipment,1,"100,000,000+",125987158,291868,3.696,,,,,,,,0,2014-07-02,2026-11-25,device_companion,false,true,false,false
+com.crrepa.band.dafit,Da Fit,MO YOUNG LIMITED,China,wearable_platform_equipment,1,"100,000,000+",120030490,417444,3.612,,,,,,,,0,2017-12-14,2026-12-04,brand_platform,false,true,true,true
+pedometer.steptracker.calorieburner.stepcounter,Step Counter - Pedometer,Leap Fitness Group,Hong Kong,other_fitness,1,"100,000,000+",119949233,1727470,4.827,69,de,,,,124,,0,2017-07-28,2026-12-02,walking_steps,false,true,true,true
+losebellyfat.flatstomach.absworkout.fatburning,Lose Belly Fat - Abs Workout,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",108761954,518294,4.761,190,br,,,,,,5,2018-04-12,2026-10-22,home_generic,true,true,true,true
+women.workout.female.fitness,Workout for Women: Fitness App,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",100727449,843750,4.852,104,br,200,us,,,200,1,2018-04-11,2026-11-24,home_generic,true,true,true,true
+increaseheightworkout.heightincreaseexercise.tallerexercise,Height Increase Workout,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"100,000,000+",100670707,787537,4.922,106,in,,,,,,0,2019-06-06,2026-12-09,home_generic,true,true,true,true
+com.runtastic.android,adidas Running: Run tracker,adidas,Germany,other_fitness,1,"50,000,000+",98122897,1752044,4.64,16,br,,,,,,0,2010-05-12,2026-12-10,running,false,true,false,true
+com.xiaomi.wearable,Mi Fitness (Xiaomi Wear),"Beijing Xiaomi Mobile Software Co.,Ltd",China,wearable_platform_equipment,1,"50,000,000+",85045150,1673746,4.461,11,de,,,,177,,1,2020-06-28,2026-11-05,brand_platform,false,true,false,false
+armworkout.armworkoutformen.armexercises,Arm Workout - Biceps Exercise,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"50,000,000+",73604289,513456,4.927,183,br,,,,,,1,2018-03-27,2026-09-29,home_generic,true,true,true,true
+splits.splitstraining.dothesplits.splitsin30days,Splits Training in 30 Days,Leap Fitness Group,Hong Kong,other_fitness,1,"50,000,000+",67271117,408242,4.867,,,,,,,,0,2019-07-12,2026-12-07,yoga_pilates_stretch,false,true,true,true
+com.yazio.android,Yazio: AI Calorie Tracker,Yazio,Germany,nutrition_adjacent,1,"50,000,000+",59198351,887675,4.456,7,de,1,de,,,131,0,2014-04-23,2026-12-04,calorie_macro,false,true,true,true
+com.noisefit,NoiseFit: Health & Fitness,Noise,India,wearable_platform_equipment,1,"50,000,000+",58808387,2596041,4.422,6,in,2,in,,,,0,2020-03-02,2026-12-02,brand_platform,false,true,true,false
+steptracker.healthandfitness.walkingtracker.pedometer,Step Tracker - Pedometer,Leap Fitness Group,Hong Kong,other_fitness,1,"50,000,000+",58247051,819744,4.779,102,in,,,,,,1,2019-08-15,2026-11-16,walking_steps,false,true,true,true
+com.nike.plusgps,Nike Run Club - Running Coach,"Nike, Inc.",United States,other_fitness,1,"50,000,000+",58131851,1114262,4.238,115,in,,,,,,0,2012-06-21,2026-11-06,running,false,true,false,false
+musclebooster.workout.home.gym.abs.loseweight,Muscle Booster Workout Planner,WELLTECH APPS LIMITED,Cyprus,massmarket_home_workout,1,"50,000,000+",52654383,258840,4.367,160,ca,43,us,,,43,9,2019-11-27,2026-12-09,gym_variant,true,true,true,false
+com.garmin.android.apps.connectmobile,Garmin Connect™,Garmin,United States,wearable_platform_equipment,1,"50,000,000+",52649979,1124675,4.402,5,au,,,,24,,0,2013-01-09,2026-11-17,brand_platform,false,true,false,false
+com.alltrails.alltrails,"AllTrails: Hike, Bike & Run","AllTrails, LLC",United States,other_fitness,1,"50,000,000+",52586606,388911,4.537,20,au,5,us,,42,5,0,2011-09-13,2026-12-08,running,false,true,true,true
+weightloss.weightlossforwomen.workoutforwomen.womenworkout,Weight Loss for Women: Workout,EZ Health,Hong Kong,massmarket_home_workout,1,"50,000,000+",51528323,482034,4.77,58,br,39,de,,90,79,1,2023-03-06,2026-10-30,home_generic,true,true,true,true
+com.popularapp.thirtydayfitnesschallenge,30 Day Fitness Challenge,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"10,000,000+",49213584,549775,4.789,,,,,,,,0,2016-05-19,2026-11-10,home_generic,true,true,true,true
+com.gen.workoutme,BetterMe Well-Being Coach,BetterMe Limited,Cyprus,massmarket_home_workout,1,"10,000,000+",46026710,667168,4.48,109,au,22,au,,135,23,0,2017-07-27,2026-12-02,home_generic,true,true,true,false
+com.healthifyme.basic,Healthify: AI Diet & Fitness,"HealthifyMe: Health, Nutrition & Weight Loss",India,nutrition_adjacent,1,"10,000,000+",42876415,568753,4.247,87,in,,,,,,0,2013-05-11,2026-12-01,diet_program,false,true,true,false
+com.huami.watch.hmwatchmanager,Zepp,"Zepp, Inc.",Hong Kong,wearable_platform_equipment,1,"10,000,000+",39855524,1427763,4.405,,,,,,,,0,2016-12-13,2026-12-04,brand_platform,false,true,true,true
+cc.pacer.androidapp,Pacer Pedometer & Step Counter,Pacer Health,United States,other_fitness,1,"10,000,000+",39605517,978424,4.818,187,in,,,,,,0,2013-09-28,2026-11-30,walking_steps,false,true,true,true
+com.freeletics.lite,Freeletics: Fitness Workouts,Freeletics,Germany,programs_coaching,1,"10,000,000+",38930465,260917,4.128,144,de,13,de,,,,1,2014-01-02,2026-12-07,brand_or_influencer,true,true,true,true
+net.workout.lose.weight.fitness.fit.coach,Home Fitness Coach: FitCoach,WELLTECH APPS LIMITED,Cyprus,massmarket_home_workout,1,"10,000,000+",36910785,151362,4.262,,,,,,,,1,2019-10-18,2026-11-22,home_generic,true,true,true,false
+com.fitnesskeeper.runkeeper.pro,ASICS Runkeeper: Run Tracker,ASICS Runner App Inc.,United States,other_fitness,1,"10,000,000+",36082651,665765,4.749,,,133,us,,,133,0,2010-09-01,2026-12-01,running,false,true,true,true
+com.fitifyworkouts.bodyweight.workoutapp,"Fitify: Fitness, Home Workout",Fitify Workouts s.r.o.,Czechia,massmarket_home_workout,1,"10,000,000+",32377262,572029,4.669,103,in,16,in,,,86,2,2018-05-31,2026-11-27,home_generic,true,true,true,false
+running.tracker.gps.map,Running App - GPS Run Tracker,Leap Fitness Group,Hong Kong,other_fitness,1,"10,000,000+",32076357,441011,4.756,70,br,,,,,,0,2019-06-20,2026-12-03,running,false,true,true,true
+com.sillens.shapeupclub,Lifesum: AI Calorie Tracker,Lifesum,Sweden,nutrition_adjacent,1,"10,000,000+",29722772,379708,4.411,151,au,12,de,,,104,0,2011-06-16,2026-12-08,calorie_macro,false,true,true,false
+com.nike.ntc,Nike Training Club,"Nike, Inc.",United States,programs_coaching,1,"10,000,000+",29147851,372467,4.299,111,de,,,,169,,16,2012-12-05,2026-10-21,brand_or_influencer,true,true,false,false
+com.yc.gloryfit,GloryFit,"Youchuangyi Health Technology (Shenzhen) Co., Ltd.",China,wearable_platform_equipment,1,"10,000,000+",28078723,175186,3.455,31,de,,,,48,,0,2017-05-18,2026-09-07,brand_platform,false,true,false,false
+pilatesworkout.yogaworkout.loseweight.workoutapps,Pilates Workout at Home,EZ Health,Hong Kong,other_fitness,1,"10,000,000+",25769922,312415,4.72,26,de,8,de,,121,47,1,2023-10-23,2026-12-01,yoga_pilates_stretch,false,true,true,true
+com.topstep.fitcloudpro,FitCloudPro,topstep,China,wearable_platform_equipment,1,"10,000,000+",25744068,88282,3.797,9,de,,,,36,,0,2019-01-23,2026-10-22,brand_platform,false,true,false,false
+com.popularapp.sevenmins,7 Minute Workout,Simple Design Ltd.,Hong Kong,massmarket_home_workout,1,"10,000,000+",25618184,396429,4.757,,,,,,,,1,2014-03-14,2026-10-28,home_generic,true,true,false,true
+absworkout.bellyfatworkout.waistworkout.abdominalworkout,Abs Workout - Burn Belly Fat,Easy Fitness App,Canada,massmarket_home_workout,1,"10,000,000+",25268572,148074,4.838,,,,,,,,0,2017-09-29,2026-01-30,home_generic,true,true,true,true
+com.fitnow.loseit,Calorie Counter by Lose It!,"FitNow, Inc.",United States,nutrition_adjacent,1,"10,000,000+",21833749,185750,4.615,84,us,10,us,,84,10,0,2011-07-24,2026-12-07,calorie_macro,false,true,true,true
+com.planetfitness,Planet Fitness,Planet Fitness,United States,gym_chain_member,1,"10,000,000+",21410591,94190,4.504,4,us,,,,4,,3,2015-02-05,2026-11-25,chain_or_club,false,true,false,true
+softin.my.fast.fitness,Fitness & Bodybuilding,VGFIT LLC,United States,massmarket_home_workout,1,"10,000,000+",19720252,229637,4.432,,,,,,,,5,2015-07-19,2026-07-24,gym_variant,true,true,true,false
+workoutforwomen.femalefitness.womenworkout.loseweight,Workout for Women at home,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"10,000,000+",18673566,226626,4.929,,,,,,,,0,2019-12-25,2026-07-27,home_generic,true,true,false,true
+com.stepsappgmbh.stepsapp,StepsApp – Step Counter,StepsApp,Austria,other_fitness,1,"10,000,000+",17845108,164511,4.719,25,gb,53,in,,67,161,0,2017-08-28,2026-12-04,walking_steps,false,true,true,true
+fit.cure.android,cult.fit Gym Workout & Fitness,Curefit Healthcare Pvt. Ltd.,India,gym_chain_member,1,"10,000,000+",17095145,143725,4.48,33,in,,,,,,0,2017-05-02,2026-12-04,chain_or_club,false,true,false,false
+com.gympass,Wellhub (Gympass),Gympass,United States,gym_chain_member,1,"10,000,000+",16960454,196012,4.24,2,br,,,,,,0,2014-07-17,2026-12-08,access_aggregator,false,true,false,false
+com.weward,WeWard - Walk & Earn Rewards,WeWard,France,other_fitness,1,"10,000,000+",16874064,161384,4.136,10,gb,23,gb,,25,30,0,2022-09-22,2026-12-07,walking_steps,false,true,true,false
+fitnesscoach.workoutplanner.weightloss,Fitness Coach: Weight Loss,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"10,000,000+",16548174,312192,4.919,140,br,,,,,,1,2021-09-05,2026-11-19,home_generic,true,true,true,true
+com.stt.android,Sports Tracker: Run Bike Hike,Suunto,Finland,other_fitness,1,"10,000,000+",15730913,230661,3.471,,,86,br,,,,0,2011-06-30,2026-11-19,running,false,true,true,true
+dumbbellworkout.dumbbellapp.homeworkout,Dumbbell Workout at Home,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"10,000,000+",14628535,192960,4.852,,,,,,,,9,2020-06-02,2026-11-26,home_gym_generic,true,true,true,true
+com.eokoe.smartfitcoach,Smart Fit,Smart Fit Oficial,Brazil,gym_chain_member,1,"10,000,000+",14434638,516211,4.743,18,br,,,,,,0,2019-02-13,2026-12-08,chain_or_club,false,true,false,false
+com.fitzeee.menworkout,Home Workout App: No Equipment,Sharpster,United Kingdom,massmarket_home_workout,1,"10,000,000+",14217910,107813,4.838,,,,,,,,0,2019-03-05,2026-11-02,home_generic,true,true,true,true
+gymworkout.gym.gymlog.gymtrainer,Gym Workout Tracker: Gym Log,Leap Fitness Group,Hong Kong,massmarket_home_workout,1,"10,000,000+",14108617,237404,4.825,104,in,,,,,,19,2021-12-08,2026-11-20,gym_variant,true,true,true,true
+com.mapmywalk.android2,Map My Walk: Walking Tracker,"MapMyFitness, Inc.",United States,other_fitness,1,"10,000,000+",13504986,369615,4.76,,,152,us,,,152,0,2011-07-12,2026-12-03,walking_steps,false,true,true,true
+se.perigee.android.seven,Seven - 7 Minute Workout,Perigee AB,Sweden,massmarket_home_workout,1,"10,000,000+",12914232,121746,4.513,,,,,,,,1,2014-04-18,2026-12-04,home_generic,true,true,true,false
+com.home.workouts.professional,Home Workout - Daily Workout,TarrySoft,United States,massmarket_home_workout,1,"10,000,000+",12723566,74914,4.793,79,br,,,,,,0,2018-08-15,2026-10-30,home_generic,true,true,true,true
+fitness.home.workout.weight.loss,JustFit - Lazy Workout,ENERJOY PTE. LTD.,Singapore,massmarket_home_workout,1,"10,000,000+",12570956,134695,4.628,110,ca,63,us,,179,63,0,2022-10-25,2026-12-02,home_generic,true,true,true,false
+com.bodbot.trainer,BodBot AI Workout Planner,BodBot,United States,ai_planner,1,"10,000,000+",12547144,75615,4.528,129,in,33,in,,,,8,2016-11-16,2026-12-02,ai_planner,true,true,true,false
+cc.dreamspark.intervaltimer,Interval Timer,dreamspark,Taiwan,niche_discipline,1,"10,000,000+",12133278,271044,4.942,180,de,,,,,,1,2015-04-06,2026-11-06,timer,true,true,true,true
+com.pixsterstudio.exercise_app,Home Workout・Full Body Workout,Cards,Israel,massmarket_home_workout,1,"10,000,000+",11903603,72121,4.778,149,br,,,,,,0,2021-09-30,2026-10-13,home_generic,true,true,true,true
+com.workout.workout,Pro Gym Workout - AI Trainer,FitCraft Technologies,India,ai_planner,1,"10,000,000+",11773198,80204,4.683,,,,,,,,0,2014-12-31,2026-11-30,ai_planner,true,true,true,true
+com.asianmobile.gymworkout,Gym Workout Tracker & Fitness,BG.Studio,Vietnam,strength_tracker,1,"10,000,000+",11165817,65831,4.422,16,in,,,,127,,0,2024-09-16,2026-10-27,tracker,true,true,true,true
+com.watch.life,VeryFit,Smart Wearable Devices,China,wearable_platform_equipment,1,"10,000,000+",11036126,167970,4.411,12,ca,46,ca,,23,89,0,2020-09-17,2026-11-06,brand_platform,false,true,true,false
+homeworkoutapp.homeworkout.fitness.workout.loseweight,Home Workout App: Fitness,EZ Health,Hong Kong,massmarket_home_workout,1,"10,000,000+",10569799,147633,4.809,66,ca,153,us,,120,153,4,2024-01-24,2026-12-02,home_generic,true,true,true,true
+com.fiton.android,FitOn Workouts & Fitness Plans,FitOn,United States,programs_coaching,1,"10,000,000+",10499624,97129,4.413,171,ca,73,us,,172,73,0,2018-12-17,2026-11-13,classes_on_demand,true,true,true,false
+com.kaylaitsines.sweatwithkayla,Sweat: Fitness App For Women,Sweat,Australia,programs_coaching,1,"10,000,000+",10190078,39360,4.373,181,au,8,au,,,50,2,2016-04-28,2026-11-24,brand_or_influencer,true,true,true,false
+com.lealApps.pedro.gymWorkoutPlan,Gym WP - Workout Tracker & Log,Leal Apps LTDA,Brazil,strength_tracker,1,"10,000,000+",10160592,141756,4.532,62,br,12,br,,,,5,2016-11-11,2026-12-03,tracker,true,true,true,true
+je.fit,JEFIT-Gym Workout Tracker,Jefit Inc.,United States,strength_tracker,1,"5,000,000+",9889364,90383,4.503,,,54,us,,,54,12,2010-09-15,2026-12-05,tracker,true,true,true,false
+fitness.online.app,Fitness App: Gym Workout Plan,FITNESS ONLINE LLC,Uzbekistan,programs_coaching,1,"5,000,000+",9646425,83471,4.53,,,24,br,,,,14,2018-01-26,2026-11-16,plans_programs,true,true,true,false
+homeworkout.fitness.app,Workout Planner Gym Log・Fit AI,Social Tech.,Türkiye,ai_planner,1,"5,000,000+",9359438,487538,4.661,78,au,36,ca,,158,71,15,2023-01-13,2026-12-01,ai_planner,true,true,true,false
+com.hevy,Hevy - Gym Log Workout Tracker,Hevy Gym Workout Tracker,Spain,strength_tracker,1,"5,000,000+",9120035,300387,4.882,12,au,9,br,,46,20,36,2019-06-29,2026-12-09,tracker,true,true,true,false
+com.gotokeep.keep.intl,Keep Trainer - Workout Log,Calorie Technology HK Company Limited,China,programs_coaching,1,"5,000,000+",8563042,109832,4.606,,,,,,,,0,2017-11-30,2026-08-25,brand_or_influencer,true,true,true,false
+com.totalpassmobile,TotalPass: fitness e bem-estar,TotalPass - O benefício corporativo descomplicado.,Brazil,gym_chain_member,1,"5,000,000+",8240597,368046,4.73,4,br,,,,,,0,2021-06-16,2026-12-07,access_aggregator,false,true,false,false
+com.evgeniysharafan.tabatatimer,Tabata Timer: Interval Timer,Eugene Sharafan,Ukraine,niche_discipline,1,"5,000,000+",8177914,230488,4.897,,,,,,,,1,2016-05-20,2025-03-27,timer,true,true,true,true
+musclemonster.fitness.workout.home.gym.planner,Muscle Monster Workout Planner,TechPionners Team,Hong Kong,ai_planner,1,"5,000,000+",8083333,101675,4.534,71,in,3,in,,,129,10,2023-11-26,2026-12-01,ai_planner,true,true,true,false
+pilatesworkouts.loseweight.dailyyoga,PILATES Workouts at Home,Nexoft - Fitness Apps,Türkiye,other_fitness,1,"5,000,000+",7955165,189451,4.819,48,br,11,in,,,,0,2020-08-14,2026-12-08,yoga_pilates_stretch,false,true,true,true
+com.downdogapp,Yoga | Down Dog,Yoga Buddhi Co.,United States,other_fitness,1,"5,000,000+",7896336,378909,4.866,,,35,ca,,,83,0,2016-02-29,2026-12-08,yoga_pilates_stretch,false,true,true,false
+life.simple,Simple・AI Weight Loss & Health,Simple.Life Apps Inc,United States,nutrition_adjacent,1,"5,000,000+",7553285,148377,4.515,,,57,us,,,57,0,2019-12-04,2026-12-08,fasting,false,true,true,true
+fityfor.me.buttlegs,Buttocks & Legs Workout Home,TarrySoft,United States,massmarket_home_workout,1,"5,000,000+",7470160,130994,4.665,94,br,,,,,,0,2017-02-24,2025-12-29,home_generic,true,true,true,true
+com.cronometer.android.gold,Cronometer: Calorie Counter,Cronometer Software Inc.,Canada,nutrition_adjacent,1,"5,000,000+",6714264,60855,4.556,14,ca,14,ca,,27,15,0,2016-07-13,2026-12-05,calorie_macro,false,true,true,true
+com.basicfit.trainingApp,Basic-Fit,Basic-Fit,Netherlands,gym_chain_member,1,"5,000,000+",6620145,44107,4.364,43,de,,,,,,0,2025-10-06,2026-12-09,chain_or_club,false,true,false,false
+com.lyfta,Lyfta: Gym Log Workout Tracker,Lyfta Gym Workout Tracker,Norway,strength_tracker,1,"5,000,000+",5269331,65902,4.732,6,ca,15,au,,31,40,17,2022-05-30,2026-12-09,tracker,true,true,true,false
+com.fitbod.fitbod,Fitbod: Workout & Gym Planner,Fitbod,United States,ai_planner,1,"1,000,000+",4972518,32360,4.449,43,us,11,us,,43,11,16,2020-05-22,2026-12-09,ai_planner,true,true,true,false
+com.amomedia.madmuscles,MadMuscles: Workouts & Diet,AMO Apps,Cyprus,massmarket_home_workout,1,"1,000,000+",4913475,121171,4.4,,,105,us,,,105,0,2020-11-06,2026-11-24,gym_variant,true,true,true,false
+br.com.fitastic.appaluno,Next Fit,Next Fit,Brazil,coaching_platform_b2b,1,"1,000,000+",4901456,189827,4.65,11,br,,,,,,0,2019-06-12,2026-12-08,coach_or_gym_software,false,true,false,false
+io.strongapp.strong,Strong Workout Tracker Gym Log,Strong Fitness PTE. LTD.,Singapore,strength_tracker,1,"1,000,000+",4376401,42823,4.284,,,48,au,,,77,18,2017-04-09,2026-12-04,tracker,true,true,true,false
+com.technogym.tgapp,Technogym - fitness & workout,Technogym SpA,Italy,wearable_platform_equipment,1,"1,000,000+",4354264,30294,4.53,27,au,,,,,,2,2015-04-29,2026-11-30,brand_platform,false,true,true,false
+com.github.jamesgay.fitnotes,FitNotes - Gym Workout Log,James Gay,United Kingdom,strength_tracker,1,"1,000,000+",4225249,31738,4.812,185,ca,,,,,,12,2013-03-16,2025-10-24,tracker,true,true,false,false
+com.fitness22.workout,Gymverse: Gym Workout Planner,Fitness22,Israel,programs_coaching,1,"1,000,000+",3929957,48313,4.242,192,ca,144,us,,,144,17,2016-04-14,2026-11-29,plans_programs,true,true,true,true
+com.onepeloton.callisto,Peloton - Fitness & Workouts,"Peloton Interactive, Inc",United States,wearable_platform_equipment,1,"1,000,000+",3858652,15414,3.999,168,us,9,ca,,168,13,2,2018-12-20,2026-11-30,brand_platform,false,true,true,false
+com.puregym,Pure Fitness,Pure Gym Ltd,United Kingdom,gym_chain_member,1,"1,000,000+",3554367,57329,4.38,13,gb,,,,,,0,2013-04-08,2026-12-03,chain_or_club,false,true,false,false
+br.com.w12.evobeta,Fiti,W12 EVO,Brazil,coaching_platform_b2b,1,"1,000,000+",3497839,159397,4.58,38,br,,,,,,0,2019-03-30,2026-12-01,gym_software_member_app,false,true,false,false
+me.inakitajes.calisteniapp,Calisteniapp: Workout Programs,"Calisteniapp, S.L.",Spain,niche_discipline,1,"1,000,000+",3302941,40860,4.728,,,43,br,,,,1,2017-11-30,2026-12-03,calisthenics,true,true,true,false
+club.symmetry.application,Symmetry: AI Gym Workout Log,Symmetry Dev,United States,strength_tracker,1,"1,000,000+",3041668,405420,4.787,91,us,148,us,,91,148,2,2025-06-04,2026-12-08,tracker_with_ai,true,true,true,false
+com.pacto,Treino,PACTO SOLUÇÕES TECNOLÓGICAS LTDA,Brazil,coaching_platform_b2b,1,"1,000,000+",2990322,115209,4.66,53,br,,,,,,0,2015-04-24,2026-12-10,gym_software_member_app,false,true,false,true
+com.gymdone.gymworkouttrainer,Gym Workout & Personal Trainer,BALANCED,Armenia,programs_coaching,1,"1,000,000+",2966121,11221,4.565,,,,,,,,14,2018-04-27,2026-12-05,plans_programs,true,true,true,false
+com.sistemasca.scaaluno,SCA Aluno,ProSistemas Tecnologia em Software,Brazil,coaching_platform_b2b,1,"1,000,000+",2770464,14232,5,29,br,,,,,,0,2023-07-03,2026-11-12,gym_software_member_app,false,true,false,false
+br.com.tecnofit.mobileapp,Tecnofit,Tecnofit Tecnologia e Sistemas,Brazil,coaching_platform_b2b,1,"1,000,000+",2441482,117589,4.91,64,br,,,,,,0,2016-06-03,2026-12-09,coach_or_gym_software,false,true,false,false
+com.beachbody.bod,"BODi Fitness, Workouts, & Gym","Beachbody, LLC",United States,programs_coaching,1,"1,000,000+",2412260,27911,4.543,,,22,us,,,22,0,2017-07-06,2026-12-01,classes_on_demand,true,true,true,true
+com.stronglifts.app,Stronglifts 5x5 Workout Plan,StrongLifts,Hong Kong,strength_tracker,1,"1,000,000+",2381880,101433,4.174,,,90,us,,,90,2,2013-12-23,2026-10-16,tracker,true,true,true,false
+llc.sololeveling.Arise,Arise: Workout & Fitness RPG,Golden Gate Media,Spain,ai_planner,1,"1,000,000+",2286785,285673,4.569,76,ca,17,in,,99,51,0,2025-04-10,2026-09-25,ai_planner,true,true,true,false
+com.gymbros.app,Liftoff - Ranked Gym Workouts,Liftoff Labs Inc.,Canada,strength_tracker,1,"1,000,000+",2251252,107956,4.745,28,us,34,ca,,28,45,6,2023-04-19,2026-12-07,tracker,true,true,true,false
+com.centr.app,Centr: Personal Fitness App,Centr,United States,programs_coaching,1,"1,000,000+",2166961,17475,4.38,,,21,au,,,80,0,2019-12-15,2026-11-26,brand_or_influencer,true,true,true,false
+com.alphaprogression.alphaprogression,Alpha Progression Gym Tracker,Alpha Progression,Germany,strength_tracker,1,"1,000,000+",2095025,21600,4.796,63,de,24,de,,,78,5,2019-12-16,2026-11-12,tracker,true,true,true,false
+app.befit,Befit: Gym & Home Workout Plan,3APPS SOLUTIONS,Brazil,strength_tracker,1,"1,000,000+",1886314,12500,4.41,22,br,3,br,,,,1,2025-10-28,2026-12-10,tracker,true,true,true,false
+com.ideawork.icrunch,Crunch Fitness,Crunch Gym,United States,gym_chain_member,1,"1,000,000+",1821799,6736,4.562,32,us,,,,32,,0,2013-03-18,2026-11-06,chain_or_club,false,true,false,false
+homeworkout.launcher.forwomen.keepfit,Workout Launcher for Women,PT POLEWALI DIGITAL LAUNCHER,Indonesia,massmarket_home_workout,1,"1,000,000+",1743519,1479,3.788,8,br,,,,176,,0,2026-08-06,2026-11-27,home_generic,true,true,false,false
+io.noexcuse.android,MySports,MySports GmbH,Germany,coaching_platform_b2b,1,"1,000,000+",1593714,16636,4.704,21,de,,,,,,0,2019-07-20,2026-11-30,gym_software_member_app,false,true,false,false
+com.netpulse.mobile.thegymgroup,The Gym Group,The Gym Limited,United Kingdom,gym_chain_member,1,"1,000,000+",1577940,39507,4.337,28,gb,,,,,,0,2018-12-18,2026-12-08,chain_or_club,false,true,false,false
+com.liteup.getgains,Gravl: AI Personal Trainer,GAINS COACH PTY LTD,Australia,ai_planner,1,"1,000,000+",1521572,18788,4.867,36,au,12,us,,76,12,7,2023-08-15,2026-11-20,ai_planner,true,true,true,false
+com.innovatise.everyoneactive,Everyone Active,SPORTS AND LEISURE MANAGEMENT LTD,United Kingdom,gym_chain_member,1,"1,000,000+",1498139,10580,2.75,40,gb,,,,,,0,2021-06-24,2026-12-10,chain_or_club,false,true,true,false
+br.com.w12.panobianco,Panobianco Academia,W12 EVO,Brazil,gym_chain_member,1,"1,000,000+",1443026,59665,4.906,32,br,,,,,,0,2021-06-30,2026-12-03,white_label_club_app,false,true,false,false
+chairworkout.homeworkout.seniorsworkout.easy.loseweight,Chair Workout at Home,BLUEBASE,Philippines,massmarket_home_workout,1,"1,000,000+",1117294,1382,4.02,1,ca,,,,3,,0,2026-08-13,2026-12-08,home_generic,true,true,false,true
+ai.starvia.lazyworkout,Yolo Fitness: Lazy Workout,STARVIA COMPANY LIMITED,Vietnam,massmarket_home_workout,1,"500,000+",966879,8311,4.55,21,br,,,,,,0,2026-08-27,2026-11-04,home_generic,true,true,false,true
+de.myfitcoach.tim.mfc,MyFitCoach - Workout Planner,MyFitCoach,Germany,programs_coaching,1,"500,000+",936006,9318,4.571,,,44,de,,,184,1,2017-12-19,2026-11-27,plans_programs,true,true,true,false
+com.thebodycoach,The Body Coach: Workout Plans,The Body Coach,United Kingdom,programs_coaching,1,"500,000+",930299,8481,4.47,,,7,gb,,,,0,2021-12-08,2026-12-03,brand_or_influencer,true,true,true,false
+co.uk.davidlloyd.mobileapp,David Lloyd Clubs,David Lloyd Leisure,United Kingdom,gym_chain_member,1,"500,000+",888651,11945,3.771,42,gb,,,,,,0,2018-11-19,2026-11-13,chain_or_club,false,true,false,false
+com.treshna.memberportal,GymMaster Member Portal,GymMaster,New Zealand,coaching_platform_b2b,1,"500,000+",818580,1471,4.04,28,au,,,,131,,0,2018-09-03,2026-11-30,coach_or_gym_software,false,true,false,false
+sp.repcount,RepCount: Gym Workout Tracker,Siper Apps,Sweden,strength_tracker,1,"500,000+",591630,8618,4.84,,,,,,,,13,2019-09-30,2026-12-10,tracker,true,true,true,false
+com.hiit.home.workout.men.jian048lite,HIIT Workout for Men Lite,HIIT Workout Soft,China,massmarket_home_workout,1,"500,000+",581571,669,4.45,26,ca,,,,35,,0,2024-07-16,2026-05-14,home_generic,true,true,false,true
+com.hybridcalisthenics.app,Hybrid Calisthenics - Fitness,Hybrid Calisthenics,United States,niche_discipline,1,"100,000+",463231,8798,4.676,41,au,52,us,,79,52,1,2023-11-28,2026-12-10,calisthenics,true,true,true,true
+br.com.tecnofit.AppPersonal,Tecnofit para Personal Trainer,Tecnofit Tecnologia e Sistemas,Brazil,coaching_platform_b2b,1,"100,000+",424855,8842,4.5,121,br,31,br,,,,0,2019-03-27,2026-12-09,coach_or_gym_software,false,true,true,false
+com.codeapp.avaliacaofisica,Avaliação Física PRO,Code App Tecnologia,Brazil,coaching_platform_b2b,1,"100,000+",422158,2509,4.857,,,17,br,,,,0,2020-06-23,2026-12-04,coach_or_gym_software,false,true,true,false
+com.heroworkout.mamba.mcfit,McFIT App,RSG Group GmbH,Germany,gym_chain_member,1,"100,000+",355848,,,34,de,,,,,,0,,2026-11-11,chain_or_club,false,true,false,false
+com.nomergy.snapjourney.lift,Snap Fitness,Lift Brands,United States,gym_chain_member,1,"100,000+",350113,1166,3.79,50,au,,,,,,0,2021-10-13,2026-11-16,chain_or_club,false,true,false,false
+com.amapps.msga,DayClass,AM APPS LTD,Cyprus,massmarket_home_workout,1,"100,000+",346901,10950,4.902,10,br,,,,34,,0,2026-05-30,2026-12-10,home_generic,true,true,true,false
+gymtone.ai.android,Gymtone - Gym Workout Planner,T-SHAPED APPS LTD,Cyprus,programs_coaching,1,"100,000+",297053,49739,4.802,89,de,50,br,,,163,0,2026-07-20,2026-12-06,plans_programs,true,true,true,false
+com.risenewhero.mobile,Rise New Hero: RPG Fitness,Pista Link,Brazil,niche_discipline,1,"100,000+",230802,45703,4.553,46,br,13,br,,,,0,2026-03-27,2026-11-27,rep_counter_single_exercise,true,true,true,false
+com.mci.mciApp,MCI - Personal Training AI,MCI Solutions GmbH,Germany,ai_planner,1,"100,000+",192185,,,135,de,10,de,,,,0,2023-02-03,2026-12-02,ai_planner,true,true,true,false
+ai.rozfit.app,RozFit: Daily Home Workout,Goodlife Labs,India,massmarket_home_workout,1,"100,000+",183942,,,12,in,,,,,,0,,2026-12-09,home_generic,true,true,false,false
+app.roxfit.app,ROXFIT,ROXFIT,United Kingdom,niche_discipline,1,"100,000+",165122,1614,4.78,11,au,,,,,,0,2024-02-25,2026-12-07,crossfit_wod,true,true,true,false
+com.fitness.gym.homeworkout,Home Workout: Fitness App,TOMODEV JSC,Vietnam,massmarket_home_workout,1,"100,000+",163769,838,4.8,14,br,,,,,,0,2026-08-26,2026-12-04,home_generic,true,true,true,true
+com.carolinegirvan.mobile,CGX: Home of Strength Training,CGX,United Kingdom,programs_coaching,1,"100,000+",145601,1258,4.961,,,38,ca,,,88,0,2022-12-19,2026-12-10,plans_programs,true,true,true,false
+com.courtneyblack.courtneyblack,Courtney Black Fitness,Courtney Black App,United Kingdom,programs_coaching,1,"100,000+",120038,,,,,42,gb,,,,0,2020-03-17,2026-06-16,plans_programs,true,true,true,false
+home.workout.muscles.builder.gym.pro.plan,Muscle Builder,BLUEBASE,Philippines,massmarket_home_workout,1,"100,000+",108746,54,5,29,us,,,,29,,0,2026-08-20,2026-12-10,gym_variant,true,true,false,true
+com.mysports.branded.pfaustralia,Planet Fitness Australia,Planet Fitness Australia,Australia,gym_chain_member,1,"10,000+",27582,,,2,au,,,,,,0,2026-06-05,2026-11-30,chain_or_club,false,true,false,false
+com.abad.thenics,Thenics: Calisthenics Coach,Innothenics GmbH,Germany,niche_discipline,2,"5,000,000+",8182706,38550,4.683,,,,,,,,1,2016-08-01,2026-11-08,calisthenics,true,true,true,false
+digifit.virtuagym.client.android,Virtuagym: Fitness & Workouts,Virtuagym,Netherlands,coaching_platform_b2b,2,"5,000,000+",7780434,81305,4.555,,,,,,,,0,2010-03-17,2026-12-08,coach_or_gym_software,false,true,true,false
+omegacentauri.mobi.simplestopwatch,Giant Stopwatch,Omega Centauri Software,United States,niche_discipline,2,"5,000,000+",7586038,6082,4.02,73,in,,,,,,0,2019-09-03,2026-10-03,timer,true,true,false,false
+com.mindbodyonline.connect,Mindbody: Fitness & Wellness,MINDBODY Inc,United States,gym_chain_member,2,"5,000,000+",6712527,62133,4.856,73,ca,,,,125,,0,2013-10-04,2026-12-03,access_aggregator,false,true,false,false
+com.simplevision.workout.tabata,Tabata Timer for HIIT,Simple Vision,Taiwan,niche_discipline,2,"5,000,000+",5636217,90189,4.769,,,,,,,,0,2014-10-25,2026-02-14,timer,true,true,false,true
+com.taka.homeworkout,Home Workout - Fitness Coach,KFitness Studio,Vietnam,massmarket_home_workout,2,"5,000,000+",5351109,56628,4.46,,,,,,,,1,2018-03-02,2026-11-12,home_generic,true,true,true,true
+com.visionwizard.workout,Home Workout for Women: SheFit,Codeway Technologies,United Arab Emirates,massmarket_home_workout,2,"5,000,000+",5322226,27904,4.122,118,in,,,,,,0,2024-10-07,2026-10-29,home_generic,true,true,true,false
+com.vgfit.timerplus,Timer Plus - Workouts Timer,Interval Timer Plus,Cyprus,niche_discipline,2,"1,000,000+",4992530,63684,4.102,,,75,br,,,,0,2018-01-17,2026-11-18,timer,true,true,true,false
+com.india.fitpass,FITPASS - Fitness & Wellness,"FITPASS (Workout, Fitness, Weight Loss, Health)",India,gym_chain_member,2,"1,000,000+",4799154,36480,4.192,76,in,,,,,,0,2019-02-11,2026-12-09,access_aggregator,false,true,false,false
+com.shvagerfm.Pushups,100 Pushups: Push Up Workout,BeStronger,Ukraine,niche_discipline,2,"1,000,000+",4626975,73735,4.34,,,,,,,,1,2014-08-22,2026-11-28,rep_counter_single_exercise,true,true,true,true
+com.mapmyfitness.android2,Map My Fitness Workout Tracker,"MapMyFitness, Inc.",United States,other_fitness,2,"1,000,000+",4338177,66599,4.709,,,,,,,,3,2011-04-08,2026-12-03,running,false,true,true,true
+com.lafitness.lafitness,LA Fitness Mobile,"Fitness International, LLC",United States,gym_chain_member,2,"1,000,000+",4297675,13834,3.061,103,us,,,,103,,0,2010-06-02,2026-08-27,chain_or_club,false,true,false,false
+com.fitifyapps.bwcardio,HIIT & Cardio Workout,Fitify Apps,Czechia,massmarket_home_workout,2,"1,000,000+",4108573,42744,4.743,,,,,,,,1,2017-06-20,2026-08-25,home_generic,true,true,true,true
+app.weightfit.android,WeightFit: Weight Loss Tracker,Appovo,Germany,nutrition_adjacent,2,"1,000,000+",4008156,64683,4.683,,,,,,,,0,2018-06-19,2026-11-27,diet_program,false,true,true,true
+com.squats.fittr,"FITTR: Fitness, Diet & Workout",FITTR - Fitness & Personal Training,India,programs_coaching,2,"1,000,000+",3996228,21155,4.26,169,in,,,,,,0,2018-09-15,2026-12-07,human_coaching,true,true,false,false
+com.exercicioemcasa,Exercício em Casa,Exercício em Casa,Brazil,massmarket_home_workout,2,"1,000,000+",3725559,,,188,br,,,,,,0,,2026-11-12,home_generic,true,true,true,false
+net.female.fitness.women.workout,Female Fitness - Women Workout,Captain Show LLC,Belarus,massmarket_home_workout,2,"1,000,000+",3672149,21082,4.42,,,,,,,,0,2019-03-05,2026-08-27,home_generic,true,true,true,true
+com.sysops.thenx,Thenx: Calisthenics Training,Thenx,United States,niche_discipline,2,"1,000,000+",3594378,16743,4,,,,,,,,1,2017-01-06,2026-12-01,calisthenics,true,true,true,false
+com.jaga.ibraceletplus.aigoband,JYouPro - Fitness Tracker,Keeprapid Dev,China,wearable_platform_equipment,2,"1,000,000+",3406273,7688,3.392,,,,,,,,0,2018-09-05,2026-11-25,device_companion,false,true,false,false
+mint.woman.female.workout,Women Workout: Lose Belly Fat,Min Fitness,Vietnam,massmarket_home_workout,2,"1,000,000+",3293660,11425,4.69,,,,,,,,0,2024-01-29,2026-12-01,home_generic,true,true,true,true
+fitness.fitprosport,Fitness Trainer FitProSport,Lakhno Dmitrii,Russia,programs_coaching,2,"1,000,000+",3270808,36223,4.52,,,,,,,,0,2014-05-16,2024-12-04,plans_programs,true,true,true,false
+com.veevapps.absworkout,Abs Workout,Veev Apps,Russia,massmarket_home_workout,2,"1,000,000+",3170478,22276,4.528,,,,,,,,0,2017-08-20,2025-08-19,home_generic,true,true,false,true
+com.classpass.classpass,"ClassPass: Fitness, Spa, Salon","ClassPass, LLC",United States,gym_chain_member,2,"1,000,000+",3146191,22206,3.807,95,au,,,,147,,0,2015-11-17,2026-12-10,access_aggregator,false,true,false,false
+br.com.personalvirtual,Personal Virtual,Personal Virtual: Exercícios para Academia ou Casa,Brazil,programs_coaching,2,"1,000,000+",3055105,10142,4.455,172,br,,,,,,0,2016-04-20,2026-11-18,human_coaching,true,true,false,false
+com.btfit,BTFIT: Online Personal Trainer,BTFIT,Brazil,programs_coaching,2,"1,000,000+",2967473,13158,3.871,,,,,,,,0,2017-11-09,2026-08-26,classes_on_demand,true,true,true,true
+fitness.workouts.home.workoutspro,Home Workout - Fit in 28 Days,GeniusTools Labs,Israel,massmarket_home_workout,2,"1,000,000+",2740294,35614,4.713,,,,,,,,1,2017-05-27,2026-10-23,home_generic,true,true,true,false
+com.brucemax.boxintervals,Boxing Interval Timer,Brucemax,Poland,niche_discipline,2,"1,000,000+",2539530,26117,4.844,,,,,,,,0,2013-01-20,2026-11-22,timer,true,true,true,true
+net.smartwod.timer,SmartWOD Timer - WOD timer,SmartWOD fitness apps,Germany,niche_discipline,2,"1,000,000+",2499436,31695,4.818,,,,,,,,0,2017-06-21,2026-11-30,crossfit_wod,true,true,true,true
+com.axiommobile.tabatatraining,Tabata Training at Home,AxiomRun,Kazakhstan,niche_discipline,2,"1,000,000+",2446312,27854,4.76,,,,,,,,0,2016-10-30,2026-10-01,timer,true,true,true,true
+com.neurondigital.exercisetimer,Exercise Timer,NeuronDigital,Malta,niche_discipline,2,"1,000,000+",2437168,20035,4.448,,,,,,,,1,2013-07-17,2026-12-05,timer,true,true,true,true
+com.tv.lifebuddy,Dumbbell Home Workout,"LifeBuddy, Workout & Fitness",United States,massmarket_home_workout,2,"1,000,000+",2404918,29489,4.714,,,,,,,,1,2019-04-02,2026-11-25,home_gym_generic,true,true,true,true
+com.shvagerfm.Pullupspro,50 Pull-ups workout BeStronger,BeStronger,Ukraine,niche_discipline,2,"1,000,000+",2279816,31345,4.37,,,,,,,,1,2014-03-01,2026-11-17,rep_counter_single_exercise,true,true,true,true
+homeworkout.forwomenexercises.femalefitness,"Home Workouts for Women, UpFit",Nexoft - Fitness Apps,Türkiye,massmarket_home_workout,2,"1,000,000+",2251136,25265,4.82,,,,,,,,0,2020-06-22,2026-12-09,home_generic,true,true,true,true
+com.sistemasca.scafit,SCA Fit,ProSistemas Tecnologia em Software,Brazil,coaching_platform_b2b,2,"1,000,000+",2224048,7916,4.667,105,br,,,,,,0,2021-02-25,2026-01-14,gym_software_member_app,false,true,false,false
+com.imperon.android.gymapp,Workout Tracker & Gym Plan Log,GymRun Team,Germany,strength_tracker,2,"1,000,000+",2184341,17346,4.337,,,93,de,,,,1,2015-03-22,2026-12-10,tracker,true,true,true,false
+com.interval.timer.workout.tabata.hiit.free,Interval Timer & Tabata Timer,SimpleInnovation,United States,niche_discipline,2,"1,000,000+",2179065,30167,4.822,102,au,,,,,,1,2022-12-29,2026-11-23,timer,true,true,true,true
+net.workoutinc.seven_7minutesfitness_forwomen,Workout for Women: Fit & Sweat,7M Limited,Hong Kong,massmarket_home_workout,2,"1,000,000+",2167661,34553,4.782,,,,,,,,1,2017-07-25,2026-08-12,home_generic,true,true,true,true
+com.betterweightapp,"Weight Tracker, BMI Calculator",Habitics,Slovakia,nutrition_adjacent,2,"1,000,000+",2072647,10398,4.696,,,83,br,,,,0,2022-05-19,2026-12-09,weight_tracking,false,true,true,false
+adam.exercisedictionary,Gym Exercises & Workouts,AF X Creations,Australia,programs_coaching,2,"1,000,000+",2015316,23867,4.809,,,,,,,,3,2017-01-09,2026-11-22,exercise_library,true,true,false,true
+com.axiommobile.dumbbells,Dumbbell Workout at Home & Gym,AxiomRun,Kazakhstan,massmarket_home_workout,2,"1,000,000+",2013308,36463,4.732,,,,,,,,1,2019-04-01,2026-11-02,home_gym_generic,true,true,true,true
+com.hiit.home.workout.hiitworkoutformen,HIIT Workout for Men,HIIT Workout Soft,China,massmarket_home_workout,2,"1,000,000+",1969800,3424,3.904,,,,,,,,0,2021-01-18,2026-03-04,home_generic,true,true,false,true
+com.anthonyng.workoutapp,Gym Day: Workout Planner & Log,Daily Strength,Canada,strength_tracker,2,"1,000,000+",1935449,30219,4.769,,,,,,,,0,2017-06-22,2026-12-09,tracker,true,true,true,false
+nl.browney.nintydayschallenge,90 Day Challenge,Browney,Netherlands,massmarket_home_workout,2,"1,000,000+",1928419,10272,4.415,,,177,us,,,177,0,2023-09-30,2026-11-14,home_generic,true,true,true,false
+air.com.musclemotion.strength.mobile,Muscle & Motion: Strength,Muscle & Motion,Israel,programs_coaching,2,"1,000,000+",1860075,20042,4.674,,,,,,,,2,2017-11-17,2026-11-01,exercise_library,true,true,true,false
+com.myworkoutplan.myworkoutplan,My Workout Plan - Gym Tracker,MyWorkoutPlan LLC,United States,strength_tracker,2,"1,000,000+",1666168,13599,4.746,,,,,,,,0,2016-10-12,2026-12-10,tracker,true,true,true,true
+com.anytimefitness.userapp,AF App,"Anytime Fitness, LLC",United States,gym_chain_member,2,"1,000,000+",1641758,2933,3.048,57,ca,,,,107,,0,2022-11-22,2026-11-10,chain_or_club,false,true,false,false
+com.downdogapp.hiit,HIIT | Down Dog,Yoga Buddhi Co.,United States,massmarket_home_workout,2,"1,000,000+",1624173,71116,4.858,,,,,,,,1,2019-12-29,2026-12-08,home_generic,true,true,true,false
+com.shvagerfm.dumbbells,Home workouts with dumbbells,BeStronger,Ukraine,massmarket_home_workout,2,"1,000,000+",1572547,8870,4.37,,,,,,,,0,2017-03-09,2026-12-01,home_gym_generic,true,true,true,true
+io.a24go.android.dev,24GO by 24 Hour Fitness,Muuv Solutions LLC,United States,gym_chain_member,2,"1,000,000+",1524958,4019,3.868,161,us,,,,161,,0,2017-12-11,2026-12-01,chain_or_club,false,true,true,false
+com.mih.planfit,Planfit - Gym Workout Planner,Planfit,South Korea,ai_planner,2,"1,000,000+",1429723,27725,4.711,,,167,us,,,167,6,2022-12-19,2026-12-08,ai_planner,true,true,true,true
+com.madbarz.madbarzApp,Madbarz - Bodyweight Workouts,Madbarz,Hungary,niche_discipline,2,"1,000,000+",1392421,19542,4.73,,,,,,,,0,2015-03-20,2026-12-01,calisthenics,true,true,true,false
+com.trainerize.Trainerize,ABC Trainerize,Trainerize,United States,coaching_platform_b2b,2,"1,000,000+",1299738,13599,4.758,153,au,,,,,,3,2014-04-04,2026-12-07,coach_or_gym_software,false,true,false,false
+com.worldgymfitness.legworkoutslegexercise,Leg Workouts: Legs & Glutes,World Gym Fitness JS,Colombia,massmarket_home_workout,2,"1,000,000+",1284136,1517,4,,,,,,,,0,2020-03-02,2026-11-02,home_generic,true,true,true,true
+com.hiit.home.workout.hiithomeworkout,HIIT Home Workout,HIIT Workout Soft,China,massmarket_home_workout,2,"1,000,000+",1270221,2590,3.5,,,,,,,,0,2020-07-17,2026-03-04,home_generic,true,true,false,true
+com.machy1979ii.intervaltimer,Interval Timer: HIIT & Tabata,Martin Machata,Czechia,niche_discipline,2,"1,000,000+",1261044,9905,4.79,,,,,,,,1,2022-01-28,2026-10-21,timer,true,true,true,true
+com.sugarapple.workout,Workout At Home: No Equipment,Sugar Apple,Vietnam,massmarket_home_workout,2,"1,000,000+",1254295,2468,3.774,,,,,,,,0,2021-11-06,2026-11-10,home_generic,true,true,true,true
+com.slydroid.watch,Tabata Interval HIIT Timer,Slydroid Development,Germany,niche_discipline,2,"1,000,000+",1242517,19030,4.584,,,,,,,,1,2015-02-11,2026-10-28,timer,true,true,true,false
+com.zumba.consumerapp,Zumba - Dance Fitness Workout,"Zumba Fitness, LLC",United States,other_fitness,2,"1,000,000+",1212220,11706,4.639,,,99,us,,,99,0,2023-10-20,2026-11-17,dance,false,true,true,false
+com.runloop.seconds.free,Seconds Interval Timer,Runloop,United Kingdom,niche_discipline,2,"1,000,000+",1133547,11584,4.329,,,,,,,,0,2013-01-25,2026-09-03,timer,true,true,true,false
+abexercises.absworkout.sixpack.abs,Abs Workout: Six Pack Training,Gradient Health Apps,Serbia,massmarket_home_workout,2,"1,000,000+",1079083,2570,4.82,,,,,,,,1,2020-07-27,2025-08-05,home_generic,true,true,true,true
+com.adaptech.gymup,GymUp - workout notebook,Iron Lab,Russia,strength_tracker,2,"1,000,000+",1045277,12576,4.576,,,,,,,,0,2013-02-03,2026-12-10,tracker,true,true,true,false
+com.fitny.coach,Fitny: Stretching & Fitness,AI Workout Planner Apps Ltd,Cyprus,other_fitness,2,"1,000,000+",1043080,12271,4.673,,,,,,,,0,2024-07-30,2026-10-18,yoga_pilates_stretch,false,true,true,false
+com.lasta,Lasta: Your Wellness Coach,Lasta Inc.,United States,massmarket_home_workout,2,"1,000,000+",1039298,34064,4.62,56,au,,,,97,,0,2022-07-14,2026-12-09,home_generic,true,true,true,false
+com.work.gym.workout,Gym Workout & Diet Plan–30 Day,J.R. DREAMS,India,massmarket_home_workout,2,"1,000,000+",1021892,,,139,in,,,,,,0,2025-12-26,2026-07-11,home_gym_generic,true,true,false,true
+com.fitifyapps.kettlebell,Kettlebell,Fitify Apps,Czechia,niche_discipline,2,"500,000+",789260,20736,4.731,,,,,,,,1,2016-10-28,2026-08-25,kettlebell,true,true,true,true
+br.com.w12.selfapp,Selfit APP,W12 EVO,Brazil,gym_chain_member,2,"500,000+",774941,44456,4.741,61,br,,,,,,0,2022-06-28,2026-09-08,white_label_club_app,false,true,false,true
+net.workoutinc.military_calisthenics_women,Military Calisthenics Women,7M Limited,Hong Kong,niche_discipline,2,"500,000+",771488,10085,4.822,101,br,102,us,,,102,2,2026-01-12,2026-11-12,calisthenics,true,true,true,false
+com.bodybuilding.rise,Bodybuilding.com - Fitness App,Bodybuilding.com,United States,programs_coaching,2,"500,000+",771067,8425,1.214,,,126,us,,,126,1,2018-08-29,2026-12-07,plans_programs,true,true,true,false
+com.caliberfitness.app,Caliber Strength Training,Caliber Fitness,United States,programs_coaching,2,"500,000+",733943,4848,4.86,,,68,us,,,68,7,2020-07-24,2026-10-30,human_coaching,true,true,true,false
+dumbbellsworkouts.athome.dailyfitness,Dumbbell Workout in 30 days,Nexoft - Fitness Apps,Türkiye,massmarket_home_workout,2,"500,000+",731225,15536,4.82,,,,,,,,0,2020-10-16,2026-10-08,home_gym_generic,true,true,true,true
+com.bpmhealth.boostcamp,Boostcamp: Workout Programs,BPM Health Co.,United States,programs_coaching,2,"500,000+",725516,14017,4.756,138,au,134,us,,,134,1,2020-11-03,2026-12-09,program_library,true,true,true,false
+com.fortram.pratiqueemcasa,Pratique Fitness,Pratique Fitness,Brazil,gym_chain_member,2,"500,000+",714316,4126,3.556,141,br,,,,,,0,2020-04-27,2026-08-22,chain_or_club,false,true,false,false
+com.gymnamic.app,Gymnamic - Treinos de academia,Gymnamic,Brazil,programs_coaching,2,"500,000+",681686,3246,4.75,86,br,,,,,,0,2023-03-09,2026-11-23,plans_programs,true,true,true,false
+com.atlassmarttech.stronger,Stronger - Workout Gym Tracker,Atlas Smart Technologies,United Kingdom,strength_tracker,2,"500,000+",648577,11588,4.651,,,,,,,,1,2022-05-24,2026-04-20,tracker,true,true,true,false
+br.com.w12.skyfitapp,Skyfit,Skyfit Academias,Brazil,gym_chain_member,2,"500,000+",643478,30078,5,96,br,,,,,,0,2022-07-21,2026-09-04,chain_or_club,false,true,false,true
+com.urbansportsclub,Urban Sports Club,Urban Sports GmbH,Germany,gym_chain_member,2,"500,000+",632935,17197,4.26,84,de,,,,,,0,2015-07-07,2026-12-10,access_aggregator,false,true,false,false
+reverse.health.app,RH: Fitness for Women 40+,ReverseGroup,Latvia,massmarket_home_workout,2,"500,000+",631419,15811,4.382,,,,,,,,0,2023-09-07,2026-12-10,home_generic,true,true,true,false
+coach.zing.fitness,Zing AI: Home & Gym Workouts,Zing AI Coach: Home & Gym Workouts,United States,ai_planner,2,"500,000+",619694,8635,4.704,,,,,,,,2,2023-06-09,2026-11-11,ai_planner,true,true,true,false
+com.gymstreak.GymStreakAI,GymStreak: AI Personal Trainer,GymStreak Ltd,United Kingdom,ai_planner,2,"500,000+",594200,9568,4.285,,,,,,,,2,2022-03-15,2026-08-27,ai_planner,true,true,true,false
+com.bunnit.haja.android,BurnFit: Gym & Workout Tracker,Bunnit_official,South Korea,strength_tracker,2,"500,000+",591069,11164,4.65,,,,,,,,0,2020-08-24,2026-12-08,tracker,true,true,true,true
+com.vasafitness.members,VASA Fitness,VASA Fitness,United States,gym_chain_member,2,"500,000+",590539,4332,4.317,166,us,,,,166,,0,2019-11-20,2026-12-05,chain_or_club,false,true,false,false
+br.com.w12.bluefit,Bluefit,W12 EVO,Brazil,gym_chain_member,2,"500,000+",564200,19855,4.75,124,br,,,,,,0,2022-09-19,2026-10-02,white_label_club_app,false,true,false,true
+com.kg.app.sportdiary,Workout Tracker - GymKeeper,GDev,Russia,strength_tracker,2,"500,000+",552453,8816,4.7,,,,,,,,0,2018-04-18,2026-03-30,tracker,true,true,true,false
+de.fitx.mobile,FitX App,FitX | FOR ALL OF US,Germany,gym_chain_member,2,"500,000+",526825,1795,4,68,de,,,,,,0,2022-11-23,2026-11-30,chain_or_club,false,true,false,false
+io.playbookapp.android,"Playbook: Workout, Fitness App",Playbook Technologies Inc,United States,programs_coaching,2,"500,000+",519290,12193,4.832,,,,,,,,1,2019-02-19,2026-12-10,plans_programs,true,true,true,true
+com.fitness.homeworkout.fullbodyworkout.gymworkout,Full Body Workout at Home,Navigation Apps Studio,Pakistan,massmarket_home_workout,2,"500,000+",500815,1013,4.259,163,in,,,,,,0,2024-04-02,2026-12-01,home_generic,true,true,true,true
+org.ymca360.omni,YMCA360,YMCA360,United States,gym_chain_member,2,"100,000+",498702,470,3.32,100,us,,,,100,,0,2021-06-22,2026-12-04,chain_or_club,false,true,false,false
+com.axiommobile.bodybuilding,Dumbbell & Barbell Workouts,AxiomRun,Kazakhstan,massmarket_home_workout,2,"100,000+",472883,5588,4.72,,,,,,,,2,2019-09-16,2026-09-21,gym_variant,true,true,true,true
+pro.godok.gymwork,Gymwork: Workout Tracker Log,짐워크,South Korea,strength_tracker,2,"100,000+",466302,10652,4.718,,,,,,,,0,2022-02-26,2026-12-01,tracker,true,true,true,false
+br.com.w12.academiagavioes,Academia Gaviões,W12 EVO,Brazil,gym_chain_member,2,"100,000+",464100,18804,4.667,113,br,,,,,,0,2019-11-01,2026-11-06,white_label_club_app,false,true,false,true
+clubwise.com.fitsense,FitSense,ClubWise Software Limited,United Kingdom,gym_chain_member,2,"100,000+",458561,,,154,gb,,,,,,0,2017-02-01,2026-11-17,white_label_club_app,false,true,true,true
+nz.co.madfit,"MadFit: Workout At Home, Gym",Madfit App,Canada,programs_coaching,2,"100,000+",455563,1244,3.08,,,193,us,,,193,0,2021-07-30,2026-10-16,brand_or_influencer,true,true,true,false
+ca.awesome.travis.crossrope.crossrope,Jump Rope Training | Crossrope,Crossrope LLC,United States,niche_discipline,2,"100,000+",453837,7646,4.748,,,159,us,,,159,0,2016-06-18,2026-11-17,rep_counter_single_exercise,true,true,true,false
+com.styrkelabbet.Styrkelabbet,StrengthLog – Workout Tracker,Styrkelabbet AB,Sweden,strength_tracker,2,"100,000+",449616,12066,4.645,,,,,,,,6,2018-10-23,2026-12-08,tracker,true,true,true,false
+de.hansefit.mobileapp,Hansefit,Epassi Deutschland GMBH,Germany,gym_chain_member,2,"100,000+",405370,14412,4.286,72,de,,,,,,0,2022-09-13,2026-12-07,access_aggregator,false,true,false,false
+com.trei.no,Trei.no,Actuar.group,Brazil,coaching_platform_b2b,2,"100,000+",393816,14596,5,127,br,,,,,,0,2024-12-15,2026-12-04,coach_or_gym_software,false,true,false,false
+com.axiommobile.barbell,Barbell Workout at Home & Gym,AxiomRun,Kazakhstan,massmarket_home_workout,2,"100,000+",390228,5228,4.82,,,,,,,,2,2019-05-16,2026-08-25,home_gym_generic,true,true,true,true
+com.mdev.intervaltimer,"Interval Timer: Workout, HIIT",MDev Mobile Apps,Germany,niche_discipline,2,"100,000+",389954,3935,4.72,,,,,,,,2,2020-11-10,2026-09-03,timer,true,true,true,false
+com.everfit,Everfit,Everfit Technologies Inc.,United States,coaching_platform_b2b,2,"100,000+",357635,1431,3.78,104,au,,,,,,0,2019-08-11,2026-12-07,coach_or_gym_software,false,true,false,false
+com.joshua.hasfit,HASfit: Home Workout Programs,HASfit,United States,massmarket_home_workout,2,"100,000+",355509,6494,4.942,,,114,gb,,,162,0,2014-03-15,2026-11-12,home_generic,true,true,true,true
+com.applotictech.flexaura,Flex Aura - AI Fitness App,APPLOTIC TECHNOLOGIES PRIVATE LIMITED,India,ai_planner,2,"100,000+",301522,,,,,68,in,,,,0,2025-09-30,2026-11-10,ai_planner,true,true,true,false
+com.personalgo.rnapp,PersonalGO Fitness & Trainer,PersonalGO,Brazil,coaching_platform_b2b,2,"100,000+",289434,,,85,br,68,br,,,,0,2024-08-21,2026-12-09,coach_client_platform,false,true,true,true
+one.mygym.app,Workout tracker GAINSFIRE,GAINSFIRE,Germany,strength_tracker,2,"100,000+",288606,,,,,104,de,,,,0,2021-08-10,2026-06-07,tracker,true,true,true,true
+com.thegymfiction.app,Gym Faction: Fitness Diet App,bajarangisoft,India,programs_coaching,2,"100,000+",247978,500,4.5,122,in,,,,,,0,2024-06-29,2026-11-28,plans_programs,true,true,false,true
+com.kompanion.workout.android,EasyFit - Lazy Workout at Home,Catch Applications,Türkiye,massmarket_home_workout,2,"100,000+",244220,2598,4,,,64,in,,,,0,2024-05-08,2026-09-01,home_generic,true,true,true,false
+com.maxworkoutcoach.workouttrainer.workouttrainer,Personal Training Coach,MaxTrainingTech,Pakistan,programs_coaching,2,"100,000+",242421,1457,4.5,,,,,,,,2,2016-12-22,2025-10-11,plans_programs,true,true,true,false
+com.mfa.main.app,Mixed Fitness Arts,Mixed Fitness Arts Ltd,Cyprus,other_fitness,2,"100,000+",241618,311,3.875,154,in,,,,,,0,2025-09-29,2026-10-13,yoga_pilates_stretch,false,true,false,false
+com.innovatise.placesleisureman,Places Leisure,Places Leisure,United Kingdom,gym_chain_member,2,"100,000+",240616,,,146,gb,,,,,,0,2023-11-28,2026-09-15,chain_or_club,false,true,false,false
+com.nuffieldhealth.mybooking,Nuffield Health,NuffieldHealth,United Kingdom,gym_chain_member,2,"100,000+",233807,,,165,gb,,,,,,0,,2026-04-24,chain_or_club,false,true,false,false
+com.henhub.wod,Workout & WOD Generator,Tauro Software,Spain,niche_discipline,2,"100,000+",222998,2386,4.75,,,,,,,,2,2014-03-17,2026-12-10,crossfit_wod,true,true,true,false
+com.taka.fitness,Gym Workout - Build Muscle,KFitness Studio,Vietnam,programs_coaching,2,"100,000+",198755,2186,4.632,,,,,,,,0,2020-03-13,2026-08-19,plans_programs,true,true,true,true
+app.pumped.workout.log.tracker.strong.gym.exercise,Pumped Workout Tracker Gym Log,Tip Tap Apps,Latvia,strength_tracker,2,"100,000+",197494,10841,4.62,,,,,,,,0,2024-12-22,2026-07-28,tracker,true,true,true,false
+com.myhexfit.app,Hexfit Go,Hexfit Solutions Inc.,Canada,coaching_platform_b2b,2,"100,000+",185272,5250,4.859,166,ca,,,,,,0,2016-07-06,2026-11-20,coach_client_platform,false,true,false,false
+live.bodygram.android,Bodygram,bodygram,Sweden,programs_coaching,2,"100,000+",182483,888,4.262,192,de,,,,,,0,2020-11-05,2026-10-27,plans_programs,true,true,false,false
+com.fitgo.workout.fitness,FitGo: Home Workout & Fitness,Origin Pix Grav Tech,Hong Kong,massmarket_home_workout,2,"100,000+",178466,466,4.341,65,br,,,,94,,0,2026-09-18,2026-12-10,home_generic,true,true,true,true
+tall.maximize.height,Height Increase Workout,Sky Craft Technology,United Arab Emirates,massmarket_home_workout,2,"100,000+",178006,,,120,in,,,,,,0,2026-09-14,2026-12-08,home_generic,true,true,true,true
+digifit.android.virtuagym.pro.everlast,Everlast Gyms,Virtuagym Professional,Netherlands,gym_chain_member,2,"100,000+",174029,,,176,gb,,,,,,0,2023-06-01,2026-10-09,white_label_club_app,false,true,false,false
+com.vivaleisure.clublime_member,Club Lime - 24/7 Gym Access,Viva Leisure Operations Pty Ltd,Australia,gym_chain_member,2,"100,000+",166174,1471,3.571,76,au,,,,,,0,2019-08-04,2026-12-01,chain_or_club,false,true,true,false
+com.omgbross.homeworkout,Home Workout: Lazy Fitness,OMG! Bros,Vietnam,massmarket_home_workout,2,"100,000+",150830,1009,4.684,57,br,,,,,,0,2026-10-10,2026-12-08,home_generic,true,true,false,true
+com.cc.alive,Alive by Whitney Simmons,Alive by Whitney Simmons,United States,programs_coaching,2,"100,000+",147582,959,3.45,,,114,us,,,114,0,2020-07-22,2026-12-08,brand_or_influencer,true,true,true,false
+com.milamovement.app,Mila: Home Workout & Fitness,Mila App AS,Norway,massmarket_home_workout,2,"100,000+",146314,3614,4.87,,,89,de,,,,0,2024-03-08,2026-12-07,home_generic,true,true,true,false
+com.netpulse.mobile.cleverfiteu,clever fit,EGYM,Germany,gym_chain_member,2,"100,000+",136192,,,115,de,,,,,,0,2021-04-27,2026-09-09,white_label_club_app,false,true,false,false
+com.the.pump,Pump Club: Fitness + Nutrition,The Pump,United States,programs_coaching,2,"100,000+",135713,2482,4.911,,,91,us,,,91,0,2022-10-16,2026-12-09,brand_or_influencer,true,true,true,false
+com.fliipmobileapp,FLiiP,FLiiP Inc.,Canada,coaching_platform_b2b,2,"100,000+",134336,,,120,ca,,,,,,0,2019-05-18,2026-11-26,gym_software_member_app,false,true,false,false
+com.sbs.train,MacroFactor Workouts - Tracker,Stronger By Science Technologies LLC,United States,strength_tracker,2,"100,000+",133511,3763,4.751,,,66,us,,,66,0,2026-01-11,2026-12-08,tracker_with_ai,true,true,true,false
+com.sportable.sportable_white_label_app.allinclusive,Ai Fitness,all inclusive Fitness,Germany,gym_chain_member,2,"100,000+",133235,,,65,de,,,,,,0,,2026-12-01,chain_or_club,false,true,false,false
+com.homeworkout.noequipment.fitness,Home Workout: Exercise at Home,LOWBYTE STUDIO (SMC-PRIVATE) LIMITED,Pakistan,massmarket_home_workout,2,"100,000+",125259,265,3.4,193,br,,,,,,0,2026-06-18,2026-10-14,home_generic,true,true,true,true
+uni.cbum,STNDRD Workout & Fitness Plans,"Set The Standard, LLC",United States,programs_coaching,2,"100,000+",119123,1216,4.48,,,117,us,,,117,0,2021-11-22,2026-12-04,brand_or_influencer,true,true,true,false
+com.betterlifewithapps.womenworkouts,Women Workouts: Butt & Belly,Blwapps,Türkiye,massmarket_home_workout,2,"100,000+",118600,1001,4.343,,,,,,,,2,2021-12-20,2026-12-08,home_generic,true,true,true,false
+com.fnp.fithero,FitHero - Gym Workout Tracker,"FitHero, LLC",United States,strength_tracker,2,"100,000+",115894,1053,4.643,,,,,,,,3,2019-06-19,2026-12-09,tracker,true,true,true,false
+com.liftosaur.www.twa,Liftosaur: Scriptable Workouts,Liftosaur,United States,strength_tracker,2,"100,000+",109611,1242,4.92,,,,,,,,5,2020-11-27,2026-11-16,tracker,true,true,true,false
+com.jtsstrength.juggernautai,JuggernautAI,Juggernaut Apps,United States,ai_planner,2,"100,000+",103635,2619,4.541,,,141,us,,,141,0,2020-12-19,2026-11-10,ai_planner,true,true,true,false
+app.weglow.v1,WeGLOW: Home Workout for Women,WEGLOW APP LTD,United Kingdom,massmarket_home_workout,2,"100,000+",103268,1132,4.75,,,,,,,,2,2021-01-11,2026-11-30,home_generic,true,true,true,false
+com.koalasoft.gymnasium,Gym Log & Tracker - Strive,Artur Fijał KOALASOFT,Poland,strength_tracker,2,"100,000+",102779,3687,4.822,,,,,,,,5,2023-06-06,2026-11-04,tracker,true,true,true,false
+com.fitnessai.android,FitnessAI: Gym Workout Planner,appexgroup,United States,ai_planner,2,"50,000+",98836,1377,4.49,,,,,,,,3,2024-11-19,2026-11-26,ai_planner,true,true,true,false
+com.technogym.mywellness.fernwood,Fernwood Fitness,Fernwood Fitness Pty Ltd,Australia,gym_chain_member,2,"50,000+",86711,,,193,au,,,,,,0,2019-08-05,2026-09-15,chain_or_club,false,true,false,false
+com.appetiser.bbr.bodiesbyrachel,Move With Us,Move With Us,Australia,programs_coaching,2,"50,000+",85637,2472,4.58,,,51,au,,,,0,2020-08-31,2026-12-08,plans_programs,true,true,true,false
+com.sarasoft.es.fivebyfive,5x5 Workout Logger,SaraSoft,Netherlands,strength_tracker,2,"50,000+",73253,1064,4.713,,,,,,,,2,2015-07-20,2026-12-05,tracker,true,true,true,false
+com.mysports.branded.fitomat,FITOMAT,fitbox GmbH,Germany,gym_chain_member,2,"50,000+",72731,,,105,de,,,,,,0,2025-04-14,2026-11-30,chain_or_club,false,true,false,false
+com.vivaleisure.plus_fitness_member_id,Plus Fitness Member,Viva Leisure Operations Pty Ltd,Australia,gym_chain_member,2,"50,000+",69447,,,69,au,,,,,,0,2023-07-09,2026-11-17,chain_or_club,false,true,false,false
+com.trainerfu.android,Trainerfu—For Personal Trainer,Trainerfu LLC,United States,coaching_platform_b2b,2,"50,000+",58635,695,4.74,,,,,,,,2,2014-04-05,2025-10-26,coach_or_gym_software,false,true,true,false
+com.buffdudes.android,BUFF | Gym Workout Tracker,B.U.F.F. Dudes,United States,strength_tracker,2,"50,000+",57740,414,4.7,,,178,us,,,178,0,2024-12-04,2026-11-26,tracker,true,true,true,false
+com.gymscape.app,GymScape: Fitness RPG Workout,Bogey Games LLC,United States,niche_discipline,2,"50,000+",56847,1612,4.742,168,au,,,,,,0,2026-03-26,2026-12-04,rep_counter_single_exercise,true,true,true,false
+se.virtualtrainer.kettlebell,Stark Kettlebell,Postra AB,Sweden,niche_discipline,2,"50,000+",56635,872,4.094,,,,,8,,,1,2013-06-11,2026-12-05,kettlebell,true,false,false,false
+com.fitnotesapp.fitnotessupporter,FitNotes Supporter,James Gay,United Kingdom,strength_tracker,2,"50,000+",55441,1546,4.802,,,,,4,,,0,2016-11-21,2025-10-28,tracker,true,false,false,false
+app.thenicslab.caliquest,CaliQuest: Calisthenics Quest,THENXLAB LLC,United States,niche_discipline,2,"50,000+",53917,675,4.676,156,us,85,us,,156,85,1,2026-01-15,2026-12-05,calisthenics,true,true,true,false
+com.rp.hypertrophy,RP Hypertrophy,"RP Strength, LLC",United States,programs_coaching,2,"10,000+",44921,194,4.287,,,160,us,,,160,1,2025-12-21,2026-11-18,plans_programs,true,true,true,false
+digifit.android.virtuagym.pro.buzzgymsuperclub,Buzz Gym,Virtuagym Professional,Netherlands,gym_chain_member,2,"10,000+",44591,,,167,gb,,,,,,0,2018-12-11,2026-10-09,white_label_club_app,false,true,false,false
+fit.staytrue.android.app,PuroFit,PuroFit,Hong Kong,strength_tracker,2,"10,000+",39222,,,174,br,,,,,,0,2024-11-27,2026-10-30,tracker,true,true,true,false
+com.yurikoshiishi.workoutwise,Gym Workout Tracker & Log,Yuri Koshiishi,Japan,strength_tracker,2,"10,000+",33059,370,4.706,,,,,,,,4,2024-01-13,2026-12-10,tracker,true,true,true,false
+com.amnadigital.kampp,Kampp: Workout Tracker,Kampp,Brazil,strength_tracker,2,"10,000+",31608,,,103,br,,,,,,0,2026-07-02,2026-10-24,tracker,true,true,false,false
+app.resilient.diet.fitness,Resilient: strength workouts,"activerse.app: Fitness, Nutrition, Home Workouts",Poland,programs_coaching,2,"10,000+",31409,208,4.39,,,168,us,,,168,0,2024-11-22,2026-11-25,plans_programs,true,true,true,false
+com.sweatmates.app,Sweatmates: Couples Fitness,KnightCollar Inc.,United States,strength_tracker,2,"10,000+",29446,1775,4.792,,,146,us,,,146,0,2026-01-08,2026-12-08,tracker,true,true,true,false
+com.kieser.KieserKonnect,Kieser Konnect,Kieser Training,Australia,gym_chain_member,2,"10,000+",28594,,,128,au,,,,,,0,2019-07-14,2026-12-04,chain_or_club,false,true,false,false
+com.pakama,PAKAMA athletics,PAKAMA athletics,Germany,programs_coaching,2,"10,000+",20243,,,,,80,de,,,,0,2021-12-27,2026-02-16,plans_programs,true,true,true,false
+com.gymworkout.workouttracker.gymlogapp,GymWorkout - Gym Log Tracker,TOMODEV JSC,Vietnam,strength_tracker,2,"10,000+",19032,,,108,in,,,,,,0,2026-09-18,2026-12-09,tracker,true,true,true,true
+com.perfectgym.perfectgymgo2.planetfitnessaustralia,Planet Fitness AU,PERFECT GYM SOLUTIONS SP. Z O. O.,Poland,gym_chain_member,2,"10,000+",18744,,,186,au,,,,,,0,,2026-12-02,white_label_club_app,false,true,false,false
+com.fitnesslogbook.app,Fitness Logbook - Workout Log,Fitness Logbook OÜ,Estonia,strength_tracker,2,"10,000+",16695,202,4.481,,,,,,,,2,2022-04-02,2026-12-06,tracker,true,true,true,false
+com.FitCraftStudios.FitCraft,AI Fitness Coach: FitCraft,FitCraft Studios Inc,United States,ai_planner,2,"10,000+",15601,47,4.074,,,,,,,,3,2024-12-11,2026-12-04,ai_planner,true,true,true,false
+de.gymmittim.trainingstracker,fin fitnesstracker,Gymmittim,Germany,strength_tracker,2,"10,000+",14679,,,96,de,54,de,,,,0,2026-09-23,2026-12-07,tracker,true,true,true,true
+com.omgbross.workout.challenge,28 Days Workout Challenge,OMG! Bros,Vietnam,massmarket_home_workout,2,"5,000+",9672,,,132,br,,,,,,0,2026-11-18,2026-11-18,home_generic,true,true,false,true
+dev.just_interval,Interval Workout Timer - HIIT,Kynest Studio,South Korea,niche_discipline,2,"5,000+",8953,,,,,,,,,,0,2024-09-04,2026-08-10,timer,true,true,true,false
+com.kotlan.powerlog,Power Log - Workout Tracker,Kotlan Apps,Russia,strength_tracker,2,"5,000+",7369,,,,,,,,,,2,2025-07-26,2026-11-09,tracker,true,true,false,false
+com.modeaiconsulting.anytimefitness.prod,6 Strong,Mode AI,Australia,gym_chain_member,2,"1,000+",4285,,,55,au,,,,,,0,,2026-11-19,chain_or_club,false,true,false,false
+br.com.ultraacademia.app,Ultra Academia,ControlGym - Gestão Inteligente,Brazil,gym_chain_member,2,"1,000+",3967,,,128,br,,,,,,0,,2026-12-04,chain_or_club,false,true,false,false
+fit.hardn,Hardn - Acompanhe seu Treino,Hardn Gym App,Brazil,strength_tracker,2,"1,000+",3221,,,185,br,,,,,,0,,2026-12-11,tracker,true,true,true,false
+com.krsmanovic.vigor,Weightlifting Tracker – Vigor,Dev-Krsmanovic,Serbia,strength_tracker,2,"1,000+",1775,,,,,,,,,,3,2026-05-01,2026-12-10,tracker,true,true,true,false
+com.daxko.club.automation.healthtrax,Healthtrax Fitness,"Healthtrax, Inc.",United States,gym_chain_member,2,500+,960,,,111,us,,,,111,,0,2026-11-24,2026-11-24,white_label_club_app,false,true,false,false
+com.r1.personaltrainer.app,Personal Trainer - Gym Log,mobile-squad,Australia,strength_tracker,2,500+,809,,,,,,,,,,2,2026-04-13,2026-12-08,tracker,true,true,true,false
+com.augustsoftwares.liftplan,1RM Calculator & 5x5 Workout,August Softwares,India,niche_discipline,2,5+,8,,,,,,,,,,2,2026-11-13,2026-12-08,powerlifting_calculators,true,true,true,false
+absworkout.abexercises.formenbelly,Six Pack Abs in 30 days,Nexoft - Fitness Apps,Türkiye,massmarket_home_workout,3,"500,000+",958673,9384,4.61,,,,,,,,1,2020-04-24,2026-10-09,home_generic,true,true,true,false
+app.growwithjo.diet.fitness,Radiance: Home Fitness Workout,"activerse.app: Fitness, Nutrition, Home Workouts",Poland,programs_coaching,3,"500,000+",942459,5269,3.942,,,,,,,,0,2021-01-12,2026-11-27,brand_or_influencer,true,true,true,false
+com.starmax.runmefit,"Runmefit – Walk, Sleep, Health",Runmefit,China,wearable_platform_equipment,3,"500,000+",940834,5186,4.141,,,,,,,,0,2021-10-18,2026-12-03,device_companion,false,true,true,false
+com.tabata2.machy1979ii.tabata2,Tabata Timer: HIIT Workout,Martin Machata,Czechia,niche_discipline,3,"500,000+",908032,3698,4.712,,,,,,,,1,2017-06-10,2026-10-19,timer,true,true,true,true
+com.gmail.makasewicz.maciej,Simple Weight Tracker,SpectraCode,Poland,nutrition_adjacent,3,"500,000+",892791,9417,4.647,,,,,,,,1,2014-09-29,2026-12-06,weight_tracking,false,true,true,false
+com.muzudre.Workout,Street Workout App,Activefitapps,Germany,niche_discipline,3,"500,000+",818245,8820,4.81,,,,,,,,0,2017-10-02,2025-08-16,calisthenics,true,true,true,false
+net.kurdsofts.fitnesskar,Fitnesskar: Workout Planner,Twin Brothers Payam & Peyman,Germany,strength_tracker,3,"500,000+",677424,7342,4.41,,,,,,,,0,2018-03-05,2026-10-27,tracker,true,true,true,false
+weightgainapp.weightgainappforwomen.womengainweight,Weight Gain App for Women,PulseApps LLC,Bangladesh,massmarket_home_workout,3,"500,000+",636703,9074,4.44,,,,,,,,0,2022-10-13,2026-07-14,home_generic,true,true,true,true
+fitnesstraining.workout.stopwatch.hiit.intervaltimer,Interval Timer - HIIT & Tabata,LenGo Apps,Germany,niche_discipline,3,"500,000+",633350,4363,4.58,,,,,,,,0,2019-09-15,2026-02-17,timer,true,true,true,true
+com.calistree.calistree,Calistree: home & gym workouts,Calistree,United States,niche_discipline,3,"500,000+",606494,4030,4.66,,,,,,,,0,2021-05-04,2026-12-07,calisthenics,true,true,true,false
+com.crossfit.games.android,CrossFit,"CrossFit, LLC",United States,niche_discipline,3,"500,000+",552402,8761,4.226,,,,,,,,1,2018-01-30,2026-12-08,crossfit_wod,true,true,false,false
+com.voltathletics.NativeApplication,Volt: Strength Training Plans,Volt Athletics,United States,coaching_platform_b2b,3,"500,000+",548977,2434,4.241,,,,,,,,0,2018-12-17,2026-11-25,team_training_platform,false,true,true,false
+net.smartwod.workouts,SmartWOD Workout Generator,SmartWOD fitness apps,Germany,niche_discipline,3,"500,000+",527112,3241,4.56,,,,,,,,1,2018-06-13,2026-12-03,crossfit_wod,true,true,true,true
+com.TrainHeroic.TrainHeroic,TrainHeroic: Workout Tracker,TrainHeroic LLC,United States,coaching_platform_b2b,3,"500,000+",513156,1594,3.16,,,,,,,,0,2016-04-06,2026-12-04,coach_or_gym_software,false,true,true,false
+abs.a_15mins.challenge.workout.homeworkout.training.a_6pack.sixpack.sixpackabs,15Health: Six Pack Abs Workout,Fitness & Health at home,India,massmarket_home_workout,3,"500,000+",507584,2624,4.79,,,,,,,,1,2022-03-08,2026-11-13,home_generic,true,true,true,false
+com.DBomb.OneRepMax,1 Rep Max Calculator and Log,Code Gardener LLC,United States,niche_discipline,3,"500,000+",507501,6127,4.806,,,,,,,,1,2011-03-18,2026-06-29,powerlifting_calculators,true,true,true,true
+co.truecoach.client,TrueCoach,TrueCoach by Xplor,United States,coaching_platform_b2b,3,"100,000+",463889,7025,4.793,,,,,,,,0,2024-01-23,2026-12-04,coach_or_gym_software,false,true,false,false
+com.texode.facefitness,Face Yoga Workout for Women,Texode Technologies LLC,Belarus,other_fitness,3,"100,000+",450075,2456,4.088,,,,,,,,0,2020-04-21,2026-10-27,yoga_pilates_stretch,false,true,true,false
+com.rarus.gyms,Fitness: Workout for Gym|Home,1C-RARUS TAS,Uzbekistan,programs_coaching,3,"100,000+",436205,5194,4.375,,,,,,,,0,2015-10-30,2025-11-20,plans_programs,true,true,true,false
+com.apmobilesoftware.Gymlify,Gymlify - fitness app for gym,APMobileSoftware,Poland,programs_coaching,3,"100,000+",414755,3213,4.414,,,,,,,,0,2020-02-29,2026-12-08,plans_programs,true,true,true,true
+workout.progression.lite,Progression - Gym Workout Log,Zoltan Demant,Sweden,strength_tracker,3,"100,000+",407618,4080,4.73,,,,,,,,0,2013-04-22,2026-06-16,tracker,true,true,true,false
+com.apprebel.audiolifts,Workout Timer: Intervals & TUT,"AppRebel, Inc.",United States,niche_discipline,3,"100,000+",357847,1527,2.723,,,,,,,,0,2019-08-12,2026-12-01,timer,true,true,true,true
+com.synergy.flattummy,Flat Tummy App for Women,Synergy CHC Corp,United States,nutrition_adjacent,3,"100,000+",354413,804,4.81,,,,,,,,0,2019-10-19,2023-04-19,diet_program,false,true,true,false
+com.yanshitian.intervaltimerandcounter,Interval Timer X Workout Timer,JStudio.TOP,China,niche_discipline,3,"100,000+",352370,3496,4.67,,,,,,,,0,2018-12-30,2026-07-03,timer,true,true,true,true
+com.dailyburn.home.workouts,Daily Burn: Workout Coach,Daily Burn,United States,programs_coaching,3,"100,000+",349327,683,4.198,,,,,,,,0,2021-10-19,2026-11-29,human_coaching,true,true,true,false
+com.celassimplicity.toneandsculptapp,EvolveYou: Strength For Women,EvolveYou App Limited,United Kingdom,programs_coaching,3,"100,000+",343434,6391,3.722,,,,,,,,1,2019-01-01,2026-12-07,brand_or_influencer,true,true,true,false
+com.hiitandtabata.android,HIIT & Tabata: Interval Timer,DOSA Apps,Israel,niche_discipline,3,"100,000+",340388,2716,4.621,,,,,,,,0,2020-02-07,2025-10-16,timer,true,true,true,true
+net.workoutinc.hiit_high_intensity_workouts,HIIT • Workouts & Timer,7M Limited,Hong Kong,massmarket_home_workout,3,"100,000+",324394,2097,4.59,,,,,,,,1,2017-08-24,2026-05-26,home_generic,true,true,true,true
+com.runsmartproject.vdot_calculator,VDOT Running Calculator,VDOT O2,United States,other_fitness,3,"100,000+",296591,4131,4.9,,,,,,,,0,2015-02-13,2026-09-22,running,false,true,true,false
+com.workoutapps.cardio.training.app,HIIT Cardio Workout at Home,OZI Apps,United States,massmarket_home_workout,3,"100,000+",272493,603,4.483,,,,,,,,0,2018-12-20,2023-12-22,home_generic,true,true,true,true
+com.sarasoft.es.fivethreeonebasic,Wendler 5/3/1 log,SaraSoft,Netherlands,niche_discipline,3,"100,000+",250066,6207,4.834,,,,,,,,0,2015-01-20,2026-11-11,powerlifting_calculators,true,true,true,false
+com.zenlabs.sevenminuteworkout,7 Minute Workout - HIIT Weight,Zen Labs Fitness,United States,massmarket_home_workout,3,"100,000+",243018,3191,4.564,,,,,,,,0,2015-12-15,2026-12-10,home_generic,true,true,true,true
+de.njai.lazy,Wall Pilates Workout at Home,5W APPS GmbH,Germany,other_fitness,3,"100,000+",237625,423,3.99,,,,,,,,0,2023-10-13,2026-12-02,yoga_pilates_stretch,false,true,true,false
+com.caliverseapps.caliverse,Caliverse - Bodyweight Fitness,Caliverse AS,Norway,niche_discipline,3,"100,000+",212461,3515,4.6,,,,,,,,0,2019-07-31,2026-12-10,calisthenics,true,true,true,false
+com.strongrfastr.cordova,StrongrFastr Meal & Gym Plans,Strongr Fastr LLC,United States,programs_coaching,3,"100,000+",209823,2673,4.75,,,,,,,,0,2017-12-20,2026-06-24,plans_programs,true,true,true,false
+com.axiommobile.kettlebell,Kettlebell Home Workout,AxiomRun,Kazakhstan,niche_discipline,3,"100,000+",208920,5609,4.8,,,,,,,,1,2021-05-19,2026-09-14,kettlebell,true,true,true,true
+com.everdance.everdance,Everdance: Weight Loss Workout,Everdance LLC,Belarus,massmarket_home_workout,3,"100,000+",208416,2657,4.23,,,,,,,,0,2020-04-22,2026-12-08,home_generic,true,true,true,false
+dumbbell.exercises.workout,Dumbbell Workout Plan,Stay Fit With Samantha,Netherlands,programs_coaching,3,"100,000+",190739,274,3.182,,,,,,,,0,2019-05-31,2026-01-08,plans_programs,true,true,true,true
+com.hiitmi,Hiitmi HIIT Timer,Christian Stocker,Switzerland,niche_discipline,3,"100,000+",181895,760,4.582,,,,,,,,0,2020-01-21,2026-11-19,timer,true,true,true,false
+com.homeworkoutgenerator,HIIT Tabata Workout Generator,Qrcoy: HIIT - Cross Fit - Tabata apps,Spain,niche_discipline,3,"100,000+",181546,1919,4.69,,,,,,,,0,2020-04-08,2026-08-25,timer,true,true,true,true
+com.shvagerfm.Kettlebell,Kettlebell workouts for home,BeStronger,Ukraine,niche_discipline,3,"100,000+",177457,2955,4.49,,,,,,,,0,2017-08-09,2026-12-01,kettlebell,true,true,true,true
+app.foxyfitness.pushups,Push Up Counter and Tracker,Foxyfitness GmbH,Austria,niche_discipline,3,"100,000+",145455,1203,4.253,,,,,,,,0,2023-12-31,2026-11-13,rep_counter_single_exercise,true,true,true,false
+com.vandersw.wenderlogbook,Wendler Log 531,Vandersoft,United States,niche_discipline,3,"100,000+",138587,1941,4.44,,,,,,,,1,2015-02-04,2026-11-10,powerlifting_calculators,true,true,true,false
+kz.maestrosultan.fitjournal,Fit Journal - Gym Workout Log,Sultan Seidalin,Kazakhstan,strength_tracker,3,"100,000+",136700,348,4.833,,,,,,,,1,2023-03-13,2026-12-07,tracker,true,true,true,false
+com.muzudre.resistance.band.training.challenges.app,Resistance Band Training App,Activefitapps,Germany,massmarket_home_workout,3,"100,000+",131239,789,4.41,,,,,,,,1,2021-10-16,2025-08-16,home_generic,true,true,true,false
+com.smartworkout,Gym Workout Log - SmartWorkout,Arkadiusz Chrabąszczewski,Poland,strength_tracker,3,"100,000+",128911,618,4.571,,,,,,,,0,2021-09-06,2026-12-02,tracker,true,true,true,false
+app.shred.android,SHRED: Gym & Home Workout,"Shred Labs, LLC",United States,massmarket_home_workout,3,"100,000+",128420,2005,4.564,,,,,,,,1,2020-08-13,2026-12-05,home_gym_generic,true,true,true,false
+se.virtualtrainer.dumbbell,Stark Dumbbell,Postra AB,Sweden,programs_coaching,3,"100,000+",122105,1022,4.333,,,,,,,,1,2013-06-12,2026-12-04,plans_programs,true,false,false,false
+com.fitloop,Fitloop: Calisthenics & Gym,Fitloop,United States,niche_discipline,3,"100,000+",119251,1479,4.57,,,,,,,,0,2019-09-27,2026-11-12,calisthenics,true,true,true,false
+com.threeclick.gogym,GoGym4U: Gym Manager & Fitness,3Click Software,India,coaching_platform_b2b,3,"100,000+",119073,1166,4.25,,,,,,,,0,2019-01-02,2026-12-04,coach_client_platform,false,true,false,true
+com.breakleticsde.breakletics,BREAKLETICS: Bodyweight HIIT,HIIT the Beat,Germany,massmarket_home_workout,3,"100,000+",118624,335,4.222,,,,,,,,0,2018-01-04,2026-12-07,home_generic,true,true,true,true
+pro.fitgpt.fai,F/AI: AI Gym & Fitness Trainer,"Sevastian Rakhimov, IE",Georgia,ai_planner,3,"100,000+",113993,1565,4.263,,,,,,,,0,2024-12-07,2026-07-30,ai_planner,true,true,true,false
+com.calistx.calisthenics.app,Calisthenics Workout - CalistX,ss media,India,niche_discipline,3,"100,000+",105157,5629,4.444,,,,,,,,0,2026-01-20,2026-03-27,calisthenics,true,true,true,false
+com.drmaxmuscle.dr_max_muscle,Dr. Muscle AI Personal Trainer,Dr. Carl Juneau PhD,United States,ai_planner,3,"100,000+",100395,540,4.25,,,,,,,,1,2016-02-22,2026-12-01,ai_planner,true,true,true,false
+com.zabirov.crossfit.wod.training,WOD Timer: Functional Fitness,Activefitapps,Germany,niche_discipline,3,"50,000+",98879,702,4.537,,,,,,,,0,2020-11-17,2026-08-04,crossfit_wod,true,true,true,false
+com.musclecharge.app,Muscle Charge: Men 40+ Fitness,ReverseGroup,Latvia,programs_coaching,3,"50,000+",96056,4870,4.446,,,,,,,,1,2025-06-20,2026-12-10,plans_programs,true,true,true,false
+app.setgraph,Setgraph: Workout Log,Setgraph LLC,United States,strength_tracker,3,"50,000+",93312,383,3.971,,,,,,,,1,2023-08-17,2026-09-23,tracker,true,true,true,false
+com.wallmann.exercisable_platform,Simple Calisthenics,Exercisable GmbH,Germany,niche_discipline,3,"50,000+",91950,455,4.275,,,,,,,,1,2023-01-27,2026-12-06,calisthenics,true,true,true,false
+com.bodylovegroupllc.bodylove,Bodylura: Workouts for Women,"Body Love Group, Inc.",United States,massmarket_home_workout,3,"50,000+",91103,1201,4.4,,,,,,,,0,2018-12-03,2026-11-25,home_generic,true,true,true,false
+com.powerups.athletics.pullups,Calisthenics: Home Workout,Valeriia Trypolska,Ukraine,niche_discipline,3,"50,000+",90308,336,3.778,,,,,,,,0,2023-05-23,2026-09-06,calisthenics,true,true,true,true
+com.unlimited.calisthenics,Calisthenics Unlimited Workout,Unlimitedapps,India,niche_discipline,3,"50,000+",87881,,,,,,,,,,0,2025-06-25,2026-11-21,calisthenics,true,true,false,true
+com.MaarcoDev.SoloLevelingWorkout,Solo Grinding Workout Level Up,Workout Master,Italy,massmarket_home_workout,3,"50,000+",82219,815,4.478,,,,,,,,0,2025-06-17,2026-12-10,home_gym_generic,true,true,true,false
+com.getmomstrong.SLAMApp,Get Mom Strong,"Get Mom Strong, LLC",United States,massmarket_home_workout,3,"50,000+",80605,603,4.604,,,,,,,,0,2022-08-14,2026-11-18,home_generic,true,true,true,false
+digifit.virtuagym.client.android.coaching,Virtuagym Coach,Virtuagym,Netherlands,coaching_platform_b2b,3,"50,000+",79989,894,4.553,,,,,,,,0,2017-06-07,2026-12-09,coach_or_gym_software,false,true,true,false
+com.pzbekk9yf5v.plbr0kbpapp,CALXTHENICS,Frater Media,United States,niche_discipline,3,"50,000+",79746,171,3.6,,,,,,,,0,2022-05-16,2026-11-10,calisthenics,true,true,true,false
+com.kaizen_development.Kaizen_Zone,Gym Rank: Workout Tracker Log,Kaizen-Zone,Netherlands,strength_tracker,3,"50,000+",78550,623,4.525,,,,,,,,0,2024-09-15,2026-10-21,tracker,true,true,true,true
+dumbbell.workout.challenge.home,Dumbbell Workout at Home,Steveloper,Netherlands,massmarket_home_workout,3,"50,000+",77859,119,4.429,,,,,,,,0,2020-07-31,2024-10-17,home_gym_generic,true,true,true,true
+app.powerpunch.calisthenics,Calisthenics Workout Plan,powerpunch - data driven workout programs,Netherlands,niche_discipline,3,"50,000+",77180,,,,,,,,,,0,2024-02-03,2024-11-10,calisthenics,true,true,true,true
+razielkatz.gymbuddy,Workout Log - Gym Buddy,Raziel Katz,United States,strength_tracker,3,"50,000+",75154,755,4.46,,,,,,,,0,2015-12-20,2026-11-19,tracker,true,true,true,false
+bdo.trybe.andrystrong,Andry Strong Academy,"trybe, Inc",United States,niche_discipline,3,"50,000+",71126,280,4.45,,,,,,,,1,2023-09-26,2026-10-27,calisthenics,true,true,false,false
+com.garagestrength.peakstrength,Peak Strength,Garage Strength,United States,programs_coaching,3,"50,000+",71038,584,4.68,,,,,,,,0,2022-09-22,2026-09-02,plans_programs,true,true,true,false
+com.muzudre.dumbbell.training.workout.app,Dumbbell Training App,Activefitapps,Germany,programs_coaching,3,"50,000+",68581,727,4.596,,,,,,,,1,2022-05-08,2025-07-29,plans_programs,true,true,true,false
+de.janzendevelopment.progressiveWorkouts.mobileApp,Progressive Workouts,Dieter Janzen,Germany,massmarket_home_workout,3,"50,000+",65105,256,4.439,,,,,,,,0,2018-02-13,2026-09-13,home_generic,true,true,false,true
+com.dongledan.barisloaded,Bar Is Loaded - Gym Calculator,dongledan,United States,niche_discipline,3,"50,000+",61895,296,4.859,,,,,,,,0,2020-04-29,2021-11-08,powerlifting_calculators,true,true,false,false
+com.yurikoshiishi.one_rm_calculator,1RM Calculator: One Rep Max,Yuri Koshiishi,Japan,niche_discipline,3,"50,000+",60447,599,4.788,,,,,,,,1,2021-05-09,2026-10-04,powerlifting_calculators,true,true,true,false
+nl.dtt.calisthenics,Calisthenics Family,Calisthenics Family,Netherlands,niche_discipline,3,"50,000+",60396,153,2.818,,,,,,,,0,2024-08-28,2026-11-25,calisthenics,true,true,true,false
+com.taylorhamling.intensity,Intensity Legacy,Taylor Hamling,New Zealand,programs_coaching,3,"50,000+",60065,1221,4.693,,,,,,,,0,2015-10-10,2021-01-18,plans_programs,true,true,true,false
+com.palmatech.kettlebells_client,KBMH - Kettlebell Workouts,Palmatech ltd.,Cyprus,niche_discipline,3,"50,000+",55531,1953,4.65,,,,,,,,1,2024-09-26,2026-12-10,kettlebell,true,true,true,false
+com.gymhelper.gymmanager,GymBook: Gym Management App,AppTrail Private Limited,India,coaching_platform_b2b,3,"50,000+",52640,1499,4.545,,,,,,,,0,2018-09-15,2026-12-08,coach_client_platform,false,true,false,false
+com.fitprotracker.fbbc,Fit Body Booking,Fit Body Boot Camp HQ,United States,gym_chain_member,3,"10,000+",49066,109,4.12,,,,,,,,0,2022-01-11,2026-07-31,chain_or_club,false,true,false,false
+app.coachrx.android,CoachRx by OPEX Fitness,OPEX Management Corporation,United States,coaching_platform_b2b,3,"10,000+",47377,131,3.389,,,,,,,,0,2020-12-10,2026-12-09,coach_or_gym_software,false,true,false,false
+com.smartworkoutpro,SmartWorkout - Coach Fitness,SmartWorkout Pro,France,other_fitness,3,"10,000+",46997,1513,4.667,,,,,,,,0,2024-12-23,2026-11-16,sports,false,true,true,false
+com.hiitburn.Hiitburn,HIITBURN: Workouts From Home,HIITBURN,United States,massmarket_home_workout,3,"10,000+",43922,207,3.86,,,,,,,,1,2018-05-03,2026-09-24,home_generic,true,true,true,false
+com.themovementathlete.app,Movement Athlete: Calisthenics,The Movement Athlete,United Kingdom,niche_discipline,3,"10,000+",42606,387,4.722,,,,,,,,0,2022-07-06,2026-11-24,calisthenics,true,true,true,false
+app.powerpunch.weighttrainingwomen,Weight Training for Women,powerpunch - data driven workout programs,Netherlands,programs_coaching,3,"10,000+",38442,21,3,,,,,,,,1,2023-02-24,2024-04-17,plans_programs,true,true,true,true
+com.hevycoach.app,Hevy Coach - For PT & Coaches,Hevy Gym Workout Tracker,Spain,coaching_platform_b2b,3,"10,000+",37670,79,4.429,,,,,,,,1,2024-09-30,2026-12-01,coach_or_gym_software,false,true,false,false
+com.woldream.calisthenicsacademy,Caliwer | Calisthenics 2026,WolDream,Italy,niche_discipline,3,"10,000+",36216,,,,,,,,,,0,2021-11-30,2026-08-09,calisthenics,true,true,true,false
+com.impakt.fitness,Impakt AI Health Fitness Gym,Impakt Inc,United States,ai_planner,3,"10,000+",35681,871,4.55,,,,,,,,0,2022-12-22,2026-12-10,ai_planner,true,true,true,false
+fitness.tracker,Workout Quest - Fitness RPG,DJ Applications,Australia,ai_planner,3,"10,000+",35097,190,3.308,,,,,,,,0,2023-04-17,2026-12-08,ai_planner,true,true,true,false
+com.gzyunke.lianlian,KeepStrong Gym Workout Tracker,helloguguji,China,strength_tracker,3,"10,000+",34000,292,4.833,,,,,,,,0,2023-05-30,2026-12-03,tracker,true,true,true,false
+legworkout.legworkoutformen.legworkoutapp,Leg Workouts : Leg Day Workout,BigKnives,India,massmarket_home_workout,3,"10,000+",32770,,,,,,,,,,0,2025-05-26,2026-11-24,home_generic,true,true,true,true
+app.powerpunch.cardio,Cardio HIIT - Workout at Home,powerpunch - data driven workout programs,Netherlands,massmarket_home_workout,3,"10,000+",32548,,,,,,,,,,1,2022-08-10,2022-09-12,home_generic,true,true,true,true
+calisthenics.workout.bodyweight.training,Calisthenics Workout Plan,Riafy Technologies,India,niche_discipline,3,"10,000+",30204,,,,,,,,,,0,2024-11-15,2026-11-13,calisthenics,true,true,true,false
+com.prokettlebell,Pro Kettlebell Workouts,Pro Kettlebell,United States,niche_discipline,3,"10,000+",29413,81,4.552,,,,,,,,1,2021-05-27,2025-11-05,kettlebell,true,true,true,false
+com.sarasoft.es.fivethreeone,Wendler log 531 Pro,SaraSoft,Netherlands,niche_discipline,3,"10,000+",29257,4573,4.882,,,,,,,,0,2015-01-20,2026-11-11,powerlifting_calculators,true,false,false,false
+com.dogabayram.fitppl,FitPPL: Push Pull Legs Routine,AppDBR,Türkiye,strength_tracker,3,"10,000+",28514,1998,4.447,,,,,,,,1,2023-09-30,2025-10-07,tracker,true,true,true,true
+ch.codematic.gymresttimer,Gym Rest Timer,Really Simple Apps,Switzerland,niche_discipline,3,"10,000+",27437,512,4.441,,,,,,,,0,2017-09-20,2019-10-05,timer,true,true,true,true
+com.vandersw.onerepmax,One Rep Max: 1RM Calculator,Vandersoft,United States,niche_discipline,3,"10,000+",26115,123,3.92,,,,,,,,1,2014-12-09,2026-09-28,powerlifting_calculators,true,true,true,true
+com.stepup.yourpt,Your PT - AI Workout Tracker,Step up Apps,New Zealand,strength_tracker,3,"10,000+",26097,,,,,,,,,,0,2026-03-12,2026-11-27,tracker_with_ai,true,true,true,false
+com.anonymous.trainingg,Gym Workout Tracker: TraininGG,Nico Ettlinger - Digital Solutions,Germany,strength_tracker,3,"10,000+",26003,,,,,,,,,,0,2025-07-05,2026-11-19,tracker,true,true,true,false
+app.weighttracker.scelta,Weight Scale Tracker BMI,Joe Waldow,Germany,nutrition_adjacent,3,"10,000+",25035,54,4,,,,,,,,0,2023-09-11,2026-08-04,weight_tracking,false,true,true,false
+com.studio.obe,obé | Fitness for women,obé Fitness,United States,programs_coaching,3,"10,000+",25019,811,4.77,,,,,,,,0,2021-05-21,2026-08-11,classes_on_demand,true,true,true,false
+com.jaredford.lift,Barbell Plate Calculator,Xd Software Solutions,United States,niche_discipline,3,"10,000+",24797,194,4.79,,,,,,,,1,2019-07-03,2024-06-26,powerlifting_calculators,true,true,true,true
+com.intensity.app,Intensity - Powerlifting Log,Taylor Hamling,New Zealand,niche_discipline,3,"10,000+",24313,232,4.682,,,,,,,,1,2024-06-28,2026-05-29,powerlifting_calculators,true,true,true,false
+com.hardyapp.hardy,Hardy: Gym Tracker & Planner,Hardy App OÜ,Estonia,strength_tracker,3,"10,000+",24057,164,4.289,,,,,,,,1,2022-05-12,2026-11-03,tracker,true,true,true,false
+com.indiemobileapps.fiftyjumps,Women Fitness App Offline 2026,Indie Mobile Apps,India,massmarket_home_workout,3,"10,000+",24002,886,4.833,,,,,,,,0,2025-11-15,2026-11-30,home_generic,true,true,true,false
+com.powerplate.powerplateapp,Power Plate,Power Plate®,United States,wearable_platform_equipment,3,"10,000+",23628,53,2.333,,,,,,,,0,2020-08-04,2025-07-15,connected_equipment,false,true,false,false
+com.jakst.repmaxtools,Rep Max Tools - 1RM Calculator,Jakob Ståhl,Sweden,niche_discipline,3,"10,000+",23481,82,4.429,,,,,,,,0,2015-09-27,2026-07-28,powerlifting_calculators,true,true,false,true
+app.powerpunch.dumbbell,Dumbbell Workout Plan,powerpunch - data driven workout programs,Netherlands,programs_coaching,3,"10,000+",23284,,,,,,,,,,0,2022-07-16,2024-11-10,plans_programs,true,true,true,true
+app.foxyfitness.squats,100 Squats: Butt & Leg Trainer,Foxyfitness GmbH,Austria,massmarket_home_workout,3,"10,000+",23141,248,4.893,,,,,,,,1,2024-12-20,2026-11-13,home_generic,true,true,true,false
+com.dickersonross.app,REPS by Ross,Ross Dickerson,United Kingdom,programs_coaching,3,"10,000+",22886,307,4.718,,,,,,,,0,2020-12-06,2026-09-08,plans_programs,true,true,true,false
+com.muzudre.kettlebell.training.workout.app,Kettlebell Training App,Activefitapps,Germany,niche_discipline,3,"10,000+",22057,211,4.605,,,,,,,,1,2022-08-10,2025-08-15,kettlebell,true,true,true,false
+com.reaperdevs.aftcalc,AFT Calculator,ReaperDevs LLC,United States,other_fitness,3,"10,000+",21840,813,4.882,,,,,,,,0,2025-05-20,2026-11-14,dance,false,true,true,false
+com.ultimate531,531 Workout Log - KeyLifts,"Strongomatic, LLC",United States,niche_discipline,3,"10,000+",21288,382,4.56,,,,,,,,0,2019-09-09,2026-12-10,powerlifting_calculators,true,true,true,false
+kr.co.hoo.workoutdiary,Owoon - Gym Workout Tracker,Liviet,South Korea,strength_tracker,3,"10,000+",21055,,,,,,,,,,0,2026-12-06,2026-12-07,tracker,true,true,true,true
+com.wodstalk,Wodstalk - CrossFit WOD & RM t,Wodstalk App,Israel,niche_discipline,3,"10,000+",20687,293,4.857,,,,,,,,1,2020-08-22,2026-11-01,crossfit_wod,true,true,true,false
+com.vandersw.fivebyfive,5x5 - Madcow & Reg Park,Vandersoft,United States,strength_tracker,3,"10,000+",20304,167,2,,,,,,,,0,2015-06-26,2019-04-08,tracker,true,true,true,true
+app.simg,Sport Is My Game: Calisthenics,Bitsize,Netherlands,niche_discipline,3,"10,000+",20109,491,4.874,,,,,,,,1,2023-07-30,2026-12-08,calisthenics,true,true,true,false
+com.myoadapt.app.android,MyoAdapt: Build Muscle Fast,Aesop Research Ltd,United Kingdom,programs_coaching,3,"10,000+",19983,358,4.68,,,,,,,,0,2025-06-20,2026-12-04,plans_programs,true,true,true,false
+app.powerpunch.tabata,Tabata King - Short Workouts,powerpunch - data driven workout programs,Netherlands,niche_discipline,3,"10,000+",19815,,,,,,,,,,0,2024-02-07,2024-02-07,timer,true,true,true,true
+com.stanceapp.app,Stance: AI Workout Coach,Nicolas Lahimasy,France,ai_planner,3,"10,000+",18670,166,4.769,,,,,,,,0,2026-09-30,2026-12-08,ai_planner,true,true,true,false
+com.gryffindorapps.leg.workout.body.exercise.fitness,Leg Workout: Learn Exercises,Gryffindor apps,Serbia,massmarket_home_workout,3,"10,000+",18059,,,,,,,,,,1,2024-11-29,2026-11-18,home_generic,true,true,true,true
+com.braziusProductions.calisthenicsworkouttracker,Calitracker: Calisthenics App,Brazius Productions,Lithuania,niche_discipline,3,"10,000+",18022,198,4.7,,,,,,,,1,2025-05-15,2026-12-10,calisthenics,true,true,true,false
+com.zopfi.qwik_vbt,Qwik VBT: Velocity Bar Tracker,Florian Zopf,Austria,niche_discipline,3,"10,000+",17867,432,4.78,,,,,,,,1,2023-02-05,2026-10-25,powerlifting_calculators,true,true,true,false
+dumbbellworkoutathome.homedumbbellworkout.dumbbellworkout,Dumbbell Workout at Home,BigKnives,India,massmarket_home_workout,3,"10,000+",17814,,,,,,,,,,0,2025-05-15,2026-12-03,home_gym_generic,true,true,true,true
+com.trainmate,TrainMate - AI Fitness Coach,Trainmate Inc.,United States,ai_planner,3,"10,000+",17763,911,4.826,,,,,,,,0,2025-05-31,2026-12-09,ai_planner,true,true,true,false
+com.cali.stack,Calistack: Calisthenics Skills,rishad n,India,niche_discipline,3,"10,000+",17482,,,,,,,,,,0,2026-05-06,2026-12-08,calisthenics,true,true,true,false
+se.virtualtrainer.barbell,Stark Barbell,Postra AB,Sweden,programs_coaching,3,"10,000+",17238,150,4.857,,,,,,,,1,2013-06-24,2026-12-05,plans_programs,true,false,false,false
+com.javierd.calculator_1rm,1RM Calculator,Javierd,Spain,niche_discipline,3,"10,000+",16898,,,,,,,,,,1,2020-04-16,2020-04-16,powerlifting_calculators,true,true,false,false
+com.muzudre.workout.builder.app,Workout Builder & Planner,Muslim Zabirov,Malaysia,niche_discipline,3,"10,000+",16611,326,4.758,,,,,,,,1,2023-06-05,2026-09-03,timer,true,true,true,false
+de.palmomedia.militarycalisthenics,Military Calisthenics at Home,Michael Palmer,Germany,niche_discipline,3,"10,000+",16380,98,4.639,,,,,,,,0,2026-06-30,2026-11-08,calisthenics,true,true,true,false
+com.wallet.turnikipushups,Pull Ups: Workout & Counter,PowerPullUp.pro,Ukraine,niche_discipline,3,"10,000+",16198,,,,,,,,,,1,2023-03-16,2026-10-16,rep_counter_single_exercise,true,true,true,false
+com.benhansell.intervaltimer,Simple Interval Timer,Reliant Mitre,United Kingdom,niche_discipline,3,"10,000+",16063,93,4.611,,,,,,,,0,2025-07-14,2026-11-01,timer,true,true,false,false
+com.glodin.WorkoutApp,TrainAI Workout & Meal Planner,Glomind Inc,Canada,ai_planner,3,"10,000+",14970,339,4.436,,,,,,,,0,2024-11-14,2026-09-13,ai_planner,true,true,true,false
+au.noknot.onermclub,1RM Club: Rep Calculator & Log,No Knot Software,Australia,niche_discipline,3,"10,000+",14761,,,,,,,,,,1,2024-07-01,2026-05-06,powerlifting_calculators,true,true,true,true
+com.polydez.pushups,Push Up Counter App: Pushup,Polydez,Australia,niche_discipline,3,"10,000+",14250,52,5,,,,,,,,0,2025-11-18,2026-11-03,rep_counter_single_exercise,true,true,true,false
+com.gabrielvitti.overload,WeLift - Ranked Lifting,WeLift Fitness,United States,programs_coaching,3,"10,000+",14104,154,4.59,,,,,,,,0,2023-06-14,2025-09-20,plans_programs,true,true,true,true
+com.rule25.instinct,Kettlebell Body: Home Workouts,Rule 25 Apps,United States,niche_discipline,3,"10,000+",13347,103,4.771,,,,,,,,1,2026-07-24,2026-12-03,kettlebell,true,true,true,false
+com.fitclans.se.gsincraian,Super Weightlifting,gsincraian,Romania,programs_coaching,3,"10,000+",13150,376,4.738,,,,,,,,0,2020-04-06,2026-09-03,plans_programs,true,true,false,false
+com.limajuice.liftlog,LiftLog,Liftlog,Australia,strength_tracker,3,"10,000+",13064,194,4.611,,,,,,,,1,2023-08-19,2026-11-23,tracker,true,true,true,false
+app.rubberbands.fit,Rubber Bands: Resistance Bands,Rubber Bands LLC,United States,strength_tracker,3,"10,000+",13063,166,4.699,,,,,,,,1,2024-03-22,2026-11-30,tracker,true,true,true,false
+com.loadmuscle.mobile.app,LoadMuscle AI Workout Planner,Papak Software,Türkiye,ai_planner,3,"10,000+",12984,,,,,,,,,,0,2025-05-28,2026-08-30,ai_planner,true,true,true,false
+com.yourfitness.coach,Your Fitness Coach,Option 1 Event Services LLC,United Arab Emirates,programs_coaching,3,"10,000+",12463,,,,,,,,,,0,2022-10-21,2026-11-12,plans_programs,true,true,false,false
+workoutplanner.trainingtracker.gymlog,Workout Tracker & Gym Routine,Ascendik,Serbia,strength_tracker,3,"10,000+",11917,,,,,,,,,,0,2023-08-23,2026-08-13,tracker,true,true,true,true
+com.woldream.fivefive_original,Strongway5x5 | Workout routine,WolDream,Italy,strength_tracker,3,"10,000+",11847,130,4.585,,,,,,,,0,2020-02-17,2020-09-25,tracker,true,true,true,false
+com.musclemind.calisthenicslabapp,CalisthenicsLab: Calisthenics,CalisthenicsLab,Spain,niche_discipline,3,"10,000+",11748,1222,4.756,,,,,,,,0,2025-12-08,2026-11-09,calisthenics,true,true,true,false
+com.workout.intervaltimer,Interval Timer - Tabata & HIIT,Oumuamua Apps,Spain,niche_discipline,3,"10,000+",11415,290,4.529,,,,,,,,0,2021-07-02,2026-11-25,timer,true,true,false,false
+com.lifttrack.liftTrack,LiftTrack: Strength Training,LiftTrack LLC,United States,strength_tracker,3,"10,000+",11381,251,4.559,,,,,,,,0,2025-05-01,2026-12-07,tracker,true,true,true,false
+com.skyline.healthtest2,Plate Ai - calorie counter,Must Have Apps SRL,Romania,nutrition_adjacent,3,"10,000+",10728,54,3.375,,,,,,,,0,2023-01-14,2025-09-23,calorie_macro,false,true,false,false
+mo.calorie.ai.tracker.calorie_ai,"MyPlate: AI Food Tracker, Log",K-UBE LLC,United States,nutrition_adjacent,3,"10,000+",10328,452,4.598,,,,,,,,0,2025-08-05,2026-08-06,calorie_macro,false,true,true,false
+legs.workout.at.home,Legs Workout For Men,Gautam Dhanani,India,massmarket_home_workout,3,"10,000+",10114,,,,,,,,,,0,2020-08-07,2024-08-09,home_generic,true,true,false,false
+app.powerpunch.kettlebell,Kettlebell Workouts,powerpunch - data driven workout programs,Netherlands,niche_discipline,3,"5,000+",9908,,,,,,,,,,0,2022-07-18,2024-09-17,kettlebell,true,true,true,true
+de.progression.flutter,Progression: Get Strong,Martin Pietrowski,Germany,strength_tracker,3,"5,000+",9575,55,4.25,,,,,,,,0,2023-01-01,2026-11-09,tracker,true,true,true,false
+com.softlink.intervalworkouts,Interval Timer:Tabata HIIT,Quky,United States,niche_discipline,3,"5,000+",9126,56,3.214,,,,,,,,0,2023-08-23,2026-11-04,timer,true,true,true,false
+com.app.a1rmcalc,1 Rep Max Calculator,Othman Shawgan,Israel,niche_discipline,3,"5,000+",9049,,,,,,,,,,0,2021-04-20,2026-03-31,powerlifting_calculators,true,true,false,false
+kettlebell.workout.challenge.exercises,Kettlebell Home Workouts,Stay Fit With Samantha,Netherlands,niche_discipline,3,"5,000+",9011,,,,,,,,,,0,2024-08-26,2024-09-19,kettlebell,true,true,true,true
+rpgfitness.fr,Workout Tracker - RPG Fitness,RPGFitness,France,strength_tracker,3,"5,000+",8999,145,4.759,,,,,,,,0,2025-12-21,2026-12-03,tracker,true,true,true,false
+curves.strong.au.nz,Curves Strong AU/NZ,Curves NA Inc,United States,programs_coaching,3,"5,000+",8574,,,,,,,,,,0,2019-09-24,2026-08-28,plans_programs,true,true,false,false
+com.ninetysixsoftware.gymresttimer,Gym Rest Timer – Sets & HIIT,Ninety Six Software Ltd,United Kingdom,niche_discipline,3,"5,000+",8415,30,3.667,,,,,,,,1,2025-03-02,2026-09-14,timer,true,true,true,true
+com.hexadog.plank_challenge,Plank Challenge – Abs & Core,hexadog,France,niche_discipline,3,"5,000+",8297,,,,,,,,,,0,2025-05-25,2026-08-06,rep_counter_single_exercise,true,true,true,false
+com.brucemax.boxintervals.paid,Boxing Interval Timer PRO,Brucemax,Poland,niche_discipline,3,"5,000+",8144,499,4.813,,,,,,,,0,2014-07-27,2022-11-28,timer,true,false,false,false
+com.psaikkonen.madcow,Madcow 5x5,Pasi Saikkonen,United Arab Emirates,strength_tracker,3,"5,000+",7910,85,4.5,,,,,,,,1,2022-04-20,2026-12-02,tracker,true,true,false,false
+com.thefitduel,FitDuel: AI Workout Challenge,Striker Lulu,India,ai_planner,3,"5,000+",7908,,,,,,,,,,0,2026-09-30,2026-12-07,ai_planner,true,true,true,false
+com.DinPran.home_workout.home_workout,Home Workout - Push Pull Legs,D PRANEETH,India,massmarket_home_workout,3,"5,000+",7889,,,,,,,,,,1,2023-09-14,2025-11-23,home_generic,true,true,false,true
+nl.steveloper.busygirlworkouts,Busy Girl Workouts,Steveloper,Netherlands,massmarket_home_workout,3,"5,000+",7629,,,,,,,,,,0,2024-12-22,2024-12-22,gym_variant,true,true,true,false
+com.mdikcinar.workoutplanner,Gym Log Workout Tracker - WLog,Blwapps,Türkiye,strength_tracker,3,"5,000+",7489,,,,,,,,,,0,2021-06-10,2026-12-02,tracker,true,true,true,false
+com.zvavy.gymnotes,GymNotes: Gym Exercise Notes,Gym Notes,Ukraine,strength_tracker,3,"5,000+",7360,87,3.929,,,,,,,,0,2023-04-18,2026-09-14,tracker,true,true,true,false
+com.gains.gains,Gym Log Workout Tracker LEGEND,Viszen,South Africa,strength_tracker,3,"5,000+",7237,78,4.522,,,,,,,,0,2023-09-14,2026-09-17,tracker,true,true,true,false
+com.fitnotesx,Fitnotes X Gym Workout Tracker,Arkt Labs Inc,Canada,strength_tracker,3,"5,000+",7132,,,,,,,,,,0,2026-03-03,2026-12-08,tracker,true,true,true,false
+com.gotcha4life.mentalfitnessgym,The Mental Fitness Gym,Gotcha4Life,Australia,programs_coaching,3,"5,000+",6863,,,,,,,,,,0,2025-03-17,2026-11-20,plans_programs,true,true,false,false
+com.coreadvantage.metric,Metric Lift Strength Training,Core Advantage Athletic Development,Australia,niche_discipline,3,"5,000+",6600,,,,,,,,,,0,2026-05-25,2026-11-24,powerlifting_calculators,true,true,true,false
+com.adapt.app,Fitness Personal Trainer Adapt,Stackwize,Netherlands,strength_tracker,3,"5,000+",6598,,,,,,,,,,0,2023-11-07,2026-06-16,tracker,true,true,true,false
+com.vandersw.platecalculator,Barbell Calculator,Vandersoft,United States,niche_discipline,3,"5,000+",6583,78,4.364,,,,,,,,1,2015-03-24,2026-09-29,powerlifting_calculators,true,true,true,true
+com.ultrafit360,UltraFit360: AI Fitness Coach,Rahul Samant,India,ai_planner,3,"5,000+",6433,,,,,,,,,,1,2026-02-19,2026-12-08,ai_planner,true,true,false,false
+abs.pro.core.workout,Six Pack in 30 Days - Abs Pro,Heavy Bag Pro,Estonia,massmarket_home_workout,3,"5,000+",6036,69,4.933,,,,,,,,1,2025-12-12,2026-05-19,home_generic,true,true,true,false
+com.reps.app,Reps - Workout Tracker Gym Log,TrackReps,United States,strength_tracker,3,"5,000+",6005,101,4.933,,,,,,,,1,2026-05-01,2026-11-25,tracker,true,true,false,false
+com.justfit.ymove.affitlife,AFFit Kettlebell Workouts,AFFit,United States,niche_discipline,3,"5,000+",5541,51,4.211,,,,,,,,0,2023-03-20,2026-01-05,kettlebell,true,true,true,false
+com.justweight.mobile,Just Weight: Weight Tracker,Denys Makhinchuk,Ukraine,nutrition_adjacent,3,"5,000+",5440,47,4.444,,,,,,,,1,2026-05-19,2026-12-08,weight_tracking,false,true,true,false
+com.jammaestro.gymresttimer,Gym Rest Timer,DavidBlake,United Kingdom,niche_discipline,3,"5,000+",5396,340,4.642,,,,,,,,1,2020-09-14,2021-05-18,timer,true,true,false,false
+com.cavemantraining.kettlebellmonster,KETTLEBELL MONSTER™,IKU™,United States,niche_discipline,3,"5,000+",5232,,,,,,,,,,1,2025-05-18,2026-11-11,kettlebell,true,true,true,false
+com.suhwanlim.aitrainer,AI Workout Log,SWAN AI Labs,Japan,strength_tracker,3,"5,000+",5130,,,,,,,,,,1,2025-01-28,2026-11-05,tracker_with_ai,true,true,true,false
+com.xponential.bft,BFT Body Fit Training,Xponential Fitness,United States,gym_chain_member,3,"5,000+",5062,243,4.871,,,,,,,,0,2022-07-05,2026-12-08,chain_or_club,false,true,false,false
+app.posedetector,REP AI: Workout Rep Counter,DeveloperThings,India,niche_discipline,3,"5,000+",5048,,,,,,,,,,0,2026-06-07,2026-06-28,rep_counter_single_exercise,true,true,false,true
+com.pixbiomechandroid.www,Pi Fitness AI Workout Coach,"Hangzhou Paishengyuan Technology Co., Ltd.",China,ai_planner,3,"1,000+",4940,,,,,,,,,,0,2026-06-09,2026-11-30,ai_planner,true,true,true,false
+com.dedaldev.gymdroid,"GymDroid Dumbbell, Abs Workout",DedalDev,Serbia,massmarket_home_workout,3,"1,000+",4923,,,,,,,,,,0,2025-12-03,2026-11-05,home_gym_generic,true,true,true,false
+com.octaviano.rm,1 RM Calculator,Octaviano De La Torre,Mexico,niche_discipline,3,"1,000+",4612,,,,,,,,,,0,2020-08-11,2026-07-25,powerlifting_calculators,true,true,false,false
+com.athletica.ai,Athletica AI Training Plans,Athletica.AI,United States,other_fitness,3,"1,000+",4523,80,4.5,,,,,,,,0,2024-11-25,2026-12-04,running,false,true,false,false
+com.military.calisthenics.women.workout.home,Military Calisthenics Women・HQ,ss media,India,niche_discipline,3,"1,000+",4354,,,,,,,,,,0,2026-03-31,2026-07-15,calisthenics,true,true,true,false
+com.vs.workout.exercise.homeworkout,Women Fitness: Home Workouts,Visco Studio,India,massmarket_home_workout,3,"1,000+",4047,,,,,,,,,,0,2024-01-25,2026-10-19,home_generic,true,true,false,false
+com.stephanduechtel.goldensitups,GOLDEN Sit ups - Abs Workout,Stephan Düchtel,Germany,niche_discipline,3,"1,000+",3940,,,,,,,,,,1,2026-01-11,2026-11-16,rep_counter_single_exercise,true,true,true,false
+com.menovation.app,Menovation: Women Fitness 40+,Menovation,United States,massmarket_home_workout,3,"1,000+",3898,74,4.857,,,,,,,,0,2025-08-26,2026-11-23,home_generic,true,true,true,false
+no.strk.app,Strength Training at Home STRK,STRK,Norway,massmarket_home_workout,3,"1,000+",3862,,,,,,,,,,0,2026-05-12,2026-12-03,home_gym_generic,true,true,true,false
+digifit.android.virtuagym.pro.thekettlebellclub,The Kettlebell Club,Virtuagym Professional,Netherlands,gym_chain_member,3,"1,000+",3697,,,,,,,,,,0,2016-12-14,2026-10-09,white_label_club_app,false,true,false,false
+com.lift5x5.app,Lift5x5: 5x5 Workout Tracker,Rickard Vikström,Sweden,strength_tracker,3,"1,000+",3677,196,4.976,,,,,,,,1,2026-01-29,2026-10-26,tracker,true,true,true,false
+com.barbellmedicine.android_app,Barbell Medicine,Barbell Medicine,United States,programs_coaching,3,"1,000+",3615,23,4.417,,,,,,,,1,2024-07-03,2026-12-07,plans_programs,true,true,true,false
+com.onermfit.app,1RM: Gym Log & Workout Tracker,Mor Media,Israel,niche_discipline,3,"1,000+",3600,,,,,,,,,,1,2026-05-01,2026-11-22,powerlifting_calculators,true,true,true,false
+app.rork.gymnotes_workout_tracker,Gym Notes – Workout Tracker,MartaAZP3,Switzerland,strength_tracker,3,"1,000+",3576,,,,,,,,,,0,2026-03-03,2026-12-06,tracker,true,true,true,false
+com.sarasoftapps.com.workoutlogger,Lift4Fit Gym Workout Tracker,SaraSoft,Netherlands,strength_tracker,3,"1,000+",3499,62,4.864,,,,,,,,0,2021-09-03,2026-12-06,tracker,true,true,true,false
+com.justfit.ymove.iah,KETTLEBELL FUNCTIONAL TRAINING,Adriell,United States,niche_discipline,3,"1,000+",3459,88,4.744,,,,,,,,0,2022-03-17,2025-12-28,kettlebell,true,true,true,false
+com.voiceRepCounter.app,Voice Rep Counter Coach,codeneir inc,Italy,niche_discipline,3,"1,000+",3377,59,4.429,,,,,,,,1,2026-01-13,2026-12-08,rep_counter_single_exercise,true,true,false,true
+app.intervalcoach.android,IntervalCoach: AI Training,Russchen Media,Netherlands,other_fitness,3,"1,000+",3292,171,4.9,,,,,,,,1,2026-06-12,2026-12-09,running,false,true,true,false
+com.fitkharcha,FitKharcha: Protein Tracker,FitKharcha Technologies,India,nutrition_adjacent,3,"1,000+",3254,,,,,,,,,,0,2026-11-29,2026-11-29,calorie_macro,false,true,false,false
+com.gdt.connefi,AI Workout Planner: Connefi,MENERAI INC.,Canada,ai_planner,3,"1,000+",3212,,,,,,,,,,0,2025-10-17,2026-11-15,ai_planner,true,true,true,false
+co.tgco.bellmade,Bellmade: Kettlebell Workouts,Touch Grass LLC,United States,niche_discipline,3,"1,000+",3100,22,4.875,,,,,,,,1,2025-12-31,2026-12-10,kettlebell,true,true,true,false
+app.powerpunch.muscle,Muscle Building Workouts,powerpunch - data driven workout programs,Netherlands,programs_coaching,3,"1,000+",3026,,,,,,,,,,0,2023-01-27,2023-01-27,plans_programs,true,true,true,true
+fit.budy,Budy: AI Fitness Coach,Budy Labs,Estonia,ai_planner,3,"1,000+",2966,,,,,,,,,,0,2026-03-05,2026-11-26,ai_planner,true,true,true,false
+fit.gram,Gram Fit: AI Health Coach,Niko Labs Pte Ltd,Singapore,nutrition_adjacent,3,"1,000+",2956,,,,,,,,,,0,2025-11-14,2026-12-10,calorie_macro,false,true,true,false
+com.movafit.app,Movafit — Workout Plans & AI,Movafit,Finland,ai_planner,3,"1,000+",2909,,,,,,,,,,0,2024-05-19,2026-11-01,ai_planner,true,true,true,false
+com.netpulse.mobile.whittlesea,Active Whittlesea,EGYM,Germany,gym_chain_member,3,"1,000+",2772,,,,,,,,,,0,2021-05-11,2026-10-20,white_label_club_app,false,true,false,false
+com.gamerumble.womenhomefitness.women.workout.female.fitness,Workout Women: Fitness App,GameRumble,Pakistan,massmarket_home_workout,3,"1,000+",2697,,,,,,,,,,0,2026-10-01,2026-12-10,home_generic,true,true,true,true
+com.nssft.countaa,Workout Counter - Gym Rep,Needs Soft,South Korea,niche_discipline,3,"1,000+",2671,,,,,,,,,,0,2026-03-06,2026-06-30,timer,true,true,false,true
+com.jymden.kettlebell_sport,Kettlebell Sport: Rep Counter,jymden.com,Sweden,niche_discipline,3,"1,000+",2640,,,,,,,,,,0,2026-04-19,2026-12-03,kettlebell,true,true,true,false
+com.repsworkout.reps,Reps: Offline Gym Workout Log,Mind Your Code,Poland,strength_tracker,3,"1,000+",2339,,,,,,,,,,0,2026-09-09,2026-12-04,tracker,true,true,false,false
+com.weightlifted.ios,WeightLifted,WeightLifted App,United States,niche_discipline,3,"1,000+",2278,6,4.2,,,,,,,,1,2025-06-04,2025-11-25,powerlifting_calculators,true,true,true,false
+th.majimesoft.workout_tracker,Workout Log & Tracker: PUMP UP,MajimeSoft,Thailand,strength_tracker,3,"1,000+",2145,,,,,,,,,,0,2025-06-15,2026-10-29,tracker,true,true,false,true
+fitxai.app,MyFit AI: AI Personal Trainer,MyFit Ai,Saudi Arabia,ai_planner,3,"1,000+",2138,,,,,,,,,,1,2026-01-14,2026-11-14,ai_planner,true,true,true,false
+com.nextlevelmobile.overloadai,Overload AI: Gym & Hypertrophy,NextLevel Mobile,United Kingdom,ai_planner,3,"1,000+",2137,,,,,,,,,,1,2026-11-06,2026-12-07,ai_planner,true,true,true,false
+com.progressiveoverload.app,Progressive Overload: Gym Log,TF-Studios,Canada,strength_tracker,3,"1,000+",2098,,,,,,,,,,1,2026-08-25,2026-09-22,tracker,true,true,true,false
+com.repcamai.app,RepCam AI - Rep Counter AI,Infinity Industries,United Kingdom,niche_discipline,3,"1,000+",2029,,,,,,,,,,0,2026-07-17,2026-09-25,rep_counter_single_exercise,true,true,true,false
+exerciseapp.exerciseai.gymexerciseguidelibrary,Gym Exercise Guide & Library,World Gym Fitness JS,Colombia,programs_coaching,3,"1,000+",1985,,,,,,,,,,0,2025-04-06,2025-04-13,exercise_library,true,true,true,true
+coach.overload,Overload - Workout Tracking,Overload App,France,strength_tracker,3,"1,000+",1903,,,,,,,,,,0,2024-12-11,2026-12-01,tracker,true,true,true,false
+com.salahg.PlayThenics,PlayThenics: Calisthenics,PlayThenics,Algeria,niche_discipline,3,"1,000+",1898,,,,,,,,,,0,2025-08-02,2026-12-04,calisthenics,true,true,true,false
+com.myheev.absworkout,Abs Workout,ZEON Inc.,Russia,massmarket_home_workout,3,"1,000+",1856,,,,,,,,,,0,2021-11-27,2025-11-01,home_generic,true,true,false,true
+com.dumbbellworkout_2025,Dumbbell Workout at Home,FitnessZone Apps,India,massmarket_home_workout,3,"1,000+",1840,,,,,,,,,,0,2026-04-19,2026-11-10,home_gym_generic,true,true,false,true
+com.trainerize.rtfitness,The Barbell Club,Trainerize CBA-STUDIO 1,United States,gym_chain_member,3,"1,000+",1821,,,,,,,,,,0,2022-12-29,2026-08-20,white_label_club_app,false,true,false,false
+com.strengthlevel.platecalcapp,Plate Calculator,Strength Level,United Kingdom,niche_discipline,3,"1,000+",1798,,,,,,,,,,1,2025-02-26,2026-03-25,powerlifting_calculators,true,true,true,true
+com.sportmanager.repmax,1RM Calculator by SportManager,Grupo SportManager,Argentina,niche_discipline,3,"1,000+",1789,,,,,,,,,,1,2025-04-22,2025-04-22,powerlifting_calculators,true,true,false,false
+com.nikita.interval_timer,SimplyTimer Interval Timer App,N I K I T A,Germany,niche_discipline,3,"1,000+",1762,,,,,,,,,,0,2024-01-05,2026-04-06,timer,true,true,false,false
+tech.lausiv.workouttimer,Interval Timer: HIIT & Gym,ICU Development,Switzerland,niche_discipline,3,"1,000+",1758,,,,,,,,,,0,2026-03-04,2026-08-14,timer,true,true,true,false
+com.kj2147938667.app,Simple Strength: Women 40+,Simple Strength,New Zealand,programs_coaching,3,"1,000+",1587,,,,,,,,,,1,2025-08-04,2026-11-13,plans_programs,true,true,false,false
+com.expofedir.POT,Progressive Overload Tracker,FedirDev,Croatia,strength_tracker,3,"1,000+",1512,,,,,,,,,,1,2025-08-12,2026-09-11,tracker,true,true,false,false
+com.adherb.strongcurvesnative,Strong Curves: Home Workouts,Viking Tech Pty Ltd,Australia,massmarket_home_workout,3,"1,000+",1505,23,5,,,,,,,,1,2025-11-26,2026-10-03,home_generic,true,true,true,false
+com.roli.intervals,Interval Timer HIIT Workout,Roli LLC,United States,niche_discipline,3,"1,000+",1497,9,3.5,,,,,,,,0,2026-09-27,2026-12-06,timer,true,true,true,false
+com.strength.training.women,Workout for Women & Planner,ABTech Apps,Pakistan,massmarket_home_workout,3,"1,000+",1468,,,,,,,,,,0,2026-08-21,2026-08-21,home_generic,true,true,true,false
+com.swoltime,SwolTime - HIIT Interval Timer,SWOL L.L.C.,United States,niche_discipline,3,"1,000+",1461,20,5,,,,,,,,0,2023-01-13,2025-04-06,timer,true,true,true,false
+com.liftedlifting.app,Lifted Lifting,Elyse Herback,Canada,coaching_platform_b2b,3,"1,000+",1458,12,4.9,,,,,,,,0,2023-10-16,2026-03-17,coach_client_platform,false,true,false,false
+com.scanlystudio.ariahealth,Workout for Women Home Fitness,Lakeside Digital,Germany,massmarket_home_workout,3,"1,000+",1432,,,,,,,,,,0,2026-08-20,2026-11-22,home_generic,true,true,true,false
+ie.zappy.fennec.strongpilateshq,STRONG Pilates Global,Glofox Developers,United States,gym_chain_member,3,"1,000+",1301,,,,,,,,,,0,2026-01-28,2026-10-22,white_label_club_app,false,true,false,false
+com.trainerize.chicagoprimalapp,Kettlebell Transformation,Trainerize CBA-STUDIO 1,United States,gym_chain_member,3,"1,000+",1272,10,4.5,,,,,,,,0,2023-01-17,2026-09-15,white_label_club_app,false,true,false,false
+com.trainerize.kettlebellathletes,Kettlebell Athletes,Trainerize CBA-STUDIO 1,United States,gym_chain_member,3,"1,000+",1223,25,4.5,,,,,,,,0,2023-03-29,2026-08-21,white_label_club_app,false,true,false,false
+com.trainerize.americanbarbellclubs,American Barbell,Ignite Engagement,United States,programs_coaching,3,"1,000+",1156,,,,,,,,,,1,2024-10-30,2026-10-02,plans_programs,true,true,false,false
+com.clubspire.android.hypertrophygym,Hypertrophy Gym,INSPIRE CZ s.r.o.,Czechia,gym_chain_member,3,"1,000+",1151,,,,,,,,,,0,2024-12-12,2026-02-04,chain_or_club,false,true,false,false
+com.run_log,Run-Log: Training Diary,Run-Log,Poland,other_fitness,3,"1,000+",1108,,,,,,,,,,0,2026-04-01,2026-04-22,running,false,true,false,false
+com.sapplify.sweight,sWeight - Weight Loss Tracker,sapplify,Slovakia,nutrition_adjacent,3,"1,000+",1080,,,,,,,,,,0,2025-07-15,2026-12-07,diet_program,false,true,true,false
+com.gettorqapp.app,TorQ: AI Personal Trainer,TorQ App LLC,United States,ai_planner,3,"1,000+",1041,,,,,,,,,,0,2026-11-23,2026-12-08,ai_planner,true,true,true,false
+com.despia.repcount,REPcount: Exercise Rep Counter,Albrektsson Innovations AB,Sweden,niche_discipline,3,500+,997,,,,,,,,,,1,2026-04-15,2026-10-30,rep_counter_single_exercise,true,true,true,false
+com.repeat.fitnesscoaching,ProCoach: Personal Trainer App,Foxira Labs LLC,United States,programs_coaching,3,500+,982,,,,,,,,,,0,2023-02-11,2026-12-06,human_coaching,true,true,true,false
+com.memoryleek.logr,Logr: Strength & Gym Log,Memory Leek,United Kingdom,strength_tracker,3,500+,955,,,,,,,,,,0,2026-03-03,2026-06-05,tracker,true,true,true,false
+io.everfit.wlstrongverse,Andry Strong Universe,Andry Strong,United Arab Emirates,niche_discipline,3,500+,908,,,,,,,,,,1,2025-06-08,2026-10-28,calisthenics,true,true,false,false
+com.liftapp.android,Lift App: Weightlifting,Athletic AI,Canada,niche_discipline,3,500+,907,,,,,,,,,,0,2026-08-04,2026-12-03,powerlifting_calculators,true,true,true,false
+com.powercrafttraining.bellsandmoves,B&M: Kettlebell Workout Plans,Power Craft Training,United States,niche_discipline,3,500+,860,35,4.8,,,,,,,,0,2026-08-11,2026-11-22,kettlebell,true,true,true,false
+com.thebarbellballerina.app,The Barbell Ballerina,The Barbell Ballerina LLC,United States,programs_coaching,3,500+,855,,,,,,,,,,1,2026-06-09,2026-12-08,plans_programs,true,true,true,false
+com.wallmann.simple_fitness,SimpleFit Hypertrophy Strength,Exercisable GmbH,Germany,ai_planner,3,500+,853,,,,,,,,,,1,2024-02-09,2026-08-19,ai_planner,true,true,true,false
+app.lecoach,LeCoach AI cycling coach,GYN Health,Netherlands,other_fitness,3,500+,818,,,,,,,,,,0,2026-09-02,2026-12-02,cycling,false,true,false,false
+th.majimesoft.lifting_calculator,"1RM, RPE & Fat Calc - MachoMAX",MajimeSoft,Thailand,niche_discipline,3,500+,814,,,,,,,,,,1,2025-11-14,2026-11-01,powerlifting_calculators,true,true,false,true
+com.worldgymfitness.dumbbellworkoutdumbbellsexercisespro,Dumbbell Training ExercisesPRO,World Gym Fitness JS,Colombia,programs_coaching,3,500+,809,,,,,,,,,,0,2019-10-04,2022-10-03,plans_programs,true,false,false,false
+com.knockdream.power,Power VBT: Barbell 1RM,KnockDream Technology,China,niche_discipline,3,500+,792,,,,,,,,,,0,2026-07-29,2026-11-27,powerlifting_calculators,true,true,true,false
+com.formstreak.formstreak,Cadence: Push Up & Rep Counter,Wafou,France,niche_discipline,3,500+,782,,,,,,,,,,0,2026-07-25,2026-12-08,rep_counter_single_exercise,true,true,false,false
+app.mhphysique.fitness,MH Physique: Hypertrophy App,Henselmans Ventures LLC,United States,programs_coaching,3,500+,774,,,,,,,,,,1,2026-04-08,2026-11-23,plans_programs,true,true,true,false
+com.gbpersonaltraining.kettlebellworkouts,Kettlebell Workouts by Greg,Greg Brookes,United Kingdom,niche_discipline,3,500+,762,,,,,,,,,,1,2026-11-27,2026-12-04,kettlebell,true,true,true,false
+com.joshapproved.freeworkouttimer,Workout Timer: Interval HIIT,Josh Approved LLC,United States,niche_discipline,3,500+,746,17,4.8,,,,,,,,0,2026-06-08,2026-11-11,timer,true,true,true,false
+com.sarox.mobile,Sarox: Coach Powerlifting IA,Sarox powerlifting,France,niche_discipline,3,500+,723,,,,,,,,,,0,2026-03-14,2026-11-21,powerlifting_calculators,true,true,true,false
+com.braziusProductions.streetliftingcalculator,Streetlifter - 1RM calculator,Brazius Productions,Lithuania,niche_discipline,3,500+,670,,,,,,,,,,0,2025-07-07,2025-07-07,powerlifting_calculators,true,true,false,true
+com.sarasoft.es.madcow_5x5,MadCow 5x5 Workout Logger,SaraSoft,Netherlands,strength_tracker,3,500+,658,,,,,,,,,,1,2025-11-28,2026-05-09,tracker,true,true,true,false
+be.foxtastic.battlerope,Battle Rope Workouts: HIIT,Foxtastic SRL,Belgium,niche_discipline,3,500+,638,,,,,,,,,,1,2026-02-17,2026-12-08,timer,true,true,true,false
+com.rai.ai_trainer,Trainer AI,Trainer AI,Ukraine,ai_planner,3,500+,554,,,,,,,,,,0,2025-11-06,2026-12-02,ai_planner,true,true,true,false
+com.ravzen.cardioworkout,Cardio Workout at Home: HIIT,RAVZEN ENTERPRISES,India,massmarket_home_workout,3,500+,551,,,,,,,,,,1,2026-10-05,2026-12-08,home_generic,true,true,true,false
+com.inventechgroup.buzzend,Buzzend: AI Rep Counter,InvenTech Group,United States,niche_discipline,3,500+,527,,,,,,,,,,0,2022-11-19,2026-12-09,rep_counter_single_exercise,true,true,false,false
+com.bibire.simple5x5,Simple 5x5,Andrew Bibire,United States,strength_tracker,3,500+,518,25,5,,,,,,,,1,2025-10-31,2025-10-31,tracker,true,true,false,false
+com.paintingstack.kountrain,Kountrain: Simple Rep Counter,Paintingstack Technologies,Chile,niche_discipline,3,500+,511,,,,,,,,,,0,2026-03-13,2026-12-02,rep_counter_single_exercise,true,true,true,false
+com.annrstudio.hiittimer,HIIT Timer - Interval & Tabata,ANNR Studio,Netherlands,niche_discipline,3,500+,506,,,,,,,,,,0,2026-05-12,2026-07-29,timer,true,true,false,false
+com.gymfitness.dumbbellhomeworkoutbarbellworkoutathomepro,Dumbbell & Barbell Workout PRO,Javier Leonardo Uñate Romero,Colombia,programs_coaching,3,100+,488,,,,,,,,,,0,2020-05-11,2024-03-27,plans_programs,true,false,false,false
+com.overloadtracker,Overload: Gym Workout Tracker,Overload Tracker,India,strength_tracker,3,100+,484,,,,,,,,,,1,2026-01-08,2026-07-16,tracker,true,true,false,false
+io.gymbud.app,GymBud - Personal Trainer,Doers Innovation Group,United States,coaching_platform_b2b,3,100+,483,,,,,,,,,,0,2026-02-24,2026-12-02,coach_client_platform,false,true,false,false
+tokyo.gymdiary.gymdiary_flutter,Gym Diary: Gym & Food Tracker,Studio Babe,Japan,strength_tracker,3,100+,463,,,,,,,,,,0,2026-06-09,2026-11-16,tracker,true,true,true,false
+app.logr,Logr: Gym Workout Tracker Log,"BlueGem, LLC",United States,strength_tracker,3,100+,456,,,,,,,,,,1,2026-11-08,2026-12-10,tracker,true,true,true,false
+app.web.theweightcalendar,WeightLog - Daily Weight Log,Naoki Otsu,Japan,nutrition_adjacent,3,100+,438,,,,,,,,,,0,2026-10-06,2026-12-09,weight_tracking,false,true,false,false
+com.dusk.reps,reps - Push Pull Legs Log,Dusk Enterprise,Kuwait,strength_tracker,3,100+,423,,,,,,,,,,0,2026-09-12,2026-09-12,tracker,true,true,false,false
+com.nbros.fortime,DODAL: Rep Counter Workout,엔브로스,South Korea,niche_discipline,3,100+,418,,,,,,,,,,1,2026-10-09,2026-10-19,rep_counter_single_exercise,true,true,true,false
+com.ndoy.liftlog,Training Arc: Hypertrophy App,Boring Buffs,United States,strength_tracker,3,100+,417,,,,,,,,,,0,2025-07-22,2026-12-01,tracker,true,true,true,false
+com.jiminseong.workoutlog,LOG - Workout Tracker Gym Log,LOG Studio,South Korea,strength_tracker,3,100+,409,,,,,,,,,,0,2026-07-13,2026-12-08,tracker,true,true,true,true
+com.MaarcoDev.calisthenicsranking,Calisthenics Workout & Rank,Workout Master,Italy,niche_discipline,3,100+,386,,,,,,,,,,0,2026-10-17,2026-12-11,calisthenics,true,true,true,false
+com.heaox.wellness.aifitness,AI Fitness: Personal Trainer,Heaox Wellness LLP,India,ai_planner,3,100+,376,,,,,,,,,,0,2025-08-22,2026-10-29,ai_planner,true,true,true,false
+com.paoloaru.rpecalculator,RPE Calculator: Powerlifting,Paolo Aru,Italy,niche_discipline,3,100+,376,,,,,,,,,,0,2026-08-12,2026-10-16,powerlifting_calculators,true,true,true,false
+com.pushpress.crossfitlah,CrossFit Lah,"PushPress, Inc.",United States,gym_chain_member,3,100+,375,,,,,,,,,,0,2021-12-22,2026-12-09,white_label_club_app,false,true,false,false
+fitness.vigour.strength,Strength Workouts: Gym Planner,Vigour Fitness,United Kingdom,strength_tracker,3,100+,367,,,,,,,,,,0,2026-06-10,2026-12-02,tracker,true,true,true,false
+com.redicionstudio.flexset,Dumbbell & Barbell Workout App,Redicion Studio,Germany,strength_tracker,3,100+,329,,,,,,,,,,1,2026-07-09,2026-07-16,tracker,true,true,true,false
+com.pushpress.crossfitdc,CrossFit DC,"PushPress, Inc.",United States,gym_chain_member,3,100+,310,,,,,,,,,,1,2023-10-17,2026-12-10,white_label_club_app,false,true,false,false
+com.kpindustries.ironless,Calisthenics: Every Skill,WellMate,France,niche_discipline,3,100+,307,,,,,,,,,,0,2026-10-28,2026-10-28,calisthenics,true,true,true,false
+com.pushpress.thebarbellbase,The Barbell Base,"PushPress, Inc.",United States,gym_chain_member,3,100+,294,,,,,,,,,,1,2022-04-26,2026-12-10,white_label_club_app,false,true,false,false
+id.ihwan.repcounter,Push Up Counter: AI Rep Count,Value Software Factory,Indonesia,niche_discipline,3,100+,284,,,,,,,,,,0,2026-11-07,2026-12-05,rep_counter_single_exercise,true,true,true,true
+techarenaapps.intervaltimer.workouttimer,Interval Timer – HIIT Workout,Tech Arena Apps,Pakistan,niche_discipline,3,100+,284,,,,,,,,,,0,2026-03-10,2026-03-10,timer,true,true,false,false
+com.trainerize.southsidebarbell,Southside Barbell Online,Ignite Engagement,United States,programs_coaching,3,100+,268,,,,,,,,,,0,2024-03-18,2026-08-21,plans_programs,true,true,false,false
+com.malph.onerm_log,1RM LOG - CrossFit & Gym PR,malph,South Korea,niche_discipline,3,100+,261,,,,,,,,,,0,2026-02-09,2026-02-08,powerlifting_calculators,true,true,false,true
+com.deltalo.repcam,RepCam: AI Push-up Counter,DeltaLo,Türkiye,niche_discipline,3,100+,256,,,,,,,,,,0,2026-11-16,2026-12-10,rep_counter_single_exercise,true,true,false,true
+com.kettlebellxp.mobile,KettlebellXP — Train & Rank,Kettlebell Collective,United States,niche_discipline,3,100+,248,,,,,,,,,,0,2026-06-17,2026-12-10,kettlebell,true,true,true,false
+com.overload.gym,Overload: Gym Workout Tracker,build-better,India,strength_tracker,3,100+,241,,,,,,,,,,0,2026-01-11,2026-03-14,tracker,true,true,false,false
+com.powercrafttraining.kettlebellwomen,Kettlebell Workouts for Women,Power Craft Training,United States,niche_discipline,3,100+,236,,,,,,,,,,0,2026-11-17,2026-12-10,kettlebell,true,true,true,false
+app.kettlebellprotocol,Kettlebell Protocol,EQuimper,Canada,niche_discipline,3,100+,230,,,,,,,,,,0,2026-06-01,2026-12-06,kettlebell,true,true,true,false
+com.overload.tracker,Overload: AI Fitness Coach,build-better,India,ai_planner,3,100+,224,,,,,,,,,,0,2026-10-27,2026-11-29,ai_planner,true,true,true,false
+com.worldgymfitness.barbellworkoutsbarbellexercisespro,Barbell Workout - Routines PRO,World Gym Fitness JS,Colombia,programs_coaching,3,100+,224,,,,,,,,,,0,2019-11-16,2022-10-22,plans_programs,true,false,false,false
+com.represt.app,RepRest: Set & Rest Timer,jiachao Ding,China,niche_discipline,3,100+,222,,,,,,,,,,0,2026-05-29,2026-05-30,timer,true,true,true,false
+com.treshna.memberportal.bionicbarbell,Bionic Barbell,GymMaster,New Zealand,gym_chain_member,3,100+,221,,,,,,,,,,0,2026-03-15,2026-03-15,white_label_club_app,false,true,false,false
+com.pushpress.crossfitlcvalley,CrossFit LC Valley,"PushPress, Inc.",United States,gym_chain_member,3,100+,220,,,,,,,,,,1,2021-10-14,2026-12-09,white_label_club_app,false,true,false,false
+ch.powerliftingLausanne.app,Powerlifting Lausanne,Vladimir Mbassi,Switzerland,niche_discipline,3,100+,214,,,,,,,,,,1,2026-01-26,2026-11-28,powerlifting_calculators,true,true,false,false
+com.simonschoen.intervals,Intervals: Timer Builder,Simon Schoen,Germany,niche_discipline,3,100+,214,,,,,,,,,,0,2026-03-05,2026-11-27,timer,true,true,true,false
+com.bareboneskettlebellclub.bbkc,Bare Bones Kettlebell Club,Bare Bones Kettlebell Club,United States,niche_discipline,3,100+,212,,,,,,,,,,0,2026-08-05,2026-10-15,kettlebell,true,true,true,false
+com.danyzou.ccorner,Calisthenics Corner: Workout,D-Corp Studio,France,niche_discipline,3,100+,210,,,,,,,,,,0,2026-10-19,2026-12-10,calisthenics,true,true,true,false
+com.dovedstudio.titangrips.powerlifting,Powerlifting AI: Gym Coach,Doved Studio,France,niche_discipline,3,100+,200,,,,,,,,,,1,2026-10-15,2026-12-10,powerlifting_calculators,true,true,true,false
+com.peliken.calisthenics.workout.bodyweight.home,Calisthenics Workout at Home,PeliKeN Game Studio,Ukraine,niche_discipline,3,100+,181,,,,,,,,,,0,2026-12-03,2026-12-04,calisthenics,true,true,true,false
+com.weightplatecalculator.app,Weight Plate Calculator,Outbound Studio,United States,niche_discipline,3,100+,177,,,,,,,,,,0,2026-03-07,2026-11-24,powerlifting_calculators,true,true,true,true
+com.paulkoepke.platesAndWeight,Plates and Weight calculator,Paul Koepke,United States,niche_discipline,3,100+,171,,,,,,,,,,0,2023-09-09,2026-07-23,powerlifting_calculators,true,true,false,false
+com.pushpress.crossfitdurst,CrossFit Durst,"PushPress, Inc.",United States,gym_chain_member,3,100+,169,,,,,,,,,,1,2024-11-22,2026-12-09,white_label_club_app,false,true,false,false
+com.pushpress.crossfitamrock,CrossFit AMROCK,"PushPress, Inc.",United States,gym_chain_member,3,100+,165,,,,,,,,,,1,2024-04-25,2026-12-10,white_label_club_app,false,true,false,false
+com.pushpress.crossfitsuper7,CrossFit Super7,"PushPress, Inc.",United States,gym_chain_member,3,100+,154,,,,,,,,,,1,2025-09-30,2025-09-30,white_label_club_app,false,true,false,false
+com.yawning.powerbuilding,Powerlifting Made Easy,TechSpectrum Solutions,United Kingdom,niche_discipline,3,100+,147,,,,,,,,,,0,2025-12-04,2025-12-04,powerlifting_calculators,true,true,true,false
+com.aifitnesscoach.android,Fitness Coach AI: Home Workout,Fitness Coach AI,Peru,ai_planner,3,100+,146,,,,,,,,,,0,2026-08-18,2026-12-08,ai_planner,true,true,true,false
+it.gymdiary.app,Gym Diary,Gabriele Scapellato,Italy,strength_tracker,3,100+,146,,,,,,,,,,1,2026-02-28,2026-11-28,tracker,true,true,false,true
+com.superfit.aifitness,Superfit: AI Fitness Coach,NT Labs,India,ai_planner,3,100+,145,,,,,,,,,,0,2026-09-21,2026-12-05,ai_planner,true,true,false,false
+com.trainerize.barbellsandbabies,Barbells and Babies,Trainerize CBA-STUDIO 2,United States,gym_chain_member,3,100+,144,,,,,,,,,,1,2023-04-10,2026-08-21,white_label_club_app,false,true,false,false
+com.pushpress.crossfitamsee,CrossFit am See,"PushPress, Inc.",United States,gym_chain_member,3,100+,141,,,,,,,,,,1,2025-04-25,2026-06-05,white_label_club_app,false,true,false,false
+com.dante.ultimate_plate_calculator,Ultimate Plate Calculator,DFS.SoftwareDev,Chile,niche_discipline,3,100+,139,,,,,,,,,,1,2026-03-19,2026-03-19,powerlifting_calculators,true,true,false,false
+com.eniac.calculadora1rm,1RM Pro: Strength Calculator,Eniac-chile,Chile,niche_discipline,3,100+,136,,,,,,,,,,0,2026-02-16,2026-10-23,powerlifting_calculators,true,true,false,true
+com.lifterlog.app,Lifter Log – Workout Tracker,lifterLog,Poland,strength_tracker,3,100+,135,,,,,,,,,,1,2026-07-04,2026-11-29,tracker,true,true,true,false
+com.gymapp.overload,Overload: Progression Tracker,Overload Gym,United Kingdom,niche_discipline,3,100+,133,,,,,,,,,,1,2026-05-30,2026-08-29,powerlifting_calculators,true,true,false,false
+com.pushpress.crossfitunconquered,CrossFit Unconquered,"PushPress, Inc.",United States,gym_chain_member,3,100+,130,,,,,,,,,,0,2023-05-23,2026-12-10,white_label_club_app,false,true,false,false
+ironclub.pro,AI Workout Planner: Ironclub,Lixone inc.,Canada,ai_planner,3,100+,129,,,,,,,,,,0,2023-01-19,2026-11-20,ai_planner,true,true,true,false
+com.gymingo.tracker,Gymingo: Push Pull Legs Split,Ai Apps Lab,Türkiye,strength_tracker,3,100+,128,,,,,,,,,,1,2026-04-29,2026-12-06,tracker,true,true,false,false
+com.yourtrainer.app,YourTrainer: Personal Training,YourTrainer,India,programs_coaching,3,100+,122,,,,,,,,,,0,2026-08-21,2026-10-25,human_coaching,true,true,false,false
+io.pelaris.app,Pelaris: AI Fitness Coach,Bradley Hunt,Australia,ai_planner,3,100+,118,,,,,,,,,,1,2026-08-17,2026-12-11,ai_planner,true,true,true,false
+com.ahmaddiab.barload,Barload: Plate Calculator,Ahmad Diab,Palestine,niche_discipline,3,100+,113,,,,,,,,,,1,2026-10-23,2026-10-24,powerlifting_calculators,true,true,false,false
+com.e1rm.calculator,E1RM Calculator,GooseCo,Ireland,niche_discipline,3,100+,106,,,,,,,,,,0,2025-11-21,2026-07-26,powerlifting_calculators,true,true,true,false
+cc.hyperhuman.club.hyperfit,HyperFitness: AI Fitness Coach,Hyperhuman,Romania,ai_planner,3,100+,103,,,,,,,,,,0,2024-02-03,2026-11-27,ai_planner,true,true,false,false
+com.hypertrophyrank.app,HyperTrophy Rank,EmyWeb Studio,Mexico,strength_tracker,3,50+,96,,,,,,,,,,1,2026-11-23,2026-11-24,tracker,true,true,true,false
+com.arketa.barbellsgym,BarBells Gym App,Arketa Fitness,United States,programs_coaching,3,50+,95,,,,,,,,,,0,2026-02-03,2026-09-08,plans_programs,true,true,false,false
+kz.hiit,HIIT,Marat Sharipov,Kazakhstan,massmarket_home_workout,3,50+,91,,,,,,,,,,0,,2026-10-02,home_generic,true,true,false,false
+com.powerbuilder.powerbuilder,PowerBuilder: Gym Workout Log,DaxFit,Brazil,strength_tracker,3,50+,90,,,,,,,,,,0,2026-11-26,2026-12-09,tracker,true,true,true,false
+com.elcodev.starterset,Starter Set: Dumbbell Workouts,"Elco Dev, LLC",United States,programs_coaching,3,50+,89,,,,,,,,,,0,2026-09-28,2026-11-06,plans_programs,true,true,true,false
+com.appforge.plate_calc,Plate Calculator & PR Tracker,Beyond Tomit,Israel,niche_discipline,3,50+,85,,,,,,,,,,1,2026-08-29,2026-08-29,powerlifting_calculators,true,true,false,true
+com.gapps.fitnessdumbbell,Dumbbell Strength Plan: Home,Geert van Drunen,Netherlands,programs_coaching,3,50+,83,,,,,,,,,,0,2026-11-24,2026-11-25,plans_programs,true,true,true,true
+com.gymmanager.powerliftinggymapp,Power Powerlifting Gym,GYMMANAGER INTERNATIONAL,Poland,niche_discipline,3,50+,83,,,,,,,,,,0,2026-04-22,2026-10-29,powerlifting_calculators,true,true,false,false
+com.thepowerliftinggym.community.redesign.own,The Powerlifting Gym,ThePowerliftingGym,United States,niche_discipline,3,50+,83,,,,,,,,,,0,2026-02-17,2026-08-12,powerlifting_calculators,true,true,false,false
+com.abdullahkakar.absworkoutathome,Abs Workout at Home: Six Pack,Abdullah Khan Kakar,Pakistan,massmarket_home_workout,3,50+,77,,,,,,,,,,1,2026-11-24,2026-12-09,home_generic,true,true,false,false
+com.ironrank.app,1RM Calculator - One Rep Max,Maxiteer,Tunisia,niche_discipline,3,50+,76,,,,,,,,,,0,2026-04-25,2026-10-31,powerlifting_calculators,true,true,true,true
+com.lenkolab.reptick,RepTick: Rep Counter & Timer,LenkoLab,Portugal,niche_discipline,3,50+,74,,,,,,,,,,1,2026-11-08,2026-11-08,rep_counter_single_exercise,true,true,false,false
+com.pushpress.crossfitwhittier,CrossFit Whittier,"PushPress, Inc.",United States,gym_chain_member,3,50+,74,,,,,,,,,,1,2026-01-30,2026-01-30,white_label_club_app,false,true,false,false
+com.pushpress.crossfitfig,CrossFit FIG,"PushPress, Inc.",United States,gym_chain_member,3,50+,73,,,,,,,,,,0,2025-02-27,2026-12-10,white_label_club_app,false,true,false,false
+com.mesostrength.app,Mesostrength Hypertrophy,Mesostrength,Thailand,strength_tracker,3,50+,72,,,,,,,,,,0,2026-08-16,2026-11-06,tracker,true,true,true,false
+com.skynetcoaching.teamapp,WORKSET: Powerlifting Training,Skynet Coaching Inc,United States,niche_discipline,3,50+,72,,,,,,,,,,0,2026-10-11,2026-11-26,powerlifting_calculators,true,true,true,false
+com.barbellbitesapp.twa,BarbellBites: Gym & Macros,Barbellbites,United Kingdom,strength_tracker,3,50+,71,,,,,,,,,,1,2026-03-16,2026-11-19,tracker,true,true,true,false
+com.dactechstudio.repal,REP AI: Gym & Home Rep Counter,DAC Tech Development,Vietnam,niche_discipline,3,50+,71,,,,,,,,,,0,2026-10-30,2026-12-03,rep_counter_single_exercise,true,true,true,false
+com.overloadtrainer.app,Overload Trainer - Gym Coach,Sébastien Graf,Switzerland,ai_planner,3,50+,66,,,,,,,,,,0,2026-04-14,2026-09-09,ai_planner,true,true,true,false
+app.greenpulselabs.calisthenics,Calisthenics 30: Home Workout,GREENPULSE LABS,Sweden,niche_discipline,3,50+,55,,,,,,,,,,0,2026-12-06,2026-12-06,calisthenics,true,true,true,false
+app.rirlift.android,RIRLift: Hypertrophy Log,DATAFINITY AB,Sweden,ai_planner,3,50+,55,,,,,,,,,,0,2026-12-02,2026-12-02,ai_planner,true,true,true,false
+com.dovedstudio.titangrips.bodybuilding,Bodybuilding AI: Coach,Doved Studio,France,ai_planner,3,50+,55,,,,,,,,,,0,2026-10-15,2026-12-10,ai_planner,true,true,true,false
+studio.dev.mi1y.repmax,RepMax: 1RM Calculator & PR,Mi1y Studio,Poland,niche_discipline,3,50+,53,,,,,,,,,,0,2026-10-04,2026-12-06,powerlifting_calculators,true,true,true,true
+com.pushpress.hiititfitness,HIIT It Fitness,"PushPress, Inc.",United States,gym_chain_member,3,50+,51,,,,,,,,,,0,2023-11-16,2026-12-09,white_label_club_app,false,true,false,false
+com.zapfireapps.barbellbrains,Barbell Brains,Zapfire Apps,India,strength_tracker,3,50+,51,,,,,,,,,,0,2026-04-02,2026-06-16,tracker,true,true,true,false
+app.overload,REGOL: Progressive Overload,REGOL,Belgium,strength_tracker,3,50+,50,,,,,,,,,,0,2026-11-08,2026-11-26,tracker,true,true,true,false
+com.barbellhub.barbell_hub_mobile,BarbellHub,BarbellHub,Colombia,programs_coaching,3,50+,50,,,,,,,,,,0,2026-08-31,2026-12-09,plans_programs,true,true,true,false
+com.barbelltherapyandperformance.train.own,Barbell Therapy & Performance,Barbell Therapy,United States,programs_coaching,3,10+,49,,,,,,,,,,0,2025-09-16,2026-10-13,plans_programs,true,true,false,false
+com.lache.liftnote,Liftory: Workout Log & Tracker,devmlache,South Korea,strength_tracker,3,10+,49,,,,,,,,,,0,2026-11-15,2026-11-28,tracker,true,true,true,true
+com.mycompany.progessiveoverload,Progressive Overload,Cynetric Software Corporation,Canada,strength_tracker,3,10+,48,,,,,,,,,,1,2026-07-16,2026-11-23,tracker,true,true,false,false
+com.chairfit.app,Home Workout for Men & Women,AI Mobile App Labs,Ukraine,massmarket_home_workout,3,,46,,,,,,,,,,0,,2026-12-05,home_generic,true,false,false,true
+app.strongandfit,Strong & Fit,Digital Lama Studio,Romania,strength_tracker,3,10+,45,,,,,,,,,,1,2026-08-01,2026-11-12,tracker,true,true,true,false
+com.grindup.app,GrindUp: Powerlifting & Street,GrindUp,France,niche_discipline,3,10+,45,,,,,,,,,,0,,2026-12-06,powerlifting_calculators,true,true,false,false
+com.pushpress.brickandbarbell,Brick & Barbell,"PushPress, Inc.",United States,gym_chain_member,3,10+,45,,,,,,,,,,0,2026-03-27,2026-03-27,white_label_club_app,false,true,false,false
+com.trainerize.strongbystacey,Strong by Stacey,Trainerize CBA-STUDIO 2,United States,gym_chain_member,3,10+,43,,,,,,,,,,0,2024-08-20,2026-06-24,white_label_club_app,false,true,false,false
+com.rafahsap.onermcalculator,1RM Calculator,MAGEDİGİTAL ELEKTRONİK VE BİLİŞİM HİZ. LTD. ŞTİ.,Türkiye,niche_discipline,3,10+,42,,,,,,,,,,0,2026-04-22,2026-04-29,powerlifting_calculators,true,true,false,false
+com.australianstrengthcoach.strong,STRONG by Aus Strength Coach,Base Body Company PTY LTD,Australia,programs_coaching,3,10+,41,,,,,,,,,,1,2026-12-03,2026-12-04,plans_programs,true,true,false,false
+com.belevier.handful,AI Personal Trainer,Xanadu Lynx,United Kingdom,ai_planner,3,10+,41,,,,,,,,,,0,2026-11-25,2026-12-08,ai_planner,true,true,true,false
+com.gymmonster.app,Bodybuilding app: GymMonster,MCDevLabs,United Kingdom,strength_tracker,3,10+,41,,,,,,,,,,0,2026-07-22,2026-12-04,tracker,true,true,true,false
+com.lifespike.app,LifeSpike: Kettlebell Workouts,Maxime Studios,United Kingdom,niche_discipline,3,10+,39,,,,,,,,,,0,2026-06-02,2026-11-28,kettlebell,true,true,true,false
+com.trainerize.beyondbarbell,Beyond Barbell App,Trainerize CBA-STUDIO 2,United States,gym_chain_member,3,10+,39,,,,,,,,,,0,2025-05-30,2026-08-21,white_label_club_app,false,true,false,false
+app.gymnavi,GymNavi: AI Personal Trainer,Kamil Wisniowski,Poland,ai_planner,3,10+,38,,,,,,,,,,0,2026-10-25,2026-11-04,ai_planner,true,true,true,false
+com.fitcoach.ai.workout,FitCoach AI: Gym Workout Log,Pippi,Vietnam,strength_tracker,3,10+,38,,,,,,,,,,0,2026-11-23,2026-12-06,tracker_with_ai,true,true,false,false
+com.karai.app,Karai Fit: AI Personal Trainer,KARAI,Brazil,ai_planner,3,10+,36,,,,,,,,,,0,2026-10-17,2026-11-28,ai_planner,true,true,true,false
+com.studiosweetapps.tabatatimer,Tabata Timer: HIIT Interval,Studio Sweet Apps,Morocco,niche_discipline,3,10+,34,,,,,,,,,,0,2026-11-27,2026-11-27,timer,true,true,false,false
+pl.kubaskiba.barbellvelocity,Barbell Velocity,pl.kubaskiba,Poland,niche_discipline,3,10+,34,,,,,,,,,,0,2026-11-30,2026-11-30,powerlifting_calculators,true,true,false,false
+com.abcmuscle.calisthenics,Calisthenics Pro: Home Workout,abcmuscle,United States,niche_discipline,3,10+,33,,,,,,,,,,0,2026-11-28,2026-12-10,calisthenics,true,true,false,false
+com.simonj.pushupcounter,RepRing: Push Up Squat Counter,Global Utility App Maker,South Korea,niche_discipline,3,10+,33,,,,,,,,,,0,2026-11-21,2026-12-10,rep_counter_single_exercise,true,true,false,true
+com.adelyons.calisthenicsrepcounter,Calisthenics Rep Counter,Adelyons LLC,United States,niche_discipline,3,10+,30,,,,,,,,,,1,2026-11-17,2026-11-24,calisthenics,true,true,true,false
+com.fitcoach.training,FitCoach: AI Fitness Trainer,Joe.ai,Jordan,ai_planner,3,10+,30,,,,,,,,,,0,2026-09-30,2026-11-24,ai_planner,true,true,true,false
+com.ravzen.hiitworkout,HIIT Workouts: HIIT Timer,RAVZEN ENTERPRISES,India,niche_discipline,3,10+,30,,,,,,,,,,1,2026-10-05,2026-12-08,timer,true,true,true,false
+com.stronggames.dialed,DIALED Progressive Overload,StrongGames,Japan,strength_tracker,3,10+,30,,,,,,,,,,0,2026-08-29,2026-10-19,tracker,true,true,false,false
+dev.franklinblanco.repvana.android,Repvana: Auto Rep Counter,Blanco studios,Spain,niche_discipline,3,10+,30,,,,,,,,,,0,2026-11-24,2026-11-24,rep_counter_single_exercise,true,true,true,false
+com.athletelog.app,AthleteLog: Training Log,AthleteLog,Greece,strength_tracker,3,10+,28,,,,,,,,,,0,2026-08-05,2026-11-07,tracker,true,true,false,false
+com.resttimer.workoutapp,Rest Timer: Workout Interval,Önder Akbulut,Türkiye,niche_discipline,3,10+,28,,,,,,,,,,0,2026-09-09,2026-09-10,timer,true,true,false,true
+com.aevum.app,Gym & Workout Tracker: AEVUM,AEVUM,Germany,strength_tracker,3,10+,27,,,,,,,,,,0,2026-11-16,2026-12-04,tracker,true,true,false,false
+com.repwise.ai,RepWise AI: Rep Counter,Synnax Studio LTD,China,niche_discipline,3,10+,27,,,,,,,,,,0,2026-10-28,2026-12-10,rep_counter_single_exercise,true,true,true,false
+com.veltislabs.repcam,Camera Rep Counter,Veltis Labs,United States,niche_discipline,3,10+,27,,,,,,,,,,1,2026-11-19,2026-11-20,rep_counter_single_exercise,true,true,true,false
+com.yusun.setresttimer,Set Rest Timer,YuSun Lim,South Korea,niche_discipline,3,10+,27,,,,,,,,,,0,2026-07-19,2026-07-20,timer,true,true,false,true
+com.gapps.fitnesskettlebell,Kettlebell Strength Plan,Geert van Drunen,Netherlands,niche_discipline,3,10+,25,,,,,,,,,,0,2026-11-23,2026-11-23,kettlebell,true,true,true,true
+com.plansports.app,PlanSports: AI Fitness Coach,Commercestream Innovate,Romania,ai_planner,3,10+,25,,,,,,,,,,0,2026-10-19,2026-11-24,ai_planner,true,true,true,false
+com.progressivegymplanner.app,Progressive Gym Planner,Progressive Gym Planner,Tunisia,strength_tracker,3,10+,25,,,,,,,,,,0,2026-12-03,2026-12-05,tracker,true,true,true,false
+com.rifat.ppl.push_pull_legs,Steady Set: Push Pull Legs,RTP99 LLC,United States,programs_coaching,3,10+,25,,,,,,,,,,1,2026-10-19,2026-11-12,plans_programs,true,true,false,true
+com.dprados.kettlebellswingsapp,Kettlebell Swings,Diego Prados,Spain,niche_discipline,3,10+,23,,,,,,,,,,0,2026-12-04,2026-12-04,kettlebell,true,true,true,false
+com.idone.boostcoach,BoostCoach - AI Fitness Coach,‫כפיר קניזו‬‎,Israel,ai_planner,3,10+,23,,,,,,,,,,0,2026-11-25,2026-11-26,ai_planner,true,true,true,false
+com.pushpress.crossfit916,CrossFit 916,"PushPress, Inc.",United States,gym_chain_member,3,10+,23,,,,,,,,,,0,2026-05-01,2026-05-01,white_label_club_app,false,true,false,false
+com.sak.gymcoach,AI Fitness Coach,AI Fitness Coach,Qatar,ai_planner,3,10+,23,,,,,,,,,,1,2026-11-27,2026-12-05,ai_planner,true,true,true,false
+com.fadongkwon.exercise_count,Rep Counter Voice,Fadongkwon Soft,South Korea,niche_discipline,3,10+,22,,,,,,,,,,0,2026-11-12,2026-12-01,rep_counter_single_exercise,true,true,false,true
+com.powerlifting.academy,Powerlifting Academy: AI Coach,Johannes Heidt,Germany,niche_discipline,3,10+,22,,,,,,,,,,0,2026-08-22,2026-12-01,powerlifting_calculators,true,true,true,false
+com.barbellbowl.app,Barbell Bowl,speedsharma,India,programs_coaching,3,10+,21,,,,,,,,,,0,2026-10-28,2026-10-30,plans_programs,true,true,false,false
+com.fitledger.fitledger,KD Barbell,KD Barbell,United States,strength_tracker,3,10+,21,,,,,,,,,,0,2026-11-18,2026-12-03,tracker,true,true,false,false
+com.luuk.fitnessapp,GainLog: Strength Training Log,Gainlog,Netherlands,strength_tracker,3,10+,21,,,,,,,,,,0,2026-05-22,2026-05-27,tracker,true,true,true,false
+fitpilot.ai,Plyox: Progressive Overload,ArBu,Spain,strength_tracker,3,10+,20,,,,,,,,,,0,2026-04-20,2026-12-06,tracker,true,true,true,false
+com.toolsmithlabs.platemath,PlateMath: Lift Log & Plates,Fourdot Tech LLC,United States,strength_tracker,3,10+,19,,,,,,,,,,0,2026-10-12,2026-12-07,tracker,true,true,true,false
+com.builtbyjack.rest,Rest Clock: Workout Timer,BuiltByJack,Canada,niche_discipline,3,10+,17,,,,,,,,,,1,2026-12-03,2026-12-06,timer,true,true,true,false
+com.pushpress.barbellathletic,Barbell athletic,"PushPress, Inc.",United States,gym_chain_member,3,10+,17,,,,,,,,,,0,2026-03-27,2026-03-28,white_label_club_app,false,true,false,false
+de.infinityakhi.hefto,1RM Calculator & PR: Hefto,InfinityAkhi,Germany,niche_discipline,3,10+,17,,,,,,,,,,1,2026-10-15,2026-11-10,powerlifting_calculators,true,true,true,true
+dev.nexlytech.ironlore,Progressive Overload: Gym Log,NexlyTech,Pakistan,strength_tracker,3,10+,17,,,,,,,,,,1,2026-11-27,2026-11-28,tracker,true,true,true,false
+hu.dorian.predict,Predict - 1RM Estimator,DForge,Hungary,niche_discipline,3,10+,17,,,,,,,,,,0,2026-11-24,2026-11-24,powerlifting_calculators,true,true,false,true
+com.pixelhub.weightplatecalculator,Weight Plate Calculator,pixelhub,United Kingdom,niche_discipline,3,10+,16,,,,,,,,,,1,2026-11-18,2026-11-24,powerlifting_calculators,true,true,false,false
+com.rutambh.velobar,VeloBar: Barbell Velocity,rutambh,India,niche_discipline,3,10+,16,,,,,,,,,,0,2026-11-21,2026-11-21,powerlifting_calculators,true,true,false,false
+tech.novasaas.evolvy,Workout & Gym Tracker-Evolvy,Novasaas.tech,Spain,strength_tracker,3,10+,16,,,,,,,,,,0,2026-12-08,2026-12-08,tracker,true,true,true,false
+app.gymgirl,GymGirl: Workouts for Women,GymGirl,France,massmarket_home_workout,3,10+,15,,,,,,,,,,0,2026-11-29,2026-12-07,home_generic,true,true,true,false
+com.finshed.loadout,Loadout - Plate Calculator,FinShed,Australia,niche_discipline,3,10+,15,,,,,,,,,,0,2026-11-08,2026-11-19,powerlifting_calculators,true,true,true,true
+com.hereapps.lifttracker,Lift Tracker: Gym Workout Log,HereApps,Türkiye,strength_tracker,3,10+,15,,,,,,,,,,1,2026-11-01,2026-11-02,tracker,true,true,false,false
+com.limitnil.kettlebell,Kettlah: AI Kettlebell Coach,Limitnil,India,niche_discipline,3,10+,15,,,,,,,,,,0,2026-11-18,2026-11-24,kettlebell,true,true,true,false
+com.mesolab.app,Meso Gym: Hypertrophy Planner,Meso Labs,United Kingdom,programs_coaching,3,10+,15,,,,,,,,,,0,2026-11-02,2026-11-07,plans_programs,true,true,true,false
+com.omitkit.reps,Workout Rep Counter · Baro,Lionandthelab Inc.,South Korea,niche_discipline,3,10+,15,,,,,,,,,,1,2026-11-29,2026-12-01,rep_counter_single_exercise,true,true,false,false
+com.urhoba.workouttimer,Workout Timer: HIIT & Tabata,Just English App,Türkiye,niche_discipline,3,10+,15,,,,,,,,,,0,2026-11-29,2026-11-30,timer,true,true,true,true
+com.rainbowtech.smartweight,SMARTWeight: Barbell Loader,LR Studio S.p.A.,Chile,niche_discipline,3,10+,14,,,,,,,,,,0,2026-11-20,2026-11-20,powerlifting_calculators,true,true,true,false
+br.com.onyxtreino.app,ONYX: powerlifting workout app,LCLabz,Brazil,niche_discipline,3,10+,13,,,,,,,,,,0,2026-12-09,2026-12-10,powerlifting_calculators,true,true,false,false
+de.raiworks.bellwise,Bellwise – Kettlebell Training,RAi Works,Germany,niche_discipline,3,10+,12,,,,,,,,,,0,2026-12-03,2026-12-09,kettlebell,true,false,false,false
+dev.alphaloop.liftcalc,LiftCalc - 1RM Calculator,Alphaloop,South Korea,niche_discipline,3,10+,12,,,,,,,,,,0,2026-07-19,2026-07-19,powerlifting_calculators,true,true,false,true
+com.javadruid.onerepmax,1RM Calculator: One-Rep Max,The Java Druid,United States,niche_discipline,3,10+,11,,,,,,,,,,0,2026-11-02,2026-11-09,powerlifting_calculators,true,true,false,true
+com.weightcue.app,WeightCue: Plate Calculator,Orrivue Labs,Spain,niche_discipline,3,10+,11,,,,,,,,,,0,2026-10-30,2026-10-30,powerlifting_calculators,true,true,false,true
+com.cashieo.liftlog,LiftLog - Gym Workout Tracker,eddli,Pakistan,strength_tracker,3,10+,10,,,,,,,,,,1,2026-12-08,2026-12-09,tracker,true,true,false,true
+com.voudu.liftplanner,Lift Planner: Workout Log,VOUDU LLC,United States,strength_tracker,3,10+,10,,,,,,,,,,0,2026-12-06,2026-12-06,tracker,true,false,false,false
+com.appgenie.barbellfit,BarbellFit: Workout Tracker,Appgenie,United Arab Emirates,strength_tracker,3,5+,9,,,,,,,,,,0,2026-11-25,2026-11-26,tracker,true,true,true,false
+com.maximus_1rm_calculator,Maximus 1RM Calculator,DaniCodes,Colombia,niche_discipline,3,5+,9,,,,,,,,,,0,2026-08-04,2026-10-02,powerlifting_calculators,true,false,false,false
+com.crescentedgetech.fivebyfive,"5×5 Workout: 1,000-lb Club",Theo's Workout Apps,United States,strength_tracker,3,5+,8,,,,,,,,,,0,2026-10-25,2026-12-10,tracker,true,true,true,false
+com.gapps.fitnessbarbell,Barbell Workout & Lift Plan,Geert van Drunen,Netherlands,programs_coaching,3,5+,8,,,,,,,,,,0,2026-12-01,2026-12-01,plans_programs,true,true,true,true
+com.johnhaup.plateweight,Plate Weight: Barbell Math,HaupenBusiness,United States,niche_discipline,3,5+,8,,,,,,,,,,1,2026-12-07,2026-12-07,powerlifting_calculators,true,true,true,false
+com.app.nikutaikt,Barbell 5x5 Lift Log - NIKUTAI,Fun!,Japan,strength_tracker,3,5+,7,,,,,,,,,,0,2026-07-24,2026-11-22,tracker,true,true,true,true
+com.iwn.overload,Overload: AI Workout & Form,Itamar Lourenço,Brazil,ai_planner,3,5+,7,,,,,,,,,,0,2026-11-22,2026-11-22,ai_planner,true,true,true,true
+app.totality.ppl,Push Pull Legs by Totality,Totality 360,Australia,programs_coaching,3,5+,5,,,,,,,,,,1,2026-12-05,2026-12-05,plans_programs,true,true,false,false
+com.bnjdpn.coldload,ColdLoad: Plate Calculator,Benjamin Dupin,France,niche_discipline,3,5+,5,,,,,,,,,,0,2026-10-23,2026-12-11,powerlifting_calculators,true,true,true,false
+com.halimbox.onerepmax,One Rep Max Calculator & Log,Halim Box Dev,Indonesia,niche_discipline,3,5+,5,,,,,,,,,,0,2026-11-25,2026-11-26,powerlifting_calculators,true,true,true,true
+com.onenonstopengineer.barmath,BarMath: Plate Calculator,One Nonstop Engineer,United States,niche_discipline,3,5+,5,,,,,,,,,,0,2026-07-10,2026-07-17,powerlifting_calculators,true,false,false,false
+de.progressivetrain.app,ProgressiveTrain Workout Plan,Chebilab,Germany,strength_tracker,3,5+,5,,,,,,,,,,0,2026-11-30,2026-12-08,tracker,true,true,false,false
+com.erenozen.trainer,Trainer: Rep Counter & Form,Eren Özen,Türkiye,niche_discipline,3,1+,4,,,,,,,,,,0,2026-11-29,2026-11-29,rep_counter_single_exercise,true,true,false,false
+com.mkiperszmid.repe,Repe: Progressive Overload,Martin Kiperszmid,Argentina,strength_tracker,3,1+,4,,,,,,,,,,1,2026-12-04,2026-12-04,tracker,true,true,false,false
+com.oakridgeappsinc.resttrain,RestTrain: Workout Rest Timer,Oakridge Apps,United States,niche_discipline,3,1+,4,,,,,,,,,,0,2026-11-15,2026-12-06,timer,true,true,true,true
+com.smartersets.app,SmarterSets: Hypertrophy Coach,WeHeartBytes,Finland,ai_planner,3,1+,4,,,,,,,,,,0,2026-11-09,2026-11-27,ai_planner,true,true,false,false
+com.winslowhomes.dumbbell,Dumbbell Strength,Winslow Homes LLC,United States,programs_coaching,3,1+,4,,,,,,,,,,0,2026-12-02,2026-12-03,plans_programs,true,true,true,false
+com.ezweb.aipt,AI Personal Trainer,EzWeb Lda,Portugal,ai_planner,3,1+,3,,,,,,,,,,0,2026-11-15,2026-11-15,ai_planner,true,true,false,false
+com.limitlessapps.kettlebell,Kettlebell Workouts: BellRat,Kamil Chmiel,Poland,niche_discipline,3,1+,3,,,,,,,,,,0,2026-12-06,2026-12-07,kettlebell,true,true,true,false
+com.tobioedge.plates,Plate Calculator: Barbell Load,Tobbe237,Norway,niche_discipline,3,1+,3,,,,,,,,,,1,2026-08-16,2026-10-28,powerlifting_calculators,true,false,false,false
+com.zinteli.fifteentenfive,FifteenTenFive: Hypertrophy,Usman Mahmood,United Kingdom,strength_tracker,3,1+,3,,,,,,,,,,0,2026-11-19,2026-12-10,tracker,true,true,false,false
+xyz.kettlebellsetlog,Kettlebell Set Log,Snow Bidco AS,Norway,niche_discipline,3,1+,3,,,,,,,,,,0,2026-12-04,2026-12-04,kettlebell,true,true,false,false
+com.cgillies.workout,Progressive Workout,Cameron Gillies,Australia,strength_tracker,3,1+,2,,,,,,,,,,0,2026-11-28,2026-11-29,tracker,true,true,false,false
+de.powerliftingpath.app,Powerlifting Path,TBBCoaching,Germany,niche_discipline,3,1+,2,,,,,,,,,,0,,2026-12-01,powerlifting_calculators,true,true,false,false
+com.aihomeworkout,AI Home Workout: TV Coach,TechIBI,India,ai_planner,3,1+,1,,,,,,,,,,0,2026-12-05,2026-12-05,ai_planner,true,true,true,false
+com.gauravzdre.formcoach,FormCoach AR: AI Rep Counter,GauravBhardwaj,India,niche_discipline,3,1+,1,,,,,,,,,,0,2026-12-09,2026-12-09,rep_counter_single_exercise,true,true,true,false
+com.loadcircle.barbelldeck,Barbelldeck: Garage Gym Log,Francis Irele,United Kingdom,strength_tracker,3,1+,1,,,,,,,,,,0,2026-11-09,2026-11-10,tracker,true,true,true,false
+com.matrabhed.steady,Restfit: Camera Rep Counter,Agonized Soul,Bangladesh,niche_discipline,3,1+,1,,,,,,,,,,0,2026-11-10,2026-11-11,rep_counter_single_exercise,true,true,true,false
+com.tta.overloadlog,OverloadLog: Gym Tracker,TRÍ THÀNH TECHNOLOGY,Vietnam,strength_tracker,3,1+,1,,,,,,,,,,0,2026-11-26,2026-12-09,tracker,true,true,true,true
+com.mystrengthbook.severestrengthpl,Severe Strength Powerlifting,MyStrengthBook,Canada,niche_discipline,3,0+,0,,,,,,,,,,1,2026-12-04,2026-12-08,powerlifting_calculators,true,true,false,false

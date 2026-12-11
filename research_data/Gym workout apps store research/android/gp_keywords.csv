@@ -1,0 +1,68 @@
+order,keyword,group,core,brand,results_us,results_gb,results_au,results_ca,results_de
+1,gym workout,head,true,false,30,27,30,27,26
+2,gym,head,true,false,30,30,30,30,16
+3,workout,head,true,false,30,30,30,23,30
+4,fitness,head,false,false,30,30,15,17,12
+5,workout tracker,tracker,true,false,30,27,30,27,29
+6,gym tracker,tracker,true,false,13,14,30,24,30
+7,gym log,tracker,true,false,9,11,11,11,12
+8,workout log,tracker,true,false,12,8,14,12,12
+9,lift log,tracker,false,false,20,20,20,20,20
+10,training log,tracker,false,false,30,11,14,26,27
+11,gym diary,tracker,false,false,30,26,30,30,30
+12,workout journal,tracker,false,false,29,29,29,29,29
+13,weight lifting,strength,true,false,30,30,30,30,30
+14,weightlifting tracker,tracker,true,false,30,30,30,30,30
+15,weight training,strength,true,false,14,14,12,15,15
+16,strength training,strength,true,false,15,12,30,30,30
+17,resistance training,strength,false,false,30,30,30,30,30
+18,workout planner,planner,true,false,13,14,15,12,26
+19,gym workout planner,planner,true,false,13,22,11,26,11
+20,gym planner,planner,true,false,15,30,30,30,30
+21,workout plan,planner,true,false,13,14,16,26,24
+22,workout routine,planner,true,false,26,25,28,28,24
+23,gym routine,planner,true,false,10,30,15,21,27
+24,workout app,head,true,false,30,30,14,15,15
+25,gym app,head,true,false,25,30,16,30,27
+26,lifting app,strength,true,false,30,17,25,30,14
+27,exercise tracker,tracker,false,false,19,28,27,27,27
+28,exercise library,tools,false,false,29,27,30,26,25
+29,bodybuilding,strength,true,false,11,18,14,16,30
+30,powerlifting,discipline,false,false,28,29,29,29,30
+31,muscle building,strength,true,false,30,30,30,30,30
+32,hypertrophy,strength,false,false,20,20,20,20,30
+33,progressive overload,strength,false,false,30,30,30,30,30
+34,push pull legs,strength,false,false,15,15,15,15,13
+35,5x5,discipline,false,false,29,29,29,29,29
+36,rep counter,tools,false,false,30,30,30,30,30
+37,rest timer,tools,false,false,29,29,29,29,29
+38,1rm calculator,tools,false,false,30,30,30,30,30
+39,plate calculator,tools,false,false,30,29,29,30,30
+40,barbell,strength,false,false,29,30,30,30,30
+41,dumbbell workout,modality,false,false,30,30,18,19,19
+42,kettlebell workout,modality,false,false,30,30,30,30,30
+43,calisthenics,discipline,false,false,30,30,30,30,30
+44,crossfit,discipline,false,false,13,12,14,12,10
+45,hiit workout,modality,false,false,30,30,30,30,30
+46,abs workout,modality,false,false,11,13,14,9,14
+47,home workout,modality,false,false,20,20,20,20,20
+48,workout for women,audience,false,false,30,30,30,30,30
+49,workout for men,audience,false,false,30,30,30,30,30
+50,strength training for women,audience,false,false,30,30,30,30,30
+51,gym for beginners,audience,false,false,30,30,29,30,30
+52,personal trainer,coaching,true,false,9,25,9,10,11
+53,online personal trainer,coaching,false,false,14,11,14,30,30
+54,fitness coach,coaching,false,false,20,20,20,20,20
+55,ai workout,ai,true,false,30,30,30,30,29
+56,ai personal trainer,ai,true,false,30,30,30,30,30
+57,ai fitness coach,ai,false,false,30,30,30,30,30
+58,workout generator,ai,false,false,30,30,30,30,30
+59,fitness tracker,head,false,false,30,30,30,30,30
+60,strong,brand,false,true,20,20,20,20,20
+61,hevy,brand,false,true,20,20,20,20,20
+62,fitbod,brand,false,true,50,20,20,20,20
+63,jefit,brand,false,true,20,20,20,20,20
+64,stronglifts,brand,false,true,20,20,20,20,20
+65,boostcamp,brand,false,true,20,20,20,20,20
+66,caliber,brand,false,true,20,20,20,20,20
+67,ladder,brand,false,true,30,29,29,29,29

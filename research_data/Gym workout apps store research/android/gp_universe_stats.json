@@ -1,0 +1,5808 @@
+{
+ "as_of": "2026-12-11",
+ "generated_from": "gp_apps_master.json / gp_charts.csv / gp_keyword_rankings.csv",
+ "search_results_returned": {
+  "us": {
+   "queries": 67,
+   "rows": 1623,
+   "min": 9,
+   "median": 29,
+   "max": 50,
+   "under_20": 17,
+   "exactly_20": 10,
+   "at_least_29": 37
+  },
+  "gb": {
+   "queries": 67,
+   "rows": 1625,
+   "min": 8,
+   "median": 29,
+   "max": 30,
+   "under_20": 14,
+   "exactly_20": 11,
+   "at_least_29": 34
+  },
+  "au": {
+   "queries": 67,
+   "rows": 1594,
+   "min": 9,
+   "median": 29,
+   "max": 30,
+   "under_20": 18,
+   "exactly_20": 11,
+   "at_least_29": 35
+  },
+  "ca": {
+   "queries": 67,
+   "rows": 1649,
+   "min": 9,
+   "median": 28,
+   "max": 30,
+   "under_20": 12,
+   "exactly_20": 11,
+   "at_least_29": 33
+  },
+  "de": {
+   "queries": 67,
+   "rows": 1651,
+   "min": 10,
+   "median": 29,
+   "max": 30,
+   "under_20": 13,
+   "exactly_20": 10,
+   "at_least_29": 35
+  }
+ },
+ "collection_window_utc": {
+  "first": "2026-12-11T06:58:24.288Z",
+  "last": "2026-12-11T07:26:43.199Z",
+  "details_first": "2026-12-11T07:02:31.095Z",
+  "details_last": "2026-12-11T07:17:54.841Z"
+ },
+ "apps": {
+  "unique": 2046,
+  "details_ok": 2045,
+  "not_found": [
+   "com.getaxivora.Daybreak"
+  ],
+  "detail_from_non_us_storefront": [
+   "com.genieeplus.fitbit.tracker:gb",
+   "com.glp1health.control:br",
+   "com.mobile.legends:gb",
+   "com.vandersw.fivebyfive:gb"
+  ],
+  "on_hf_charts": 909,
+  "in_keyword_results": 807,
+  "universe": 775
+ },
+ "chart_composition": {
+  "us|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 0,
+    "nutrition_diet": 2,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 4,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 0,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 3,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 3,
+    "health_medical": 7,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 4,
+    "home_workout": 4,
+    "gym_chain_club": 2,
+    "wearable_platform_equipment": 6,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 9,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 5,
+    "health_medical": 16,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 8,
+    "home_workout": 8,
+    "gym_chain_club": 3,
+    "wearable_platform_equipment": 9,
+    "nutrition_diet": 14,
+    "running_walking_outdoor": 10,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 8,
+    "health_medical": 40,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 13,
+    "home_workout": 14,
+    "gym_chain_club": 11,
+    "wearable_platform_equipment": 16,
+    "nutrition_diet": 24,
+    "running_walking_outdoor": 22,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 21,
+    "health_medical": 75,
+    "non_fitness": 0
+   }
+  },
+  "us|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 2,
+    "health_medical": 1,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 4,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 6,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 5,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 7,
+    "home_workout": 2,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 14,
+    "running_walking_outdoor": 5,
+    "yoga_pilates_other_exercise": 2,
+    "mind_sleep": 10,
+    "health_medical": 7,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 21,
+    "home_workout": 6,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 6,
+    "nutrition_diet": 20,
+    "running_walking_outdoor": 7,
+    "yoga_pilates_other_exercise": 6,
+    "mind_sleep": 21,
+    "health_medical": 13,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 39,
+    "home_workout": 11,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 8,
+    "nutrition_diet": 38,
+    "running_walking_outdoor": 19,
+    "yoga_pilates_other_exercise": 16,
+    "mind_sleep": 41,
+    "health_medical": 28,
+    "non_fitness": 0
+   }
+  },
+  "us|top_paid": {
+   "10": {
+    "apps_in_slice": 2,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 0,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 0,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 2,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 0,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 0,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 2,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 0,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 0,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 2,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 0,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 0,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 2,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 0,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 0,
+    "non_fitness": 0
+   }
+  },
+  "gb|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 0,
+    "nutrition_diet": 1,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 4,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 1,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 10,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 2,
+    "home_workout": 1,
+    "gym_chain_club": 5,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 7,
+    "running_walking_outdoor": 7,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 3,
+    "health_medical": 20,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 2,
+    "home_workout": 5,
+    "gym_chain_club": 5,
+    "wearable_platform_equipment": 10,
+    "nutrition_diet": 14,
+    "running_walking_outdoor": 15,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 9,
+    "health_medical": 37,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 13,
+    "home_workout": 11,
+    "gym_chain_club": 12,
+    "wearable_platform_equipment": 15,
+    "nutrition_diet": 20,
+    "running_walking_outdoor": 24,
+    "yoga_pilates_other_exercise": 5,
+    "mind_sleep": 22,
+    "health_medical": 78,
+    "non_fitness": 0
+   }
+  },
+  "gb|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 1,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 2,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 2,
+    "health_medical": 1,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 3,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 7,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 4,
+    "health_medical": 3,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 8,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 13,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 7,
+    "health_medical": 9,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 17,
+    "home_workout": 3,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 7,
+    "nutrition_diet": 17,
+    "running_walking_outdoor": 10,
+    "yoga_pilates_other_exercise": 7,
+    "mind_sleep": 20,
+    "health_medical": 19,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 120,
+    "gym_strength": 17,
+    "home_workout": 4,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 9,
+    "nutrition_diet": 19,
+    "running_walking_outdoor": 16,
+    "yoga_pilates_other_exercise": 8,
+    "mind_sleep": 23,
+    "health_medical": 24,
+    "non_fitness": 0
+   }
+  },
+  "au|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 1,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 1,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 3,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 9,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 5,
+    "home_workout": 3,
+    "gym_chain_club": 3,
+    "wearable_platform_equipment": 9,
+    "nutrition_diet": 8,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 2,
+    "health_medical": 14,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 8,
+    "home_workout": 7,
+    "gym_chain_club": 8,
+    "wearable_platform_equipment": 12,
+    "nutrition_diet": 10,
+    "running_walking_outdoor": 12,
+    "yoga_pilates_other_exercise": 2,
+    "mind_sleep": 10,
+    "health_medical": 31,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 19,
+    "home_workout": 15,
+    "gym_chain_club": 13,
+    "wearable_platform_equipment": 21,
+    "nutrition_diet": 21,
+    "running_walking_outdoor": 24,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 19,
+    "health_medical": 64,
+    "non_fitness": 0
+   }
+  },
+  "au|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 1,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 2,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 2,
+    "health_medical": 1,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 6,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 6,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 4,
+    "health_medical": 3,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 8,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 11,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 11,
+    "health_medical": 9,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 65,
+    "gym_strength": 10,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 13,
+    "running_walking_outdoor": 7,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 13,
+    "health_medical": 14,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 65,
+    "gym_strength": 10,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 13,
+    "running_walking_outdoor": 7,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 13,
+    "health_medical": 14,
+    "non_fitness": 0
+   }
+  },
+  "ca|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 1,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 0,
+    "nutrition_diet": 1,
+    "running_walking_outdoor": 0,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 2,
+    "health_medical": 5,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 2,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 3,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 3,
+    "health_medical": 9,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 3,
+    "home_workout": 5,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 7,
+    "nutrition_diet": 7,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 5,
+    "health_medical": 15,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 8,
+    "home_workout": 8,
+    "gym_chain_club": 3,
+    "wearable_platform_equipment": 8,
+    "nutrition_diet": 10,
+    "running_walking_outdoor": 12,
+    "yoga_pilates_other_exercise": 2,
+    "mind_sleep": 12,
+    "health_medical": 37,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 20,
+    "home_workout": 16,
+    "gym_chain_club": 8,
+    "wearable_platform_equipment": 17,
+    "nutrition_diet": 19,
+    "running_walking_outdoor": 24,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 28,
+    "health_medical": 64,
+    "non_fitness": 0
+   }
+  },
+  "ca|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 3,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 2,
+    "health_medical": 1,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 4,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 7,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 4,
+    "health_medical": 3,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 10,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 10,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 8,
+    "health_medical": 10,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 57,
+    "gym_strength": 10,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 11,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 10,
+    "health_medical": 10,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 57,
+    "gym_strength": 10,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 11,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 10,
+    "health_medical": 10,
+    "non_fitness": 0
+   }
+  },
+  "de|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 1,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 0,
+    "health_medical": 5,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 0,
+    "home_workout": 1,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 2,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 0,
+    "health_medical": 13,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 2,
+    "home_workout": 1,
+    "gym_chain_club": 3,
+    "wearable_platform_equipment": 7,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 5,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 0,
+    "health_medical": 27,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 6,
+    "home_workout": 5,
+    "gym_chain_club": 8,
+    "wearable_platform_equipment": 14,
+    "nutrition_diet": 8,
+    "running_walking_outdoor": 9,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 6,
+    "health_medical": 43,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 15,
+    "home_workout": 9,
+    "gym_chain_club": 10,
+    "wearable_platform_equipment": 26,
+    "nutrition_diet": 23,
+    "running_walking_outdoor": 19,
+    "yoga_pilates_other_exercise": 5,
+    "mind_sleep": 12,
+    "health_medical": 81,
+    "non_fitness": 0
+   }
+  },
+  "de|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 1,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 3,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 0,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 4,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 6,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 5,
+    "health_medical": 3,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 6,
+    "home_workout": 3,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 13,
+    "running_walking_outdoor": 5,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 11,
+    "health_medical": 5,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 14,
+    "home_workout": 6,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 6,
+    "nutrition_diet": 24,
+    "running_walking_outdoor": 15,
+    "yoga_pilates_other_exercise": 6,
+    "mind_sleep": 18,
+    "health_medical": 11,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 105,
+    "gym_strength": 15,
+    "home_workout": 6,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 6,
+    "nutrition_diet": 24,
+    "running_walking_outdoor": 16,
+    "yoga_pilates_other_exercise": 6,
+    "mind_sleep": 19,
+    "health_medical": 13,
+    "non_fitness": 0
+   }
+  },
+  "in|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 3,
+    "nutrition_diet": 1,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 0,
+    "health_medical": 3,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 2,
+    "home_workout": 2,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 2,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 2,
+    "health_medical": 9,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 2,
+    "home_workout": 2,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 7,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 7,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 3,
+    "health_medical": 23,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 4,
+    "home_workout": 6,
+    "gym_chain_club": 2,
+    "wearable_platform_equipment": 12,
+    "nutrition_diet": 8,
+    "running_walking_outdoor": 18,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 6,
+    "health_medical": 40,
+    "non_fitness": 1
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 10,
+    "home_workout": 20,
+    "gym_chain_club": 2,
+    "wearable_platform_equipment": 20,
+    "nutrition_diet": 21,
+    "running_walking_outdoor": 30,
+    "yoga_pilates_other_exercise": 6,
+    "mind_sleep": 16,
+    "health_medical": 74,
+    "non_fitness": 1
+   }
+  },
+  "in|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 1,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 1,
+    "mind_sleep": 1,
+    "health_medical": 4,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 3,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 5,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 2,
+    "health_medical": 6,
+    "non_fitness": 1
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 6,
+    "home_workout": 1,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 9,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 10,
+    "health_medical": 10,
+    "non_fitness": 1
+   },
+   "100": {
+    "apps_in_slice": 68,
+    "gym_strength": 7,
+    "home_workout": 2,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 11,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 15,
+    "health_medical": 17,
+    "non_fitness": 1
+   },
+   "200": {
+    "apps_in_slice": 68,
+    "gym_strength": 7,
+    "home_workout": 2,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 11,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 15,
+    "health_medical": 17,
+    "non_fitness": 1
+   }
+  },
+  "in|top_paid": {
+   "10": {
+    "apps_in_slice": 8,
+    "gym_strength": 2,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 8,
+    "gym_strength": 2,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 8,
+    "gym_strength": 2,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 8,
+    "gym_strength": 2,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 8,
+    "gym_strength": 2,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 1,
+    "health_medical": 2,
+    "non_fitness": 0
+   }
+  },
+  "br|top_free": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 0,
+    "home_workout": 2,
+    "gym_chain_club": 2,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 0,
+    "running_walking_outdoor": 1,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 0,
+    "health_medical": 4,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 1,
+    "home_workout": 4,
+    "gym_chain_club": 4,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 1,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 0,
+    "health_medical": 10,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 3,
+    "home_workout": 5,
+    "gym_chain_club": 7,
+    "wearable_platform_equipment": 5,
+    "nutrition_diet": 3,
+    "running_walking_outdoor": 4,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 0,
+    "health_medical": 20,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 100,
+    "gym_strength": 7,
+    "home_workout": 15,
+    "gym_chain_club": 12,
+    "wearable_platform_equipment": 9,
+    "nutrition_diet": 11,
+    "running_walking_outdoor": 9,
+    "yoga_pilates_other_exercise": 3,
+    "mind_sleep": 1,
+    "health_medical": 33,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 200,
+    "gym_strength": 16,
+    "home_workout": 28,
+    "gym_chain_club": 19,
+    "wearable_platform_equipment": 16,
+    "nutrition_diet": 25,
+    "running_walking_outdoor": 15,
+    "yoga_pilates_other_exercise": 6,
+    "mind_sleep": 11,
+    "health_medical": 64,
+    "non_fitness": 0
+   }
+  },
+  "br|top_grossing": {
+   "10": {
+    "apps_in_slice": 10,
+    "gym_strength": 2,
+    "home_workout": 0,
+    "gym_chain_club": 0,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 3,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 0,
+    "mind_sleep": 0,
+    "health_medical": 2,
+    "non_fitness": 0
+   },
+   "25": {
+    "apps_in_slice": 25,
+    "gym_strength": 5,
+    "home_workout": 2,
+    "gym_chain_club": 1,
+    "wearable_platform_equipment": 1,
+    "nutrition_diet": 4,
+    "running_walking_outdoor": 2,
+    "yoga_pilates_other_exercise": 4,
+    "mind_sleep": 1,
+    "health_medical": 5,
+    "non_fitness": 0
+   },
+   "50": {
+    "apps_in_slice": 50,
+    "gym_strength": 11,
+    "home_workout": 3,
+    "gym_chain_club": 2,
+    "wearable_platform_equipment": 2,
+    "nutrition_diet": 9,
+    "running_walking_outdoor": 3,
+    "yoga_pilates_other_exercise": 6,
+    "mind_sleep": 7,
+    "health_medical": 7,
+    "non_fitness": 0
+   },
+   "100": {
+    "apps_in_slice": 89,
+    "gym_strength": 12,
+    "home_workout": 4,
+    "gym_chain_club": 3,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 18,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 8,
+    "mind_sleep": 12,
+    "health_medical": 22,
+    "non_fitness": 0
+   },
+   "200": {
+    "apps_in_slice": 89,
+    "gym_strength": 12,
+    "home_workout": 4,
+    "gym_chain_club": 3,
+    "wearable_platform_equipment": 4,
+    "nutrition_diet": 18,
+    "running_walking_outdoor": 6,
+    "yoga_pilates_other_exercise": 8,
+    "mind_sleep": 12,
+    "health_medical": 22,
+    "non_fitness": 0
+   }
+  }
+ },
+ "overall_us_hf_apps": {
+  "top_free": [
+   {
+    "rank": 114,
+    "app_id": "com.tracerofficial",
+    "title": "AHEALTH: Get Healthy Get Paid",
+    "segment": "other_fitness"
+   },
+   {
+    "rank": 190,
+    "app_id": "com.health.care.sleep.sound.pulse.heartbeat",
+    "title": "Health Care - Heart & Sleep",
+    "segment": "out_of_scope"
+   }
+  ],
+  "top_paid": [
+   {
+    "rank": 93,
+    "app_id": "com.tmsoft.whitenoise.full",
+    "title": "White Noise",
+    "segment": "out_of_scope"
+   },
+   {
+    "rank": 96,
+    "app_id": "org.cagnulen.qdomyoszwift",
+    "title": "QZ Fitness",
+    "segment": "wearable_platform_equipment"
+   }
+  ],
+  "top_grossing": [
+   {
+    "rank": 68,
+    "app_id": "com.fitbit.FitbitMobile",
+    "title": "Google Health (Fitbit)",
+    "segment": "wearable_platform_equipment"
+   },
+   {
+    "rank": 72,
+    "app_id": "com.myfitnesspal.android",
+    "title": "MyFitnessPal: Calorie Counter",
+    "segment": "nutrition_adjacent"
+   },
+   {
+    "rank": 111,
+    "app_id": "com.strava",
+    "title": "Strava: Run, Bike, Walk",
+    "segment": "other_fitness"
+   },
+   {
+    "rank": 114,
+    "app_id": "com.finch.finch",
+    "title": "Finch: Self-Care Pet",
+    "segment": "out_of_scope"
+   },
+   {
+    "rank": 137,
+    "app_id": "com.alltrails.alltrails",
+    "title": "AllTrails: Hike, Bike & Run",
+    "segment": "other_fitness"
+   },
+   {
+    "rank": 138,
+    "app_id": "org.iggymedia.periodtracker",
+    "title": "Flo Ovulation & Period Tracker",
+    "segment": "out_of_scope"
+   },
+   {
+    "rank": 171,
+    "app_id": "com.calm.android",
+    "title": "Calm - Sleep, Meditate, Relax",
+    "segment": "out_of_scope"
+   },
+   {
+    "rank": 179,
+    "app_id": "com.sbs.diet",
+    "title": "MacroFactor - Macro Tracker",
+    "segment": "nutrition_adjacent"
+   }
+  ]
+ },
+ "keyword_visibility_top30_us": [
+  {
+   "app_id": "com.hevy",
+   "title": "Hevy - Gym Log Workout Tracker",
+   "segment": "strength_tracker",
+   "kw_rank1": 7,
+   "kw_top3": 23,
+   "kw_top10": 36,
+   "kw_ranked": 45,
+   "kw_top10_generic": 30
+  },
+  {
+   "app_id": "homeworkout.homeworkouts.noequipment",
+   "title": "Home Workout - No Equipment",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 7,
+   "kw_top3": 17,
+   "kw_top10": 36,
+   "kw_ranked": 43,
+   "kw_top10_generic": 32
+  },
+  {
+   "app_id": "gymworkout.gym.gymlog.gymtrainer",
+   "title": "Gym Workout Tracker: Gym Log",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 4,
+   "kw_top3": 10,
+   "kw_top10": 19,
+   "kw_ranked": 31,
+   "kw_top10_generic": 17
+  },
+  {
+   "app_id": "io.strongapp.strong",
+   "title": "Strong Workout Tracker Gym Log",
+   "segment": "strength_tracker",
+   "kw_rank1": 1,
+   "kw_top3": 4,
+   "kw_top10": 18,
+   "kw_ranked": 31,
+   "kw_top10_generic": 15
+  },
+  {
+   "app_id": "com.fitness22.workout",
+   "title": "Gymverse: Gym Workout Planner",
+   "segment": "programs_coaching",
+   "kw_rank1": 0,
+   "kw_top3": 5,
+   "kw_top10": 17,
+   "kw_ranked": 32,
+   "kw_top10_generic": 14
+  },
+  {
+   "app_id": "com.lyfta",
+   "title": "Lyfta: Gym Log Workout Tracker",
+   "segment": "strength_tracker",
+   "kw_rank1": 1,
+   "kw_top3": 5,
+   "kw_top10": 17,
+   "kw_ranked": 31,
+   "kw_top10_generic": 14
+  },
+  {
+   "app_id": "com.nike.ntc",
+   "title": "Nike Training Club",
+   "segment": "programs_coaching",
+   "kw_rank1": 0,
+   "kw_top3": 2,
+   "kw_top10": 16,
+   "kw_ranked": 36,
+   "kw_top10_generic": 14
+  },
+  {
+   "app_id": "com.fitbod.fitbod",
+   "title": "Fitbod: Workout & Gym Planner",
+   "segment": "ai_planner",
+   "kw_rank1": 2,
+   "kw_top3": 2,
+   "kw_top10": 16,
+   "kw_ranked": 33,
+   "kw_top10_generic": 12
+  },
+  {
+   "app_id": "homeworkout.fitness.app",
+   "title": "Workout Planner Gym Log・Fit AI",
+   "segment": "ai_planner",
+   "kw_rank1": 1,
+   "kw_top3": 4,
+   "kw_top10": 15,
+   "kw_ranked": 30,
+   "kw_top10_generic": 13
+  },
+  {
+   "app_id": "fitness.online.app",
+   "title": "Fitness App: Gym Workout Plan",
+   "segment": "programs_coaching",
+   "kw_rank1": 4,
+   "kw_top3": 5,
+   "kw_top10": 14,
+   "kw_ranked": 19,
+   "kw_top10_generic": 14
+  },
+  {
+   "app_id": "com.gymdone.gymworkouttrainer",
+   "title": "Gym Workout & Personal Trainer",
+   "segment": "programs_coaching",
+   "kw_rank1": 0,
+   "kw_top3": 2,
+   "kw_top10": 14,
+   "kw_ranked": 23,
+   "kw_top10_generic": 14
+  },
+  {
+   "app_id": "sp.repcount",
+   "title": "RepCount: Gym Workout Tracker",
+   "segment": "strength_tracker",
+   "kw_rank1": 1,
+   "kw_top3": 3,
+   "kw_top10": 13,
+   "kw_ranked": 22,
+   "kw_top10_generic": 13
+  },
+  {
+   "app_id": "com.github.jamesgay.fitnotes",
+   "title": "FitNotes - Gym Workout Log",
+   "segment": "strength_tracker",
+   "kw_rank1": 4,
+   "kw_top3": 7,
+   "kw_top10": 12,
+   "kw_ranked": 16,
+   "kw_top10_generic": 12
+  },
+  {
+   "app_id": "je.fit",
+   "title": "JEFIT-Gym Workout Tracker",
+   "segment": "strength_tracker",
+   "kw_rank1": 1,
+   "kw_top3": 2,
+   "kw_top10": 12,
+   "kw_ranked": 32,
+   "kw_top10_generic": 11
+  },
+  {
+   "app_id": "musclemonster.fitness.workout.home.gym.planner",
+   "title": "Muscle Monster Workout Planner",
+   "segment": "ai_planner",
+   "kw_rank1": 0,
+   "kw_top3": 3,
+   "kw_top10": 10,
+   "kw_ranked": 23,
+   "kw_top10_generic": 10
+  },
+  {
+   "app_id": "musclebooster.workout.home.gym.abs.loseweight",
+   "title": "Muscle Booster Workout Planner",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 0,
+   "kw_top3": 2,
+   "kw_top10": 9,
+   "kw_ranked": 22,
+   "kw_top10_generic": 8
+  },
+  {
+   "app_id": "dumbbellworkout.dumbbellapp.homeworkout",
+   "title": "Dumbbell Workout at Home",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 1,
+   "kw_top3": 1,
+   "kw_top10": 9,
+   "kw_ranked": 17,
+   "kw_top10_generic": 9
+  },
+  {
+   "app_id": "com.bodbot.trainer",
+   "title": "BodBot AI Workout Planner",
+   "segment": "ai_planner",
+   "kw_rank1": 3,
+   "kw_top3": 3,
+   "kw_top10": 8,
+   "kw_ranked": 14,
+   "kw_top10_generic": 7
+  },
+  {
+   "app_id": "com.caliberfitness.app",
+   "title": "Caliber Strength Training",
+   "segment": "programs_coaching",
+   "kw_rank1": 2,
+   "kw_top3": 5,
+   "kw_top10": 7,
+   "kw_ranked": 18,
+   "kw_top10_generic": 6
+  },
+  {
+   "app_id": "com.liteup.getgains",
+   "title": "Gravl: AI Personal Trainer",
+   "segment": "ai_planner",
+   "kw_rank1": 0,
+   "kw_top3": 2,
+   "kw_top10": 7,
+   "kw_ranked": 9,
+   "kw_top10_generic": 5
+  },
+  {
+   "app_id": "com.fitbit.FitbitMobile",
+   "title": "Google Health (Fitbit)",
+   "segment": "wearable_platform_equipment",
+   "kw_rank1": 0,
+   "kw_top3": 0,
+   "kw_top10": 7,
+   "kw_ranked": 10,
+   "kw_top10_generic": 3
+  },
+  {
+   "app_id": "com.google.android.apps.fitness",
+   "title": "Google Fit: Activity Tracking",
+   "segment": "wearable_platform_equipment",
+   "kw_rank1": 3,
+   "kw_top3": 3,
+   "kw_top10": 6,
+   "kw_ranked": 12,
+   "kw_top10_generic": 5
+  },
+  {
+   "app_id": "com.gymbros.app",
+   "title": "Liftoff - Ranked Gym Workouts",
+   "segment": "strength_tracker",
+   "kw_rank1": 0,
+   "kw_top3": 1,
+   "kw_top10": 6,
+   "kw_ranked": 11,
+   "kw_top10_generic": 6
+  },
+  {
+   "app_id": "com.styrkelabbet.Styrkelabbet",
+   "title": "StrengthLog – Workout Tracker",
+   "segment": "strength_tracker",
+   "kw_rank1": 0,
+   "kw_top3": 0,
+   "kw_top10": 6,
+   "kw_ranked": 15,
+   "kw_top10_generic": 5
+  },
+  {
+   "app_id": "com.mih.planfit",
+   "title": "Planfit - Gym Workout Planner",
+   "segment": "ai_planner",
+   "kw_rank1": 0,
+   "kw_top3": 0,
+   "kw_top10": 6,
+   "kw_ranked": 10,
+   "kw_top10_generic": 6
+  },
+  {
+   "app_id": "sixpack.sixpackabs.absworkout",
+   "title": "Six Pack in 30 Days",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 1,
+   "kw_top3": 5,
+   "kw_top10": 5,
+   "kw_ranked": 11,
+   "kw_top10_generic": 5
+  },
+  {
+   "app_id": "loseweightapp.loseweightappforwomen.womenworkoutathome",
+   "title": "Lose Weight App for Women",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 0,
+   "kw_top3": 3,
+   "kw_top10": 5,
+   "kw_ranked": 7,
+   "kw_top10_generic": 5
+  },
+  {
+   "app_id": "com.liftosaur.www.twa",
+   "title": "Liftosaur: Scriptable Workouts",
+   "segment": "strength_tracker",
+   "kw_rank1": 1,
+   "kw_top3": 2,
+   "kw_top10": 5,
+   "kw_ranked": 7,
+   "kw_top10_generic": 4
+  },
+  {
+   "app_id": "com.koalasoft.gymnasium",
+   "title": "Gym Log & Tracker - Strive",
+   "segment": "strength_tracker",
+   "kw_rank1": 0,
+   "kw_top3": 1,
+   "kw_top10": 5,
+   "kw_ranked": 11,
+   "kw_top10_generic": 5
+  },
+  {
+   "app_id": "softin.my.fast.fitness",
+   "title": "Fitness & Bodybuilding",
+   "segment": "massmarket_home_workout",
+   "kw_rank1": 0,
+   "kw_top3": 1,
+   "kw_top10": 5,
+   "kw_ranked": 11,
+   "kw_top10_generic": 5
+  }
+ ],
+ "us_generic_top10_slots": {
+  "total": 588,
+  "by_segment": {
+   "massmarket_home_workout": 131,
+   "programs_coaching": 89,
+   "ai_planner": 70,
+   "strength_tracker": 171,
+   "gym_chain_member": 12,
+   "wearable_platform_equipment": 13,
+   "other_fitness": 10,
+   "nutrition_adjacent": 4,
+   "niche_discipline": 79,
+   "out_of_scope": 4,
+   "coaching_platform_b2b": 5
+  },
+  "by_developer_top15": [
+   [
+    "Leap Fitness Group",
+    81
+   ],
+   [
+    "Hevy Gym Workout Tracker",
+    30
+   ],
+   [
+    "Strong Fitness PTE. LTD.",
+    15
+   ],
+   [
+    "Fitness22",
+    14
+   ],
+   [
+    "FITNESS ONLINE LLC",
+    14
+   ],
+   [
+    "BALANCED",
+    14
+   ],
+   [
+    "Lyfta Gym Workout Tracker",
+    14
+   ],
+   [
+    "Nike, Inc.",
+    14
+   ],
+   [
+    "Social Tech.",
+    13
+   ],
+   [
+    "Siper Apps",
+    13
+   ],
+   [
+    "James Gay",
+    12
+   ],
+   [
+    "Fitbod",
+    12
+   ],
+   [
+    "Jefit Inc.",
+    11
+   ],
+   [
+    "TechPionners Team",
+    10
+   ],
+   [
+    "WELLTECH APPS LIMITED",
+    9
+   ]
+  ]
+ },
+ "brand_terms": {
+  "us": {
+   "strong": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.unionstrongnextgen",
+      "title": "Union Strong",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.refresh2.goodwillsuncoast",
+      "title": "G.I.S. Strong",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 4,
+      "app_id": "io.everfit.wlstrongverse",
+      "title": "Andry Strong Universe",
+      "segment": "niche_discipline"
+     },
+     {
+      "rank": 5,
+      "app_id": "bdo.trybe.andrystrong",
+      "title": "Andry Strong Academy",
+      "segment": "niche_discipline"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.australianstrengthcoach.strong",
+      "title": "STRONG by Aus Strength Coach",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.adherb.strongcurvesnative",
+      "title": "Strong Curves: Home Workouts",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 8,
+      "app_id": "ott.strongbyizzy",
+      "title": "STRONG BY IZZY",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.strongcool.mobile",
+      "title": "Strong Cool",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 10,
+      "app_id": "app.strongandfit",
+      "title": "Strong & Fit",
+      "segment": "strength_tracker"
+     }
+    ]
+   },
+   "hevy": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.hevycoach.app",
+      "title": "Hevy Coach - For PT & Coaches",
+      "segment": "coaching_platform_b2b"
+     },
+     {
+      "rank": 3,
+      "app_id": "me.heva.customer",
+      "title": "Heva – Cargo Delivery",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.strava",
+      "title": "Strava: Run, Bike, Walk",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.hardyapp.hardy",
+      "title": "Hardy: Gym Tracker & Planner",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "io.strongapp.strong",
+      "title": "Strong Workout Tracker Gym Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.sec.android.app.shealth",
+      "title": "Samsung Health",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.google.android.apps.fitness",
+      "title": "Google Fit: Activity Tracking",
+      "segment": "wearable_platform_equipment"
+     }
+    ]
+   },
+   "fitbod": {
+    "returned": 50,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "app.shred.android",
+      "title": "SHRED: Gym & Home Workout",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 3,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.bodbot.trainer",
+      "title": "BodBot AI Workout Planner",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.liteup.getgains",
+      "title": "Gravl: AI Personal Trainer",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "app.befit",
+      "title": "Befit: Gym & Home Workout Plan",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.lealApps.pedro.gymWorkoutPlan",
+      "title": "Gym WP - Workout Tracker & Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "homeworkout.fitness.app",
+      "title": "Workout Planner Gym Log・Fit AI",
+      "segment": "ai_planner"
+     }
+    ]
+   },
+   "jefit": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 3,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 4,
+      "app_id": "sworkitapp.sworkit.com",
+      "title": "Sworkit: Fitness & Workouts",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.myfitnesspal.android",
+      "title": "MyFitnessPal: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "gymworkout.gym.gymlog.gymtrainer",
+      "title": "Gym Workout Tracker: Gym Log",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 9,
+      "app_id": "homeworkout.fitness.app",
+      "title": "Workout Planner Gym Log・Fit AI",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.fitbod.fitbod",
+      "title": "Fitbod: Workout & Gym Planner",
+      "segment": "ai_planner"
+     }
+    ]
+   },
+   "stronglifts": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.sarasoft.es.fivebyfive",
+      "title": "5x5 Workout Logger",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 3,
+      "app_id": "io.strongapp.strong",
+      "title": "Strong Workout Tracker Gym Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.liftosaur.www.twa",
+      "title": "Liftosaur: Scriptable Workouts",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.styrkelabbet.Styrkelabbet",
+      "title": "StrengthLog – Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.alphaprogression.alphaprogression",
+      "title": "Alpha Progression Gym Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "gymworkout.gym.gymlog.gymtrainer",
+      "title": "Gym Workout Tracker: Gym Log",
+      "segment": "massmarket_home_workout"
+     }
+    ]
+   },
+   "boostcamp": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.onepeloton.callisto",
+      "title": "Peloton - Fitness & Workouts",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.fitbod.fitbod",
+      "title": "Fitbod: Workout & Gym Planner",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 7,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 8,
+      "app_id": "musclebooster.workout.home.gym.abs.loseweight",
+      "title": "Muscle Booster Workout Planner",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.technogym.tgapp",
+      "title": "Technogym - fitness & workout",
+      "segment": "wearable_platform_equipment"
+     }
+    ]
+   },
+   "caliber": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.calibercustomer.com",
+      "title": "Caliber: AI Style & Grooming",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.onepeloton.callisto",
+      "title": "Peloton - Fitness & Workouts",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.myfitnesspal.android",
+      "title": "MyFitnessPal: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.fitbod.fitbod",
+      "title": "Fitbod: Workout & Gym Planner",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.liteup.getgains",
+      "title": "Gravl: AI Personal Trainer",
+      "segment": "ai_planner"
+     }
+    ]
+   },
+   "ladder": {
+    "returned": 30,
+    "owner_rank": "n/a (app not found on Play)",
+    "top10_others": [
+     {
+      "rank": 1,
+      "app_id": "com.tech.ladder",
+      "title": "Ladder: Stash, Invest & Grow",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 2,
+      "app_id": "com.gametion.snakesladders",
+      "title": "Snakes and Ladders King",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.sporcle.word.ladder",
+      "title": "Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 4,
+      "app_id": "ai.maive.mobile",
+      "title": "Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 5,
+      "app_id": "app.ladderwise.daily",
+      "title": "Ladderwise: Daily Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 6,
+      "app_id": "ai.laddergame.app",
+      "title": "LADDER: Corporate Deck Builder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.kdjenterprises.ladderly",
+      "title": "Ladderly Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.kerrywillgames.legalladder",
+      "title": "Legal Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.upperfi.laddersuite",
+      "title": "Ladder Suite",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.vasustudio.snakeandladder",
+      "title": "Snake And Ladder :offline",
+      "segment": "out_of_scope"
+     }
+    ]
+   }
+  },
+  "gb": {
+   "strong": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 3,
+      "app_id": "bdo.trybe.andrystrong",
+      "title": "Andry Strong Academy",
+      "segment": "niche_discipline"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.refresh2.goodwillsuncoast",
+      "title": "G.I.S. Strong",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.australianstrengthcoach.strong",
+      "title": "STRONG by Aus Strength Coach",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 6,
+      "app_id": "io.everfit.wlstrongverse",
+      "title": "Andry Strong Universe",
+      "segment": "niche_discipline"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.adherb.strongcurvesnative",
+      "title": "Strong Curves: Home Workouts",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.strong.energy",
+      "title": "Strong Energy 360",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.styrkelabbet.Styrkelabbet",
+      "title": "StrengthLog – Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.unionstrongnextgen",
+      "title": "Union Strong",
+      "segment": "out_of_scope"
+     }
+    ]
+   },
+   "hevy": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.hevycoach.app",
+      "title": "Hevy Coach - For PT & Coaches",
+      "segment": "coaching_platform_b2b"
+     },
+     {
+      "rank": 3,
+      "app_id": "io.strongapp.strong",
+      "title": "Strong Workout Tracker Gym Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.strava",
+      "title": "Strava: Run, Bike, Walk",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.sec.android.app.shealth",
+      "title": "Samsung Health",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 8,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.imperon.android.gymapp",
+      "title": "Workout Tracker & Gym Plan Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.github.jamesgay.fitnotes",
+      "title": "FitNotes - Gym Workout Log",
+      "segment": "strength_tracker"
+     }
+    ]
+   },
+   "fitbod": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "app.shred.android",
+      "title": "SHRED: Gym & Home Workout",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.bodbot.trainer",
+      "title": "BodBot AI Workout Planner",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 4,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 5,
+      "app_id": "app.befit",
+      "title": "Befit: Gym & Home Workout Plan",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.liteup.getgains",
+      "title": "Gravl: AI Personal Trainer",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 9,
+      "app_id": "homeworkout.fitness.app",
+      "title": "Workout Planner Gym Log・Fit AI",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.alphaprogression.alphaprogression",
+      "title": "Alpha Progression Gym Tracker",
+      "segment": "strength_tracker"
+     }
+    ]
+   },
+   "jefit": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "sworkitapp.sworkit.com",
+      "title": "Sworkit: Fitness & Workouts",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.myfitnesspal.android",
+      "title": "MyFitnessPal: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 7,
+      "app_id": "gymworkout.gym.gymlog.gymtrainer",
+      "title": "Gym Workout Tracker: Gym Log",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.lealApps.pedro.gymWorkoutPlan",
+      "title": "Gym WP - Workout Tracker & Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 10,
+      "app_id": "se.perigee.android.seven",
+      "title": "Seven - 7 Minute Workout",
+      "segment": "massmarket_home_workout"
+     }
+    ]
+   },
+   "stronglifts": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.sarasoft.es.fivebyfive",
+      "title": "5x5 Workout Logger",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 4,
+      "app_id": "io.strongapp.strong",
+      "title": "Strong Workout Tracker Gym Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.styrkelabbet.Styrkelabbet",
+      "title": "StrengthLog – Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "gymworkout.gym.gymlog.gymtrainer",
+      "title": "Gym Workout Tracker: Gym Log",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.alphaprogression.alphaprogression",
+      "title": "Alpha Progression Gym Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.liftosaur.www.twa",
+      "title": "Liftosaur: Scriptable Workouts",
+      "segment": "strength_tracker"
+     }
+    ]
+   },
+   "boostcamp": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.technogym.tgapp",
+      "title": "Technogym - fitness & workout",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.onepeloton.callisto",
+      "title": "Peloton - Fitness & Workouts",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 7,
+      "app_id": "musclebooster.workout.home.gym.abs.loseweight",
+      "title": "Muscle Booster Workout Planner",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 8,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.fitbod.fitbod",
+      "title": "Fitbod: Workout & Gym Planner",
+      "segment": "ai_planner"
+     }
+    ]
+   },
+   "caliber": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.calibercustomer.com",
+      "title": "Caliber: AI Style & Grooming",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.myfitnesspal.android",
+      "title": "MyFitnessPal: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.onepeloton.callisto",
+      "title": "Peloton - Fitness & Workouts",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.cronometer.android.gold",
+      "title": "Cronometer: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.fitbod.fitbod",
+      "title": "Fitbod: Workout & Gym Planner",
+      "segment": "ai_planner"
+     }
+    ]
+   },
+   "ladder": {
+    "returned": 29,
+    "owner_rank": "n/a (app not found on Play)",
+    "top10_others": [
+     {
+      "rank": 1,
+      "app_id": "com.gametion.snakesladders",
+      "title": "Snakes and Ladders King",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 2,
+      "app_id": "com.tech.ladder",
+      "title": "Ladder: Stash, Invest & Grow",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "ai.laddergame.app",
+      "title": "LADDER: Corporate Deck Builder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.sporcle.word.ladder",
+      "title": "Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 5,
+      "app_id": "app.ladderwise.daily",
+      "title": "Ladderwise: Daily Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.kdjenterprises.ladderly",
+      "title": "Ladderly Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.vasustudio.snakeandladder",
+      "title": "Snake And Ladder :offline",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.appAra.SnakeLadder",
+      "title": "Snakes & Ladders:Board Game",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.kerrywillgames.legalladder",
+      "title": "Legal Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.tummygames.laddermasterrunner",
+      "title": "Ladder Master Runner - Climb",
+      "segment": "out_of_scope"
+     }
+    ]
+   }
+  },
+  "au": {
+   "strong": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "ie.zappy.fennec.strongpilateshq",
+      "title": "STRONG Pilates Global",
+      "segment": "gym_chain_member"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.adherb.strongcurvesnative",
+      "title": "Strong Curves: Home Workouts",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "bdo.trybe.andrystrong",
+      "title": "Andry Strong Academy",
+      "segment": "niche_discipline"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.australianstrengthcoach.strong",
+      "title": "STRONG by Aus Strength Coach",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 7,
+      "app_id": "ott.strongbyizzy",
+      "title": "STRONG BY IZZY",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.play.jujimufu",
+      "title": "Stretch Strong",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 9,
+      "app_id": "io.everfit.wlstrongverse",
+      "title": "Andry Strong Universe",
+      "segment": "niche_discipline"
+     },
+     {
+      "rank": 10,
+      "app_id": "app.strongandfit",
+      "title": "Strong & Fit",
+      "segment": "strength_tracker"
+     }
+    ]
+   },
+   "hevy": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.hevycoach.app",
+      "title": "Hevy Coach - For PT & Coaches",
+      "segment": "coaching_platform_b2b"
+     },
+     {
+      "rank": 3,
+      "app_id": "io.strongapp.strong",
+      "title": "Strong Workout Tracker Gym Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.strava",
+      "title": "Strava: Run, Bike, Walk",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.github.jamesgay.fitnotes",
+      "title": "FitNotes - Gym Workout Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.imperon.android.gymapp",
+      "title": "Workout Tracker & Gym Plan Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 9,
+      "app_id": "sp.repcount",
+      "title": "RepCount: Gym Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     }
+    ]
+   },
+   "fitbod": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "app.shred.android",
+      "title": "SHRED: Gym & Home Workout",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.bodbot.trainer",
+      "title": "BodBot AI Workout Planner",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 4,
+      "app_id": "app.befit",
+      "title": "Befit: Gym & Home Workout Plan",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "homeworkout.fitness.app",
+      "title": "Workout Planner Gym Log・Fit AI",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.alphaprogression.alphaprogression",
+      "title": "Alpha Progression Gym Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.liteup.getgains",
+      "title": "Gravl: AI Personal Trainer",
+      "segment": "ai_planner"
+     }
+    ]
+   },
+   "jefit": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "sworkitapp.sworkit.com",
+      "title": "Sworkit: Fitness & Workouts",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 5,
+      "app_id": "gymworkout.gym.gymlog.gymtrainer",
+      "title": "Gym Workout Tracker: Gym Log",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.lealApps.pedro.gymWorkoutPlan",
+      "title": "Gym WP - Workout Tracker & Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.myfitnesspal.android",
+      "title": "MyFitnessPal: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 9,
+      "app_id": "se.perigee.android.seven",
+      "title": "Seven - 7 Minute Workout",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     }
+    ]
+   },
+   "stronglifts": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.sarasoft.es.fivebyfive",
+      "title": "5x5 Workout Logger",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 3,
+      "app_id": "io.strongapp.strong",
+      "title": "Strong Workout Tracker Gym Log",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.styrkelabbet.Styrkelabbet",
+      "title": "StrengthLog – Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.lyfta",
+      "title": "Lyfta: Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 8,
+      "app_id": "gymworkout.gym.gymlog.gymtrainer",
+      "title": "Gym Workout Tracker: Gym Log",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.liftosaur.www.twa",
+      "title": "Liftosaur: Scriptable Workouts",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 10,
+      "app_id": "adam.exercisedictionary",
+      "title": "Gym Exercises & Workouts",
+      "segment": "programs_coaching"
+     }
+    ]
+   },
+   "boostcamp": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.fitness22.workout",
+      "title": "Gymverse: Gym Workout Planner",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 5,
+      "app_id": "musclebooster.workout.home.gym.abs.loseweight",
+      "title": "Muscle Booster Workout Planner",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.onepeloton.callisto",
+      "title": "Peloton - Fitness & Workouts",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.technogym.tgapp",
+      "title": "Technogym - fitness & workout",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.fitbod.fitbod",
+      "title": "Fitbod: Workout & Gym Planner",
+      "segment": "ai_planner"
+     },
+     {
+      "rank": 10,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     }
+    ]
+   },
+   "caliber": {
+    "returned": 20,
+    "owner_rank": 1,
+    "top10_others": [
+     {
+      "rank": 2,
+      "app_id": "com.calibercustomer.com",
+      "title": "Caliber: AI Style & Grooming",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "com.nike.ntc",
+      "title": "Nike Training Club",
+      "segment": "programs_coaching"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.hevy",
+      "title": "Hevy - Gym Log Workout Tracker",
+      "segment": "strength_tracker"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.myfitnesspal.android",
+      "title": "MyFitnessPal: Calorie Counter",
+      "segment": "nutrition_adjacent"
+     },
+     {
+      "rank": 6,
+      "app_id": "homeworkout.homeworkouts.noequipment",
+      "title": "Home Workout - No Equipment",
+      "segment": "massmarket_home_workout"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.onepeloton.callisto",
+      "title": "Peloton - Fitness & Workouts",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.strava",
+      "title": "Strava: Run, Bike, Walk",
+      "segment": "other_fitness"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.fitbit.FitbitMobile",
+      "title": "Google Health (Fitbit)",
+      "segment": "wearable_platform_equipment"
+     },
+     {
+      "rank": 10,
+      "app_id": "de.doen1el.calibreWebCompanion",
+      "title": "Calibre-Web-Companion",
+      "segment": "out_of_scope"
+     }
+    ]
+   },
+   "ladder": {
+    "returned": 29,
+    "owner_rank": "n/a (app not found on Play)",
+    "top10_others": [
+     {
+      "rank": 1,
+      "app_id": "com.tech.ladder",
+      "title": "Ladder: Stash, Invest & Grow",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 2,
+      "app_id": "app.ladderwise.daily",
+      "title": "Ladderwise: Daily Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 3,
+      "app_id": "ai.laddergame.app",
+      "title": "LADDER: Corporate Deck Builder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 4,
+      "app_id": "com.kdjenterprises.ladderly",
+      "title": "Ladderly Word Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 5,
+      "app_id": "com.appAra.SnakeLadder",
+      "title": "Snakes & Ladders:Board Game",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 6,
+      "app_id": "com.kerrywillgames.legalladder",
+      "title": "Legal Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 7,
+      "app_id": "com.njoystudios.ladderlink",
+      "title": "Ladder Link: Word Game",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 8,
+      "app_id": "com.ladderstudios.cardladder",
+      "title": "Card Ladder",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 9,
+      "app_id": "com.swarnautilityapps.playpack",
+      "title": "Ludo & Snake Ladder Offline",
+      "segment": "out_of_scope"
+     },
+     {
+      "rank": 10,
+      "app_id": "com.gametion.snakesladders",
+      "title": "Snakes and Ladders King",
+      "segment": "out_of_scope"
+     }
+    ]
+   }
+  }
+ },
+ "brand_term_conquest_us": [
+  {
+   "app_id": "com.hevy",
+   "title": "Hevy - Gym Log Workout Tracker",
+   "terms": [
+    "fitbod#6",
+    "jefit#2",
+    "stronglifts#5",
+    "boostcamp#3",
+    "caliber#4"
+   ]
+  },
+  {
+   "app_id": "com.fitbit.FitbitMobile",
+   "title": "Google Health (Fitbit)",
+   "terms": [
+    "hevy#5",
+    "jefit#8",
+    "boostcamp#9",
+    "caliber#8"
+   ]
+  },
+  {
+   "app_id": "homeworkout.homeworkouts.noequipment",
+   "title": "Home Workout - No Equipment",
+   "terms": [
+    "fitbod#3",
+    "jefit#3",
+    "boostcamp#7",
+    "caliber#5"
+   ]
+  },
+  {
+   "app_id": "com.lyfta",
+   "title": "Lyfta: Gym Log Workout Tracker",
+   "terms": [
+    "hevy#4",
+    "jefit#6",
+    "stronglifts#8"
+   ]
+  },
+  {
+   "app_id": "com.fitness22.workout",
+   "title": "Gymverse: Gym Workout Planner",
+   "terms": [
+    "fitbod#8",
+    "stronglifts#4",
+    "boostcamp#4"
+   ]
+  },
+  {
+   "app_id": "com.fitbod.fitbod",
+   "title": "Fitbod: Workout & Gym Planner",
+   "terms": [
+    "jefit#10",
+    "boostcamp#6",
+    "caliber#9"
+   ]
+  },
+  {
+   "app_id": "io.strongapp.strong",
+   "title": "Strong Workout Tracker Gym Log",
+   "terms": [
+    "hevy#8",
+    "stronglifts#3"
+   ]
+  },
+  {
+   "app_id": "com.liteup.getgains",
+   "title": "Gravl: AI Personal Trainer",
+   "terms": [
+    "fitbod#5",
+    "caliber#10"
+   ]
+  },
+  {
+   "app_id": "homeworkout.fitness.app",
+   "title": "Workout Planner Gym Log・Fit AI",
+   "terms": [
+    "fitbod#10",
+    "jefit#9"
+   ]
+  },
+  {
+   "app_id": "com.myfitnesspal.android",
+   "title": "MyFitnessPal: Calorie Counter",
+   "terms": [
+    "jefit#5",
+    "caliber#7"
+   ]
+  },
+  {
+   "app_id": "gymworkout.gym.gymlog.gymtrainer",
+   "title": "Gym Workout Tracker: Gym Log",
+   "terms": [
+    "jefit#7",
+    "stronglifts#10"
+   ]
+  },
+  {
+   "app_id": "com.nike.ntc",
+   "title": "Nike Training Club",
+   "terms": [
+    "boostcamp#2",
+    "caliber#3"
+   ]
+  },
+  {
+   "app_id": "com.onepeloton.callisto",
+   "title": "Peloton - Fitness & Workouts",
+   "terms": [
+    "boostcamp#5",
+    "caliber#6"
+   ]
+  },
+  {
+   "app_id": "io.everfit.wlstrongverse",
+   "title": "Andry Strong Universe",
+   "terms": [
+    "strong#4"
+   ]
+  },
+  {
+   "app_id": "bdo.trybe.andrystrong",
+   "title": "Andry Strong Academy",
+   "terms": [
+    "strong#5"
+   ]
+  }
+ ],
+ "universe": {
+  "all": {
+   "apps": 775,
+   "tiers": {
+    "1": 145,
+    "2": 170,
+    "3": 460
+   },
+   "installs": {
+    "sum_max_installs": 8381863229,
+    "median": 31409,
+    "p75": 892791,
+    "p90": 9646425,
+    "buckets": {
+     "<10k": 319,
+     "10k–100k": 124,
+     "100k–1M": 146,
+     "1M–10M": 110,
+     "10M–100M": 57,
+     "100M+": 19
+    },
+    "top10_share_of_sum": 60.8
+   },
+   "ratings": {
+    "apps_with_ratings": 440,
+    "sum": 63136575,
+    "median_all": 166,
+    "median_rated": 5619,
+    "buckets": {
+     "none shown": 335,
+     "<1k": 131,
+     "1k–10k": 118,
+     "10k–100k": 106,
+     "100k–1M": 67,
+     "1M+": 18
+    }
+   },
+   "score": {
+    "apps_with_score": 440,
+    "mean": 4.46,
+    "median": 4.583,
+    "ratings_weighted_mean": 4.52,
+    "share_4_5_plus": 61.1,
+    "share_below_4": 12.5
+   },
+   "histogram_share_pct": {
+    "1": 6.6,
+    "2": 2.1,
+    "3": 3.3,
+    "4": 8.6,
+    "5": 79.4
+   },
+   "ratings_per_install": {
+    "apps": 406,
+    "median": 0.010591541461888117,
+    "p25": 0.00588781478400002,
+    "p75": 0.016847458448738202,
+    "aggregate": 0.007532596027878798
+   },
+   "monetisation": {
+    "free": 760,
+    "paid_upfront": 15,
+    "offers_iap": 519,
+    "ad_supported": 206,
+    "ads_and_iap": 155,
+    "no_ads_no_iap_free": 191,
+    "paid_prices_usd": [
+     0,
+     0.99,
+     1.99,
+     2.99,
+     2.99,
+     2.99,
+     4.99,
+     4.99,
+     4.99,
+     6.49,
+     6.99,
+     7.99,
+     9.99,
+     13.99,
+     18.99
+    ]
+   },
+   "iap_usd": {
+    "apps": 518,
+    "median_min": 3.99,
+    "median_max": 59.935,
+    "p25_max": 19.99,
+    "p75_max": 99.99,
+    "max_buckets": {
+     "<$10": 90,
+     "$10–29.99": 86,
+     "$30–59.99": 119,
+     "$60–99.99": 103,
+     "$100–199.99": 77,
+     "$200+": 43
+    }
+   },
+   "release_years": {
+    "2010": 6,
+    "2011": 8,
+    "2012": 3,
+    "2013": 16,
+    "2014": 20,
+    "2015": 23,
+    "2016": 22,
+    "2017": 36,
+    "2018": 33,
+    "2019": 51,
+    "2020": 47,
+    "2021": 38,
+    "2022": 42,
+    "2023": 57,
+    "2024": 53,
+    "2025": 64,
+    "2026": 243,
+    "unknown": 13
+   },
+   "update_recency": {
+    "apps_with_date": 775,
+    "within_30d": 474,
+    "within_90d": 602,
+    "within_365d": 721,
+    "older_than_2y": 25
+   }
+  },
+  "core_training": {
+   "apps": 603,
+   "tiers": {
+    "1": 80,
+    "2": 122,
+    "3": 401
+   },
+   "installs": {
+    "sum_max_installs": 2235543247,
+    "median": 16898,
+    "p75": 449616,
+    "p90": 3725559,
+    "buckets": {
+     "<10k": 278,
+     "10k–100k": 105,
+     "100k–1M": 107,
+     "1M–10M": 76,
+     "10M–100M": 29,
+     "100M+": 8
+    },
+    "top10_share_of_sum": 60.8
+   },
+   "ratings": {
+    "apps_with_ratings": 318,
+    "sum": 26125200,
+    "median_all": 56,
+    "median_rated": 3227,
+    "buckets": {
+     "none shown": 285,
+     "<1k": 110,
+     "1k–10k": 93,
+     "10k–100k": 74,
+     "100k–1M": 36,
+     "1M+": 5
+    }
+   },
+   "score": {
+    "apps_with_score": 318,
+    "mean": 4.517,
+    "median": 4.62,
+    "ratings_weighted_mean": 4.78,
+    "share_4_5_plus": 65.1,
+    "share_below_4": 8.2
+   },
+   "histogram_share_pct": {
+    "1": 2.8,
+    "2": 0.7,
+    "3": 1.5,
+    "4": 5.6,
+    "5": 89.4
+   },
+   "ratings_per_install": {
+    "apps": 291,
+    "median": 0.010699647530471125,
+    "p25": 0.006148598400339966,
+    "p75": 0.015940223125294962,
+    "aggregate": 0.011687409543304758
+   },
+   "monetisation": {
+    "free": 588,
+    "paid_upfront": 15,
+    "offers_iap": 457,
+    "ad_supported": 173,
+    "ads_and_iap": 130,
+    "no_ads_no_iap_free": 89,
+    "paid_prices_usd": [
+     0,
+     0.99,
+     1.99,
+     2.99,
+     2.99,
+     2.99,
+     4.99,
+     4.99,
+     4.99,
+     6.49,
+     6.99,
+     7.99,
+     9.99,
+     13.99,
+     18.99
+    ]
+   },
+   "iap_usd": {
+    "apps": 456,
+    "median_min": 4.390000000000001,
+    "median_max": 58.49,
+    "p25_max": 19.99,
+    "p75_max": 99.99,
+    "max_buckets": {
+     "<$10": 84,
+     "$10–29.99": 78,
+     "$30–59.99": 100,
+     "$60–99.99": 88,
+     "$100–199.99": 70,
+     "$200+": 36
+    }
+   },
+   "release_years": {
+    "2010": 1,
+    "2011": 1,
+    "2012": 1,
+    "2013": 10,
+    "2014": 12,
+    "2015": 16,
+    "2016": 15,
+    "2017": 27,
+    "2018": 24,
+    "2019": 31,
+    "2020": 38,
+    "2021": 27,
+    "2022": 29,
+    "2023": 41,
+    "2024": 42,
+    "2025": 53,
+    "2026": 228,
+    "unknown": 7
+   },
+   "update_recency": {
+    "apps_with_date": 603,
+    "within_30d": 352,
+    "within_90d": 460,
+    "within_365d": 554,
+    "older_than_2y": 24
+   }
+  },
+  "strength_core": {
+   "apps": 487,
+   "tiers": {
+    "1": 42,
+    "2": 85,
+    "3": 360
+   },
+   "installs": {
+    "sum_max_installs": 370692495,
+    "median": 7360,
+    "p75": 136700,
+    "p90": 1935449,
+    "buckets": {
+     "<10k": 259,
+     "10k–100k": 92,
+     "100k–1M": 77,
+     "1M–10M": 50,
+     "10M–100M": 9,
+     "100M+": 0
+    },
+    "top10_share_of_sum": 42.2
+   },
+   "ratings": {
+    "apps_with_ratings": 227,
+    "sum": 5314753,
+    "median_all": 0,
+    "median_rated": 1953,
+    "buckets": {
+     "none shown": 260,
+     "<1k": 92,
+     "1k–10k": 67,
+     "10k–100k": 55,
+     "100k–1M": 13,
+     "1M+": 0
+    }
+   },
+   "score": {
+    "apps_with_score": 227,
+    "mean": 4.492,
+    "median": 4.605,
+    "ratings_weighted_mean": 4.589,
+    "share_4_5_plus": 65.6,
+    "share_below_4": 8.8
+   },
+   "histogram_share_pct": {
+    "1": 5.3,
+    "2": 1.3,
+    "3": 3.1,
+    "4": 10,
+    "5": 80.4
+   },
+   "ratings_per_install": {
+    "apps": 203,
+    "median": 0.010973242171013758,
+    "p25": 0.006817142619611755,
+    "p75": 0.017866806871042296,
+    "aggregate": 0.014345247749232636
+   },
+   "monetisation": {
+    "free": 473,
+    "paid_upfront": 14,
+    "offers_iap": 364,
+    "ad_supported": 104,
+    "ads_and_iap": 78,
+    "no_ads_no_iap_free": 83,
+    "paid_prices_usd": [
+     0.99,
+     1.99,
+     2.99,
+     2.99,
+     2.99,
+     4.99,
+     4.99,
+     4.99,
+     6.49,
+     6.99,
+     7.99,
+     9.99,
+     13.99,
+     18.99
+    ]
+   },
+   "iap_usd": {
+    "apps": 363,
+    "median_min": 4.99,
+    "median_max": 49.99,
+    "p25_max": 19.99,
+    "p75_max": 99.99,
+    "max_buckets": {
+     "<$10": 72,
+     "$10–29.99": 62,
+     "$30–59.99": 77,
+     "$60–99.99": 63,
+     "$100–199.99": 57,
+     "$200+": 32
+    }
+   },
+   "release_years": {
+    "2010": 1,
+    "2011": 1,
+    "2012": 1,
+    "2013": 10,
+    "2014": 9,
+    "2015": 14,
+    "2016": 14,
+    "2017": 16,
+    "2018": 12,
+    "2019": 18,
+    "2020": 26,
+    "2021": 18,
+    "2022": 23,
+    "2023": 37,
+    "2024": 31,
+    "2025": 44,
+    "2026": 209,
+    "unknown": 3
+   },
+   "update_recency": {
+    "apps_with_date": 487,
+    "within_30d": 289,
+    "within_90d": 371,
+    "within_365d": 448,
+    "older_than_2y": 20
+   }
+  },
+  "by_segment": {
+   "strength_tracker": {
+    "apps": 127,
+    "tiers": {
+     "1": 13,
+     "2": 29,
+     "3": 85
+    },
+    "installs": {
+     "sum_max_installs": 79265288,
+     "median": 7237,
+     "p75": 102779,
+     "p90": 1935449,
+     "buckets": {
+      "<10k": 70,
+      "10k–100k": 25,
+      "100k–1M": 16,
+      "1M–10M": 14,
+      "10M–100M": 2,
+      "100M+": 0
+     },
+     "top10_share_of_sum": 78.1
+    },
+    "ratings": {
+     "apps_with_ratings": 57,
+     "sum": 1568675,
+     "median_all": 0,
+     "median_rated": 1775,
+     "buckets": {
+      "none shown": 70,
+      "<1k": 24,
+      "1k–10k": 12,
+      "10k–100k": 16,
+      "100k–1M": 5,
+      "1M+": 0
+     }
+    },
+    "score": {
+     "apps_with_score": 57,
+     "mean": 4.577,
+     "median": 4.651,
+     "ratings_weighted_mean": 4.674,
+     "share_4_5_plus": 75.4,
+     "share_below_4": 5.3
+    },
+    "histogram_share_pct": {
+     "1": 3.8,
+     "2": 0.7,
+     "3": 2.5,
+     "4": 9.8,
+     "5": 83.1
+    },
+    "ratings_per_install": {
+     "apps": 48,
+     "median": 0.01206534579028547,
+     "p25": 0.008588235294117647,
+     "p75": 0.02284356490000043,
+     "aggregate": 0.01980826460097062
+    },
+    "monetisation": {
+     "free": 125,
+     "paid_upfront": 2,
+     "offers_iap": 99,
+     "ad_supported": 19,
+     "ads_and_iap": 16,
+     "no_ads_no_iap_free": 23,
+     "paid_prices_usd": [
+      2.99,
+      6.99
+     ]
+    },
+    "iap_usd": {
+     "apps": 98,
+     "median_min": 3.99,
+     "median_max": 58.49,
+     "p25_max": 29.99,
+     "p75_max": 99.99,
+     "max_buckets": {
+      "<$10": 11,
+      "$10–29.99": 15,
+      "$30–59.99": 29,
+      "$60–99.99": 24,
+      "$100–199.99": 13,
+      "$200+": 6
+     }
+    },
+    "release_years": {
+     "2010": 1,
+     "2013": 4,
+     "2015": 4,
+     "2016": 3,
+     "2017": 2,
+     "2018": 3,
+     "2019": 4,
+     "2020": 3,
+     "2021": 4,
+     "2022": 6,
+     "2023": 12,
+     "2024": 8,
+     "2025": 12,
+     "2026": 60,
+     "unknown": 1
+    },
+    "update_recency": {
+     "apps_with_date": 127,
+     "within_30d": 83,
+     "within_90d": 106,
+     "within_365d": 121,
+     "older_than_2y": 2
+    }
+   },
+   "ai_planner": {
+    "apps": 55,
+    "tiers": {
+     "1": 8,
+     "2": 7,
+     "3": 40
+    },
+    "installs": {
+     "sum_max_installs": 54285676,
+     "median": 2966,
+     "p75": 103635,
+     "p90": 2286785,
+     "buckets": {
+      "<10k": 32,
+      "10k–100k": 8,
+      "100k–1M": 7,
+      "1M–10M": 6,
+      "10M–100M": 2,
+      "100M+": 0
+     },
+     "top10_share_of_sum": 98
+    },
+    "ratings": {
+     "apps_with_ratings": 20,
+     "sum": 1136406,
+     "median_all": 0,
+     "median_rated": 5627,
+     "buckets": {
+      "none shown": 35,
+      "<1k": 7,
+      "1k–10k": 5,
+      "10k–100k": 5,
+      "100k–1M": 3,
+      "1M+": 0
+     }
+    },
+    "score": {
+     "apps_with_score": 20,
+     "mean": 4.475,
+     "median": 4.5375,
+     "ratings_weighted_mean": 4.613,
+     "share_4_5_plus": 60,
+     "share_below_4": 5
+    },
+    "histogram_share_pct": {
+     "1": 3.6,
+     "2": 1,
+     "3": 4.5,
+     "4": 12,
+     "5": 78.9
+    },
+    "ratings_per_install": {
+     "apps": 20,
+     "median": 0.013830541821541366,
+     "p25": 0.0068124225890025805,
+     "p75": 0.02441075081976402,
+     "aggregate": 0.02094798650156039
+    },
+    "monetisation": {
+     "free": 55,
+     "paid_upfront": 0,
+     "offers_iap": 50,
+     "ad_supported": 3,
+     "ads_and_iap": 3,
+     "no_ads_no_iap_free": 5,
+     "paid_prices_usd": []
+    },
+    "iap_usd": {
+     "apps": 50,
+     "median_min": 5.99,
+     "median_max": 82.49,
+     "p25_max": 45.99,
+     "p75_max": 119.99,
+     "max_buckets": {
+      "<$10": 3,
+      "$10–29.99": 4,
+      "$30–59.99": 13,
+      "$60–99.99": 14,
+      "$100–199.99": 11,
+      "$200+": 5
+     }
+    },
+    "release_years": {
+     "2014": 1,
+     "2016": 2,
+     "2020": 2,
+     "2022": 3,
+     "2023": 7,
+     "2024": 7,
+     "2025": 7,
+     "2026": 26
+    },
+    "update_recency": {
+     "apps_with_date": 55,
+     "within_30d": 43,
+     "within_90d": 50,
+     "within_365d": 55,
+     "older_than_2y": 0
+    }
+   },
+   "programs_coaching": {
+    "apps": 86,
+    "tiers": {
+     "1": 15,
+     "2": 23,
+     "3": 48
+    },
+    "installs": {
+     "sum_max_installs": 146913085,
+     "median": 90846.5,
+     "p75": 725516,
+     "p90": 3270808,
+     "buckets": {
+      "<10k": 27,
+      "10k–100k": 17,
+      "100k–1M": 26,
+      "1M–10M": 12,
+      "10M–100M": 4,
+      "100M+": 0
+     },
+     "top10_share_of_sum": 82.5
+    },
+    "ratings": {
+     "apps_with_ratings": 56,
+     "sum": 1352335,
+     "median_all": 705,
+     "median_rated": 3229.5,
+     "buckets": {
+      "none shown": 30,
+      "<1k": 17,
+      "1k–10k": 20,
+      "10k–100k": 16,
+      "100k–1M": 3,
+      "1M+": 0
+     }
+    },
+    "score": {
+     "apps_with_score": 56,
+     "mean": 4.358,
+     "median": 4.5,
+     "ratings_weighted_mean": 4.354,
+     "share_4_5_plus": 51.8,
+     "share_below_4": 14.3
+    },
+    "histogram_share_pct": {
+     "1": 9.6,
+     "2": 2.6,
+     "3": 3.7,
+     "4": 10.8,
+     "5": 73.3
+    },
+    "ratings_per_install": {
+     "apps": 55,
+     "median": 0.009250712215980306,
+     "p25": 0.005590694130991375,
+     "p75": 0.012778540688985957,
+     "aggregate": 0.0092068374789129
+    },
+    "monetisation": {
+     "free": 81,
+     "paid_upfront": 5,
+     "offers_iap": 61,
+     "ad_supported": 18,
+     "ads_and_iap": 15,
+     "no_ads_no_iap_free": 17,
+     "paid_prices_usd": [
+      4.99,
+      4.99,
+      7.99,
+      13.99,
+      18.99
+     ]
+    },
+    "iap_usd": {
+     "apps": 61,
+     "median_min": 7.99,
+     "median_max": 119.99,
+     "p25_max": 59.99,
+     "p75_max": 199.99,
+     "max_buckets": {
+      "<$10": 8,
+      "$10–29.99": 3,
+      "$30–59.99": 7,
+      "$60–99.99": 11,
+      "$100–199.99": 18,
+      "$200+": 14
+     }
+    },
+    "release_years": {
+     "2012": 1,
+     "2013": 2,
+     "2014": 2,
+     "2015": 2,
+     "2016": 4,
+     "2017": 7,
+     "2018": 5,
+     "2019": 7,
+     "2020": 11,
+     "2021": 7,
+     "2022": 6,
+     "2023": 5,
+     "2024": 5,
+     "2025": 7,
+     "2026": 15
+    },
+    "update_recency": {
+     "apps_with_date": 86,
+     "within_30d": 48,
+     "within_90d": 59,
+     "within_365d": 73,
+     "older_than_2y": 8
+    }
+   },
+   "massmarket_home_workout": {
+    "apps": 116,
+    "tiers": {
+     "1": 38,
+     "2": 37,
+     "3": 41
+    },
+    "installs": {
+     "sum_max_installs": 1864850752,
+     "median": 634061,
+     "p75": 7470160,
+     "p90": 49213584,
+     "buckets": {
+      "<10k": 19,
+      "10k–100k": 13,
+      "100k–1M": 30,
+      "1M–10M": 26,
+      "10M–100M": 20,
+      "100M+": 8
+     },
+     "top10_share_of_sum": 72.9
+    },
+    "ratings": {
+     "apps_with_ratings": 91,
+     "sum": 20810447,
+     "median_all": 2640.5,
+     "median_rated": 10950,
+     "buckets": {
+      "none shown": 25,
+      "<1k": 18,
+      "1k–10k": 26,
+      "10k–100k": 19,
+      "100k–1M": 23,
+      "1M+": 5
+     }
+    },
+    "score": {
+     "apps_with_score": 91,
+     "mean": 4.579,
+     "median": 4.684,
+     "ratings_weighted_mean": 4.829,
+     "share_4_5_plus": 63.7,
+     "share_below_4": 6.6
+    },
+    "histogram_share_pct": {
+     "1": 2.2,
+     "2": 0.5,
+     "3": 1.1,
+     "4": 4.5,
+     "5": 91.7
+    },
+    "ratings_per_install": {
+     "apps": 88,
+     "median": 0.009391006238090822,
+     "p25": 0.005169587693859538,
+     "p75": 0.0134592283656968,
+     "aggregate": 0.011159576900152476
+    },
+    "monetisation": {
+     "free": 115,
+     "paid_upfront": 1,
+     "offers_iap": 93,
+     "ad_supported": 69,
+     "ads_and_iap": 52,
+     "no_ads_no_iap_free": 6,
+     "paid_prices_usd": [
+      0
+     ]
+    },
+    "iap_usd": {
+     "apps": 93,
+     "median_min": 3.99,
+     "median_max": 59.99,
+     "p25_max": 22.99,
+     "p75_max": 99.99,
+     "max_buckets": {
+      "<$10": 12,
+      "$10–29.99": 16,
+      "$30–59.99": 23,
+      "$60–99.99": 25,
+      "$100–199.99": 13,
+      "$200+": 4
+     }
+    },
+    "release_years": {
+     "2014": 3,
+     "2015": 2,
+     "2016": 1,
+     "2017": 11,
+     "2018": 12,
+     "2019": 13,
+     "2020": 12,
+     "2021": 9,
+     "2022": 6,
+     "2023": 4,
+     "2024": 11,
+     "2025": 9,
+     "2026": 19,
+     "unknown": 4
+    },
+    "update_recency": {
+     "apps_with_date": 116,
+     "within_30d": 63,
+     "within_90d": 89,
+     "within_365d": 106,
+     "older_than_2y": 4
+    }
+   },
+   "gym_chain_member": {
+    "apps": 75,
+    "tiers": {
+     "1": 15,
+     "2": 32,
+     "3": 28
+    },
+    "installs": {
+     "sum_max_installs": 126159401,
+     "median": 86711,
+     "p75": 774941,
+     "p90": 4799154,
+     "buckets": {
+      "<10k": 30,
+      "10k–100k": 8,
+      "100k–1M": 20,
+      "1M–10M": 13,
+      "10M–100M": 4,
+      "100M+": 0
+     },
+     "top10_share_of_sum": 82.5
+    },
+    "ratings": {
+     "apps_with_ratings": 34,
+     "sum": 1848207,
+     "median_all": 0,
+     "median_rated": 15804.5,
+     "buckets": {
+      "none shown": 41,
+      "<1k": 5,
+      "1k–10k": 8,
+      "10k–100k": 17,
+      "100k–1M": 4,
+      "1M+": 0
+     }
+    },
+    "score": {
+     "apps_with_score": 34,
+     "mean": 4.201,
+     "median": 4.327,
+     "ratings_weighted_mean": 4.566,
+     "share_4_5_plus": 38.2,
+     "share_below_4": 29.4
+    },
+    "histogram_share_pct": {
+     "1": 7.1,
+     "2": 1.1,
+     "3": 1.8,
+     "4": 7.8,
+     "5": 82.2
+    },
+    "ratings_per_install": {
+     "apps": 31,
+     "median": 0.0084073577615165,
+     "p25": 0.0036974441197958723,
+     "p75": 0.03519142148174406,
+     "aggregate": 0.014651079771360164
+    },
+    "monetisation": {
+     "free": 75,
+     "paid_upfront": 0,
+     "offers_iap": 4,
+     "ad_supported": 6,
+     "ads_and_iap": 1,
+     "no_ads_no_iap_free": 66,
+     "paid_prices_usd": []
+    },
+    "iap_usd": {
+     "apps": 4,
+     "median_min": 2.74,
+     "median_max": 24.990000000000002,
+     "p25_max": 9.99,
+     "p75_max": 64.99,
+     "max_buckets": {
+      "<$10": 2,
+      "$10–29.99": 0,
+      "$30–59.99": 1,
+      "$60–99.99": 1,
+      "$100–199.99": 0,
+      "$200+": 0
+     }
+    },
+    "release_years": {
+     "2010": 1,
+     "2013": 3,
+     "2014": 1,
+     "2015": 3,
+     "2016": 1,
+     "2017": 3,
+     "2018": 3,
+     "2019": 7,
+     "2020": 1,
+     "2021": 9,
+     "2022": 10,
+     "2023": 9,
+     "2024": 4,
+     "2025": 6,
+     "2026": 8,
+     "unknown": 6
+    },
+    "update_recency": {
+     "apps_with_date": 75,
+     "within_30d": 43,
+     "within_90d": 55,
+     "within_365d": 74,
+     "older_than_2y": 0
+    }
+   },
+   "wearable_platform_equipment": {
+    "apps": 19,
+    "tiers": {
+     "1": 16,
+     "2": 1,
+     "3": 2
+    },
+    "installs": {
+     "sum_max_installs": 4691780146,
+     "median": 52649979,
+     "p75": 145154063,
+     "p90": 986999788,
+     "buckets": {
+      "<10k": 0,
+      "10k–100k": 1,
+      "100k–1M": 1,
+      "1M–10M": 3,
+      "10M–100M": 7,
+      "100M+": 7
+     },
+     "top10_share_of_sum": 97.5
+    },
+    "ratings": {
+     "apps_with_ratings": 19,
+     "sum": 14467821,
+     "median_all": 291868,
+     "median_rated": 291868,
+     "buckets": {
+      "none shown": 0,
+      "<1k": 1,
+      "1k–10k": 2,
+      "10k–100k": 4,
+      "100k–1M": 5,
+      "1M+": 7
+     }
+    },
+    "score": {
+     "apps_with_score": 19,
+     "mean": 3.77,
+     "median": 3.797,
+     "ratings_weighted_mean": 3.979,
+     "share_4_5_plus": 5.3,
+     "share_below_4": 63.2
+    },
+    "histogram_share_pct": {
+     "1": 15.7,
+     "2": 5.1,
+     "3": 6.2,
+     "4": 11.9,
+     "5": 61.2
+    },
+    "ratings_per_install": {
+     "apps": 19,
+     "median": 0.004138035641344956,
+     "p25": 0.0022570122829262363,
+     "p75": 0.018855641677766884,
+     "aggregate": 0.0030836528033681655
+    },
+    "monetisation": {
+     "free": 19,
+     "paid_upfront": 0,
+     "offers_iap": 9,
+     "ad_supported": 3,
+     "ads_and_iap": 3,
+     "no_ads_no_iap_free": 10,
+     "paid_prices_usd": []
+    },
+    "iap_usd": {
+     "apps": 9,
+     "median_min": 0.99,
+     "median_max": 49.99,
+     "p25_max": 39.99,
+     "p75_max": 89.99,
+     "max_buckets": {
+      "<$10": 1,
+      "$10–29.99": 1,
+      "$30–59.99": 3,
+      "$60–99.99": 3,
+      "$100–199.99": 0,
+      "$200+": 1
+     }
+    },
+    "release_years": {
+     "2012": 1,
+     "2013": 1,
+     "2014": 3,
+     "2015": 2,
+     "2016": 1,
+     "2017": 2,
+     "2018": 2,
+     "2019": 1,
+     "2020": 4,
+     "2021": 1,
+     "2022": 1
+    },
+    "update_recency": {
+     "apps_with_date": 19,
+     "within_30d": 14,
+     "within_90d": 17,
+     "within_365d": 18,
+     "older_than_2y": 0
+    }
+   },
+   "coaching_platform_b2b": {
+    "apps": 28,
+    "tiers": {
+     "1": 9,
+     "2": 9,
+     "3": 10
+    },
+    "installs": {
+     "sum_max_installs": 34448930,
+     "median": 423506.5,
+     "p75": 2224048,
+     "p90": 3497839,
+     "buckets": {
+      "<10k": 2,
+      "10k–100k": 5,
+      "100k–1M": 12,
+      "1M–10M": 9,
+      "10M–100M": 0,
+      "100M+": 0
+     },
+     "top10_share_of_sum": 88
+    },
+    "ratings": {
+     "apps_with_ratings": 25,
+     "sum": 765338,
+     "median_all": 2471.5,
+     "median_rated": 5250,
+     "buckets": {
+      "none shown": 3,
+      "<1k": 5,
+      "1k–10k": 11,
+      "10k–100k": 5,
+      "100k–1M": 4,
+      "1M+": 0
+     }
+    },
+    "score": {
+     "apps_with_score": 25,
+     "mean": 4.501,
+     "median": 4.65,
+     "ratings_weighted_mean": 4.677,
+     "share_4_5_plus": 72,
+     "share_below_4": 12
+    },
+    "histogram_share_pct": {
+     "1": 3.3,
+     "2": 2.1,
+     "3": 2,
+     "4": 7,
+     "5": 85.6
+    },
+    "ratings_per_install": {
+     "apps": 24,
+     "median": 0.010456404551147911,
+     "p25": 0.004433701229741865,
+     "p75": 0.02847644376899696,
+     "aggregate": 0.02221750063554176
+    },
+    "monetisation": {
+     "free": 28,
+     "paid_upfront": 0,
+     "offers_iap": 8,
+     "ad_supported": 3,
+     "ads_and_iap": 1,
+     "no_ads_no_iap_free": 18,
+     "paid_prices_usd": []
+    },
+    "iap_usd": {
+     "apps": 8,
+     "median_min": 5.99,
+     "median_max": 58.99,
+     "p25_max": 49.99,
+     "p75_max": 189.99,
+     "max_buckets": {
+      "<$10": 0,
+      "$10–29.99": 1,
+      "$30–59.99": 4,
+      "$60–99.99": 0,
+      "$100–199.99": 2,
+      "$200+": 1
+     }
+    },
+    "release_years": {
+     "2010": 1,
+     "2014": 2,
+     "2015": 1,
+     "2016": 3,
+     "2017": 1,
+     "2018": 3,
+     "2019": 7,
+     "2020": 2,
+     "2021": 1,
+     "2023": 2,
+     "2024": 4,
+     "2026": 1
+    },
+    "update_recency": {
+     "apps_with_date": 28,
+     "within_30d": 25,
+     "within_90d": 25,
+     "within_365d": 27,
+     "older_than_2y": 0
+    }
+   },
+   "nutrition_adjacent": {
+    "apps": 19,
+    "tiers": {
+     "1": 7,
+     "2": 2,
+     "3": 10
+    },
+    "installs": {
+     "sum_max_installs": 313004564,
+     "median": 892791,
+     "p75": 21833749,
+     "p90": 59198351,
+     "buckets": {
+      "<10k": 5,
+      "10k–100k": 3,
+      "100k–1M": 2,
+      "1M–10M": 4,
+      "10M–100M": 4,
+      "100M+": 1
+     },
+     "top10_share_of_sum": 99.9
+    },
+    "ratings": {
+     "apps_with_ratings": 15,
+     "sum": 5240540,
+     "median_all": 9417,
+     "median_rated": 60855,
+     "buckets": {
+      "none shown": 4,
+      "<1k": 5,
+      "1k–10k": 1,
+      "10k–100k": 3,
+      "100k–1M": 5,
+      "1M+": 1
+     }
+    },
+    "score": {
+     "apps_with_score": 15,
+     "mean": 4.431,
+     "median": 4.515,
+     "ratings_weighted_mean": 4.419,
+     "share_4_5_plus": 53.3,
+     "share_below_4": 6.7
+    },
+    "histogram_share_pct": {
+     "1": 7.1,
+     "2": 2.6,
+     "3": 4.8,
+     "4": 12.4,
+     "5": 73.1
+    },
+    "ratings_per_install": {
+     "apps": 14,
+     "median": 0.011661403755544454,
+     "p25": 0.0050335570469798654,
+     "p75": 0.016137844934179208,
+     "aggregate": 0.01674324938951357
+    },
+    "monetisation": {
+     "free": 19,
+     "paid_upfront": 0,
+     "offers_iap": 16,
+     "ad_supported": 6,
+     "ads_and_iap": 6,
+     "no_ads_no_iap_free": 3,
+     "paid_prices_usd": []
+    },
+    "iap_usd": {
+     "apps": 16,
+     "median_min": 1.99,
+     "median_max": 89.99,
+     "p25_max": 48.99,
+     "p75_max": 149.99,
+     "max_buckets": {
+      "<$10": 1,
+      "$10–29.99": 3,
+      "$30–59.99": 3,
+      "$60–99.99": 5,
+      "$100–199.99": 1,
+      "$200+": 3
+     }
+    },
+    "release_years": {
+     "2010": 1,
+     "2011": 2,
+     "2013": 1,
+     "2014": 2,
+     "2016": 1,
+     "2018": 1,
+     "2019": 2,
+     "2022": 1,
+     "2023": 2,
+     "2025": 3,
+     "2026": 3
+    },
+    "update_recency": {
+     "apps_with_date": 19,
+     "within_30d": 15,
+     "within_90d": 15,
+     "within_365d": 17,
+     "older_than_2y": 1
+    }
+   },
+   "niche_discipline": {
+    "apps": 219,
+    "tiers": {
+     "1": 6,
+     "2": 26,
+     "3": 187
+    },
+    "installs": {
+     "sum_max_installs": 90228446,
+     "median": 3100,
+     "p75": 61895,
+     "p90": 789260,
+     "buckets": {
+      "<10k": 130,
+      "10k–100k": 42,
+      "100k–1M": 28,
+      "1M–10M": 18,
+      "10M–100M": 1,
+      "100M+": 0
+     },
+     "top10_share_of_sum": 67.4
+    },
+    "ratings": {
+     "apps_with_ratings": 94,
+     "sum": 1257337,
+     "median_all": 0,
+     "median_rated": 1503,
+     "buckets": {
+      "none shown": 125,
+      "<1k": 44,
+      "1k–10k": 30,
+      "10k–100k": 18,
+      "100k–1M": 2,
+      "1M+": 0
+     }
+    },
+    "score": {
+     "apps_with_score": 94,
+     "mean": 4.524,
+     "median": 4.665,
+     "ratings_weighted_mean": 4.712,
+     "share_4_5_plus": 69.1,
+     "share_below_4": 8.5
+    },
+    "histogram_share_pct": {
+     "1": 3.8,
+     "2": 0.7,
+     "3": 1.9,
+     "4": 7.4,
+     "5": 86.2
+    },
+    "ratings_per_install": {
+     "apps": 80,
+     "median": 0.010882869788159354,
+     "p25": 0.006888766085103024,
+     "p75": 0.01665192131051466,
+     "aggregate": 0.013947078813825557
+    },
+    "monetisation": {
+     "free": 212,
+     "paid_upfront": 7,
+     "offers_iap": 154,
+     "ad_supported": 64,
+     "ads_and_iap": 44,
+     "no_ads_no_iap_free": 38,
+     "paid_prices_usd": [
+      0.99,
+      1.99,
+      2.99,
+      2.99,
+      4.99,
+      6.49,
+      9.99
+     ]
+    },
+    "iap_usd": {
+     "apps": 154,
+     "median_min": 3.99,
+     "median_max": 24.99,
+     "p25_max": 5.99,
+     "p75_max": 59.99,
+     "max_buckets": {
+      "<$10": 50,
+      "$10–29.99": 40,
+      "$30–59.99": 28,
+      "$60–99.99": 14,
+      "$100–199.99": 15,
+      "$200+": 7
+     }
+    },
+    "release_years": {
+     "2011": 1,
+     "2013": 4,
+     "2014": 6,
+     "2015": 8,
+     "2016": 5,
+     "2017": 7,
+     "2018": 4,
+     "2019": 7,
+     "2020": 10,
+     "2021": 7,
+     "2022": 8,
+     "2023": 13,
+     "2024": 11,
+     "2025": 18,
+     "2026": 108,
+     "unknown": 2
+    },
+    "update_recency": {
+     "apps_with_date": 219,
+     "within_30d": 115,
+     "within_90d": 156,
+     "within_365d": 199,
+     "older_than_2y": 10
+    }
+   },
+   "other_fitness": {
+    "apps": 31,
+    "tiers": {
+     "1": 18,
+     "2": 4,
+     "3": 9
+    },
+    "installs": {
+     "sum_max_installs": 980926941,
+     "median": 13504986,
+     "p75": 52586606,
+     "p90": 98122897,
+     "buckets": {
+      "<10k": 4,
+      "10k–100k": 2,
+      "100k–1M": 4,
+      "1M–10M": 5,
+      "10M–100M": 13,
+      "100M+": 3
+     },
+     "top10_share_of_sum": 85.2
+    },
+    "ratings": {
+     "apps_with_ratings": 29,
+     "sum": 14689469,
+     "median_all": 189451,
+     "median_rated": 230661,
+     "buckets": {
+      "none shown": 2,
+      "<1k": 5,
+      "1k–10k": 3,
+      "10k–100k": 3,
+      "100k–1M": 13,
+      "1M+": 5
+     }
+    },
+    "score": {
+     "apps_with_score": 29,
+     "mean": 4.573,
+     "median": 4.709,
+     "ratings_weighted_mean": 4.615,
+     "share_4_5_plus": 75.9,
+     "share_below_4": 10.3
+    },
+    "histogram_share_pct": {
+     "1": 4.4,
+     "2": 1.6,
+     "3": 3.2,
+     "4": 9.6,
+     "5": 81.2
+    },
+    "ratings_per_install": {
+     "apps": 27,
+     "median": 0.014073570866274414,
+     "p25": 0.009218829048274743,
+     "p75": 0.019690828894212448,
+     "aggregate": 0.01497498259791958
+    },
+    "monetisation": {
+     "free": 31,
+     "paid_upfront": 0,
+     "offers_iap": 25,
+     "ad_supported": 15,
+     "ads_and_iap": 14,
+     "no_ads_no_iap_free": 5,
+     "paid_prices_usd": []
+    },
+    "iap_usd": {
+     "apps": 25,
+     "median_min": 1.99,
+     "median_max": 49.99,
+     "p25_max": 39.99,
+     "p75_max": 99.99,
+     "max_buckets": {
+      "<$10": 2,
+      "$10–29.99": 3,
+      "$30–59.99": 8,
+      "$60–99.99": 6,
+      "$100–199.99": 4,
+      "$200+": 2
+     }
+    },
+    "release_years": {
+     "2010": 2,
+     "2011": 5,
+     "2012": 1,
+     "2013": 1,
+     "2015": 1,
+     "2016": 1,
+     "2017": 3,
+     "2019": 3,
+     "2020": 2,
+     "2022": 1,
+     "2023": 3,
+     "2024": 3,
+     "2025": 2,
+     "2026": 3
+    },
+    "update_recency": {
+     "apps_with_date": 31,
+     "within_30d": 25,
+     "within_90d": 30,
+     "within_365d": 31,
+     "older_than_2y": 0
+    }
+   }
+  },
+  "definition": {
+   "core_training": [
+    "strength_tracker",
+    "ai_planner",
+    "programs_coaching",
+    "massmarket_home_workout",
+    "niche_discipline"
+   ],
+   "strength_core": [
+    "strength_tracker",
+    "ai_planner",
+    "programs_coaching",
+    "niche_discipline"
+   ]
+  }
+ },
+ "release_cohorts_core": {
+  "2024": {
+   "apps": 42,
+   "sum_max_installs": 33297068,
+   "median_installs": 30806.5,
+   "tier1": 4,
+   "apps_1m_plus": 4
+  },
+  "2025": {
+   "apps": 53,
+   "sum_max_installs": 9165229,
+   "median_installs": 6036,
+   "tier1": 3,
+   "apps_1m_plus": 4
+  },
+  "2026": {
+   "apps": 228,
+   "sum_max_installs": 7074149,
+   "median_installs": 95.5,
+   "tier1": 8,
+   "apps_1m_plus": 2
+  },
+  "≤2015": {
+   "apps": 41,
+   "sum_max_installs": 197602406,
+   "median_installs": 1045277,
+   "tier1": 10,
+   "apps_1m_plus": 21
+  },
+  "2016–18": {
+   "apps": 66,
+   "sum_max_installs": 1265717103,
+   "median_installs": 2619865,
+   "tier1": 25,
+   "apps_1m_plus": 42
+  },
+  "2019–21": {
+   "apps": 96,
+   "sum_max_installs": 613061924,
+   "median_installs": 250533.5,
+   "tier1": 19,
+   "apps_1m_plus": 27
+  },
+  "2022–23": {
+   "apps": 70,
+   "sum_max_installs": 105712462,
+   "median_installs": 55593.5,
+   "tier1": 10,
+   "apps_1m_plus": 12
+  },
+  "unknown": {
+   "apps": 7,
+   "sum_max_installs": 3912906,
+   "median_installs": 91,
+   "tier1": 1,
+   "apps_1m_plus": 1
+  }
+ },
+ "developer_concentration_core": {
+  "developers": 521,
+  "single_app_developers": 475,
+  "with_3_plus_apps": 13,
+  "top1_share_of_installs": 57.4,
+  "top5_share_of_installs": 73.5,
+  "top10_share_of_installs": 80,
+  "multi_app_publishers": [
+   {
+    "developer": "Leap Fitness Group",
+    "country": "Hong Kong",
+    "apps": 13,
+    "sum_max_installs": 1282735293,
+    "segments": {
+     "massmarket_home_workout": 13
+    }
+   },
+   {
+    "developer": "BeStronger",
+    "country": "Ukraine",
+    "apps": 4,
+    "sum_max_installs": 8656795,
+    "segments": {
+     "massmarket_home_workout": 1,
+     "niche_discipline": 3
+    }
+   },
+   {
+    "developer": "AxiomRun",
+    "country": "Kazakhstan",
+    "apps": 5,
+    "sum_max_installs": 5531651,
+    "segments": {
+     "massmarket_home_workout": 3,
+     "niche_discipline": 2
+    }
+   },
+   {
+    "developer": "Nexoft - Fitness Apps",
+    "country": "Türkiye",
+    "apps": 3,
+    "sum_max_installs": 3941034,
+    "segments": {
+     "massmarket_home_workout": 3
+    }
+   },
+   {
+    "developer": "HIIT Workout Soft",
+    "country": "China",
+    "apps": 3,
+    "sum_max_installs": 3821592,
+    "segments": {
+     "massmarket_home_workout": 3
+    }
+   },
+   {
+    "developer": "7M Limited",
+    "country": "Hong Kong",
+    "apps": 3,
+    "sum_max_installs": 3263543,
+    "segments": {
+     "massmarket_home_workout": 2,
+     "niche_discipline": 1
+    }
+   },
+   {
+    "developer": "World Gym Fitness JS",
+    "country": "Colombia",
+    "apps": 4,
+    "sum_max_installs": 1287154,
+    "segments": {
+     "programs_coaching": 3,
+     "massmarket_home_workout": 1
+    }
+   },
+   {
+    "developer": "Activefitapps",
+    "country": "Germany",
+    "apps": 5,
+    "sum_max_installs": 1139001,
+    "segments": {
+     "programs_coaching": 1,
+     "niche_discipline": 3,
+     "massmarket_home_workout": 1
+    }
+   },
+   {
+    "developer": "SaraSoft",
+    "country": "Netherlands",
+    "apps": 5,
+    "sum_max_installs": 356733,
+    "segments": {
+     "strength_tracker": 3,
+     "niche_discipline": 2
+    }
+   },
+   {
+    "developer": "powerpunch - data driven workout programs",
+    "country": "Netherlands",
+    "apps": 7,
+    "sum_max_installs": 204203,
+    "segments": {
+     "niche_discipline": 3,
+     "massmarket_home_workout": 1,
+     "programs_coaching": 3
+    }
+   },
+   {
+    "developer": "Postra AB",
+    "country": "Sweden",
+    "apps": 3,
+    "sum_max_installs": 195978,
+    "segments": {
+     "programs_coaching": 2,
+     "niche_discipline": 1
+    }
+   },
+   {
+    "developer": "Vandersoft",
+    "country": "United States",
+    "apps": 4,
+    "sum_max_installs": 191589,
+    "segments": {
+     "strength_tracker": 1,
+     "niche_discipline": 3
+    }
+   },
+   {
+    "developer": "Geert van Drunen",
+    "country": "Netherlands",
+    "apps": 3,
+    "sum_max_installs": 116,
+    "segments": {
+     "programs_coaching": 2,
+     "niche_discipline": 1
+    }
+   }
+  ]
+ },
+ "developer_countries_core": {
+  "Hong Kong": {
+   "apps": 24,
+   "installs": 1521132373,
+   "t1": 19
+  },
+  "Cyprus": {
+   "apps": 8,
+   "installs": 146197368,
+   "t1": 6
+  },
+  "United States": {
+   "apps": 121,
+   "installs": 145126210,
+   "t1": 12
+  },
+  "Germany": {
+   "apps": 38,
+   "installs": 60289302,
+   "t1": 4
+  },
+  "Czechia": {
+   "apps": 5,
+   "installs": 39444171,
+   "t1": 1
+  },
+  "Canada": {
+   "apps": 14,
+   "installs": 29939579,
+   "t1": 2
+  },
+  "United Kingdom": {
+   "apps": 34,
+   "installs": 22806590,
+   "t1": 6
+  },
+  "Brazil": {
+   "apps": 13,
+   "installs": 22742506,
+   "t1": 3
+  },
+  "Vietnam": {
+   "apps": 13,
+   "installs": 22573928,
+   "t1": 3
+  },
+  "Israel": {
+   "apps": 10,
+   "installs": 20807761,
+   "t1": 2
+  },
+  "India": {
+   "apps": 37,
+   "installs": 18397573,
+   "t1": 2
+  },
+  "Taiwan": {
+   "apps": 2,
+   "installs": 17769495,
+   "t1": 1
+  },
+  "Ukraine": {
+   "apps": 11,
+   "installs": 16949356,
+   "t1": 1
+  },
+  "Singapore": {
+   "apps": 2,
+   "installs": 16947357,
+   "t1": 2
+  },
+  "Spain": {
+   "apps": 13,
+   "installs": 15154466,
+   "t1": 3
+  },
+  "Sweden": {
+   "apps": 14,
+   "installs": 14772462,
+   "t1": 2
+  },
+  "Australia": {
+   "apps": 17,
+   "installs": 13905733,
+   "t1": 2
+  },
+  "Türkiye": {
+   "apps": 16,
+   "installs": 13712767,
+   "t1": 1
+  },
+  "China": {
+   "apps": 10,
+   "installs": 12776985,
+   "t1": 2
+  },
+  "Uzbekistan": {
+   "apps": 2,
+   "installs": 10082630,
+   "t1": 1
+  },
+  "Russia": {
+   "apps": 6,
+   "installs": 8048241,
+   "t1": 0
+  },
+  "Kazakhstan": {
+   "apps": 7,
+   "installs": 5668442,
+   "t1": 0
+  },
+  "Norway": {
+   "apps": 6,
+   "installs": 5631974,
+   "t1": 1
+  },
+  "United Arab Emirates": {
+   "apps": 6,
+   "installs": 5521522,
+   "t1": 0
+  },
+  "Poland": {
+   "apps": 14,
+   "installs": 4170672,
+   "t1": 0
+  },
+  "Belarus": {
+   "apps": 2,
+   "installs": 3880565,
+   "t1": 0
+  },
+  "Armenia": {
+   "apps": 1,
+   "installs": 2966121,
+   "t1": 1
+  },
+  "Netherlands": {
+   "apps": 26,
+   "installs": 2940889,
+   "t1": 0
+  },
+  "South Korea": {
+   "apps": 15,
+   "installs": 2521019,
+   "t1": 0
+  },
+  "Malta": {
+   "apps": 1,
+   "installs": 2437168,
+   "t1": 0
+  },
+  "Indonesia": {
+   "apps": 3,
+   "installs": 1743808,
+   "t1": 1
+  },
+  "Hungary": {
+   "apps": 2,
+   "installs": 1392438,
+   "t1": 0
+  },
+  "Colombia": {
+   "apps": 7,
+   "installs": 1287701,
+   "t1": 0
+  },
+  "Philippines": {
+   "apps": 2,
+   "installs": 1226040,
+   "t1": 2
+  },
+  "Serbia": {
+   "apps": 5,
+   "installs": 1115757,
+   "t1": 0
+  },
+  "Latvia": {
+   "apps": 3,
+   "installs": 924969,
+   "t1": 0
+  },
+  "Pakistan": {
+   "apps": 9,
+   "installs": 873048,
+   "t1": 0
+  },
+  "Bangladesh": {
+   "apps": 2,
+   "installs": 636704,
+   "t1": 0
+  },
+  "Switzerland": {
+   "apps": 6,
+   "installs": 214946,
+   "t1": 0
+  },
+  "Austria": {
+   "apps": 3,
+   "installs": 186463,
+   "t1": 0
+  },
+  "Italy": {
+   "apps": 7,
+   "installs": 134567,
+   "t1": 0
+  },
+  "Georgia": {
+   "apps": 1,
+   "installs": 113993,
+   "t1": 0
+  },
+  "New Zealand": {
+   "apps": 4,
+   "installs": 112062,
+   "t1": 0
+  },
+  "Japan": {
+   "apps": 6,
+   "installs": 99136,
+   "t1": 0
+  },
+  "Estonia": {
+   "apps": 4,
+   "installs": 49754,
+   "t1": 0
+  },
+  "France": {
+   "apps": 13,
+   "installs": 40211,
+   "t1": 0
+  },
+  "Lithuania": {
+   "apps": 2,
+   "installs": 18692,
+   "t1": 0
+  },
+  "Malaysia": {
+   "apps": 1,
+   "installs": 16611,
+   "t1": 0
+  },
+  "Romania": {
+   "apps": 4,
+   "installs": 13323,
+   "t1": 0
+  },
+  "South Africa": {
+   "apps": 1,
+   "installs": 7237,
+   "t1": 0
+  },
+  "Mexico": {
+   "apps": 2,
+   "installs": 4708,
+   "t1": 0
+  },
+  "Thailand": {
+   "apps": 3,
+   "installs": 3031,
+   "t1": 0
+  },
+  "Finland": {
+   "apps": 2,
+   "installs": 2913,
+   "t1": 0
+  },
+  "Saudi Arabia": {
+   "apps": 1,
+   "installs": 2138,
+   "t1": 0
+  },
+  "Algeria": {
+   "apps": 1,
+   "installs": 1898,
+   "t1": 0
+  },
+  "Argentina": {
+   "apps": 2,
+   "installs": 1793,
+   "t1": 0
+  },
+  "Croatia": {
+   "apps": 1,
+   "installs": 1512,
+   "t1": 0
+  },
+  "Chile": {
+   "apps": 4,
+   "installs": 800,
+   "t1": 0
+  },
+  "Belgium": {
+   "apps": 2,
+   "installs": 688,
+   "t1": 0
+  },
+  "Kuwait": {
+   "apps": 1,
+   "installs": 423,
+   "t1": 0
+  },
+  "Peru": {
+   "apps": 1,
+   "installs": 146,
+   "t1": 0
+  },
+  "Palestine": {
+   "apps": 1,
+   "installs": 113,
+   "t1": 0
+  },
+  "Ireland": {
+   "apps": 1,
+   "installs": 106,
+   "t1": 0
+  },
+  "Tunisia": {
+   "apps": 2,
+   "installs": 101,
+   "t1": 0
+  },
+  "Portugal": {
+   "apps": 2,
+   "installs": 77,
+   "t1": 0
+  },
+  "Morocco": {
+   "apps": 1,
+   "installs": 34,
+   "t1": 0
+  },
+  "Jordan": {
+   "apps": 1,
+   "installs": 30,
+   "t1": 0
+  },
+  "Greece": {
+   "apps": 1,
+   "installs": 28,
+   "t1": 0
+  },
+  "Qatar": {
+   "apps": 1,
+   "installs": 23,
+   "t1": 0
+  }
+ },
+ "developer_countries_strength_core": {
+  "United States": {
+   "apps": 107,
+   "installs": 98924875
+  },
+  "Germany": {
+   "apps": 34,
+   "installs": 59972902
+  },
+  "Brazil": {
+   "apps": 12,
+   "installs": 19016947
+  },
+  "Taiwan": {
+   "apps": 2,
+   "installs": 17769495
+  },
+  "India": {
+   "apps": 26,
+   "installs": 16585128
+  },
+  "Ukraine": {
+   "apps": 9,
+   "installs": 15376763
+  },
+  "Spain": {
+   "apps": 13,
+   "installs": 15154466
+  },
+  "Australia": {
+   "apps": 16,
+   "installs": 13904228
+  },
+  "Vietnam": {
+   "apps": 6,
+   "installs": 11383714
+  },
+  "Hong Kong": {
+   "apps": 4,
+   "installs": 11275923
+  },
+  "Uzbekistan": {
+   "apps": 2,
+   "installs": 10082630
+  },
+  "Türkiye": {
+   "apps": 11,
+   "installs": 9408913
+  },
+  "China": {
+   "apps": 7,
+   "installs": 8955393
+  },
+  "United Kingdom": {
+   "apps": 32,
+   "installs": 8485412
+  },
+  "Israel": {
+   "apps": 8,
+   "installs": 6163864
+  },
+  "Norway": {
+   "apps": 4,
+   "installs": 5481798
+  },
+  "Cyprus": {
+   "apps": 3,
+   "installs": 5345114
+  },
+  "Russia": {
+   "apps": 4,
+   "installs": 4875907
+  },
+  "Canada": {
+   "apps": 13,
+   "installs": 4671007
+  },
+  "Singapore": {
+   "apps": 1,
+   "installs": 4376401
+  },
+  "Poland": {
+   "apps": 14,
+   "installs": 4170672
+  },
+  "Armenia": {
+   "apps": 1,
+   "installs": 2966121
+  },
+  "Czechia": {
+   "apps": 3,
+   "installs": 2958336
+  },
+  "Kazakhstan": {
+   "apps": 3,
+   "installs": 2791932
+  },
+  "South Korea": {
+   "apps": 15,
+   "installs": 2521019
+  },
+  "Malta": {
+   "apps": 1,
+   "installs": 2437168
+  },
+  "Sweden": {
+   "apps": 13,
+   "installs": 1858230
+  },
+  "Hungary": {
+   "apps": 2,
+   "installs": 1392438
+  },
+  "Netherlands": {
+   "apps": 22,
+   "installs": 894434
+  },
+  "Latvia": {
+   "apps": 2,
+   "installs": 293550
+  },
+  "Pakistan": {
+   "apps": 4,
+   "installs": 242732
+  },
+  "Switzerland": {
+   "apps": 6,
+   "installs": 214946
+  },
+  "Austria": {
+   "apps": 2,
+   "installs": 163322
+  },
+  "Georgia": {
+   "apps": 1,
+   "installs": 113993
+  },
+  "New Zealand": {
+   "apps": 4,
+   "installs": 112062
+  },
+  "Japan": {
+   "apps": 6,
+   "installs": 99136
+  },
+  "Italy": {
+   "apps": 6,
+   "installs": 52348
+  },
+  "Estonia": {
+   "apps": 3,
+   "installs": 43718
+  },
+  "France": {
+   "apps": 12,
+   "installs": 40196
+  },
+  "United Arab Emirates": {
+   "apps": 4,
+   "installs": 21290
+  },
+  "Lithuania": {
+   "apps": 2,
+   "installs": 18692
+  },
+  "Malaysia": {
+   "apps": 1,
+   "installs": 16611
+  },
+  "Serbia": {
+   "apps": 2,
+   "installs": 13692
+  },
+  "Romania": {
+   "apps": 4,
+   "installs": 13323
+  },
+  "South Africa": {
+   "apps": 1,
+   "installs": 7237
+  },
+  "Mexico": {
+   "apps": 2,
+   "installs": 4708
+  },
+  "Colombia": {
+   "apps": 6,
+   "installs": 3565
+  },
+  "Thailand": {
+   "apps": 3,
+   "installs": 3031
+  },
+  "Finland": {
+   "apps": 2,
+   "installs": 2913
+  },
+  "Saudi Arabia": {
+   "apps": 1,
+   "installs": 2138
+  },
+  "Algeria": {
+   "apps": 1,
+   "installs": 1898
+  },
+  "Argentina": {
+   "apps": 2,
+   "installs": 1793
+  },
+  "Croatia": {
+   "apps": 1,
+   "installs": 1512
+  },
+  "Chile": {
+   "apps": 4,
+   "installs": 800
+  },
+  "Belgium": {
+   "apps": 2,
+   "installs": 688
+  },
+  "Kuwait": {
+   "apps": 1,
+   "installs": 423
+  },
+  "Indonesia": {
+   "apps": 2,
+   "installs": 289
+  },
+  "Peru": {
+   "apps": 1,
+   "installs": 146
+  },
+  "Palestine": {
+   "apps": 1,
+   "installs": 113
+  },
+  "Ireland": {
+   "apps": 1,
+   "installs": 106
+  },
+  "Tunisia": {
+   "apps": 2,
+   "installs": 101
+  },
+  "Portugal": {
+   "apps": 2,
+   "installs": 77
+  },
+  "Morocco": {
+   "apps": 1,
+   "installs": 34
+  },
+  "Jordan": {
+   "apps": 1,
+   "installs": 30
+  },
+  "Greece": {
+   "apps": 1,
+   "installs": 28
+  },
+  "Qatar": {
+   "apps": 1,
+   "installs": 23
+  },
+  "Bangladesh": {
+   "apps": 1,
+   "installs": 1
+  }
+ },
+ "top40_core_by_installs": [
+  "homeworkout.homeworkouts.noequipment",
+  "sixpack.sixpackabs.absworkout",
+  "loseweight.weightloss.workout.fitness",
+  "loseweightapp.loseweightappforwomen.womenworkoutathome",
+  "menloseweight.loseweightappformen.weightlossformen",
+  "losebellyfat.flatstomach.absworkout.fatburning",
+  "women.workout.female.fitness",
+  "increaseheightworkout.heightincreaseexercise.tallerexercise",
+  "armworkout.armworkoutformen.armexercises",
+  "musclebooster.workout.home.gym.abs.loseweight",
+  "weightloss.weightlossforwomen.workoutforwomen.womenworkout",
+  "com.popularapp.thirtydayfitnesschallenge",
+  "com.gen.workoutme",
+  "com.freeletics.lite",
+  "net.workout.lose.weight.fitness.fit.coach",
+  "com.fitifyworkouts.bodyweight.workoutapp",
+  "com.nike.ntc",
+  "com.popularapp.sevenmins",
+  "absworkout.bellyfatworkout.waistworkout.abdominalworkout",
+  "softin.my.fast.fitness",
+  "workoutforwomen.femalefitness.womenworkout.loseweight",
+  "fitnesscoach.workoutplanner.weightloss",
+  "dumbbellworkout.dumbbellapp.homeworkout",
+  "com.fitzeee.menworkout",
+  "gymworkout.gym.gymlog.gymtrainer",
+  "se.perigee.android.seven",
+  "com.home.workouts.professional",
+  "fitness.home.workout.weight.loss",
+  "com.bodbot.trainer",
+  "cc.dreamspark.intervaltimer",
+  "com.pixsterstudio.exercise_app",
+  "com.workout.workout",
+  "com.asianmobile.gymworkout",
+  "homeworkoutapp.homeworkout.fitness.workout.loseweight",
+  "com.fiton.android",
+  "com.kaylaitsines.sweatwithkayla",
+  "com.lealApps.pedro.gymWorkoutPlan",
+  "je.fit",
+  "fitness.online.app",
+  "homeworkout.fitness.app"
+ ],
+ "top40_core_by_ratings": [
+  "homeworkout.homeworkouts.noequipment",
+  "sixpack.sixpackabs.absworkout",
+  "menloseweight.loseweightappformen.weightlossformen",
+  "loseweight.weightloss.workout.fitness",
+  "loseweightapp.loseweightappforwomen.womenworkoutathome",
+  "women.workout.female.fitness",
+  "increaseheightworkout.heightincreaseexercise.tallerexercise",
+  "com.gen.workoutme",
+  "com.fitifyworkouts.bodyweight.workoutapp",
+  "com.popularapp.thirtydayfitnesschallenge",
+  "losebellyfat.flatstomach.absworkout.fatburning",
+  "armworkout.armworkoutformen.armexercises",
+  "homeworkout.fitness.app",
+  "weightloss.weightlossforwomen.workoutforwomen.womenworkout",
+  "club.symmetry.application",
+  "com.popularapp.sevenmins",
+  "com.nike.ntc",
+  "fitnesscoach.workoutplanner.weightloss",
+  "com.hevy",
+  "llc.sololeveling.Arise",
+  "cc.dreamspark.intervaltimer",
+  "com.freeletics.lite",
+  "musclebooster.workout.home.gym.abs.loseweight",
+  "gymworkout.gym.gymlog.gymtrainer",
+  "com.evgeniysharafan.tabatatimer",
+  "softin.my.fast.fitness",
+  "workoutforwomen.femalefitness.womenworkout.loseweight",
+  "dumbbellworkout.dumbbellapp.homeworkout",
+  "net.workout.lose.weight.fitness.fit.coach",
+  "absworkout.bellyfatworkout.waistworkout.abdominalworkout",
+  "homeworkoutapp.homeworkout.fitness.workout.loseweight",
+  "com.lealApps.pedro.gymWorkoutPlan",
+  "fitness.home.workout.weight.loss",
+  "fityfor.me.buttlegs",
+  "se.perigee.android.seven",
+  "com.amomedia.madmuscles",
+  "com.gotokeep.keep.intl",
+  "com.gymbros.app",
+  "com.fitzeee.menworkout",
+  "musclemonster.fitness.workout.home.gym.planner"
+ ],
+ "top40_strength_by_installs": [
+  "com.freeletics.lite",
+  "com.nike.ntc",
+  "com.bodbot.trainer",
+  "cc.dreamspark.intervaltimer",
+  "com.workout.workout",
+  "com.asianmobile.gymworkout",
+  "com.fiton.android",
+  "com.kaylaitsines.sweatwithkayla",
+  "com.lealApps.pedro.gymWorkoutPlan",
+  "je.fit",
+  "fitness.online.app",
+  "homeworkout.fitness.app",
+  "com.hevy",
+  "com.gotokeep.keep.intl",
+  "com.abad.thenics",
+  "com.evgeniysharafan.tabatatimer",
+  "musclemonster.fitness.workout.home.gym.planner",
+  "omegacentauri.mobi.simplestopwatch",
+  "com.simplevision.workout.tabata",
+  "com.lyfta",
+  "com.vgfit.timerplus",
+  "com.fitbod.fitbod",
+  "com.shvagerfm.Pushups",
+  "io.strongapp.strong",
+  "com.github.jamesgay.fitnotes",
+  "com.squats.fittr",
+  "com.fitness22.workout",
+  "com.sysops.thenx",
+  "me.inakitajes.calisteniapp",
+  "fitness.fitprosport",
+  "br.com.personalvirtual",
+  "club.symmetry.application",
+  "com.btfit",
+  "com.gymdone.gymworkouttrainer",
+  "com.brucemax.boxintervals",
+  "net.smartwod.timer",
+  "com.axiommobile.tabatatraining",
+  "com.neurondigital.exercisetimer",
+  "com.beachbody.bod",
+  "com.stronglifts.app"
+ ],
+ "top40_strength_by_ratings": [
+  "homeworkout.fitness.app",
+  "club.symmetry.application",
+  "com.nike.ntc",
+  "com.hevy",
+  "llc.sololeveling.Arise",
+  "cc.dreamspark.intervaltimer",
+  "com.freeletics.lite",
+  "com.evgeniysharafan.tabatatimer",
+  "com.lealApps.pedro.gymWorkoutPlan",
+  "com.gotokeep.keep.intl",
+  "com.gymbros.app",
+  "musclemonster.fitness.workout.home.gym.planner",
+  "com.stronglifts.app",
+  "com.fiton.android",
+  "je.fit",
+  "com.simplevision.workout.tabata",
+  "fitness.online.app",
+  "com.workout.workout",
+  "com.bodbot.trainer",
+  "com.shvagerfm.Pushups",
+  "com.lyfta",
+  "com.asianmobile.gymworkout",
+  "com.vgfit.timerplus",
+  "gymtone.ai.android",
+  "com.fitness22.workout",
+  "com.risenewhero.mobile",
+  "io.strongapp.strong",
+  "me.inakitajes.calisteniapp",
+  "com.kaylaitsines.sweatwithkayla",
+  "com.abad.thenics",
+  "fitness.fitprosport",
+  "com.fitbod.fitbod",
+  "com.github.jamesgay.fitnotes",
+  "net.smartwod.timer",
+  "com.shvagerfm.Pullupspro",
+  "com.anthonyng.workoutapp",
+  "com.interval.timer.workout.tabata.hiit.free",
+  "com.beachbody.bod",
+  "com.axiommobile.tabatatraining",
+  "com.mih.planfit"
+ ],
+ "newcomers": {
+  "definition": "universe apps with store release date >= 2025-01-01 that are on any H&F chart (7 storefronts) or in the top 30 for any core keyword (5 storefronts)",
+  "count": 74,
+  "by_segment": {
+   "gym_chain_member": 4,
+   "strength_tracker": 19,
+   "ai_planner": 21,
+   "massmarket_home_workout": 14,
+   "niche_discipline": 5,
+   "programs_coaching": 5,
+   "other_fitness": 3,
+   "nutrition_adjacent": 3
+  },
+  "released_2026": 51,
+  "with_1m_plus_installs": 7,
+  "universe_released_2025_plus": 307
+ },
+ "country": {
+  "overlap_top100_free_with_us": {
+   "us": 100,
+   "gb": 45,
+   "au": 48,
+   "ca": 61,
+   "de": 29,
+   "in": 22,
+   "br": 26
+  },
+  "overlap_top50_grossing_with_us": {
+   "us": "50/50",
+   "gb": "33/50",
+   "au": "35/50",
+   "ca": "37/50",
+   "de": "22/50",
+   "in": "14/50",
+   "br": "15/50"
+  },
+  "local_only_training_apps": {
+   "us": [],
+   "gb": [
+    "Pure Fitness [gym_chain_member; United Kingdom]",
+    "The Gym Group [gym_chain_member; United Kingdom]",
+    "Wellhub (Gympass) [gym_chain_member; United States]",
+    "Everyone Active [gym_chain_member; United Kingdom]",
+    "David Lloyd Clubs [gym_chain_member; United Kingdom]",
+    "Home Workout: Fitness App [massmarket_home_workout; Vietnam]",
+    "The Body Coach: Workout Plans [programs_coaching; United Kingdom]",
+    "Courtney Black Fitness [programs_coaching; United Kingdom]"
+   ],
+   "au": [
+    "Planet Fitness Australia [gym_chain_member; Australia]",
+    "ROXFIT [niche_discipline; United Kingdom]",
+    "Snap Fitness [gym_chain_member; United States]",
+    "6 Strong [gym_chain_member; Australia]",
+    "Plus Fitness Member [gym_chain_member; Australia]",
+    "Club Lime - 24/7 Gym Access [gym_chain_member; Australia]",
+    "Move With Us [programs_coaching; Australia]"
+   ],
+   "ca": [
+    "Home Workout: Fitness App [massmarket_home_workout; Vietnam]"
+   ],
+   "de": [
+    "MySports [coaching_platform_b2b; Germany]",
+    "McFIT App [gym_chain_member; Germany]",
+    "Basic-Fit [gym_chain_member; Netherlands]",
+    "Ai Fitness [gym_chain_member; Germany]",
+    "FitX App [gym_chain_member; Germany]",
+    "Hansefit [gym_chain_member; Germany]",
+    "Urban Sports Club [gym_chain_member; Germany]",
+    "Wellhub (Gympass) [gym_chain_member; United States]",
+    "Home Workout: Fitness App [massmarket_home_workout; Vietnam]",
+    "fin fitnesstracker [strength_tracker; Germany]",
+    "MCI - Personal Training AI [ai_planner; Germany]",
+    "Freeletics: Fitness Workouts [programs_coaching; Germany]",
+    "PAKAMA athletics [programs_coaching; Germany]",
+    "Fitness App: Gym Workout Plan [programs_coaching; Uzbekistan]",
+    "Mila: Home Workout & Fitness [massmarket_home_workout; Norway]",
+    "Workout Tracker & Gym Plan Log [strength_tracker; Germany]"
+   ],
+   "in": [
+    "RozFit: Daily Home Workout [massmarket_home_workout; India]",
+    "cult.fit Gym Workout & Fitness [gym_chain_member; India]",
+    "Home Workout: Fitness App [massmarket_home_workout; Vietnam]",
+    "Giant Stopwatch [niche_discipline; United States]",
+    "FITPASS - Fitness & Wellness [gym_chain_member; India]",
+    "Lose Weight App for Men [massmarket_home_workout; Hong Kong]",
+    "FitNotes Supporter [strength_tracker; United Kingdom]",
+    "Stark Kettlebell [niche_discipline; Sweden]",
+    "BodBot AI Workout Planner [ai_planner; United States]",
+    "EasyFit - Lazy Workout at Home [massmarket_home_workout; Türkiye]",
+    "Flex Aura - AI Fitness App [ai_planner; India]"
+   ],
+   "br": [
+    "Wellhub (Gympass) [gym_chain_member; United States]",
+    "TotalPass: fitness e bem-estar [gym_chain_member; Brazil]",
+    "Next Fit [coaching_platform_b2b; Brazil]",
+    "Home Workout: Fitness App [massmarket_home_workout; Vietnam]",
+    "Smart Fit [gym_chain_member; Brazil]",
+    "Yolo Fitness: Lazy Workout [massmarket_home_workout; Vietnam]",
+    "Befit: Gym & Home Workout Plan [strength_tracker; Brazil]",
+    "SCA Aluno [coaching_platform_b2b; Brazil]",
+    "Panobianco Academia [gym_chain_member; Brazil]",
+    "Fiti [coaching_platform_b2b; Brazil]",
+    "Rise New Hero: RPG Fitness [niche_discipline; Brazil]",
+    "Treino [coaching_platform_b2b; Brazil]",
+    "Home Workout: Lazy Fitness [massmarket_home_workout; Vietnam]",
+    "Selfit APP [gym_chain_member; Brazil]",
+    "Gym WP - Workout Tracker & Log [strength_tracker; Brazil]",
+    "Tecnofit [coaching_platform_b2b; Brazil]",
+    "Home Workout - Daily Workout [massmarket_home_workout; United States]",
+    "PersonalGO Fitness & Trainer [coaching_platform_b2b; Brazil]",
+    "Gymnamic - Treinos de academia [programs_coaching; Brazil]",
+    "Buttocks & Legs Workout Home [massmarket_home_workout; United States]",
+    "Skyfit [gym_chain_member; Brazil]",
+    "Avaliação Física PRO [coaching_platform_b2b; Brazil]",
+    "Fitness App: Gym Workout Plan [programs_coaching; Uzbekistan]",
+    "Tecnofit para Personal Trainer [coaching_platform_b2b; Brazil]",
+    "Calisteniapp: Workout Programs [niche_discipline; Spain]",
+    "Timer Plus - Workouts Timer [niche_discipline; Cyprus]"
+   ]
+  }
+ },
+ "keyword_storefront_overlap": {
+  "gb": {
+   "keywords": 67,
+   "same_rank1_as_us": 49,
+   "avg_top10_overlap_pct": 87.8
+  },
+  "au": {
+   "keywords": 67,
+   "same_rank1_as_us": 54,
+   "avg_top10_overlap_pct": 86.4
+  },
+  "ca": {
+   "keywords": 67,
+   "same_rank1_as_us": 54,
+   "avg_top10_overlap_pct": 87.9
+  },
+  "de": {
+   "keywords": 67,
+   "same_rank1_as_us": 45,
+   "avg_top10_overlap_pct": 84.3
+  }
+ },
+ "android_vs_ios": {
+  "ios_dataset": "ios/ios_apps_master.csv",
+  "ios_dataset_modified_utc": "2026-12-11T07:19:07.605Z",
+  "ios_apps": 8247,
+  "android_candidates": 202,
+  "matched": 171,
+  "unmatched": 31
+ }
+}

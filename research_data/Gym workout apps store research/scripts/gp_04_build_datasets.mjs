@@ -19,7 +19,7 @@ import {
   readJson, writeCsv, writeJsonAtomic, chartFile, searchFile, appFile, clean, log, ensureDir
 } from './gp_common.mjs';
 import { countryFromAddress } from './gp_country.mjs';
-import { classifyApp, tierOf, loadOverrides, UNIVERSE_SEGMENTS, CORE_SEGMENTS } from './gp_classify.mjs';
+import { classifyApp, tierOf, loadOverrides, UNIVERSE_SEGMENTS, CORE_SEGMENTS, CURATED_MASSMARKET_PUBLISHERS } from './gp_classify.mjs';
 
 ensureDir(OUT_DIR);
 const AS_OF = '2026-12-11'; // collection date of this snapshot (used for update-recency fields)
@@ -212,14 +212,34 @@ for (const a of [...apps.values()].sort((x, y) => x.app_id.localeCompare(y.app_i
     detail_fetched_at_utc: rec?.fetched_at ?? ''
   };
   const text = { description: stripHtml(d?.description), recent_changes: stripHtml(d?.recentChanges) };
-  const cls = classifyApp({ ...row, ...text }, overrides);
-  row.segment = cls.segment;
-  row.subsegment = cls.subsegment;
-  row.class_basis = cls.basis;
-  row.in_universe = cls.in_universe;
-  row.tier = cls.in_universe ? tierOf(row) : '';
   master.push({ row, text, chart_ranks: a.chart_ranks, keyword_ranks: a.keyword_ranks });
 }
+
+// ---- classification (two passes: the first finds high-volume home-workout publishers from the data) -------
+const firstPass = master.map((m) => classifyApp({ ...m.row, ...m.text }, overrides, null));
+const perDev = new Map();
+master.forEach((m, i) => {
+  const dev = m.row.developer.toLowerCase();
+  if (!dev) return;
+  const e = perDev.get(dev) || { developer: m.row.developer, apps: 0, massmarket: 0 };
+  e.apps++;
+  if (firstPass[i].segment === 'massmarket_home_workout') e.massmarket++;
+  perDev.set(dev, e);
+});
+const hvp = new Set([...perDev.entries()].filter(([, e]) => e.massmarket >= 3).map(([dev]) => dev));
+for (const m of master) {
+  const cls = classifyApp({ ...m.row, ...m.text }, overrides, hvp);
+  m.row.segment = cls.segment;
+  m.row.subsegment = cls.subsegment;
+  m.row.class_basis = cls.basis;
+  m.row.in_universe = cls.in_universe;
+  m.row.high_volume_publisher = hvp.has(m.row.developer.toLowerCase()) || CURATED_MASSMARKET_PUBLISHERS.test(m.row.developer);
+  m.row.tier = cls.in_universe ? tierOf(m.row) : '';
+}
+const hvRows = [...perDev.values()].filter((e) => hvp.has(e.developer.toLowerCase()) || CURATED_MASSMARKET_PUBLISHERS.test(e.developer))
+  .map((e) => ({ developer: e.developer, apps_in_dataset: e.apps, massmarket_apps_first_pass: e.massmarket, basis: [CURATED_MASSMARKET_PUBLISHERS.test(e.developer) ? 'curated_pattern' : '', hvp.has(e.developer.toLowerCase()) ? 'data_3plus_massmarket_apps' : ''].filter(Boolean).join('+') }))
+  .sort((x, y) => y.apps_in_dataset - x.apps_in_dataset || x.developer.localeCompare(y.developer));
+writeCsv(path.join(OUT_DIR, 'gp_high_volume_publishers.csv'), ['developer', 'apps_in_dataset', 'massmarket_apps_first_pass', 'basis'], hvRows);
 
 const MASTER_COLS = Object.keys(master[0].row);
 writeCsv(path.join(OUT_DIR, 'gp_apps_master.csv'), MASTER_COLS, master.map((m) => m.row));

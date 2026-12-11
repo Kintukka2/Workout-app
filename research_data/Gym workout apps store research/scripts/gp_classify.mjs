@@ -80,11 +80,11 @@ const RX = {
   wearable: /(smart ?watch|smart ?band|smart ?bracelet|smart ?ring|wearables?\b|fitness band|wristband|watch ?faces?|smart scale|body (fat )?scale|bluetooth (scale|device)|treadmill|exercise bike|elliptical|rowing machine|walking pad|companion app|heart rate (strap|sensor|belt)|smart (home gym|dumbbell|jump rope)|connected (fitness|equipment))/,
   wearableBrand: /(fitbit|google fit\b|health connect|samsung health|garmin|polar (flow|beat)|suunto|\bcoros\b|\bzepp\b|amazfit|mi fitness|xiaomi wear|huawei health|\bwhoop\b|\boura\b|withings|wahoo|peloton|\btonal\b|\bjrny\b|bowflex|\bifit\b|nordictrack|echelon|hydrow|technogym|\begym\b|speediance|vitruvian|renpho|\beufy\b|kinomap|zwift|veryfit|gloryfit|fitcloud|\bda fit\b|\bfitpro\b|hryfine|wearfit|\bh band\b|noisefit|fire-?boltt|coospo|igpsport|magene|omron|ultrahuman|\bfitdays\b|\bfeelfit\b|\bokok\b|myzone)/,
   // --- gym chains / clubs / club software member apps
-  gymChainBrand: /(planet fitness|la fitness|24 hour fitness|\b24go\b|anytime fitness|crunch (fitness|gym)|gold'?s gym|equinox|life ?time (digital|fitness|athletic)|ymca|orangetheory|\bf45\b|puregym|the gym group|fitness first|david lloyd|nuffield health|virgin active|snap fitness|jd gyms|everlast gyms|bannatyne|goodlife fitness|fit4less|world gym|\bjetts\b|genesis health clubs|chuze|eos fitness|\bvasa\b|blink fitness|retro fitness|youfit|esporta|ufc gym|smart ?fit\b|bodytech|bluefit|selfit|bio ritmo|cult\.?fit|mcfit|\bfitx\b|clever ?fit|fitness park|basic[- ]fit|john reed|urban sports club|classpass|wellhub|gympass|totalpass|hussle|mindbody|\bglofox\b|club ?pilates|burn boot camp|soulcycle|\bcyclebar\b|pure barre|title boxing|9round|workout anytime|fitness 19|in-?shape|onelife fitness|\bxsport\b|city fitness|club lime|revo fitness|plus fitness|zap fitness|derrimut|fernwood|places leisure|everyone active|total fitness|village gym|third space|1rebel|gymbox|fitness time|kieser|fit star|easyfitness|fitinn|wellpass|hansefit|qualitrain|panobianco|gymmaster|perfect gym|fitogram|eversports|magicline|resamania|deciplus|bsport|momoyoga|mariana tek|daxko|netpulse|myiclub|clubwise|ezfacility|gymdesk|crunch\b)/,
+  gymChainBrand: /(planet fitness|la fitness|24 hour fitness|\b24go\b|anytime fitness|crunch (fitness|gym)|gold'?s gym|equinox|life ?time (digital|fitness|athletic)|ymca|orangetheory|\bf45\b|puregym|the gym group|fitness first|david lloyd|nuffield health|virgin active|snap fitness|jd gyms|everlast gyms|bannatyne|goodlife fitness|fit4less|world gym|\bjetts\b|genesis health clubs|chuze|eos fitness|\bvasa\b|blink fitness|retro fitness|youfit|esporta|ufc gym|smart ?fit\b|bodytech|bluefit|selfit|bio ritmo|cult\.?fit|mcfit|\bfitx\b|clever ?fit|fitness park|basic[- ]fit|john reed|urban sports club|classpass|wellhub|gympass|totalpass|hussle|mindbody|club ?pilates|burn boot camp|soulcycle|\bcyclebar\b|pure barre|title boxing|9round|workout anytime|fitness 19|in-?shape|onelife fitness|\bxsport\b|city fitness|club lime|revo fitness|plus fitness|zap fitness|derrimut|fernwood|places leisure|everyone active|total fitness|village gym|third space|1rebel|gymbox|fitness time|kieser|fit star|easyfitness|fitinn|wellpass|hansefit|qualitrain|panobianco|eversports|crunch\b|smart ?fit|blue ?fit|sel ?fit|\bfitpass\b|academia gavi)/,
   // --- B2B coaching platforms
   b2b: /(for (personal |fitness |online )?trainers\b|for (fitness |online |personal )?coaches\b|for pts?\b|pt (&|and) coach|trainers? (&|and) coaches|your clients|clients? (management|app|portal)|manage (your )?clients|coaching (business|platform|software)|personal training (software|business)|gym management|studio management|member management|white[- ]label)/,
   b2bClient: /(invited? (by|from) your (coach|trainer)|your (coach|trainer|pt) (will|has|sends?|assigns?|creates?|provides?|builds?)|provided by your (coach|trainer)|assigned by your (coach|trainer)|(programs?|workouts?|plans?) from your (coach|trainer)|need(s)? (an )?(invitation|invite|account).{0,40}(coach|trainer)|connect(s)? (you )?(with|to) your (coach|trainer)|work(ing)? with (a|your) (coach|trainer) (on|through|via))/,
-  b2bBrand: /(trainerize|truecoach|everfit|hevy coach|my pt hub|pt distinction|trainheroic|coachrx|kahunas|\bfitsw\b|trainerfu|fitbudd|\bsuperset\b|coach catalyst|nudge coach|pt minder|wodify|pushpress|zen planner|teambuildr|bridgeathletic|volt athletics|\bcoachnow\b|\bmevolife\b|trainero|\bpt hub\b)/,
+  b2bBrand: /(trainerize|truecoach|everfit|hevy coach|my pt hub|pt distinction|trainheroic|coachrx|kahunas|\bfitsw\b|trainerfu|fitbudd|\bsuperset\b|coach catalyst|nudge coach|pt minder|wodify|pushpress|zen planner|teambuildr|bridgeathletic|volt athletics|\bcoachnow\b|\bmevolife\b|trainero|\bpt hub\b|gymmaster|perfect gym|fitogram|magicline|resamania|deciplus|\bbsport\b|momoyoga|mariana tek|daxko|netpulse|myiclub|clubwise|ezfacility|gymdesk|\bglofox\b|virtuagym|\bpacto\b|w12 evo|tecnofit|\bmfit\b|prosistemas|next ?fit|\bevo\b|abc (fitness|ignite)|club ?ready|xplor|sportalliance|\bmembr\b|exercise\.com|\bfitr\b|\bpt ?minder\b|coach ?rx|trainwell)/,
   // --- niche disciplines and tools
   powerlifting: /(powerlift|power lifting|\b1 ?rm\b|one[- ]rep[- ]max|rep max|plate (calculator|math|loader|loading)|barbell (calculator|plates?|loader|loading)|\bwilks\b|\b5\/3\/1\b|\b531\b|wendler|olympic (weight)?lifting|weightlifting (coach|technique)|strongman|bench press calculator|bar ?path|velocity based)/,
   crossfit: /(crossfit|cross[- ]fit|\bwods?\b|\bamrap\b|\bemom\b|functional fitness|hyrox|sugarwod|btwb)/,
@@ -109,14 +109,17 @@ const RX = {
 
 // Club-app signals: an app is filed as a member app only when several different signals are present.
 const CLUB_SIGNALS = [
-  /\bmember(s|ship)?\b/, /check[- ]?in/, /(club|gym|studio) (locations?|finder)|find (a|your) (gym|club|studio)|nearest (gym|club)/,
-  /book (a |your )?(class|session|spot)|class (booking|schedule|reservations?|timetable)|reserve (a |your )?(class|spot)|group (fitness )?classes/,
-  /guest pass|digital (key|pass|membership|card)|qr code|barcode|door access|access (the|your) (gym|club)/, /your (club|gym|studio|home club)\b/,
-  /personal training (sessions?|packages?)|opening hours|club news|refer a friend|perks/
+  /\bmember(s|ship)?\b|\baluno(s)?\b|mitglied|\bsocios?\b/, /check[- ]?in|catraca|turnstile/,
+  /(club|gym|studio) (locations?|finder)|find (a|your) (gym|club|studio)|nearest (gym|club)|unidades?\b|our (clubs|gyms|locations)/,
+  /book (a |your )?(class|session|spot)|class (booking|schedule|reservations?|timetable)|reserve (a |your )?(class|spot)|group (fitness )?classes|agend(ar|amento)|aulas coletivas|kursplan|reservas?\b/,
+  /guest pass|digital (key|pass|membership|card)|qr code|barcode|door access|access (the|your) (gym|club)|carteirinha/,
+  /your (club|gym|studio|home club)\b|sua academia|da academia|deinem studio|tu gimnasio|official app (of|for)|app oficial/,
+  /personal training (sessions?|packages?)|opening hours|club news|refer a friend|perks|mensalidade|pagamentos?|billing|invoices?/
 ];
 const clubSignals = (text) => CLUB_SIGNALS.filter((re) => re.test(text)).length;
 
 const hasAI = (title) => /(^|[^A-Za-z])A\.?I\.?([^A-Za-z]|$)|[a-z]AI\b/.test(title);
+const WORKOUT_WORD = /(workout|exercise|gym|training|trainer|fitness|treino|exerc[ií]cio|entrenamiento|übung)/;
 
 function subNutrition(t) {
   if (/fasting/.test(t)) return 'fasting';
@@ -126,15 +129,21 @@ function subNutrition(t) {
   return 'diet_program';
 }
 
-// One pass of the ordered rules over a text field (title, then summary, then the opening of the description).
+// One pass of the ordered rules over a text field: title, then summary, then the opening of the description.
+// Looser vocabulary ("muscle", "strength", "for women") only counts next to a workout word, and the description
+// level uses the strict gym vocabulary only.
 function rulesOn(text, rawTitle, level) {
   const t = text;
   const is = (k) => RX[k].test(t);
   const out = (segment, subsegment, rule) => ({ segment, subsegment, basis: `${level}:${rule}` });
+  const workoutWord = WORKOUT_WORD.test(t);
+  const gym = level === 'description' ? is('gymStrict') && workoutWord : is('gymStrict') || (is('gym') && workoutWord);
+  const home = is('home') || (level !== 'description' && is('homeWeak') && /(workout|exercise|fitness|training)/.test(t));
+  const niche = is('powerlifting') || is('crossfit') || is('calisthenics') || is('kettlebell') || is('counter');
+  const training = is('tracker') || gym || home || niche;
 
   if (is('b2b')) return out('coaching_platform_b2b', 'coach_client_platform', 'b2b');
 
-  const training = is('tracker') || is('gym') || is('home') || is('powerlifting') || is('crossfit') || is('calisthenics') || is('kettlebell') || is('counter');
   // Non-training categories decide when the text carries no training vocabulary at all.
   if (!training) {
     if (is('womens')) return out('out_of_scope', 'womens_health', 'womens');
@@ -151,17 +160,17 @@ function rulesOn(text, rawTitle, level) {
     if (is('timer')) return out('niche_discipline', 'timer', 'timer');
     if (is('outdoor')) return out('other_fitness', 'outdoor_sports', 'outdoor');
     if (is('sports')) return out('other_fitness', 'sports', 'sports');
-    if (is('library')) return out('programs_coaching', 'exercise_library', 'library');
-    if (is('humanCoach') && is('workout')) return out('programs_coaching', 'human_coaching', 'human_coach');
+    if (is('library') && workoutWord) return out('programs_coaching', 'exercise_library', 'library');
+    if (is('humanCoach') && workoutWord) return out('programs_coaching', 'human_coaching', 'human_coach');
     const aiHere = (level === 'title' ? hasAI(rawTitle) : false) || is('ai');
     if (aiHere && /(workout|fitness|trainer|training|exercise)/.test(t)) return out('ai_planner', 'ai_planner', 'ai_fitness');
     return null;
   }
 
-  // nutrition products that mention weight loss but no workout vocabulary ("Weight Loss Tracker & BMI")
-  if (is('nutrition') && !is('tracker') && !/(workout|exercise|gym|training|trainer|fitness (app|coach|challenge)|muscle)/.test(t)) return out('nutrition_adjacent', subNutrition(t), 'nutrition_first');
+  // health / nutrition products that mention weight loss or muscles but no workout vocabulary
+  if (is('nutrition') && !is('tracker') && !/(workout|exercise|gym|training|trainer|fitness (app|coach|challenge))/.test(t)) return out('nutrition_adjacent', subNutrition(t), 'nutrition_first');
   if (is('womens') && !/(workout|exercise|gym|training)/.test(t)) return out('out_of_scope', 'womens_health', 'womens');
-  if (is('medical') && !/(workout|gym|training|fitness|muscle)/.test(t)) return out('out_of_scope', 'health_medical', 'medical');
+  if (is('medical') && !/(workout|gym|training|fitness)/.test(t)) return out('out_of_scope', 'health_medical', 'medical');
 
   // niche disciplines and tools
   if (is('powerlifting')) return out('niche_discipline', 'powerlifting_calculators', 'powerlifting');
@@ -171,14 +180,14 @@ function rulesOn(text, rawTitle, level) {
   if (is('timer') && !is('tracker')) return out('niche_discipline', 'timer', 'timer');
   if (is('counter') && !is('tracker')) return out('niche_discipline', 'rep_counter_single_exercise', 'counter');
 
-  // AI / algorithmic planners (AI + plan / trainer / workout vocabulary), unless the product names itself a log
+  // logging-first products, then AI / algorithmic planners
   const ai = (level === 'title' ? hasAI(rawTitle) : false) || is('ai');
   if (is('tracker')) {
     // GPS / multi-sport "workout trackers" are not lifting logs
     if ((is('running') || is('walking') || is('cycling')) && !is('gymStrict')) return out('other_fitness', 'running', 'gps_tracker');
     return out('strength_tracker', ai ? 'tracker_with_ai' : 'tracker', 'tracker');
   }
-  if (ai && (is('planWord') || is('gym'))) return out('ai_planner', 'ai_planner', 'ai');
+  if (ai && (is('planWord') || gym)) return out('ai_planner', 'ai_planner', 'ai');
 
   // yoga / pilates / running positioning beats generic home-workout vocabulary
   if (is('yoga') && !is('gymStrict')) return out('other_fitness', 'yoga_pilates_stretch', 'yoga');
@@ -189,12 +198,12 @@ function rulesOn(text, rawTitle, level) {
 
   if (is('library')) return out('programs_coaching', 'exercise_library', 'library');
   if (is('humanCoach')) return out('programs_coaching', 'human_coaching', 'human_coach');
-  if (is('home') && !is('gymStrict')) return out('massmarket_home_workout', 'home_generic', 'home');
-  if (is('gym')) return out('programs_coaching', 'gym_plan_library', 'gym');
+  if (home && !is('gymStrict')) return out('massmarket_home_workout', 'home_generic', 'home');
+  if (gym) return out('programs_coaching', 'gym_plan_library', 'gym');
   return null;
 }
 
-function ruleClassify(app) {
+function ruleClassify(app, hvp) {
   const title = (app.title || '').replace(/[’‘]/g, "'");
   const t = title.toLowerCase();
   const s = (app.summary || '').replace(/[’‘]/g, "'").toLowerCase();
@@ -202,10 +211,13 @@ function ruleClassify(app) {
   const dev = (app.developer || '').toLowerCase();
   const genre = app.genre_id || '';
   const brandText = `${t} | ${dev}`;
+  const fitnessGenre = genre === 'HEALTH_AND_FITNESS' || genre === 'SPORTS' || genre === '';
+
+  if (genre.startsWith('GAME')) return { segment: 'out_of_scope', subsegment: 'non_fitness', basis: 'genre:game' };
 
   let r = null;
   // 1. brand identity (title + developer name only — descriptions mention these brands as integrations)
-  if (RX.b2bBrand.test(brandText)) r = { segment: 'coaching_platform_b2b', subsegment: 'coach_client_platform', basis: 'brand:b2b' };
+  if (RX.b2bBrand.test(brandText)) r = { segment: 'coaching_platform_b2b', subsegment: 'coach_or_gym_software', basis: 'brand:b2b' };
   else if (RX.wearableBrand.test(brandText)) r = { segment: 'wearable_platform_equipment', subsegment: 'brand_platform', basis: 'brand:wearable' };
   else if (RX.gymChainBrand.test(brandText)) r = { segment: 'gym_chain_member', subsegment: 'chain_or_club', basis: 'brand:gym_chain' };
 
@@ -213,44 +225,51 @@ function ruleClassify(app) {
   if (!r) r = rulesOn(`${t} `, title, 'title');
   if (!r) r = rulesOn(`${s} `, title, 'summary');
   // a title/summary that only says "gym"/"fitness" may still be a club member app or a coach-client app
-  const weak = !r || /:(gym|home|library)$/.test(r.basis);
-  if (weak && d) {
+  const weak = !r || /:(gym|home|library|human_coach)$/.test(r.basis);
+  if (weak && d && fitnessGenre) {
     const head = d.slice(0, 1500);
     if (clubSignals(head) >= 3 && !RX.tracker.test(`${t} ${s}`) && !RX.home.test(t)) r = { segment: 'gym_chain_member', subsegment: 'chain_or_club', basis: 'description:club_signals' };
     else if (RX.b2bClient.test(head) || RX.b2b.test(head.slice(0, 500))) r = { segment: 'coaching_platform_b2b', subsegment: 'coach_client_platform', basis: 'description:b2b' };
   }
-  if (!r && d) r = rulesOn(`${d.slice(0, 600)} `, title, 'description');
+  if (!r && d && fitnessGenre) r = rulesOn(`${d.slice(0, 600)} `, title, 'description');
   if (!r) {
-    if (genre === 'HEALTH_AND_FITNESS' && RX.workout.test(`${t} ${s} ${d.slice(0, 600)}`)) r = { segment: 'other_fitness', subsegment: 'general_fitness', basis: 'fallback:fitness_genre' };
+    if (genre === 'HEALTH_AND_FITNESS' && RX.workout.test(`${t} ${s}`)) r = { segment: 'other_fitness', subsegment: 'general_fitness', basis: 'fallback:fitness_genre' };
     else if (genre === 'HEALTH_AND_FITNESS' || genre === 'MEDICAL') r = { segment: 'out_of_scope', subsegment: 'health_other', basis: 'fallback:health_genre' };
     else if (genre === 'SPORTS' && RX.workout.test(`${t} ${s}`)) r = { segment: 'other_fitness', subsegment: 'sports', basis: 'fallback:sports_genre' };
     else r = { segment: 'out_of_scope', subsegment: 'non_fitness', basis: 'fallback:other_genre' };
   }
 
-  // 3. gym variants from high-volume home-workout publishers
-  if (HVP.has(dev) && ['strength_tracker', 'ai_planner', 'programs_coaching'].includes(r.segment)) {
+  // 3. high-volume home-workout publishers: gym / planner / tracker variants -> massmarket_home_workout:gym_variant
+  const isHvp = CURATED_MASSMARKET_PUBLISHERS.test(app.developer || '') || (hvp && hvp.has(dev));
+  if (isHvp && ['strength_tracker', 'ai_planner', 'programs_coaching'].includes(r.segment)) {
     r = { segment: 'massmarket_home_workout', subsegment: 'gym_variant', basis: `${r.basis}>high_volume_publisher` };
   }
   return r;
 }
 
-export function classifyApp(app, overrides = new Map()) {
-  if (!HVP.size) setHighVolumePublishers(loadPublishers());
+/**
+ * @param app        master row + description text
+ * @param overrides  Map(app_id -> {segment, subsegment}) from gp_classification_overrides.csv
+ * @param hvp        Set of lower-cased developer names flagged high-volume from the data (optional)
+ */
+export function classifyApp(app, overrides = new Map(), hvp = null) {
   const o = overrides.get(app.app_id);
-  const r = o ? { segment: o.segment, subsegment: o.subsegment, basis: 'manual_override' } : ruleClassify(app);
+  const r = o ? { segment: o.segment, subsegment: o.subsegment, basis: 'manual_override' } : ruleClassify(app, hvp);
   let inUniverse = false;
   if (ALWAYS_IN_UNIVERSE.has(r.segment)) inUniverse = true;
   else if (UNIVERSE_SEGMENTS.includes(r.segment)) inUniverse = Number(app.generic_keywords_ranked_any_storefront) >= 1;
   return { ...r, in_universe: inUniverse };
 }
 
-// Tier: 1 = clear leaders, 2 = established, 3 = long tail. Any one criterion qualifies (store-reported numbers).
+// Tier: 1 = clear leaders, 2 = established, 3 = long tail. Any one criterion qualifies (store-reported numbers;
+// chart and keyword criteria mirror the iOS dataset of this project, installs are Android-only).
 export function tierOf(r) {
   const n = (v) => (v === '' || v == null ? null : Number(v));
   const inst = n(r.max_installs) || 0;
   const ratings = n(r.ratings) || 0;
   const le = (v, x) => n(v) != null && n(v) <= x;
-  if (inst >= 10_000_000 || ratings >= 100_000 || le(r.hf_free_us, 50) || le(r.hf_grossing_us, 50) || le(r.best_hf_free_rank, 20) || le(r.best_hf_grossing_rank, 20) || (n(r.keywords_top10) || 0) >= 8) return 1;
-  if (inst >= 1_000_000 || ratings >= 10_000 || n(r.hf_chart_lists) >= 1 || (n(r.keywords_top10) || 0) >= 2 || (n(r.keywords_top10_any_storefront) || 0) >= 3) return 2;
+  const k = (v) => n(v) || 0;
+  if (inst >= 10_000_000 || ratings >= 100_000 || le(r.best_hf_free_rank, 50) || le(r.best_hf_grossing_rank, 50) || k(r.keywords_top10) >= 8) return 1;
+  if (inst >= 1_000_000 || ratings >= 10_000 || k(r.hf_chart_lists) >= 1 || k(r.keywords_top10) >= 2 || k(r.keywords_top50) >= 10 || k(r.keywords_top10_gb) >= 2 || k(r.keywords_top10_au) >= 2) return 2;
   return 3;
 }

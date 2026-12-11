@@ -229,6 +229,7 @@ def build():
         "us_hf_free_rank", "us_hf_paid_rank", "us_hf_grossing_rank",
         "best_hf_free_rank", "best_hf_paid_rank", "best_hf_grossing_rank", "hf_chart_ranks",
         "best_overall_free_rank", "best_overall_paid_rank", "best_overall_grossing_rank", "overall_chart_ranks",
+        "n_hf_chart_appearances",
         "kw_top10_us", "kw_top50_us", "kw_ranked_us", "kw_top10_us_generic", "kw_top10_us_core_gym", "kw_top50_us_core_gym",
         "best_kw_rank_us", "best_keyword_us",
         "kw_top10_gb", "kw_top50_gb", "kw_ranked_gb", "kw_top10_au", "kw_top50_au", "kw_ranked_au",

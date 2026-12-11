@@ -1,0 +1,13 @@
+keyword,web_card_position,web_app_position,result_kind,app_id,name,developer,api_rank,web_fetched_at_utc,api_fetched_at_utc
+gym workout,1,1,AppSearchResult,1602190236,Gym Workout Planner & Gym Log,Leap Health,1,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,2,2,AppEventSearchResult,1114387800,Fitness App: Gym Workout Plan,FITNESS ONLINE MChJ,2,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,3,3,AppEventSearchResult,1041517543,Fitbod: Workout & Gym Planner,Fitbod Inc.,3,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,4,,EditorialSearchResult,,Fitness AI Gym Workout Planner,,,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,5,4,AppEventSearchResult,839285684,Workout for Women: Home & Gym,Fast Builder Limited,6,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,6,5,AppSearchResult,1439828095,SHRED: Fitness & Gym Workouts,"Shred Labs, LLC",4,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,7,6,AppEventSearchResult,1048454034,Gymverse: Gym Workout Planner,FITNESS22 LTD,5,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,8,7,AppSearchResult,1362318909,Fitness & Bodybuilding Pro,VGFIT LLC,7,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,9,8,AppSearchResult,1502936453,LADDER Strength Training Plans,"Ladder Technologies, Inc.",9,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,10,9,AppSearchResult,1458862350,Hevy - Workout Tracker Gym Log,Hevy Studios S.L.,11,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,11,10,AppSearchResult,1446224156,Fitness AI Gym Workout Planner,FitnessAI Inc.,8,20261211T065331Z,2026-12-11T06:52:38Z
+gym workout,12,,EditorialSearchResult,,Apps for Every Fitness Journey,,,20261211T065331Z,2026-12-11T06:52:38Z

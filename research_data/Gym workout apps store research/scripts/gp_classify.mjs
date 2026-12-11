@@ -39,16 +39,13 @@ export const UNIVERSE_SEGMENTS = ['strength_tracker', 'ai_planner', 'programs_co
 export const CORE_SEGMENTS = ['strength_tracker', 'ai_planner', 'programs_coaching', 'massmarket_home_workout', 'niche_discipline'];
 const ALWAYS_IN_UNIVERSE = new Set(['strength_tracker', 'ai_planner', 'programs_coaching', 'massmarket_home_workout', 'niche_discipline', 'coaching_platform_b2b', 'gym_chain_member']);
 
-// High-volume publishers of templated home / weight-loss workout apps (reviewed by hand from the per-developer
-// counts in this dataset). Their gym / planner / tracker variants are filed under
-// massmarket_home_workout:gym_variant, as the brief specifies.
-export const HIGH_VOLUME_PUBLISHERS = [];
-const HVP = new Set();
-export function setHighVolumePublishers(list) {
-  HIGH_VOLUME_PUBLISHERS.length = 0;
-  HVP.clear();
-  for (const d of list) { HIGH_VOLUME_PUBLISHERS.push(d); HVP.add(d.toLowerCase()); }
-}
+// High-volume publishers of templated home / weight-loss / 30-day workout apps. Two sources:
+//   (a) this curated pattern (matched on the developer name), and
+//   (b) data-driven: every developer with >= 3 apps classified massmarket_home_workout in this dataset
+//       (computed by gp_04_build_datasets.mjs in a first pass and passed in as `hvp`).
+// Their gym / planner / tracker variants are filed under massmarket_home_workout:gym_variant, as the brief
+// specifies ("including gym variants from high-volume publishers").
+export const CURATED_MASSMARKET_PUBLISHERS = /(leap (health|fitness)|abishkking|fast builder|welltech|betterme|amazing apps|simple design|\bvgfit\b|nexoft|\bluni\b|daily workout apps|takalogy|\bverv\b|perigee|nexercise|fitify|appyfurious|gismart|enerjoy|ego360|loyal health|shred apps|fitric|mobway|axiom ?(mobile|run)|at team llc|ohealth ?apps|ez health|bluebase|sugar apple|7m limited|hazard studio|bestronger|fitness22|steveloper|home workout apps|workout apps\b|fitness coach\b|hiit workout soft)/i;
 
 export function loadOverrides(file = path.join(here, 'gp_classification_overrides.csv')) {
   const map = new Map();
@@ -60,17 +57,12 @@ export function loadOverrides(file = path.join(here, 'gp_classification_override
   return map;
 }
 
-export function loadPublishers(file = path.join(here, 'gp_high_volume_publishers.csv')) {
-  if (!fs.existsSync(file)) return [];
-  return parseCsv(fs.readFileSync(file, 'utf8')).map((r) => r.developer).filter(Boolean);
-}
-
 // ---------------------------------------------------------------------------------------------------------
 // Vocabulary (applied to lower-cased text)
 // ---------------------------------------------------------------------------------------------------------
 const RX = {
   // --- not training apps
-  medical: /(blood ?pressure|\bbp\b|blood ?sugar|glucose|diabet|heart ?rate (monitor|app|check)|heart ?beat|pulse (monitor|app|rate)|\becg\b|\bekg\b|oximeter|spo2|medication|\bpills?\b|pharmac|prescription|telehealth|telemedicine|doctor|patient|clinic|hospital|health ?care|insurance|benefits|medicare|medicaid|health plan|health record|lab results|symptom|chronic|therap(y|ist)|physio|physical therapy|rehab|home exercise program|hearing|\bcpap\b|apnea|dental|eye (test|exercise|care)|medical|first aid|vaccin|glp-?1|ozempic|semaglutide|hair loss|skin ?care|dermat|quit smoking|stop smoking|sobriet|\bsober\b|alcohol|addiction|kegel|pelvic floor|tinnitus|migraine|thermometer|body temperature|\bvape\b|testosterone|erectile|\bivf\b|caregiver|ambulance|health (tracker|monitor|analysis|information)|healow|mychart|looksmax|jawline|face (yoga|exercise|fitness)|mewing|body scan(ner)?|hair ?style|cosmetic)/,
+  medical: /(blood ?pressure|\bbp\b|blood ?sugar|glucose|diabet|heart ?rate (monitor|app|check)|heart ?beat|pulse (monitor|app|rate)|\becg\b|\bekg\b|oximeter|spo2|medication|\bpills?\b|pharmac|prescription|telehealth|telemedicine|doctor|patient|clinic|hospital|health ?care|insurance|benefits|medicare|medicaid|health plan|health record|lab results|symptom|chronic|therap(y|ist)|physio|physical therapy|rehab|home exercise program|hearing|\bcpap\b|apnea|dental|eye (test|exercise|care)|medical|first aid|vaccin|glp-?1|ozempic|semaglutide|hair loss|skin ?care|dermat|quit smoking|stop smoking|sobriet|\bsober\b|alcohol|addiction|kegel|pelvic floor|tinnitus|migraine|thermometer|body temperature|\bvape\b|testosterone|erectile|\bivf\b|caregiver|ambulance|health (tracker|monitor|analysis|information)|healow|mychart|looksmax|jawline|face (yoga|exercise|fitness)|mewing|body scan(ner)?|hair ?style|cosmetic|joint pain|back pain|pain relief|\btreat(s|ment)?\b|injur(y|ies)|musculoskeletal|toothbrush|oral care|body composition|blood test|biomarker|longevity|supplements?|suplementos|whey|vitamins?)/,
   womens: /(period (tracker|calendar|diary)|ovulation|menstrual|fertility|pregnan|baby (tracker|center|feeding)|breastfeed|contraction|menopause|cycle tracker)/,
   mental: /(meditat|mindful|sleep (sounds|tracker|cycle|recorder|monitor|music|aid)|sleep,|white noise|rain sounds|relax(ing)? (sounds|music|melodies)|\bcalm\b|anxiety|stress relief|breath(ing|work)|hypnosis|affirmation|mood (tracker|journal)|self[- ]care|self[- ]discovery|mental health|\badhd\b|habit tracker|brain (training|games?)|iq test|mind games|snor(e|ing)|lullab|\basmr\b|alarm clock|\bdreams?\b|manifest|horoscope|astrolog|bible|prayer|wisdom)/,
   // --- other fitness
@@ -98,7 +90,7 @@ const RX = {
   crossfit: /(crossfit|cross[- ]fit|\bwods?\b|\bamrap\b|\bemom\b|functional fitness|hyrox|sugarwod|btwb)/,
   calisthenics: /(calisthenic|calistenia|street workout|muscle[- ]up|handstand|front lever|planche|bar brothers|thenx)/,
   kettlebell: /(kettlebell|kettle bell)/,
-  timer: /(interval timer|tabata|hiit timer|workout timer|gym timer|rest timer|round timer|boxing timer|exercise timer|training timer|fitness timer|\btimer\b|stopwatch)/,
+  timer: /(interval timer|tabata|hiit timer|workout timer|gym timer|rest timer|round timer|boxing timer|exercise timer|training timer|fitness timer|sports? (timer|stopwatch)|\btimer\b.{0,40}(workout|hiit|interval|gym|exercise|training|fitness|rounds)|(workout|hiit|interval|gym|exercise|training|fitness).{0,40}\btimer\b)/,
   counter: /(reps? counter|repetition counter|push[- ]?ups? (counter|trainer|workout|challenge|pro)|pull[- ]?ups? (counter|trainer|workout|challenge|pro)|sit[- ]?ups? (counter|trainer|workout|pro)|squats? (counter|trainer|workout|challenge|pro)|plank (timer|challenge|workout)|\b100 push ?ups|\b200 sit ?ups|\b50 pull ?ups|jump rope|rope skipping|burpees?|dips? (trainer|workout))/,
   // --- strength tracker
   tracker: /(gym ?(log|tracker|diary|journal|notes|book|logger)|workout ?(log|tracker|diary|journal|notes|logger|record)|lift(ing)? ?(log|tracker|journal)|weight ?lifting (log|tracker|journal)|strength ?(log|tracker)|training (log|tracker|diary|journal|notebook)|exercise (log|tracker|journal)|fitness (log|journal|diary|notebook)|(planner|workout|gym|plan|routine) (&|and|\+) (gym )?(log|tracker)|log (your |all your )?(workouts?|lifts?|sets|exercises|training)|track (your |all your )?(workouts?|lifts?|sets|gym|strength|training)|sets? (&|and) reps? tracker|rep ?count\b|progressive overload)/,
@@ -107,8 +99,9 @@ const RX = {
   planWord: /(planner|\bplans?\b|routines?|programs?|generator|personal trainer|trainer|coach|workouts?)/,
   // --- gym / strength vocabulary
   gym: /(\bgym\b|weight ?lift|weight training|strength|bodybuild|muscle|barbell|dumbbell|hypertrophy|resistance training|\blift(s|ing)?\b|bench press|deadlift|musculaç|\bacademia\b|\btreinos?\b|krafttraining|muskel|fitnessstudio|gimnasio|musculation|\bhipertrofia\b|\bgains\b)/,
-  gymStrict: /(\bgym\b|bodybuild|weight ?lift|weight training|barbell|strength training|hypertrophy|musculaç|\bacademia\b|krafttraining|gimnasio|musculation)/,
-  home: /(home workout|workouts? at home|at[- ]home|no equipment|without equipment|lose (weight|belly|fat)|weight loss|fat burn|burn(ing)? fat|belly fat|\b(7|14|21|28|30|60|90)[- ]days?\b|\b7[- ]minute|\babs\b|six[- ]?pack|\bbutt\b|booty|glutes?|legs? workout|arms? workout|chest workout|shoulder workout|back workout|height increase|grow taller|taller|workouts? for (women|men|seniors|kids|beginners|girls)|for (women|men|seniors|kids)\b|female fitness|women'?s? (workout|fitness)|men'?s? (workout|fitness)|chair (workout|exercise)|seniors?|\bhiit\b|cardio|full body|daily workout|fitness challenge|workout challenge|lazy workout|bed workout|wall workout|flat (stomach|belly)|\bslim\b|toned|get fit|fit at home|bodyweight|emagrecer|em casa|perder peso|abnehmen|zuhause)/,
+  gymStrict: /(\bgym\b|bodybuild|weight ?lift|weight training|barbell|dumbbell|strength training|hypertrophy|muscle (building|gain|growth|mass)|build muscle|musculaç|\bacademia\b|krafttraining|muskelaufbau|gimnasio|musculation|\bhipertrofia\b)/,
+  home: /(home workout|workouts? at home|exercises? at home|fitness at home|training at home|no equipment|without equipment|lose (weight|belly|fat)|weight loss|fat burn|burn(ing)? fat|belly fat|\b(7|14|21|28|30|60|90)[- ]days?\b|\b7[- ]minute|\babs\b|six[- ]?pack|\bbutt\b|booty|glutes?|legs? workout|arms? workout|chest workout|shoulder workout|back workout|height increase|grow taller|workouts? for (women|men|seniors|kids|beginners|girls)|female fitness|women'?s? (workout|fitness)|men'?s? (workout|fitness)|chair (workout|exercise)|\bhiit\b|daily workout|fitness challenge|workout challenge|lazy workout|bed workout|wall workout|flat (stomach|belly)|fit at home|emagrecer|em casa|perder peso|abnehmen|zuhause)/,
+  homeWeak: /(for (women|men|seniors|kids)\b|seniors?|cardio|full body|\bslim\b|toned|get fit|bodyweight|at[- ]home)/,
   workout: /(workouts?|exercises?|fitness|training|trainer|coach|treinos?|exerc[ií]cios?|entrenamiento|übungen|ejercicios?|\bfit\b)/,
   humanCoach: /(real (coach|trainer|personal trainer)|human coach|certified (personal )?(trainer|coach)s?|1[- ]on[- ]1|one[- ]on[- ]one|your (own |dedicated )?(personal )?(coach|trainer)|expert coach(es|ing)|online coaching|coaching app|personal training app)/,
   library: /(anatomy|exercise (library|dictionary|guide|encyclopedia|database)|exercises? (&|and) workouts|muscle (&|and) motion)/

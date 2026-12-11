@@ -1,0 +1,385 @@
+position_in_revenue_sort,listing_page,app,slug,est_monthly_revenue_band,est_monthly_downloads_band,app_page_url,listing_page_url
+1,1,Strava,strava-run-ride-swim,$10M,1M+,https://adapty.io/paywall-library/strava-run-ride-swim/,https://adapty.io/paywall-library/category/health-and-fitness/
+2,1,Fitbit,fitbit-health-fitness,$3M,200K+,https://adapty.io/paywall-library/fitbit-health-fitness/,https://adapty.io/paywall-library/category/health-and-fitness/
+3,1,komoot,komoot,$1M,100K+,https://adapty.io/paywall-library/komoot/,https://adapty.io/paywall-library/category/health-and-fitness/
+4,1,StressWatch,stresswatch,$1M,100K+,https://adapty.io/paywall-library/stresswatch/,https://adapty.io/paywall-library/category/health-and-fitness/
+5,1,Yazio Calorie Counter,yazio-fasting-food-tracker,$1M,100K+,https://adapty.io/paywall-library/yazio-fasting-food-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/
+6,1,Runna,runna-running-training-plans,$1M,100K+,https://adapty.io/paywall-library/runna-running-training-plans/,https://adapty.io/paywall-library/category/health-and-fitness/
+7,1,Peloton,peloton-fitness-workouts,$1M,5K+,https://adapty.io/paywall-library/peloton-fitness-workouts/,https://adapty.io/paywall-library/category/health-and-fitness/
+8,1,MacroFactor,macrofactor,$1M,50K+,https://adapty.io/paywall-library/macrofactor/,https://adapty.io/paywall-library/category/health-and-fitness/
+9,1,LADDER Strength Training Plans,ladder,$1M,100K+,https://adapty.io/paywall-library/ladder/,https://adapty.io/paywall-library/category/health-and-fitness/
+10,1,Insight Timer,insight-timer,$1M,50K+,https://adapty.io/paywall-library/insight-timer/,https://adapty.io/paywall-library/category/health-and-fitness/
+11,1,Huckleberry,huckleberry,$1M,100K+,https://adapty.io/paywall-library/huckleberry/,https://adapty.io/paywall-library/category/health-and-fitness/
+12,1,Headspace,headspace-sleep-meditation,$1M,50K+,https://adapty.io/paywall-library/headspace-sleep-meditation/,https://adapty.io/paywall-library/category/health-and-fitness/
+13,1,Goodville,goodville,$1M,100K+,https://adapty.io/paywall-library/goodville/,https://adapty.io/paywall-library/category/health-and-fitness/
+14,1,GameChanger,gamechanger,$1M,100K+,https://adapty.io/paywall-library/gamechanger/,https://adapty.io/paywall-library/category/health-and-fitness/
+15,1,Foodvisor,foodvisor,$1M,100K+,https://adapty.io/paywall-library/foodvisor/,https://adapty.io/paywall-library/category/health-and-fitness/
+16,1,MyFitnessPal,myfitnesspal-calorie-counter,$1M,100K+,https://adapty.io/paywall-library/myfitnesspal-calorie-counter/,https://adapty.io/paywall-library/category/health-and-fitness/
+17,1,Fitbod,fitbod-gym-fitness-planner,$1M,100K+,https://adapty.io/paywall-library/fitbod-gym-fitness-planner/,https://adapty.io/paywall-library/category/health-and-fitness/
+18,1,Finch,finch,$1M,100K+,https://adapty.io/paywall-library/finch/,https://adapty.io/paywall-library/category/health-and-fitness/
+19,1,Clue Period Tracker,clue-period-tracker-calendar,$1M,100K+,https://adapty.io/paywall-library/clue-period-tracker-calendar/,https://adapty.io/paywall-library/category/health-and-fitness/
+20,1,Calm,calm,$1M,100K+,https://adapty.io/paywall-library/calm/,https://adapty.io/paywall-library/category/health-and-fitness/
+21,1,"Calorie Counter (nutrition, macro, diet tracker)",calorie-counter,$1M,100K+,https://adapty.io/paywall-library/calorie-counter/,https://adapty.io/paywall-library/category/health-and-fitness/
+22,1,Calorie Counter (MyNetDiary),calorie-counter-mynetdiary,$1M,100K+,https://adapty.io/paywall-library/calorie-counter-mynetdiary/,https://adapty.io/paywall-library/category/health-and-fitness/
+23,1,Cal AI,cal-ai-food-calorie-tracker,$1M,100K+,https://adapty.io/paywall-library/cal-ai-food-calorie-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/
+24,1,BetterMe,betterme,$1M,100K+,https://adapty.io/paywall-library/betterme/,https://adapty.io/paywall-library/category/health-and-fitness/
+25,2,AllTrails,run,$1M,100K+,https://adapty.io/paywall-library/run/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+26,2,18Birdies,18birdies-golf-gps-tracker,$1M,50K+,https://adapty.io/paywall-library/18birdies-golf-gps-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+27,2,OS Maps,os-maps-walk-hike-run-bike,$600K,50K+,https://adapty.io/paywall-library/os-maps-walk-hike-run-bike/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+28,2,Cardi Mate,cardi-mate-heart-rate-monitor,$600K,300K+,https://adapty.io/paywall-library/cardi-mate-heart-rate-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+29,2,BODi,bodi,$600K,10K+,https://adapty.io/paywall-library/bodi/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+30,2,mise,mise,$500K,100K+,https://adapty.io/paywall-library/mise/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+31,2,Heart Beat,heart-beat,$500K,50K+,https://adapty.io/paywall-library/heart-beat/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+32,2,Heartica,heartica,$500K,100K+,https://adapty.io/paywall-library/heartica/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+33,2,Calorie Counter (Food Tracker & Calculator),calorie-counter-4,$500K,50K+,https://adapty.io/paywall-library/calorie-counter-4/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+34,2,Bevel,bevel,$500K,50K+,https://adapty.io/paywall-library/bevel/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+35,2,Liftoff,liftoff,$500K,100K+,https://adapty.io/paywall-library/liftoff/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+36,2,Calo,calo,$500K,100K+,https://adapty.io/paywall-library/calo/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+37,2,Lyfta,lyfta,$500K,100K+,https://adapty.io/paywall-library/lyfta/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+38,2,BePresent,bepresent,$500K,100K+,https://adapty.io/paywall-library/bepresent/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+39,2,Blood Pressure Log,blood-pressure-log,$500K,100K+,https://adapty.io/paywall-library/blood-pressure-log/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+40,2,Hevy,hevy,$500K,500K+,https://adapty.io/paywall-library/hevy/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+41,2,Withings,withings,$500K,50K+,https://adapty.io/paywall-library/withings/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+42,2,Calorie Counter (Photo log & verified macros),calorie-counter-3,$500K,5K+,https://adapty.io/paywall-library/calorie-counter-3/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+43,2,Yuka,yuka,$500K,500K+,https://adapty.io/paywall-library/yuka/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+44,2,Gymverse: Gym Workout Planner (listed as 'Workout Planner'),workout-planner-gym-tracker,$500K,5K+,https://adapty.io/paywall-library/workout-planner-gym-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+45,2,WeightWatchers Program,weightwatchers-program,$500K,5K+,https://adapty.io/paywall-library/weightwatchers-program/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+46,2,Waking Up,waking-up,$500K,5K+,https://adapty.io/paywall-library/waking-up/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+47,2,Sweat,sweat-fitness-app-for-women,$500K,5K+,https://adapty.io/paywall-library/sweat-fitness-app-for-women/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+48,2,Stretching & Flexibility,stretch,$500K,100K+,https://adapty.io/paywall-library/stretch/,https://adapty.io/paywall-library/category/health-and-fitness/page/2/
+49,3,StepsApp Pedometer,stepsapp-pedometer,$500K,500K+,https://adapty.io/paywall-library/stepsapp-pedometer/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+50,3,Sleep Cycle,sleep-cycle,$500K,100K+,https://adapty.io/paywall-library/sleep-cycle/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+51,3,Premom Ovulation Tracker,premom-ovulation-tracker,$500K,50K+,https://adapty.io/paywall-library/premom-ovulation-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+52,3,Opal,opal-screen-time-for-focus,$500K,100K+,https://adapty.io/paywall-library/opal-screen-time-for-focus/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+53,3,Noom Weight Loss,noom-weight-loss-food-tracker,$500K,5K+,https://adapty.io/paywall-library/noom-weight-loss-food-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+54,3,Napper,napper-baby-sleep-tracker,$500K,50K+,https://adapty.io/paywall-library/napper-baby-sleep-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+55,3,Natural Cycles,natural-cycles,$500K,5K+,https://adapty.io/paywall-library/natural-cycles/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+56,3,Motivation,motivation,$500K,100K+,https://adapty.io/paywall-library/motivation/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+57,3,Lose It!,lose-it,$500K,50K+,https://adapty.io/paywall-library/lose-it/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+58,3,Lively,lively-cycle-period-tracker,$500K,100K+,https://adapty.io/paywall-library/lively-cycle-period-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+59,3,Lifesum,lifesum,$500K,5K+,https://adapty.io/paywall-library/lifesum/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+60,3,InPulse,inpulse,$500K,50K+,https://adapty.io/paywall-library/inpulse/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+61,3,Impulse,impulse,$500K,100K+,https://adapty.io/paywall-library/impulse/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+62,3,iFIT,ifit-at-home-workout-fitness,$500K,5K+,https://adapty.io/paywall-library/ifit-at-home-workout-fitness/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+63,3,iCardiac,icardiac-heart-health-monitor,$500K,5K+,https://adapty.io/paywall-library/icardiac-heart-health-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+64,3,I am,i-am-daily-affirmations,$500K,100K+,https://adapty.io/paywall-library/i-am-daily-affirmations/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+65,3,LazyFit,home-workout,$500K,50K+,https://adapty.io/paywall-library/home-workout/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+66,3,Golfshot Golf GPS Range Finder,golfshot-golf-gps-range-finder,$500K,5K+,https://adapty.io/paywall-library/golfshot-golf-gps-range-finder/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+67,3,Geocaching,geocaching-r,$500K,50K+,https://adapty.io/paywall-library/geocaching-r/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+68,3,Chani,chani,$500K,5K+,https://adapty.io/paywall-library/chani/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+69,3,BetterSleep,bettersleep,$500K,50K+,https://adapty.io/paywall-library/bettersleep/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+70,3,GrowPal,grow-automatic-habit-tracker,$400K,300K+,https://adapty.io/paywall-library/grow-automatic-habit-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+71,3,epocrates,epocrates,$400K,10K+,https://adapty.io/paywall-library/epocrates/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+72,3,HeartBeet-Heart Health Monitor,heartbeet-heart-health-monitor,$300K,100K+,https://adapty.io/paywall-library/heartbeet-heart-health-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/3/
+73,4,Smart Sleep Coach,smart-sleep-coach,$200K,50K+,https://adapty.io/paywall-library/smart-sleep-coach/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+74,4,silBe,silbe,$200K,6K+,https://adapty.io/paywall-library/silbe/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+75,4,Ivy,ivy,$100K,50K+,https://adapty.io/paywall-library/ivy/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+76,4,Gravl,gravl,$100K,5K+,https://adapty.io/paywall-library/gravl/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+77,4,Oceanic+ Scuba Diving Computer,oceanic-scuba-diving-computer,$100K,<1K,https://adapty.io/paywall-library/oceanic-scuba-diving-computer/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+78,4,Happiest Baby,happiest-baby,$100K,5K+,https://adapty.io/paywall-library/happiest-baby/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+79,4,Evlo Fitness,evlo-fitness,$100K,<1K,https://adapty.io/paywall-library/evlo-fitness/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+80,4,Glucera,glucera,$100K,50K+,https://adapty.io/paywall-library/glucera/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+81,4,SleepSense,sleepsense,$100K,50K+,https://adapty.io/paywall-library/sleepsense/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+82,4,FaceVital,facevital,$100K,100K+,https://adapty.io/paywall-library/facevital/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+83,4,Tipple,tipple,$100K,5K+,https://adapty.io/paywall-library/tipple/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+84,4,HealthPro,healthpro,$100K,50K+,https://adapty.io/paywall-library/healthpro/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+85,4,Wayk,wayk,$100K,100K+,https://adapty.io/paywall-library/wayk/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+86,4,Stella,stella,$100K,50K+,https://adapty.io/paywall-library/stella/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+87,4,Scout,scout,$100K,50K+,https://adapty.io/paywall-library/scout/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+88,4,Steppa,steppa,$100K,100K+,https://adapty.io/paywall-library/steppa/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+89,4,ChillFit,chillfit,$100K,50K+,https://adapty.io/paywall-library/chillfit/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+90,4,HeartSnap,heartsnap,$100K,<1K,https://adapty.io/paywall-library/heartsnap/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+91,4,Purpose,purpose,$100K,5K+,https://adapty.io/paywall-library/purpose/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+92,4,CardiaLink-Heart rate&Health,cardialink-heart-rate-and-health,$100K,<1K,https://adapty.io/paywall-library/cardialink-heart-rate-and-health/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+93,4,Lock In,lock-in,$100K,5K+,https://adapty.io/paywall-library/lock-in/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+94,4,RateTracker,ratetracker,$100K,<1K,https://adapty.io/paywall-library/ratetracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+95,4,MenuFit,menufit,$100K,100K+,https://adapty.io/paywall-library/menufit/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+96,4,MeAgain,meagain,$100K,50K+,https://adapty.io/paywall-library/meagain/,https://adapty.io/paywall-library/category/health-and-fitness/page/4/
+97,5,DAWG,dawg,$100K,5K+,https://adapty.io/paywall-library/dawg/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+98,5,Welmi,welmi,$100K,100K+,https://adapty.io/paywall-library/welmi/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+99,5,Unchaind,unchaind,$100K,5K+,https://adapty.io/paywall-library/unchaind/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+100,5,WiseMeal,wisemeal,$100K,100K+,https://adapty.io/paywall-library/wisemeal/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+101,5,AI Calorie Tracker,ai-calorie-tracker,$100K,100K+,https://adapty.io/paywall-library/ai-calorie-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+102,5,MacroFactor Workouts,macrofactor-workouts,$100K,<1K,https://adapty.io/paywall-library/macrofactor-workouts/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+103,5,Heart Rate Monitor,heart-rate-monitor,$100K,5K+,https://adapty.io/paywall-library/heart-rate-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+104,5,Mob,mob,$100K,50K+,https://adapty.io/paywall-library/mob/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+105,5,Well Up-Level Up Your Wellness,well-up-level-up-your-wellness,$100K,50K+,https://adapty.io/paywall-library/well-up-level-up-your-wellness/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+106,5,Sleep Tracker & Sound,sleep-tracker-and-sound,$100K,50K+,https://adapty.io/paywall-library/sleep-tracker-and-sound/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+107,5,Shotsy GLP-1 Tracker,shotsy-glp-1-tracker,$100K,5K+,https://adapty.io/paywall-library/shotsy-glp-1-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+108,5,BitePal,bitepal,$100K,100K+,https://adapty.io/paywall-library/bitepal/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+109,5,Life Reset,life-reset,$100K,50K+,https://adapty.io/paywall-library/life-reset/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+110,5,Stompers,stompers,$100K,100K+,https://adapty.io/paywall-library/stompers/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+111,5,IQ Masters,iq-masters,$100K,50K+,https://adapty.io/paywall-library/iq-masters/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+112,5,Blood Pressure App-BP Tracker,blood-pressure-app-bp-tracker,$100K,50K+,https://adapty.io/paywall-library/blood-pressure-app-bp-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+113,5,INTVL,intvl,$100K,100K+,https://adapty.io/paywall-library/intvl/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+114,5,Muscle Monster Workout Planner,muscle-monster-workout-planner,$100K,5K+,https://adapty.io/paywall-library/muscle-monster-workout-planner/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+115,5,FitMe,fitme,$100K,5K+,https://adapty.io/paywall-library/fitme/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+116,5,Wellmy,wellmy,$100K,5K+,https://adapty.io/paywall-library/wellmy/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+117,5,Blood Pressure App-Health Body,blood-pressure-app-health-body,$100K,5K+,https://adapty.io/paywall-library/blood-pressure-app-health-body/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+118,5,Liven,liven,$100K,5K+,https://adapty.io/paywall-library/liven/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+119,5,AI Calorie Counter,ai-calorie-counter,$100K,5K+,https://adapty.io/paywall-library/ai-calorie-counter/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+120,5,Blue Tees GAME,blue-tees-game,$100K,5K+,https://adapty.io/paywall-library/blue-tees-game/,https://adapty.io/paywall-library/category/health-and-fitness/page/5/
+121,6,Dancefitme,dancefitme,$100K,5K+,https://adapty.io/paywall-library/dancefitme/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+122,6,memoryOS,memoryos,$100K,5K+,https://adapty.io/paywall-library/memoryos/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+123,6,Lumenate,lumenate,$100K,5K+,https://adapty.io/paywall-library/lumenate/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+124,6,MadMuscles,madmuscles,$100K,<1K,https://adapty.io/paywall-library/madmuscles/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+125,6,Planfit AI Gym Workout Planner,planfit-ai-gym-workout-planner,$100K,5K+,https://adapty.io/paywall-library/planfit-ai-gym-workout-planner/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+126,6,Ultrahuman,ultrahuman,$100K,<1K,https://adapty.io/paywall-library/ultrahuman/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+127,6,Fitia,fitia,$100K,100K+,https://adapty.io/paywall-library/fitia/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+128,6,Gratitude Plus,gratitude-plus,$100K,5K+,https://adapty.io/paywall-library/gratitude-plus/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+129,6,Habit Tracker,habit-tracker-2,$100K,100K+,https://adapty.io/paywall-library/habit-tracker-2/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+130,6,MacrosFirst,macrosfirst,$100K,5K+,https://adapty.io/paywall-library/macrosfirst/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+131,6,Fitness App,fitness-app,$100K,100K+,https://adapty.io/paywall-library/fitness-app/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+132,6,Calorie Counter,calorie-counter-2,$100K,100K+,https://adapty.io/paywall-library/calorie-counter-2/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+133,6,Zero,zero-fasting-health-tracker,$100K,<1K,https://adapty.io/paywall-library/zero-fasting-health-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+134,6,Yoga,yoga,$100K,5K+,https://adapty.io/paywall-library/yoga/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+135,6,Yoga (Down Dog),yoga-down-dog,$100K,5K+,https://adapty.io/paywall-library/yoga-down-dog/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+136,6,Workout Planner Muscle Booster,workouts,$100K,5K+,https://adapty.io/paywall-library/workouts/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+137,6,Workout for Women,workout-for-women,$100K,5K+,https://adapty.io/paywall-library/workout-for-women/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+138,6,JustFit,workout,$100K,50K+,https://adapty.io/paywall-library/workout/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+139,6,Wim Hof Method Breathing,wim-hof-method,$100K,<1K,https://adapty.io/paywall-library/wim-hof-method/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+140,6,White Noise Deep Sleep Sounds,white-noise-deep-sleep-sounds,$100K,5K+,https://adapty.io/paywall-library/white-noise-deep-sleep-sounds/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+141,6,Welltory,welltory,$100K,50K+,https://adapty.io/paywall-library/welltory/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+142,6,Water tracker Waterllama,water-tracker-waterllama,$100K,100K+,https://adapty.io/paywall-library/water-tracker-waterllama/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+143,6,Walking Weight Loss (WalkFit),walkfit,$100K,5K+,https://adapty.io/paywall-library/walkfit/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+144,6,UTR Sports,utr-sports,$100K,<1K,https://adapty.io/paywall-library/utr-sports/,https://adapty.io/paywall-library/category/health-and-fitness/page/6/
+145,7,Trailforks,trailforks,$100K,5K+,https://adapty.io/paywall-library/trailforks/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+146,7,The Wonder Weeks,the-wonder-weeks,$100K,5K+,https://adapty.io/paywall-library/the-wonder-weeks/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+147,7,The Tapping Solution,the-tapping-solution,$100K,<1K,https://adapty.io/paywall-library/the-tapping-solution/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+148,7,Happier,ten-percent-happier-meditation,$100K,<1K,https://adapty.io/paywall-library/ten-percent-happier-meditation/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+149,7,SwingVision,swingvision,$100K,<1K,https://adapty.io/paywall-library/swingvision/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+150,7,Strong Workout Tracker Gym Log,strong-workout-tracker-gym-log,$100K,50K+,https://adapty.io/paywall-library/strong-workout-tracker-gym-log/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+151,7,Stardust,stardust-period-pregnancy,$100K,100K+,https://adapty.io/paywall-library/stardust-period-pregnancy/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+152,7,SnoreLab,snorelab,$100K,50K+,https://adapty.io/paywall-library/snorelab/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+153,7,SmartGym,smartgym-gym-home-workouts,$100K,50K+,https://adapty.io/paywall-library/smartgym-gym-home-workouts/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+154,7,Slowdive,slowdive-meditation-mantra,$100K,<1K,https://adapty.io/paywall-library/slowdive-meditation-mantra/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+155,7,SleepWatch,sleepwatch-top-sleep-tracker,$100K,5K+,https://adapty.io/paywall-library/sleepwatch-top-sleep-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+156,7,Simple,simple,$100K,50K+,https://adapty.io/paywall-library/simple/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+157,7,ShutEye,shuteye,$100K,50K+,https://adapty.io/paywall-library/shuteye/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+158,7,SHRED,shred-gym-workout-planner,$100K,<1K,https://adapty.io/paywall-library/shred-gym-workout-planner/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+159,7,ROUVY,rouvy,$100K,5K+,https://adapty.io/paywall-library/rouvy/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+160,7,Rise,sleep-tracker,$100K,100K+,https://adapty.io/paywall-library/sleep-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+161,7,Ride with GPS,ride-with-gps-bike-navigation,$100K,5K+,https://adapty.io/paywall-library/ride-with-gps-bike-navigation/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+162,7,Replika,replika,$100K,5K+,https://adapty.io/paywall-library/replika/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+163,7,Relive,relive,$100K,5K+,https://adapty.io/paywall-library/relive/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+164,7,Reframe,reframe,$100K,5K+,https://adapty.io/paywall-library/reframe/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+165,7,Pray,pray-com,$100K,5K+,https://adapty.io/paywall-library/pray-com/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+166,7,Pregnancy,pregnancy-and-due-date-tracker,$100K,100K+,https://adapty.io/paywall-library/pregnancy-and-due-date-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+167,7,Playtomic,playtomic-padel-pickleball,$100K,100K+,https://adapty.io/paywall-library/playtomic-padel-pickleball/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+168,7,Pillow,pillow,$100K,5K+,https://adapty.io/paywall-library/pillow/,https://adapty.io/paywall-library/category/health-and-fitness/page/7/
+169,8,Pilates Anytime Workouts,pilates-anytime-workouts,$100K,<1K,https://adapty.io/paywall-library/pilates-anytime-workouts/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+170,8,Period Tracker Period Calendar,period-tracker-period-calendar,$100K,500K+,https://adapty.io/paywall-library/period-tracker-period-calendar/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+171,8,Peptalk,peptalk-daily-self-motivation,$100K,5K+,https://adapty.io/paywall-library/peptalk-daily-self-motivation/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+172,8,Pedometer++,pedometer,$100K,100K+,https://adapty.io/paywall-library/pedometer/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+173,8,Peak,peak-brain-training,$100K,5K+,https://adapty.io/paywall-library/peak-brain-training/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+174,8,Paired,paired-couples-relationship,$100K,50K+,https://adapty.io/paywall-library/paired-couples-relationship/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+175,8,Pacer Pedometer,pacer-pedometer-step-tracker,$100K,100K+,https://adapty.io/paywall-library/pacer-pedometer-step-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+176,8,OnSkin,onskin-ai-product-scanner,$100K,5K+,https://adapty.io/paywall-library/onskin-ai-product-scanner/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+177,8,OMRON connect US/CAN/EMEA,omron-connect-us-can-emea,$100K,50K+,https://adapty.io/paywall-library/omron-connect-us-can-emea/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+178,8,NeuroNation,neuronation,$100K,5K+,https://adapty.io/paywall-library/neuronation/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+179,8,Nerva,nerva,$100K,<1K,https://adapty.io/paywall-library/nerva/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+180,8,My Calendar,my-calendar,$100K,50K+,https://adapty.io/paywall-library/my-calendar/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+181,8,MWH,mwh-fitness-wellness,$100K,<1K,https://adapty.io/paywall-library/mwh-fitness-wellness/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+182,8,Move With Us,move-with-us,$100K,<1K,https://adapty.io/paywall-library/move-with-us/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+183,8,Moonly,moonly,$100K,5K+,https://adapty.io/paywall-library/moonly/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+184,8,Mindvalley,mindvalley,$100K,<1K,https://adapty.io/paywall-library/mindvalley/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+185,8,Meditopia,meditopia-ai-meditation,$100K,5K+,https://adapty.io/paywall-library/meditopia-ai-meditation/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+186,8,Me+ Daily Routine Planner,me-daily-routine-planner,$100K,5K+,https://adapty.io/paywall-library/me-daily-routine-planner/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+187,8,Map My Run,map-my-run,$100K,50K+,https://adapty.io/paywall-library/map-my-run/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+188,8,Lumosity,lumosity,$100K,5K+,https://adapty.io/paywall-library/lumosity/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+189,8,Jefit Workout Planner Gym Log,jefit-workout-planner-gym-log,$100K,<1K,https://adapty.io/paywall-library/jefit-workout-planner-gym-log/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+190,8,Instant Heart Rate,instant-heart-rate,$100K,5K+,https://adapty.io/paywall-library/instant-heart-rate/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+191,8,I Am Sober,i-am-sober,$100K,100K+,https://adapty.io/paywall-library/i-am-sober/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+192,8,Home Workout,home-workout-no-equipments,$100K,100K+,https://adapty.io/paywall-library/home-workout-no-equipments/,https://adapty.io/paywall-library/category/health-and-fitness/page/8/
+193,9,Heartify,heartify,$100K,5K+,https://adapty.io/paywall-library/heartify/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+194,9,growwithjo,growwithjo,$100K,<1K,https://adapty.io/paywall-library/growwithjo/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+195,9,GOWOD,gowod,$100K,5K+,https://adapty.io/paywall-library/gowod/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+196,9,Gaia,gaia-streaming-consciousness,$100K,<1K,https://adapty.io/paywall-library/gaia-streaming-consciousness/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+197,9,Freeletics,freeletics,$100K,5K+,https://adapty.io/paywall-library/freeletics/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+198,9,FORM,form,$100K,<1K,https://adapty.io/paywall-library/form/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+199,9,FitOn Workouts,fiton-workouts-fitness-plans,$100K,5K+,https://adapty.io/paywall-library/fiton-workouts-fitness-plans/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+200,9,Fit Radio,fit-radio,$100K,<1K,https://adapty.io/paywall-library/fit-radio/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+201,9,Find Me Gluten Free,find-me-gluten-free,$100K,5K+,https://adapty.io/paywall-library/find-me-gluten-free/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+202,9,EvolveYou,evolveyou-fitness-for-women,$100K,<1K,https://adapty.io/paywall-library/evolveyou-fitness-for-women/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+203,9,Endel,endel,$100K,50K+,https://adapty.io/paywall-library/endel/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+204,9,Dr. Kegel,dr-kegel-for-mens-health,$100K,5K+,https://adapty.io/paywall-library/dr-kegel-for-mens-health/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+205,9,Day One Journal,day-one-journal,$100K,5K+,https://adapty.io/paywall-library/day-one-journal/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+206,9,Clever,clever-brain-logic-training,$100K,5K+,https://adapty.io/paywall-library/clever-brain-logic-training/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+207,9,Check Heart Rate Now,check-heart-rate-now,$100K,<1K,https://adapty.io/paywall-library/check-heart-rate-now/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+208,9,Centr,centr-workouts-and-meal-plans,$100K,<1K,https://adapty.io/paywall-library/centr-workouts-and-meal-plans/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+209,9,STNDRD,cbum-fitness,$100K,5K+,https://adapty.io/paywall-library/cbum-fitness/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+210,9,Carbon,carbon-macro-coach-tracker,$100K,<1K,https://adapty.io/paywall-library/carbon-macro-coach-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+211,9,Carb Manager,carb-manager-keto-diet-tracker,$100K,<1K,https://adapty.io/paywall-library/carb-manager-keto-diet-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+212,9,C25K,c25k,$100K,<1K,https://adapty.io/paywall-library/c25k/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+213,9,Breeze,breeze,$100K,50K+,https://adapty.io/paywall-library/breeze/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+214,9,Breethe,breethe,$100K,<1K,https://adapty.io/paywall-library/breethe/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+215,9,BrainHQ,brainhq,$100K,5K+,https://adapty.io/paywall-library/brainhq/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+216,9,Brain Gain,brain-gain-mind-training,$100K,<1K,https://adapty.io/paywall-library/brain-gain-mind-training/,https://adapty.io/paywall-library/category/health-and-fitness/page/9/
+217,10,Brain.fm,brain-fm,$100K,5K+,https://adapty.io/paywall-library/brain-fm/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+218,10,bergfex,bergfex-hiking-tracking,$100K,5K+,https://adapty.io/paywall-library/bergfex-hiking-tracking/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+219,10,Balance,balance,$100K,5K+,https://adapty.io/paywall-library/balance/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+220,10,ASICS Runkeeper,asics-runkeeper-run-tracker,$100K,5K+,https://adapty.io/paywall-library/asics-runkeeper-run-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+221,10,Asana Rebel,asana-rebel,$100K,<1K,https://adapty.io/paywall-library/asana-rebel/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+222,10,Alive,alive,$100K,<1K,https://adapty.io/paywall-library/alive/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+223,10,5K Runner,5k-runner,$100K,5K+,https://adapty.io/paywall-library/5k-runner/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+224,10,Abide,abide,$100K,5K+,https://adapty.io/paywall-library/abide/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+225,10,1st Phorm,1st-phorm,$100K,<1K,https://adapty.io/paywall-library/1st-phorm/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+226,10,Exposr,exposr,$50K,100K+,https://adapty.io/paywall-library/exposr/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+227,10,PeptidePal - Peptide Tracker,peptidepal-peptide-tracker,$50K,<1K,https://adapty.io/paywall-library/peptidepal-peptide-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+228,10,GGStudio,ggstudio,$50K,<1K,https://adapty.io/paywall-library/ggstudio/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+229,10,Sweatmates,sweatmates,$50K,5K+,https://adapty.io/paywall-library/sweatmates/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+230,10,Kotcha,kotcha,$50K,5K+,https://adapty.io/paywall-library/kotcha/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+231,10,PulseFlow-Heart Rate Monitor,pulseflow-heart-rate-monitor,$50K,5K+,https://adapty.io/paywall-library/pulseflow-heart-rate-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+232,10,Gleam,gleam,$50K,5K+,https://adapty.io/paywall-library/gleam/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+233,10,Arise,arise,$50K,5K+,https://adapty.io/paywall-library/arise/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+234,10,QuickPulse,quickpulse,$50K,<1K,https://adapty.io/paywall-library/quickpulse/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+235,10,Bicah,bicah,$50K,<1K,https://adapty.io/paywall-library/bicah/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+236,10,Well AI,well-ai,$50K,<1K,https://adapty.io/paywall-library/well-ai/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+237,10,Olive,olive,$50K,5K+,https://adapty.io/paywall-library/olive/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+238,10,Calz,calz,$50K,50K+,https://adapty.io/paywall-library/calz/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+239,10,TruePulse,truepulse,$50K,5K+,https://adapty.io/paywall-library/truepulse/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+240,10,Musa,musa,$50K,50K+,https://adapty.io/paywall-library/musa/,https://adapty.io/paywall-library/category/health-and-fitness/page/10/
+241,11,Eatr,eatr,$50K,5K+,https://adapty.io/paywall-library/eatr/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+242,11,Workout Planner MuscleFit,workout-planner-musclefit,$50K,5K+,https://adapty.io/paywall-library/workout-planner-musclefit/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+243,11,PCOS Pal,pcos-pal,$50K,5K+,https://adapty.io/paywall-library/pcos-pal/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+244,11,iHome Fitness,ihome-fitness,$50K,5K+,https://adapty.io/paywall-library/ihome-fitness/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+245,11,Rosebud,rosebud,$50K,<1K,https://adapty.io/paywall-library/rosebud/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+246,11,Ball AI,ball-ai,$50K,5K+,https://adapty.io/paywall-library/ball-ai/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+247,11,Zumba,zumba,$50K,<1K,https://adapty.io/paywall-library/zumba/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+248,11,Grit,grit,$50K,100K+,https://adapty.io/paywall-library/grit/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+249,11,Baby Milestone Tracker Sprouty,baby-milestone-tracker-sprouty,$50K,50K+,https://adapty.io/paywall-library/baby-milestone-tracker-sprouty/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+250,11,Fitbit Sync to Health App,fitbit-sync-to-health-app,$50K,5K+,https://adapty.io/paywall-library/fitbit-sync-to-health-app/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+251,11,ZOZOFIT,zozofit,$50K,5K+,https://adapty.io/paywall-library/zozofit/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+252,11,Stronger,stronger,$50K,5K+,https://adapty.io/paywall-library/stronger/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+253,11,Caliber,caliber,$50K,5K+,https://adapty.io/paywall-library/caliber/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+254,11,Wellpulse-Heart Health Tracker,wellpulse-heart-health-tracker,$50K,<1K,https://adapty.io/paywall-library/wellpulse-heart-health-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+255,11,Zepp,zepp,$50K,100K+,https://adapty.io/paywall-library/zepp/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+256,11,Blast Baseball,blast-baseball,$50K,<1K,https://adapty.io/paywall-library/blast-baseball/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+257,11,Daily Yoga,daily-yoga,$50K,<1K,https://adapty.io/paywall-library/daily-yoga/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+258,11,WeGLOW Workout Plan,weglow-workout-plan-for-women,$50K,5K+,https://adapty.io/paywall-library/weglow-workout-plan-for-women/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+259,11,UpToDate Lexidrug,uptodate-lexidrug,$50K,5K+,https://adapty.io/paywall-library/uptodate-lexidrug/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+260,11,Umax,umax-become-hot,$50K,5K+,https://adapty.io/paywall-library/umax-become-hot/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+261,11,TrainerRoad,trainerroad,$50K,<1K,https://adapty.io/paywall-library/trainerroad/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+262,11,Sweatcoin Walking Step Counter,sweatcoin-walking-step-counter,$50K,100K+,https://adapty.io/paywall-library/sweatcoin-walking-step-counter/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+263,11,Superhuman,superhuman-health-balance,$50K,<1K,https://adapty.io/paywall-library/superhuman-health-balance/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+264,11,StrongLifts Weight Lifting Log,stronglifts-weight-lifting-log,$50K,<1K,https://adapty.io/paywall-library/stronglifts-weight-lifting-log/,https://adapty.io/paywall-library/category/health-and-fitness/page/11/
+265,12,Blood Pressure App SmartBP,smartbp,$50K,5K+,https://adapty.io/paywall-library/smartbp/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+266,12,Smart Alarm Clock,smart-alarm-clock-waking-up,$50K,50K+,https://adapty.io/paywall-library/smart-alarm-clock-waking-up/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+267,12,Sleep Monitor,sleep-monitor,$50K,5K+,https://adapty.io/paywall-library/sleep-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+268,12,SHREDDY,shreddy,$50K,<1K,https://adapty.io/paywall-library/shreddy/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+269,12,Seven,seven-7-minute-workout,$50K,5K+,https://adapty.io/paywall-library/seven-7-minute-workout/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+270,12,Running Walking Tracker Goals,running-walking-tracker-goals,$50K,100K+,https://adapty.io/paywall-library/running-walking-tracker-goals/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+271,12,RP Diet Coach,rp-diet-coach,$50K,<1K,https://adapty.io/paywall-library/rp-diet-coach/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+272,12,Rain Rain Sleep Sounds,rain-rain-sleep-sounds,$50K,5K+,https://adapty.io/paywall-library/rain-rain-sleep-sounds/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+273,12,PulseTrackr,pulsetrackr-heart-rate,$50K,5K+,https://adapty.io/paywall-library/pulsetrackr-heart-rate/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+274,12,Prime Sleep Recorder,prime-sleep-recorder,$50K,5K+,https://adapty.io/paywall-library/prime-sleep-recorder/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+275,12,PowerMusicNow,powermusicnow,$50K,<1K,https://adapty.io/paywall-library/powermusicnow/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+276,12,Sleepiest,pies,$50K,5K+,https://adapty.io/paywall-library/pies/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+277,12,One sec,one-sec-screen-time-focus,$50K,5K+,https://adapty.io/paywall-library/one-sec-screen-time-focus/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+278,12,MySwimPro,myswimpro-1-swim-workout-app,$50K,<1K,https://adapty.io/paywall-library/myswimpro-1-swim-workout-app/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+279,12,Moves,moves,$50K,<1K,https://adapty.io/paywall-library/moves/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+280,12,MoonX,moon,$50K,5K+,https://adapty.io/paywall-library/moon/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+281,12,Migraine Buddy,migraine-buddy,$50K,5K+,https://adapty.io/paywall-library/migraine-buddy/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+282,12,Map My Walk,map-my-walk,$50K,5K+,https://adapty.io/paywall-library/map-my-walk/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+283,12,MadFit,madfit,$50K,<1K,https://adapty.io/paywall-library/madfit/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+284,12,Jump Rope Training,jump-rope-training-crossrope,$50K,<1K,https://adapty.io/paywall-library/jump-rope-training-crossrope/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+285,12,JuggernautAI,juggernautai,$50K,<1K,https://adapty.io/paywall-library/juggernautai/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+286,12,JRNY,jrny,$50K,<1K,https://adapty.io/paywall-library/jrny/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+287,12,Intermittent Fasting Tracker,intermittent-fasting,$50K,5K+,https://adapty.io/paywall-library/intermittent-fasting/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+288,12,IMAIOS e-Anatomy,imaios-e-anatomy,$50K,<1K,https://adapty.io/paywall-library/imaios-e-anatomy/,https://adapty.io/paywall-library/category/health-and-fitness/page/12/
+289,13,Home Fitness Coach,home-fitness-coach-fitcoach,$50K,<1K,https://adapty.io/paywall-library/home-fitness-coach-fitcoach/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+290,13,HitMeal,hitmeal,$50K,<1K,https://adapty.io/paywall-library/hitmeal/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+291,13,Happy Scale,happy-scale,$50K,5K+,https://adapty.io/paywall-library/happy-scale/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+292,13,Glorify,glorify,$50K,5K+,https://adapty.io/paywall-library/glorify/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+293,13,Glo,glo-yoga-and-meditation-app,$50K,<1K,https://adapty.io/paywall-library/glo-yoga-and-meditation-app/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+294,13,Freedom,freedom-screen-time-control,$50K,5K+,https://adapty.io/paywall-library/freedom-screen-time-control/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+295,13,Footpath Route Planner,footpath-route-planner,$50K,5K+,https://adapty.io/paywall-library/footpath-route-planner/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+296,13,Find What Feels Good Yoga,find-what-feels-good,$50K,<1K,https://adapty.io/paywall-library/find-what-feels-good/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+297,13,Fig,fig-food-scanner-discovery,$50K,5K+,https://adapty.io/paywall-library/fig-food-scanner-discovery/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+298,13,Deliciously Ella,feel-better,$50K,<1K,https://adapty.io/paywall-library/feel-better/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+299,13,Fastic,fastic,$50K,5K+,https://adapty.io/paywall-library/fastic/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+300,13,ECG+,ecg-analyzer-for-qtc-hrv,$50K,5K+,https://adapty.io/paywall-library/ecg-analyzer-for-qtc-hrv/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+301,13,Daylio Journal,daylio-journal,$50K,5K+,https://adapty.io/paywall-library/daylio-journal/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+302,13,Davis's Drug Guide,daviss-drug-guide-nursing,$50K,<1K,https://adapty.io/paywall-library/daviss-drug-guide-nursing/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+303,13,Davis Drug Guide For Nurses,davis-drug-guide-for-nurses,$50K,<1K,https://adapty.io/paywall-library/davis-drug-guide-for-nurses/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+304,13,Dancebit,dancebit,$50K,5K+,https://adapty.io/paywall-library/dancebit/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+305,13,Contraction Timer,contraction-timer-counter-9m,$50K,100K+,https://adapty.io/paywall-library/contraction-timer-counter-9m/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+306,13,Constant Therapy,constant-therapy,$50K,<1K,https://adapty.io/paywall-library/constant-therapy/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+307,13,Clear Minds,clear-minds-hypnotherapy,$50K,<1K,https://adapty.io/paywall-library/clear-minds-hypnotherapy/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+308,13,BodyFast,bodyfast-intermittent-fasting,$50K,5K+,https://adapty.io/paywall-library/bodyfast-intermittent-fasting/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+309,13,BodyFit Fitness Training Coach,bodyfit-fitness-training-coach,$50K,<1K,https://adapty.io/paywall-library/bodyfit-fitness-training-coach/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+310,13,Bikemap,bikemap,$50K,5K+,https://adapty.io/paywall-library/bikemap/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+311,13,Bedtime Fan,bedtime-fan,$50K,5K+,https://adapty.io/paywall-library/bedtime-fan/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+312,13,Bearable,bearable-symptom-tracker,$50K,5K+,https://adapty.io/paywall-library/bearable-symptom-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/13/
+313,14,Calorie Counter,calorie-counter-food-tracker,$40K,60K+,https://adapty.io/paywall-library/calorie-counter-food-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+314,14,Serenity,serenity-guided-meditation,$20K,<1K,https://adapty.io/paywall-library/serenity-guided-meditation/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+315,14,enduco,enduco-a-i-personal-coach,$20K,<1K,https://adapty.io/paywall-library/enduco-a-i-personal-coach/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+316,14,Sleeptot,sleeptot-baby-white-noise,$8K,<1K,https://adapty.io/paywall-library/sleeptot-baby-white-noise/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+317,14,Stupid Simple Macro Tracker,stupid-simple-macro-tracker,$7K,10K+,https://adapty.io/paywall-library/stupid-simple-macro-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+318,14,Hearty,heart-rate-stress-monitor,$6K,8K+,https://adapty.io/paywall-library/heart-rate-stress-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+319,14,Face Exercises,face-exercises,$6K,<1K,https://adapty.io/paywall-library/face-exercises/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+320,14,Swing Sensei,swing-sensei,$5K,<1K,https://adapty.io/paywall-library/swing-sensei/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+321,14,Miso,miso,$5K,5K+,https://adapty.io/paywall-library/miso/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+322,14,Wrestle AI,wrestle-ai,$5K,<1K,https://adapty.io/paywall-library/wrestle-ai/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+323,14,iCardio,icardio,$5K,5K+,https://adapty.io/paywall-library/icardio/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+324,14,Critique AI,critique-ai,$5K,5K+,https://adapty.io/paywall-library/critique-ai/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+325,14,Starla,starla,$5K,<1K,https://adapty.io/paywall-library/starla/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+326,14,i-Heart,i-heart,$5K,<1K,https://adapty.io/paywall-library/i-heart/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+327,14,IQ Booster,iq-booster,$5K,<1K,https://adapty.io/paywall-library/iq-booster/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+328,14,Stretch Go,stretch-go,$5K,5K+,https://adapty.io/paywall-library/stretch-go/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+329,14,HealthGuard,healthguard,$5K,<1K,https://adapty.io/paywall-library/healthguard/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+330,14,Tastemade Cooking,tastemade-cooking,$5K,<1K,https://adapty.io/paywall-library/tastemade-cooking/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+331,14,Health Mate Pro,health-mate-pro,$5K,5K+,https://adapty.io/paywall-library/health-mate-pro/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+332,14,Heartory,heartory,$5K,<1K,https://adapty.io/paywall-library/heartory/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+333,14,SkinSort,skinsort,$5K,5K+,https://adapty.io/paywall-library/skinsort/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+334,14,PulsePro,pulsepro,$5K,<1K,https://adapty.io/paywall-library/pulsepro/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+335,14,Heartbeat Pulse Detection-Life,heartbeat-pulse-detection-life,$5K,<1K,https://adapty.io/paywall-library/heartbeat-pulse-detection-life/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+336,14,Blood pressure-i Heart tracker,blood-pressure-i-heart-tracker,$5K,<1K,https://adapty.io/paywall-library/blood-pressure-i-heart-tracker/,https://adapty.io/paywall-library/category/health-and-fitness/page/14/
+337,15,The Thermometer,the-thermometer,$5K,5K+,https://adapty.io/paywall-library/the-thermometer/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+338,15,HARNA,harna,$5K,<1K,https://adapty.io/paywall-library/harna/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+339,15,FODMAP & Allergy,fodmap-and-allergy,$5K,<1K,https://adapty.io/paywall-library/fodmap-and-allergy/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+340,15,AccuRate Heart Rate Monitor,accurate-heart-rate-monitor,$5K,<1K,https://adapty.io/paywall-library/accurate-heart-rate-monitor/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+341,15,Wearfit Pro,wearfit-pro,$5K,100K+,https://adapty.io/paywall-library/wearfit-pro/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+342,15,BRAWLER,brawler,$5K,5K+,https://adapty.io/paywall-library/brawler/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+343,15,SnapCal,snapcal,$5K,5K+,https://adapty.io/paywall-library/snapcal/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+344,15,Glow,glow-2,$5K,<1K,https://adapty.io/paywall-library/glow-2/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+345,15,Her 75,her-75,$5K,5K+,https://adapty.io/paywall-library/her-75/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+346,15,Wellify,wellify,$5K,<1K,https://adapty.io/paywall-library/wellify/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+347,15,RelaxWatch,relaxwatch,$5K,<1K,https://adapty.io/paywall-library/relaxwatch/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+348,15,Art And Shape,art-and-shape,$5K,<1K,https://adapty.io/paywall-library/art-and-shape/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+349,15,Pushscroll,pushscroll,$5K,5K+,https://adapty.io/paywall-library/pushscroll/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+350,15,Health Care,health-care,$5K,5K+,https://adapty.io/paywall-library/health-care/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+351,15,Finger Blood Pressure,finger-blood-pressure,$5K,5K+,https://adapty.io/paywall-library/finger-blood-pressure/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+352,15,Wellthly-Feel Heart Rhythm,wellthly-feel-heart-rhythm,$5K,<1K,https://adapty.io/paywall-library/wellthly-feel-heart-rhythm/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+353,15,PitchLab,pitchlab,$5K,5K+,https://adapty.io/paywall-library/pitchlab/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+354,15,Health Partner,health-partner,$5K,<1K,https://adapty.io/paywall-library/health-partner/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+355,15,Taller,taller,$5K,<1K,https://adapty.io/paywall-library/taller/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+356,15,CalDiet,caldiet,$5K,<1K,https://adapty.io/paywall-library/caldiet/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+357,15,ScoreCat,scorecat,$5K,<1K,https://adapty.io/paywall-library/scorecat/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+358,15,Seed,seed,$5K,5K+,https://adapty.io/paywall-library/seed/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+359,15,Blood Oxygen App,blood-oxygen-app-2,$5K,<1K,https://adapty.io/paywall-library/blood-oxygen-app-2/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+360,15,QUITTR,quittr,$5K,<1K,https://adapty.io/paywall-library/quittr/,https://adapty.io/paywall-library/category/health-and-fitness/page/15/
+361,16,Death Clock,death-clock,$5K,5K+,https://adapty.io/paywall-library/death-clock/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+362,16,Oasis,oasis,$5K,<1K,https://adapty.io/paywall-library/oasis/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+363,16,SuperAlarm,superalarm,$5K,5K+,https://adapty.io/paywall-library/superalarm/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+364,16,Goldminds,goldminds,$5K,<1K,https://adapty.io/paywall-library/goldminds/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+365,16,Daily Health,daily-health,$5K,<1K,https://adapty.io/paywall-library/daily-health/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+366,16,HelloHabit,hellohabit,$5K,5K+,https://adapty.io/paywall-library/hellohabit/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+367,16,LooksMax AI,looksmax-ai,$5K,5K+,https://adapty.io/paywall-library/looksmax-ai/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+368,16,AI Skin Scanner,ai-skin-scanner,$5K,<1K,https://adapty.io/paywall-library/ai-skin-scanner/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+369,16,RH,rh,$5K,<1K,https://adapty.io/paywall-library/rh/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+370,16,iHeart-Pulse Rate Monitor App.,iheart-pulse-rate-monitor-app,$5K,<1K,https://adapty.io/paywall-library/iheart-pulse-rate-monitor-app/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+371,16,SunSafe,sunsafe,$5K,5K+,https://adapty.io/paywall-library/sunsafe/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+372,16,Wellbeing,wellbeing,$5K,<1K,https://adapty.io/paywall-library/wellbeing/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+373,16,75 Days Challenge Tough,75-days-challenge-tough,$5K,<1K,https://adapty.io/paywall-library/75-days-challenge-tough/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+374,16,Pilates,pilates,$5K,<1K,https://adapty.io/paywall-library/pilates/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+375,16,Innertune,innertune,$5K,<1K,https://adapty.io/paywall-library/innertune/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+376,16,Gabby,gabby,$5K,<1K,https://adapty.io/paywall-library/gabby/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+377,16,Light,light,$5K,<1K,https://adapty.io/paywall-library/light/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+378,16,Kompanion,kompanion,$5K,<1K,https://adapty.io/paywall-library/kompanion/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+379,16,Fantasy Hike,fantasy-hike,$5K,<1K,https://adapty.io/paywall-library/fantasy-hike/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+380,16,RP Hypertrophy,rp-hypertrophy,$5K,<1K,https://adapty.io/paywall-library/rp-hypertrophy/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+381,16,Sleep Tracker,sleep-tracker-2,$5K,5K+,https://adapty.io/paywall-library/sleep-tracker-2/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+382,16,ScreenZen,screenzen,$5K,100K+,https://adapty.io/paywall-library/screenzen/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+383,16,Rash ID,rash-id,$5K,<1K,https://adapty.io/paywall-library/rash-id/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/
+384,16,OffScreen,offscreen,$5K,5K+,https://adapty.io/paywall-library/offscreen/,https://adapty.io/paywall-library/category/health-and-fitness/page/16/

@@ -80,7 +80,7 @@ The table holds store facts; the profiles add model, momentum (the researchers' 
 | Peloton Strength+ | $9.99 a month; free for members | not disclosed | 17,410 · 8,029 (4.15) | 3.05 / 3.58 |
 | Apple Fitness+ | $9.99 / $79.99, shared by up to five | not disclosed | 11,787 (Fitness app, 2.86) · none | 2.18 / – |
 | Centr | $29.99 / $119.99 | 200,000+ subscribers in 2022 [P] | 21,475 · 2.17M (4.38) | 3.62 / 3.35 |
-| FitOn | free; PRO $19.99–39.99 | "15 million+ members" [C] | 282,650 · 10.5M (4.41) | 3.76 / 3.31 |
+| FitOn | free; PRO $19.99–39.99 | 15 million+ members [C] | 282,650 · 10.5M (4.41) | 3.76 / 3.31 |
 | BODi | $35 / $179; free tier | 0.69M subscriptions [C] | 299,445 · 2.41M (4.54) | 4.74 / 4.16 |
 | Tonal | $59.95 a month plus machine from $2,495 | 175,000+ members [C] | 11,195 · 96,595 (4.96) | 4.24 / 4.36 |
 

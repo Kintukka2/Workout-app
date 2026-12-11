@@ -448,5 +448,50 @@ def main():
     return R[cols]
 
 
+DICT = [
+    ("registry_id", "row id, ordered by footprint score (gym / strength set first)"),
+    ("canonical_name", "short display name (analyst label)"), ("developer", "App Store developer name, else Google Play developer name"),
+    ("segment", "canonical segment: the store label where only one store classifies the app; where the two harvesters disagree the label with the stronger evidence level wins (manual override > name / title / publisher rule > description rule > fallback), ties go to iOS"),
+    ("segment_rule", "how `segment` was decided"), ("segment_conflict", "1 when the two stores carry different segment labels"),
+    ("gym_variant_of_massmarket", "1 when the canonical segment is mass-market but a harvester marks a gym variant (Play subsegment gym_variant, iOS subsegment gym_variant_high_volume_publisher) or the other store puts the app in a gym segment"),
+    ("in_gym_strength_set", "1 for canonical tracker / AI planner / programs-coaching apps and gym variants of mass-market publishers (the set behind the top 50)"),
+    ("registry_basis", "why the row is in the registry (tier 1-2 gym segment and / or top-40 mass-market, per store)"),
+    ("availability", "both | ios_only | android_only (as far as the datasets and spot checks show)"),
+    ("availability_check", "evidence behind `availability`: matched (verified / probable), absence backed by a search or official-site check, id guess only (inconclusive), or not checked"),
+    ("match_confidence", "verified | probable (see match_evidence); blank for single-store rows"), ("match_decision", "auto (rule in xs_01_match.py) or manual (xs_match_decisions.csv)"),
+    ("match_evidence", "signals behind the match"), ("match_note", "manual note or spot-check finding"),
+    ("vs_harvester_match_file", "comparison with android/gp_android_vs_ios_match.csv"),
+    ("ios_app_id .. ios_data_source", "App Store fields from ios_apps_master.csv (or the iTunes lookup spot check): US rating count and average, rating counts for GB / AU / CA / DE and their sum, US and best Health & Fitness chart ranks with storefront (feeds stop at rank 100), US keyword counts out of 67 (top 10, generic top 10 out of 59, top 50), GB / AU top-10 counts, best keyword, release date, last update, upfront price, IAP flag from the US listing page (ios_listing teardown; blank when not parsed)"),
+    ("gp_app_id .. gp_data_source", "Google Play fields from gp_apps_master.csv (or the listing spot check): lifetime worldwide installs and ratings, US score, US and best Health & Fitness chart ranks with storefront (free lists 200, grossing 57-200), US keyword counts out of 67 (top 10, generic top 10; `gp_keywords_returned_us` = returned at all, at most 30 results per query), GB / AU / CA / DE top-10 counts, release and update dates, free / price / IAP / ads flags"),
+    ("price_model", "label derived from the iOS upfront price, the iOS IAP flag and the Play free / IAP / ads flags"), ("price_model_basis", "which of those inputs were available"),
+    ("pm_*", "US row of pricing/pricing_matrix.csv where the app is in it: monthly, annual, lifetime price text, trial and free-tier notes"),
+    ("first_release_date / first_release_year / released_since_2025", "earliest release date across the two stores"),
+    ("ios_months_live / gp_months_live", "months between the store release date and 2026-12-11"),
+    ("ios_us_ratings_per_month / gp_ratings_per_month", "rating count divided by months live (floor of one month); iOS = US ratings, Play = worldwide ratings"),
+    ("last_update_any_store / days_since_update_any_store", "most recent update date on either store"),
+    ("ios_share_of_us_ratings_gym_pct / gp_share_of_installs_gym_pct", "app's share of the gym / strength set's total iOS US ratings / Google Play installs"),
+    ("footprint_score_gym / footprint_rank_gym", "mean of the two shares (a missing store counts 0) and the resulting rank; the ranking rule of the top 50"),
+    ("ios_rank_us_ratings_gym / gp_rank_installs_gym / gp_rank_ratings_gym", "within-store ranks inside the gym / strength set"),
+    ("ios_scale_pct_gym / gp_scale_pct_gym", "within-store percentile (100 = largest) inside the gym / strength set"),
+    ("*_mm*", "the same shares, score and rank inside the mass-market set"),
+    ("gp_ratings_per_ios_rating_5_storefronts", "Play worldwide ratings divided by iOS ratings summed over US, GB, AU, CA, DE (dual-store gym / strength apps with >= 100 ratings on each side)"),
+    ("gp_ratings_per_ios_us_rating", "Play worldwide ratings divided by iOS US ratings (same apps)"),
+    ("skew_vs_median_ratio", "the 5-storefront ratio divided by the median ratio of those apps"), ("platform_skew", "far stronger on Google Play (>= 4x the median), far stronger on iOS (<= 1/4), else balanced"),
+    ("skew_caveat", "set when the Play developer is based outside the five iOS storefronts, so home-market iOS ratings are missing"),
+    ("data_as_of", "2026-12-11"),
+]
+
+
+def write_dictionary():
+    import csv
+    with open(os.path.join(OUT, "cross_store_data_dictionary.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["file", "column", "description"])
+        for col, desc in DICT:
+            w.writerow(["cross_store_registry.csv", col, desc])
+    print("wrote cross_store/cross_store_data_dictionary.csv:", len(DICT), "rows")
+
+
 if __name__ == "__main__":
     main()
+    write_dictionary()

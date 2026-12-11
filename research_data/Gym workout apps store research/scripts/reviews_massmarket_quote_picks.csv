@@ -317,3 +317,94 @@ six_pack|8a498036|segment|Essay-like generic five-star text|text|In today’s wo
 six_pack|d5a7d202|segment|Five-star text describing features of another kind of app|text|It helps me track my daily activities, count my steps, monitor my exercise and remind me to drink water.
 six_pack|ca67d462|segment|Audience includes children and teenagers|text|It also works for younger people like 10 and 11 and nine
 six_pack|8037a077|responsiveness|Templated reply to ad complaints|reply|We depend on ad revenue to help maintain and improve the app.
+planet_fitness|42e21e64|praise|QR codes on machines open how-to videos|text|their workout equipment has little qr codes on them that lead you straight to a video that explains exactly how to use it properly
+planet_fitness|314eec60|praise|QR codes on machines open how-to videos|text|The tutorials are awesome for learning the machines
+planet_fitness|bd0f5fac|praise|Beginners treat the app as a free trainer|text|it’s great for a beginner like me that doesn’t really know where to start, it’s basically a free physical trainer
+planet_fitness|3c1aa751|praise|Praise for the club rather than the app|text|love the atmosphere and the respect and cleaness.
+planet_fitness|c46f6351|complaint|v10 redesign put workouts ahead of the check-in card|text|Instead of prioritizing the membership card—the app’s most essential function for members entering the gym—the developers have placed workouts and workout tracking front and center.
+planet_fitness|d88c462e|complaint|v10 redesign put workouts ahead of the check-in card|text|I use the app to simply check in and that’s it
+planet_fitness|6afb9c67|complaint|Login failures block entry to the gym|text|The app doesn't even let you sign in.
+planet_fitness|b253ab43|complaint|Crowd meter judged inaccurate|text|The crowd meter is not at all reflective of actual fullness of the facility.
+planet_fitness|4c80df52|complaint|Membership billing: late fees, annual fee, no manual payment|text|Planet Fitness app has no way to pay your bill manually
+planet_fitness|66cd23d5|complaint|Membership billing: late fees, annual fee, no manual payment|text|I was not notified of the late fee
+planet_fitness|76c65105|complaint|Membership billing: late fees, annual fee, no manual payment|text|No warning of annual fee until its already taken
+planet_fitness|eab4117b|complaint|Hard to pause or cancel a membership|text|Very difficult to dispute unauthorized charges, pause payments, or cancel your membership.
+planet_fitness|07896b81|complaint|New members feel lost on the gym floor|text|How do l know what to do? I am new to this world.
+planet_fitness|a6e185e7|incident|Sept-Oct 2026 (v10): check-in and activity history lost|text|Your upgrade deleted my check-ins & activities from 09/21/25 to 08/09/26.
+planet_fitness|e9162d36|incident|June 2026: login outage|text|I'm getting a 500 error.
+planet_fitness|9d4225a9|request|Watch app for check-in|text|Switching to a weekly rolling QR code for check-in is NOT a welcome change, especially since you inexplicably don't have a watch app.
+planet_fitness|20305fa6|request|Exercise library filtered by machine, muscle and club equipment|text|The exercise library is just a giant list of 600+ different things with no way to filter between machines and exercises or by muscles/groups.
+planet_fitness|20305fa6|request|Exercise library filtered by machine, muscle and club equipment|text|it doesn't tell you what machines are actually available at your location
+planet_fitness|302090eb|request|Dark mode and biometric sign-in|text|we need dark mode in the app and we need fingerprint sign in
+planet_fitness|314eec60|request|Track more gym activities|text|the activity tracking needs to include more gym activity
+planet_fitness|6afb9c67|responsiveness|Boilerplate reply pointing to the support form|reply|We're sad to hear that you're having trouble with the PF App.
+thirty_day_fitness_leap|e232657f|praise|Plan and rest days laid out, no thinking|text|the rest days plotted and workout guides so you won't have to think about when to take a rest or how to do the workouts correctly
+thirty_day_fitness_leap|235ac747|praise|Home workouts for parents|text|The best thing is that I don’t have to go to the gym. I can do everything at home. It makes everything so much easier especially with two kids.
+thirty_day_fitness_leap|269e3d96|praise|Very short daily sessions|text|it's really short everyday
+thirty_day_fitness_leap|dacbcb4d|praise|Free tier is enough for many|text|I use the free part of the app, and It is all I need.
+thirty_day_fitness_leap|1179c43c|complaint|Android ads freeze the app or cannot be closed|text|It freezes on an ad every single time, and there’s no way to even start the exercises.
+thirty_day_fitness_leap|95789b27|complaint|Android ads freeze the app or cannot be closed|text|The ads will automatically download games onto your phone without your confirmation
+thirty_day_fitness_leap|9384777e|complaint|Plan stops at day 4 unless the user pays (iOS)|text|on my FOURTH day I could not do the workout because they wanted me to pay for their package
+thirty_day_fitness_leap|e28ca7fb|complaint|Former free users priced out|text|I couldn’t afford a trainer, expensive app, on demand or gym membership and this app held me down.
+thirty_day_fitness_leap|61481599|complaint|More ads in the free version (iOS, Oct 2026)|text|They’ve doubled the ads before a workout
+thirty_day_fitness_leap|c3dfe861|complaint|Trial charged as a full year|text|I signed up for a 7 DAY FREE TRAIL just now and it charged my account for the whole year!!!
+thirty_day_fitness_leap|194f37af|request|One-time purchase instead of subscription|text|it was a $60 yearly subscription instead of just a one-time purchase
+thirty_day_fitness_leap|09cdd4d8|request|Progress that survives a phone change|text|There should be some kinda system that saves ur progress
+thirty_day_fitness_leap|e32545c7|responsiveness|Templated reply to ad complaints|reply|You can try pressing the hardware back button on your phone to close
+fitness_coach_luni|c86b2766|praise|Five-minute workouts for mothers|text|Great for moms , short 5 minute workouts
+fitness_coach_luni|5ea3e2b7|praise|Follow the plan or pick something else|text|I really like that you can go with their plan for you or you can randomly decide to do something else.
+fitness_coach_luni|0aa5a8d2|praise|Paying works as a commitment device|text|if I’m paying for it, I’ll probably have to do it more often
+fitness_coach_luni|c6d16f09|complaint|Unrealistic weight-loss promise in onboarding|text|it’s promising me that I will be that 70 lbs lighter in 4 weeks
+fitness_coach_luni|4e020f02|complaint|Advertised as free; price appears after the quiz|text|it should tell you before you get your custom workout plan because you just wasted your time filling all that out
+fitness_coach_luni|bd343399|complaint|Advertised as free; price appears after the quiz|text|on day 2 of my workout, I get asked for a subscription
+fitness_coach_luni|7b74b77c|complaint|No form cues during exercises|text|It’s just silence during the reps or seconds.
+fitness_coach_luni|a5c2eb96|request|Substitute a move inside a circuit|text|there is no way to get a certain move within the circuit substituted
+fitness_coach_luni|ebbccbfb|segment|Users arrive from social-media ads|text|i see this on my ig page every day so I finally decided to try it out
+fitness_coach_luni|9bda85a1|segment|Audience includes children and teenagers|text|I’m a kid working out and it’s just not worth the extra money that I don’t have.
+fitness_coach_leap|f9162301|praise|Voice coach and simple animations for gym newcomers|text|just pop the voice coach into my ear, look at the animation for dummies (cause I've no clue what's a bicep curl lol)
+fitness_coach_leap|28de5fa0|praise|Tells the user what to do and how|text|it's actually telling me what to do and how to do ot
+fitness_coach_leap|32dec965|praise|Actually free with few ads|text|It was very important to me that this app was ACTUALLY free!
+fitness_coach_leap|6cb4a062|praise|Short workouts for busy days|text|This app provides a great short workout for busy days
+fitness_coach_leap|f885cf2b|complaint|Long video ads at every launch|text|as soon as I open it I'm hit with 2 long video ads every time
+fitness_coach_leap|2a005d7c|complaint|No way to declare an injury|text|there's also no option to add a personal injury/handicap
+fitness_coach_leap|069f2b56|complaint|Most workouts are premium only|text|premium is very expensive and most workouts are premium subscription only
+fitness_coach_leap|cfb77160|segment|Reviewer describes repeated prompts to rate five stars|text|you're constantly nagging me to rewie you 5
+fitness_coach_leap|710eb79d|segment|Five-star reviewers urge others to rate five stars|text|make sure you to you give it five stars cause it works
+fitness_coach_leap|5b1d8f9b|segment|Audience includes children and teenagers|text|I am 11 years old
+workout_for_women_leap|a0a0a86b|praise|Guidance for people who do not know what to do|text|If you are struggling to keep going after 2min of workout on your own or have no ideas of what to do, this app is good.
+workout_for_women_leap|9a8a1fda|praise|Short, easy-to-follow workouts for beginners|text|The workouts are short and super easy to follow (perfect if you don’t have much time).
+workout_for_women_leap|62241d50|praise|Free tier valued|text|I really hope this app stays free and never becomes paid.
+workout_for_women_leap|5744c15c|complaint|Rewarded ads whose close button does not work|text|the close button saying the "reward is granted" appears but it doesn't work!
+workout_for_women_leap|b955a071|complaint|Free plan cut to three days|text|now I need to pay after day 3
+workout_for_women_leap|cefbc225|complaint|Subscription disclosed only after the quiz|text|doesn't tell that you that you have to get a subscription until after spending over 5 mins creating a personalized plan
+workout_for_women_leap|72c7fae8|complaint|Forced AI coach onboarding|text|Would think interacting with an ai would be optional on a fitness app
+workout_for_women_leap|ae49afb3|request|Group favourite workouts into a scheduled plan|text|group our favourite workouts into a personalised plan and schedule them for specific days
+workout_for_women_leap|de6b7937|segment|Same onboarding quiz seen in several apps|text|it verbatim had the same survey, identical look and structure, as an app I uninstalled for the same reason
+workout_for_women_leap|86d2ee55|segment|Audience includes children and teenagers|text|I'm still a teen with no earning so can't pay
+justfit|5e5bd747|praise|Pace suits beginners|text|It is the perfect pace for beginner.
+justfit|b19a23af|praise|Lying-down and in-bed workouts for limited mobility|text|55, disabled, overweight &had to do it in bed laying down. Totally doable!
+justfit|f87c14c2|praise|Lying-down and in-bed workouts for limited mobility|text|Love the idea of exercises I can do lying down.
+justfit|54b94ccc|praise|Builds confidence at home before joining a gym|text|It gave me the confidence to exercise at home before I was ready to join a gym.
+justfit|c1fcee0d|praise|A full workout planned for each day|text|I like that there’s a full workout planned for each day.
+justfit|10a67e40|praise|Demonstrator video with changing angles|text|I love how there’s a demonstrator that also does the exercises and it also changes the angles which is super helpful
+justfit|5dc83842|praise|Plans stay challenging yet doable|text|The exercises sets are different and stay consistently challenging yet doable.
+justfit|b49ee712|complaint|Advertised as free; plan stops at day 4|text|The ad I saw for it said it was completely free.
+justfit|b49ee712|complaint|Advertised as free; plan stops at day 4|text|once I hit day 4, it wouldn't let me enter the workout
+justfit|1e470f4f|complaint|Advertised as free; plan stops at day 4|text|Shouldn't be allowed to be listed as top free app because it isn't.
+justfit|8022ec91|complaint|Price only after the quiz; product differs from the ad|text|The price is not given until you have gone through all of the questions.
+justfit|8022ec91|complaint|Price only after the quiz; product differs from the ad|text|The exercises are not at all like the ones in the ad.
+justfit|ba6ca487|complaint|Price only after the quiz; product differs from the ad|text|it hooked me with an ad saying the workouts were like games
+justfit|a8ebfe34|complaint|Quiz forces a slimming goal and promises fast weight loss|text|there was no way to get past the one question in the opening quiz without saying you want to slim some part of your body
+justfit|0fd84983|complaint|Quiz forces a slimming goal and promises fast weight loss|text|it told me that I could get down to my goal of 200 pounds in two weeks!
+justfit|f0191cf6|complaint|No in-app cancellation; charges continue|text|There is no clear way to cancel inside the app—you can only pause or delete your account, which doesn't stop them from billing you.
+justfit|8cb90abd|complaint|No in-app cancellation; charges continue|text|they claim there is no account but they keep charging me
+justfit|6b16b41d|complaint|No in-app cancellation; charges continue|text|it will give you 20 different offers to convince you to stay
+justfit|5ec2d39d|complaint|Trial charged immediately (reviewer account)|text|I was lied to about a 7-day free trial. I subscribed due to that reason, but was immediately charged.
+justfit|6d54b09e|complaint|AI-generated trainer video with visible defects|text|Today the “trainer” was missing an arm and then also levitating later.
+justfit|14b31a62|incident|2026: workout catalogue shrank for existing subscribers|text|everytime I open the app there are less and less options until finally I opened the app one last time to see theyre down to like 5 workouts
+justfit|b943e388|request|Swap exercises; several injuries; equipment settings|text|no options to swap exercises that are problematic rather than skipping
+justfit|7ddf859f|request|Swap exercises; several injuries; equipment settings|text|it only allows u to select 1 even if you have multiple
+justfit|f87c14c2|request|Show the next exercise during the rest|text|Why not show how to do the exercise during the break between each exercise?
+justfit|7f7940f1|segment|Five-star reviews written after the first session|text|So far good for my first time exercising
+justfit|1c7d00f3|responsiveness|Reviewer reports repeated developer messages after a low rating|text|If you leave a review that has less than 5 stars, you will receive numerous notifications from the developer per day
+justfit|8f2b9e85|responsiveness|Refund requests redirected to Google Play|reply|For refund requests, please follow Google Play’s official process

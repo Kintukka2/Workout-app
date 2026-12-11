@@ -9,6 +9,7 @@ Numbers are read from the CSVs at run time, so the dossier cannot drift from the
 import csv
 import json
 import os
+import re
 from collections import defaultdict, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +20,21 @@ def rd(name):
     with open(os.path.join(OUT_DIR, name), newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
+
+FILES = [
+    ("reviews_programs_brand.jsonl.gz", "the corpus, one JSON object per review: rid (row id used by the quote file), store, country, app, app_id, rating, date (UTC), version, title, text, thumbs_up (App Store: net helpful votes; Play: thumbs up), vote_count (App Store), developer_reply and reply_date (Play only), sample (recent / helpful / recent+helpful). No reviewer names; greeting names, e-mail addresses and handles inside text are masked as [name] / [email] / [handle]."),
+    ("harvest_log_programs_brand.csv", "one row per feed requested: pages, reviews returned, whether the feed was exhausted, fetch times."),
+    ("review_stats_programs_brand.csv", "one row per app x store x storefront: reviews collected, recent-sample span, star distribution, mean rating of the recent and helpful samples, averages over the last 90 days and 12 months with a flag saying whether the feed reaches back that far, store-reported all-time rating, reviews per month, Google Play reply share / reply share for 1-2 star reviews / median reply delay, short five-star share, largest five-star burst, complaints about forced ratings, incentive mentions."),
+    ("monthly_ratings_programs_brand.csv", "reviews, mean rating and 1-2 star share per calendar month (recent sample)."),
+    ("version_ratings_programs_brand.csv", "rating by app version (versions with at least 8 reviews); backlash_flag = at least 12 reviews and a mean 0.6 or more below the app's recent mean."),
+    ("review_bursts_programs_brand.csv", "days with at least 8 reviews, at least 6 times the average day and at least 85% five-star."),
+    ("theme_matrix_programs_brand.csv", "theme share overall, within 1-2 star and within 4-5 star reviews, per app x store, per app pooled, per store and overall; basis = recent_sample or all_collected."),
+    ("competitor_mentions_programs_brand.csv", "reviews naming another app, service, creator or tool, with direction (from_competitor = reviewer came from it or prefers the reviewed app; to_competitor = reviewer leaves for it or prefers it; unclear) and a coarse competitor_type."),
+    ("ios_vs_android_programs_brand.csv", "US App Store vs Google Play per app: last-12- and last-24-month means, 1-2 star shares, median review length, short five-star share, Android-parity complaints."),
+    ("targeted_cuts_programs_brand.csv", "share of an app's 1-2 star (or 4-5 star) reviews matching a specific keyword pattern."),
+    ("quotes_programs_brand.csv", "verbatim quotes selected while reading, each checked as an exact substring of the corpus: app, store, country, date, stars, kind, topic, quote, corpus_rid."),
+    ("app_dossiers_programs_brand.md", "this file."),
+]
 
 INSIGHTS = {
     "Ladder": {
@@ -41,7 +57,7 @@ INSIGHTS = {
             "None detected: in the 37-day US window there are 20 one- or two-star reviews out of 500 and no day with more than three",
             "No price-change, content-removal or redesign backlash is visible; older history is covered only by the 200 most-helpful reviews (2021-2025)",
         ],
-        "trend": "US feed: the 500 newest written reviews cover only 4 Nov - 10 Dec 2026 (about 420 a month), 92 % five-star. AU and GB feeds (200 each) reach back to March / June 2026 at 4.84.",
+        "trend": "US feed: the 500 newest written reviews cover only 4 Nov - 10 Dec 2026 (about 410 a month), 92 % five-star. AU and GB feeds (200 each) reach back to March / June 2026 at 4.84.",
         "responsiveness": "The App Store feed carries no developer replies. Reviewers describe e-mail support as slow or unhelpful; no Google Play listing exists.",
     },
     "Nike Training Club": {
@@ -112,7 +128,7 @@ INSIGHTS = {
             "Early Oct 2025: new app version plus price increase (App Store v15.115.1: 81 % 1-2 star)",
             "30 Jun - 2 Jul 2026: crash-on-launch update (v15.127.0: 21 reviews in three days, 71 % 1-2 star)",
             "Google Play v3.56.0 (Aug 2025, 82 % 1-2 star) and v3.67.0 (Apr 2026): Wear OS heart-rate link broken",
-            "Jan 2024: cheaper app tier limited to three equipment classes a month (most-helpful Play review)",
+            "Around Jan 2024: cheaper app tier limited to three equipment classes a month (Play review of 1 Jan 2024 with 122 helpful votes)",
         ],
         "trend": "Written reviews average 3.04 (iOS) and 2.90 (Play) over the last 12 months; the last 90 days are lower still (2.80 / 2.78).",
         "responsiveness": "Google Play replies on 6 % of recent reviews (10 % of 1-2 star), median 11.8 days; replies name the fixed version.",
@@ -366,7 +382,7 @@ INSIGHTS = {
         "praised": ["The coach's personality and encouragement", "Recipes and meal plans without calorie counting", "Home workouts with a mat and dumbbells", "Monthly cycles that progress", "Mental-health and weight-loss results"],
         "complaints": ["Paywall with no trial or refund", "Monthly workouts become repetitive", "Overlap with the free YouTube channel; no offline downloads", "Support bot; lock-outs", "Nothing for very unfit seniors; meal planner rigid"],
         "requests": ["Copy days / weeks in the planner", "Next-exercise preview", "Printable recipes", "Combine programs", "Dietary exclusions"],
-        "incidents": ["10 Dec 2021 Android launch day: 36 reviews, 32 five-star", "Play v1.29.0 (Apr 2023) and v1.47.0 (winter 2023-24) rated about 2.5-2.9"],
+        "incidents": ["10 Dec 2021, first days of the Android listing: 36 reviews in one day, 32 five-star", "Play v1.29.0 (Apr 2023) and v1.47.0 (winter 2023-24) rated about 2.5-2.9"],
         "trend": "Home market is the UK: GB App Store last 12 months 4.55 (150 reviews) vs all-time 4.82; Google Play 4.42 (93) vs 4.47. The US App Store feed holds only 14 reviews.",
         "responsiveness": "Google Play replies on 19 % of reviews (38 % of 1-2 star), median 2.4 days.",
     },
@@ -387,6 +403,10 @@ def main():
              "Reading notes (praised / complaints / requests / incidents) rest on a stratified sample of at most 60 reviews per app, truncated to 400 characters, "
              "plus short looks at flagged versions and burst days - they are not counts. Quotes are verbatim, checked against the corpus; no reviewer names are stored.\n")
     L.append("Theme tags are keyword-based (shared dictionary of the project README plus `seg_` tags); see `scripts/reviews_programs_brand_themes.py`.\n")
+    L.append("### Files in this folder\n")
+    for name, what in FILES:
+        L.append(f"- `{name}` - {what}")
+    L.append("")
     for app in apps:
         ins = INSIGHTS[app]
         c = cfg[app]
@@ -461,7 +481,7 @@ def main():
                 L.append(f"- [{kind}: {x['topic']}] \"{x['quote']}\" - {st}, {x['date']}, {who}")
     path = os.path.join(OUT_DIR, "app_dossiers_programs_brand.md")
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(L) + "\n")
+        f.write(re.sub(r"(\d) %", r"\1%", "\n".join(L)) + "\n")
     print(path, f"{os.path.getsize(path)/1000:.0f} kB", sum(len(x.split()) for x in L), "words")
 
 

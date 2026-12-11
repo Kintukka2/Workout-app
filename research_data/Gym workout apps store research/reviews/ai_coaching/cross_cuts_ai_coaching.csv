@@ -1,0 +1,565 @@
+cut,scope,store,metric,value,n
+low_star_mix,all,both,money_pct,64.9,6328
+low_star_mix,all,both,reliability_pct,31.4,6328
+low_star_mix,all,both,workout_quality_pct,6.3,6328
+low_star_mix,all,both,support_pct,15.1,6328
+low_star_mix,all,both,money_without_reliability_or_quality_pct,43.4,6328
+low_star_mix,all,both,none_of_these_pct,19.8,6328
+low_star_mix,all,app_store,money_pct,66.4,2856
+low_star_mix,all,app_store,reliability_pct,37.6,2856
+low_star_mix,all,app_store,workout_quality_pct,8.3,2856
+low_star_mix,all,app_store,support_pct,20.4,2856
+low_star_mix,all,app_store,money_without_reliability_or_quality_pct,39.3,2856
+low_star_mix,all,app_store,none_of_these_pct,16.7,2856
+low_star_mix,all,google_play,money_pct,63.7,3472
+low_star_mix,all,google_play,reliability_pct,26.4,3472
+low_star_mix,all,google_play,workout_quality_pct,4.6,3472
+low_star_mix,all,google_play,support_pct,10.7,3472
+low_star_mix,all,google_play,money_without_reliability_or_quality_pct,46.7,3472
+low_star_mix,all,google_play,none_of_these_pct,22.4,3472
+low_star_mix,ai_planner,both,money_pct,67.5,5069
+low_star_mix,ai_planner,both,reliability_pct,29.1,5069
+low_star_mix,ai_planner,both,workout_quality_pct,6.9,5069
+low_star_mix,ai_planner,both,support_pct,15.2,5069
+low_star_mix,ai_planner,both,money_without_reliability_or_quality_pct,46.5,5069
+low_star_mix,ai_planner,both,none_of_these_pct,18.8,5069
+low_star_mix,ai_planner,app_store,money_pct,68.3,2199
+low_star_mix,ai_planner,app_store,reliability_pct,37.0,2199
+low_star_mix,ai_planner,app_store,workout_quality_pct,9.3,2199
+low_star_mix,ai_planner,app_store,support_pct,21.2,2199
+low_star_mix,ai_planner,app_store,money_without_reliability_or_quality_pct,40.9,2199
+low_star_mix,ai_planner,app_store,none_of_these_pct,15.5,2199
+low_star_mix,ai_planner,google_play,money_pct,67.0,2870
+low_star_mix,ai_planner,google_play,reliability_pct,23.0,2870
+low_star_mix,ai_planner,google_play,workout_quality_pct,5.0,2870
+low_star_mix,ai_planner,google_play,support_pct,10.6,2870
+low_star_mix,ai_planner,google_play,money_without_reliability_or_quality_pct,50.8,2870
+low_star_mix,ai_planner,google_play,none_of_these_pct,21.4,2870
+low_star_mix,human_coaching,both,money_pct,51.7,410
+low_star_mix,human_coaching,both,reliability_pct,41.5,410
+low_star_mix,human_coaching,both,workout_quality_pct,6.1,410
+low_star_mix,human_coaching,both,support_pct,11.7,410
+low_star_mix,human_coaching,both,money_without_reliability_or_quality_pct,33.2,410
+low_star_mix,human_coaching,both,none_of_these_pct,19.8,410
+low_star_mix,human_coaching,app_store,money_pct,62.8,199
+low_star_mix,human_coaching,app_store,reliability_pct,38.7,199
+low_star_mix,human_coaching,app_store,workout_quality_pct,9.5,199
+low_star_mix,human_coaching,app_store,support_pct,16.6,199
+low_star_mix,human_coaching,app_store,money_without_reliability_or_quality_pct,38.7,199
+low_star_mix,human_coaching,app_store,none_of_these_pct,14.6,199
+low_star_mix,human_coaching,google_play,money_pct,41.2,211
+low_star_mix,human_coaching,google_play,reliability_pct,44.1,211
+low_star_mix,human_coaching,google_play,workout_quality_pct,2.8,211
+low_star_mix,human_coaching,google_play,support_pct,7.1,211
+low_star_mix,human_coaching,google_play,money_without_reliability_or_quality_pct,28.0,211
+low_star_mix,human_coaching,google_play,none_of_these_pct,24.6,211
+low_star_mix,content_classes,both,money_pct,55.6,849
+low_star_mix,content_classes,both,reliability_pct,40.9,849
+low_star_mix,content_classes,both,workout_quality_pct,2.7,849
+low_star_mix,content_classes,both,support_pct,16.1,849
+low_star_mix,content_classes,both,money_without_reliability_or_quality_pct,29.8,849
+low_star_mix,content_classes,both,none_of_these_pct,25.8,849
+low_star_mix,content_classes,app_store,money_pct,58.7,458
+low_star_mix,content_classes,app_store,reliability_pct,40.0,458
+low_star_mix,content_classes,app_store,workout_quality_pct,3.3,458
+low_star_mix,content_classes,app_store,support_pct,18.3,458
+low_star_mix,content_classes,app_store,money_without_reliability_or_quality_pct,32.1,458
+low_star_mix,content_classes,app_store,none_of_these_pct,23.8,458
+low_star_mix,content_classes,google_play,money_pct,51.9,391
+low_star_mix,content_classes,google_play,reliability_pct,41.9,391
+low_star_mix,content_classes,google_play,workout_quality_pct,2.0,391
+low_star_mix,content_classes,google_play,support_pct,13.6,391
+low_star_mix,content_classes,google_play,money_without_reliability_or_quality_pct,27.1,391
+low_star_mix,content_classes,google_play,none_of_these_pct,28.1,391
+ai_by_year,ai_planner,both,2018_ai_mention_pct,1.9,206
+ai_by_year,ai_planner,both,2018_mean_rating_of_ai_mentions,4.5,4
+ai_by_year,ai_planner,both,2018_distrust_pct_of_ai_mentions,0.0,4
+ai_by_year,ai_planner,both,2019_ai_mention_pct,6.1,574
+ai_by_year,ai_planner,both,2019_mean_rating_of_ai_mentions,4,35
+ai_by_year,ai_planner,both,2019_distrust_pct_of_ai_mentions,11.4,35
+ai_by_year,ai_planner,both,2020_ai_mention_pct,6.7,509
+ai_by_year,ai_planner,both,2020_mean_rating_of_ai_mentions,3.79,34
+ai_by_year,ai_planner,both,2020_distrust_pct_of_ai_mentions,5.9,34
+ai_by_year,ai_planner,both,2021_ai_mention_pct,11.3,708
+ai_by_year,ai_planner,both,2021_mean_rating_of_ai_mentions,4.31,80
+ai_by_year,ai_planner,both,2021_distrust_pct_of_ai_mentions,7.5,80
+ai_by_year,ai_planner,both,2022_ai_mention_pct,5.2,699
+ai_by_year,ai_planner,both,2022_mean_rating_of_ai_mentions,3.69,36
+ai_by_year,ai_planner,both,2022_distrust_pct_of_ai_mentions,11.1,36
+ai_by_year,ai_planner,both,2023_ai_mention_pct,11.5,688
+ai_by_year,ai_planner,both,2023_mean_rating_of_ai_mentions,3.28,79
+ai_by_year,ai_planner,both,2023_distrust_pct_of_ai_mentions,22.8,79
+ai_by_year,ai_planner,both,2024_ai_mention_pct,11.7,1657
+ai_by_year,ai_planner,both,2024_mean_rating_of_ai_mentions,3.23,194
+ai_by_year,ai_planner,both,2024_distrust_pct_of_ai_mentions,19.1,194
+ai_by_year,ai_planner,both,2025_ai_mention_pct,12.3,2209
+ai_by_year,ai_planner,both,2025_mean_rating_of_ai_mentions,3.36,271
+ai_by_year,ai_planner,both,2025_distrust_pct_of_ai_mentions,15.1,271
+ai_by_year,ai_planner,both,2026_ai_mention_pct,8.5,3639
+ai_by_year,ai_planner,both,2026_mean_rating_of_ai_mentions,2.85,309
+ai_by_year,ai_planner,both,2026_distrust_pct_of_ai_mentions,21.7,309
+ai_vs_rest,ai_planner,both,mean_rating_ai_mentions,3.37,1123
+ai_vs_rest,ai_planner,both,mean_rating_other_15plus_words,3.39,10081
+ai_vs_rest,ai_planner,both,low_star_pct_ai_mentions,34.8,1123
+ai_by_app,Fitbod,both,ai_mentions,153,2133
+ai_by_app,Fitbod,both,ai_mention_pct,7.2,2133
+ai_by_app,Fitbod,both,mean_rating_ai_mentions,3.19,153
+ai_by_app,Fitbod,both,ai_praised,36,153
+ai_by_app,Fitbod,both,ai_distrust,27,153
+ai_by_app,FitnessAI,both,ai_mentions,159,1028
+ai_by_app,FitnessAI,both,ai_mention_pct,15.5,1028
+ai_by_app,FitnessAI,both,mean_rating_ai_mentions,3.56,159
+ai_by_app,FitnessAI,both,ai_praised,39,159
+ai_by_app,FitnessAI,both,ai_distrust,23,159
+ai_by_app,SmartGym,both,ai_mentions,54,918
+ai_by_app,SmartGym,both,ai_mention_pct,5.9,918
+ai_by_app,SmartGym,both,mean_rating_ai_mentions,3.78,54
+ai_by_app,SmartGym,both,ai_praised,16,54
+ai_by_app,SmartGym,both,ai_distrust,8,54
+ai_by_app,Zing AI,both,ai_mentions,278,2017
+ai_by_app,Zing AI,both,ai_mention_pct,13.8,2017
+ai_by_app,Zing AI,both,mean_rating_ai_mentions,3.47,278
+ai_by_app,Zing AI,both,ai_praised,92,278
+ai_by_app,Zing AI,both,ai_distrust,47,278
+ai_by_app,Freeletics,both,ai_mentions,92,2085
+ai_by_app,Freeletics,both,ai_mention_pct,4.4,2085
+ai_by_app,Freeletics,both,mean_rating_ai_mentions,2.86,92
+ai_by_app,Freeletics,both,ai_praised,17,92
+ai_by_app,Freeletics,both,ai_distrust,23,92
+ai_by_app,GymStreak,both,ai_mentions,27,1095
+ai_by_app,GymStreak,both,ai_mention_pct,2.5,1095
+ai_by_app,GymStreak,both,mean_rating_ai_mentions,1.81,27
+ai_by_app,GymStreak,both,ai_praised,2,27
+ai_by_app,GymStreak,both,ai_distrust,5,27
+ai_by_app,Gravl,both,ai_mentions,83,1015
+ai_by_app,Gravl,both,ai_mention_pct,8.2,1015
+ai_by_app,Gravl,both,mean_rating_ai_mentions,3.47,83
+ai_by_app,Gravl,both,ai_praised,30,83
+ai_by_app,Gravl,both,ai_distrust,15,83
+ai_by_app,Planfit,both,ai_mentions,23,536
+ai_by_app,Planfit,both,ai_mention_pct,4.3,536
+ai_by_app,Planfit,both,mean_rating_ai_mentions,3.87,23
+ai_by_app,Planfit,both,ai_praised,9,23
+ai_by_app,Planfit,both,ai_distrust,3,23
+ai_by_app,BodBot,both,ai_mentions,43,1557
+ai_by_app,BodBot,both,ai_mention_pct,2.8,1557
+ai_by_app,BodBot,both,mean_rating_ai_mentions,3.56,43
+ai_by_app,BodBot,both,ai_praised,16,43
+ai_by_app,BodBot,both,ai_distrust,4,43
+ai_by_app,MyFitCoach,both,ai_mentions,25,857
+ai_by_app,MyFitCoach,both,ai_mention_pct,2.9,857
+ai_by_app,MyFitCoach,both,mean_rating_ai_mentions,2.28,25
+ai_by_app,MyFitCoach,both,ai_praised,5,25
+ai_by_app,MyFitCoach,both,ai_distrust,3,25
+ai_by_app,Dr. Muscle,both,ai_mentions,31,280
+ai_by_app,Dr. Muscle,both,ai_mention_pct,11.1,280
+ai_by_app,Dr. Muscle,both,mean_rating_ai_mentions,3.94,31
+ai_by_app,Dr. Muscle,both,ai_praised,9,31
+ai_by_app,Dr. Muscle,both,ai_distrust,3,31
+ai_by_app,JuggernautAI,both,ai_mentions,92,776
+ai_by_app,JuggernautAI,both,ai_mention_pct,11.9,776
+ai_by_app,JuggernautAI,both,mean_rating_ai_mentions,4.14,92
+ai_by_app,JuggernautAI,both,ai_praised,34,92
+ai_by_app,JuggernautAI,both,ai_distrust,10,92
+ai_by_app,Arise,both,ai_mentions,28,1688
+ai_by_app,Arise,both,ai_mention_pct,1.7,1688
+ai_by_app,Arise,both,mean_rating_ai_mentions,1.71,28
+ai_by_app,Arise,both,ai_praised,2,28
+ai_by_app,Arise,both,ai_distrust,8,28
+ai_by_app,Muscle Monster,both,ai_mentions,31,1788
+ai_by_app,Muscle Monster,both,ai_mention_pct,1.7,1788
+ai_by_app,Muscle Monster,both,mean_rating_ai_mentions,3.19,31
+ai_by_app,Muscle Monster,both,ai_praised,10,31
+ai_by_app,Muscle Monster,both,ai_distrust,5,31
+ai_by_app,Pro Gym Workout,both,ai_mentions,4,1212
+ai_by_app,Pro Gym Workout,both,ai_mention_pct,0.3,1212
+ai_by_app,Pro Gym Workout,both,mean_rating_ai_mentions,2.75,4
+ai_by_app,Pro Gym Workout,both,ai_praised,0,4
+ai_by_app,Pro Gym Workout,both,ai_distrust,1,4
+ai_by_app,Caliber,both,ai_mentions,7,1503
+ai_by_app,Caliber,both,ai_mention_pct,0.5,1503
+ai_by_app,Caliber,both,mean_rating_ai_mentions,3.14,7
+ai_by_app,Caliber,both,ai_praised,2,7
+ai_by_app,Caliber,both,ai_distrust,1,7
+ai_by_app,Future,both,ai_mentions,8,676
+ai_by_app,Future,both,ai_mention_pct,1.2,676
+ai_by_app,Future,both,mean_rating_ai_mentions,3.75,8
+ai_by_app,Future,both,ai_praised,1,8
+ai_by_app,Future,both,ai_distrust,1,8
+ai_by_app,Trainwell,both,ai_mentions,3,294
+ai_by_app,Trainwell,both,ai_mention_pct,1.0,294
+ai_by_app,Trainwell,both,mean_rating_ai_mentions,3,3
+ai_by_app,Trainwell,both,ai_praised,0,3
+ai_by_app,Trainwell,both,ai_distrust,0,3
+ai_by_app,Aaptiv,both,ai_mentions,15,2116
+ai_by_app,Aaptiv,both,ai_mention_pct,0.7,2116
+ai_by_app,Aaptiv,both,mean_rating_ai_mentions,2.53,15
+ai_by_app,Aaptiv,both,ai_praised,2,15
+ai_by_app,Aaptiv,both,ai_distrust,5,15
+watch_by_app,Fitbod,app_store,watch_mentions,67,1090
+watch_by_app,Fitbod,app_store,watch_mention_pct,6.1,1090
+watch_by_app,Fitbod,app_store,with_problem_phrase,46,67
+watch_by_app,Fitbod,app_store,with_praise_phrase,17,67
+watch_by_app,Fitbod,app_store,mean_rating_watch_mentions,3.48,67
+watch_by_app,Fitbod,google_play,watch_mentions,16,1043
+watch_by_app,Fitbod,google_play,watch_mention_pct,1.5,1043
+watch_by_app,Fitbod,google_play,with_problem_phrase,8,16
+watch_by_app,Fitbod,google_play,with_praise_phrase,1,16
+watch_by_app,Fitbod,google_play,mean_rating_watch_mentions,3,16
+watch_by_app,FitnessAI,app_store,watch_mentions,51,932
+watch_by_app,FitnessAI,app_store,watch_mention_pct,5.5,932
+watch_by_app,FitnessAI,app_store,with_problem_phrase,37,51
+watch_by_app,FitnessAI,app_store,with_praise_phrase,12,51
+watch_by_app,FitnessAI,app_store,mean_rating_watch_mentions,3.16,51
+watch_by_app,FitnessAI,google_play,watch_mentions,0,96
+watch_by_app,FitnessAI,google_play,watch_mention_pct,0.0,96
+watch_by_app,FitnessAI,google_play,with_problem_phrase,0,0
+watch_by_app,FitnessAI,google_play,with_praise_phrase,0,0
+watch_by_app,SmartGym,app_store,watch_mentions,218,918
+watch_by_app,SmartGym,app_store,watch_mention_pct,23.7,918
+watch_by_app,SmartGym,app_store,with_problem_phrase,83,218
+watch_by_app,SmartGym,app_store,with_praise_phrase,70,218
+watch_by_app,SmartGym,app_store,mean_rating_watch_mentions,4.17,218
+watch_by_app,Zing AI,app_store,watch_mentions,42,1035
+watch_by_app,Zing AI,app_store,watch_mention_pct,4.1,1035
+watch_by_app,Zing AI,app_store,with_problem_phrase,25,42
+watch_by_app,Zing AI,app_store,with_praise_phrase,4,42
+watch_by_app,Zing AI,app_store,mean_rating_watch_mentions,3.57,42
+watch_by_app,Zing AI,google_play,watch_mentions,6,982
+watch_by_app,Zing AI,google_play,watch_mention_pct,0.6,982
+watch_by_app,Zing AI,google_play,with_problem_phrase,2,6
+watch_by_app,Zing AI,google_play,with_praise_phrase,0,6
+watch_by_app,Zing AI,google_play,mean_rating_watch_mentions,2.83,6
+watch_by_app,Freeletics,app_store,watch_mentions,61,961
+watch_by_app,Freeletics,app_store,watch_mention_pct,6.3,961
+watch_by_app,Freeletics,app_store,with_problem_phrase,42,61
+watch_by_app,Freeletics,app_store,with_praise_phrase,15,61
+watch_by_app,Freeletics,app_store,mean_rating_watch_mentions,3.23,61
+watch_by_app,Freeletics,google_play,watch_mentions,3,1124
+watch_by_app,Freeletics,google_play,watch_mention_pct,0.3,1124
+watch_by_app,Freeletics,google_play,with_problem_phrase,0,3
+watch_by_app,Freeletics,google_play,with_praise_phrase,0,3
+watch_by_app,Freeletics,google_play,mean_rating_watch_mentions,2.67,3
+watch_by_app,GymStreak,app_store,watch_mentions,2,584
+watch_by_app,GymStreak,app_store,watch_mention_pct,0.3,584
+watch_by_app,GymStreak,app_store,with_problem_phrase,1,2
+watch_by_app,GymStreak,app_store,with_praise_phrase,1,2
+watch_by_app,GymStreak,app_store,mean_rating_watch_mentions,4.5,2
+watch_by_app,GymStreak,google_play,watch_mentions,1,511
+watch_by_app,GymStreak,google_play,watch_mention_pct,0.2,511
+watch_by_app,GymStreak,google_play,with_problem_phrase,1,1
+watch_by_app,GymStreak,google_play,with_praise_phrase,0,1
+watch_by_app,GymStreak,google_play,mean_rating_watch_mentions,1,1
+watch_by_app,Gravl,app_store,watch_mentions,10,219
+watch_by_app,Gravl,app_store,watch_mention_pct,4.6,219
+watch_by_app,Gravl,app_store,with_problem_phrase,6,10
+watch_by_app,Gravl,app_store,with_praise_phrase,1,10
+watch_by_app,Gravl,app_store,mean_rating_watch_mentions,3.5,10
+watch_by_app,Gravl,google_play,watch_mentions,18,796
+watch_by_app,Gravl,google_play,watch_mention_pct,2.3,796
+watch_by_app,Gravl,google_play,with_problem_phrase,11,18
+watch_by_app,Gravl,google_play,with_praise_phrase,3,18
+watch_by_app,Gravl,google_play,mean_rating_watch_mentions,3.78,18
+watch_by_app,Planfit,app_store,watch_mentions,4,149
+watch_by_app,Planfit,app_store,watch_mention_pct,2.7,149
+watch_by_app,Planfit,app_store,with_problem_phrase,3,4
+watch_by_app,Planfit,app_store,with_praise_phrase,0,4
+watch_by_app,Planfit,app_store,mean_rating_watch_mentions,3.75,4
+watch_by_app,Planfit,google_play,watch_mentions,4,387
+watch_by_app,Planfit,google_play,watch_mention_pct,1.0,387
+watch_by_app,Planfit,google_play,with_problem_phrase,0,4
+watch_by_app,Planfit,google_play,with_praise_phrase,1,4
+watch_by_app,Planfit,google_play,mean_rating_watch_mentions,4,4
+watch_by_app,BodBot,app_store,watch_mentions,5,434
+watch_by_app,BodBot,app_store,watch_mention_pct,1.2,434
+watch_by_app,BodBot,app_store,with_problem_phrase,5,5
+watch_by_app,BodBot,app_store,with_praise_phrase,0,5
+watch_by_app,BodBot,app_store,mean_rating_watch_mentions,2,5
+watch_by_app,BodBot,google_play,watch_mentions,1,1123
+watch_by_app,BodBot,google_play,watch_mention_pct,0.1,1123
+watch_by_app,BodBot,google_play,with_problem_phrase,0,1
+watch_by_app,BodBot,google_play,with_praise_phrase,0,1
+watch_by_app,BodBot,google_play,mean_rating_watch_mentions,4,1
+watch_by_app,MyFitCoach,app_store,watch_mentions,6,222
+watch_by_app,MyFitCoach,app_store,watch_mention_pct,2.7,222
+watch_by_app,MyFitCoach,app_store,with_problem_phrase,2,6
+watch_by_app,MyFitCoach,app_store,with_praise_phrase,1,6
+watch_by_app,MyFitCoach,app_store,mean_rating_watch_mentions,4.17,6
+watch_by_app,MyFitCoach,google_play,watch_mentions,7,635
+watch_by_app,MyFitCoach,google_play,watch_mention_pct,1.1,635
+watch_by_app,MyFitCoach,google_play,with_problem_phrase,3,7
+watch_by_app,MyFitCoach,google_play,with_praise_phrase,1,7
+watch_by_app,MyFitCoach,google_play,mean_rating_watch_mentions,4.71,7
+watch_by_app,Dr. Muscle,app_store,watch_mentions,1,94
+watch_by_app,Dr. Muscle,app_store,watch_mention_pct,1.1,94
+watch_by_app,Dr. Muscle,app_store,with_problem_phrase,0,1
+watch_by_app,Dr. Muscle,app_store,with_praise_phrase,0,1
+watch_by_app,Dr. Muscle,app_store,mean_rating_watch_mentions,2,1
+watch_by_app,Dr. Muscle,google_play,watch_mentions,0,186
+watch_by_app,Dr. Muscle,google_play,watch_mention_pct,0.0,186
+watch_by_app,Dr. Muscle,google_play,with_problem_phrase,0,0
+watch_by_app,Dr. Muscle,google_play,with_praise_phrase,0,0
+watch_by_app,JuggernautAI,app_store,watch_mentions,2,288
+watch_by_app,JuggernautAI,app_store,watch_mention_pct,0.7,288
+watch_by_app,JuggernautAI,app_store,with_problem_phrase,1,2
+watch_by_app,JuggernautAI,app_store,with_praise_phrase,1,2
+watch_by_app,JuggernautAI,app_store,mean_rating_watch_mentions,4.5,2
+watch_by_app,JuggernautAI,google_play,watch_mentions,0,488
+watch_by_app,JuggernautAI,google_play,watch_mention_pct,0.0,488
+watch_by_app,JuggernautAI,google_play,with_problem_phrase,0,0
+watch_by_app,JuggernautAI,google_play,with_praise_phrase,0,0
+watch_by_app,Arise,app_store,watch_mentions,1,573
+watch_by_app,Arise,app_store,watch_mention_pct,0.2,573
+watch_by_app,Arise,app_store,with_problem_phrase,1,1
+watch_by_app,Arise,app_store,with_praise_phrase,0,1
+watch_by_app,Arise,app_store,mean_rating_watch_mentions,5,1
+watch_by_app,Arise,google_play,watch_mentions,0,1115
+watch_by_app,Arise,google_play,watch_mention_pct,0.0,1115
+watch_by_app,Arise,google_play,with_problem_phrase,0,0
+watch_by_app,Arise,google_play,with_praise_phrase,0,0
+watch_by_app,Muscle Monster,app_store,watch_mentions,2,671
+watch_by_app,Muscle Monster,app_store,watch_mention_pct,0.3,671
+watch_by_app,Muscle Monster,app_store,with_problem_phrase,1,2
+watch_by_app,Muscle Monster,app_store,with_praise_phrase,1,2
+watch_by_app,Muscle Monster,app_store,mean_rating_watch_mentions,4,2
+watch_by_app,Muscle Monster,google_play,watch_mentions,0,1117
+watch_by_app,Muscle Monster,google_play,watch_mention_pct,0.0,1117
+watch_by_app,Muscle Monster,google_play,with_problem_phrase,0,0
+watch_by_app,Muscle Monster,google_play,with_praise_phrase,0,0
+watch_by_app,Pro Gym Workout,app_store,watch_mentions,0,38
+watch_by_app,Pro Gym Workout,app_store,watch_mention_pct,0.0,38
+watch_by_app,Pro Gym Workout,app_store,with_problem_phrase,0,0
+watch_by_app,Pro Gym Workout,app_store,with_praise_phrase,0,0
+watch_by_app,Pro Gym Workout,google_play,watch_mentions,0,1174
+watch_by_app,Pro Gym Workout,google_play,watch_mention_pct,0.0,1174
+watch_by_app,Pro Gym Workout,google_play,with_problem_phrase,0,0
+watch_by_app,Pro Gym Workout,google_play,with_praise_phrase,0,0
+watch_by_app,Caliber,app_store,watch_mentions,17,546
+watch_by_app,Caliber,app_store,watch_mention_pct,3.1,546
+watch_by_app,Caliber,app_store,with_problem_phrase,9,17
+watch_by_app,Caliber,app_store,with_praise_phrase,3,17
+watch_by_app,Caliber,app_store,mean_rating_watch_mentions,3.94,17
+watch_by_app,Caliber,google_play,watch_mentions,4,957
+watch_by_app,Caliber,google_play,watch_mention_pct,0.4,957
+watch_by_app,Caliber,google_play,with_problem_phrase,2,4
+watch_by_app,Caliber,google_play,with_praise_phrase,0,4
+watch_by_app,Caliber,google_play,mean_rating_watch_mentions,4.5,4
+watch_by_app,Future,app_store,watch_mentions,58,560
+watch_by_app,Future,app_store,watch_mention_pct,10.4,560
+watch_by_app,Future,app_store,with_problem_phrase,21,58
+watch_by_app,Future,app_store,with_praise_phrase,11,58
+watch_by_app,Future,app_store,mean_rating_watch_mentions,4.36,58
+watch_by_app,Future,google_play,watch_mentions,7,116
+watch_by_app,Future,google_play,watch_mention_pct,6.0,116
+watch_by_app,Future,google_play,with_problem_phrase,6,7
+watch_by_app,Future,google_play,with_praise_phrase,0,7
+watch_by_app,Future,google_play,mean_rating_watch_mentions,2.71,7
+watch_by_app,Trainwell,app_store,watch_mentions,23,225
+watch_by_app,Trainwell,app_store,watch_mention_pct,10.2,225
+watch_by_app,Trainwell,app_store,with_problem_phrase,11,23
+watch_by_app,Trainwell,app_store,with_praise_phrase,2,23
+watch_by_app,Trainwell,app_store,mean_rating_watch_mentions,4.22,23
+watch_by_app,Trainwell,google_play,watch_mentions,6,69
+watch_by_app,Trainwell,google_play,watch_mention_pct,8.7,69
+watch_by_app,Trainwell,google_play,with_problem_phrase,2,6
+watch_by_app,Trainwell,google_play,with_praise_phrase,0,6
+watch_by_app,Trainwell,google_play,mean_rating_watch_mentions,2.5,6
+watch_by_app,Aaptiv,app_store,watch_mentions,46,1068
+watch_by_app,Aaptiv,app_store,watch_mention_pct,4.3,1068
+watch_by_app,Aaptiv,app_store,with_problem_phrase,35,46
+watch_by_app,Aaptiv,app_store,with_praise_phrase,8,46
+watch_by_app,Aaptiv,app_store,mean_rating_watch_mentions,2.85,46
+watch_by_app,Aaptiv,google_play,watch_mentions,3,1048
+watch_by_app,Aaptiv,google_play,watch_mention_pct,0.3,1048
+watch_by_app,Aaptiv,google_play,with_problem_phrase,2,3
+watch_by_app,Aaptiv,google_play,with_praise_phrase,0,3
+watch_by_app,Aaptiv,google_play,mean_rating_watch_mentions,2,3
+watch_by_app,ALL,app_store,watch_mentions,616,10607
+watch_by_app,ALL,app_store,watch_mention_pct,5.8,10607
+watch_by_app,ALL,app_store,with_problem_phrase,329,616
+watch_by_app,ALL,app_store,with_praise_phrase,147,616
+watch_by_app,ALL,app_store,mean_rating_watch_mentions,3.76,616
+watch_by_app,ALL,google_play,watch_mentions,76,12967
+watch_by_app,ALL,google_play,watch_mention_pct,0.6,12967
+watch_by_app,ALL,google_play,with_problem_phrase,37,76
+watch_by_app,ALL,google_play,with_praise_phrase,6,76
+watch_by_app,ALL,google_play,mean_rating_watch_mentions,3.33,76
+platform_basics,16 apps on both stores,app_store,mean_rating,3.76,6131
+platform_basics,16 apps on both stores,app_store,median_words,33,6131
+platform_basics,16 apps on both stores,app_store,pct_5_words_or_fewer,12.2,6131
+platform_basics,16 apps on both stores,app_store,pct_50_words_or_more,35.2,6131
+platform_basics,16 apps on both stores,app_store,pct_1_2_star,26.5,6131
+platform_basics,16 apps on both stores,app_store,pct_5_star,56.7,6131
+platform_12m,Fitbod,app_store,mean_rating_last_12m_text_reviews,3.73,500
+platform_12m,FitnessAI,app_store,mean_rating_last_12m_text_reviews,2.69,81
+platform_12m,SmartGym,app_store,mean_rating_last_12m_text_reviews,4.14,335
+platform_12m,Zing AI,app_store,mean_rating_last_12m_text_reviews,4.04,150
+platform_12m,Freeletics,app_store,mean_rating_last_12m_text_reviews,3.52,33
+platform_12m,GymStreak,app_store,mean_rating_last_12m_text_reviews,2.95,21
+platform_12m,Gravl,app_store,mean_rating_last_12m_text_reviews,4.01,148
+platform_12m,Planfit,app_store,mean_rating_last_12m_text_reviews,3.31,39
+platform_12m,BodBot,app_store,mean_rating_last_12m_text_reviews,4.18,11
+platform_12m,MyFitCoach,app_store,mean_rating_last_12m_text_reviews,3.22,106
+platform_12m,JuggernautAI,app_store,mean_rating_last_12m_text_reviews,3.48,21
+platform_12m,Arise,app_store,mean_rating_last_12m_text_reviews,2.91,500
+platform_12m,Muscle Monster,app_store,mean_rating_last_12m_text_reviews,4.69,500
+platform_12m,Caliber,app_store,mean_rating_last_12m_text_reviews,4.28,124
+platform_12m,Future,app_store,mean_rating_last_12m_text_reviews,3.92,78
+platform_12m,Trainwell,app_store,mean_rating_last_12m_text_reviews,4.86,36
+platform_12m,Aaptiv,app_store,mean_rating_last_12m_text_reviews,2.55,49
+platform_basics,16 apps on both stores,google_play,mean_rating,3.7,10388
+platform_basics,16 apps on both stores,google_play,median_words,13.0,10388
+platform_basics,16 apps on both stores,google_play,pct_5_words_or_fewer,30.9,10388
+platform_basics,16 apps on both stores,google_play,pct_50_words_or_more,17.2,10388
+platform_basics,16 apps on both stores,google_play,pct_1_2_star,28.2,10388
+platform_basics,16 apps on both stores,google_play,pct_5_star,55.7,10388
+platform_12m,Fitbod,google_play,mean_rating_last_12m_text_reviews,2.97,742
+platform_12m,FitnessAI,google_play,mean_rating_last_12m_text_reviews,3.56,27
+platform_12m,Zing AI,google_play,mean_rating_last_12m_text_reviews,3.69,70
+platform_12m,Freeletics,google_play,mean_rating_last_12m_text_reviews,2.96,226
+platform_12m,GymStreak,google_play,mean_rating_last_12m_text_reviews,1.63,131
+platform_12m,Gravl,google_play,mean_rating_last_12m_text_reviews,4.04,526
+platform_12m,Planfit,google_play,mean_rating_last_12m_text_reviews,3.36,44
+platform_12m,BodBot,google_play,mean_rating_last_12m_text_reviews,4.28,900
+platform_12m,MyFitCoach,google_play,mean_rating_last_12m_text_reviews,3.33,175
+platform_12m,Dr. Muscle,google_play,mean_rating_last_12m_text_reviews,2.5,12
+platform_12m,JuggernautAI,google_play,mean_rating_last_12m_text_reviews,3.12,26
+platform_12m,Arise,google_play,mean_rating_last_12m_text_reviews,4.1,900
+platform_12m,Muscle Monster,google_play,mean_rating_last_12m_text_reviews,4.66,900
+platform_12m,Pro Gym Workout,google_play,mean_rating_last_12m_text_reviews,4.49,201
+platform_12m,Caliber,google_play,mean_rating_last_12m_text_reviews,4.11,161
+platform_12m,Future,google_play,mean_rating_last_12m_text_reviews,2.69,13
+platform_12m,Aaptiv,google_play,mean_rating_last_12m_text_reviews,2.1,30
+parity_complaints,Fitbod,google_play,reviews_with_ios_parity_phrase,20,
+parity_complaints,Zing AI,google_play,reviews_with_ios_parity_phrase,11,
+parity_complaints,Future,google_play,reviews_with_ios_parity_phrase,7,
+parity_complaints,Gravl,google_play,reviews_with_ios_parity_phrase,2,
+parity_complaints,Freeletics,google_play,reviews_with_ios_parity_phrase,1,
+parity_complaints,GymStreak,google_play,reviews_with_ios_parity_phrase,1,
+parity_complaints,Caliber,google_play,reviews_with_ios_parity_phrase,1,
+parity_complaints,Trainwell,google_play,reviews_with_ios_parity_phrase,1,
+parity_complaints,ALL,google_play,reviews_with_ios_parity_phrase,44,
+price_points,Fitbod,both,$100,9,
+price_points,Fitbod,both,$15,8,
+price_points,Fitbod,both,$80,4,
+price_points,Fitbod,both,$95,4,
+price_points,Fitbod,both,$96,3,
+price_points,Fitbod,both,$8,3,
+price_points,Fitbod,both,$10,2,
+price_points,Fitbod,both,$180,2,
+price_points,FitnessAI,both,$20,5,
+price_points,FitnessAI,both,$100,5,
+price_points,FitnessAI,both,$89,3,
+price_points,FitnessAI,both,$90,3,
+price_points,FitnessAI,both,$89.99,2,
+price_points,FitnessAI,both,$80,2,
+price_points,FitnessAI,both,$0.99,1,
+price_points,FitnessAI,both,$19.99,1,
+price_points,SmartGym,both,$60,7,
+price_points,SmartGym,both,$130,1,
+price_points,SmartGym,both,$10,1,
+price_points,SmartGym,both,$39.99,1,
+price_points,SmartGym,both,$47,1,
+price_points,SmartGym,both,$119,1,
+price_points,SmartGym,both,$80,1,
+price_points,Zing AI,both,$60,3,
+price_points,Zing AI,both,$25,3,
+price_points,Zing AI,both,$90,3,
+price_points,Zing AI,both,$10,2,
+price_points,Zing AI,both,$50,2,
+price_points,Zing AI,both,$59,2,
+price_points,Zing AI,both,$20,2,
+price_points,Zing AI,both,$40,2,
+price_points,Freeletics,both,$149,2,
+price_points,Freeletics,both,$103,1,
+price_points,Freeletics,both,$56,1,
+price_points,Freeletics,both,$160,1,
+price_points,Freeletics,both,$99,1,
+price_points,Freeletics,both,$60,1,
+price_points,Freeletics,both,$50,1,
+price_points,Freeletics,both,$80,1,
+price_points,GymStreak,both,$120,1,
+price_points,Gravl,both,$10,4,
+price_points,Gravl,both,$70,3,
+price_points,Gravl,both,$60,3,
+price_points,Gravl,both,$6,2,
+price_points,Gravl,both,$11,2,
+price_points,Gravl,both,$5,2,
+price_points,Gravl,both,$15,1,
+price_points,Gravl,both,$89.98,1,
+price_points,Planfit,both,$80,3,
+price_points,Planfit,both,$20,2,
+price_points,Planfit,both,$86.89,1,
+price_points,Planfit,both,$79.99,1,
+price_points,Planfit,both,$87,1,
+price_points,BodBot,both,$60,6,
+price_points,BodBot,both,$30,2,
+price_points,BodBot,both,$100,1,
+price_points,BodBot,both,$59.99,1,
+price_points,BodBot,both,$29.99,1,
+price_points,BodBot,both,$70,1,
+price_points,BodBot,both,$40,1,
+price_points,BodBot,both,$5.99,1,
+price_points,MyFitCoach,both,$60,3,
+price_points,MyFitCoach,both,$100,3,
+price_points,MyFitCoach,both,$10,2,
+price_points,MyFitCoach,both,$40,2,
+price_points,MyFitCoach,both,$69.99,2,
+price_points,MyFitCoach,both,$9.99,1,
+price_points,MyFitCoach,both,$19.99,1,
+price_points,MyFitCoach,both,$17.00,1,
+price_points,Dr. Muscle,both,$399.99,1,
+price_points,Dr. Muscle,both,$400,1,
+price_points,Dr. Muscle,both,$19,1,
+price_points,Dr. Muscle,both,$49.99,1,
+price_points,Dr. Muscle,both,$69.99,1,
+price_points,Dr. Muscle,both,$70,1,
+price_points,JuggernautAI,both,$35,6,
+price_points,JuggernautAI,both,$34.99,1,
+price_points,Arise,both,$20,9,
+price_points,Arise,both,$15,6,
+price_points,Arise,both,$50,4,
+price_points,Arise,both,$14.99,3,
+price_points,Arise,both,$2,2,
+price_points,Arise,both,$10,1,
+price_points,Arise,both,$1,1,
+price_points,Arise,both,$4,1,
+price_points,Muscle Monster,both,$50,3,
+price_points,Muscle Monster,both,$20,2,
+price_points,Muscle Monster,both,$51.00,1,
+price_points,Muscle Monster,both,$18,1,
+price_points,Muscle Monster,both,$68,1,
+price_points,Muscle Monster,both,$30,1,
+price_points,Muscle Monster,both,$40,1,
+price_points,Muscle Monster,both,$45,1,
+price_points,Caliber,both,$72,4,
+price_points,Caliber,both,$450,2,
+price_points,Caliber,both,$19.99,1,
+price_points,Caliber,both,$200,1,
+price_points,Caliber,both,$99,1,
+price_points,Caliber,both,$10,1,
+price_points,Caliber,both,$36,1,
+price_points,Caliber,both,$70,1,
+price_points,Future,both,$200,5,
+price_points,Future,both,$199,3,
+price_points,Future,both,$30,1,
+price_points,Future,both,$100,1,
+price_points,Future,both,$70,1,
+price_points,Future,both,$50,1,
+price_points,Future,both,$99,1,
+price_points,Future,both,$149,1,
+price_points,Trainwell,both,$179,2,
+price_points,Trainwell,both,$537,1,
+price_points,Trainwell,both,$300.00,1,
+price_points,Trainwell,both,$99,1,
+price_points,Aaptiv,both,$4.99,2,
+price_points,Aaptiv,both,$10,1,
+price_points,Aaptiv,both,$120,1,
+price_points,Aaptiv,both,$14.99,1,
+price_points,Aaptiv,both,$99,1,
+price_points,Aaptiv,both,$5,1,
+price_points,Aaptiv,both,$40,1,
+price_points,Aaptiv,both,$99.99,1,
+near_duplicates,Muscle Monster,google_play,2026-11-16 1*; 2026-11-05 1* | dishonest practice when buying the basic program i wanted th,2,
+near_duplicates,Muscle Monster,google_play,2026-10-12 5*; 2026-07-11 5* | just ignore the negative reviews and signup for a paid subsc,2,
+near_duplicates,Pro Gym Workout,google_play,2020-07-22 5*; 2020-06-24 5* | i love this app one of the best fitness apps that i download,2,

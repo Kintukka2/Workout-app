@@ -1,306 +1,335 @@
-app,store,country,date,stars,version,topic,theme,quote,quote_chars,thumbs_up,sample,rid
-Strong,app_store,us,2026-03-30,1,6.3.0,complaint,data_loss_sync,Constant sync issues every workout.,35,0,recent,9914bcf899ab
-Strong,app_store,us,2026-12-04,4,6.6.0,complaint,bugs_crashes,I can't get the rest timer to close even after completing and closing my workout.,81,0,recent,f42a761b7760
-Strong,app_store,us,2026-12-09,1,6.6.1,complaint,account_login,"Tried numerous times to reset my password, but it never worked.",63,0,recent,9d80ee0d25d5
-Strong,google_play,us,2024-03-24,2,2.7.3,complaint,updates_redesign,A dead app that is no longer being developed but still asking for money from users.,83,47,recent,b323dcbbfb55
-Strong,google_play,us,2026-11-27,2,v6.3,complaint,exercise_library,the list of exercises is never updated,38,7,recent+helpful,8c04d669138d
-Strong,app_store,us,2017-10-03,1,4.22,incident,pricing_paywall,the greedy app makers decided that they want to charge monthly and yearly fees that are ridiculously high,105,32,helpful,22676defb970
-Strong,app_store,us,2025-05-20,1,6.0.3,incident,updates_redesign,they've regressed basic app performance so much that it's a step backward,73,1,helpful,3a2e4c8fa48c
-Strong,app_store,us,2019-09-23,5,5.11,praise,wearables,I love the Apple Watch app so I can quickly look at my wrist to see what is next up,83,36,helpful,d38d1d892fa7
-Strong,app_store,us,2026-12-01,5,6.6.0,praise,pricing_paywall,there are no ads and even though there is premium version there's no need to have it and they don't constantly push it on you,125,0,recent+helpful,919300d25534
-Strong,google_play,us,2026-11-29,5,v6.3,praise,logging_ux_speed,"Straightforward app, no clutter.",32,0,recent+helpful,7cd7f6781867
-Strong,app_store,us,2019-09-23,5,5.11,pricing,pricing_paywall,"There is a subscription fee which is the most annoying part of the app, but it keeps the developer in business",110,36,helpful,d38d1d892fa7
-Strong,google_play,us,2018-10-14,4,1.21.1,pricing,pricing_paywall,id way rather just make my own Excel sheets than spend hundreds of dollars per year,83,82,helpful,c071b670c1ca
-Strong,google_play,us,2021-03-02,2,2.6.3,pricing,pricing_paywall,"the one time payment to unlock the app is about $99 USD, completely ridiculous",78,63,helpful,115c6704ce4b
-Strong,google_play,us,2022-02-17,1,2.7.6,pricing,pricing_paywall,"as soon as I got to know that you can create only 3 custom workout templates, I was let down!",93,206,helpful,9342604c45ba
-Strong,google_play,us,2026-11-15,2,v6.2.8,pricing,pricing_paywall,I asked Claude to remake this app and it did it in like 10 minutes. the pro features in this are way overpriced,111,0,recent+helpful,8b2b2a8b673f
-Strong,google_play,us,2026-11-22,1,v6.3,pricing,pricing_paywall,bank size is tied to subscription. scummy,41,0,recent,12c2db6595fe
-Strong,app_store,us,2026-12-02,4,6.6.0,request,ai_recommendations,I have to take screenshots of my workouts to import into ChatGPT. Needs an api or ChatGPT interface,99,0,recent,5293dd53354c
-Strong,app_store,us,2026-12-02,4,6.6.0,request,feature_requests,I really would like the app to have a pause function.,53,0,recent,33656995d19f
-Strong,app_store,us,2026-12-08,5,6.6.0,request,timers_tools,Can you please add notes for workouts in addition to exercise Notes?,68,0,recent,f1df5c4bf070
-Strong,google_play,us,2026-11-13,5,v6.2.9,request,timers_tools,"it could be made even better if users could create their own custom ""set types",78,1,recent,bd4a39645caa
-Strong,app_store,us,2026-06-03,1,6.4.0,watch,wearables,The Apple Watch <-> iPhone sync engine is *terrible*.,53,0,recent,5cd353ab961f
-Strong,google_play,us,2026-12-02,5,v6.3,watch,wearables,It's super handy to be able to complete your set on the watch and start the rest timer without having to pick up your phone.,124,0,recent+helpful,3cbb8b846f52
-Hevy,app_store,us,2026-12-01,1,3.3.0,complaint,social_community,"If you want your workout log to function like Instagram, Hevy is for you.",73,0,recent,4928675d7e5c
-Hevy,google_play,us,2025-03-21,1,2.2.0,complaint,integrations_health,it has a huge problem with syncing with healthy connect,55,45,helpful,9f4db728bf1e
-Hevy,google_play,us,2026-05-30,1,3.0.13,complaint,social_community,"The default visibility for workouts is ""EVERYONE"".",50,2,recent_ext,13c9969904d5
-Hevy,google_play,us,2026-12-10,5,3.3.0,complaint,social_community,The social media aspect to it is a huge turn off.,49,0,recent+helpful,0646e2044849
-Hevy,app_store,us,2026-11-25,1,3.2.8,incident,data_loss_sync,The latest release has a bug that will delete your entire workout before you can save it.,89,0,recent,89a4f21f55bf
-Hevy,app_store,us,2026-12-02,1,3.3.0,incident,integrations_health,Heavy now requires consent to sensitive health data processing OR account deletion.,83,0,recent,e0fe9b5d9902
-Hevy,app_store,us,2026-12-04,1,3.3.0,incident,integrations_health,you have to delete the app if you don't agree - which is crazy after paying for it!,83,0,recent,53c0b4805239
-Hevy,app_store,us,2026-12-08,1,3.4.0,incident,integrations_health,Cant use the app with agreeing to share your health data,56,0,recent,54981b169953
-Hevy,google_play,us,2025-12-08,1,2.5.4,incident,updates_redesign,"Before the update, you can just type the times in, but for some reason they took it away and made the recording process more tedious.",133,10,recent_ext,33ce534705a3
-Hevy,google_play,us,2025-11-03,5,2.5.1,praise,logging_ux_speed,The interface is very well designed... I'm a developer and trust me that is not an easy accomplishment.,103,120,recent_ext,b4a463351134
-Hevy,google_play,us,2026-02-11,5,2.5.11,praise,pricing_paywall,"so much is offered on the free version it's unbelievable, I will willingly pay for it because they deserve it for being so generous",131,41,recent_ext,fe626751335f
-Hevy,google_play,us,2026-12-09,5,3.3.0,praise,pricing_paywall,"fire app, crazy value, nothing else comes close to the amount of features this app has",86,0,recent,761b3cb1febf
-Hevy,app_store,us,2024-12-23,5,2.0.14,pricing,pricing_paywall,I bought the lifetime membership (PLEASE don't ever remove this option,70,1,helpful,482a4d837de6
-Hevy,google_play,us,2025-09-11,5,2.4.2,pricing,pricing_paywall,"I use the monthly paid version ($2.99 a month), and it's exactly what I needed in a workout tracking app.",105,140,helpful,23e382f785e5
-Hevy,google_play,us,2026-01-19,2,2.5.6,pricing,pricing_paywall,you need to pay for premium to be able to add more than 7 custom exercises,74,4,recent_ext,3aceee2178a1
-Hevy,google_play,us,2026-03-01,1,3.0.0,pricing,pricing_paywall,App demands an annual paid subscription from the very begining with no access to the interface.,95,10,recent_ext,fd709a926e96
-Hevy,google_play,us,2026-07-28,1,3.1.5,pricing,pricing_paywall,"Only four workouts, so if you want to have as little as a one-week cycle, pay up.",81,8,recent_ext,ba07c97c53e9
-Hevy,google_play,us,2026-03-01,1,3.0.0,prompted,,Many of the 5 star reviews look like they are written by AI and not real people.,80,10,recent_ext,fd709a926e96
-Hevy,app_store,us,2026-12-10,4,3.4.2,request,ai_recommendations,If it worked a little better with chat gpt it would be 5 star,61,0,recent,839794fdb2dd
-Hevy,google_play,us,2026-09-18,1,3.1.14,request,timers_tools,Notes are not saved for the next workout; that is a basic and essential feature.,80,12,recent_ext,0d9948544562
-Hevy,google_play,us,2026-12-10,4,3.3.0,request,timers_tools,a rest timer between individual sets within a single exercise is really missing,79,0,recent,46add0115545
-Hevy,app_store,us,2023-11-09,5,1.30.21,switching,export_import,I previously used Strong (which was convenient because you can transfer data from Strong to Hevy),97,3,helpful,6e254c5abb1c
-Hevy,app_store,us,2026-12-01,1,3.3.0,switching,social_community,"I do not need the social features, but my workout log forces a ""Discovery"" feed.",80,0,recent,4928675d7e5c
-Hevy,app_store,us,2026-07-15,3,3.1.3,watch,wearables,your previous routine values like reps and weight are not gonna load on the watch,81,0,helpful,f28b49b2ebcf
-Hevy,app_store,us,2026-12-05,1,3.4.0,watch,wearables,"No longer remains connected to Apple Watch, meaning that heart rate data is not collected correctly.",100,0,recent,412c0a3e5c9c
-Hevy,google_play,us,2025-03-01,5,2.1.6,watch,wearables,"it even has a free, perfectly set up Android Wear app too",57,66,helpful,a42de3a84294
-Hevy,google_play,us,2026-10-26,1,3.2.2,watch,wearables,I can not leave the Hevy app when a workout is active,53,0,recent_ext+helpful,ccb46f743332
-JEFIT,google_play,us,2022-09-05,1,11.13,billing,billing_cancel_refund,I paid $65.99 for the annual subscription and the Discover page is blank,72,9,helpful,ad09b035eaa1
-JEFIT,app_store,us,2025-12-05,1,16.0.1,complaint,ads,there is a pop up literally every 5 seconds for the same exact thing they're advertising,88,2,recent,59b73b712dc4
-JEFIT,app_store,us,2026-12-01,1,17.4.0,complaint,updates_redesign,if I didn't have 13 years of workout history locked into this app I would have ditched it a few years ago,105,0,recent+helpful,a0bf307d9fdb
-JEFIT,app_store,us,2026-12-06,1,17.4.3,complaint,programs_plans,the app won't let you go back and do those workouts,51,0,recent,27b6bce1ff69
-JEFIT,google_play,us,2025-03-12,4,11.41.4,complaint,logging_ux_speed,I have to press 3 buttons and wait 4 screens just to finish the workout,71,26,helpful,d2f0a33da702
-JEFIT,google_play,us,2026-04-11,1,16.3.3,complaint,updates_redesign,they kept tweaking the interface and ruining the flow,53,12,recent+helpful,b0d875f4f012
-JEFIT,google_play,us,2026-04-11,1,16.3.3,complaint,ai_recommendations,now it gives you annoying 'AI' suggested progressions which I dont need,71,12,recent+helpful,b0d875f4f012
-JEFIT,google_play,us,2026-12-07,3,,complaint,logging_ux_speed,they've overcomplicated it to the point that I'm looking for a new app now,74,1,recent,1a8d9e332b5d
-JEFIT,google_play,us,2026-12-07,3,17.10.1,complaint,updates_redesign,with every update they seem to manage to make the UI just a bit more unbearable,79,0,recent+helpful,cb12aae41ee6
-JEFIT,google_play,us,2026-12-08,3,17.10.1,complaint,pricing_paywall,it seems to be getting overcluttered and overpriced,51,0,recent+helpful,0342b8d7b901
-JEFIT,google_play,us,2026-10-30,1,17.4.0,incident,data_loss_sync,I never thought changing plans would erase all the workouts I refined and developed for years.,94,3,recent+helpful,bee2b7f05111
-JEFIT,google_play,us,2026-04-23,5,17.0.1,praise,pricing_paywall,"Free version is not crippled. Decided to pay, not for features, but because I liked it so much!",95,53,recent+helpful,8d2d303b25cf
-JEFIT,app_store,us,2026-04-16,1,17.0.0,pricing,wearables,You can no longer use your smart watch. You have to pay to do that.,67,0,recent+helpful,ca4c50eebd2a
-JEFIT,app_store,us,2026-12-07,1,17.4.3,pricing,pricing_paywall,every time push a button it takes me to a sales page,52,0,recent,276489461296
-JEFIT,google_play,us,2026-12-08,1,17.11.0,pricing,pricing_paywall,don't love that I purchased the app early on and don't have access to all features,82,0,recent+helpful,56b70a76f993
-JEFIT,app_store,us,2026-12-04,5,17.4.2,request,exercise_library,wish they had more planet fitness machines to choose from,57,0,recent,629eec01a7b9
-JEFIT,app_store,us,2026-12-07,3,17.4.3,request,feature_requests,App needs a pause button,24,0,recent,28003ca0e388
-JEFIT,google_play,us,2024-05-20,4,11.39.22,request,logging_ux_speed,Please bring back the sliders for weights and reps!,51,29,helpful,5e18a8212cc9
-JEFIT,google_play,us,2026-02-23,5,16.2.7,support,customer_support,The support team is always very responsive and receptive to feedback!!,70,23,recent+helpful,5cd05b1fd8d0
-JEFIT,google_play,us,2025-11-14,1,15.2.2,switching,,Friend recommended Hevy. Gonna try that instead.,48,10,recent,019ffe3a5c24
-JEFIT,google_play,us,2026-06-19,1,17.1.0,switching,ai_recommendations,I have moved to Caliber after the incessant asking to use this stupid AI features in the app.,93,25,recent,0833585665fb
-Liftoff,app_store,us,2026-08-04,1,2.15.0,billing,billing_cancel_refund,I never got the notification that my trial was ending.,54,2,recent,7e16aa468f21
-Liftoff,app_store,us,2026-08-04,1,2.15.0,billing,billing_cancel_refund,So it charged me 79.99 for the year.,36,2,recent,7e16aa468f21
-Liftoff,app_store,us,2026-10-09,1,2.16.4,billing,billing_cancel_refund,$80 for 10 Minutes of Use.,26,1,recent,7ca649595c44
-Liftoff,google_play,us,2026-05-27,1,2.13.15,billing,billing_cancel_refund,Accepted the 7-day free trial and was immediately charged for a full year of Pro.,81,26,recent_ext,43deaa8c69b2
-Liftoff,google_play,us,2026-08-25,1,2.15.1,billing,billing_cancel_refund,"No monthly subscription or anything, immediate 12 month charge right away.",74,11,recent_ext+helpful,2b63614e0d36
-Liftoff,google_play,us,2026-12-06,1,2.18.5,billing,billing_cancel_refund,"I did a 7 day free trial, set it to remind me before it ended, it never reminded me and I lost $80",98,0,recent+helpful,eb2292426496
-Liftoff,app_store,us,2026-08-13,1,2.15.1,complaint,ai_recommendations,"the app rewards frequency and volume over intensity, making it fairly useless for strength athletes",99,1,recent,178c101da62c
-Liftoff,google_play,us,2026-12-03,1,2.18.5,complaint,pricing_paywall,I wasted a lot of time just going through the 200 setup questions,65,8,recent+helpful,41d366c6e652
-Liftoff,google_play,us,2026-12-07,1,2.18.6,complaint,performance_battery,"worst optimised app I have ever used, crashed by phone 2 times, always lags/freezes",83,1,recent+helpful,c11b79979e6b
-Liftoff,google_play,us,2026-12-07,3,2.18.6,complaint,updates_redesign,every 2 weeks the entire ui changes,35,0,recent+helpful,185b999993e0
-Liftoff,app_store,us,2026-12-09,4,2.18.7,incident,updates_redesign,Only issue is the new ui update.,32,0,recent,27ac23162076
-Liftoff,google_play,us,2026-12-08,1,2.18.6,incident,updates_redesign,latest update is trash and is a real downgrade. hope they revert it back.,73,0,recent+helpful,e080cded512f
-Liftoff,app_store,us,2025-06-02,5,2.4.9,praise,social_community,I'm a gamer so personally I love the rank system.,49,2,helpful,4850b0a58bf7
-Liftoff,google_play,us,2024-06-29,5,1.13.0,praise,pricing_paywall,"It's literally free, and even the pro features can be unlocked by earning eggs through exercising.",98,77,helpful,aef9203050ea
-Liftoff,google_play,us,2026-06-22,5,2.13.20,praise,motivation_results,This app has made my every day feel better and I don't dread going to the gym anymore.,86,33,recent_ext+helpful,6aeaa6ccdf80
-Liftoff,app_store,us,2026-03-29,2,2.12.2,pricing,pricing_paywall,The TikTok ad showed how cool the app is,40,0,helpful,2dad6a42e456
-Liftoff,app_store,us,2026-12-09,1,2.18.7,pricing,pricing_paywall,The first week or so it is amazing then you can't do anything without paying money and upgrading to the pro version,115,0,recent,9dddce0b0ce9
-Liftoff,google_play,us,2026-05-14,1,,pricing,pricing_paywall,seen videos saying its free not saying its for only 7 days,58,11,recent_ext+helpful,c51837d7f351
-Liftoff,google_play,us,2024-12-19,5,2.0.2,prompted,,I never leave reviews for apps and hate when they ask me to do it.,66,26,recent_ext,cbd0f6170281
-Liftoff,app_store,us,2026-12-09,4,2.18.7,request,logging_ux_speed,The only thing I would change is the number of taps to end a workout.,69,0,recent,cbe97a685dc1
-Liftoff,google_play,us,2024-12-14,4,2.0.2,request,feature_requests,I do wish I could separately track my left/right hands and legs when doing single arm/leg workouts,98,66,recent_ext+helpful,80dadb2db69f
-Liftoff,google_play,us,2026-05-27,1,2.13.15,support,customer_support,"The developer responded to one email, saying ""sorry about that"", and then they stopped replying.",96,26,recent_ext,43deaa8c69b2
-Liftoff,google_play,us,2026-08-12,1,2.15.1,switching,,Uninstalled and going back to Strong.,37,5,recent_ext+helpful,5ca7e7c826c6
-Lyfta,google_play,us,2026-02-13,1,1.541,billing,billing_cancel_refund,"I cancelled the subscription within a 1 hours of being charged, but was informed that no refund would be issued",111,47,recent+helpful,75d82b9e2a58
-Lyfta,app_store,us,2026-07-12,1,1.150,complaint,exercise_library,"This app is full of typos, workouts in languages I don't know",61,0,recent+helpful,c33d5b96d1fd
-Lyfta,google_play,us,2025-06-09,5,1.478,complaint,social_community,My only gripe is the social media style homepage...,51,41,helpful,af2adf31c262
-Lyfta,google_play,us,2026-11-07,1,1.612,complaint,account_login,the app forces you to complete a fairly long questionnaire AND sign in with your account before you can use it,110,43,recent+helpful,77de3ee963f8
-Lyfta,google_play,us,2026-12-04,1,,complaint,exercise_library,The app also almost exclusively uses AI art work.,49,0,recent+helpful,8606f49572c2
-Lyfta,google_play,us,2026-12-05,1,1.621,complaint,updates_redesign,"It's not that the new UI is worse, but the frequency of changes is problematic.",79,1,recent+helpful,817234c66468
-Lyfta,app_store,us,2026-10-04,1,1.163,incident,pricing_paywall,once I get to the last page it says it's free for 2 weeks and then $60/year,75,0,recent+helpful,d831fb974c22
-Lyfta,app_store,us,2026-04-13,5,1.142,praise,beginners,This is the best free fitness app I have ever tried. I am a beginner and this app has changed the game for me.,110,1,recent+helpful,52f858804ff8
-Lyfta,app_store,us,2026-06-18,5,1.149,praise,pricing_paywall,no ads basic features are free for people that just want to use it to track their workouts,90,1,recent+helpful,d3e16f588537
-Lyfta,app_store,us,2026-12-03,5,1.171,praise,exercise_library,you're taken directly to a video of that specific exercise,58,0,recent,24544e01d477
-Lyfta,app_store,us,2026-09-15,1,1.160,pricing,pricing_paywall,"As soon as you create a login and answer questions about your goals, you're required to start a subscription.",109,0,recent,074541986ac0
-Lyfta,app_store,us,2026-09-18,1,1.160,pricing,pricing_paywall,Why not make a great app with limited free features and then make it a no brainer that I should upgrade to a paid plan.,119,0,recent+helpful,57bf06840cd7
-Lyfta,app_store,us,2026-11-18,1,1.169,pricing,pricing_paywall,When I try and delete the App it takes me to different pay options.,67,0,recent,de97fb434d06
-Lyfta,google_play,us,2026-08-05,1,1.581,pricing,pricing_paywall,This is a high-pressure sales tactic that creates false urgency before people have even experienced the app,107,46,recent+helpful,5c7b3eda3b18
-Lyfta,google_play,us,2025-11-04,4,1.529,request,timers_tools,One thing I do wish it had was the ability to do a timer per set,64,173,recent_ext+helpful,323c327f608f
-Lyfta,google_play,us,2026-11-10,1,1.612,request,exercise_library,I cant add an exercise you dont have,36,6,recent+helpful,17f661eb3382
-Lyfta,google_play,us,2026-12-04,4,1.620,support,customer_support,Made it 4 stars for customer service wow quick reply but no action,66,6,recent+helpful,e579fb2c6c40
-Lyfta,google_play,us,2026-08-24,1,1.585,switching,,"Not recommended, I prefer Gravl!",32,10,recent+helpful,c75d3af178c4
-Lyfta,app_store,us,2024-08-31,2,1.64,watch,wearables,"In order to use the app on my watch, I must be close to my phone.",65,0,recent+helpful,38889e4b3fa9
-RepCount,app_store,us,2020-09-09,1,6.6.2,complaint,,This app is literally called rep counter and doesn't do that.,61,0,recent,5e363576f23b
-RepCount,app_store,us,2025-01-14,1,9.4.2,complaint,exercise_library,This app only had basic exercises and no machines preloaded.,60,0,recent,ab83e98275e6
-RepCount,google_play,us,2026-12-02,3,8.1.0,incident,bugs_crashes,Three exercises later and I notice all my entries have been deleted.,68,0,recent+helpful,d8793ff05251
-RepCount,app_store,us,2026-11-09,5,10.13.0,praise,ads,Thank you so much for making this free with no ads,50,0,recent+helpful,9343dbb99c1c
-RepCount,app_store,us,2026-12-04,5,10.15.0,praise,logging_ux_speed,I like that it's not full of junk like videos and pics that just take up space.,79,0,recent+helpful,1445b520c030
-RepCount,google_play,us,2026-11-21,4,8.0.1,praise,logging_ux_speed,"super beautifully simple and clean layout, soooo easy to use while busy working out",83,0,recent+helpful,61d859df911e
-RepCount,app_store,us,2024-10-05,2,9.2.1,pricing,pricing_paywall,"You're not paying for monthly Cloud processing from AWS, so why do you need a monthly subscription??",100,0,recent+helpful,db6b5171652f
-RepCount,google_play,us,2019-12-07,1,1.1.3,pricing,pricing_paywall,"Statistics are a pay feature, so a notepad has the same functionality as this app.",82,6,recent+helpful,99f40719aa62
-RepCount,google_play,us,2021-09-11,2,2.4.1,pricing,pricing_paywall,Subscriptions should be for services that are offering new content daily or weekly.,83,12,recent+helpful,45148a24c0ca
-RepCount,google_play,us,2026-07-10,2,,pricing,pricing_paywall,I would happily pay $5-10 as a one time fee but there is no way I'm shelling out a subscription for an app that does the same thing as excel,140,0,recent+helpful,f9bdfcb1b825
-RepCount,google_play,us,2026-11-15,1,8.0.1,pricing,billing_cancel_refund,you only get a 7 day trial for free,35,0,recent+helpful,39bcff529639
-RepCount,google_play,us,2026-11-21,4,8.0.1,pricing,pricing_paywall,costs $30/yr to track stats with charts,39,0,recent+helpful,61d859df911e
-RepCount,app_store,us,2020-12-03,5,6.8.2,request,feature_requests,If there is a way to have individual folders to put the routines in to keep things organized.,93,1,recent+helpful,48f2657d30b9
-RepCount,app_store,us,2026-11-10,4,10.13.0,request,ai_recommendations,I'd like the ability to import custom workouts and use AI natively in the app with my own AI API tokens.,104,0,recent,90c2b843e76d
-RepCount,google_play,us,2022-05-17,5,2.9.2,support,customer_support,I noticed a slight bug in the app so I emailed him and he fixed it a few updates later.,87,23,recent+helpful,c80f473b5a28
-RepCount,google_play,us,2025-07-21,1,5.9.3,switching,pricing_paywall,"the app ""fitnotes"" does everything this app does, for free",58,4,recent+helpful,f59f6af022a2
-Setgraph,app_store,us,2025-09-10,1,10.3.1,billing,billing_cancel_refund,"Don't try and do a free trial because when you do, you'll be charged $20",72,2,recent,8c605b4eacf2
-Setgraph,google_play,us,2025-09-06,1,1.4.1,complaint,feature_requests,Missing half the features of the iPhone version.,48,3,recent+helpful,bb0b55b54f1c
-Setgraph,google_play,us,2025-11-13,1,1.4.5,complaint,ads,Ads are awful and gross.,24,5,recent+helpful,b08af17f9c5e
-Setgraph,google_play,us,2026-05-28,1,2.0.0,complaint,pricing_paywall,he has significantly more features on IOS for the same price,60,6,recent+helpful,dd028faec543
-Setgraph,app_store,us,2022-09-19,2,8.00,incident,updates_redesign,the newest update has removed or ruined many of the features that made this app easy to use,91,1,recent+helpful,e7a3dd72ffb2
-Setgraph,app_store,us,2022-09-27,1,8.01,incident,updates_redesign,Now with this new version there's no supersets.,47,0,recent+helpful,be9c116197d9
-Setgraph,app_store,us,2018-08-15,5,3.14,praise,pricing_paywall,It's cheaper than buying a log book and writing everything down yourself.,73,3,recent+helpful,683ac76f2a0c
-Setgraph,app_store,us,2026-09-24,5,26.9.2,praise,pricing_paywall,The price is reasonable and it makes it easy to record my sets/reps/weight,74,0,recent+helpful,6f9aac89fef3
-Setgraph,app_store,us,2026-10-26,5,27.0.0,praise,logging_ux_speed,"if you're just a ""pen and paper"" or notebook person at the gym... this app is for you",85,0,recent+helpful,0457318640e4
-Setgraph,app_store,us,2022-06-20,1,7.14,pricing,pricing_paywall,Just charge for it upfront. Don't tease people to put in info and then pop up the payment screen.,97,2,recent,17cd34469b28
-Setgraph,app_store,us,2023-06-04,2,8.40,pricing,pricing_paywall,"Block the other features, not the ability to record a single set.",65,0,recent+helpful,304ac727de52
-Setgraph,app_store,us,2025-09-30,1,26.0.1,pricing,pricing_paywall,I'm not even opening the app if I have to pay to log my workouts. The notes app is free.,88,2,recent,469b97740b74
-Setgraph,app_store,us,2021-03-30,1,6.01,prompted,,The developers must have asked everyone they knew to enter a rating.,68,0,recent,6a55bc325db4
-Setgraph,app_store,us,2026-11-30,4,27.1.1,request,feature_requests,"it would be helpful to have a ""Swap Exercise"" option that suggests suitable alternatives for that session only",110,0,recent+helpful,7a883a7942e3
-Setgraph,google_play,us,2024-08-28,1,1.3.1,request,timers_tools,Why isn't the timer on my lock screen.,38,6,recent+helpful,a028302c0948
-Setgraph,google_play,us,2026-10-24,5,3.0.0,support,customer_support,"customer service was helpful, gracious, and responded quickly",61,0,recent+helpful,987a9d87f3d6
-Boostcamp,app_store,us,2025-05-25,1,241,complaint,pricing_paywall,Used to be great and now ruined by greed,40,1,recent+helpful,1b6267c26963
-Boostcamp,app_store,us,2026-05-11,2,256,complaint,progress_analytics,I feel locked in because all my old workout history is stored here,66,0,recent+helpful,3b454dd6afce
-Boostcamp,google_play,us,2025-04-23,1,238,complaint,bugs_crashes,I spend more time trying to get the app to cooperate and work than actually working out.,88,14,recent+helpful,0d01a7127ba9
-Boostcamp,app_store,us,2022-12-19,1,1.6.1,incident,pricing_paywall,"removing previously free features, and one as basic and fundamental to the app as the rest timer, to a paid subscription service is beyond scummy",145,2,recent+helpful,1b083d0806da
-Boostcamp,app_store,us,2026-11-14,1,269,incident,pricing_paywall,Without warning I can no longer see my records/ PRs without having to pay for the pro version of the app.,105,0,recent,a1792efb5281
-Boostcamp,google_play,us,2023-10-30,1,2.0.5,incident,updates_redesign,The newly updated UI is really bad. Old one was way better,58,21,recent+helpful,fc1f0cf2981c
-Boostcamp,google_play,us,2026-09-09,1,265,incident,updates_redesign,"Undo the latest update, it's ugly, has major glitches",53,6,recent+helpful,5d97abfc0396
-Boostcamp,app_store,us,2022-05-18,5,1.4.0,praise,programs_plans,"Great selection of premade, popular programs from fitness experts.",66,2,recent+helpful,95a2d42b7768
-Boostcamp,app_store,us,2026-11-10,5,268,praise,timers_tools,with the rest timer now available for free users this app is absolutely perfect,79,0,recent,132f311d1ec8
-Boostcamp,app_store,us,2026-11-15,5,269,praise,programs_plans,"records my previous weights/reps, gives me a program, and allows me to just lift without thinking so much",105,0,recent+helpful,dfb85bd6b1c7
-Boostcamp,app_store,us,2022-12-13,1,1.6.0,pricing,pricing_paywall,the audacity to charge such a high monthly price and not allow a one time purchase is insane,92,1,recent,ea0887d00b85
-Boostcamp,app_store,us,2024-02-01,2,2.0.13,pricing,pricing_paywall,$15/mo for Pro is insane. I'd happily pay about $3/mo,53,0,recent+helpful,8bdd498bfb2d
-Boostcamp,app_store,us,2026-12-05,1,270,pricing,pricing_paywall,"It gathers a bunch of personal data, and then shows you the paywall.",68,0,recent,78b01a17e77e
-Boostcamp,google_play,us,2024-05-08,4,2.0.23,pricing,pricing_paywall,$80 a year is a lot to pay just for convenience. I'd actually be likely to pay out for a $80 lifetime license,109,29,recent+helpful,32cef74093ff
-Boostcamp,google_play,us,2023-12-02,5,2.0.6,request,programs_plans,there is no way to simply delete an exercise from a routine,59,28,recent+helpful,68a8b4684bb1
-Boostcamp,google_play,us,2024-08-26,2,219,support,customer_support,The co-founder of the app is handling tickets and I haven't received an update in weeks.,88,23,recent,6afa28350407
-Boostcamp,google_play,us,2022-12-26,2,1.6.2,switching,performance_battery,"Honestly, it is easier to just get a ""smart"" spreadsheet from Liftvault",71,25,helpful,65757ad266c6
-Boostcamp,google_play,us,2026-12-09,4,270,switching,,I used it to get away from using a excel sheet,46,0,recent+helpful,7b2856629143
-StrongLifts 5x5,google_play,us,2025-11-17,1,4.0.3,complaint,ai_recommendations,"I was greeted by a series of unskippable questions, all leading up to a ""personalized workout plan,"" and then told I need to pay",128,89,recent,3260730a01f2
-StrongLifts 5x5,google_play,us,2026-12-01,1,4.4.2,complaint,progress_analytics,I feel like historical data is being held hostage.,50,0,recent,dff625009763
-StrongLifts 5x5,app_store,us,2026-03-31,1,4.2,incident,pricing_paywall,"I guess ""lifetime"" doesn't mean much",36,3,recent+helpful,1fa95be40baf
-StrongLifts 5x5,app_store,us,2026-03-31,1,4.2,incident,pricing_paywall,Today I opened the app and found myself locked out.,51,3,recent+helpful,1fa95be40baf
-StrongLifts 5x5,app_store,us,2026-04-02,1,4.2,incident,pricing_paywall,Now my workouts I've been logging for years are suddenly behind a paywall.,74,3,recent,75a0bd5b4f7b
-StrongLifts 5x5,app_store,us,2026-05-21,1,4.2.2,incident,data_loss_sync,All that data of 6 years gone!,30,3,recent,e4ec620bdbe8
-StrongLifts 5x5,google_play,us,2025-08-18,1,4.0,incident,pricing_paywall,I paid for the Power Pack a long time ago and now I'm required to pay for a subscription.,89,91,recent,5cea773819eb
-StrongLifts 5x5,google_play,us,2025-08-18,1,4.0,incident,data_loss_sync,App without warning locked me out of using my local data trying to force me onto a new subscription.,100,85,recent,33684b78dfc9
-StrongLifts 5x5,google_play,us,2025-09-09,1,4.0.1,incident,pricing_paywall,getting rid of a helpful resource in the name of charging me a recurring fee for functionality I don't want is a pretty trashy move,131,106,recent,0daf142c5f73
-StrongLifts 5x5,app_store,us,2018-01-07,5,2.8.18,praise,motivation_results,The transformation of my body has been nothing short of amazing.,64,3,helpful,b4d13cd36fba
-StrongLifts 5x5,app_store,us,2023-10-21,2,3.18.1,praise,timers_tools,"It has a plate calculator, a useful feature that is inexplicably missing from every other lifting app I've tried.",113,0,helpful,8f644063b713
-StrongLifts 5x5,google_play,us,2025-10-20,5,4.0.2,praise,programs_plans,Very simple. All you need to do is follow it.,45,9,recent,ba183b8e8fe8
-StrongLifts 5x5,app_store,us,2023-08-07,1,3.17.7,pricing,pricing_paywall,Why does everything have to be subscription based??,51,0,helpful,fd8d8f5f35fb
-StrongLifts 5x5,app_store,us,2026-11-30,1,4.4.4,pricing,pricing_paywall,"They offered me a 50% discount on my first annual subscription as a ""thank you"" for being an early user. Gross.",111,0,recent,ccb8132dea9e
-StrongLifts 5x5,app_store,us,2026-11-30,2,4.4.4,pricing,pricing_paywall,I am disappointed that lifetime meant ten years,47,0,recent,9ac64be83db9
-StrongLifts 5x5,app_store,us,2026-12-07,3,4.4.4,pricing,pricing_paywall,Still don't like subscriptions.,31,0,recent,e5648ad67c58
-StrongLifts 5x5,google_play,us,2026-06-16,1,4.3.3,pricing,pricing_paywall,Used this app since 2017 when I purchased the Power Pack option for a one time $9.99 charge.,92,33,recent+helpful,9108d801a203
-StrongLifts 5x5,google_play,us,2026-12-03,1,4.4.2,pricing,pricing_paywall,"Imagine buying a book and then years later the author tells you ""you've had this enough! Pay me more!",101,0,recent,2b549278b4ff
-StrongLifts 5x5,google_play,us,2025-09-03,1,4.0.1,support,customer_support,"I'm sure I'll get the canned ""you had years of a service for only $10"" response",79,10,recent,ab94e2609712
-StrongLifts 5x5,google_play,us,2026-11-27,1,,support,customer_support,Requested historical data but no answer.,40,1,recent+helpful,0302c9382557
-StrongLifts 5x5,google_play,us,2025-08-18,1,4.0,switching,,Try 5x5 workout logger instead.,31,85,recent,33684b78dfc9
-FitNotes,google_play,us,2025-11-18,2,25.1,complaint,exercise_library,how does a gym app not have pushups as an exercise...,53,0,recent,9b6cb2331574
-FitNotes,google_play,us,2026-09-23,1,25.1,complaint,logging_ux_speed,There is no guidance on what each function does.,48,0,recent,f0057962eb99
-FitNotes,google_play,us,2026-12-03,1,25.1,complaint,data_loss_sync,after I deleted it once accidentally all my work out data was gone,66,0,recent,fcc7a36f3903
-FitNotes,google_play,us,2019-05-13,5,1.20.0,praise,motivation_results,I even get motivated to workout sometimes cause I want my calendar full of dots.,80,56,helpful,47d8fd442bf4
-FitNotes,google_play,us,2023-08-18,5,24.1,praise,account_login,"No email address harvesting, no account sign up.",48,40,helpful,d6e3d649ee73
-FitNotes,google_play,us,2024-04-16,5,24.1,praise,logging_ux_speed,"it doesn't coach you or make exercise recommendations. Because it doesn't do those things, it is super efficient at planning a workout and recording your weights and reps.",171,77,helpful,79628c2268c8
-FitNotes,google_play,us,2025-06-20,5,25.0,praise,pricing_paywall,"No subscriptions. No ads. No bloated ""AI coaching"". Just clean, intuitive, powerful note-taking built specifically for training.",128,83,recent,1f2a9473f445
-FitNotes,google_play,us,2026-11-27,5,25.1,praise,pricing_paywall,no subscription and just the right features you need to track progress,70,0,recent,a0f79a1257b9
-FitNotes,google_play,us,2026-11-30,5,25.1,praise,ai_recommendations,"For people that don't need AI to do all the work, this is the best app period!!!",80,0,recent,08f852415782
-FitNotes,google_play,us,2026-12-09,5,25.1,praise,updates_redesign,it was perfected years and years ago and it has stayed that way since,69,0,recent+helpful,cfa0b2c58753
-FitNotes,google_play,us,2026-04-05,1,25.1,pricing,pricing_paywall,says it free but the first workout I wanted to log said I had to purchase another app to log reps.,98,0,recent,32fef4dd3bfe
-FitNotes,google_play,us,2026-10-17,1,25.1,pricing,pricing_paywall,Requires PURCHASE of a 2nd app to get anything beyond basic functionality.,74,1,recent,65ef623b1401
-FitNotes,google_play,us,2026-11-24,5,25.1,pricing,pricing_paywall,I've purchased the 9.99 app to support the developer.,53,0,recent+helpful,a835ae61c490
-FitNotes,google_play,us,2019-05-13,5,1.20.0,prompted,,They never beg for reviews,26,56,helpful,47d8fd442bf4
-FitNotes,google_play,us,2023-04-20,5,1.23.1,request,exercise_library,My only criticism is that you cannot mark exercises with multiple muscle groups.,80,37,helpful,4e9110cd2017
-FitNotes,google_play,us,2026-12-06,5,25.1,request,timers_tools,One feature request: Allow me to record dropsets.,49,0,recent+helpful,fbe98694cc04
-Symmetry,app_store,us,2026-06-03,1,7.4.0,billing,billing_cancel_refund,35 dollars just wanted to see.,30,0,recent+helpful,6e93ca7a5873
-Symmetry,app_store,us,2026-06-30,5,7.7.0,complaint,account_login,i keep randomly getting logged out,34,1,recent+helpful,19682d678fd9
-Symmetry,google_play,us,2026-02-07,2,6.13.0,complaint,ai_recommendations,the comments on the scan are generic gym bro AI slop,52,7,recent_ext+helpful,f2d004b1257d
-Symmetry,google_play,us,2026-09-16,2,7.12.0,complaint,data_loss_sync,"they had literally deleted my account and everything I had there: my routines, my ranges, my weights",100,8,recent+helpful,0670080e6634
-Symmetry,google_play,us,2026-09-18,2,7.12.0,complaint,updates_redesign,"Every time I open it, things have moved.",40,4,recent+helpful,4b896d9de336
-Symmetry,google_play,us,2026-11-27,1,7.20.0,complaint,account_login,"I just want to track my progress/numbers, yet, the questions to sign up are suggesting you need to have negative self faults.",125,0,recent+helpful,9749eeb1f317
-Symmetry,app_store,us,2026-12-01,1,7.20.0,incident,pricing_paywall,It's recommending me pro but not letting me click off the free trial screen,75,0,recent+helpful,7214810d591f
-Symmetry,app_store,us,2026-12-03,1,8.0.0,incident,pricing_paywall,I'm stuck in a place where I can only click try free trial bc there no exit button,82,0,recent+helpful,8212970b4a3e
-Symmetry,app_store,us,2026-06-30,5,7.7.0,praise,social_community,i really like the idea of muscle rankings,41,1,recent+helpful,19682d678fd9
-Symmetry,app_store,us,2026-11-23,5,7.20.0,praise,logging_ux_speed,track my lifts and progress without all the bloat and micro transactions,72,0,recent+helpful,b10cf50fb774
-Symmetry,google_play,us,2026-01-30,5,6.12.0,praise,pricing_paywall,the important stuff like the body map and to keep track of your workouts is free,80,14,recent_ext+helpful,719f0efecd7f
-Symmetry,google_play,us,2026-12-06,5,8.0.0,praise,beginners,Was completely lost on what to do at the gym,44,0,recent+helpful,cc6cfaf8fbae
-Symmetry,google_play,us,2025-11-21,2,6.6.0,pricing,pricing_paywall,you can only have 4 planings before having to pay,49,5,recent_ext+helpful,b38d9a9d0d82
-Symmetry,google_play,us,2026-08-03,1,7.8.0,pricing,pricing_paywall,the advertisment on tiktok said it was free but it isnt free at all,67,6,recent+helpful,64dd6752df7a
-Symmetry,app_store,us,2026-10-08,1,7.15.0,switching,data_loss_sync,Switching back to writing in my notes as this app messes up all your stats.,75,0,recent+helpful,96be4844c830
-Alpha Progression,app_store,us,2026-11-13,1,7.7,billing,billing_cancel_refund,"Started it 11/5, canceled 11/12. They billed me on 11/13!",57,0,recent,908492e6394f
-Alpha Progression,app_store,us,2026-10-16,1,7.7,complaint,data_loss_sync,My phone ran out of batteries mid workout. All my progress was gone.,68,0,recent+helpful,73d3f3db8bfd
-Alpha Progression,google_play,us,2025-09-23,2,6.1,complaint,logging_ux_speed,the UI is super clunky,22,15,recent+helpful,ad43d0f1d645
-Alpha Progression,google_play,us,2025-09-23,2,6.1,complaint,timers_tools,"the notifications for rest is tied to your ringer volume, not media volume",74,15,recent+helpful,ad43d0f1d645
-Alpha Progression,google_play,us,2026-09-26,1,7.6,complaint,updates_redesign,you guys are always messing with stuff! Quit messing with it!,61,10,recent+helpful,227f2b5ccdc9
-Alpha Progression,app_store,us,2026-11-24,5,7.7.1,praise,progress_analytics,this app makes progressive overload so easy!,44,0,recent+helpful,78d38d69fa0b
-Alpha Progression,google_play,us,2025-02-10,5,5.1.3,praise,pricing_paywall,The base model (free app) is the best progression tracker I've found.,69,44,helpful,f4e81aa57dd7
-Alpha Progression,google_play,us,2026-12-02,5,7.7.1,praise,ai_recommendations,Builds a workout tailored to you and the exact equipment you have,65,0,recent+helpful,f80bfe152bf7
-Alpha Progression,google_play,us,2023-03-10,2,,pricing,pricing_paywall,"Subscription schemes only, without any possibility to purchase the software once and for all.",93,12,helpful,357067fe610d
-Alpha Progression,google_play,us,2025-08-31,1,6.0,pricing,pricing_paywall,it just keeps bringing up a pop up saying I can have a 14 day free trial then must pay for it,93,4,recent,604bec4fd549
-Alpha Progression,google_play,us,2026-12-07,1,,pricing,pricing_paywall,"everything needs a monthly subscription nowadays, cant just make it a one time purchase",87,1,recent,0052cce6e174
-Alpha Progression,app_store,us,2026-12-09,5,7.7.1,request,export_import,it would be the lack of an MCP server for quickly building custom workouts and exporting my data,96,0,recent+helpful,2ac9ddd32629
-Alpha Progression,google_play,us,2022-11-18,5,2.16.2,request,feature_requests,Wish there were cardio and stretches available,46,36,helpful,da18e2cc2bad
-Alpha Progression,google_play,us,2025-11-27,2,6.2,request,export_import,we should be able to export data (progress and workout plans) either to be saved locally or through email,105,0,recent,3df0420c2d94
-Alpha Progression,app_store,us,2025-03-29,5,5.2.1,support,customer_support,The team is extremely responsive to feedback,44,1,recent+helpful,3baf8c78d88f
-Alpha Progression,app_store,us,2026-01-14,5,6.3.1,switching,pricing_paywall,"I had previously been using the RP Hypertrophy app for about a year, and while that app was great in its own right, I just couldn't justify the cost.",149,0,recent,038230fd50ae
-StrengthLog,google_play,us,2026-09-22,1,,complaint,logging_ux_speed,every update is adding so many more clicks/steps to get where I'm going,71,0,recent+helpful,6e91c0965277
-StrengthLog,google_play,us,2026-12-01,2,,complaint,ai_recommendations,I was so disappointed to log in and see a privacy notice that included AI assistants.,85,0,recent+helpful,f6cf0f378b69
-StrengthLog,app_store,us,2023-10-22,1,6.0,incident,programs_plans,They removed the Starting Strength program in the last update with no explanation,81,0,recent+helpful,4f8c7d1867fc
-StrengthLog,app_store,us,2026-09-18,2,9.0,incident,updates_redesign,they made what was working worse by pushing social & gamification features to the top,85,0,recent+helpful,4aaa3ae8594b
-StrengthLog,app_store,us,2026-09-26,1,9.0.4,incident,updates_redesign,New app layout is awful,23,0,recent,23b5fff109ab
-StrengthLog,app_store,us,2026-10-16,2,9.0.9,incident,pricing_paywall,they have limited the number of free custom workout templates you can add to 5 when previously there was no limit,113,0,recent+helpful,757cbbbb5c09
-StrengthLog,app_store,us,2022-09-19,5,5.3,praise,logging_ux_speed,Entering workouts while working out is actually not irritating (magic).,71,1,recent+helpful,e2a4c219f31e
-StrengthLog,app_store,us,2023-08-23,5,5.11.2,praise,pricing_paywall,They give a lot away in the free version,40,2,recent+helpful,df892e7dc2b7
-StrengthLog,google_play,us,2026-03-16,1,8.0.1,praise,offline,"At first, it was awesome, no internet needed, flexible, kinda limitless, even the free version.",95,3,recent+helpful,1e684d37ad3c
-StrengthLog,google_play,us,2026-11-20,5,9.2.1,praise,pricing_paywall,The free version has everything you need but the paid subscription does actually give you useful information and tools.,119,19,recent+helpful,d2659365322c
-StrengthLog,google_play,us,2026-12-07,5,9.2.3,praise,exercise_library,especially love the videos and the diagrams of muscles targeted,63,0,recent+helpful,3dfa5be71290
-StrengthLog,app_store,us,2025-06-20,1,7.1.3,pricing,pricing_paywall,These subscription models have gotten out of control.,53,0,recent,035f59fa48fa
-StrengthLog,google_play,us,2026-11-07,5,9.1.2,request,pricing_paywall,My only complaint is that I wish there was a one-time payment I could make to the developer,91,17,recent+helpful,a7909dbefaeb
-StrengthLog,google_play,us,2026-12-01,5,9.2.3,support,customer_support,One little email and they recovered everything.,47,0,recent+helpful,2bc736ac8653
-StrengthLog,app_store,us,2026-12-08,3,9.2.3,watch,wearables,"since the update, my workouts only sync with my applewatch about 50% of the time",80,0,recent+helpful,93d86a659346
-MacroFactor Workouts,app_store,us,2026-01-31,1,1.1.1,complaint,logging_ux_speed,I paid for a tool and got a maze.,33,2,recent+helpful,63356a75201c
-MacroFactor Workouts,app_store,us,2026-02-12,2,1.1.3,complaint,timers_tools,No audio on rest timer,22,0,recent+helpful,60b037f50f74
-MacroFactor Workouts,app_store,us,2026-08-07,1,1.2.4,complaint,bugs_crashes,"For more than a month, core functionality was broken for me.",60,0,recent,c1d8914b4d61
-MacroFactor Workouts,app_store,us,2026-12-09,1,1.5.0,complaint,ai_recommendations,"ignoring it takes a lifetime to set up, after all that and specifying full body, it wouldn't give me full body workouts?",120,0,recent,09cf520978c2
-MacroFactor Workouts,google_play,us,2026-01-13,1,1.0.1,complaint,programs_plans,The coaching is not designed with any thought to female workouts or anyone who would like to work on their lower body more than their upper body.,145,15,recent,c56c10576bcd
-MacroFactor Workouts,google_play,us,2026-01-17,2,1.0.1,complaint,ai_recommendations,The workout generator will give you weird weight suggestions such as 18.5 lb for dumbbells.,91,20,recent+helpful,2ab777adc52a
-MacroFactor Workouts,google_play,us,2026-01-20,2,,complaint,logging_ux_speed,I uninstalled after 30 mins because of the inability to do a basic thing like change the order of exercises if a machine is occupied!,133,0,recent+helpful,1592457c6594
-MacroFactor Workouts,google_play,us,2026-02-03,2,1.1.2,complaint,ai_recommendations,"only does progression with the app generated ones, if you add an exercise, no progression for that exercise",107,12,recent+helpful,5aae282516e1
-MacroFactor Workouts,app_store,us,2026-01-13,5,1.0.1,praise,ai_recommendations,"It takes on all the calculating and thinking, I just have to execute.",69,1,recent+helpful,f9f11935f76b
-MacroFactor Workouts,google_play,us,2026-12-03,3,1.4.5,pricing,pricing_paywall,will only spend to avoid carrying excels to the gym,51,0,recent+helpful,caf9c663e5cb
-MacroFactor Workouts,google_play,us,2026-01-15,5,1.0.1,request,feature_requests,The app also needs a way to track cardio.,41,10,recent+helpful,fd8771e0ef25
-MacroFactor Workouts,google_play,us,2026-12-04,5,1.4.5,support,customer_support,The support team is genuinely amazing!!,39,0,recent+helpful,260b2c9af682
-MacroFactor Workouts,app_store,us,2026-01-13,5,1.0.1,switching,ai_recommendations,Most workout apps are just digital notebooks—you have to guess when to add weight or add sets.,94,1,recent+helpful,5d7349a236a4
-MacroFactor Workouts,app_store,us,2026-12-07,5,1.5.0,switching,,I came from RP Hypertrophy,26,0,recent,b89eb36d6693
-MacroFactor Workouts,google_play,us,2026-12-10,5,1.4.5,switching,,moved over from fitbod,22,0,recent+helpful,7c3060d98749
-MacroFactor Workouts,app_store,us,2026-02-10,4,1.1.3,watch,wearables,I would love to have the ability to track stuff on my watch while I workout kind of like the app heavy,102,1,recent+helpful,d97f79247489
-Gym WP,app_store,us,2026-04-26,3,2.3.18,complaint,customer_support,"Not kidding, I get multiple an hour!",36,1,recent+helpful,17b8a1ed5b0d
-Gym WP,app_store,us,2026-07-08,1,2.3.49,complaint,pricing_paywall,If you have an iPhone don't get the app unless you want to pay.,63,0,recent+helpful,be47a936b7f0
-Gym WP,google_play,us,2023-06-06,1,9.4.1,complaint,ads,it is basically an ad everyday telling you you aren't premium,61,74,recent+helpful,88a6a1a456cf
-Gym WP,google_play,us,2026-11-03,2,,complaint,progress_analytics,una vez se acabó la membresía no me deja ver ningún registro de mis entrenamientos,82,0,recent,9b88f96c68fd
-Gym WP,google_play,us,2026-11-04,3,10.28.1,complaint,ai_recommendations,the AI recommendations are just a few pre-made messages that are usually the same,81,0,recent+helpful,1020bc38eeb4
-Gym WP,app_store,us,2025-10-05,1,2.2.12,incident,pricing_paywall,the free version does not allow you to continue using the workouts you have made,80,0,recent+helpful,612f65d6f9a0
-Gym WP,google_play,us,2022-12-30,1,8.1.1,incident,pricing_paywall,"The previous annual subscription was on average $10, fair and extremely under price.",84,41,recent+helpful,5b4fd40ef0a4
-Gym WP,app_store,us,2026-05-15,5,2.3.24,praise,programs_plans,47 y/o dad getting back in shape thanks to this guidance.,57,0,recent+helpful,693ede67ae31
-Gym WP,google_play,us,2020-03-29,2,6.4.1,pricing,pricing_paywall,everything is locked behind a paywall and never relents on conveying to the user that they need to cough up the dough,117,110,helpful,c9cc96227724
-Gym WP,google_play,us,2021-10-28,2,7.3.4,pricing,pricing_paywall,"If the human body, weights and other training equipment or the exercises changed every month, then a subscription might perhaps be justified.",141,20,helpful,c9f1d8983562
-Gym WP,google_play,us,2023-11-02,2,9.7.1,pricing,pricing_paywall,"I'd pay $40 for this once to own it, but yearly?",48,33,recent+helpful,9d1377486542
-Gym WP,google_play,us,2024-10-03,2,10.3.0,pricing,pricing_paywall,"after adding a few exercises I clicked ""save"" and was taken to a ""buy now"" page instead",87,2,recent+helpful,a507cb269a8b
-Gym WP,app_store,us,2025-07-16,1,2.2.03,prompted,,"everytime it asks me to evaluate, even though i had evaluated before, I take off one star",89,0,recent+helpful,916d90ef30c0
-Gym WP,app_store,us,2025-12-27,4,2.2.34,request,timers_tools,I wish we could also record RIR,31,1,recent+helpful,fafe7fff140d
-Gym WP,google_play,us,2024-01-08,4,9.9.2,request,feature_requests,Would like to see a pause button added and some kettlebell exercises would be a great addition.,95,90,recent+helpful,bd3e6192347e
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-06-19,1,21,complaint,ads,the amount of ads makes it unusable,35,84,helpful,837686e0b4d7
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-11-24,1,36,complaint,ads,you open the app and are welcome with ad. you close first add to choose language.,81,223,helpful,febc007db51b
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-11-24,1,36,complaint,ads,once i dennied i got unskipable 60s add,39,223,helpful,febc007db51b
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-12-04,1,36,complaint,ads,this is another vibecoded ad simulator,38,26,helpful,f2105c48cbf0
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-13,1,42,complaint,ads,It feels less like an app and more like an advertising platform.,64,98,recent_ext+helpful,eb9b3a21fbdb
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-21,1,42,complaint,ads,I can't even get into the main screen before I watched 5 ad videos.,67,18,recent_ext+helpful,750b624ff788
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-05,1,46,complaint,ads,This is fastest app which I've uninstalled in under 5 mins.,59,8,recent+helpful,1a87499c9053
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-07-08,4,26,praise,ads,A bit too much adds but its okey I understand that they have to earn something from the apps too.,97,91,helpful,a9305346c226
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-03-31,4,,praise,beginners,want to get a gud body with zero knowledge on gym,49,6,helpful,3c558598a3e5
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-07-30,5,42,praise,offline,for the fact that it can still offer workouts offline 5 star for you guys,73,33,recent_ext+helpful,9aed8a85e78f
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-06-13,4,40,prompted,,Here's a polished feedback you can use for a fitness app:,57,13,helpful,e206dfbb2cb3
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-22,5,44,prompted,,"The process was smooth from start to finish, and the customer support was incredibly helpful. I will definitely be using this again!",132,9,recent_ext+helpful,670ceed0bb4b
-Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-06,1,46,prompted,ads,abhi tak app hi open nhi hua hai aur feedback wala option aa gya,64,0,recent,c811f4c9e3fc
-Stronger,google_play,us,2026-11-25,1,5.2.5,billing,billing_cancel_refund,I'm now stuck with a $43 charge from this app.,46,2,recent+helpful,c6aa8459f69a
-Stronger,app_store,us,2026-12-08,2,7.0.6,complaint,updates_redesign,Every time this app has gotten an update it's become more cumbersome and unpleasant to use.,91,0,recent,4d3f5c941014
-Stronger,google_play,us,2026-12-06,2,5.2.5,complaint,updates_redesign,feels as if it was abandoned for the apple version which is far ahead in terms of development and updates,105,1,recent+helpful,a0eb97d32af0
-Stronger,app_store,us,2026-12-01,2,7.0.4,incident,ai_recommendations,Try to add AI to make your app cool and new and completely ruin the rest of the app.,84,0,recent+helpful,9bcfcda11d0d
-Stronger,app_store,us,2026-12-01,4,7.0.4,incident,updates_redesign,the recent update removed the feature where I can log my workouts later on in the week,86,0,recent+helpful,63c2b75ce1b4
-Stronger,app_store,us,2026-12-05,1,7.0.5,incident,bugs_crashes,App freezes every time I go to swap out an exercise or delete one.,66,0,recent+helpful,54c923541956
-Stronger,google_play,us,2026-01-10,1,4.5.1,incident,pricing_paywall,There's zero option to use this app for free.,45,50,recent+helpful,a5ecbea2735d
-Stronger,google_play,us,2023-04-19,4,2.1.0,praise,social_community,Very Good app if your driven by competition,43,10,recent+helpful,5e17023764e9
-Stronger,app_store,us,2026-01-03,1,4.5.1,pricing,pricing_paywall,then I closed that and it gave me a $20/y option,48,0,recent+helpful,d932d99f3ebb
-Stronger,app_store,us,2026-01-04,5,4.5.1,pricing,pricing_paywall,I have to pay for premium to get the one thing that it was advertised for.,74,1,recent+helpful,597c9f39f4e3
-Stronger,google_play,us,2024-07-29,1,4.0.3,pricing,pricing_paywall,if your main feature is behind an insane paywall then its not free,66,59,recent+helpful,896fecf7c88f
-Stronger,google_play,us,2026-01-10,1,4.5.1,pricing,pricing_paywall,Save your time if you're coming from Tiktok.,44,50,recent+helpful,a5ecbea2735d
-Stronger,google_play,us,2026-01-02,1,4.5.1,prompted,,"Tiktok has everyone pushing this app, but its not being pushed as an advertisement.",83,38,recent+helpful,a6351a1fbecd
-Stronger,app_store,us,2025-12-28,4,4.5.1,request,exercise_library,I wish there would be more calisthenics exercises,49,4,recent+helpful,24f587ada599
-Stronger,google_play,us,2026-08-12,2,5.2.5,request,feature_requests,you cannot pause your workouts,30,5,recent+helpful,1168d116c82a
-Stronger,google_play,us,2026-07-28,2,5.2.5,support,export_import,I finally had to use my state's health data act to get an export of my data,75,0,recent+helpful,b0118a1744c2
+app,store,country,date,stars,version,topic,theme,quote,quote_chars,thumbs_up,sample,seen_in,rid
+Strong,app_store,us,2026-03-30,1,6.3.0,complaint,data_loss_sync,Constant sync issues every workout.,35,0,recent,reading_sample,9914bcf899ab
+Strong,app_store,us,2026-12-04,4,6.6.0,complaint,bugs_crashes,I can't get the rest timer to close even after completing and closing my workout.,81,0,recent,reading_sample,f42a761b7760
+Strong,app_store,us,2026-12-09,1,6.6.1,complaint,account_login,"Tried numerous times to reset my password, but it never worked.",63,0,recent,reading_sample,9d80ee0d25d5
+Strong,google_play,us,2024-03-24,2,2.7.3,complaint,updates_redesign,A dead app that is no longer being developed but still asking for money from users.,83,47,recent,reading_sample,b323dcbbfb55
+Strong,google_play,us,2026-11-27,2,v6.3,complaint,exercise_library,the list of exercises is never updated,38,7,recent+helpful,reading_sample,8c04d669138d
+Strong,app_store,us,2017-10-03,1,4.22,incident,pricing_paywall,the greedy app makers decided that they want to charge monthly and yearly fees that are ridiculously high,105,32,helpful,reading_sample,22676defb970
+Strong,app_store,us,2025-05-20,1,6.0.3,incident,updates_redesign,they've regressed basic app performance so much that it's a step backward,73,1,helpful,reading_sample,3a2e4c8fa48c
+Strong,app_store,us,2019-09-23,5,5.11,praise,wearables,I love the Apple Watch app so I can quickly look at my wrist to see what is next up,83,36,helpful,reading_sample,d38d1d892fa7
+Strong,app_store,us,2026-12-01,5,6.6.0,praise,pricing_paywall,there are no ads and even though there is premium version there's no need to have it and they don't constantly push it on you,125,0,recent+helpful,reading_sample,919300d25534
+Strong,google_play,us,2026-11-29,5,v6.3,praise,logging_ux_speed,"Straightforward app, no clutter.",32,0,recent+helpful,reading_sample,7cd7f6781867
+Strong,app_store,us,2019-09-23,5,5.11,pricing,pricing_paywall,"There is a subscription fee which is the most annoying part of the app, but it keeps the developer in business",110,36,helpful,reading_sample,d38d1d892fa7
+Strong,google_play,us,2018-10-14,4,1.21.1,pricing,pricing_paywall,id way rather just make my own Excel sheets than spend hundreds of dollars per year,83,82,helpful,reading_sample,c071b670c1ca
+Strong,google_play,us,2021-03-02,2,2.6.3,pricing,pricing_paywall,"the one time payment to unlock the app is about $99 USD, completely ridiculous",78,63,helpful,reading_sample,115c6704ce4b
+Strong,google_play,us,2022-02-17,1,2.7.6,pricing,pricing_paywall,"as soon as I got to know that you can create only 3 custom workout templates, I was let down!",93,206,helpful,reading_sample,9342604c45ba
+Strong,google_play,us,2026-11-15,2,v6.2.8,pricing,pricing_paywall,I asked Claude to remake this app and it did it in like 10 minutes. the pro features in this are way overpriced,111,0,recent+helpful,reading_sample,8b2b2a8b673f
+Strong,google_play,us,2026-11-22,1,v6.3,pricing,pricing_paywall,bank size is tied to subscription. scummy,41,0,recent,reading_sample,12c2db6595fe
+Strong,app_store,us,2026-12-02,4,6.6.0,request,ai_recommendations,I have to take screenshots of my workouts to import into ChatGPT. Needs an api or ChatGPT interface,99,0,recent,reading_sample,5293dd53354c
+Strong,app_store,us,2026-12-02,4,6.6.0,request,feature_requests,I really would like the app to have a pause function.,53,0,recent,reading_sample,33656995d19f
+Strong,app_store,us,2026-12-08,5,6.6.0,request,timers_tools,Can you please add notes for workouts in addition to exercise Notes?,68,0,recent,reading_sample,f1df5c4bf070
+Strong,google_play,us,2026-11-13,5,v6.2.9,request,timers_tools,"it could be made even better if users could create their own custom ""set types""",79,1,recent,reading_sample,bd4a39645caa
+Strong,app_store,us,2025-07-12,1,6.1.1,switching,,"I switched to Hevy, and I'm not coming back.",44,0,recent,keyword_context,65378162bd1f
+Strong,app_store,gb,2026-08-06,3,6.4.3,switching,pricing_paywall,I've now officially migrated to Hevy's lifetime subscription.,61,0,recent,keyword_context,8394a49eb36c
+Strong,app_store,us,2026-06-03,1,6.4.0,watch,wearables,The Apple Watch <-> iPhone sync engine is *terrible*.,53,0,recent,reading_sample,5cd353ab961f
+Strong,google_play,us,2025-09-05,3,,watch,wearables,needs a wear os companion app that I can see the current workout and set timers and go to the next set,102,0,recent,keyword_context,be56b1484a1d
+Strong,google_play,us,2026-12-02,5,v6.3,watch,wearables,It's super handy to be able to complete your set on the watch and start the rest timer without having to pick up your phone.,124,0,recent+helpful,reading_sample,3cbb8b846f52
+Hevy,app_store,us,2026-12-01,1,3.3.0,complaint,social_community,"If you want your workout log to function like Instagram, Hevy is for you.",73,0,recent,reading_sample,4928675d7e5c
+Hevy,google_play,us,2025-03-21,1,2.2.0,complaint,integrations_health,it has a huge problem with syncing with healthy connect,55,45,helpful,reading_sample,9f4db728bf1e
+Hevy,google_play,us,2026-05-30,1,3.0.13,complaint,social_community,"The default visibility for workouts is ""EVERYONE"".",50,2,recent_ext,reading_sample,13c9969904d5
+Hevy,google_play,us,2026-11-23,3,3.2.8,complaint,ai_recommendations,please revert the keyboard layout and remove chatgpt,52,0,recent,keyword_context,df7e7176d07f
+Hevy,google_play,us,2026-12-10,5,3.3.0,complaint,social_community,The social media aspect to it is a huge turn off.,49,0,recent+helpful,reading_sample,0646e2044849
+Hevy,app_store,us,2026-11-25,1,3.2.8,incident,data_loss_sync,The latest release has a bug that will delete your entire workout before you can save it.,89,0,recent,reading_sample,89a4f21f55bf
+Hevy,app_store,us,2026-12-02,1,3.3.0,incident,integrations_health,Heavy now requires consent to sensitive health data processing OR account deletion.,83,0,recent,reading_sample,e0fe9b5d9902
+Hevy,app_store,us,2026-12-04,1,3.3.0,incident,integrations_health,you have to delete the app if you don't agree - which is crazy after paying for it!,83,0,recent,reading_sample,53c0b4805239
+Hevy,app_store,us,2026-12-08,1,3.4.0,incident,integrations_health,Cant use the app with agreeing to share your health data,56,0,recent,reading_sample,54981b169953
+Hevy,google_play,us,2025-12-08,1,2.5.4,incident,updates_redesign,"Before the update, you can just type the times in, but for some reason they took it away and made the recording process more tedious.",133,10,recent_ext,reading_sample,33ce534705a3
+Hevy,google_play,us,2026-12-02,1,3.3.0,incident,integrations_health,as of today heavy requires you accept them using and processing your biometrics and health data or you can no longer use the app.,129,2,recent,keyword_context,c6d4c83091b7
+Hevy,google_play,us,2026-12-07,1,3.3.0,incident,integrations_health,one star because I can't opt-out of sharing my personal health data,67,0,recent,keyword_context,dbd87070e53b
+Hevy,app_store,us,2026-12-05,5,3.4.0,praise,ai_recommendations,Great UI and integration within Chat GPT,40,0,recent,keyword_context,ad78d41a1d3c
+Hevy,google_play,us,2025-11-03,5,2.5.1,praise,logging_ux_speed,The interface is very well designed... I'm a developer and trust me that is not an easy accomplishment.,103,120,recent_ext,reading_sample,b4a463351134
+Hevy,google_play,us,2026-02-11,5,2.5.11,praise,pricing_paywall,"so much is offered on the free version it's unbelievable, I will willingly pay for it because they deserve it for being so generous",131,41,recent_ext,reading_sample,fe626751335f
+Hevy,google_play,us,2026-08-31,5,3.1.11,praise,export_import,I regularly export my data to ChatGPT to analyze progress and discuss my training.,82,1,recent_ext,keyword_context,bcdf258db3bd
+Hevy,google_play,us,2026-11-27,5,3.3.0,praise,ai_recommendations,Connects to GPT and Claude currently.,37,0,recent+helpful,keyword_context,6f429365a9bf
+Hevy,google_play,us,2026-12-09,5,3.3.0,praise,pricing_paywall,"fire app, crazy value, nothing else comes close to the amount of features this app has",86,0,recent,reading_sample,761b3cb1febf
+Hevy,app_store,us,2024-12-23,5,2.0.14,pricing,pricing_paywall,I bought the lifetime membership (PLEASE don't ever remove this option,70,1,helpful,reading_sample,482a4d837de6
+Hevy,app_store,us,2026-12-04,5,3.3.0,pricing,pricing_paywall,Lifetime plan is such a good value.,35,0,recent,keyword_context,b4c8c7d23025
+Hevy,google_play,us,2025-09-11,5,2.4.2,pricing,pricing_paywall,"I use the monthly paid version ($2.99 a month), and it's exactly what I needed in a workout tracking app.",105,140,helpful,reading_sample,23e382f785e5
+Hevy,google_play,us,2026-01-19,2,2.5.6,pricing,pricing_paywall,you need to pay for premium to be able to add more than 7 custom exercises,74,4,recent_ext,reading_sample,3aceee2178a1
+Hevy,google_play,us,2026-03-01,1,3.0.0,pricing,pricing_paywall,App demands an annual paid subscription from the very begining with no access to the interface.,95,10,recent_ext,reading_sample,fd709a926e96
+Hevy,google_play,us,2026-07-28,1,3.1.5,pricing,pricing_paywall,"Only four workouts, so if you want to have as little as a one-week cycle, pay up.",81,8,recent_ext,reading_sample,ba07c97c53e9
+Hevy,app_store,us,2026-05-31,4,3.0.14,prompted,,I've done 100 workouts on the app so far and it asked me to review,66,0,helpful,keyword_context,ea617b2ffa9f
+Hevy,google_play,us,2026-03-01,1,3.0.0,prompted,,Many of the 5 star reviews look like they are written by AI and not real people.,80,10,recent_ext,reading_sample,fd709a926e96
+Hevy,google_play,us,2026-03-21,5,3.0.3,prompted,,"I completed my 50th workout today, and hevy asked me to give a review",69,1,recent_ext,keyword_context,6bedd50d78d9
+Hevy,google_play,us,2026-06-08,1,3.0.15,prompted,,Don't show popups begging me for a review. It's desperate and embarrassing.,75,2,recent_ext,keyword_context,f247c0d76bb1
+Hevy,app_store,us,2026-12-10,4,3.4.2,request,ai_recommendations,If it worked a little better with chat gpt it would be 5 star,61,0,recent,reading_sample,839794fdb2dd
+Hevy,google_play,us,2026-09-18,1,3.1.14,request,timers_tools,Notes are not saved for the next workout; that is a basic and essential feature.,80,12,recent_ext,reading_sample,0d9948544562
+Hevy,google_play,us,2026-12-10,4,3.3.0,request,timers_tools,a rest timer between individual sets within a single exercise is really missing,79,0,recent,reading_sample,46add0115545
+Hevy,app_store,us,2023-11-09,5,1.30.21,switching,export_import,I previously used Strong (which was convenient because you can transfer data from Strong to Hevy),97,3,helpful,reading_sample,6e254c5abb1c
+Hevy,app_store,us,2026-11-30,5,3.3.0,switching,pricing_paywall,"Was using FITBOD, switched to heavy and get all the same capabilities but for free.",83,0,recent,keyword_context,6213f86e7f7c
+Hevy,app_store,us,2026-12-01,1,3.3.0,switching,social_community,"I do not need the social features, but my workout log forces a ""Discovery"" feed.",80,0,recent,reading_sample,4928675d7e5c
+Hevy,google_play,us,2026-07-13,5,3.1.2,switching,pricing_paywall,"After using Jefit for 10 years, I bought the lifetime version of this app and I think it was a steal.",101,0,recent_ext,keyword_context,3dacdeb2af34
+Hevy,app_store,us,2026-07-15,3,3.1.3,watch,wearables,your previous routine values like reps and weight are not gonna load on the watch,81,0,helpful,reading_sample,f28b49b2ebcf
+Hevy,app_store,us,2026-12-05,1,3.4.0,watch,wearables,"No longer remains connected to Apple Watch, meaning that heart rate data is not collected correctly.",100,0,recent,reading_sample,412c0a3e5c9c
+Hevy,google_play,us,2025-03-01,5,2.1.6,watch,wearables,"it even has a free, perfectly set up Android Wear app too",57,66,helpful,reading_sample,a42de3a84294
+Hevy,google_play,us,2026-10-26,1,3.2.2,watch,wearables,I can not leave the Hevy app when a workout is active,53,0,recent_ext+helpful,reading_sample,ccb46f743332
+JEFIT,google_play,us,2022-09-05,1,11.13,billing,billing_cancel_refund,I paid $65.99 for the annual subscription and the Discover page is blank,72,9,helpful,reading_sample,ad09b035eaa1
+JEFIT,app_store,us,2025-12-05,1,16.0.1,complaint,ads,there is a pop up literally every 5 seconds for the same exact thing they're advertising,88,2,recent,reading_sample,59b73b712dc4
+JEFIT,app_store,us,2026-12-01,1,17.4.0,complaint,updates_redesign,if I didn't have 13 years of workout history locked into this app I would have ditched it a few years ago,105,0,recent+helpful,reading_sample,a0bf307d9fdb
+JEFIT,app_store,us,2026-12-06,1,17.4.3,complaint,programs_plans,the app won't let you go back and do those workouts,51,0,recent,reading_sample,27b6bce1ff69
+JEFIT,google_play,us,2025-03-12,4,11.41.4,complaint,logging_ux_speed,I have to press 3 buttons and wait 4 screens just to finish the workout,71,26,helpful,reading_sample,d2f0a33da702
+JEFIT,google_play,us,2026-04-11,1,16.3.3,complaint,updates_redesign,they kept tweaking the interface and ruining the flow,53,12,recent+helpful,reading_sample,b0d875f4f012
+JEFIT,google_play,us,2026-04-11,1,16.3.3,complaint,ai_recommendations,now it gives you annoying 'AI' suggested progressions which I dont need,71,12,recent+helpful,reading_sample,b0d875f4f012
+JEFIT,google_play,us,2026-12-07,3,,complaint,logging_ux_speed,they've overcomplicated it to the point that I'm looking for a new app now,74,1,recent,reading_sample,1a8d9e332b5d
+JEFIT,google_play,us,2026-12-07,3,17.10.1,complaint,updates_redesign,with every update they seem to manage to make the UI just a bit more unbearable,79,0,recent+helpful,reading_sample,cb12aae41ee6
+JEFIT,google_play,us,2026-12-08,3,17.10.1,complaint,pricing_paywall,it seems to be getting overcluttered and overpriced,51,0,recent+helpful,reading_sample,0342b8d7b901
+JEFIT,google_play,us,2026-10-30,1,17.4.0,incident,data_loss_sync,I never thought changing plans would erase all the workouts I refined and developed for years.,94,3,recent+helpful,reading_sample,bee2b7f05111
+JEFIT,google_play,us,2026-04-23,5,17.0.1,praise,pricing_paywall,"Free version is not crippled. Decided to pay, not for features, but because I liked it so much!",95,53,recent+helpful,reading_sample,8d2d303b25cf
+JEFIT,app_store,us,2026-04-16,1,17.0.0,pricing,wearables,You can no longer use your smart watch. You have to pay to do that.,67,0,recent+helpful,reading_sample,ca4c50eebd2a
+JEFIT,app_store,us,2026-12-07,1,17.4.3,pricing,pricing_paywall,every time push a button it takes me to a sales page,52,0,recent,reading_sample,276489461296
+JEFIT,google_play,us,2026-12-08,1,17.11.0,pricing,pricing_paywall,don't love that I purchased the app early on and don't have access to all features,82,0,recent+helpful,reading_sample,56b70a76f993
+JEFIT,app_store,us,2026-12-04,5,17.4.2,request,exercise_library,wish they had more planet fitness machines to choose from,57,0,recent,reading_sample,629eec01a7b9
+JEFIT,app_store,us,2026-12-07,3,17.4.3,request,feature_requests,App needs a pause button,24,0,recent,reading_sample,28003ca0e388
+JEFIT,google_play,us,2024-05-20,4,11.39.22,request,logging_ux_speed,Please bring back the sliders for weights and reps!,51,29,helpful,reading_sample,5e18a8212cc9
+JEFIT,google_play,us,2026-02-23,5,16.2.7,support,customer_support,The support team is always very responsive and receptive to feedback!!,70,23,recent+helpful,reading_sample,5cd05b1fd8d0
+JEFIT,app_store,us,2025-10-06,1,15.3.4,switching,ai_recommendations,Switched over to Fitbod and it does exactly what I need.,56,1,recent,keyword_context,0c0d282620cc
+JEFIT,google_play,us,2025-11-14,1,15.2.2,switching,,Friend recommended Hevy. Gonna try that instead.,48,10,recent,reading_sample,019ffe3a5c24
+JEFIT,google_play,us,2026-06-19,1,17.1.0,switching,ai_recommendations,I have moved to Caliber after the incessant asking to use this stupid AI features in the app.,93,25,recent,reading_sample,0833585665fb
+Liftoff,app_store,us,2026-08-04,1,2.15.0,billing,billing_cancel_refund,I never got the notification that my trial was ending.,54,2,recent,reading_sample,7e16aa468f21
+Liftoff,app_store,us,2026-08-04,1,2.15.0,billing,billing_cancel_refund,So it charged me 79.99 for the year.,36,2,recent,reading_sample,7e16aa468f21
+Liftoff,app_store,us,2026-10-09,1,2.16.4,billing,billing_cancel_refund,$80 for 10 Minutes of Use.,26,1,recent,reading_sample,7ca649595c44
+Liftoff,google_play,us,2026-05-27,1,2.13.15,billing,billing_cancel_refund,Accepted the 7-day free trial and was immediately charged for a full year of Pro.,81,26,recent_ext,reading_sample,43deaa8c69b2
+Liftoff,google_play,us,2026-08-25,1,2.15.1,billing,billing_cancel_refund,"No monthly subscription or anything, immediate 12 month charge right away.",74,11,recent_ext+helpful,reading_sample,2b63614e0d36
+Liftoff,google_play,us,2026-12-06,1,2.18.5,billing,billing_cancel_refund,"I did a 7 day free trial, set it to remind me before it ended, it never reminded me and I lost $80",98,0,recent+helpful,reading_sample,eb2292426496
+Liftoff,app_store,us,2026-08-13,1,2.15.1,complaint,ai_recommendations,"the app rewards frequency and volume over intensity, making it fairly useless for strength athletes",99,1,recent,reading_sample,178c101da62c
+Liftoff,google_play,us,2026-12-03,1,2.18.5,complaint,pricing_paywall,I wasted a lot of time just going through the 200 setup questions,65,8,recent+helpful,reading_sample,41d366c6e652
+Liftoff,google_play,us,2026-12-07,1,2.18.6,complaint,performance_battery,"worst optimised app I have ever used, crashed by phone 2 times, always lags/freezes",83,1,recent+helpful,reading_sample,c11b79979e6b
+Liftoff,google_play,us,2026-12-07,3,2.18.6,complaint,updates_redesign,every 2 weeks the entire ui changes,35,0,recent+helpful,reading_sample,185b999993e0
+Liftoff,app_store,us,2026-12-09,4,2.18.7,incident,updates_redesign,Only issue is the new ui update.,32,0,recent,reading_sample,27ac23162076
+Liftoff,google_play,us,2026-12-08,1,2.18.6,incident,updates_redesign,latest update is trash and is a real downgrade. hope they revert it back.,73,0,recent+helpful,reading_sample,e080cded512f
+Liftoff,app_store,us,2025-06-02,5,2.4.9,praise,social_community,I'm a gamer so personally I love the rank system.,49,2,helpful,reading_sample,4850b0a58bf7
+Liftoff,google_play,us,2024-06-29,5,1.13.0,praise,pricing_paywall,"It's literally free, and even the pro features can be unlocked by earning eggs through exercising.",98,77,helpful,reading_sample,aef9203050ea
+Liftoff,google_play,us,2026-06-22,5,2.13.20,praise,motivation_results,This app has made my every day feel better and I don't dread going to the gym anymore.,86,33,recent_ext+helpful,reading_sample,6aeaa6ccdf80
+Liftoff,app_store,us,2026-03-29,2,2.12.2,pricing,pricing_paywall,The TikTok ad showed how cool the app is,40,0,helpful,reading_sample,2dad6a42e456
+Liftoff,app_store,us,2026-12-09,1,2.18.7,pricing,pricing_paywall,The first week or so it is amazing then you can't do anything without paying money and upgrading to the pro version,115,0,recent,reading_sample,9dddce0b0ce9
+Liftoff,google_play,us,2026-05-14,1,,pricing,pricing_paywall,seen videos saying its free not saying its for only 7 days,58,11,recent_ext+helpful,reading_sample,c51837d7f351
+Liftoff,google_play,us,2024-12-19,5,2.0.2,prompted,,I never leave reviews for apps and hate when they ask me to do it.,66,26,recent_ext,reading_sample,cbd0f6170281
+Liftoff,google_play,us,2025-03-27,5,2.2.1,prompted,,The app asks for a review before you get to use it.,51,0,recent_ext,keyword_context,3101bfec95d6
+Liftoff,google_play,us,2026-03-18,1,,prompted,,asking for a review before app setup is even finished is wild,61,1,recent_ext,keyword_context,2f6091df50c3
+Liftoff,google_play,us,2026-08-15,1,,prompted,,"asked for a review before I even did anything, instant 1 star",61,1,recent_ext,keyword_context,6c0bc0e467eb
+Liftoff,app_store,us,2026-12-09,4,2.18.7,request,logging_ux_speed,The only thing I would change is the number of taps to end a workout.,69,0,recent,reading_sample,cbe97a685dc1
+Liftoff,google_play,us,2024-12-14,4,2.0.2,request,feature_requests,I do wish I could separately track my left/right hands and legs when doing single arm/leg workouts,98,66,recent_ext+helpful,reading_sample,80dadb2db69f
+Liftoff,google_play,us,2026-05-27,1,2.13.15,support,customer_support,"The developer responded to one email, saying ""sorry about that"", and then they stopped replying.",96,26,recent_ext,reading_sample,43deaa8c69b2
+Liftoff,google_play,us,2026-08-12,1,2.15.1,switching,,Uninstalled and going back to Strong.,37,5,recent_ext+helpful,reading_sample,5ca7e7c826c6
+Lyfta,google_play,us,2026-02-13,1,1.541,billing,billing_cancel_refund,"I cancelled the subscription within a 1 hours of being charged, but was informed that no refund would be issued",111,47,recent+helpful,reading_sample,75d82b9e2a58
+Lyfta,app_store,us,2026-07-12,1,1.150,complaint,exercise_library,"This app is full of typos, workouts in languages I don't know",61,0,recent+helpful,reading_sample,c33d5b96d1fd
+Lyfta,google_play,us,2025-06-09,5,1.478,complaint,social_community,My only gripe is the social media style homepage...,51,41,helpful,reading_sample,af2adf31c262
+Lyfta,google_play,us,2026-11-07,1,1.612,complaint,account_login,the app forces you to complete a fairly long questionnaire AND sign in with your account before you can use it,110,43,recent+helpful,reading_sample,77de3ee963f8
+Lyfta,google_play,us,2026-12-04,1,,complaint,exercise_library,The app also almost exclusively uses AI art work.,49,0,recent+helpful,reading_sample,8606f49572c2
+Lyfta,google_play,us,2026-12-05,1,1.621,complaint,updates_redesign,"It's not that the new UI is worse, but the frequency of changes is problematic.",79,1,recent+helpful,reading_sample,817234c66468
+Lyfta,app_store,us,2026-10-04,1,1.163,incident,pricing_paywall,once I get to the last page it says it's free for 2 weeks and then $60/year,75,0,recent+helpful,reading_sample,d831fb974c22
+Lyfta,app_store,us,2026-04-13,5,1.142,praise,beginners,This is the best free fitness app I have ever tried. I am a beginner and this app has changed the game for me.,110,1,recent+helpful,reading_sample,52f858804ff8
+Lyfta,app_store,us,2026-06-18,5,1.149,praise,pricing_paywall,no ads basic features are free for people that just want to use it to track their workouts,90,1,recent+helpful,reading_sample,d3e16f588537
+Lyfta,app_store,us,2026-12-03,5,1.171,praise,exercise_library,you're taken directly to a video of that specific exercise,58,0,recent,reading_sample,24544e01d477
+Lyfta,app_store,us,2026-09-15,1,1.160,pricing,pricing_paywall,"As soon as you create a login and answer questions about your goals, you're required to start a subscription.",109,0,recent,reading_sample,074541986ac0
+Lyfta,app_store,us,2026-09-18,1,1.160,pricing,pricing_paywall,Why not make a great app with limited free features and then make it a no brainer that I should upgrade to a paid plan.,119,0,recent+helpful,reading_sample,57bf06840cd7
+Lyfta,app_store,us,2026-11-18,1,1.169,pricing,pricing_paywall,When I try and delete the App it takes me to different pay options.,67,0,recent,reading_sample,de97fb434d06
+Lyfta,google_play,us,2026-08-05,1,1.581,pricing,pricing_paywall,This is a high-pressure sales tactic that creates false urgency before people have even experienced the app,107,46,recent+helpful,reading_sample,5c7b3eda3b18
+Lyfta,google_play,us,2025-11-04,4,1.529,request,timers_tools,One thing I do wish it had was the ability to do a timer per set,64,173,recent_ext+helpful,reading_sample,323c327f608f
+Lyfta,google_play,us,2026-11-10,1,1.612,request,exercise_library,I cant add an exercise you dont have,36,6,recent+helpful,reading_sample,17f661eb3382
+Lyfta,google_play,us,2026-12-04,4,1.620,support,customer_support,Made it 4 stars for customer service wow quick reply but no action,66,6,recent+helpful,reading_sample,e579fb2c6c40
+Lyfta,google_play,us,2026-08-24,1,1.585,switching,,"Not recommended, I prefer Gravl!",32,10,recent+helpful,reading_sample,c75d3af178c4
+Lyfta,app_store,us,2024-08-31,2,1.64,watch,wearables,"In order to use the app on my watch, I must be close to my phone.",65,0,recent+helpful,reading_sample,38889e4b3fa9
+RepCount,app_store,us,2020-09-09,1,6.6.2,complaint,,This app is literally called rep counter and doesn't do that.,61,0,recent,reading_sample,5e363576f23b
+RepCount,app_store,us,2025-01-14,1,9.4.2,complaint,exercise_library,This app only had basic exercises and no machines preloaded.,60,0,recent,reading_sample,ab83e98275e6
+RepCount,google_play,us,2026-12-02,3,8.1.0,incident,bugs_crashes,Three exercises later and I notice all my entries have been deleted.,68,0,recent+helpful,reading_sample,d8793ff05251
+RepCount,app_store,us,2026-11-09,5,10.13.0,praise,ads,Thank you so much for making this free with no ads,50,0,recent+helpful,reading_sample,9343dbb99c1c
+RepCount,app_store,us,2026-12-04,5,10.15.0,praise,logging_ux_speed,I like that it's not full of junk like videos and pics that just take up space.,79,0,recent+helpful,reading_sample,1445b520c030
+RepCount,google_play,us,2026-11-21,4,8.0.1,praise,logging_ux_speed,"super beautifully simple and clean layout, soooo easy to use while busy working out",83,0,recent+helpful,reading_sample,61d859df911e
+RepCount,app_store,us,2024-10-05,2,9.2.1,pricing,pricing_paywall,"You're not paying for monthly Cloud processing from AWS, so why do you need a monthly subscription??",100,0,recent+helpful,reading_sample,db6b5171652f
+RepCount,google_play,us,2019-12-07,1,1.1.3,pricing,pricing_paywall,"Statistics are a pay feature, so a notepad has the same functionality as this app.",82,6,recent+helpful,reading_sample,99f40719aa62
+RepCount,google_play,us,2021-09-11,2,2.4.1,pricing,pricing_paywall,Subscriptions should be for services that are offering new content daily or weekly.,83,12,recent+helpful,reading_sample,45148a24c0ca
+RepCount,google_play,us,2026-07-10,2,,pricing,pricing_paywall,I would happily pay $5-10 as a one time fee but there is no way I'm shelling out a subscription for an app that does the same thing as excel,140,0,recent+helpful,reading_sample,f9bdfcb1b825
+RepCount,google_play,us,2026-11-15,1,8.0.1,pricing,billing_cancel_refund,you only get a 7 day trial for free,35,0,recent+helpful,reading_sample,39bcff529639
+RepCount,google_play,us,2026-11-21,4,8.0.1,pricing,pricing_paywall,costs $30/yr to track stats with charts,39,0,recent+helpful,reading_sample,61d859df911e
+RepCount,app_store,us,2020-12-03,5,6.8.2,request,feature_requests,If there is a way to have individual folders to put the routines in to keep things organized.,93,1,recent+helpful,reading_sample,48f2657d30b9
+RepCount,app_store,us,2026-11-10,4,10.13.0,request,ai_recommendations,I'd like the ability to import custom workouts and use AI natively in the app with my own AI API tokens.,104,0,recent,reading_sample,90c2b843e76d
+RepCount,google_play,us,2022-05-17,5,2.9.2,support,customer_support,I noticed a slight bug in the app so I emailed him and he fixed it a few updates later.,87,23,recent+helpful,reading_sample,c80f473b5a28
+RepCount,google_play,us,2025-07-21,1,5.9.3,switching,pricing_paywall,"the app ""fitnotes"" does everything this app does, for free",58,4,recent+helpful,reading_sample,f59f6af022a2
+Setgraph,app_store,us,2025-09-10,1,10.3.1,billing,billing_cancel_refund,"Don't try and do a free trial because when you do, you'll be charged $20",72,2,recent,reading_sample,8c605b4eacf2
+Setgraph,google_play,us,2025-09-06,1,1.4.1,complaint,feature_requests,Missing half the features of the iPhone version.,48,3,recent+helpful,reading_sample,bb0b55b54f1c
+Setgraph,google_play,us,2025-11-13,1,1.4.5,complaint,ads,Ads are awful and gross.,24,5,recent+helpful,reading_sample,b08af17f9c5e
+Setgraph,google_play,us,2026-05-28,1,2.0.0,complaint,pricing_paywall,he has significantly more features on IOS for the same price,60,6,recent+helpful,reading_sample,dd028faec543
+Setgraph,app_store,us,2022-09-19,2,8.00,incident,updates_redesign,the newest update has removed or ruined many of the features that made this app easy to use,91,1,recent+helpful,reading_sample,e7a3dd72ffb2
+Setgraph,app_store,us,2022-09-27,1,8.01,incident,updates_redesign,Now with this new version there's no supersets.,47,0,recent+helpful,reading_sample,be9c116197d9
+Setgraph,app_store,us,2018-08-15,5,3.14,praise,pricing_paywall,It's cheaper than buying a log book and writing everything down yourself.,73,3,recent+helpful,reading_sample,683ac76f2a0c
+Setgraph,app_store,us,2026-09-24,5,26.9.2,praise,pricing_paywall,The price is reasonable and it makes it easy to record my sets/reps/weight,74,0,recent+helpful,reading_sample,6f9aac89fef3
+Setgraph,app_store,us,2026-10-26,5,27.0.0,praise,logging_ux_speed,"if you're just a ""pen and paper"" or notebook person at the gym... this app is for you",85,0,recent+helpful,reading_sample,0457318640e4
+Setgraph,app_store,us,2022-06-20,1,7.14,pricing,pricing_paywall,Just charge for it upfront. Don't tease people to put in info and then pop up the payment screen.,97,2,recent,reading_sample,17cd34469b28
+Setgraph,app_store,us,2023-06-04,2,8.40,pricing,pricing_paywall,"Block the other features, not the ability to record a single set.",65,0,recent+helpful,reading_sample,304ac727de52
+Setgraph,app_store,us,2025-09-30,1,26.0.1,pricing,pricing_paywall,I'm not even opening the app if I have to pay to log my workouts. The notes app is free.,88,2,recent,reading_sample,469b97740b74
+Setgraph,app_store,us,2021-03-30,1,6.01,prompted,,The developers must have asked everyone they knew to enter a rating.,68,0,recent,reading_sample,6a55bc325db4
+Setgraph,app_store,us,2022-09-07,4,7.14,prompted,,the developers made me click this pop up to rate every single time I opened the app,83,0,recent+helpful,keyword_context,0e0714890cf3
+Setgraph,app_store,us,2026-11-30,4,27.1.1,request,feature_requests,"it would be helpful to have a ""Swap Exercise"" option that suggests suitable alternatives for that session only",110,0,recent+helpful,reading_sample,7a883a7942e3
+Setgraph,google_play,us,2024-08-28,1,1.3.1,request,timers_tools,Why isn't the timer on my lock screen.,38,6,recent+helpful,reading_sample,a028302c0948
+Setgraph,google_play,us,2026-10-24,5,3.0.0,support,customer_support,"customer service was helpful, gracious, and responded quickly",61,0,recent+helpful,reading_sample,987a9d87f3d6
+Boostcamp,app_store,us,2025-05-25,1,241,complaint,pricing_paywall,Used to be great and now ruined by greed,40,1,recent+helpful,reading_sample,1b6267c26963
+Boostcamp,app_store,us,2026-05-11,2,256,complaint,progress_analytics,I feel locked in because all my old workout history is stored here,66,0,recent+helpful,reading_sample,3b454dd6afce
+Boostcamp,google_play,us,2025-04-23,1,238,complaint,bugs_crashes,I spend more time trying to get the app to cooperate and work than actually working out.,88,14,recent+helpful,reading_sample,0d01a7127ba9
+Boostcamp,app_store,us,2022-12-19,1,1.6.1,incident,pricing_paywall,"removing previously free features, and one as basic and fundamental to the app as the rest timer, to a paid subscription service is beyond scummy",145,2,recent+helpful,reading_sample,1b083d0806da
+Boostcamp,app_store,us,2026-11-14,1,269,incident,pricing_paywall,Without warning I can no longer see my records/ PRs without having to pay for the pro version of the app.,105,0,recent,reading_sample,a1792efb5281
+Boostcamp,google_play,us,2023-10-30,1,2.0.5,incident,updates_redesign,The newly updated UI is really bad. Old one was way better,58,21,recent+helpful,reading_sample,fc1f0cf2981c
+Boostcamp,google_play,us,2026-09-09,1,265,incident,updates_redesign,"Undo the latest update, it's ugly, has major glitches",53,6,recent+helpful,reading_sample,5d97abfc0396
+Boostcamp,app_store,us,2022-05-18,5,1.4.0,praise,programs_plans,"Great selection of premade, popular programs from fitness experts.",66,2,recent+helpful,reading_sample,95a2d42b7768
+Boostcamp,app_store,us,2026-11-10,5,268,praise,timers_tools,with the rest timer now available for free users this app is absolutely perfect,79,0,recent,reading_sample,132f311d1ec8
+Boostcamp,app_store,us,2026-11-15,5,269,praise,programs_plans,"records my previous weights/reps, gives me a program, and allows me to just lift without thinking so much",105,0,recent+helpful,reading_sample,dfb85bd6b1c7
+Boostcamp,app_store,us,2022-12-13,1,1.6.0,pricing,pricing_paywall,the audacity to charge such a high monthly price and not allow a one time purchase is insane,92,1,recent,reading_sample,ea0887d00b85
+Boostcamp,app_store,us,2024-02-01,2,2.0.13,pricing,pricing_paywall,$15/mo for Pro is insane. I'd happily pay about $3/mo,53,0,recent+helpful,reading_sample,8bdd498bfb2d
+Boostcamp,app_store,us,2026-12-05,1,270,pricing,pricing_paywall,"It gathers a bunch of personal data, and then shows you the paywall.",68,0,recent,reading_sample,78b01a17e77e
+Boostcamp,google_play,us,2024-05-08,4,2.0.23,pricing,pricing_paywall,$80 a year is a lot to pay just for convenience. I'd actually be likely to pay out for a $80 lifetime license,109,29,recent+helpful,reading_sample,32cef74093ff
+Boostcamp,app_store,us,2023-02-06,4,1.6.4,prompted,,it asks me for a rating every time I finish a workout,53,0,recent+helpful,keyword_context,acce7c2136da
+Boostcamp,google_play,us,2023-12-02,5,2.0.6,request,programs_plans,there is no way to simply delete an exercise from a routine,59,28,recent+helpful,reading_sample,68a8b4684bb1
+Boostcamp,google_play,us,2024-08-26,2,219,support,customer_support,The co-founder of the app is handling tickets and I haven't received an update in weeks.,88,23,recent,reading_sample,6afa28350407
+Boostcamp,google_play,us,2022-12-26,2,1.6.2,switching,performance_battery,"Honestly, it is easier to just get a ""smart"" spreadsheet from Liftvault",71,25,helpful,reading_sample,65757ad266c6
+Boostcamp,google_play,us,2026-12-09,4,270,switching,,I used it to get away from using a excel sheet,46,0,recent+helpful,reading_sample,7b2856629143
+StrongLifts 5x5,google_play,us,2025-11-17,1,4.0.3,complaint,ai_recommendations,"I was greeted by a series of unskippable questions, all leading up to a ""personalized workout plan,"" and then told I need to pay",128,89,recent,reading_sample,3260730a01f2
+StrongLifts 5x5,google_play,us,2026-12-01,1,4.4.2,complaint,progress_analytics,I feel like historical data is being held hostage.,50,0,recent,reading_sample,dff625009763
+StrongLifts 5x5,app_store,us,2026-03-31,1,4.2,incident,pricing_paywall,"I guess ""lifetime"" doesn't mean much",36,3,recent+helpful,reading_sample,1fa95be40baf
+StrongLifts 5x5,app_store,us,2026-03-31,1,4.2,incident,pricing_paywall,Today I opened the app and found myself locked out.,51,3,recent+helpful,reading_sample,1fa95be40baf
+StrongLifts 5x5,app_store,us,2026-04-02,1,4.2,incident,pricing_paywall,Now my workouts I've been logging for years are suddenly behind a paywall.,74,3,recent,reading_sample,75a0bd5b4f7b
+StrongLifts 5x5,app_store,us,2026-05-21,1,4.2.2,incident,data_loss_sync,All that data of 6 years gone!,30,3,recent,reading_sample,e4ec620bdbe8
+StrongLifts 5x5,google_play,us,2025-08-18,1,4.0,incident,pricing_paywall,I paid for the Power Pack a long time ago and now I'm required to pay for a subscription.,89,91,recent,reading_sample,5cea773819eb
+StrongLifts 5x5,google_play,us,2025-08-18,1,4.0,incident,data_loss_sync,App without warning locked me out of using my local data trying to force me onto a new subscription.,100,85,recent,reading_sample,33684b78dfc9
+StrongLifts 5x5,google_play,us,2025-09-09,1,4.0.1,incident,pricing_paywall,getting rid of a helpful resource in the name of charging me a recurring fee for functionality I don't want is a pretty trashy move,131,106,recent,reading_sample,0daf142c5f73
+StrongLifts 5x5,app_store,us,2018-01-07,5,2.8.18,praise,motivation_results,The transformation of my body has been nothing short of amazing.,64,3,helpful,reading_sample,b4d13cd36fba
+StrongLifts 5x5,app_store,us,2023-10-21,2,3.18.1,praise,timers_tools,"It has a plate calculator, a useful feature that is inexplicably missing from every other lifting app I've tried.",113,0,helpful,reading_sample,8f644063b713
+StrongLifts 5x5,google_play,us,2025-10-20,5,4.0.2,praise,programs_plans,Very simple. All you need to do is follow it.,45,9,recent,reading_sample,ba183b8e8fe8
+StrongLifts 5x5,app_store,us,2023-08-07,1,3.17.7,pricing,pricing_paywall,Why does everything have to be subscription based??,51,0,helpful,reading_sample,fd8d8f5f35fb
+StrongLifts 5x5,app_store,us,2026-11-30,1,4.4.4,pricing,pricing_paywall,"They offered me a 50% discount on my first annual subscription as a ""thank you"" for being an early user. Gross.",111,0,recent,reading_sample,ccb8132dea9e
+StrongLifts 5x5,app_store,us,2026-11-30,2,4.4.4,pricing,pricing_paywall,I am disappointed that lifetime meant ten years,47,0,recent,reading_sample,9ac64be83db9
+StrongLifts 5x5,app_store,us,2026-12-07,3,4.4.4,pricing,pricing_paywall,Still don't like subscriptions.,31,0,recent,reading_sample,e5648ad67c58
+StrongLifts 5x5,google_play,us,2026-06-16,1,4.3.3,pricing,pricing_paywall,Used this app since 2017 when I purchased the Power Pack option for a one time $9.99 charge.,92,33,recent+helpful,reading_sample,9108d801a203
+StrongLifts 5x5,google_play,us,2026-12-03,1,4.4.2,pricing,pricing_paywall,"Imagine buying a book and then years later the author tells you ""you've had this enough! Pay me more!""",102,0,recent,reading_sample,2b549278b4ff
+StrongLifts 5x5,app_store,us,2025-09-27,5,4.0.23,prompted,,Quit nagging to rate the app at 5 stars,39,0,recent,keyword_context,6c0349bcb324
+StrongLifts 5x5,google_play,us,2025-09-03,1,4.0.1,support,customer_support,"I'm sure I'll get the canned ""you had years of a service for only $10"" response",79,10,recent,reading_sample,ab94e2609712
+StrongLifts 5x5,google_play,us,2026-11-27,1,,support,customer_support,Requested historical data but no answer.,40,1,recent+helpful,reading_sample,0302c9382557
+StrongLifts 5x5,app_store,us,2025-11-09,1,4.0.23,switching,pricing_paywall,"I decided to switch to Caliber, which is free, and honestly it's been a big upgrade so far.",91,1,recent,keyword_context,3990a55da216
+StrongLifts 5x5,google_play,us,2025-08-18,1,4.0,switching,,Try 5x5 workout logger instead.,31,85,recent,reading_sample,33684b78dfc9
+StrongLifts 5x5,google_play,us,2026-07-14,2,3.10.8,switching,pricing_paywall,I just switched to Hevy. it does everything I need it to and it's free.,71,10,recent+helpful,keyword_context,a855b50b2e81
+FitNotes,google_play,us,2025-11-18,2,25.1,complaint,exercise_library,how does a gym app not have pushups as an exercise...,53,0,recent,reading_sample,9b6cb2331574
+FitNotes,google_play,us,2026-09-23,1,25.1,complaint,logging_ux_speed,There is no guidance on what each function does.,48,0,recent,reading_sample,f0057962eb99
+FitNotes,google_play,us,2026-12-03,1,25.1,complaint,data_loss_sync,after I deleted it once accidentally all my work out data was gone,66,0,recent,reading_sample,fcc7a36f3903
+FitNotes,google_play,us,2019-05-13,5,1.20.0,praise,motivation_results,I even get motivated to workout sometimes cause I want my calendar full of dots.,80,56,helpful,reading_sample,47d8fd442bf4
+FitNotes,google_play,us,2023-08-18,5,24.1,praise,account_login,"No email address harvesting, no account sign up.",48,40,helpful,reading_sample,d6e3d649ee73
+FitNotes,google_play,us,2024-04-16,5,24.1,praise,logging_ux_speed,"it doesn't coach you or make exercise recommendations. Because it doesn't do those things, it is super efficient at planning a workout and recording your weights and reps.",171,77,helpful,reading_sample,79628c2268c8
+FitNotes,google_play,us,2025-06-20,5,25.0,praise,pricing_paywall,"No subscriptions. No ads. No bloated ""AI coaching"". Just clean, intuitive, powerful note-taking built specifically for training.",128,83,recent,reading_sample,1f2a9473f445
+FitNotes,google_play,us,2026-11-27,5,25.1,praise,pricing_paywall,no subscription and just the right features you need to track progress,70,0,recent,reading_sample,a0f79a1257b9
+FitNotes,google_play,us,2026-11-30,5,25.1,praise,ai_recommendations,"For people that don't need AI to do all the work, this is the best app period!!!",80,0,recent,reading_sample,08f852415782
+FitNotes,google_play,us,2026-12-09,5,25.1,praise,updates_redesign,it was perfected years and years ago and it has stayed that way since,69,0,recent+helpful,reading_sample,cfa0b2c58753
+FitNotes,google_play,us,2026-04-05,1,25.1,pricing,pricing_paywall,says it free but the first workout I wanted to log said I had to purchase another app to log reps.,98,0,recent,reading_sample,32fef4dd3bfe
+FitNotes,google_play,us,2026-10-17,1,25.1,pricing,pricing_paywall,Requires PURCHASE of a 2nd app to get anything beyond basic functionality.,74,1,recent,reading_sample,65ef623b1401
+FitNotes,google_play,us,2026-11-24,5,25.1,pricing,pricing_paywall,I've purchased the 9.99 app to support the developer.,53,0,recent+helpful,reading_sample,a835ae61c490
+FitNotes,google_play,us,2019-05-13,5,1.20.0,prompted,,They never beg for reviews,26,56,helpful,reading_sample,47d8fd442bf4
+FitNotes,google_play,us,2023-04-20,5,1.23.1,request,exercise_library,My only criticism is that you cannot mark exercises with multiple muscle groups.,80,37,helpful,reading_sample,4e9110cd2017
+FitNotes,google_play,us,2026-12-06,5,25.1,request,timers_tools,One feature request: Allow me to record dropsets.,49,0,recent+helpful,reading_sample,fbe98694cc04
+Symmetry,app_store,us,2026-06-03,1,7.4.0,billing,billing_cancel_refund,35 dollars just wanted to see.,30,0,recent+helpful,reading_sample,6e93ca7a5873
+Symmetry,app_store,us,2026-06-30,5,7.7.0,complaint,account_login,i keep randomly getting logged out,34,1,recent+helpful,reading_sample,19682d678fd9
+Symmetry,google_play,us,2026-02-07,2,6.13.0,complaint,ai_recommendations,the comments on the scan are generic gym bro AI slop,52,7,recent_ext+helpful,reading_sample,f2d004b1257d
+Symmetry,google_play,us,2026-09-16,2,7.12.0,complaint,data_loss_sync,"they had literally deleted my account and everything I had there: my routines, my ranges, my weights",100,8,recent+helpful,reading_sample,0670080e6634
+Symmetry,google_play,us,2026-09-18,2,7.12.0,complaint,updates_redesign,"Every time I open it, things have moved.",40,4,recent+helpful,reading_sample,4b896d9de336
+Symmetry,google_play,us,2026-11-27,1,7.20.0,complaint,account_login,"I just want to track my progress/numbers, yet, the questions to sign up are suggesting you need to have negative self faults.",125,0,recent+helpful,reading_sample,9749eeb1f317
+Symmetry,app_store,us,2026-12-01,1,7.20.0,incident,pricing_paywall,It's recommending me pro but not letting me click off the free trial screen,75,0,recent+helpful,reading_sample,7214810d591f
+Symmetry,app_store,us,2026-12-03,1,8.0.0,incident,pricing_paywall,I'm stuck in a place where I can only click try free trial bc there no exit button,82,0,recent+helpful,reading_sample,8212970b4a3e
+Symmetry,app_store,us,2026-06-30,5,7.7.0,praise,social_community,i really like the idea of muscle rankings,41,1,recent+helpful,reading_sample,19682d678fd9
+Symmetry,app_store,us,2026-11-23,5,7.20.0,praise,logging_ux_speed,track my lifts and progress without all the bloat and micro transactions,72,0,recent+helpful,reading_sample,b10cf50fb774
+Symmetry,google_play,us,2026-01-30,5,6.12.0,praise,pricing_paywall,the important stuff like the body map and to keep track of your workouts is free,80,14,recent_ext+helpful,reading_sample,719f0efecd7f
+Symmetry,google_play,us,2026-12-06,5,8.0.0,praise,beginners,Was completely lost on what to do at the gym,44,0,recent+helpful,reading_sample,cc6cfaf8fbae
+Symmetry,google_play,us,2025-11-21,2,6.6.0,pricing,pricing_paywall,you can only have 4 planings before having to pay,49,5,recent_ext+helpful,reading_sample,b38d9a9d0d82
+Symmetry,google_play,us,2026-08-03,1,7.8.0,pricing,pricing_paywall,the advertisment on tiktok said it was free but it isnt free at all,67,6,recent+helpful,reading_sample,64dd6752df7a
+Symmetry,google_play,us,2026-04-15,2,6.25.0,prompted,,asking for a rating before letting me use the app,49,0,recent+helpful,keyword_context,2c14198ed756
+Symmetry,app_store,us,2026-10-08,1,7.15.0,switching,data_loss_sync,Switching back to writing in my notes as this app messes up all your stats.,75,0,recent+helpful,reading_sample,96be4844c830
+Alpha Progression,app_store,us,2026-11-13,1,7.7,billing,billing_cancel_refund,"Started it 11/5, canceled 11/12. They billed me on 11/13!",57,0,recent,reading_sample,908492e6394f
+Alpha Progression,app_store,us,2026-10-16,1,7.7,complaint,data_loss_sync,My phone ran out of batteries mid workout. All my progress was gone.,68,0,recent+helpful,reading_sample,73d3f3db8bfd
+Alpha Progression,google_play,us,2025-09-23,2,6.1,complaint,logging_ux_speed,the UI is super clunky,22,15,recent+helpful,reading_sample,ad43d0f1d645
+Alpha Progression,google_play,us,2025-09-23,2,6.1,complaint,timers_tools,"the notifications for rest is tied to your ringer volume, not media volume",74,15,recent+helpful,reading_sample,ad43d0f1d645
+Alpha Progression,google_play,us,2026-09-26,1,7.6,complaint,updates_redesign,you guys are always messing with stuff! Quit messing with it!,61,10,recent+helpful,reading_sample,227f2b5ccdc9
+Alpha Progression,app_store,us,2026-11-24,5,7.7.1,praise,progress_analytics,this app makes progressive overload so easy!,44,0,recent+helpful,reading_sample,78d38d69fa0b
+Alpha Progression,google_play,us,2025-02-10,5,5.1.3,praise,pricing_paywall,The base model (free app) is the best progression tracker I've found.,69,44,helpful,reading_sample,f4e81aa57dd7
+Alpha Progression,google_play,us,2026-12-02,5,7.7.1,praise,ai_recommendations,Builds a workout tailored to you and the exact equipment you have,65,0,recent+helpful,reading_sample,f80bfe152bf7
+Alpha Progression,google_play,us,2023-03-10,2,,pricing,pricing_paywall,"Subscription schemes only, without any possibility to purchase the software once and for all.",93,12,helpful,reading_sample,357067fe610d
+Alpha Progression,google_play,us,2025-08-31,1,6.0,pricing,pricing_paywall,it just keeps bringing up a pop up saying I can have a 14 day free trial then must pay for it,93,4,recent,reading_sample,604bec4fd549
+Alpha Progression,google_play,us,2026-12-07,1,,pricing,pricing_paywall,"everything needs a monthly subscription nowadays, cant just make it a one time purchase",87,1,recent,reading_sample,0052cce6e174
+Alpha Progression,app_store,us,2026-12-09,5,7.7.1,request,export_import,it would be the lack of an MCP server for quickly building custom workouts and exporting my data,96,0,recent+helpful,reading_sample,2ac9ddd32629
+Alpha Progression,google_play,us,2022-11-18,5,2.16.2,request,feature_requests,Wish there were cardio and stretches available,46,36,helpful,reading_sample,da18e2cc2bad
+Alpha Progression,google_play,us,2025-11-27,2,6.2,request,export_import,we should be able to export data (progress and workout plans) either to be saved locally or through email,105,0,recent,reading_sample,3df0420c2d94
+Alpha Progression,app_store,us,2025-03-29,5,5.2.1,support,customer_support,The team is extremely responsive to feedback,44,1,recent+helpful,reading_sample,3baf8c78d88f
+Alpha Progression,app_store,us,2026-01-14,5,6.3.1,switching,pricing_paywall,"I had previously been using the RP Hypertrophy app for about a year, and while that app was great in its own right, I just couldn't justify the cost.",149,0,recent,reading_sample,038230fd50ae
+StrengthLog,google_play,us,2026-09-22,1,,complaint,logging_ux_speed,every update is adding so many more clicks/steps to get where I'm going,71,0,recent+helpful,reading_sample,6e91c0965277
+StrengthLog,google_play,us,2026-12-01,2,,complaint,ai_recommendations,I was so disappointed to log in and see a privacy notice that included AI assistants.,85,0,recent+helpful,reading_sample,f6cf0f378b69
+StrengthLog,app_store,us,2023-10-22,1,6.0,incident,programs_plans,They removed the Starting Strength program in the last update with no explanation,81,0,recent+helpful,reading_sample,4f8c7d1867fc
+StrengthLog,app_store,us,2026-09-18,2,9.0,incident,updates_redesign,they made what was working worse by pushing social & gamification features to the top,85,0,recent+helpful,reading_sample,4aaa3ae8594b
+StrengthLog,app_store,us,2026-09-26,1,9.0.4,incident,updates_redesign,New app layout is awful,23,0,recent,reading_sample,23b5fff109ab
+StrengthLog,app_store,us,2026-10-16,2,9.0.9,incident,pricing_paywall,they have limited the number of free custom workout templates you can add to 5 when previously there was no limit,113,0,recent+helpful,reading_sample,757cbbbb5c09
+StrengthLog,app_store,us,2022-09-19,5,5.3,praise,logging_ux_speed,Entering workouts while working out is actually not irritating (magic).,71,1,recent+helpful,reading_sample,e2a4c219f31e
+StrengthLog,app_store,us,2023-08-23,5,5.11.2,praise,pricing_paywall,They give a lot away in the free version,40,2,recent+helpful,reading_sample,df892e7dc2b7
+StrengthLog,google_play,us,2026-03-16,1,8.0.1,praise,offline,"At first, it was awesome, no internet needed, flexible, kinda limitless, even the free version.",95,3,recent+helpful,reading_sample,1e684d37ad3c
+StrengthLog,google_play,us,2026-11-20,5,9.2.1,praise,pricing_paywall,The free version has everything you need but the paid subscription does actually give you useful information and tools.,119,19,recent+helpful,reading_sample,d2659365322c
+StrengthLog,google_play,us,2026-12-07,5,9.2.3,praise,exercise_library,especially love the videos and the diagrams of muscles targeted,63,0,recent+helpful,reading_sample,3dfa5be71290
+StrengthLog,app_store,us,2025-06-20,1,7.1.3,pricing,pricing_paywall,These subscription models have gotten out of control.,53,0,recent,reading_sample,035f59fa48fa
+StrengthLog,google_play,us,2026-11-07,5,9.1.2,request,pricing_paywall,My only complaint is that I wish there was a one-time payment I could make to the developer,91,17,recent+helpful,reading_sample,a7909dbefaeb
+StrengthLog,google_play,us,2026-12-01,5,9.2.3,support,customer_support,One little email and they recovered everything.,47,0,recent+helpful,reading_sample,2bc736ac8653
+StrengthLog,app_store,us,2026-12-08,3,9.2.3,watch,wearables,"since the update, my workouts only sync with my applewatch about 50% of the time",80,0,recent+helpful,reading_sample,93d86a659346
+MacroFactor Workouts,app_store,us,2026-01-31,1,1.1.1,complaint,logging_ux_speed,I paid for a tool and got a maze.,33,2,recent+helpful,reading_sample,63356a75201c
+MacroFactor Workouts,app_store,us,2026-02-12,2,1.1.3,complaint,timers_tools,No audio on rest timer,22,0,recent+helpful,reading_sample,60b037f50f74
+MacroFactor Workouts,app_store,us,2026-08-07,1,1.2.4,complaint,bugs_crashes,"For more than a month, core functionality was broken for me.",60,0,recent,reading_sample,c1d8914b4d61
+MacroFactor Workouts,app_store,us,2026-12-09,1,1.5.0,complaint,ai_recommendations,"ignoring it takes a lifetime to set up, after all that and specifying full body, it wouldn't give me full body workouts?",120,0,recent,reading_sample,09cf520978c2
+MacroFactor Workouts,google_play,us,2026-01-13,1,1.0.1,complaint,programs_plans,The coaching is not designed with any thought to female workouts or anyone who would like to work on their lower body more than their upper body.,145,15,recent,reading_sample,c56c10576bcd
+MacroFactor Workouts,google_play,us,2026-01-17,2,1.0.1,complaint,ai_recommendations,The workout generator will give you weird weight suggestions such as 18.5 lb for dumbbells.,91,20,recent+helpful,reading_sample,2ab777adc52a
+MacroFactor Workouts,google_play,us,2026-01-20,2,,complaint,logging_ux_speed,I uninstalled after 30 mins because of the inability to do a basic thing like change the order of exercises if a machine is occupied!,133,0,recent+helpful,reading_sample,1592457c6594
+MacroFactor Workouts,google_play,us,2026-02-03,2,1.1.2,complaint,ai_recommendations,"only does progression with the app generated ones, if you add an exercise, no progression for that exercise",107,12,recent+helpful,reading_sample,5aae282516e1
+MacroFactor Workouts,app_store,us,2026-01-13,5,1.0.1,praise,ai_recommendations,"It takes on all the calculating and thinking, I just have to execute.",69,1,recent+helpful,reading_sample,f9f11935f76b
+MacroFactor Workouts,google_play,us,2026-12-03,3,1.4.5,pricing,pricing_paywall,will only spend to avoid carrying excels to the gym,51,0,recent+helpful,reading_sample,caf9c663e5cb
+MacroFactor Workouts,google_play,us,2026-01-15,5,1.0.1,request,feature_requests,The app also needs a way to track cardio.,41,10,recent+helpful,reading_sample,fd8771e0ef25
+MacroFactor Workouts,google_play,us,2026-12-04,5,1.4.5,support,customer_support,The support team is genuinely amazing!!,39,0,recent+helpful,reading_sample,260b2c9af682
+MacroFactor Workouts,app_store,us,2026-01-13,5,1.0.1,switching,ai_recommendations,Most workout apps are just digital notebooks—you have to guess when to add weight or add sets.,94,1,recent+helpful,reading_sample,5d7349a236a4
+MacroFactor Workouts,app_store,us,2026-12-07,5,1.5.0,switching,,I came from RP Hypertrophy,26,0,recent,reading_sample,b89eb36d6693
+MacroFactor Workouts,google_play,us,2026-12-10,5,1.4.5,switching,,moved over from fitbod,22,0,recent+helpful,reading_sample,7c3060d98749
+MacroFactor Workouts,app_store,us,2026-02-10,4,1.1.3,watch,wearables,I would love to have the ability to track stuff on my watch while I workout kind of like the app heavy,102,1,recent+helpful,reading_sample,d97f79247489
+Gym WP,app_store,us,2026-04-26,3,2.3.18,complaint,customer_support,"Not kidding, I get multiple an hour!",36,1,recent+helpful,reading_sample,17b8a1ed5b0d
+Gym WP,app_store,us,2026-07-08,1,2.3.49,complaint,pricing_paywall,If you have an iPhone don't get the app unless you want to pay.,63,0,recent+helpful,reading_sample,be47a936b7f0
+Gym WP,google_play,us,2023-06-06,1,9.4.1,complaint,ads,it is basically an ad everyday telling you you aren't premium,61,74,recent+helpful,reading_sample,88a6a1a456cf
+Gym WP,google_play,us,2026-11-03,2,,complaint,progress_analytics,una vez se acabó la membresía no me deja ver ningún registro de mis entrenamientos,82,0,recent,reading_sample,9b88f96c68fd
+Gym WP,google_play,us,2026-11-04,3,10.28.1,complaint,ai_recommendations,the AI recommendations are just a few pre-made messages that are usually the same,81,0,recent+helpful,reading_sample,1020bc38eeb4
+Gym WP,app_store,us,2025-10-05,1,2.2.12,incident,pricing_paywall,the free version does not allow you to continue using the workouts you have made,80,0,recent+helpful,reading_sample,612f65d6f9a0
+Gym WP,google_play,us,2022-12-30,1,8.1.1,incident,pricing_paywall,"The previous annual subscription was on average $10, fair and extremely under price.",84,41,recent+helpful,reading_sample,5b4fd40ef0a4
+Gym WP,app_store,us,2026-05-15,5,2.3.24,praise,programs_plans,47 y/o dad getting back in shape thanks to this guidance.,57,0,recent+helpful,reading_sample,693ede67ae31
+Gym WP,google_play,us,2020-03-29,2,6.4.1,pricing,pricing_paywall,everything is locked behind a paywall and never relents on conveying to the user that they need to cough up the dough,117,110,helpful,reading_sample,c9cc96227724
+Gym WP,google_play,us,2021-10-28,2,7.3.4,pricing,pricing_paywall,"If the human body, weights and other training equipment or the exercises changed every month, then a subscription might perhaps be justified.",141,20,helpful,reading_sample,c9f1d8983562
+Gym WP,google_play,us,2023-11-02,2,9.7.1,pricing,pricing_paywall,"I'd pay $40 for this once to own it, but yearly?",48,33,recent+helpful,reading_sample,9d1377486542
+Gym WP,google_play,us,2024-10-03,2,10.3.0,pricing,pricing_paywall,"after adding a few exercises I clicked ""save"" and was taken to a ""buy now"" page instead",87,2,recent+helpful,reading_sample,a507cb269a8b
+Gym WP,app_store,us,2025-07-16,1,2.2.03,prompted,,"everytime it asks me to evaluate, even though i had evaluated before, I take off one star",89,0,recent+helpful,reading_sample,916d90ef30c0
+Gym WP,google_play,us,2025-02-12,3,10.9.0,prompted,,"Spams for 5 stars and when you click don't ask again, it keeps asking.",70,0,recent,keyword_context,0b865cb3acdf
+Gym WP,app_store,us,2025-12-27,4,2.2.34,request,timers_tools,I wish we could also record RIR,31,1,recent+helpful,reading_sample,fafe7fff140d
+Gym WP,google_play,us,2024-01-08,4,9.9.2,request,feature_requests,Would like to see a pause button added and some kettlebell exercises would be a great addition.,95,90,recent+helpful,reading_sample,bd3e6192347e
+Gym WP,google_play,us,2024-02-02,1,9.9.2,switching,export_import,Leaving for Hevy which HAS data export.,39,4,recent+helpful,keyword_context,7d2f9f2b6e8e
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-06-19,1,21,complaint,ads,the amount of ads makes it unusable,35,84,helpful,reading_sample,837686e0b4d7
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-11-24,1,36,complaint,ads,you open the app and are welcome with ad. you close first add to choose language.,81,223,helpful,reading_sample,febc007db51b
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-11-24,1,36,complaint,ads,once i dennied i got unskipable 60s add,39,223,helpful,reading_sample,febc007db51b
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-12-04,1,36,complaint,ads,this is another vibecoded ad simulator,38,26,helpful,reading_sample,f2105c48cbf0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-13,1,42,complaint,ads,It feels less like an app and more like an advertising platform.,64,98,recent_ext+helpful,reading_sample,eb9b3a21fbdb
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-21,1,42,complaint,ads,I can't even get into the main screen before I watched 5 ad videos.,67,18,recent_ext+helpful,reading_sample,750b624ff788
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-05,1,46,complaint,ads,This is fastest app which I've uninstalled in under 5 mins.,59,8,recent+helpful,reading_sample,1a87499c9053
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-07-08,4,26,praise,ads,A bit too much adds but its okey I understand that they have to earn something from the apps too.,97,91,helpful,reading_sample,a9305346c226
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-03-31,4,,praise,beginners,want to get a gud body with zero knowledge on gym,49,6,helpful,reading_sample,3c558598a3e5
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-07-30,5,42,praise,offline,for the fact that it can still offer workouts offline 5 star for you guys,73,33,recent_ext+helpful,reading_sample,9aed8a85e78f
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-06-13,4,40,prompted,,Here's a polished feedback you can use for a fitness app:,57,13,helpful,reading_sample,e206dfbb2cb3
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-22,5,44,prompted,,"The process was smooth from start to finish, and the customer support was incredibly helpful. I will definitely be using this again!",132,9,recent_ext+helpful,reading_sample,670ceed0bb4b
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-06,1,46,prompted,ads,abhi tak app hi open nhi hua hai aur feedback wala option aa gya,64,0,recent,reading_sample,c811f4c9e3fc
+Stronger,google_play,us,2026-11-25,1,5.2.5,billing,billing_cancel_refund,I'm now stuck with a $43 charge from this app.,46,2,recent+helpful,reading_sample,c6aa8459f69a
+Stronger,app_store,us,2026-12-08,2,7.0.6,complaint,updates_redesign,Every time this app has gotten an update it's become more cumbersome and unpleasant to use.,91,0,recent,reading_sample,4d3f5c941014
+Stronger,google_play,us,2026-12-06,2,5.2.5,complaint,updates_redesign,feels as if it was abandoned for the apple version which is far ahead in terms of development and updates,105,1,recent+helpful,reading_sample,a0eb97d32af0
+Stronger,app_store,us,2026-12-01,2,7.0.4,incident,ai_recommendations,Try to add AI to make your app cool and new and completely ruin the rest of the app.,84,0,recent+helpful,reading_sample,9bcfcda11d0d
+Stronger,app_store,us,2026-12-01,4,7.0.4,incident,updates_redesign,the recent update removed the feature where I can log my workouts later on in the week,86,0,recent+helpful,reading_sample,63c2b75ce1b4
+Stronger,app_store,us,2026-12-05,1,7.0.5,incident,bugs_crashes,App freezes every time I go to swap out an exercise or delete one.,66,0,recent+helpful,reading_sample,54c923541956
+Stronger,google_play,us,2026-01-10,1,4.5.1,incident,pricing_paywall,There's zero option to use this app for free.,45,50,recent+helpful,reading_sample,a5ecbea2735d
+Stronger,google_play,us,2023-04-19,4,2.1.0,praise,social_community,Very Good app if your driven by competition,43,10,recent+helpful,reading_sample,5e17023764e9
+Stronger,app_store,us,2026-01-03,1,4.5.1,pricing,pricing_paywall,then I closed that and it gave me a $20/y option,48,0,recent+helpful,reading_sample,d932d99f3ebb
+Stronger,app_store,us,2026-01-04,5,4.5.1,pricing,pricing_paywall,I have to pay for premium to get the one thing that it was advertised for.,74,1,recent+helpful,reading_sample,597c9f39f4e3
+Stronger,google_play,us,2024-07-29,1,4.0.3,pricing,pricing_paywall,if your main feature is behind an insane paywall then its not free,66,59,recent+helpful,reading_sample,896fecf7c88f
+Stronger,google_play,us,2026-01-10,1,4.5.1,pricing,pricing_paywall,Save your time if you're coming from Tiktok.,44,50,recent+helpful,reading_sample,a5ecbea2735d
+Stronger,google_play,us,2026-01-02,1,4.5.1,prompted,,"Tiktok has everyone pushing this app, but its not being pushed as an advertisement.",83,38,recent+helpful,reading_sample,a6351a1fbecd
+Stronger,google_play,us,2026-08-11,1,5.2.5,prompted,,it prompts you to rate the app before you pay,45,6,recent+helpful,keyword_context,b53b239af521
+Stronger,app_store,us,2025-12-28,4,4.5.1,request,exercise_library,I wish there would be more calisthenics exercises,49,4,recent+helpful,reading_sample,24f587ada599
+Stronger,google_play,us,2026-08-12,2,5.2.5,request,feature_requests,you cannot pause your workouts,30,5,recent+helpful,reading_sample,1168d116c82a
+Stronger,google_play,us,2026-07-28,2,5.2.5,support,export_import,I finally had to use my state's health data act to get an export of my data,75,0,recent+helpful,reading_sample,b0118a1744c2
+Stronger,google_play,us,2026-01-08,1,,switching,pricing_paywall,Wasted my time with a questionnaire. I will stick with Hevy.,60,1,recent+helpful,keyword_context,226056347565

@@ -303,3 +303,32 @@
 {"rid": "c6aa8459f69a", "topic": "billing", "theme": "billing_cancel_refund", "quote": "I'm now stuck with a $43 charge from this app."}
 {"rid": "63c2b75ce1b4", "topic": "incident", "theme": "updates_redesign", "quote": "the recent update removed the feature where I can log my workouts later on in the week"}
 {"rid": "4d3f5c941014", "topic": "complaint", "theme": "updates_redesign", "quote": "Every time this app has gotten an update it’s become more cumbersome and unpleasant to use."}
+{"rid": "6bedd50d78d9", "topic": "prompted", "theme": "", "quote": "I completed my 50th workout today, and hevy asked me to give a review"}
+{"rid": "ea617b2ffa9f", "topic": "prompted", "theme": "", "quote": "I’ve done 100 workouts on the app so far and it asked me to review"}
+{"rid": "f247c0d76bb1", "topic": "prompted", "theme": "", "quote": "Don't show popups begging me for a review. It's desperate and embarrassing."}
+{"rid": "3101bfec95d6", "topic": "prompted", "theme": "", "quote": "The app asks for a review before you get to use it."}
+{"rid": "2f6091df50c3", "topic": "prompted", "theme": "", "quote": "asking for a review before app setup is even finished is wild"}
+{"rid": "6c0bc0e467eb", "topic": "prompted", "theme": "", "quote": "asked for a review before I even did anything, instant 1 star"}
+{"rid": "0b865cb3acdf", "topic": "prompted", "theme": "", "quote": "Spams for 5 stars and when you click don't ask again, it keeps asking."}
+{"rid": "b53b239af521", "topic": "prompted", "theme": "", "quote": "it prompts you to rate the app before you pay"}
+{"rid": "2c14198ed756", "topic": "prompted", "theme": "", "quote": "asking for a rating before letting me use the app"}
+{"rid": "0e0714890cf3", "topic": "prompted", "theme": "", "quote": "the developers made me click this pop up to rate every single time I opened the app"}
+{"rid": "6c0349bcb324", "topic": "prompted", "theme": "", "quote": "Quit nagging to rate the app at 5 stars"}
+{"rid": "acce7c2136da", "topic": "prompted", "theme": "", "quote": "it asks me for a rating every time I finish a workout"}
+{"rid": "c6d4c83091b7", "topic": "incident", "theme": "integrations_health", "quote": "as of today heavy requires you accept them using and processing your biometrics and health data or you can no longer use the app."}
+{"rid": "dbd87070e53b", "topic": "incident", "theme": "integrations_health", "quote": "one star because I can't opt-out of sharing my personal health data"}
+{"rid": "ad78d41a1d3c", "topic": "praise", "theme": "ai_recommendations", "quote": "Great UI and integration within Chat GPT"}
+{"rid": "6f429365a9bf", "topic": "praise", "theme": "ai_recommendations", "quote": "Connects to GPT and Claude currently."}
+{"rid": "df7e7176d07f", "topic": "complaint", "theme": "ai_recommendations", "quote": "please revert the keyboard layout and remove chatgpt"}
+{"rid": "bcdf258db3bd", "topic": "praise", "theme": "export_import", "quote": "I regularly export my data to ChatGPT to analyze progress and discuss my training."}
+{"rid": "be56b1484a1d", "topic": "watch", "theme": "wearables", "quote": "needs a wear os companion app that I can see the current workout and set timers and go to the next set"}
+{"rid": "8394a49eb36c", "topic": "switching", "theme": "pricing_paywall", "quote": "I’ve now officially migrated to Hevy’s lifetime subscription."}
+{"rid": "65378162bd1f", "topic": "switching", "theme": "", "quote": "I switched to Hevy, and I’m not coming back."}
+{"rid": "a855b50b2e81", "topic": "switching", "theme": "pricing_paywall", "quote": "I just switched to Hevy. it does everything I need it to and it's free."}
+{"rid": "7d2f9f2b6e8e", "topic": "switching", "theme": "export_import", "quote": "Leaving for Hevy which HAS data export."}
+{"rid": "0c0d282620cc", "topic": "switching", "theme": "ai_recommendations", "quote": "Switched over to Fitbod and it does exactly what I need."}
+{"rid": "226056347565", "topic": "switching", "theme": "pricing_paywall", "quote": "Wasted my time with a questionnaire. I will stick with Hevy."}
+{"rid": "b4c8c7d23025", "topic": "pricing", "theme": "pricing_paywall", "quote": "Lifetime plan is such a good value."}
+{"rid": "3990a55da216", "topic": "switching", "theme": "pricing_paywall", "quote": "I decided to switch to Caliber, which is free, and honestly it’s been a big upgrade so far."}
+{"rid": "6213f86e7f7c", "topic": "switching", "theme": "pricing_paywall", "quote": "Was using FITBOD, switched to heavy and get all the same capabilities but for free."}
+{"rid": "3dacdeb2af34", "topic": "switching", "theme": "pricing_paywall", "quote": "After using Jefit for 10 years, I bought the lifetime version of this app and I think it was a steal."}

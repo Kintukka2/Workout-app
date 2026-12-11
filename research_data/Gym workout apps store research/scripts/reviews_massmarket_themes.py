@@ -156,6 +156,16 @@ FLAGS = {
         r"|(?:swap|replace|substitut|switch out|change)(?:e|ed|ing|s)? (?:an? |the |out )?(?:exercises?|machine|equipment)"
         r"|equipment (?:i|that i|you|we) (?:have|don'?t have|do not have|own)|my gym (?:doesn'?t|does not|has|have)|(?:gym|weights?|equipment|dumbbell|machine) (?:mode|option|version|plan|workouts?|section)"
         r"|(?:wish|want|need|add|more|hop(?:e|ing)|would (?:like|love)).{0,40}(?:weights|gym|equipment|dumbbell|barbell|machines?|strength)"),
+    # narrower than gym_strength_request: an explicit ask for weights / equipment / gym training or for load logging
+    "strength_or_equipment_request": rx(
+        r"(?:add|adding|more|wish|wished|want|wanted|need|needs|include|incorporate|would (?:like|love)|hope|hoping|should (?:have|add|use|offer)|could (?:use|add|have)|lacks?|missing|no option (?:for|to)|there(?:'s| is) no)\b.{0,45}"
+        r"\b(?:strength training|weight ?training|weight ?lifting|weights|dumb ?bells?|barbells?|kettle ?bells?|gym (?:workouts?|plans?|mode|version|equipment|machines?|routines?|programs?|section)|resistance bands?|machines?)\b"
+        r"|(?:log|track|enter|record|input|save|remember)(?:s|ed|ing)? (?:my |the |your |how much |actual |what )?(?:weights?|reps|sets|lifts|load)\b|progressive overload"
+        r"|(?:similar|same|an?|another|good) app for (?:the )?gym|(?:specify|select|choose|enter|add|input|set)\b.{0,25}\b(?:my |the |what |which )?equipment (?:i|that i|we) (?:have|own)|equipment i (?:have|own)"
+        r"|(?:only|just|nothing but|all) (?:body ?weight|calisthenics)|(?:outgrew|outgrown|too easy now|not (?:challenging|hard) enough)"),
+    "gym_avoidance": rx(
+        r"(?:don'?t|do not|didn'?t|no need|not|never|without|instead of|rather than|can'?t|cannot|couldn'?t|hate|skip|quit|cancel+ed|gave up|cheaper than|afford|intimidat\w+|anxiety|scared|nervous|embarrass\w+|far from|far away|time (?:to go|for)|leav(?:e|ing) (?:the |my )?house).{0,40}\bgym\b"
+        r"|\bgym\b.{0,25}(?:is|was|are|were) (?:too |so |very )?(?:expensive|far|closed|crowded|intimidating|busy|packed)|not a gym (?:person|girl|guy|rat|goer)|gym (?:membership|fees?) (?:is|was|are|were|costs?|too)|\bno gym\b|gym[- ]free"),
     "weight_loss_goal": rx(r"los(?:e|ing|t) (?:weight|\d+|some|a few|the|my|belly|fat|inches|pounds)|weight ?loss|belly fat|burn(?:ing|s)? (?:fat|calories)|\bslim"
                            r"|\b(?:lbs?|pounds|kgs?|kilos|stone)\b|dress size|post ?partum|baby weight|\bmenopaus|\boverweight|\bobes"),
     "muscle_goal": rx(r"build(?:ing)? muscle|muscle (?:gain|growth|mass|building)|\bbulk|\bgains\b|get(?:ting)? (?:stronger|bigger|ripped|shredded|jacked)|six ?pack|\babs\b|\bhypertrophy"),
@@ -168,6 +178,9 @@ FLAGS = {
                               r"|bad (?:knees?|back|hips?)|knee (?:pain|problems?|issues?|replacement)|back (?:pain|problems?|issues?)|\barthritis|\binjur|\bsurgery|\bdisab|\bfibromyalgia|\bmobility"),
     "age_mention": rx(r"\b(?:i'?m|i am|im|at|age|aged|turned|turning) (?:almost |nearly |over |a )?(?:[4-8]\d)\b|\b[4-8]\d[- ]?(?:years?|yrs?|yr)[- ]?old\b|\bin my (?:late |early |mid[- ]?)?(?:40|50|60|70|80)'?s\b"
                       r"|over (?:40|50|60|70)\b|\b(?:40|50|60|70)\+|\bsenior"),
+    "minor_mention": rx(r"\b(?:i'?m|i am|im) (?:only |just |a |an )?(?:9|1[0-7])(?: years? old| yrs? old| y/?o)?\b(?! (?:days?|weeks?|months?|lbs?|pounds|kg|minutes?|mins?|years? in|stone|st\b|%|percent|k\b))"
+                        r"|\b(?:9|1[0-7])[- ]?(?:years?|yrs?|yr)[- ]?old\b|\b(?:9|1[0-7]) ?y/?o\b|\bas a (?:kid|teen|teenager|minor|child|student)\b|\bi'?m (?:a |still a |just a |only a )(?:kid|teen|teenager|minor|child)\b"
+                        r"|\b(?:middle|high) school\b|\b(?:[4-9]|1[0-2])th grade\b|\bmy (?:mom|mum|dad|parents?) (?:won'?t|will not|wont|doesn'?t|don'?t|said|says|told|would(?:n'?t)?|can'?t|pays?)\b|\bfor (?:kids|teens|teenagers)\b"),
     "women_context": rx(r"as a (?:woman|mom|mum|mother|girl|female)|\bmoms?\b|\bmums?\b|\bmother\b|post ?partum|\bpregnan|\bmenopaus|after (?:having |my )?(?:a )?bab(?:y|ies)|\bhusband\b|c-?section"),
     "men_context": rx(r"as a (?:man|guy|dad|father|male)|\bdads?\b|\bwife\b|dad bod"),
     # --- switching -----------------------------------------------------------

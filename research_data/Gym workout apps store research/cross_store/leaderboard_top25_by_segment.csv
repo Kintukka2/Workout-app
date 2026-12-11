@@ -5,7 +5,7 @@ strength_tracker,3,JEFIT,Jefit Inc.,ST,both,1.915,47554,4.76,,,13,9889364,90383,
 strength_tracker,4,Liftoff,Liftoff Labs Inc.,ST,both,1.822,107075,4.83,29 GB,36 US,11,2251252,107956,4.745,28 US,34 CA,6,balanced,"free + IAP, no ads",2023,6448081563,com.gymbros.app,XS016
 strength_tracker,5,Pro Gym Workout (FitCraft),FitCraft Technologies,ST,both,1.53,4522,4.76,,,0,11773198,80204,4.683,,,0,far stronger on Google Play,free + ads + IAP,2014,1356230320,com.workout.workout,XS020
 strength_tracker,6,StrongLifts 5x5,StrongLifts,ST,both,1.405,77003,4.85,,,5,2381880,101433,4.174,,90 US,2,balanced,"free + IAP, no ads",2011,488580022,com.stronglifts.app,XS021
-strength_tracker,7,Gym Workout Tracker (BG.Studio),BG.Studio,ST,android_only,1.389,,,,,,11165817,65831,4.422,16 IN,,0,,free + ads + IAP,2024,,com.asianmobile.gymworkout,XS022
+strength_tracker,7,BG.Studio Gym Tracker,BG.Studio,ST,android_only,1.389,,,,,,11165817,65831,4.422,16 IN,,0,,free + ads + IAP,2024,,com.asianmobile.gymworkout,XS022
 strength_tracker,8,Gym WP,Leal Apps,ST,both,1.298,2349,4.8,,,0,10160592,141756,4.532,62 BR,12 BR,5,far stronger on Google Play,free + ads + IAP,2016,1524374229,com.lealApps.pedro.gymWorkoutPlan,XS023
 strength_tracker,9,Lyfta,Lindberg Development AS,ST,both,0.767,7749,4.81,7 CA,35 CA,3,5269331,65902,4.732,6 CA,15 AU,17,far stronger on Google Play,"free + IAP, no ads",2022,6443740936,com.lyfta,XS029
 strength_tracker,10,FitNotes,James Gay,ST,android_only,0.526,,,,,,4225249,31738,4.812,185 CA,,12,,"free, no IAP, no ads",2013,,com.github.jamesgay.fitnotes,XS037

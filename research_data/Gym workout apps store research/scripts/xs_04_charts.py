@@ -145,8 +145,18 @@ def save(fig, name, caption_title, shows, takeaway, table):
 
 
 def tick_compact(ax, axis="x"):
-    fmt = matplotlib.ticker.FuncFormatter(lambda v, _: compact(v) if v else "0")
-    (ax.xaxis if axis == "x" else ax.yaxis).set_major_formatter(fmt)
+    """One number style per axis: in full when the axis stays under 10,000, otherwise K / M for every tick."""
+    hi = max(abs(v) for v in (ax.get_xlim() if axis == "x" else ax.get_ylim()))
+
+    def f(v, _):
+        if not v:
+            return "0"
+        if hi < 1e4:
+            return f"{int(round(v)):,}"
+        if hi < 1e6:
+            return f"{v / 1e3:g}K"
+        return f"{v / 1e6:g}M"
+    (ax.xaxis if axis == "x" else ax.yaxis).set_major_formatter(matplotlib.ticker.FuncFormatter(f))
 
 
 def seg_of(r):
@@ -189,7 +199,7 @@ def chart_01_02(R):
         "US App Store rating count", "01_top25_ios_us_rating_count.png",
         ("Top 25 gym / strength apps by iOS US rating count",
          "The 25 registry apps (trackers, AI planners, programs / coaching and gym variants of mass-market publishers) with the most US App Store ratings, coloured by segment.",
-         f"Five apps sit near 230K-300K ratings (BODi, Fitbod, Nike Training Club, FitOn, Ladder); the largest tracker (Strong, Hevy, Liftoff) has about 108K.",
+         "Five apps hold 233K-299K ratings each (BODi, Fitbod, Nike Training Club, FitOn, Ladder); the three largest trackers (Strong, Hevy, Liftoff) have about 108K each.",
          "cross_store/cross_store_registry.csv (ios_us_rating_count)"),
         "App Store lookup API (ios_apps_master.csv), cross_store_registry.csv.", {"ios_only": "iOS only"},
         "iOS counts are per country (US shown) and are not comparable with Google Play's worldwide counts.")
@@ -208,11 +218,11 @@ def chart_01_02(R):
 
 def chart_03(V):
     title = "Search visibility leaders on each store (US storefront)"
-    fig = new_fig(10.6, 5.85, title, "Number of the 67 tracked keywords for which the app ranks in the top 10; top 15 apps per store")
+    fig = new_fig(10.8, 6.1, title, "Number of the 67 tracked keywords for which the app ranks in the top 10; top 15 apps per store")
     for k, (store, label) in enumerate((("app_store", "App Store (iTunes Search API order)"), ("google_play", "Google Play (web search order)"))):
         d = V[V.store == store].head(15).copy()
         d["v"] = n(d.keywords_top10_us_of_67)
-        ax = add_axes(fig, 2.25 + k * 5.25, 0.85, 2.75, 3.75)
+        ax = add_axes(fig, 2.75 + k * 5.2, 1.05, 2.6, 3.75)
         ax.set_xlim(0, 54)
         ax.set_ylim(14.5, -0.5)
         style_h(ax, "Keywords in the US top 10 (of 67)")
@@ -223,11 +233,11 @@ def chart_03(V):
             hbar(ax, i, 0, r.v, 0.62, SEG_COLOR.get(seg, C_OTHER))
             ax.text(r.v + 6 / sx * DPI / 96, i, f"{int(r.v)}", va="center", ha="left", fontsize=8, color=INK)
         ax.set_yticks(range(len(d)))
-        ax.set_yticklabels([a if len(a) <= 30 else a[:29] + "…" for a in d.app], color=INK)
+        ax.set_yticklabels([a if len(a) <= 34 else a[:33] + "…" for a in d.app], color=INK)
         ax.set_title(label, fontsize=9, color=INK, loc="left", pad=8, fontweight="medium")
-    legend_row(fig, 0.16, 5.85 - 0.80, [(SEG_NAME[s], SEG_COLOR[s]) for s in GYM_SEGMENTS + [MM]] + [("Other / outside the universe", C_OTHER)])
+    legend_row(fig, 0.16, 6.1 - 0.80, [(SEG_NAME[s], SEG_COLOR[s]) for s in GYM_SEGMENTS + [MM]] + [("Other / outside the universe", C_OTHER)])
     footer(fig, "ios_keyword_rankings.csv, gp_keyword_rankings.csv, leaderboard_search_visibility.csv.",
-           "The two stores are not like for like: the App Store API returns up to 200 results per keyword, Google Play web search at most 30.")
+           "The two stores are not like for like: the App Store API returns up to 200 results per keyword, Google Play web search at most 30. Colour = registry segment.")
     save(fig, "03_keyword_visibility_leaders.png", "Keyword-visibility leaders per store",
          "For each store, the 15 apps that rank in the US top 10 for the most of the 67 tracked keywords, coloured by segment.",
          "Fitbod (47), Strong (34) and Hevy (28) lead on iOS; Hevy and Leap's Home Workout (36 each) lead on Google Play, where Fitbod has 16 and Strong 18.",
@@ -360,7 +370,7 @@ def chart_06(Y):
            "Survivor view: delisted apps are missing, and 2026 covers January to 11 December. The two universes are built differently, so compare shapes, not heights.")
     save(fig, "06_release_year_cohorts.png", "Release-year cohorts",
          "Number of tracker, AI-planner and programs / coaching apps by first-release year in each store's universe (all tiers).",
-         "Supply exploded in 2026 on both stores: about half of the iOS gym-segment apps found and 37% of the Google Play ones were first released in 2026, yet they hold under 2% of ratings.",
+         "Supply exploded in 2026 on both stores: 49.5% of the iOS gym-segment apps found and 37.4% of the Google Play ones were first released in 2026, yet that cohort holds 0.5% of iOS US ratings and 1.3% of Google Play ratings.",
          "cross_store/stats_release_years.csv, cross_store/stats_release_cohorts.csv")
 
 
@@ -401,39 +411,45 @@ def chart_07(U):
            "Number of dated apps in brackets. The white figure is the share updated within 30 days. Segments and tiers are the harvesters' classification.")
     save(fig, "07_update_recency.png", "Update recency",
          "Share of apps by time since their last update, for each segment and store, for all apps and for tier 1-2 apps.",
-         "Leaders ship constantly: 76-94% of tier 1-2 trackers and AI planners were updated within 30 days on either store; mass-market home-workout apps on iOS are the stale group.",
+         "Leaders ship constantly: 64-73% of tier 1-2 trackers and AI planners were updated within 30 days and 77-93% within 90 days on either store; mass-market home-workout apps on iOS are the stale group (35% untouched for over two years).",
          "cross_store/stats_update_recency.csv")
 
 
 def chart_08(IU, GU):
     fig = new_fig(10.4, 4.9, "Distribution of average ratings, gym / strength apps",
-                  "Apps of the three gym segments with at least 50 ratings; bins of 0.1 stars; apps below 3.0 are counted in the first bin")
+                  "Apps of the three gym segments with at least 50 ratings; bins of 0.1 stars; apps below 3.0 are pooled in the first bar")
     bins = np.round(np.arange(2.9, 5.0001, 0.1), 1)
+    out = {}
     for k, (label, vals, src) in enumerate((
             ("App Store: US average rating", n(IU[(IU.segment.isin(GYM_SEGMENTS)) & (IU.available_us == "1") & (n(IU.us_rating_count) >= 50)].us_rating), "iOS"),
             ("Google Play: US storefront score", n(GU[(GU.segment.isin(GYM_SEGMENTS)) & (n(GU.ratings) >= 50)].score), "Play"))):
         ax = add_axes(fig, 0.75 + k * 5.1, 0.95, 4.45, 2.8)
-        v = vals.dropna().clip(lower=2.95)
+        vals = vals.dropna()
+        v = vals.clip(lower=2.95)
         hist, edges = np.histogram(v, bins=bins)
         share = 100 * hist / len(v)
         ax.set_xlim(2.85, 5.05)
-        ax.set_ylim(0, max(share) * 1.2)
+        ax.set_ylim(0, 31)
         style_v(ax, "Share of apps (%)")
+        ax.set_yticks([0, 10, 20, 30])
         for h_, e in zip(share, edges[:-1]):
             vbar(ax, e + 0.05, 0, h_, 0.078, C_ST, r_css=3)
         med = float(vals.median())
         ax.axvline(med, color=INK2, linewidth=1.1, linestyle=(0, (4, 2.7)), zorder=5)
-        ax.text(med - 0.03, max(share) * 1.13, f"median {med:.2f}", ha="right", va="center", fontsize=8, color=INK)
-        ax.set_xticks([3.0, 3.5, 4.0, 4.5, 5.0])
-        ax.set_xticklabels(["≤3.0", "3.5", "4.0", "4.5", "5.0"])
+        ax.text(med - 0.03, 29.3, f"median {med:.2f}", ha="right", va="center", fontsize=8, color=INK)
+        ax.set_xticks([2.95, 3.5, 4.0, 4.5, 5.0])
+        ax.set_xticklabels(["<3.0", "3.5", "4.0", "4.5", "5.0"])
         ax.set_xlabel("Average rating (stars)", fontsize=8.3, labelpad=6)
         ax.set_title(f"{label}  ({len(v):,} apps)", fontsize=9, color=INK, loc="left", pad=8, fontweight="medium")
+        out[src] = (len(v), med, round(100 * float((vals >= 4.5).mean()), 1), round(100 * float((vals < 4.0).mean()), 1))
     footer(fig, "ios_universe.csv (US average rating), gp_universe.csv (score shown in the US storefront), stats_rating_by_segment.csv.",
-           "One series per panel (tracker, AI planner and programs / coaching pooled). Ratings below 50 counts are excluded as too noisy.")
+           "One series per panel (tracker, AI planner and programs / coaching pooled). Apps with fewer than 50 ratings are left out as too noisy.")
     save(fig, "08_rating_distribution.png", "Rating distribution",
          "Histogram of store-reported average ratings for gym-segment apps with at least 50 ratings: iOS US rating and Google Play score.",
-         "Ratings are compressed at the top on both stores (median 4.75 on iOS, 4.6 on Google Play); a 4.5 average is ordinary, and Google Play scores sit lower and spread wider.",
+         f"Ratings are compressed at the top: the median is {out['iOS'][1]:.2f} on iOS ({out['iOS'][2]:.0f}% of apps at 4.5 or more) and {out['Play'][1]:.2f} on Google Play "
+         f"({out['Play'][2]:.0f}%); a 4.5 average is ordinary, and Google Play scores sit lower and spread wider.",
          "cross_store/stats_rating_by_segment.csv")
+    return out
 
 
 def first_price(s):
@@ -453,41 +469,51 @@ def chart_09(R):
     PM["seg"] = [lab.get(s) or reg.get(a) for s, a in zip(PM.segment, PM.app)]
     PM = PM[PM.seg.notna()]
     PM.to_csv(os.path.join(OUT, "chart_price_points.csv"), index=False, columns=["app", "segment", "seg", "monthly", "annual", "monthly_usd", "annual_usd", "source_url"], lineterminator="\n")
-    fig = new_fig(10.4, 4.7, "US price points by segment (monthly and annual plans)",
+    fig = new_fig(10.6, 5.6, "US price points by segment (monthly and annual plans)",
                   "One dot per app with a listed price; first listed price point, lower bound of ranges; log scale; free apps omitted")
     segs = ["strength_tracker", "ai_planner", "programs_coaching", MM]
     short = {"strength_tracker": "Strength tracker", "ai_planner": "AI / adaptive planner", "programs_coaching": "Programs / coaching", MM: "Mass-market"}
     notes = {}
-    for k, (col, label, lo, hi, ticks) in enumerate((("monthly_usd", "Monthly plan (USD per month)", 2, 480, [2, 5, 10, 20, 50, 100, 200, 400]),
-                                                     ("annual_usd", "Annual plan (USD per year)", 7, 1500, [10, 20, 50, 100, 200, 400, 1000]))):
-        ax = add_axes(fig, 1.85 + k * 4.3, 0.95, 3.85, 2.55)
+    # outlier labels: app -> (dx, dy in points, ha)
+    place = {("monthly_usd", "Future"): (5, -9, "left"), ("monthly_usd", "Trainwell"): (-5, -9, "right"),
+             ("annual_usd", "Future"): (0, -10, "center"), ("annual_usd", "Dr. Muscle"): (7, 0, "left"),
+             ("annual_usd", "JuggernautAI"): (4, -11, "center"), ("annual_usd", "RP Hypertrophy"): (-4, 10, "center")}
+    for k, (col, label, lo, hi, ticks) in enumerate((("monthly_usd", "Monthly plan (USD per month)", 0.8, 480, [1, 2, 5, 10, 20, 50, 100, 200, 400]),
+                                                     ("annual_usd", "Annual plan (USD per year)", 4, 1600, [5, 10, 20, 50, 100, 200, 400, 1000]))):
+        ax = add_axes(fig, 1.95 + k * 4.35, 0.95, 3.9, 3.5)
         ax.set_xscale("log")
         ax.set_xlim(lo, hi)
-        ax.set_ylim(3.6, -0.6)
+        ax.set_ylim(3.55, -0.75)
         style_h(ax, label)
         ax.set_xticks(ticks)
         ax.set_xticklabels([f"${t:,}" for t in ticks])
         ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
         for i, s in enumerate(segs):
             d = PM[(PM.seg == s) & (PM[col] > 0)].sort_values(col)
-            rng = np.random.default_rng(7 + i)
-            jit = rng.uniform(-0.24, 0.24, len(d))
-            ax.scatter(d[col], i + jit, s=30, color=SEG_COLOR[s], edgecolor=SURFACE, linewidth=0.8, zorder=4)
+            rng = np.random.default_rng(11 + i)
+            jit = rng.uniform(-0.2, 0.2, len(d))
+            ax.scatter(d[col], i + jit, s=28, color=SEG_COLOR[s], edgecolor=SURFACE, linewidth=0.8, zorder=4)
             if len(d):
                 med = float(d[col].median())
-                ax.plot([med, med], [i - 0.38, i + 0.38], color=INK, linewidth=1.3, zorder=5)
-                ax.text(med, i - 0.47, f"median ${med:,.2f}".replace(".00", ""), ha="center", va="bottom", fontsize=7.6, color=INK)
+                ax.plot([med, med], [i - 0.33, i + 0.33], color=INK, linewidth=1.4, zorder=5)
+                ax.text(med, i - 0.42, f"median ${med:,.2f}".replace(".00", ""), ha="center", va="bottom", fontsize=7.6, color=INK)
                 notes[(col, s)] = (len(d), med, float(d[col].min()), float(d[col].max()))
                 for r, j in zip(d.itertuples(), jit):
-                    if getattr(r, col) >= (100 if col == "monthly_usd" else 300):
-                        ax.text(getattr(r, col), i + j + 0.2, r.app.split(" (")[0], ha="center", va="top", fontsize=7, color=INK2)
+                    nm = r.app.split(" (")[0]
+                    if (col, nm) in place:
+                        dx, dy, ha = place[(col, nm)]
+                        ax.annotate(nm, (getattr(r, col), i + j), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=7.2, color=INK2)
         ax.set_yticks(range(4))
         ax.set_yticklabels([short[s] for s in segs] if k == 0 else [""] * 4, color=INK)
     footer(fig, "pricing/pricing_matrix.csv (US rows; App Store in-app purchase lists and vendor pages, note 04), chart_price_points.csv.",
            "Segment labels are the pricing matrix's own; apps it lists as 'other' take the registry segment. Black tick = median of the dots in the row.")
+    m = notes
     save(fig, "09_price_points_by_segment.png", "Price points by segment",
          "US monthly and annual plan prices for the apps in the pricing matrix, grouped by segment, with the row median.",
-         "Trackers cluster near $5-10 a month and $30-60 a year; AI planners and programs sit near $15-20 a month and $80-120 a year; human coaching (Future, Trainwell) is ten times higher.",
+         f"Median monthly / annual price: trackers ${m[('monthly_usd', 'strength_tracker')][1]:.2f} / ${m[('annual_usd', 'strength_tracker')][1]:.2f}, "
+         f"AI planners ${m[('monthly_usd', 'ai_planner')][1]:.2f} / ${m[('annual_usd', 'ai_planner')][1]:.2f}, "
+         f"programs / coaching ${m[('monthly_usd', 'programs_coaching')][1]:.2f} / ${m[('annual_usd', 'programs_coaching')][1]:.2f}; "
+         "human coaching (Future, Trainwell) costs about ten times more.",
          "cross_store/chart_price_points.csv (from pricing/pricing_matrix.csv)")
     return notes
 
@@ -496,51 +522,59 @@ def chart_10(R):
     d = R[(R.in_gym_strength_set == "1") & (R.skew_vs_median_ratio != "")].copy()
     d["x"], d["y"], d["k"] = n(d.ios_rating_count_5_storefronts), n(d.gp_ratings), n(d.skew_vs_median_ratio)
     med = float((d.y / d.x).median())
-    fig = new_fig(8.2, 7.0, "Platform skew: Google Play ratings against App Store ratings",
+    fig = new_fig(8.6, 7.7, "Platform skew: Google Play ratings against App Store ratings",
                   "Dual-store gym / strength apps with at least 100 ratings on each store; log scales")
-    ax = add_axes(fig, 0.85, 0.95, 6.9, 4.95)
+    aw, ah = 7.3, 5.25
+    ax = add_axes(fig, 0.85, 1.3, aw, ah)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    lo, hi = 80, 1.2e6
+    lo, hi = 80, 3.0e6
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
     ax.grid(True, which="major", color=GRID, linewidth=0.6)
     ax.tick_params(axis="both", length=0, pad=4)
     ax.spines["left"].set_color(AXIS)
+    ang = float(np.degrees(np.arctan(ah / aw)))
     xs = np.array([lo, hi])
     ax.plot(xs, xs * med, color=INK2, linewidth=1.1, linestyle=(0, (4, 2.7)), zorder=2)
     for f in (4, 0.25):
         ax.plot(xs, xs * med * f, color=AXIS, linewidth=0.8, zorder=2)
-    ax.text(hi * 0.9, hi * 0.9 * med * 0.80, f"median ratio {med:.2f}", ha="right", va="top", fontsize=7.8, color=INK, rotation=38, rotation_mode="anchor")
-    ax.text(1.5e5, 1.5e5 * med * 4 * 1.12, "4× the median", ha="right", va="bottom", fontsize=7.4, color=INK2, rotation=38, rotation_mode="anchor")
-    ax.text(hi * 0.9, hi * 0.9 * med * 0.25 * 0.80, "¼ of the median", ha="right", va="top", fontsize=7.4, color=INK2, rotation=38, rotation_mode="anchor")
-    ax.text(110, 6.5e5, "Stronger on Google Play", fontsize=8.4, color=INK2, ha="left", va="center")
-    ax.text(hi * 0.85, 110, "Stronger on iOS", fontsize=8.4, color=INK2, ha="right", va="center")
+    ax.text(2.8e6, 2.8e6 * med * 0.86, f"median ratio {med:.2f}", ha="right", va="top", fontsize=7.8, color=INK, rotation=ang, rotation_mode="anchor")
+    ax.text(7.0e5, 7.0e5 * med * 4 * 1.16, "4× the median", ha="right", va="bottom", fontsize=7.4, color=INK2, rotation=ang, rotation_mode="anchor")
+    ax.text(2.5e6, 2.5e6 * med * 0.25 * 0.86, "¼ of the median", ha="right", va="top", fontsize=7.4, color=INK2, rotation=ang, rotation_mode="anchor")
+    ax.text(105, 1.9e6, "Above the line: stronger on Google Play", fontsize=8.2, color=INK2, ha="left", va="center")
+    ax.text(hi * 0.88, 105, "Below the line: stronger on iOS", fontsize=8.2, color=INK2, ha="right", va="center")
     for s in GYM_SEGMENTS + [MM]:
         x = d[d.segment == s]
         ax.scatter(x.x, x.y, s=34, color=SEG_COLOR[s] if s != MM else C_OTHER, edgecolor=SURFACE, linewidth=0.9, zorder=4)
-    names = ["Hevy", "Strong", "Fitbod", "Symmetry", "Lyfta", "JEFIT", "Liftoff", "BODi", "Nike Training Club", "FitOn", "FitnessAI", "Gym WP",
-             "Muscle Booster", "Gymverse", "Freeletics", "V Shred", "Alive (W. Simmons)", "StrongLifts 5x5", "BodBot", "Arise", "Sweat", "SHRED",
-             "Gym Workout Planner (Leap)", "Workout Trainer (Skimble)", "Queima Diária", "Aaptiv", "Peloton Strength+", "Fitness Online", "Gymtone"]
-    off = {"Hevy": (6, 6), "Strong": (6, -9), "Fitbod": (6, -9), "Liftoff": (-6, 7), "BODi": (6, 3), "Nike Training Club": (-6, 7), "FitOn": (6, -9),
-           "Muscle Booster": (-6, 6), "Gymverse": (6, -9), "StrongLifts 5x5": (-6, 7), "JEFIT": (6, -9), "Sweat": (6, -9), "V Shred": (6, -9),
-           "Freeletics": (-6, 7), "Aaptiv": (6, -9), "Fitness Online": (6, -9), "Arise": (6, 5), "Symmetry": (6, 5)}
-    for r in d[d.canonical_name.isin(names)].itertuples():
-        dx, dy = off.get(r.canonical_name, (6, 5))
-        ax.annotate(r.canonical_name, (r.x, r.y), xytext=(dx, dy), textcoords="offset points", fontsize=7.4, color=INK,
-                    ha="left" if dx > 0 else "right", va="center")
-    ax.set_xlabel("App Store ratings, sum of US, GB, AU, CA and DE storefronts", fontsize=8.3, labelpad=6)
+    # label -> (dx, dy in points, ha)
+    lab = {"Symmetry": (7, 0, "left"), "Gym Workout Planner (Leap)": (-7, 0, "right"), "Gym WP": (-7, 0, "right"),
+           "Queima Diária": (-7, 0, "right"), "Gymtone": (-7, 0, "right"), "BodBot": (-7, -3, "right"), "Lyfta": (7, -4, "left"),
+           "Workout Trainer (Skimble)": (-7, 4, "right"), "Arise": (-7, 3, "right"), "Freeletics": (0, 9, "center"),
+           "Muscle Booster": (-2, -10, "center"), "Hevy": (-3, 9, "center"), "Nike Training Club": (0, 10, "center"), "FitOn": (8, 0, "left"),
+           "Liftoff": (8, 3, "left"), "StrongLifts 5x5": (-7, 6, "right"), "JEFIT": (-7, -5, "right"), "Strong": (-7, -4, "right"),
+           "Gymverse": (8, 5, "left"), "Fitbod": (8, 5, "left"), "BODi": (8, -6, "left"), "Sweat": (-7, 0, "right"),
+           "V Shred": (8, 0, "left"), "SHRED": (8, 0, "left"), "FitnessAI": (8, 0, "left"), "Alive (W. Simmons)": (8, -2, "left"),
+           "Fitness & Bodybuilding (VGFIT)": (7, -8, "left"), "Peloton Strength+": (8, 0, "left")}
+    for r in d[d.canonical_name.isin(lab)].itertuples():
+        dx, dy, ha = lab[r.canonical_name]
+        ax.annotate(r.canonical_name, (r.x, r.y), xytext=(dx, dy), textcoords="offset points", fontsize=7.4, color=INK, ha=ha, va="center", zorder=6)
+    ax.set_xlabel("App Store ratings, sum of the US, GB, AU, CA and DE storefronts", fontsize=8.3, labelpad=6)
     ax.set_ylabel("Google Play ratings (worldwide)", fontsize=8.3, labelpad=6)
     for a in (ax.xaxis, ax.yaxis):
-        a.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: compact(v)))
+        a.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: {100: "100", 1000: "1K", 10000: "10K", 100000: "100K", 1000000: "1M"}.get(int(round(v)), "")))
         a.set_minor_locator(matplotlib.ticker.NullLocator())
-    legend_row(fig, 0.16, 7.0 - 0.80, [(SEG_NAME[s], SEG_COLOR[s]) for s in GYM_SEGMENTS] + [("Gym variant of a mass-market publisher", C_OTHER)], marker="dot")
+    legend_row(fig, 0.16, 7.7 - 0.80, [(SEG_NAME[s], SEG_COLOR[s]) for s in GYM_SEGMENTS] + [("Gym variant of a mass-market publisher", C_OTHER)], marker="dot")
     footer(fig, "cross_store_registry.csv, stats_platform_skew.csv (ios_apps_master.csv, gp_apps_master.csv, spot-check listings).",
            "The axes differ in geography (five iOS storefronts against worldwide), so only the distance from the dashed median line is read as skew.\n"
            "Apps whose home market lies outside the five iOS storefronts look more Play-skewed than they are.")
+    cnt = d.platform_skew.value_counts().to_dict()
+    st = d[d.segment == "strength_tracker"].platform_skew.value_counts().to_dict()
+    pc = d[d.segment == "programs_coaching"].platform_skew.value_counts().to_dict()
     save(fig, "10_platform_skew_scatter.png", "Platform-skew scatter",
-         f"Each dot is a dual-store gym / strength app: App Store ratings in five storefronts against Google Play worldwide ratings, with the median ratio ({med:.2f}) and the 4x and 1/4 bands.",
-         "Trackers lean to Google Play (15 of 31 sit above the 4x band, one below 1/4), programs / coaching lean to iOS (15 of 65 below 1/4); Symmetry, Gym WP and Leap's gym planner are the extreme Play cases, FitnessAI and Alive the extreme iOS ones.",
+         f"Each dot is one of {len(d)} dual-store gym / strength apps: App Store ratings in five storefronts against Google Play worldwide ratings, with the median ratio ({med:.2f}) and the 4x and 1/4 bands.",
+         f"Trackers lean to Google Play ({st.get('far stronger on Google Play', 0)} of {sum(st.values())} above the 4x band, {st.get('far stronger on iOS', 0)} below 1/4) and programs / coaching to iOS "
+         f"({pc.get('far stronger on iOS', 0)} of {sum(pc.values())} below 1/4); Symmetry, Gym WP and Leap's gym planner are the extreme Play cases, FitnessAI, SHRED and Alive the extreme iOS ones.",
          "cross_store/stats_platform_skew.csv")
     return med
 
@@ -584,7 +618,7 @@ def chart_11(C):
 
 
 def chart_12(N):
-    fig = new_fig(10.6, 5.3, "Fastest-rising newcomers: ratings gathered per month of life",
+    fig = new_fig(10.6, 5.45, "Fastest-rising newcomers: ratings gathered per month of life",
                   "Gym / strength apps first released since 1 January 2025; top 12 per store; months counted from the store release date (minimum 1)")
     for k, (store, label, xl) in enumerate((("app_store", "App Store: US ratings per month", "US ratings per month since release"),
                                             ("google_play", "Google Play: worldwide ratings per month", "Worldwide ratings per month since release"))):
@@ -606,12 +640,12 @@ def chart_12(N):
         ax.set_yticks(range(len(d)))
         ax.set_yticklabels([f"{(a if len(a) <= 24 else a[:23] + '…')}  ·  {rel[:7]}" for a, rel in zip(d.app, d.released)], color=INK)
         ax.set_title(label, fontsize=9, color=INK, loc="left", pad=8, fontweight="medium")
-    legend_row(fig, 0.16, 5.3 - 0.80, [(SEG_NAME[s] + (" (gym variant)" if s == MM else ""), SEG_COLOR[s]) for s in GYM_SEGMENTS + [MM]])
+    legend_row(fig, 0.16, 5.45 - 0.80, [(SEG_NAME[s] + (" (gym variant)" if s == MM else ""), SEG_COLOR[s]) for s in GYM_SEGMENTS + [MM]])
     footer(fig, "ios_universe.csv, gp_universe.csv, leaderboard_newcomers.csv.",
            "Row labels give the release month on that store. The two panels use different counts (US ratings against worldwide ratings) and different scales.")
     save(fig, "12_newcomers_ratings_per_month.png", "Fastest-rising newcomers",
          "The 12 gym / strength apps released since January 2025 that gathered the most ratings per month of life on each store.",
-         "Symmetry, Arise and Gymtone gather 10K-22K Google Play ratings a month, far above any iOS newcomer (Arise about 1K, MacroFactor Workouts about 470 US ratings a month); only a handful of 2025-26 releases exceed 100 a month on either store.",
+         "Symmetry, Arise and Gymtone gather 10K-22K Google Play ratings a month, far above any iOS newcomer (Arise about 1K, MacroFactor Workouts about 470 US ratings a month); only 14 iOS and 6 Google Play gym / strength newcomers exceed 100 ratings a month.",
          "cross_store/leaderboard_newcomers.csv")
 
 

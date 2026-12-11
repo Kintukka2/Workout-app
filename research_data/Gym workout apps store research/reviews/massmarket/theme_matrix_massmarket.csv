@@ -393,7 +393,7 @@ app,gymverse,Gymverse,Fitness22,google_play,us,pricing_paywall,900,291,560,181,2
 app,gymverse,Gymverse,Fitness22,google_play,us,billing_cancel_refund,900,291,560,58,6.4,53,18.2,4,0.7
 app,gymverse,Gymverse,Fitness22,google_play,us,ads,900,291,560,5,0.6,4,1.4,1,0.2
 app,gymverse,Gymverse,Fitness22,google_play,us,bugs_crashes,900,291,560,57,6.3,49,16.8,5,0.9
-app,gymverse,Gymverse,Fitness22,google_play,us,data_loss_sync,900,291,560,44,4.9,32,11.0,5,0.9
+app,gymverse,Gymverse,Fitness22,google_play,us,data_loss_sync,900,291,560,43,4.8,31,10.7,5,0.9
 app,gymverse,Gymverse,Fitness22,google_play,us,export_import,900,291,560,15,1.7,9,3.1,6,1.1
 app,gymverse,Gymverse,Fitness22,google_play,us,logging_ux_speed,900,291,560,88,9.8,24,8.2,61,10.9
 app,gymverse,Gymverse,Fitness22,google_play,us,exercise_library,900,291,560,49,5.4,9,3.1,34,6.1
@@ -1329,7 +1329,7 @@ segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_p
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,billing_cancel_refund,12600,2503,9612,1060,8.4,954,38.1,80,0.8
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,ads,12600,2503,9612,258,2.0,167,6.7,78,0.8
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,bugs_crashes,12600,2503,9612,359,2.8,253,10.1,68,0.7
-segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,data_loss_sync,12600,2503,9612,126,1.0,78,3.1,29,0.3
+segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,data_loss_sync,12600,2503,9612,125,1.0,77,3.1,29,0.3
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,export_import,12600,2503,9612,22,0.2,13,0.5,8,0.1
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,logging_ux_speed,12600,2503,9612,676,5.4,101,4.0,549,5.7
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,google_play,us,exercise_library,12600,2503,9612,372,3.0,96,3.8,238,2.5
@@ -1355,7 +1355,7 @@ segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,goog
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,billing_cancel_refund,15300,2591,12190,1074,7.0,964,37.2,84,0.7
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,ads,15300,2591,12190,305,2.0,186,7.2,104,0.9
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,bugs_crashes,15300,2591,12190,375,2.5,262,10.1,74,0.6
-segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,data_loss_sync,15300,2591,12190,133,0.9,81,3.1,32,0.3
+segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,data_loss_sync,15300,2591,12190,132,0.9,80,3.1,32,0.3
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,export_import,15300,2591,12190,23,0.2,13,0.5,9,0.1
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,logging_ux_speed,15300,2591,12190,759,5.0,102,3.9,631,5.2
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,google_play,us,exercise_library,15300,2591,12190,403,2.6,98,3.8,267,2.2

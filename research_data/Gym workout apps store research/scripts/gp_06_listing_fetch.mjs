@@ -16,13 +16,15 @@
 //   devapps      gplay.app({appId}) for portfolio apps that are not in the first-wave listing cache (the first
 //                100 apps of each developer page; the store's own list stops at 100)
 //   simcheck     second view of the similar cluster for every 12th app (stability check)
-//   simapps      gplay.app({appId}) for similar-apps targets listed by 3+ set apps and absent from the first wave
+//   simapps      gplay.app({appId}) for similar-apps targets absent from the first wave (all of them when
+//                --simapps-min=1; default: only targets listed by 3+ set apps)
 //
-// Run on 11 Dec 2026, 08:12-08:45 UTC, as:
+// Run on 11 Dec 2026, 08:12-08:49 UTC, as:
 //   node gp_06_listing_fetch.mjs --steps=datasafety,permissions,similar,developer
 //   node gp_06_listing_fetch.mjs --steps=developer2
 //   node gp_06_listing_fetch.mjs --steps=simcheck,devapps
-//   node gp_06_listing_fetch.mjs --steps=simapps
+//   node gp_06_listing_fetch.mjs --steps=simapps --simapps-min=1
+// then: python3 gp_07_listing_build.py   (reads the caches, writes ../gp_listing/)
 //
 // NOTE on `similar`: the scraper's similar() takes the FIRST cluster on the listing page whatever its title,
 // which for many apps is "More by <developer>", and it drops the caller's request options on its second

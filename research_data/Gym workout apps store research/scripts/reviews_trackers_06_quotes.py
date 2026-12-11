@@ -36,6 +36,12 @@ def main():
     corpus = {}
     for r in load_corpus():
         corpus.setdefault(r["rid"], r)
+    # where the analyst saw the review: in the stratified reading sample, or as a short keyword-in-context
+    # snippet printed by a validation / incident script (reviews_trackers_validate.py, _08_extra_checks.py)
+    sample = set()
+    sp = os.path.join(OUT_DIR, "reading_sample_trackers.csv")
+    if os.path.exists(sp):
+        sample = {r["rid"] for r in csv.DictReader(open(sp, encoding="utf-8"))}
     out, bad = [], []
     seen = set()
     for ln, line in enumerate(open(SEL, encoding="utf-8"), 1):
@@ -47,7 +53,7 @@ def main():
         if r is None:
             bad.append((ln, q["rid"], "rid not in corpus"))
             continue
-        quote = norm(q["quote"]).strip('"')
+        quote = norm(q["quote"])
         hay = norm(r.get("title")) + " ‖ " + norm(r.get("text"))
         if quote not in hay:
             bad.append((ln, q["rid"], "quote is not a verbatim excerpt: " + quote[:70]))
@@ -64,7 +70,8 @@ def main():
         seen.add(key)
         out.append({"app": r["app"], "store": r["store"], "country": r["country"], "date": r["date"][:10], "stars": r["rating"], "version": r.get("version") or "",
                     "topic": q["topic"], "theme": q.get("theme", ""), "quote": quote, "quote_chars": len(quote),
-                    "thumbs_up": r.get("thumbs_up") if r.get("thumbs_up") is not None else "", "sample": r["sample"], "rid": r["rid"]})
+                    "thumbs_up": r.get("thumbs_up") if r.get("thumbs_up") is not None else "", "sample": r["sample"],
+                    "seen_in": "reading_sample" if r["rid"] in sample else "keyword_context", "rid": r["rid"]})
     if bad:
         for b in bad:
             print("REJECTED line %d rid %s: %s" % b)

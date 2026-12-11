@@ -44,8 +44,8 @@
   "apps_rechecked": 15,
   "median_jaccard": 1.0,
   "min_jaccard": 0.011,
-  "median_top10_overlap": 10,
-  "median_rail_overlap_of_6": 6
+  "median_top10_overlap": 10.0,
+  "median_rail_overlap_of_6": 6.0
  },
  "apps": 173,
  "segment_counts": {

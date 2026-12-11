@@ -20,7 +20,7 @@ rank,canonical_name,developer,seg,availability,footprint_score_gym,ios_us_rating
 19,BodBot,BodBot,AI,both,1.603,2913,4.76,106,0.084,,,,,1,12547144,75615,4.528,7,3.123,,,129 IN,33 IN,8,far stronger on Google Play,"free + IAP, no ads",2012,2026-12-02,verified,539362759,com.bodbot.trainer,XS019
 20,Pro Gym Workout (FitCraft),FitCraft Technologies,ST,both,1.53,4522,4.76,84,0.13,,,,,0,11773198,80204,4.683,8,2.93,,,,,0,far stronger on Google Play,free + ads + IAP,2014,2026-11-30,verified,1356230320,com.workout.workout,XS020
 21,StrongLifts 5x5,StrongLifts,ST,both,1.405,77003,4.85,12,2.217,,,,,5,2381880,101433,4.174,36,0.593,,90,,90 US,2,balanced,"free + IAP, no ads",2011,2026-10-22,verified,488580022,com.stronglifts.app,XS021
-22,Gym Workout Tracker (BG.Studio),BG.Studio,ST,android_only,1.389,,,,,,,,,,11165817,65831,4.422,9,2.779,127,,16 IN,,0,,free + ads + IAP,2024,2026-10-27,,,com.asianmobile.gymworkout,XS022
+22,BG.Studio Gym Tracker,BG.Studio,ST,android_only,1.389,,,,,,,,,,11165817,65831,4.422,9,2.779,127,,16 IN,,0,,free + ads + IAP,2024,2026-10-27,,,com.asianmobile.gymworkout,XS022
 23,Gym WP,Leal Apps,ST,both,1.298,2349,4.8,119,0.068,,,,,0,10160592,141756,4.532,12,2.529,,,62 BR,12 BR,5,far stronger on Google Play,free + ads + IAP,2016,2026-12-07,verified,1524374229,com.lealApps.pedro.gymWorkoutPlan,XS023
 24,Keep Trainer,Calorie Tech Ltd.,AI,both,1.268,14038,4.77,37,0.404,,,,,0,8563042,109832,4.606,17,2.131,,,,,0,far stronger on Google Play,"free + IAP, no ads",2017,2026-08-25,verified,1287964023,com.gotokeep.keep.intl,XS024
 25,Aaptiv,AAPTIV INC.,PC,both,1.187,57662,4.7,13,1.66,,,,,0,2863569,10944,3.629,33,0.713,,,,,0,balanced,"free + IAP, no ads",2014,2026-11-03,verified,869058995,com.aaptiv.android,XS025

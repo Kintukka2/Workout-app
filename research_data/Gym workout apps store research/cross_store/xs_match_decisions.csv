@@ -29,7 +29,7 @@ accept,1446224156,com.fitnessai.android,verified,Play developer website is fitne
 accept,6762401109,com.krsmanovic.vigor,verified,Same developer surname in both ids (dev.krsmanovic.vigor / com.krsmanovic.vigor) and in both developer names; same Vigor brand
 note,1502936453,,,Not on Google Play: the harvester's Play searches for ladder / ladder strength training / ladder workout app returned no Ladder Technologies listing (note 02); package guess com.ladder.bootcamp returns 404
 note,922744883,,,Not found on Google Play: Play search 'smartgym' (harvester spot check) returned only unrelated publishers; package guess returns 404
-note,601617403,,,Not found on Google Play: searches 'alo moves' and 'alo wellness club' returned no Alo LLC listing; package guesses return 404
+note,601617403,,,Not found on Google Play: searches 'alo moves' / 'alo wellness club' / 'alo yoga' / 'alo' returned no Alo LLC listing; package guesses return 404
 note,536049508,,,Not found on Google Play: search 'full fitness workout trainer' returned no Fulminare listing; package guess returns 404
 note,1608405896,,,Not found on Google Play: search 'top challenger' returned no matching listing; package guess returns 404
 note,1099771240,,,Not found on Google Play: search '30 day fitness bending spoons' returned no listing from the same publisher; package guess returns 404

@@ -122,7 +122,7 @@ def main():
         truncated = not exhausted.get((store, cc, app, "recent"), True)  # feed still had older reviews
         first = rec[0]["_d"] if rec else None
         last = rec[-1]["_d"] if rec else None
-        span_days = (last - first).days + 1 if rec else 0
+        span_days = (last.date() - first.date()).days + 1 if rec else 0  # calendar days covered, inclusive
         cov90 = bool(rec) and (not truncated or first <= D90)
         cov365 = bool(rec) and (not truncated or first <= D365)
         r90 = [r["rating"] for r in rec if r["_d"] >= D90]

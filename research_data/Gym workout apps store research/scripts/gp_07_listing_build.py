@@ -13,7 +13,8 @@ Writes (../gp_listing/)
   gp_permissions.csv             one row per app x permission label
   gp_similar_edges.csv           one row per (source app, similar app)
   gp_developer_portfolios.csv    one row per developer; gp_developer_portfolio_apps.csv one row per portfolio app
-  summary tables (gp_*_by_segment.csv, gp_similar_indegree.csv, gp_similar_communities.csv, ...)
+  summary tables (gp_*_by_segment.csv, gp_*_by_publisher_type.csv, gp_similar_indegree.csv, gp_similar_communities.csv,
+                  gp_similar_hubs_outside_universe.csv, gp_declared_vs_requested.csv, gp_listing_collection_log.csv, ...)
   gp_listing_stats.json          every aggregate quoted in the notes
   gp_listing_data_dictionary.csv column meanings
 
@@ -30,9 +31,9 @@ import os
 import re
 import statistics
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
@@ -58,17 +59,19 @@ def jload(p):
         return None
 
 
+def rnd(x, nd=1):
+    """Round half up (Python's round() rounds halves to even, which would turn a median of 4.5 into 4)."""
+    return float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
 def pct(n, d, nd=1):
-    return round(100.0 * n / d, nd) if d else None
+    return float((Decimal(100 * int(n)) / Decimal(int(d))).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)) if d else None
 
 
 def med(xs, nd=2):
+    """Median, kept to at least one decimal so that half values survive."""
     xs = [x for x in xs if x is not None and not (isinstance(x, float) and math.isnan(x))]
-    return round(statistics.median(xs), nd) if xs else None
-
-
-def to_bool(v):
-    return v is True or str(v).lower() == 'true'
+    return rnd(statistics.median(xs), max(nd, 1)) if xs else None
 
 
 def write_csv(name, rows, cols=None):
@@ -565,7 +568,6 @@ def dev_portfolio(dev_id, name):
 
 
 dev_rows, dev_app_rows = [], []
-dev_of_app = {}
 for dev_id, grp in aset.groupby('developer_id', sort=False):
     name = grp.iloc[0]['developer']
     page_apps, page_status, page_capped, page_country = dev_portfolio(dev_id, name)
@@ -608,7 +610,6 @@ for dev_id, grp in aset.groupby('developer_id', sort=False):
                         'ad_supported': bool(d.get('adSupported')), 'released_date': str(rd) if rd else '', 'updated_date': str(upd) if upd else '',
                         'segment_first_wave': master.get(aid, {}).get('segment', '')})
         dev_app_rows.append(row)
-        dev_of_app[aid] = name
     seg_counts = collections.Counter(grp['segment'])
     dev_rows.append({
         'developer': name, 'developer_id': dev_id, 'developer_country': master[set_ids[0]].get('developer_country') or '',

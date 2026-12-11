@@ -1,0 +1,35 @@
+app,store,n_reviews_core,any_watch_mention,any_watch_share_pct,avg_rating_any_watch,apple_watch,wear_os_family,garmin,fitbit_whoop_other,watch_problem,watch_problem_share_pct,avg_rating_watch_problem,watch_praise,problem_with_sync,problem_with_disconnect_or_connection,problem_with_needs_phone_nearby_or_standalone,problem_with_crash_or_freeze,problem_with_heart_rate,problem_with_lost_or_unsaved_workout,problem_with_timer_haptics_notifications,problem_with_asks_for_a_watch_app_or_support,problem_with_previous_values_or_history_on_watch,problem_with_start_or_edit_workout_on_watch,problem_with_calories_rings_health_app
+Strong,app_store,677,185,27.3,3.39,128,3,6,1,110,16.2,3.12,20,71,10,3,11,5,14,21,14,20,28,24
+Strong,google_play,1131,45,4.0,4.07,2,29,6,0,8,0.7,3.88,0,2,0,1,0,1,1,3,5,0,1,0
+Hevy,app_store,695,65,9.4,4.69,45,1,6,0,16,2.3,4.44,9,9,3,0,0,3,2,2,1,4,4,5
+Hevy,google_play,1002,32,3.2,4.44,0,15,4,3,5,0.5,3.0,3,3,0,1,1,1,0,1,0,0,0,1
+JEFIT,app_store,665,59,8.9,3.47,35,2,4,2,33,5.0,3.36,1,13,3,2,2,2,5,5,6,6,9,8
+JEFIT,google_play,1040,30,2.9,3.4,0,7,3,5,14,1.3,2.71,0,4,0,1,0,1,2,4,2,2,2,1
+Liftoff,app_store,645,8,1.2,4.25,6,0,0,0,3,0.5,4.0,0,0,0,0,0,0,0,0,2,0,0,0
+Liftoff,google_play,1033,1,0.1,4.0,0,1,0,0,0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0
+Lyfta,app_store,340,7,2.1,4.29,6,0,0,1,2,0.6,3.0,0,1,0,1,0,0,1,0,0,0,2,0
+Lyfta,google_play,975,9,0.9,3.67,1,1,1,0,3,0.3,2.67,0,2,0,0,0,0,0,1,0,1,0,2
+RepCount,app_store,500,18,3.6,4.56,14,1,1,0,6,1.2,4.33,1,0,0,1,0,0,1,0,5,0,0,2
+RepCount,google_play,532,2,0.4,4.0,0,1,0,0,0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0
+Setgraph,app_store,339,23,6.8,4.13,14,0,1,0,5,1.5,4.2,2,3,0,0,0,0,1,1,0,0,1,0
+Setgraph,google_play,94,0,0.0,,0,0,0,0,0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0
+Boostcamp,app_store,386,3,0.8,3.33,3,0,0,0,3,0.8,3.0,0,0,0,0,0,0,0,1,3,0,1,0
+Boostcamp,google_play,992,7,0.7,3.29,0,2,0,1,3,0.3,3.0,0,0,0,0,1,0,0,1,0,0,0,0
+StrongLifts 5x5,app_store,682,66,9.7,3.65,46,0,0,1,28,4.1,3.25,12,5,4,2,2,1,5,7,4,5,6,5
+StrongLifts 5x5,google_play,1000,7,0.7,2.57,0,1,2,0,2,0.2,1.5,0,0,0,1,0,0,0,0,1,0,0,1
+FitNotes,google_play,1115,8,0.7,5.0,1,3,1,3,4,0.4,5.0,0,0,0,0,0,0,0,1,2,0,0,0
+Symmetry,app_store,135,2,1.5,4.0,2,0,0,0,1,0.7,5.0,0,0,0,0,0,0,1,0,0,0,0,0
+Symmetry,google_play,928,1,0.1,3.0,0,0,0,0,0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0
+Alpha Progression,app_store,263,11,4.2,4.45,9,0,0,1,5,1.9,4.2,0,0,0,1,0,1,0,2,4,0,0,4
+Alpha Progression,google_play,1052,13,1.2,4.92,0,5,6,0,0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0
+StrengthLog,app_store,251,15,6.0,3.6,14,0,0,1,5,2.0,2.8,1,0,0,0,1,0,1,0,0,0,0,0
+StrengthLog,google_play,794,5,0.6,4.2,1,1,1,1,2,0.3,4.0,0,0,0,0,0,0,0,0,2,0,0,0
+MacroFactor Workouts,app_store,308,24,7.8,3.54,17,2,0,0,13,4.2,3.46,0,0,0,0,0,3,2,0,11,1,1,3
+MacroFactor Workouts,google_play,466,17,3.6,4.0,0,9,1,2,5,1.1,4.0,0,0,0,0,0,0,1,1,2,1,0,1
+Gym WP,app_store,89,2,2.2,4.5,1,0,0,0,1,1.1,5.0,0,0,0,0,0,0,1,0,0,0,0,0
+Gym WP,google_play,1003,13,1.3,3.54,0,5,1,2,4,0.4,4.5,0,0,0,0,0,0,1,0,3,0,0,1
+Gym Workout Tracker & Fitness (BG.Studio),google_play,1088,5,0.5,1.0,0,0,0,0,1,0.1,1.0,0,0,0,0,0,0,0,0,1,0,0,0
+Stronger,app_store,389,4,1.0,4.0,3,0,0,0,1,0.3,3.0,0,0,0,0,0,0,0,0,1,0,0,0
+Stronger,google_play,746,2,0.3,2.0,0,0,0,0,0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0
+ALL APPS,app_store,6364,492,7.7,3.76,343,9,18,7,232,3.6,3.38,46,102,20,10,16,15,34,39,51,36,52,51
+ALL APPS,google_play,14991,197,1.3,3.88,5,80,26,17,51,0.3,3.35,3,11,0,4,2,3,5,12,18,4,3,7

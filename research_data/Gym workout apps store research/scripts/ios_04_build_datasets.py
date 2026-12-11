@@ -181,7 +181,7 @@ def build():
     for m in master:
         res = classify(m, overrides)
         m["category"], m["segment"], m["subsegment"], m["class_rule"] = res["category"], res["segment"], res["subsegment"], res["rule"]
-    # high-volume publisher pass: developers with >= 3 generic home / weight-loss apps
+    # high-volume publisher pass: developers with >= 5 generic home / weight-loss apps in the dataset
     # -> their remaining gym / strength apps are "gym variants from high-volume publishers"
     by_dev = collections.defaultdict(list)
     for m in master:
@@ -189,7 +189,7 @@ def build():
     hv_publishers = {}
     for dev, apps in by_dev.items():
         n_mass = sum(1 for a in apps if a["segment"] == "massmarket_home_workout")
-        if n_mass >= 3:
+        if n_mass >= 5:
             hv_publishers[dev] = n_mass
             for a in apps:
                 if a["segment"] in ("strength_tracker", "ai_planner", "programs_coaching") and a["class_rule"] != "manual_override":
@@ -239,54 +239,67 @@ def build():
     ]
     write_csv(os.path.join(OUT_DIR, "ios_apps_master.csv"), master, master_cols)
 
-    # JSON: same fields as the CSV plus description, release notes, languages, icon and
-    # per-keyword / per-chart ranks.  Two files:
-    #   ios_apps_master.json          plain JSON, kept under 15 MB: empty fields are omitted and
-    #                                 descriptions of tier-3 / non-universe apps are cut to N chars
-    #                                 (description_truncated = true, description_chars = full length);
-    #                                 tier-1 / tier-2 universe apps keep the full text.
-    #   ios_apps_master_full.json.gz  gzip, every app with full description and release notes.
-    json_cols = master_cols + ["description", "release_notes", "languages", "icon_url", "keyword_ranks", "chart_ranks"]
-    limit = 14.5e6
+    # JSON.  Two files:
+    #   ios_apps_master_full.json.gz  gzip; every CSV column plus full description, release notes,
+    #                                 language codes, icon URL and per-keyword / per-chart ranks.
+    #   ios_apps_master.json          plain JSON kept under 15 MB: the core metadata fields
+    #                                 (JSON_CORE below) plus description and release notes.
+    #                                 Empty fields are omitted.  Tier-1 / tier-2 universe apps keep
+    #                                 full description + release notes; tier-3 universe apps keep the
+    #                                 first N characters of the description, apps outside the universe
+    #                                 the first 100 (description_truncated = true, description_chars =
+    #                                 full length).  The untruncated text is in the .gz file.
+    full_cols = master_cols + ["description", "release_notes", "languages", "icon_url", "keyword_ranks", "chart_ranks"]
+    JSON_CORE = [
+        "app_id", "name", "developer", "seller", "bundle_id", "primary_genre", "genres", "price", "currency",
+        "avg_rating_us", "rating_count_us", "rating_count_au", "rating_count_gb", "rating_count_ca", "rating_count_de",
+        "release_date", "current_version_date", "version", "size_bytes", "min_os", "content_rating", "language_count",
+        "has_ipad_screenshots", "seller_url", "store_url",
+        "us_hf_free_rank", "us_hf_paid_rank", "us_hf_grossing_rank", "best_hf_free_rank", "best_hf_paid_rank",
+        "best_hf_grossing_rank", "best_overall_free_rank", "best_overall_paid_rank", "best_overall_grossing_rank",
+        "kw_top10_us", "kw_top50_us", "available_us", "in_universe", "segment", "subsegment", "tier", "category",
+        "description", "release_notes",
+    ]
+    limit = 14.6e6
     header = {"snapshot_date": SNAPSHOT_DATE, "n_apps": len(master),
               "note": "Store-reported metadata from the iTunes Lookup API (rating counts are per storefront); "
                       "see ios_collection_log.csv for collection timestamps. Empty fields are omitted."}
 
-    def records(max_chars):
+    def records(cols, tier3_chars):
         out = []
         for m in master:
-            rec = {c: m.get(c) for c in json_cols if m.get(c) not in ("", None, [], {})}
-            full = (max_chars is None) or (m["in_universe"] and m["tier"] in (1, 2))
-            if not full:
+            rec = {c: m.get(c) for c in cols if m.get(c) not in ("", None, [], {})}
+            if tier3_chars is not None and not (m["in_universe"] and m["tier"] in (1, 2)):
+                n = tier3_chars if m["in_universe"] else 100
                 d = rec.get("description", "")
-                if len(d) > max_chars:
+                if len(d) > n:
                     rec["description_chars"] = len(d)
-                    rec["description"] = d[:max_chars]
+                    rec["description"] = d[:n]
                     rec["description_truncated"] = True
-                rn = rec.get("release_notes", "")
-                if len(rn) > 300:
-                    rec["release_notes"] = rn[:300]
-                    rec["release_notes_truncated"] = True
+                rec.pop("release_notes", None)
             out.append(rec)
         return out
 
-    full_txt = json.dumps(dict(header, apps=records(None)), ensure_ascii=False, separators=(",", ":"))
+    full_txt = json.dumps(dict(header, apps=records(full_cols, None)), ensure_ascii=False, separators=(",", ":"))
     with gzip.open(os.path.join(OUT_DIR, "ios_apps_master_full.json.gz"), "wt", encoding="utf-8", compresslevel=9) as f:
         f.write(full_txt)
     print(f"wrote ios_apps_master_full.json.gz: {len(master)} apps, "
           f"{os.path.getsize(os.path.join(OUT_DIR, 'ios_apps_master_full.json.gz')) / 1e6:.2f} MB gz ({len(full_txt.encode('utf-8')) / 1e6:.1f} MB raw)")
-    trunc, txt = None, full_txt
-    if len(full_txt.encode("utf-8")) > limit:
-        for trunc in (2000, 1500, 1200, 1000, 800, 600, 400, 300, 200):
-            hdr = dict(header, description_policy=f"full text for tier 1-2 universe apps; first {trunc} characters for all other apps "
-                                                   f"(full text in ios_apps_master_full.json.gz)")
-            txt = json.dumps(dict(hdr, apps=records(trunc)), ensure_ascii=False, separators=(",", ":"))
+    trunc = None
+    txt = json.dumps(dict(header, apps=records(JSON_CORE, None)), ensure_ascii=False, separators=(",", ":"))
+    if len(txt.encode("utf-8")) > limit:
+        for trunc in (2000, 1500, 1200, 1000, 900, 800, 700, 600, 500, 400, 300, 200, 100):
+            hdr = dict(header, description_policy=f"tier 1-2 universe apps: full description and release notes; tier-3 universe apps: first "
+                                                   f"{trunc} characters of the description; apps outside the universe: first 100 characters; "
+                                                   f"release notes omitted for both (everything untruncated in ios_apps_master_full.json.gz)")
+            txt = json.dumps(dict(hdr, apps=records(JSON_CORE, trunc)), ensure_ascii=False, separators=(",", ":"))
             if len(txt.encode("utf-8")) <= limit:
                 break
+    assert len(txt.encode("utf-8")) <= 15e6, "ios_apps_master.json exceeds 15 MB"
     with open(os.path.join(OUT_DIR, "ios_apps_master.json"), "w", encoding="utf-8") as f:
         f.write(txt)
     print(f"wrote ios_apps_master.json: {len(master)} apps, {len(txt.encode('utf-8')) / 1e6:.2f} MB "
-          f"(descriptions of tier-3 / non-universe apps truncated to {trunc} chars)")
+          f"(tier-3 universe descriptions cut to {trunc} chars, non-universe to 100)")
 
     # ---------------------------------------------------------- 5. universe
     uni = [m for m in master if m["in_universe"]]

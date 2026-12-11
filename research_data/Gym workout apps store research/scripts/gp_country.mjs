@@ -176,3 +176,18 @@ export function countryFromAddress(address) {
 export function countryName(iso2) {
   return nameByCode.get(iso2) || iso2;
 }
+
+// Listing fields that hold contact details. They are dropped from the raw cache once the country is derived.
+export const CONTACT_FIELDS = ['developerEmail', 'developerAddress', 'developerLegalEmail', 'developerLegalAddress', 'developerLegalPhoneNumber'];
+
+/**
+ * Data minimisation for a scraper `app()` result: keep `developerCountry` ({iso2, name, basis} or null) and
+ * remove street address, e-mail and phone fields. Idempotent.
+ */
+export function minimiseContact(data) {
+  if (!data || Object.prototype.hasOwnProperty.call(data, 'developerCountry')) return data;
+  const c = countryFromAddress(data.developerLegalAddress || data.developerAddress);
+  const out = { ...data, developerCountry: c ? { iso2: c.iso2, name: c.name, basis: c.basis } : null };
+  for (const f of CONTACT_FIELDS) delete out[f];
+  return out;
+}

@@ -5,15 +5,17 @@
 //   storefront(s) where they were seen (gb, au, ca, de, in, br) so that the record is not left empty; the
 //   storefront that served the listing is stored as `detail_country`.
 //
-// Usage:  node gp_03_fetch_details.mjs [--limit=N] [--refresh-errors]
+// Usage:  node gp_03_fetch_details.mjs [--limit=N] [--refresh-errors] [--minimise-cache]
+//   --minimise-cache  only rewrite existing cache files without contact fields (no network)
 //
 // Fetch order (priority): Health & Fitness chart apps, then US keyword results, then other-storefront keyword
 // results, then apps that only appear on the overall US charts.
 //
 // Each cache file raw/android/apps/<appId>.json:
 //   { appId, status: ok | not_found, detail_country, lang, fetched_at, tried: [{country, status}], data }
-// `data` is the scraper's parsed listing object, unmodified (the raw cache lives outside the repo; derived
-// files keep only the developer's country, never street addresses or e-mail addresses).
+// `data` is the scraper's parsed listing object with ONE change: the developer's street address, e-mail and
+// phone fields are replaced by `developerCountry` ({iso2, name, basis}) before the record is written, so no
+// contact details are stored anywhere (see minimiseContact() in gp_country.mjs).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,8 +23,22 @@ import {
   RAW_DIR, loadGplay, requestOptions, withRetry, writeJsonAtomic, readJson, appFile, appendFetchLog, log, nowIso,
   httpStats, runPool, CircuitOpenError
 } from './gp_common.mjs';
+import { minimiseContact } from './gp_country.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
+if (args['minimise-cache']) {
+  const dir = path.join(RAW_DIR, 'apps');
+  let changed = 0;
+  for (const f of fs.readdirSync(dir)) {
+    const file = path.join(dir, f);
+    const rec = readJson(file);
+    if (!rec || !rec.data || Object.prototype.hasOwnProperty.call(rec.data, 'developerCountry')) continue;
+    writeJsonAtomic(file, { ...rec, data: minimiseContact(rec.data) });
+    changed++;
+  }
+  log(`minimise-cache: rewrote ${changed} cached listings without contact fields`);
+  process.exit(0);
+}
 const gplay = await loadGplay();
 
 // ---- build the app set with priorities and the storefronts each app was seen in -------------------------
@@ -79,7 +95,7 @@ await runPool(queue, 3, async (item) => {
       }
     }
     if (data) {
-      writeJsonAtomic(file, { appId: item.appId, status: 'ok', detail_country: detailCountry, lang: 'en', fetched_at: nowIso(), tried, data });
+      writeJsonAtomic(file, { appId: item.appId, status: 'ok', detail_country: detailCountry, lang: 'en', fetched_at: nowIso(), tried, data: minimiseContact(data) });
       fetched++;
     } else {
       writeJsonAtomic(file, { appId: item.appId, status: 'not_found', detail_country: null, lang: 'en', fetched_at: nowIso(), tried, data: null });

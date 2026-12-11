@@ -5876,6 +5876,421 @@
   "with_1m_plus_installs": 7,
   "universe_released_2025_plus": 307
  },
+ "newcomer_presence_by_keyword_us": [
+  {
+   "keyword": "rep counter",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 22,
+   "released_2025_plus_in_top10": 8
+  },
+  {
+   "keyword": "plate calculator",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 21,
+   "released_2025_plus_in_top10": 8
+  },
+  {
+   "keyword": "progressive overload",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 18,
+   "released_2025_plus_in_top10": 8
+  },
+  {
+   "keyword": "barbell",
+   "core": false,
+   "returned": 29,
+   "released_2025_plus": 18,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "powerlifting",
+   "core": false,
+   "returned": 28,
+   "released_2025_plus": 17,
+   "released_2025_plus_in_top10": 5
+  },
+  {
+   "keyword": "1rm calculator",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 17,
+   "released_2025_plus_in_top10": 5
+  },
+  {
+   "keyword": "5x5",
+   "core": false,
+   "returned": 29,
+   "released_2025_plus": 16,
+   "released_2025_plus_in_top10": 7
+  },
+  {
+   "keyword": "kettlebell workout",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 16,
+   "released_2025_plus_in_top10": 4
+  },
+  {
+   "keyword": "calisthenics",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 15,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "ai personal trainer",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 11,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "ai fitness coach",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 11,
+   "released_2025_plus_in_top10": 4
+  },
+  {
+   "keyword": "lift log",
+   "core": false,
+   "returned": 20,
+   "released_2025_plus": 10,
+   "released_2025_plus_in_top10": 4
+  },
+  {
+   "keyword": "hiit workout",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 9,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "ai workout",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 8,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "rest timer",
+   "core": false,
+   "returned": 29,
+   "released_2025_plus": 7,
+   "released_2025_plus_in_top10": 2
+  },
+  {
+   "keyword": "training log",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 6,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "push pull legs",
+   "core": false,
+   "returned": 15,
+   "released_2025_plus": 6,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "dumbbell workout",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 6,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "workout for women",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 6,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "strength training for women",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 6,
+   "released_2025_plus_in_top10": 2
+  },
+  {
+   "keyword": "gym diary",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 4,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "weightlifting tracker",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 4,
+   "released_2025_plus_in_top10": 2
+  },
+  {
+   "keyword": "hypertrophy",
+   "core": false,
+   "returned": 20,
+   "released_2025_plus": 4,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "crossfit",
+   "core": false,
+   "returned": 13,
+   "released_2025_plus": 4,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "workout journal",
+   "core": false,
+   "returned": 29,
+   "released_2025_plus": 3,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "muscle building",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 3,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "abs workout",
+   "core": false,
+   "returned": 11,
+   "released_2025_plus": 3,
+   "released_2025_plus_in_top10": 3
+  },
+  {
+   "keyword": "workout tracker",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 2,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym for beginners",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 2,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym workout",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "workout",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "workout log",
+   "core": true,
+   "returned": 12,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "weight lifting",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "workout routine",
+   "core": true,
+   "returned": 26,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "workout app",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym app",
+   "core": true,
+   "returned": 25,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "lifting app",
+   "core": true,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "exercise library",
+   "core": false,
+   "returned": 29,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "bodybuilding",
+   "core": true,
+   "returned": 11,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "workout for men",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "personal trainer",
+   "core": true,
+   "returned": 9,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "online personal trainer",
+   "core": false,
+   "returned": 14,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 1
+  },
+  {
+   "keyword": "workout generator",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 1,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "fitness",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym tracker",
+   "core": true,
+   "returned": 13,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym log",
+   "core": true,
+   "returned": 9,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "weight training",
+   "core": true,
+   "returned": 14,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "strength training",
+   "core": true,
+   "returned": 15,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "resistance training",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "workout planner",
+   "core": true,
+   "returned": 13,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym workout planner",
+   "core": true,
+   "returned": 13,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym planner",
+   "core": true,
+   "returned": 15,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "workout plan",
+   "core": true,
+   "returned": 13,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "gym routine",
+   "core": true,
+   "returned": 10,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "exercise tracker",
+   "core": false,
+   "returned": 19,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "home workout",
+   "core": false,
+   "returned": 20,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "fitness coach",
+   "core": false,
+   "returned": 20,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  },
+  {
+   "keyword": "fitness tracker",
+   "core": false,
+   "returned": 30,
+   "released_2025_plus": 0,
+   "released_2025_plus_in_top10": 0
+  }
+ ],
  "country": {
   "overlap_top100_free_with_us": {
    "us": 100,
@@ -6116,13 +6531,471 @@
  },
  "android_vs_ios": {
   "ios_dataset": "ios/ios_apps_master.csv",
-  "ios_dataset_modified_utc": "2026-12-11T07:39:29.333Z",
+  "ios_dataset_modified_utc": "2026-12-11T07:54:39.429Z",
   "ios_apps": 10192,
   "android_candidates": 206,
   "same_publisher": 108,
   "same_brand_name_other_legal_entity": 22,
   "lookalike_title_other_publisher": 47,
   "none": 29,
-  "note": "automatic name / developer / bundle-id matching against the project iOS dataset; \"none\" and \"lookalike\" mean no same-publisher iOS app was found in that dataset, not proof of absence from the App Store"
+  "note": "automatic name / developer / bundle-id matching against the project iOS dataset; \"none\" and \"lookalike\" mean no same-publisher iOS app was found in that dataset, not proof of absence from the App Store",
+  "ratings_ratio_note": "Play rating count (worldwide) divided by iOS US rating count, same-publisher gym / strength apps with 10k+ ratings on either store",
+  "ratings_ratio": [
+   {
+    "app_id": "com.simplevision.workout.tabata",
+    "title": "Tabata Timer for HIIT",
+    "play_ratings": 90189,
+    "ios_us_ratings": 1,
+    "ratio": 90189
+   },
+   {
+    "app_id": "com.axiommobile.dumbbells",
+    "title": "Dumbbell Workout at Home & Gym",
+    "play_ratings": 36463,
+    "ios_us_ratings": 46,
+    "ratio": 792.67
+   },
+   {
+    "app_id": "com.adaptech.gymup",
+    "title": "GymUp - workout notebook",
+    "play_ratings": 12576,
+    "ios_us_ratings": 28,
+    "ratio": 449.14
+   },
+   {
+    "app_id": "com.imperon.android.gymapp",
+    "title": "Workout Tracker & Gym Plan Log",
+    "play_ratings": 17346,
+    "ios_us_ratings": 46,
+    "ratio": 377.09
+   },
+   {
+    "app_id": "app.pumped.workout.log.tracker.strong.gym.exercise",
+    "title": "Pumped Workout Tracker Gym Log",
+    "play_ratings": 10841,
+    "ios_us_ratings": 51,
+    "ratio": 212.57
+   },
+   {
+    "app_id": "dumbbellsworkouts.athome.dailyfitness",
+    "title": "Dumbbell Workout in 30 days",
+    "play_ratings": 15536,
+    "ios_us_ratings": 105,
+    "ratio": 147.96
+   },
+   {
+    "app_id": "com.bunnit.haja.android",
+    "title": "BurnFit: Gym & Workout Tracker",
+    "play_ratings": 11164,
+    "ios_us_ratings": 145,
+    "ratio": 76.99
+   },
+   {
+    "app_id": "com.interval.timer.workout.tabata.hiit.free",
+    "title": "Interval Timer & Tabata Timer",
+    "play_ratings": 30167,
+    "ios_us_ratings": 400,
+    "ratio": 75.42
+   },
+   {
+    "app_id": "club.symmetry.application",
+    "title": "Symmetry: AI Gym Workout Log",
+    "play_ratings": 405420,
+    "ios_us_ratings": 7436,
+    "ratio": 54.52
+   },
+   {
+    "app_id": "gymtone.ai.android",
+    "title": "Gymtone - Gym Workout Planner",
+    "play_ratings": 49739,
+    "ios_us_ratings": 1017,
+    "ratio": 48.91
+   },
+   {
+    "app_id": "com.btfit",
+    "title": "BTFIT: Online Personal Trainer",
+    "play_ratings": 13158,
+    "ios_us_ratings": 308,
+    "ratio": 42.72
+   },
+   {
+    "app_id": "cc.dreamspark.intervaltimer",
+    "title": "Interval Timer",
+    "play_ratings": 271044,
+    "ios_us_ratings": 6528,
+    "ratio": 41.52
+   },
+   {
+    "app_id": "com.myworkoutplan.myworkoutplan",
+    "title": "My Workout Plan - Gym Tracker",
+    "play_ratings": 13599,
+    "ios_us_ratings": 353,
+    "ratio": 38.52
+   },
+   {
+    "app_id": "com.abad.thenics",
+    "title": "Thenics: Calisthenics Coach",
+    "play_ratings": 38550,
+    "ios_us_ratings": 1004,
+    "ratio": 38.4
+   },
+   {
+    "app_id": "softin.my.fast.fitness",
+    "title": "Fitness & Bodybuilding",
+    "play_ratings": 229637,
+    "ios_us_ratings": 6455,
+    "ratio": 35.58
+   },
+   {
+    "app_id": "pro.godok.gymwork",
+    "title": "Gymwork: Workout Tracker Log",
+    "play_ratings": 10652,
+    "ios_us_ratings": 308,
+    "ratio": 34.58
+   },
+   {
+    "app_id": "de.gymondo.app.gymondo",
+    "title": "Gymondo: Fitness & Nutrition",
+    "play_ratings": 25269,
+    "ios_us_ratings": 901,
+    "ratio": 28.05
+   },
+   {
+    "app_id": "com.bodbot.trainer",
+    "title": "BodBot AI Workout Planner",
+    "play_ratings": 75615,
+    "ios_us_ratings": 2913,
+    "ratio": 25.96
+   },
+   {
+    "app_id": "me.inakitajes.calisteniapp",
+    "title": "Calisteniapp: Workout Programs",
+    "play_ratings": 40860,
+    "ios_us_ratings": 1693,
+    "ratio": 24.13
+   },
+   {
+    "app_id": "com.anthonyng.workoutapp",
+    "title": "Gym Day: Workout Planner & Log",
+    "play_ratings": 30219,
+    "ios_us_ratings": 1401,
+    "ratio": 21.57
+   },
+   {
+    "app_id": "com.github.jamesgay.fitnotes",
+    "title": "FitNotes - Gym Workout Log",
+    "play_ratings": 31738,
+    "ios_us_ratings": 1485,
+    "ratio": 21.37
+   },
+   {
+    "app_id": "dumbbellworkout.dumbbellapp.homeworkout",
+    "title": "Dumbbell Workout at Home",
+    "play_ratings": 192960,
+    "ios_us_ratings": 9406,
+    "ratio": 20.51
+   },
+   {
+    "app_id": "com.neurondigital.exercisetimer",
+    "title": "Exercise Timer",
+    "play_ratings": 20035,
+    "ios_us_ratings": 1050,
+    "ratio": 19.08
+   },
+   {
+    "app_id": "com.workout.workout",
+    "title": "Pro Gym Workout - AI Trainer",
+    "play_ratings": 80204,
+    "ios_us_ratings": 4522,
+    "ratio": 17.74
+   },
+   {
+    "app_id": "llc.sololeveling.Arise",
+    "title": "Arise: Workout & Fitness RPG",
+    "play_ratings": 285673,
+    "ios_us_ratings": 20996,
+    "ratio": 13.61
+   },
+   {
+    "app_id": "com.madbarz.madbarzApp",
+    "title": "Madbarz - Bodyweight Workouts",
+    "play_ratings": 19542,
+    "ios_us_ratings": 1464,
+    "ratio": 13.35
+   },
+   {
+    "app_id": "com.freeletics.lite",
+    "title": "Freeletics: Fitness Workouts",
+    "play_ratings": 260917,
+    "ios_us_ratings": 22302,
+    "ratio": 11.7
+   },
+   {
+    "app_id": "com.alphaprogression.alphaprogression",
+    "title": "Alpha Progression Gym Tracker",
+    "play_ratings": 21600,
+    "ios_us_ratings": 2367,
+    "ratio": 9.13
+   },
+   {
+    "app_id": "com.squats.fittr",
+    "title": "FITTR: Fitness, Diet & Workout",
+    "play_ratings": 21155,
+    "ios_us_ratings": 2422,
+    "ratio": 8.73
+   },
+   {
+    "app_id": "musclemonster.fitness.workout.home.gym.planner",
+    "title": "Muscle Monster Workout Planner",
+    "play_ratings": 101675,
+    "ios_us_ratings": 11947,
+    "ratio": 8.51
+   },
+   {
+    "app_id": "com.lyfta",
+    "title": "Lyfta: Gym Log Workout Tracker",
+    "play_ratings": 65902,
+    "ios_us_ratings": 7749,
+    "ratio": 8.5
+   },
+   {
+    "app_id": "com.gotokeep.keep.intl",
+    "title": "Keep Trainer - Workout Log",
+    "play_ratings": 109832,
+    "ios_us_ratings": 14038,
+    "ratio": 7.82
+   },
+   {
+    "app_id": "app.befit",
+    "title": "Befit: Gym & Home Workout Plan",
+    "play_ratings": 12500,
+    "ios_us_ratings": 3124,
+    "ratio": 4
+   },
+   {
+    "app_id": "com.mih.planfit",
+    "title": "Planfit - Gym Workout Planner",
+    "play_ratings": 27725,
+    "ios_us_ratings": 8656,
+    "ratio": 3.2
+   },
+   {
+    "app_id": "com.styrkelabbet.Styrkelabbet",
+    "title": "StrengthLog – Workout Tracker",
+    "play_ratings": 12066,
+    "ios_us_ratings": 3829,
+    "ratio": 3.15
+   },
+   {
+    "app_id": "com.hevy",
+    "title": "Hevy - Gym Log Workout Tracker",
+    "play_ratings": 300387,
+    "ios_us_ratings": 108325,
+    "ratio": 2.77
+   },
+   {
+    "app_id": "com.liteup.getgains",
+    "title": "Gravl: AI Personal Trainer",
+    "play_ratings": 18788,
+    "ios_us_ratings": 6928,
+    "ratio": 2.71
+   },
+   {
+    "app_id": "air.com.musclemotion.strength.mobile",
+    "title": "Muscle & Motion: Strength",
+    "play_ratings": 20042,
+    "ios_us_ratings": 7806,
+    "ratio": 2.57
+   },
+   {
+    "app_id": "fitness.online.app",
+    "title": "Fitness App: Gym Workout Plan",
+    "play_ratings": 83471,
+    "ios_us_ratings": 37642,
+    "ratio": 2.22
+   },
+   {
+    "app_id": "com.brucemax.boxintervals",
+    "title": "Boxing Interval Timer",
+    "play_ratings": 26117,
+    "ios_us_ratings": 13232,
+    "ratio": 1.97
+   },
+   {
+    "app_id": "je.fit",
+    "title": "JEFIT-Gym Workout Tracker",
+    "play_ratings": 90383,
+    "ios_us_ratings": 47554,
+    "ratio": 1.9
+   },
+   {
+    "app_id": "musclebooster.workout.home.gym.abs.loseweight",
+    "title": "Muscle Booster Workout Planner",
+    "play_ratings": 258840,
+    "ios_us_ratings": 140506,
+    "ratio": 1.84
+   },
+   {
+    "app_id": "com.sysops.thenx",
+    "title": "Thenx: Calisthenics Training",
+    "play_ratings": 16743,
+    "ios_us_ratings": 12455,
+    "ratio": 1.34
+   },
+   {
+    "app_id": "com.stronglifts.app",
+    "title": "Stronglifts 5x5 Workout Plan",
+    "play_ratings": 101433,
+    "ios_us_ratings": 77003,
+    "ratio": 1.32
+   },
+   {
+    "app_id": "com.nike.ntc",
+    "title": "Nike Training Club",
+    "play_ratings": 372467,
+    "ios_us_ratings": 283760,
+    "ratio": 1.31
+   },
+   {
+    "app_id": "com.bpmhealth.boostcamp",
+    "title": "Boostcamp: Workout Programs",
+    "play_ratings": 14017,
+    "ios_us_ratings": 11372,
+    "ratio": 1.23
+   },
+   {
+    "app_id": "com.vgfit.timerplus",
+    "title": "Timer Plus - Workouts Timer",
+    "play_ratings": 63684,
+    "ios_us_ratings": 61904,
+    "ratio": 1.03
+   },
+   {
+    "app_id": "com.gymbros.app",
+    "title": "Liftoff - Ranked Gym Workouts",
+    "play_ratings": 107956,
+    "ios_us_ratings": 107075,
+    "ratio": 1.01
+   },
+   {
+    "app_id": "com.kaylaitsines.sweatwithkayla",
+    "title": "Sweat: Fitness App For Women",
+    "play_ratings": 39360,
+    "ios_us_ratings": 43405,
+    "ratio": 0.91
+   },
+   {
+    "app_id": "com.centr.app",
+    "title": "Centr: Personal Fitness App",
+    "play_ratings": 17475,
+    "ios_us_ratings": 21475,
+    "ratio": 0.81
+   },
+   {
+    "app_id": "com.atlassmarttech.stronger",
+    "title": "Stronger - Workout Gym Tracker",
+    "play_ratings": 11588,
+    "ios_us_ratings": 18234,
+    "ratio": 0.64
+   },
+   {
+    "app_id": "sp.repcount",
+    "title": "RepCount: Gym Workout Tracker",
+    "play_ratings": 8618,
+    "ios_us_ratings": 13690,
+    "ratio": 0.63
+   },
+   {
+    "app_id": "com.gymstreak.GymStreakAI",
+    "title": "GymStreak: AI Personal Trainer",
+    "play_ratings": 9568,
+    "ios_us_ratings": 15903,
+    "ratio": 0.6
+   },
+   {
+    "app_id": "net.smartwod.timer",
+    "title": "SmartWOD Timer - WOD timer",
+    "play_ratings": 31695,
+    "ios_us_ratings": 54034,
+    "ratio": 0.59
+   },
+   {
+    "app_id": "com.runloop.seconds.free",
+    "title": "Seconds Interval Timer",
+    "play_ratings": 11584,
+    "ios_us_ratings": 23870,
+    "ratio": 0.49
+   },
+   {
+    "app_id": "io.strongapp.strong",
+    "title": "Strong Workout Tracker Gym Log",
+    "play_ratings": 42823,
+    "ios_us_ratings": 108575,
+    "ratio": 0.39
+   },
+   {
+    "app_id": "com.fiton.android",
+    "title": "FitOn Workouts & Fitness Plans",
+    "play_ratings": 97129,
+    "ios_us_ratings": 282650,
+    "ratio": 0.34
+   },
+   {
+    "app_id": "io.playbookapp.android",
+    "title": "Playbook: Workout, Fitness App",
+    "play_ratings": 12193,
+    "ios_us_ratings": 38037,
+    "ratio": 0.32
+   },
+   {
+    "app_id": "com.fitness22.workout",
+    "title": "Gymverse: Gym Workout Planner",
+    "play_ratings": 48313,
+    "ios_us_ratings": 165800,
+    "ratio": 0.29
+   },
+   {
+    "app_id": "com.bodybuilding.rise",
+    "title": "Bodybuilding.com - Fitness App",
+    "play_ratings": 8425,
+    "ios_us_ratings": 29169,
+    "ratio": 0.29
+   },
+   {
+    "app_id": "coach.zing.fitness",
+    "title": "Zing AI: Home & Gym Workouts",
+    "play_ratings": 8635,
+    "ios_us_ratings": 30782,
+    "ratio": 0.28
+   },
+   {
+    "app_id": "com.fitbod.fitbod",
+    "title": "Fitbod: Workout & Gym Planner",
+    "play_ratings": 32360,
+    "ios_us_ratings": 292250,
+    "ratio": 0.11
+   },
+   {
+    "app_id": "com.beachbody.bod",
+    "title": "BODi Fitness, Workouts, & Gym",
+    "play_ratings": 27911,
+    "ios_us_ratings": 299445,
+    "ratio": 0.09
+   },
+   {
+    "app_id": "com.sweatmates.app",
+    "title": "Sweatmates: Couples Fitness",
+    "play_ratings": 1775,
+    "ios_us_ratings": 22289,
+    "ratio": 0.08
+   },
+   {
+    "app_id": "com.cc.alive",
+    "title": "Alive by Whitney Simmons",
+    "play_ratings": 959,
+    "ios_us_ratings": 45062,
+    "ratio": 0.02
+   }
+  ]
  }
 }

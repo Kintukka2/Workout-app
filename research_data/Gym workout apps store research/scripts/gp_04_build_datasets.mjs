@@ -7,10 +7,13 @@
 //   gp_collection_log.csv       one row per chart / search call: what was requested, what the store returned, UTC timestamp
 //   gp_apps_master.csv / .json  one record per unique app (listing fields, chart ranks, keyword visibility, classification)
 //   gp_universe.csv             apps relevant to gym / strength / workout training with segment + tier
+//   gp_high_volume_publishers.csv  publishers treated as high-volume home-workout publishers (curated + data-driven)
+//   gp_data_dictionary.csv      meaning of every column in the master, universe, chart and keyword files
 //
 // Usage:  node gp_04_build_datasets.mjs
 //
 // Privacy: only the developer's COUNTRY is derived from the listing address; no address or e-mail is written.
+// E-mail addresses that developers typed into descriptions / release notes are replaced by "[email removed]".
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -114,7 +117,7 @@ function parseIap(range) {
   if (!nums.length) return { min: '', max: '' };
   return { min: Math.min(...nums), max: Math.max(...nums) };
 }
-const stripHtml = (s) => (s == null ? '' : String(s).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim());
+const stripHtml = (s) => (s == null ? '' : String(s).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email removed]').trim());
 
 const kwInfo = new Map(KEYWORDS.map((k) => [k.keyword, k]));
 const overrides = loadOverrides();
@@ -128,7 +131,9 @@ for (const a of [...apps.values()].sort((x, y) => x.app_id.localeCompare(y.app_i
   const rec = fs.existsSync(appFile(a.app_id)) ? readJson(appFile(a.app_id)) : null;
   const d = rec && rec.status === 'ok' ? rec.data : null;
   if (d) nOk++; else if (rec && rec.status === 'not_found') nNotFound++; else nMissing++;
-  const country = d ? countryFromAddress(d.developerLegalAddress || d.developerAddress) : null;
+  // the raw cache stores the derived country only (contact fields are removed at fetch time); older cache
+  // files that still carry an address are handled by the fallback
+  const country = d ? (Object.prototype.hasOwnProperty.call(d, 'developerCountry') ? d.developerCountry : countryFromAddress(d.developerLegalAddress || d.developerAddress)) : null;
   if (d && !country) nNoCountry++;
   const iap = parseIap(d?.IAPRange);
   const releasedDate = isoFromReleased(d?.released);
@@ -292,6 +297,54 @@ const uni = master.map((m) => m.row).filter((r) => r.in_universe)
     ad_supported: r.ad_supported
   }));
 writeCsv(path.join(OUT_DIR, 'gp_universe.csv'), Object.keys(uni[0]), uni);
+
+// ---------------------------------------------------------------------------------------------------------
+// 5. Data dictionary (column meanings for the files above)
+// ---------------------------------------------------------------------------------------------------------
+const DICT = {
+  app_id: 'Google Play package name',
+  title: 'listing title (US storefront, English) or chart / search title when no listing was fetched',
+  developer: 'developer display name on the listing',
+  developer_id: 'developer id from the listing developer link (numeric id or URL-encoded name)',
+  developer_country: 'country derived from the public listing address (analyst-derived; no address or e-mail is stored)',
+  developer_country_iso2: 'ISO 3166-1 alpha-2 code of developer_country',
+  genre: 'store genre name', genre_id: 'store genre id',
+  installs_bucket: 'store-reported install label, e.g. 5,000,000+', min_installs: 'lower bound of the install label',
+  max_installs: 'store-reported install counter embedded in the listing (lifetime, worldwide)',
+  score: 'average rating shown in the US storefront (3 decimals)', ratings: 'store-reported number of ratings (same value in every storefront)',
+  reviews: 'store-reported number of written reviews (US storefront)',
+  hist_1: 'ratings histogram: 1-star count (US storefront distribution scaled to ratings)', hist_2: '2-star count', hist_3: '3-star count', hist_4: '4-star count', hist_5: '5-star count',
+  free: 'true when the listing price is 0', price: 'upfront price (currency column)', currency: 'currency of price / IAP range (USD unless detail_country is not us)',
+  offers_iap: 'listing declares in-app purchases', iap_range: 'IAP price range text from the listing', iap_min: 'lowest number in iap_range', iap_max: 'highest number in iap_range',
+  ad_supported: 'listing carries the "Contains ads" flag', released: 'release date text on the listing', released_date: 'release date as YYYY-MM-DD (blank when the listing shows none)',
+  updated_date: 'last update date as YYYY-MM-DD', days_since_update: 'days between updated_date and 2026-12-11', version: 'current version text (VARY = varies with device)',
+  content_rating: 'content rating label', summary: 'short description', description: 'full description (JSON only; e-mail strings replaced by [email removed])', recent_changes: 'release notes (JSON only)',
+  hf_free_us: 'rank on the US Health & Fitness top free chart (blank = not in the returned list)', hf_grossing_us: 'rank on the US H&F top grossing chart', hf_paid_us: 'rank on the US H&F top paid chart (the store returned only 2 apps)',
+  best_hf_free_rank: 'best H&F top free rank across us, gb, au, ca, de, in, br', best_hf_free_country: 'storefront of best_hf_free_rank',
+  best_hf_grossing_rank: 'best H&F top grossing rank across the seven storefronts', best_hf_grossing_country: 'storefront of best_hf_grossing_rank',
+  best_hf_paid_rank: 'best H&F top paid rank (only us and in returned any apps)', best_hf_paid_country: 'storefront of best_hf_paid_rank',
+  hf_chart_lists: 'number of H&F chart lists (storefront x collection) the app appears on', overall_free_us: 'rank on the overall US top free chart', overall_grossing_us: 'rank on the overall US top grossing chart', overall_paid_us: 'rank on the overall US top paid chart',
+  keywords_top3: 'number of the 67 keywords with US rank <= 3', keywords_top10: 'number of the 67 keywords with US rank <= 10',
+  keywords_top50: 'number of the 67 keywords for which the app was returned in the US at all (the store returned <= 30 results for all but one query, so this is NOT a true top-50 count)',
+  keywords_top10_generic: 'US top-10 count over the 59 non-brand keywords', keywords_top10_core: 'US top-10 count over the core keywords flagged in gp_keywords.csv',
+  best_keyword_rank_us: 'best US rank over all keywords', best_keyword_us: 'keyword of best_keyword_rank_us',
+  keywords_top10_gb: 'top-10 count in the GB storefront', keywords_top10_au: 'top-10 count in the AU storefront', keywords_top10_ca: 'top-10 count in the CA storefront', keywords_top10_de: 'top-10 count in the DE storefront (English keywords)',
+  keywords_top10_any_storefront: 'distinct keywords with rank <= 10 in at least one of us, gb, au, ca, de', generic_keywords_ranked_any_storefront: 'distinct non-brand keywords for which the app was returned in any storefront',
+  sources: 'how the app entered the dataset: hf_chart, overall_chart, keyword', detail_status: 'ok | not_found | not_fetched', detail_country: 'storefront that served the listing (us unless the US storefront returned 404)', detail_fetched_at_utc: 'UTC time the listing was fetched',
+  segment: 'analyst segment (ten universe segments or out_of_scope)', subsegment: 'finer analyst label', class_basis: 'rule that decided the segment (level:rule) or manual_override',
+  in_universe: 'true when the app is in gp_universe.csv', high_volume_publisher: 'developer flagged as high-volume home-workout publisher (see gp_high_volume_publishers.csv)', tier: '1 = clear leader, 2 = established, 3 = long tail (universe apps only; analyst rule in gp_classify.mjs)',
+  chart_ranks: 'JSON only: {scope|collection|country: rank}', keyword_ranks: 'JSON only: {country: {keyword: rank}}',
+  // universe-only names
+  released: 'release date as YYYY-MM-DD in gp_universe.csv (text form in gp_apps_master.csv)', updated: 'last update date as YYYY-MM-DD (gp_universe.csv)', core_training_app: 'true for the five consumer training segments (tracker, AI planner, programs, home workout, niche)'
+};
+const dictRows = [];
+for (const c of [...MASTER_COLS, 'description', 'recent_changes', 'chart_ranks', 'keyword_ranks']) dictRows.push({ file: 'gp_apps_master.csv / .json', column: c, description: c === 'released' ? 'release date text on the listing' : DICT[c] || '' });
+for (const c of Object.keys(uni[0])) dictRows.push({ file: 'gp_universe.csv', column: c, description: DICT[c] || '' });
+for (const [c, d] of [['country', 'storefront (gl) code'], ['collection', 'top_free | top_paid | top_grossing'], ['scope', 'health_fitness | overall'], ['rank', 'position in the list returned by the store, 1 = top'], ['app_id', DICT.app_id], ['title', 'title as shown in the chart response'], ['developer', 'developer as shown in the chart response']]) dictRows.push({ file: 'gp_charts.csv', column: c, description: d });
+for (const [c, d] of [['country', 'storefront (gl) code'], ['keyword', 'search term (see gp_keywords.csv)'], ['rank', 'position in the web search result list, 1 = top'], ['app_id', DICT.app_id], ['title', 'title as shown in the search response'], ['developer', 'developer as shown in the search response']]) dictRows.push({ file: 'gp_keyword_rankings.csv', column: c, description: d });
+writeCsv(path.join(OUT_DIR, 'gp_data_dictionary.csv'), ['file', 'column', 'description'], dictRows);
+const undocumented = dictRows.filter((r) => !r.description).map((r) => `${r.file}:${r.column}`);
+if (undocumented.length) log(`data dictionary: no description for ${undocumented.join(', ')}`);
 
 const bad = uni.filter((u) => !UNIVERSE_SEGMENTS.includes(u.segment));
 log(`charts rows ${nCharts}; keyword rows ${nKw}; apps ${master.length} (details ok ${nOk}, not found ${nNotFound}, not fetched ${nMissing}; no country ${nNoCountry}); universe ${uni.length}${bad.length ? ` — ${bad.length} rows with invalid segment!` : ''}`);

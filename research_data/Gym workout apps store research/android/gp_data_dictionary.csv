@@ -1,0 +1,113 @@
+file,column,description
+gp_apps_master.csv / .json,app_id,Google Play package name
+gp_apps_master.csv / .json,title,"listing title (US storefront, English) or chart / search title when no listing was fetched"
+gp_apps_master.csv / .json,developer,developer display name on the listing
+gp_apps_master.csv / .json,developer_id,developer id from the listing developer link (numeric id or URL-encoded name)
+gp_apps_master.csv / .json,developer_country,country derived from the public listing address (analyst-derived; no address or e-mail is stored)
+gp_apps_master.csv / .json,developer_country_iso2,ISO 3166-1 alpha-2 code of developer_country
+gp_apps_master.csv / .json,genre,store genre name
+gp_apps_master.csv / .json,genre_id,store genre id
+gp_apps_master.csv / .json,installs_bucket,"store-reported install label, e.g. 5,000,000+"
+gp_apps_master.csv / .json,min_installs,lower bound of the install label
+gp_apps_master.csv / .json,max_installs,"store-reported install counter embedded in the listing (lifetime, worldwide)"
+gp_apps_master.csv / .json,score,average rating shown in the US storefront (3 decimals)
+gp_apps_master.csv / .json,ratings,store-reported number of ratings (same value in every storefront)
+gp_apps_master.csv / .json,reviews,store-reported number of written reviews (US storefront)
+gp_apps_master.csv / .json,hist_1,ratings histogram: 1-star count (US storefront distribution scaled to ratings)
+gp_apps_master.csv / .json,hist_2,2-star count
+gp_apps_master.csv / .json,hist_3,3-star count
+gp_apps_master.csv / .json,hist_4,4-star count
+gp_apps_master.csv / .json,hist_5,5-star count
+gp_apps_master.csv / .json,free,true when the listing price is 0
+gp_apps_master.csv / .json,price,upfront price (currency column)
+gp_apps_master.csv / .json,currency,currency of price / IAP range (USD unless detail_country is not us)
+gp_apps_master.csv / .json,offers_iap,listing declares in-app purchases
+gp_apps_master.csv / .json,iap_range,IAP price range text from the listing
+gp_apps_master.csv / .json,iap_min,lowest number in iap_range
+gp_apps_master.csv / .json,iap_max,highest number in iap_range
+gp_apps_master.csv / .json,ad_supported,"listing carries the ""Contains ads"" flag"
+gp_apps_master.csv / .json,released,release date text on the listing
+gp_apps_master.csv / .json,released_date,release date as YYYY-MM-DD (blank when the listing shows none)
+gp_apps_master.csv / .json,updated_date,last update date as YYYY-MM-DD
+gp_apps_master.csv / .json,days_since_update,days between updated_date and 2026-12-11
+gp_apps_master.csv / .json,version,current version text (VARY = varies with device)
+gp_apps_master.csv / .json,content_rating,content rating label
+gp_apps_master.csv / .json,summary,short description
+gp_apps_master.csv / .json,hf_free_us,rank on the US Health & Fitness top free chart (blank = not in the returned list)
+gp_apps_master.csv / .json,hf_grossing_us,rank on the US H&F top grossing chart
+gp_apps_master.csv / .json,hf_paid_us,rank on the US H&F top paid chart (the store returned only 2 apps)
+gp_apps_master.csv / .json,best_hf_free_rank,"best H&F top free rank across us, gb, au, ca, de, in, br"
+gp_apps_master.csv / .json,best_hf_free_country,storefront of best_hf_free_rank
+gp_apps_master.csv / .json,best_hf_grossing_rank,best H&F top grossing rank across the seven storefronts
+gp_apps_master.csv / .json,best_hf_grossing_country,storefront of best_hf_grossing_rank
+gp_apps_master.csv / .json,best_hf_paid_rank,best H&F top paid rank (only us and in returned any apps)
+gp_apps_master.csv / .json,best_hf_paid_country,storefront of best_hf_paid_rank
+gp_apps_master.csv / .json,hf_chart_lists,number of H&F chart lists (storefront x collection) the app appears on
+gp_apps_master.csv / .json,overall_free_us,rank on the overall US top free chart
+gp_apps_master.csv / .json,overall_grossing_us,rank on the overall US top grossing chart
+gp_apps_master.csv / .json,overall_paid_us,rank on the overall US top paid chart
+gp_apps_master.csv / .json,keywords_top3,number of the 67 keywords with US rank <= 3
+gp_apps_master.csv / .json,keywords_top10,number of the 67 keywords with US rank <= 10
+gp_apps_master.csv / .json,keywords_top50,"number of the 67 keywords for which the app was returned in the US at all (the store returned <= 30 results for all but one query, so this is NOT a true top-50 count)"
+gp_apps_master.csv / .json,keywords_top10_generic,US top-10 count over the 59 non-brand keywords
+gp_apps_master.csv / .json,keywords_top10_core,US top-10 count over the core keywords flagged in gp_keywords.csv
+gp_apps_master.csv / .json,best_keyword_rank_us,best US rank over all keywords
+gp_apps_master.csv / .json,best_keyword_us,keyword of best_keyword_rank_us
+gp_apps_master.csv / .json,keywords_top10_gb,top-10 count in the GB storefront
+gp_apps_master.csv / .json,keywords_top10_au,top-10 count in the AU storefront
+gp_apps_master.csv / .json,keywords_top10_ca,top-10 count in the CA storefront
+gp_apps_master.csv / .json,keywords_top10_de,top-10 count in the DE storefront (English keywords)
+gp_apps_master.csv / .json,keywords_top10_any_storefront,"distinct keywords with rank <= 10 in at least one of us, gb, au, ca, de"
+gp_apps_master.csv / .json,generic_keywords_ranked_any_storefront,distinct non-brand keywords for which the app was returned in any storefront
+gp_apps_master.csv / .json,sources,"how the app entered the dataset: hf_chart, overall_chart, keyword"
+gp_apps_master.csv / .json,detail_status,ok | not_found | not_fetched
+gp_apps_master.csv / .json,detail_country,storefront that served the listing (us unless the US storefront returned 404)
+gp_apps_master.csv / .json,detail_fetched_at_utc,UTC time the listing was fetched
+gp_apps_master.csv / .json,segment,analyst segment (ten universe segments or out_of_scope)
+gp_apps_master.csv / .json,subsegment,finer analyst label
+gp_apps_master.csv / .json,class_basis,rule that decided the segment (level:rule) or manual_override
+gp_apps_master.csv / .json,in_universe,true when the app is in gp_universe.csv
+gp_apps_master.csv / .json,high_volume_publisher,developer flagged as high-volume home-workout publisher (see gp_high_volume_publishers.csv)
+gp_apps_master.csv / .json,tier,"1 = clear leader, 2 = established, 3 = long tail (universe apps only; analyst rule in gp_classify.mjs)"
+gp_apps_master.csv / .json,description,full description (JSON only; e-mail strings replaced by [email removed])
+gp_apps_master.csv / .json,recent_changes,release notes (JSON only)
+gp_apps_master.csv / .json,chart_ranks,JSON only: {scope|collection|country: rank}
+gp_apps_master.csv / .json,keyword_ranks,JSON only: {country: {keyword: rank}}
+gp_universe.csv,app_id,Google Play package name
+gp_universe.csv,title,"listing title (US storefront, English) or chart / search title when no listing was fetched"
+gp_universe.csv,developer,developer display name on the listing
+gp_universe.csv,developer_country,country derived from the public listing address (analyst-derived; no address or e-mail is stored)
+gp_universe.csv,segment,analyst segment (ten universe segments or out_of_scope)
+gp_universe.csv,tier,"1 = clear leader, 2 = established, 3 = long tail (universe apps only; analyst rule in gp_classify.mjs)"
+gp_universe.csv,installs_bucket,"store-reported install label, e.g. 5,000,000+"
+gp_universe.csv,max_installs,"store-reported install counter embedded in the listing (lifetime, worldwide)"
+gp_universe.csv,ratings,store-reported number of ratings (same value in every storefront)
+gp_universe.csv,score,average rating shown in the US storefront (3 decimals)
+gp_universe.csv,best_hf_free_rank,"best H&F top free rank across us, gb, au, ca, de, in, br"
+gp_universe.csv,best_hf_free_country,storefront of best_hf_free_rank
+gp_universe.csv,best_hf_grossing_rank,best H&F top grossing rank across the seven storefronts
+gp_universe.csv,best_hf_grossing_country,storefront of best_hf_grossing_rank
+gp_universe.csv,best_hf_paid_rank,best H&F top paid rank (only us and in returned any apps)
+gp_universe.csv,hf_free_us,rank on the US Health & Fitness top free chart (blank = not in the returned list)
+gp_universe.csv,hf_grossing_us,rank on the US H&F top grossing chart
+gp_universe.csv,keywords_top10,number of the 67 keywords with US rank <= 10
+gp_universe.csv,released,release date as YYYY-MM-DD in gp_universe.csv (text form in gp_apps_master.csv)
+gp_universe.csv,updated,last update date as YYYY-MM-DD (gp_universe.csv)
+gp_universe.csv,subsegment,finer analyst label
+gp_universe.csv,core_training_app,"true for the five consumer training segments (tracker, AI planner, programs, home workout, niche)"
+gp_universe.csv,free,true when the listing price is 0
+gp_universe.csv,offers_iap,listing declares in-app purchases
+gp_universe.csv,ad_supported,"listing carries the ""Contains ads"" flag"
+gp_charts.csv,country,storefront (gl) code
+gp_charts.csv,collection,top_free | top_paid | top_grossing
+gp_charts.csv,scope,health_fitness | overall
+gp_charts.csv,rank,"position in the list returned by the store, 1 = top"
+gp_charts.csv,app_id,Google Play package name
+gp_charts.csv,title,title as shown in the chart response
+gp_charts.csv,developer,developer as shown in the chart response
+gp_keyword_rankings.csv,country,storefront (gl) code
+gp_keyword_rankings.csv,keyword,search term (see gp_keywords.csv)
+gp_keyword_rankings.csv,rank,"position in the web search result list, 1 = top"
+gp_keyword_rankings.csv,app_id,Google Play package name
+gp_keyword_rankings.csv,title,title as shown in the search response
+gp_keyword_rankings.csv,developer,developer as shown in the search response

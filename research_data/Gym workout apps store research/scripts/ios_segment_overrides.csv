@@ -97,3 +97,82 @@ app_id,segment,subsegment,name,note
 1490238689,mind_sleep_habit,,Luvly: Face Yoga Exercises,face yoga
 1166317885,health_medical,vitals,OMRON connect US/CAN/EMEA,blood-pressure device companion
 1532014748,health_medical,vitals,iHealth MyVitals,medical device companion
+1189345596,ai_planner,,Volt: Strength Training Plans,AI-personalised S&C plans
+1511876936,ai_planner,,Planfit - Gym Workout Planner,generated personalised plans
+1439828095,ai_planner,,SHRED: Fitness & Gym Workouts,builds custom plan around goals / equipment
+1287964023,ai_planner,,Keep Trainer: Gym Workout Log,positions itself as AI fitness coach
+6471547318,ai_planner,,Muscle Monster Workout Planner,AI-driven tailored plan
+6741765734,niche_discipline,calisthenics,Pushscroll: Exercise To Scroll,push-ups to unlock screen time
+1337083258,programs_coaching,,obé | Fitness for women,class library
+1577283718,programs_coaching,,MadFit: Home Fitness Workouts,influencer programs
+839432729,programs_coaching,,HASfit: Home Workout Programs,trainer-brand programs
+1520242025,programs_coaching,,Body by Blogilates,influencer programs
+1501671678,wearable_platform_equipment,,Tempo: Home Workout & Fitness,connected home gym
+1595991156,other_fitness,activity_general,Sweatpals: Fitness Near You,fitness events / community
+534460198,wearable_platform_equipment,apple_health_data_utility,RunGap - Workout Data Manager,workout data sync
+1051342211,other_fitness,activity_general,"Challenges - Compete, Get Fit",activity challenges
+1453444814,other_fitness,activity_general,GymRats · Fitness challenge,group workout check-in challenges
+1485950159,mind_sleep_habit,,Face Exercises,face yoga
+828244687,health_other,,Stand Up! The Work Break Timer,
+1302056349,programs_coaching,exercise_library,Muscle & Motion: Strength,anatomy / exercise library + plans
+1482405410,programs_coaching,human_coaching,Caliber: Strength Training,coaching + tracker
+314841648,other_fitness,running,iCardio Workout Tracker,GPS / HR cardio tracker
+1127885574,health_medical,,Omada Joint & Muscle Health,MSK care
+551162217,niche_discipline,rep_counter,PushFit,push-up counter
+1589286264,gym_chain_member,,CLUB4 App,gym chain
+6740252941,nutrition_adjacent,,Mealo: Pocket AI Fitness Coach,AI calorie tracking
+6744650800,nutrition_adjacent,,Gym Geek Calorie Counter,calorie counter
+1359084503,strength_tracker,single_program,5x5 Workout - Zen Labs,5x5 log
+1543220823,wearable_platform_equipment,apple_health_data_utility,Health Stats: Fitness Tracker,Apple Health stats
+591655999,health_medical,vitals,Heart Graph,
+1626456077,health_medical,,Mayn: For Men’s Health,
+1274191954,niche_discipline,calculator,1-RM,one-rep-max calculator
+963289426,other_fitness,activity_general,ACTIVE - Fitness Events,event finder
+1217794588,gym_chain_member,,cult.fit Gym Workout & Fitness,gym chain + classes
+1265489771,niche_discipline,calisthenics,Calisteniapp: Fit & Strong,
+1509531048,niche_discipline,calisthenics,Thenics,
+1628906521,niche_discipline,crossfit_hyrox,Mayhem Athlete - Fitness App,CrossFit Mayhem programming
+1553742219,strength_tracker,,Corecircle: Social Fitness,social workout tracking
+1482990976,other_fitness,activity_general,Orange Zones Workout Tracker,heart-rate zone class tracker
+1476321786,other_fitness,dance_combat_sport,Jazzercise On Demand,dance fitness classes
+1288178982,programs_coaching,human_coaching,Future: Health Coaching,1:1 remote personal training
+1283273690,coaching_platform_b2b,,MFIT Personal,app for personal trainers
+1555614554,ai_planner,,RP Hypertrophy,algorithmic hypertrophy programming
+1609643131,programs_coaching,human_coaching,ATG Online Coaching,online coaching
+1445516231,coaching_platform_b2b,,FitnessKit: Personal Trainer,trainer-client app
+6807935170,strength_tracker,,Push/Pull/Legs,PPL tracker
+1601477533,gym_chain_member,,BodySpace Studios,studio app
+1663332864,gym_chain_member,,Sportsbox,club app
+1552944845,wearable_platform_equipment,,Perch Fitness,velocity-based training hardware
+6790211711,strength_tracker,single_program,stronglifts,5x5 tracker
+6757769125,health_other,,AbMaxx: Become Shredded,AI abs photo analysis
+6446849696,health_medical,vitals,Health Coach-Fit&Heart Health,heart health tracker
+6744857810,health_other,,Younger: Body Age&Health Coach,body age
+6746278715,health_other,,Nori AI: Personal Health Coach,AI health coach
+963138902,health_medical,,Elvie Trainer,pelvic floor device
+348867501,health_other,,Muscle Trigger Points,reference
+6447750488,non_fitness,,Stopwatch & Countdown Timer,generic timer
+1491875998,non_fitness,,Fitafy: The Fitness Dating App,dating
+6758915075,health_other,,Lymphia: Lymphatic Exercises,lymphatic exercises
+1300316494,other_fitness,running,Yes.Fit,virtual races
+994130208,coaching_platform_b2b,,AimHarder,box management / WOD tracking
+1149322730,programs_coaching,exercise_library,Muscle & Motion: Anatomy,anatomy education
+1476284055,nutrition_adjacent,,Oomph: AI Nutrition & Workouts,AI nutrition + workouts
+6471625877,nutrition_adjacent,,Soma Gym & AI Calorie Tracker,calorie tracker + gym
+952694580,programs_coaching,,Keep - AI 运动教练,Keep (China) workouts
+1448023123,coaching_platform_b2b,,Lenus eHealth,coach platform
+6448201245,coaching_platform_b2b,,HubFit,coach platform
+1396095665,coaching_platform_b2b,,Harbiz,coach platform
+6448747670,gym_chain_member,,VivaGym MyApp,gym chain
+6751341244,gym_chain_member,,KickHouse App,studio chain
+505253234,other_fitness,walking_steps,Charity Miles,charity walking / running
+1598112424,other_fitness,walking_steps,STEPN,move-to-earn
+1596403446,mind_sleep_habit,,Me+ Lifestyle Routine,routine planner
+6476712925,programs_coaching,,Peloton Strength+,Peloton's standalone strength app (no hardware needed)
+1244920288,programs_coaching,human_coaching,Trainiac by Wellhub,personal trainer matching
+6478579365,other_fitness,activity_general,Checkin: Fitness Arena Game,activity territory game
+441880705,non_fitness,,Xero Accounting for business,accounting
+1636176641,health_other,,Pulsetto Wellness,vagus nerve device
+6747623785,non_fitness,,Macaron AI - Your personal AI,general AI assistant
+1631790409,other_fitness,dance_combat_sport,Starri - Move to music,motion rhythm fitness game
+1067860796,other_fitness,yoga_pilates_mobility,Asana Rebel: Get in Shape,yoga-inspired fitness

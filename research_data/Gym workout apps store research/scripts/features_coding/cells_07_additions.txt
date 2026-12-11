@@ -1,0 +1,16 @@
+# Cells added after cross-checking the keyword evidence (features_05 --check) against the first coding pass.
+liftoff|warmup_sets|partial|iosn|Generated guided sessions include warm-ups, finishers, cool-downs and overload sets (v2.18.7); set tagging not described
+liftoff|cloud_sync|partial|iosn|Phone and watch "keep your progress in sync"; multi-device sync not described
+alphaprogression|ai_log_analysis|partial|gp|"Our algorithm analyzes your past workout performances" to recommend weights; rule-based, no LLM
+macrofactorworkouts|ai_log_analysis|partial|site|Rule-based: program adjusts from logged performance to "avoid plateaus"
+smartgym|strava|yes|iosn|"connect SmartGym to your Strava account" (v7.8.2, 16 Feb 2026)
+zing|public_api|partial|site|B2B only: "Headless API" and UI components sold to gyms and apps (ZNG COACH partner programme)
+zing|routine_builder|yes|gp|"custom workout builder"
+gymstreak|pr_tracking|yes|site|"Share cards for workouts and PRs"
+gravl|exercise_notes|yes|iosn|Exercise notes (editing fixed in 2026 notes)
+gravl|ai_form_feedback|partial|iosn|"redesigned form analysis" named in v1.51 notes (18 Aug 2026); method not described
+ladder|pr_tracking|yes|site|"get PR alerts"
+ladder|exercise_notes|yes|site|"manage training notes"
+caliber|follow|partial|ios|"train solo or with friends" via Circles; no public follow graph described
+fitbod|muscle_heat_map|partial|ios;gp|"recovery and exercise tracking"; display not described on the listing
+hevy|adaptive_scheduling|partial|site_f_workout-plan-generator;iosn|Trainer program variety and injury management (v3.1.9, Aug 2026); no automatic rescheduling described

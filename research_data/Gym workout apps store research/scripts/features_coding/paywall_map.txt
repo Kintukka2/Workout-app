@@ -1,0 +1,98 @@
+# Paywall coding for note 24. app|item|tier|source keys|detail
+# tier: free / free (capped) / paid / paid (separate product) / all paid / not stated
+strong|Workout logging and history|free|ios|"can save unlimited workouts"
+strong|Routines (templates)|free (capped)|ios;strong_h_pro|3 on free tier; unlimited with PRO
+strong|Custom exercises|free|hevy_cmp_strong|Unlimited (competitor-stated)
+strong|RPE, supersets, set tags, rest timer|free|hevy_cmp_strong|Competitor-stated "free version"
+strong|Charts|paid|strong_h_pro|"Access to all Charts"
+strong|Body-part measurements|paid|strong_h_pro|
+strong|Plate calculator|paid|strong_h_plate|"Plate Calculator is a Strong PRO feature"
+strong|Warm-up calculator|paid|strong_h_pro|
+strong|Themes and custom icons|paid|strong_h_pro|
+strong|CSV export|not stated|strong_h_export|Help article does not say whether PRO is needed
+hevy|Workout logging, no ads|free|hevy_cmp_strong|Unlimited
+hevy|Routines|free (capped)|hevy_cmp_price|4 on free tier
+hevy|Custom exercises|free (capped)|hevy_cmp_price|7 on free tier
+hevy|Plate calculator, RPE, supersets, set types, rest timer|free|hevy_cmp_strong|
+hevy|Exercise graphs and muscle-distribution charts|free (capped)|hevy_cmp_strong|Last 3 months only; full history with Pro
+hevy|Calendar, leaderboards, monthly report, routine library|free|hevy_cmp_strong|
+hevy|Hevy Trainer (program generator with progression)|paid|ios|Hevy Pro
+hevy|Public REST API|paid|d_ai|Requires Hevy Pro (note 08)
+hevy|ChatGPT app and Claude connector|free|d_ai|Stated to work with free accounts (note 08, search snippet)
+hevy|Hevy Coach (trainer platform)|paid (separate product)|site_f_trainer-platform|Coach pays; 30-day trial
+jefit|Logging, supersets, rest timers, exercise library, calendar, recovery map, PRs, community|free|jefit_elite|
+jefit|Custom exercises|free (capped)|jefit_elite|Up to 7
+jefit|Plans kept|free (capped)|jefit_elite|2
+jefit|Instant workouts|free (capped)|jefit_elite|10 lifetime
+jefit|Apple Watch workouts|free (capped)|jefit_elite|3 lifetime; watch heart rate and calories are Elite
+jefit|Progress stats history|free (capped)|jefit_elite|14 days; lifetime with Elite
+jefit|Advanced analytics|paid|jefit_elite|
+jefit|Adaptive Plan, progressive overload, periodization|paid|jefit_elite|First four weeks of Adaptive Plan free (competitor-stated)
+jefit|400+ pro-created plans|paid|jefit_elite|
+liftoff|Core workout tracking, ranks on 500+ exercises|free|liftoff_site;iosn|
+liftoff|Deeper rank analytics, long-timeframe charts, AI food scanning|paid|liftoff_site|Liftoff Pro
+lyfta|Logging, unlimited routines, exercise library with videos, basic progress|free|gp|No ads
+lyfta|Advanced analysis, longer chart ranges, weekly and monthly recaps, muscle-group insights, strength comparisons, extra programs|paid|gp|Lyfta Premium
+repcount|Unlimited workouts, routines, custom exercises; notes; rest timer; sync; offline; Health sync|free|repcount_pricing|No account or card needed
+repcount|Charts and personal records|paid|repcount_pricing|
+repcount|Exercise history inside a workout|paid|repcount_pricing|
+repcount|Supersets and drop sets|paid|repcount_pricing|
+repcount|CSV export; duplicate routines; copy multiple sets|paid|repcount_pricing|
+setgraph|Core logging|free (capped)|d_pricing|Limits not itemised; Pro gives "unlimited access"
+boostcamp|14,000+ programs, tracker, RPE, rest timers, PR boards, supersets, drop sets, weekly report, program builder|free|boostcamp_pro|
+boostcamp|Plate calculator|free (capped)|boostcamp_pro|10 uses
+boostcamp|Warm-up set generator|free (capped)|boostcamp_best|5 uses
+boostcamp|Strength Score|free (capped)|boostcamp_pro|Score view free; level, max and balance views Pro
+boostcamp|Auto Progression|paid|boostcamp_pro|
+boostcamp|Personalized (AI) programs|paid|boostcamp_pro|
+boostcamp|Muscle Tracker, exercise analytics, records and charts|paid|boostcamp_pro|
+boostcamp|20+ exclusive coach programs; unlimited custom exercises|paid|boostcamp_pro|
+stronglifts|Entire app|all paid|d_pricing|"requires a subscription to use"; 7-day trial on yearly plan
+fitnotes|Entire app|free|gp;gpm|No ads, no in-app purchases
+fitnotes|Additional exercise types|paid (separate product)|fitnotes_h_faq|One-off "FitNotes Supporter" app
+symmetry|Logging, social feed, ranks|free|ios|"Free and ad-free"
+symmetry|Per-set weight and rep suggestions (progressive overload)|paid|symmetry_site|Labelled Pro on site; other Pro items not itemised
+alphaprogression|Unlimited logging, 795 exercise videos, manual plans, supersets, drop sets, notes, rest timer, records, measurements, CSV export|free|site|No ads, no account
+alphaprogression|Plan and workout generator, muscle priorities|paid|site|
+alphaprogression|Weight and rep recommendations, RIR, periodization, deloads|paid|site|
+alphaprogression|Plate calculator, warm-up calculator|paid|site|
+alphaprogression|Progress charts, multiple gym profiles, exercise evaluations, custom exercise images|paid|site|
+strengthlog|Unlimited logging, custom exercises, PRs, Strength Levels, rest timer, plate calculator, 1RM, measurements, linear progression|free|ios|No ads
+strengthlog|Programs and templates|free (capped)|strengthlog_app|Five combined
+strengthlog|Goals and streaks; friends; progress-photo bundles|free (capped)|strengthlog_app|5 goals/streaks; 25 friends; 5 photo bundles
+strengthlog|Full program library; double and triple progression; % of 1RM|paid|ios;strengthlog_app|
+strengthlog|RPE / RIR logging, quick set stats|paid|ios|
+strengthlog|Advanced statistics, muscle heat maps, Muscles Worked, training reports|paid|ios;strengthlog_app|
+strengthlog|MCP integration for AI assistants|paid|ios|
+macrofactorworkouts|Entire app|all paid|ios|No free tier; 7-day trial; bundle with nutrition app $89.99/yr
+liftosaur|Logging, about 60 built-in programs, program editor, cloud sync, Health sync, sharing, import and export, PRs|free|liftosaur_llms|Open source
+liftosaur|Graphs, muscle-group views, Week Insights|paid|liftosaur_llms|
+liftosaur|Plates calculator|paid|liftosaur_llms|
+liftosaur|Apple Watch app, rest-timer notifications / Live Activity|paid|liftosaur_llms|
+liftosaur|REST API keys and MCP account tools|paid|liftosaur_llms|
+gymwp|Core app|free|gpm;hevy_cmp_price|Ads on Android; Premium items not itemised
+fitbod|Entire app|all paid|boostcamp_best;hevy_cmp_price|"3-workout free trial" (competitor-stated)
+fitnessai|Entire app|all paid|d_pricing|Hard paywall after onboarding (RevenueCat, via note 04)
+smartgym|Routines, workouts, measures|free (capped)|ios|2 routines, 3 workouts, 2 measures
+smartgym|All other features|paid|smartgym_site|7-day trial
+smartgym|Student management (trainer mode)|paid (separate product)|iosm|10 / 20 / 50 students tiers
+gymstreak|Plan preview, exercise library, body weight, measurements, progress photos|free|site|
+gymstreak|Logging workouts|paid|site|"it is not a free workout logger"
+gymstreak|AI coach chat; food logging|paid|site|
+gravl|Starting the app|free|ios|"Free to start"; Hevy's table lists no free tier
+gravl|Full training plans, Apple Watch app, analytics|paid|ios|Gravl Premium
+planfit|Planner with reps and weights, equipment guide, workout log, community|free|ios|"Free features for a lifetime"; ads on Android
+planfit|Real-time workout coach, muscle recovery, performance analysis, Apple Watch|paid|ios|7-day trial
+drmuscle|Entire app|all paid|ios|Free trial without payment info
+juggernautai|Entire app|all paid|site|2-week trial for eligible new users
+freeletics|34 bodyweight HIIT workouts, 100+ exercises, community|free|ios|
+freeletics|Coach: personalised plans, 700+ exercises, Training Journeys|paid|ios|14-day money-back guarantee
+ladder|Entire app|all paid|site|7-day trial without card; PRO, ELITE and "+" tiers
+ladder|1-on-1 coach chat and form checks|paid|site|ELITE only
+ladder|Offline downloads, all teams|paid|site|"+" upgrade ($15/mo)
+caliber|Unlimited workouts, 800+ exercises, tutorials, Circles, Apple Health, AI connectors|free|ios|
+caliber|120+ plans, Strength Score, Strength Balance, custom exercises, supersets, swaps, progress photos, nutrition targets|paid|ios|Caliber Plus
+caliber|1-on-1 coaching|paid (separate product)|ios|Premium coaching
+future|Entire service|all paid|ios|Human coaching membership
+pelotonstrength|Entire app|all paid|iosm;iosn|Strength+ membership $9.99/mo, or included with All-Access, Guide, App+
+zing|Free allowance|not stated|d_pricing|Not found

@@ -1,0 +1,75 @@
+app_id,title,developer,developer_country,segment,tier,released_date,installs_bucket,max_installs,ratings,score,ad_supported,iap_range,hf_chart_lists,best_hf_free_rank,best_hf_free_country,best_hf_grossing_rank,best_hf_grossing_country,hf_free_us,hf_grossing_us,core_keywords_top30_any_storefront,core_keywords_top10_us,core_keywords_top30_us,best_core_keyword_us,generic_keywords_top30_any_storefront
+com.basicfit.trainingApp,Basic-Fit,Basic-Fit,Netherlands,gym_chain_member,1,2025-10-06,"5,000,000+",6620145,44107,4.364,false,,1,43,de,,,,,0,0,0,,0
+club.symmetry.application,Symmetry: AI Gym Workout Log,Symmetry Dev,United States,strength_tracker,1,2025-06-04,"1,000,000+",3041668,405420,4.787,false,$0.99 - $49.99 per item,5,91,us,148,us,91,148,9,2,6,gym app #6,12
+llc.sololeveling.Arise,Arise: Workout & Fitness RPG,Golden Gate Media,Spain,ai_planner,1,2025-04-10,"1,000,000+",2286785,285673,4.569,false,$4.99 - $59.99 per item,13,76,ca,17,in,99,51,0,0,0,,0
+app.befit,Befit: Gym & Home Workout Plan,3APPS SOLUTIONS,Brazil,strength_tracker,1,2025-10-28,"1,000,000+",1886314,12500,4.41,false,$12.99 - $64.99 per item,2,22,br,3,br,,,3,0,0,,4
+homeworkout.launcher.forwomen.keepfit,Workout Launcher for Women,PT POLEWALI DIGITAL LAUNCHER,Indonesia,massmarket_home_workout,1,2026-08-06,"1,000,000+",1743519,1479,3.788,false,,5,8,br,,,176,,0,0,0,,2
+chairworkout.homeworkout.seniorsworkout.easy.loseweight,Chair Workout at Home,BLUEBASE,Philippines,massmarket_home_workout,1,2026-08-13,"1,000,000+",1117294,1382,4.02,true,,6,1,ca,,,3,,0,0,0,,0
+com.work.gym.workout,Gym Workout & Diet Plan–30 Day,J.R. DREAMS,India,massmarket_home_workout,2,2025-12-26,"1,000,000+",1021892,,,true,,1,139,in,,,,,0,0,0,,0
+ai.starvia.lazyworkout,Yolo Fitness: Lazy Workout,STARVIA COMPANY LIMITED,Vietnam,massmarket_home_workout,1,2026-08-27,"500,000+",966879,8311,4.55,true,,2,21,br,,,,,0,0,0,,0
+net.workoutinc.military_calisthenics_women,Military Calisthenics Women,7M Limited,Hong Kong,niche_discipline,2,2026-01-12,"500,000+",771488,10085,4.822,false,$4.99 - $59.99 per item,3,101,br,102,us,,102,0,0,0,,3
+com.amapps.msga,DayClass,AM APPS LTD,Cyprus,massmarket_home_workout,1,2026-05-30,"100,000+",346901,10950,4.902,false,$6.99 - $19.99 per item,4,10,br,,,34,,0,0,0,,0
+com.applotictech.flexaura,Flex Aura - AI Fitness App,APPLOTIC TECHNOLOGIES PRIVATE LIMITED,India,ai_planner,2,2025-09-30,"100,000+",301522,,,false,$1.99 - $49.99 per item,1,,,68,in,,,0,0,0,,0
+gymtone.ai.android,Gymtone - Gym Workout Planner,T-SHAPED APPS LTD,Cyprus,programs_coaching,1,2026-07-20,"100,000+",297053,49739,4.802,false,$2.99 - $119.99 per item,6,89,de,50,br,,163,2,0,0,,2
+com.mfa.main.app,Mixed Fitness Arts,Mixed Fitness Arts Ltd,Cyprus,other_fitness,2,2025-09-29,"100,000+",241618,311,3.875,false,,1,154,in,,,,,0,0,0,,1
+com.risenewhero.mobile,Rise New Hero: RPG Fitness,Pista Link,Brazil,niche_discipline,1,2026-03-27,"100,000+",230802,45703,4.553,false,$3.99 - $29.99 per item,2,46,br,13,br,,,0,0,0,,0
+com.fitgo.workout.fitness,FitGo: Home Workout & Fitness,Origin Pix Grav Tech,Hong Kong,massmarket_home_workout,2,2026-09-18,"100,000+",178466,466,4.341,true,$8.99 - $29.99 per item,5,65,br,,,94,,0,0,0,,0
+tall.maximize.height,Height Increase Workout,Sky Craft Technology,United Arab Emirates,massmarket_home_workout,2,2026-09-14,"100,000+",178006,,,true,$4.99 - $14.99 per item,2,120,in,,,,,0,0,0,,0
+com.fitness.gym.homeworkout,Home Workout: Fitness App,TOMODEV JSC,Vietnam,massmarket_home_workout,1,2026-08-26,"100,000+",163769,838,4.8,true,$2.99 - $7.99 per item,6,14,br,,,,,0,0,0,,0
+com.omgbross.homeworkout,Home Workout: Lazy Fitness,OMG! Bros,Vietnam,massmarket_home_workout,2,2026-10-10,"100,000+",150830,1009,4.684,true,,2,57,br,,,,,0,0,0,,0
+com.sbs.train,MacroFactor Workouts - Tracker,Stronger By Science Technologies LLC,United States,strength_tracker,2,2026-01-11,"100,000+",133511,3763,4.751,false,$11.99 - $89.99 per item,2,,,66,us,,66,0,0,0,,0
+com.homeworkout.noequipment.fitness,Home Workout: Exercise at Home,LOWBYTE STUDIO (SMC-PRIVATE) LIMITED,Pakistan,massmarket_home_workout,2,2026-06-18,"100,000+",125259,265,3.4,true,$1.99 - $99.99 per item,1,193,br,,,,,0,0,0,,0
+home.workout.muscles.builder.gym.pro.plan,Muscle Builder,BLUEBASE,Philippines,massmarket_home_workout,1,2026-08-20,"100,000+",108746,54,5,true,,5,29,us,,,29,,0,0,0,,0
+com.musclecharge.app,Muscle Charge: Men 40+ Fitness,ReverseGroup,Latvia,programs_coaching,3,2025-06-20,"50,000+",96056,4870,4.446,false,$14.99 - $79.99 per item,0,,,,,,,1,1,1,muscle building #9,2
+com.MaarcoDev.SoloLevelingWorkout,Solo Grinding Workout Level Up,Workout Master,Italy,massmarket_home_workout,3,2025-06-17,"50,000+",82219,815,4.478,false,$0.49 - $26.99 per item,0,,,,,,,1,0,0,,2
+com.mysports.branded.fitomat,FITOMAT,fitbox GmbH,Germany,gym_chain_member,2,2025-04-14,"50,000+",72731,,,false,,1,105,de,,,,,0,0,0,,0
+com.modus.fitness,TapFit: Workout & Diet Plan,APPSTER Tecnologia,Brazil,massmarket_home_workout,1,2026-11-20,"50,000+",61337,,,false,$5.99 - $119.99 per item,4,99,br,21,in,,,0,0,0,,0
+com.gymscape.app,GymScape: Fitness RPG Workout,Bogey Games LLC,United States,niche_discipline,2,2026-03-26,"50,000+",56847,1612,4.742,false,$4.99 - $39.99 per item,3,168,au,,,,,0,0,0,,0
+app.thenicslab.caliquest,CaliQuest: Calisthenics Quest,THENXLAB LLC,United States,niche_discipline,2,2026-01-15,"50,000+",53917,675,4.676,false,$9.99 - $59.99 per item,2,156,us,85,us,156,85,0,0,0,,1
+com.rp.hypertrophy,RP Hypertrophy,"RP Strength, LLC",United States,programs_coaching,2,2025-12-21,"10,000+",44921,194,4.287,false,$24.99 - $299.99 per item,1,,,160,us,,160,0,0,0,,1
+com.amnadigital.kampp,Kampp: Workout Tracker,Kampp,Brazil,strength_tracker,2,2026-07-02,"10,000+",31608,,,false,,1,103,br,,,,,0,0,0,,0
+com.sweatmates.app,Sweatmates: Couples Fitness,KnightCollar Inc.,United States,strength_tracker,2,2026-01-08,"10,000+",29446,1775,4.792,false,$4.99 - $69.99 per item,1,,,146,us,,146,0,0,0,,0
+com.mysports.branded.pfaustralia,Planet Fitness Australia,Planet Fitness Australia,Australia,gym_chain_member,1,2026-06-05,"10,000+",27582,,,false,,1,2,au,,,,,0,0,0,,0
+com.stepup.yourpt,Your PT - AI Workout Tracker,Step up Apps,New Zealand,strength_tracker,3,2026-03-12,"10,000+",26097,,,false,$2.99 per item,0,,,,,,,1,0,1,ai workout #23,1
+com.myoadapt.app.android,MyoAdapt: Build Muscle Fast,Aesop Research Ltd,United Kingdom,programs_coaching,3,2025-06-20,"10,000+",19983,358,4.68,false,$16.00 - $330.00 per item,0,,,,,,,1,0,1,muscle building #23,1
+com.gymworkout.workouttracker.gymlogapp,GymWorkout - Gym Log Tracker,TOMODEV JSC,Vietnam,strength_tracker,2,2026-09-18,"10,000+",19032,,,true,$2.99 - $19.99 per item,2,108,in,,,,,0,0,0,,0
+com.stanceapp.app,Stance: AI Workout Coach,Nicolas Lahimasy,France,ai_planner,3,2026-09-30,"10,000+",18670,166,4.769,false,$7.19 - $69.99 per item,0,,,,,,,1,0,0,,1
+com.trainmate,TrainMate - AI Fitness Coach,Trainmate Inc.,United States,ai_planner,3,2025-05-31,"10,000+",17763,911,4.826,false,$9.99 - $49.99 per item,0,,,,,,,2,0,2,ai personal trainer #21,3
+de.gymmittim.trainingstracker,fin fitnesstracker,Gymmittim,Germany,strength_tracker,2,2026-09-23,"10,000+",14679,,,true,$0.89 - $119.99 per item,2,96,de,54,de,,,0,0,0,,0
+com.loadmuscle.mobile.app,LoadMuscle AI Workout Planner,Papak Software,Türkiye,ai_planner,3,2025-05-28,"10,000+",12984,,,false,$4.99 - $39.99 per item,0,,,,,,,2,0,2,ai workout #19,2
+com.lifttrack.liftTrack,LiftTrack: Strength Training,LiftTrack LLC,United States,strength_tracker,3,2025-05-01,"10,000+",11381,251,4.559,false,$7.99 - $59.99 per item,0,,,,,,,1,0,0,,3
+com.omgbross.workout.challenge,28 Days Workout Challenge,OMG! Bros,Vietnam,massmarket_home_workout,2,2026-11-18,"5,000+",9672,,,true,,1,132,br,,,,,0,0,0,,0
+rpgfitness.fr,Workout Tracker - RPG Fitness,RPGFitness,France,strength_tracker,3,2025-12-21,"5,000+",8999,145,4.759,false,$0.99 - $74.99 per item,0,,,,,,,1,0,1,workout tracker #27,1
+com.thefitduel,FitDuel: AI Workout Challenge,Striker Lulu,India,ai_planner,3,2026-09-30,"5,000+",7908,,,false,$0.99 - $99.99 per item,0,,,,,,,1,0,1,ai workout #12,1
+com.kotlan.powerlog,Power Log - Workout Tracker,Kotlan Apps,Russia,strength_tracker,2,2025-07-26,"5,000+",7369,,,false,,0,,,,,,,2,1,2,workout log #9,5
+com.coreadvantage.metric,Metric Lift Strength Training,Core Advantage Athletic Development,Australia,niche_discipline,3,2026-05-25,"5,000+",6600,,,false,$8.99 - $59.99 per item,0,,,,,,,1,0,0,,2
+com.ultrafit360,UltraFit360: AI Fitness Coach,Rahul Samant,India,ai_planner,3,2026-02-19,"5,000+",6433,,,false,,0,,,,,,,2,0,2,ai personal trainer #19,3
+com.justweight.mobile,Just Weight: Weight Tracker,Denys Makhinchuk,Ukraine,nutrition_adjacent,3,2026-05-19,"5,000+",5440,47,4.444,false,$0.99 - $29.99 per item,0,,,,,,,1,1,1,weightlifting tracker #9,1
+com.suhwanlim.aitrainer,AI Workout Log,SWAN AI Labs,Japan,strength_tracker,3,2025-01-28,"5,000+",5130,,,false,$4.99 - $199.99 per item,0,,,,,,,2,1,2,ai workout #8,2
+com.pixbiomechandroid.www,Pi Fitness AI Workout Coach,"Hangzhou Paishengyuan Technology Co., Ltd.",China,ai_planner,3,2026-06-09,"1,000+",4940,,,false,$12.99 - $119.99 per item,0,,,,,,,2,0,1,ai personal trainer #28,3
+no.strk.app,Strength Training at Home STRK,STRK,Norway,massmarket_home_workout,3,2026-05-12,"1,000+",3862,,,false,$22.99 - $349.99 per item,0,,,,,,,1,0,0,,1
+app.rork.gymnotes_workout_tracker,Gym Notes – Workout Tracker,MartaAZP3,Switzerland,strength_tracker,3,2026-03-03,"1,000+",3576,,,false,$2.99 - $49.99 per item,0,,,,,,,2,0,0,,4
+app.intervalcoach.android,IntervalCoach: AI Training,Russchen Media,Netherlands,other_fitness,3,2026-06-12,"1,000+",3292,171,4.9,false,$1.79 - $94.99 per item,0,,,,,,,1,0,1,ai personal trainer #13,2
+com.gdt.connefi,AI Workout Planner: Connefi,MENERAI INC.,Canada,ai_planner,3,2025-10-17,"1,000+",3212,,,false,$3.49 - $69.99 per item,0,,,,,,,1,0,1,ai workout #15,1
+fitxai.app,MyFit AI: AI Personal Trainer,MyFit Ai,Saudi Arabia,ai_planner,3,2026-01-14,"1,000+",2138,,,false,$4.99 - $29.99 per item,0,,,,,,,1,1,1,ai personal trainer #7,1
+com.krsmanovic.vigor,Weightlifting Tracker – Vigor,Dev-Krsmanovic,Serbia,strength_tracker,2,2026-05-01,"1,000+",1775,,,false,$3.49 - $59.99 per item,0,,,,,,,4,2,3,weight lifting #4,5
+com.sapplify.sweight,sWeight - Weight Loss Tracker,sapplify,Slovakia,nutrition_adjacent,3,2025-07-15,"1,000+",1080,,,false,$0.99 - $99.99 per item,0,,,,,,,1,0,1,weightlifting tracker #27,1
+com.gettorqapp.app,TorQ: AI Personal Trainer,TorQ App LLC,United States,ai_planner,3,2026-11-23,"1,000+",1041,,,false,$29.99 - $990.00 per item,0,,,,,,,1,0,0,,1
+com.daxko.club.automation.healthtrax,Healthtrax Fitness,"Healthtrax, Inc.",United States,gym_chain_member,2,2026-11-24,500+,960,,,false,,1,111,us,,,111,,0,0,0,,0
+app.lecoach,LeCoach AI cycling coach,GYN Health,Netherlands,other_fitness,3,2026-09-02,500+,818,,,false,,0,,,,,,,1,0,1,ai personal trainer #29,1
+com.r1.personaltrainer.app,Personal Trainer - Gym Log,mobile-squad,Australia,strength_tracker,2,2026-04-13,500+,809,,,false,$3.49 per item,0,,,,,,,1,1,1,personal trainer #5,2
+com.rai.ai_trainer,Trainer AI,Trainer AI,Ukraine,ai_planner,3,2025-11-06,500+,554,,,false,$9.99 - $79.99 per item,0,,,,,,,1,0,0,,1
+app.web.theweightcalendar,WeightLog - Daily Weight Log,Naoki Otsu,Japan,nutrition_adjacent,3,2026-10-06,100+,438,,,false,,0,,,,,,,1,0,1,weightlifting tracker #23,1
+com.heaox.wellness.aifitness,AI Fitness: Personal Trainer,Heaox Wellness LLP,India,ai_planner,3,2025-08-22,100+,376,,,false,$1.99 - $59.99 per item,0,,,,,,,1,0,0,,1
+fitness.vigour.strength,Strength Workouts: Gym Planner,Vigour Fitness,United Kingdom,strength_tracker,3,2026-06-10,100+,367,,,false,$9.99 - $49.99 per item,0,,,,,,,2,0,0,,3
+com.overload.tracker,Overload: AI Fitness Coach,build-better,India,ai_planner,3,2026-10-27,100+,224,,,false,$2.99 - $99.00 per item,0,,,,,,,1,0,0,,1
+com.dovedstudio.titangrips.bodybuilding,Bodybuilding AI: Coach,Doved Studio,France,ai_planner,3,2026-10-15,50+,55,,,false,$2.99 - $119.99 per item,0,,,,,,,1,0,1,bodybuilding #11,1
+com.belevier.handful,AI Personal Trainer,Xanadu Lynx,United Kingdom,ai_planner,3,2026-11-25,10+,41,,,false,$6.49 - $32.99 per item,0,,,,,,,1,0,1,ai personal trainer #17,1
+com.gymmonster.app,Bodybuilding app: GymMonster,MCDevLabs,United Kingdom,strength_tracker,3,2026-07-22,10+,41,,,false,$3.99 - $89.99 per item,0,,,,,,,1,0,0,,1
+app.gymnavi,GymNavi: AI Personal Trainer,Kamil Wisniowski,Poland,ai_planner,3,2026-10-25,10+,38,,,false,$4.99 - $99.99 per item,0,,,,,,,1,0,1,ai personal trainer #18,1
+com.fitcoach.ai.workout,FitCoach AI: Gym Workout Log,Pippi,Vietnam,strength_tracker,3,2026-11-23,10+,38,,,false,,0,,,,,,,1,0,1,ai workout #25,1
+com.karai.app,Karai Fit: AI Personal Trainer,KARAI,Brazil,ai_planner,3,2026-10-17,10+,36,,,false,$5.99 - $34.99 per item,0,,,,,,,1,0,0,,1
+com.fitcoach.training,FitCoach: AI Fitness Trainer,Joe.ai,Jordan,ai_planner,3,2026-09-30,10+,30,,,false,$9.99 - $99.99 per item,0,,,,,,,1,0,1,ai personal trainer #25,2
+com.aevum.app,Gym & Workout Tracker: AEVUM,AEVUM,Germany,strength_tracker,3,2026-11-16,10+,27,,,false,,0,,,,,,,1,0,0,,1
+com.ezweb.aipt,AI Personal Trainer,EzWeb Lda,Portugal,ai_planner,3,2026-11-15,1+,3,,,false,,0,,,,,,,1,0,1,ai personal trainer #20,1
+com.aihomeworkout,AI Home Workout: TV Coach,TechIBI,India,ai_planner,3,2026-12-05,1+,1,,,false,$3.99 - $24.99 per item,0,,,,,,,1,0,0,,1

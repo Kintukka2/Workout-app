@@ -1,0 +1,112 @@
+{
+ "as_of": "2026-12-11",
+ "similar_graph": {
+  "nodes": 1017,
+  "links": 7345,
+  "sources_with_similar_cluster": 164,
+  "communities_weighted": 10,
+  "modularity_weighted": 0.396,
+  "communities_unweighted": 9,
+  "modularity_unweighted": 0.354,
+  "adjusted_rand_weighted_vs_unweighted_set_apps": 0.776,
+  "core_nodes": 155,
+  "core_subcommunities": 5,
+  "core_modularity": 0.157,
+  "cluster_page_links": 7335,
+  "unique_targets": 935,
+  "targets_in_app_set": 82,
+  "targets_in_first_wave_master": 239,
+  "targets_in_first_wave_universe": 143,
+  "links_to_app_set_pct": 35.4,
+  "links_to_first_wave_universe_pct": 50.3,
+  "same_developer_links_pct": 2.6,
+  "in_set_links": 2594,
+  "in_set_links_reciprocated_pct": 39.9,
+  "links_with_known_genre_pct": 100.0,
+  "health_fitness_genre_pct_of_known_links": 89.1,
+  "cluster_size_counts": {
+   "50": 127,
+   "0": 9,
+   "11": 3,
+   "47": 3,
+   "35": 3,
+   "40": 2
+  },
+  "median_cluster_size": 50.0,
+  "hubs_outside_universe_in_degree_ge_10": 87,
+  "first_cluster_on_listing_page": {
+   "More by <developer>": 87,
+   "Similar apps": 79,
+   "no cluster on page": 7
+  }
+ },
+ "similar_stability": {
+  "apps_rechecked": 15,
+  "median_jaccard": 1.0,
+  "min_jaccard": 0.011,
+  "median_top10_overlap": 10.0,
+  "median_rail_overlap_of_6": 6.0
+ },
+ "apps": 173,
+ "segment_counts": {
+  "strength_tracker": 42,
+  "ai_planner": 15,
+  "programs_coaching": 41,
+  "massmarket_home_workout": 40,
+  "gym_chain_member": 15,
+  "coaching_platform_b2b": 10,
+  "niche_discipline": 10
+ },
+ "publisher_type_counts": {
+  "single_app_specialist": 47,
+  "small_portfolio_specialist": 49,
+  "brand_or_creator": 11,
+  "fitness_portfolio_publisher": 30,
+  "generalist_app_publisher": 11,
+  "gym_operator_or_aggregator": 15,
+  "b2b_software_vendor": 10
+ },
+ "call_status": {
+  "datasafety": {
+   "ok": 173
+  },
+  "permissions": {
+   "ok": 173
+  },
+  "similar": {
+   "ok": 164,
+   "no_similar_cluster": 9
+  },
+  "developer_pages": {
+   "first_page:ok": 88,
+   "name_page:ok; first_page:ok": 62,
+   "name_page:ok; first_page:not_found": 3,
+   "name_page:ok; first_page:error": 1
+  },
+  "portfolio_listing_source": {
+   "first_wave_cache": 230,
+   "fresh_app_call": 939
+  }
+ },
+ "fetch_window_utc": [
+  "2026-12-11T08:12:01.412Z",
+  "2026-12-11T08:48:43.746Z"
+ ],
+ "fetch_calls": {
+  "datasafety:ok": 173,
+  "permissions:ok": 173,
+  "similar:ok": 168,
+  "similar:no_similar_cluster": 9,
+  "developer:ok": 150,
+  "developer:not_found": 3,
+  "developer:error": 1,
+  "developer_byname:ok": 66,
+  "similar_recheck:ok": 15,
+  "app:ok": 1608
+ },
+ "snapshot_consistency": {
+  "apps_with_second_view": 173,
+  "installs_counter_changed": 0,
+  "ratings_changed": 51
+ }
+}

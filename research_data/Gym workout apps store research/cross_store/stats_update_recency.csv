@@ -1,0 +1,25 @@
+store,scope,segment,apps_dated,le30d_pct,d31_90_pct,d91_365_pct,d366_730_pct,gt730d_pct,le90d_pct,median_days
+app_store,"universe, all tiers",strength_tracker,1468,56.9,18.3,16.3,3.1,5.4,75.2,20.0
+app_store,"universe, tier 1-2",strength_tracker,56,64.3,12.5,10.7,7.1,5.4,76.8,13.5
+google_play,"universe, all tiers",strength_tracker,127,65.4,18.1,11.8,3.1,1.6,83.5,12.0
+google_play,"universe, tier 1-2",strength_tracker,42,71.4,14.3,9.5,4.8,0.0,85.7,4.5
+app_store,"universe, all tiers",ai_planner,568,50.4,16.0,24.1,6.5,3.0,66.4,30.0
+app_store,"universe, tier 1-2",ai_planner,28,64.3,14.3,21.4,0.0,0.0,78.6,10.0
+google_play,"universe, all tiers",ai_planner,55,78.2,12.7,9.1,0.0,0.0,90.9,12.0
+google_play,"universe, tier 1-2",ai_planner,15,73.3,20.0,6.7,0.0,0.0,93.3,11.0
+app_store,"universe, all tiers",programs_coaching,1601,33.3,23.2,23.5,8.9,11.1,56.5,57.0
+app_store,"universe, tier 1-2",programs_coaching,92,57.6,20.7,10.9,2.2,8.7,78.3,24.0
+google_play,"universe, all tiers",programs_coaching,88,55.7,13.6,15.9,5.7,9.1,69.3,24.0
+google_play,"universe, tier 1-2",programs_coaching,41,68.3,14.6,12.2,2.4,2.4,82.9,17.0
+app_store,"universe, all tiers",massmarket_home_workout,795,23.0,15.3,18.0,8.4,35.2,38.4,261.0
+app_store,"universe, tier 1-2",massmarket_home_workout,101,40.6,16.8,21.8,5.9,14.9,57.4,49.0
+google_play,"universe, all tiers",massmarket_home_workout,117,54.7,22.2,14.5,5.1,3.4,76.9,27.0
+google_play,"universe, tier 1-2",massmarket_home_workout,76,56.6,23.7,17.1,2.6,0.0,80.3,23.0
+app_store,"universe, all tiers",gym_core_3_segments,3637,45.5,20.1,20.7,6.2,7.5,65.6,38.0
+app_store,"universe, tier 1-2",gym_core_3_segments,176,60.8,17.0,12.5,3.4,6.2,77.8,16.5
+google_play,"universe, all tiers",gym_core_3_segments,270,64.8,15.6,12.6,3.3,3.7,80.4,15.0
+google_play,"universe, tier 1-2",gym_core_3_segments,98,70.4,15.3,10.2,3.1,1.0,85.7,10.5
+app_store,registry gym/strength set,all,208,62.0,16.3,13.0,2.9,5.8,78.4,16.0
+google_play,registry gym/strength set,all,153,68.0,15.7,9.2,3.9,3.3,83.7,16.0
+app_store,top 50 by footprint,all,46,67.4,13.0,15.2,0.0,4.3,80.4,9.5
+google_play,top 50 by footprint,all,47,72.3,14.9,8.5,2.1,2.1,87.2,15.0

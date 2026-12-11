@@ -1,0 +1,1092 @@
+{
+ "data_as_of": "2026-12-11",
+ "ios_master_apps": 10445,
+ "ios_universe_apps": 7082,
+ "gp_master_apps": 2046,
+ "gp_universe_apps": 778,
+ "ios_universe_tiers": {
+  "3": 6259,
+  "2": 616,
+  "1": 207
+ },
+ "gp_universe_tiers": {
+  "3": 459,
+  "2": 170,
+  "1": 149
+ },
+ "ios_universe_segment_tier12": {
+  "strength_tracker": 56,
+  "ai_planner": 28,
+  "programs_coaching": 94,
+  "massmarket_home_workout": 102
+ },
+ "gp_universe_segment_tier12": {
+  "strength_tracker": 42,
+  "ai_planner": 15,
+  "programs_coaching": 41,
+  "massmarket_home_workout": 76
+ },
+ "ios_universe_segment_all": {
+  "strength_tracker": 1492,
+  "ai_planner": 571,
+  "programs_coaching": 1667,
+  "massmarket_home_workout": 798
+ },
+ "gp_universe_segment_all": {
+  "strength_tracker": 127,
+  "ai_planner": 55,
+  "programs_coaching": 88,
+  "massmarket_home_workout": 117
+ },
+ "top50_availability": {
+  "both": 43,
+  "android_only": 4,
+  "ios_only": 3
+ },
+ "top50_segments": {
+  "PC": 21,
+  "ST": 13,
+  "AI": 10,
+  "MM*": 6
+ },
+ "top50_share_ios_us_ratings_of_gym_set_pct": 83.1,
+ "top50_share_gp_installs_of_gym_set_pct": 90.1,
+ "gym_set_total_ios_us_ratings": 3472879,
+ "gym_set_total_gp_installs": 401813263,
+ "gym_set_total_gp_ratings": 5204582,
+ "gym_set_n": 223,
+ "gym_set_availability": {
+  "both": 138,
+  "ios_only": 70,
+  "android_only": 15
+ },
+ "ios_keywords_us": 67,
+ "gp_keywords_us": 67,
+ "ios_results_per_keyword_median": 191.0,
+ "gp_results_per_keyword_median": 29.0,
+ "ios_generic_top10_slots": 590,
+ "ios_generic_top10_slots_by_segment_pct": {
+  "strength_tracker": 29.0,
+  "massmarket_home_workout": 22.0,
+  "ai_planner": 16.6,
+  "niche_discipline": 14.4,
+  "programs_coaching": 10.7,
+  "outside universe": 1.7,
+  "wearable_platform_equipment": 1.5,
+  "coaching_platform_b2b": 1.5
+ },
+ "ios_generic_top10_slots_top10_apps_pct": 32.5,
+ "ios_generic_top10_slots_released_since_2025_pct": 17.5,
+ "gp_generic_top10_slots": 588,
+ "gp_generic_top10_slots_by_segment_pct": {
+  "strength_tracker": 29.1,
+  "massmarket_home_workout": 22.3,
+  "programs_coaching": 15.1,
+  "niche_discipline": 13.4,
+  "ai_planner": 11.9,
+  "wearable_platform_equipment": 2.2,
+  "gym_chain_member": 2.0,
+  "other_fitness": 1.7
+ },
+ "gp_generic_top10_slots_top10_apps_pct": 30.1,
+ "gp_generic_top10_slots_released_since_2025_pct": 15.5,
+ "gym_set_apps_on_any_grossing_chart": 73,
+ "gym_set_apps_on_ios_grossing_chart": 47,
+ "gym_set_apps_on_gp_grossing_chart": 56,
+ "gym_set_apps_on_grossing_both_stores": 30,
+ "gym_set_apps_on_any_free_chart": 43,
+ "ios_newcomers_universe_n": {
+  "strength_tracker": 1146,
+  "ai_planner": 472,
+  "programs_coaching": 631,
+  "massmarket_home_workout": 187
+ },
+ "gp_newcomers_universe_n": {
+  "strength_tracker": 72,
+  "ai_planner": 33,
+  "programs_coaching": 21,
+  "massmarket_home_workout": 29
+ },
+ "ios_newcomers_ge1000_us_ratings": {
+  "strength_tracker": 4,
+  "ai_planner": 5,
+  "programs_coaching": 2,
+  "massmarket_home_workout": 7
+ },
+ "gp_newcomers_ge10000_ratings": {
+  "strength_tracker": 2,
+  "ai_planner": 1,
+  "programs_coaching": 1,
+  "massmarket_home_workout": 1
+ },
+ "ios_gym_newcomers_n": 2250,
+ "gp_gym_newcomers_n": 125,
+ "ios_gym_newcomers_ge_100_per_month": 14,
+ "gp_gym_newcomers_ge_100_per_month": 6,
+ "ios_gym_newcomers_ge_1000_ratings": 12,
+ "gp_gym_newcomers_ge_10000_ratings": 4,
+ "ios_gym_newcomers_zero_ratings_pct": 51.6,
+ "ios_gym_newcomers_rating_sum": 81185,
+ "gp_gym_newcomers_rating_sum": 764312,
+ "gp_gym_newcomers_install_sum": 8405283,
+ "concentration": {
+  "app_store|strength_tracker|US rating count": [
+   1468,
+   71.4,
+   81.5,
+   89.5,
+   10,
+   44.6
+  ],
+  "google_play|strength_tracker|installs (worldwide)": [
+   127,
+   57.5,
+   78.1,
+   94.9,
+   11,
+   0.0
+  ],
+  "google_play|strength_tracker|ratings (worldwide)": [
+   127,
+   67.4,
+   86.3,
+   96.1,
+   8,
+   55.1
+  ],
+  "app_store|ai_planner|US rating count": [
+   568,
+   74.0,
+   87.2,
+   96.2,
+   7,
+   39.4
+  ],
+  "google_play|ai_planner|installs (worldwide)": [
+   55,
+   86.1,
+   98.0,
+   99.9,
+   5,
+   0.0
+  ],
+  "google_play|ai_planner|ratings (worldwide)": [
+   55,
+   90.7,
+   99.2,
+   100.0,
+   4,
+   63.6
+  ],
+  "app_store|programs_coaching|US rating count": [
+   1601,
+   59.9,
+   70.9,
+   81.0,
+   19,
+   41.6
+  ],
+  "google_play|programs_coaching|installs (worldwide)": [
+   88,
+   64.6,
+   79.5,
+   93.8,
+   11,
+   0.0
+  ],
+  "google_play|programs_coaching|ratings (worldwide)": [
+   88,
+   63.4,
+   80.9,
+   93.6,
+   10,
+   33.0
+  ],
+  "app_store|massmarket_home_workout|US rating count": [
+   795,
+   49.1,
+   64.5,
+   79.3,
+   21,
+   21.3
+  ],
+  "google_play|massmarket_home_workout|installs (worldwide)": [
+   117,
+   49.5,
+   72.9,
+   90.1,
+   13,
+   0.0
+  ],
+  "google_play|massmarket_home_workout|ratings (worldwide)": [
+   117,
+   58.7,
+   75.1,
+   91.3,
+   12,
+   22.2
+  ],
+  "app_store|niche_discipline|US rating count": [
+   1253,
+   46.8,
+   60.8,
+   75.5,
+   26,
+   38.5
+  ],
+  "google_play|niche_discipline|installs (worldwide)": [
+   219,
+   46.2,
+   67.4,
+   87.1,
+   15,
+   0.5
+  ],
+  "google_play|niche_discipline|ratings (worldwide)": [
+   219,
+   58.0,
+   73.0,
+   89.0,
+   14,
+   57.1
+  ],
+  "app_store|gym_core_3_segments|US rating count": [
+   3637,
+   42.7,
+   58.3,
+   71.7,
+   34,
+   42.5
+  ],
+  "google_play|gym_core_3_segments|installs (worldwide)": [
+   270,
+   36.2,
+   53.8,
+   75.5,
+   25,
+   0.0
+  ],
+  "google_play|gym_core_3_segments|ratings (worldwide)": [
+   270,
+   44.4,
+   61.7,
+   80.8,
+   20,
+   49.6
+  ],
+  "app_store|gym_strength_4_segments|US rating count": [
+   4890,
+   34.4,
+   47.3,
+   62.3,
+   56,
+   41.4
+  ],
+  "google_play|gym_strength_4_segments|installs (worldwide)": [
+   489,
+   27.8,
+   41.6,
+   62.8,
+   39,
+   0.2
+  ],
+  "google_play|gym_strength_4_segments|ratings (worldwide)": [
+   489,
+   34.1,
+   52.8,
+   69.7,
+   31,
+   53.0
+  ]
+ },
+ "ios_tail": {
+  "strength_tracker": {
+   "apps": 1468,
+   "zero_ratings_pct": 44.6,
+   "under_100_pct": 92.7,
+   "ge_1000": 41,
+   "ge_10000": 9,
+   "ge_100000": 3
+  },
+  "ai_planner": {
+   "apps": 568,
+   "zero_ratings_pct": 39.4,
+   "under_100_pct": 90.0,
+   "ge_1000": 27,
+   "ge_10000": 10,
+   "ge_100000": 1
+  },
+  "programs_coaching": {
+   "apps": 1601,
+   "zero_ratings_pct": 41.6,
+   "under_100_pct": 84.6,
+   "ge_1000": 86,
+   "ge_10000": 28,
+   "ge_100000": 5
+  },
+  "massmarket_home_workout": {
+   "apps": 795,
+   "zero_ratings_pct": 21.3,
+   "under_100_pct": 67.9,
+   "ge_1000": 119,
+   "ge_10000": 40,
+   "ge_100000": 8
+  }
+ },
+ "gp_tail": {
+  "strength_tracker": {
+   "apps": 127,
+   "under_10k_installs_pct": 55.1,
+   "ge_1m": 16,
+   "ge_10m": 2,
+   "no_rating_count_pct": 55.1
+  },
+  "ai_planner": {
+   "apps": 55,
+   "under_10k_installs_pct": 58.2,
+   "ge_1m": 8,
+   "ge_10m": 2,
+   "no_rating_count_pct": 63.6
+  },
+  "programs_coaching": {
+   "apps": 88,
+   "under_10k_installs_pct": 29.5,
+   "ge_1m": 18,
+   "ge_10m": 4,
+   "no_rating_count_pct": 33.0
+  },
+  "massmarket_home_workout": {
+   "apps": 117,
+   "under_10k_installs_pct": 16.2,
+   "ge_1m": 54,
+   "ge_10m": 28,
+   "no_rating_count_pct": 22.2
+  }
+ },
+ "skew_dual_n": 118,
+ "skew_median_ratio_gp_per_ios5": 0.472,
+ "skew_median_ratio_gp_per_ios_us": 0.73,
+ "skew_counts": {
+  "balanced": 68,
+  "far stronger on Google Play": 31,
+  "far stronger on iOS": 19
+ },
+ "skew_play_with_caveat": 20,
+ "skew_by_segment": {
+  "strength_tracker": {
+   "balanced": 15,
+   "far stronger on Google Play": 15,
+   "far stronger on iOS": 1
+  },
+  "ai_planner": {
+   "balanced": 7,
+   "far stronger on Google Play": 6,
+   "far stronger on iOS": 3
+  },
+  "programs_coaching": {
+   "balanced": 43,
+   "far stronger on iOS": 15,
+   "far stronger on Google Play": 7
+  }
+ },
+ "dual_gym_ios_rating_sum_us": 3035296,
+ "dual_gym_gp_rating_sum": 4469208,
+ "dual_gym_kw_more_on_ios": 28,
+ "dual_gym_kw_more_on_gp": 33,
+ "gym_availability_by_segment": {
+  "ai_planner": {
+   "android_only": 1,
+   "both": 19,
+   "ios_only": 12
+  },
+  "massmarket_home_workout": {
+   "android_only": 1,
+   "both": 6,
+   "ios_only": 0
+  },
+  "programs_coaching": {
+   "android_only": 3,
+   "both": 73,
+   "ios_only": 30
+  },
+  "strength_tracker": {
+   "android_only": 10,
+   "both": 40,
+   "ios_only": 28
+  }
+ },
+ "gym_availability_check": {
+  "matched (verified)": 135,
+  "no counterpart in Play dataset; not checked": 39,
+  "no counterpart in Play dataset; package guess 404 (inconclusive)": 26,
+  "no counterpart in iOS dataset; bundle-id lookup empty (inconclusive)": 11,
+  "Play search returned no listing (spot check)": 5,
+  "matched (probable)": 3,
+  "absence confirmed by official site / dead listing (note 04)": 3,
+  "no counterpart in iOS dataset; not checked": 1
+ },
+ "match_confidence": {
+  "verified": 168,
+  "": 112,
+  "probable": 7
+ },
+ "vs_harvester_file": {
+  "same": 99,
+  "app not in gp_android_vs_ios_match.csv": 60,
+  "dropped (file's iOS app not accepted)": 19,
+  "changed (different iOS app)": 17,
+  "new (file had no iOS app)": 8
+ },
+ "harvester_file_crosstab": {
+  "lookalike_title_other_publisher -> changed (different iOS app)": 12,
+  "lookalike_title_other_publisher -> dropped (file's iOS app not accepted)": 15,
+  "lookalike_title_other_publisher -> same": 1,
+  "none -> new (file had no iOS app)": 8,
+  "none -> same": 9,
+  "same_brand_name_other_legal_entity -> changed (different iOS app)": 1,
+  "same_brand_name_other_legal_entity -> dropped (file's iOS app not accepted)": 3,
+  "same_brand_name_other_legal_entity -> same": 10,
+  "same_publisher -> changed (different iOS app)": 3,
+  "same_publisher -> dropped (file's iOS app not accepted)": 1,
+  "same_publisher -> same": 75
+ },
+ "android_registry_apps": 138,
+ "registry_rows": 287,
+ "registry_availability": {
+  "both": 175,
+  "ios_only": 84,
+  "android_only": 28
+ },
+ "registry_segments": {
+  "programs_coaching": 106,
+  "strength_tracker": 78,
+  "massmarket_home_workout": 68,
+  "ai_planner": 32,
+  "other_fitness": 1,
+  "nutrition_adjacent": 1,
+  "gym_chain_member": 1
+ },
+ "gp_counterparts_from_spot_checks": 45,
+ "ios_counterparts_from_spot_checks": 4,
+ "gp_spot_counterparts_ge_1m_installs": 9,
+ "registry_gym_first_release_cohorts": {
+  "2015 or earlier": 44,
+  "2016-2018": 52,
+  "2019-2021": 57,
+  "2022-2023": 22,
+  "2024": 12,
+  "2025": 12,
+  "2026": 24,
+  "undated": 0
+ },
+ "top50_first_release_cohorts": {
+  "2015 or earlier": 19,
+  "2016-2018": 16,
+  "2019-2021": 7,
+  "2022-2023": 5,
+  "2024": 1,
+  "2025": 2,
+  "2026": 0,
+  "undated": 0
+ },
+ "top50_median_first_release_year": 2017.0,
+ "cohort_2025_26_share": {
+  "app_store|gym_core_3_segments|US rating count": [
+   "2026",
+   49.5,
+   0.5
+  ],
+  "google_play|gym_core_3_segments|installs": [
+   "2026",
+   37.4,
+   0.2
+  ],
+  "google_play|gym_core_3_segments|ratings": [
+   "2026",
+   37.4,
+   1.3
+  ]
+ },
+ "dual_update_gap_abs_median_days": 3.5,
+ "dual_ios_updated_more_recently": 79,
+ "dual_gp_updated_more_recently": 39,
+ "dual_same_day_update": 20,
+ "dual_one_store_stale_gt365_other_le90": 3,
+ "registry_gym_on_play_monetisation": {
+  "apps": 153,
+  "paid_upfront": 3,
+  "iap_pct": 86.9,
+  "ads_pct": 15.0,
+  "free_iap_no_ads_pct": 72.5,
+  "free_iap_ads_pct": 13.7,
+  "free_ads_only_pct": 1.3,
+  "free_nothing_pct": 10.5
+ },
+ "registry_gym_on_play_monetisation_by_segment": {
+  "strength_tracker": {
+   "apps": 50,
+   "iap_pct": 90.0,
+   "ads_pct": 20.0
+  },
+  "ai_planner": {
+   "apps": 20,
+   "iap_pct": 100.0,
+   "ads_pct": 10.0
+  },
+  "programs_coaching": {
+   "apps": 76,
+   "iap_pct": 80.3,
+   "ads_pct": 10.5
+  }
+ },
+ "top50_on_play_ads_pct": 21.3,
+ "top50_on_play_iap_pct": 91.5,
+ "top50_price_model": {
+  "free + IAP, no ads": 34,
+  "free + ads + IAP": 10,
+  "free, no IAP, no ads": 3,
+  "free + IAP (ads unknown: iOS only)": 3
+ },
+ "registry_gym_ios_paid_upfront": 13,
+ "registry_gym_ios_apps": 208,
+ "registry_gym_ios_iap_flag_known": 178,
+ "registry_gym_ios_iap_flag_yes": 157,
+ "registry_gym_with_pricing_matrix": 49,
+ "dual_rating_pairs": 123,
+ "dual_ios_minus_gp_score_mean": 0.373,
+ "dual_ios_minus_gp_score_median": 0.186,
+ "dual_ios_higher_share_pct": 89.4,
+ "dual_mean_ios_rating": 4.771,
+ "dual_mean_gp_score": 4.399,
+ "chart_gym4_counts": {
+  "app_store|us|top_free|top50": [
+   6,
+   50
+  ],
+  "app_store|us|top_free|top100": [
+   9,
+   100
+  ],
+  "app_store|us|top_grossing|top50": [
+   7,
+   50
+  ],
+  "app_store|us|top_grossing|top100": [
+   20,
+   100
+  ],
+  "app_store|gb|top_free|top50": [
+   3,
+   50
+  ],
+  "app_store|gb|top_free|top100": [
+   7,
+   100
+  ],
+  "app_store|gb|top_grossing|top50": [
+   12,
+   50
+  ],
+  "app_store|gb|top_grossing|top100": [
+   19,
+   100
+  ],
+  "app_store|au|top_free|top50": [
+   7,
+   50
+  ],
+  "app_store|au|top_free|top100": [
+   11,
+   100
+  ],
+  "app_store|au|top_grossing|top50": [
+   11,
+   50
+  ],
+  "app_store|au|top_grossing|top100": [
+   19,
+   100
+  ],
+  "app_store|ca|top_free|top50": [
+   7,
+   50
+  ],
+  "app_store|ca|top_free|top100": [
+   9,
+   100
+  ],
+  "app_store|ca|top_grossing|top50": [
+   8,
+   50
+  ],
+  "app_store|ca|top_grossing|top100": [
+   18,
+   100
+  ],
+  "app_store|de|top_free|top50": [
+   4,
+   50
+  ],
+  "app_store|de|top_free|top100": [
+   7,
+   100
+  ],
+  "app_store|de|top_grossing|top50": [
+   7,
+   50
+  ],
+  "app_store|de|top_grossing|top100": [
+   17,
+   100
+  ],
+  "google_play|us|top_free|top50": [
+   4,
+   50
+  ],
+  "google_play|us|top_free|top100": [
+   8,
+   100
+  ],
+  "google_play|us|top_grossing|top50": [
+   7,
+   50
+  ],
+  "google_play|us|top_grossing|top100": [
+   21,
+   100
+  ],
+  "google_play|gb|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|gb|top_free|top100": [
+   3,
+   100
+  ],
+  "google_play|gb|top_grossing|top50": [
+   9,
+   50
+  ],
+  "google_play|gb|top_grossing|top100": [
+   18,
+   100
+  ],
+  "google_play|au|top_free|top50": [
+   5,
+   50
+  ],
+  "google_play|au|top_free|top100": [
+   8,
+   100
+  ],
+  "google_play|au|top_grossing|top50": [
+   8,
+   50
+  ],
+  "google_play|au|top_grossing|top100": [
+   10,
+   65
+  ],
+  "google_play|ca|top_free|top50": [
+   3,
+   50
+  ],
+  "google_play|ca|top_free|top100": [
+   8,
+   100
+  ],
+  "google_play|ca|top_grossing|top50": [
+   10,
+   50
+  ],
+  "google_play|ca|top_grossing|top100": [
+   10,
+   57
+  ],
+  "google_play|de|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|de|top_free|top100": [
+   6,
+   100
+  ],
+  "google_play|de|top_grossing|top50": [
+   7,
+   50
+  ],
+  "google_play|de|top_grossing|top100": [
+   15,
+   100
+  ],
+  "google_play|in|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|in|top_free|top100": [
+   4,
+   100
+  ],
+  "google_play|in|top_grossing|top50": [
+   6,
+   50
+  ],
+  "google_play|in|top_grossing|top100": [
+   7,
+   68
+  ],
+  "google_play|br|top_free|top50": [
+   3,
+   50
+  ],
+  "google_play|br|top_free|top100": [
+   7,
+   100
+  ],
+  "google_play|br|top_grossing|top50": [
+   12,
+   50
+  ],
+  "google_play|br|top_grossing|top100": [
+   13,
+   89
+  ]
+ },
+ "chart_gym3_counts": {
+  "app_store|us|top_free|top50": [
+   5,
+   50
+  ],
+  "app_store|us|top_free|top100": [
+   8,
+   100
+  ],
+  "app_store|us|top_grossing|top50": [
+   7,
+   50
+  ],
+  "app_store|us|top_grossing|top100": [
+   20,
+   100
+  ],
+  "app_store|gb|top_free|top50": [
+   3,
+   50
+  ],
+  "app_store|gb|top_free|top100": [
+   7,
+   100
+  ],
+  "app_store|gb|top_grossing|top50": [
+   12,
+   50
+  ],
+  "app_store|gb|top_grossing|top100": [
+   18,
+   100
+  ],
+  "app_store|au|top_free|top50": [
+   6,
+   50
+  ],
+  "app_store|au|top_free|top100": [
+   10,
+   100
+  ],
+  "app_store|au|top_grossing|top50": [
+   11,
+   50
+  ],
+  "app_store|au|top_grossing|top100": [
+   18,
+   100
+  ],
+  "app_store|ca|top_free|top50": [
+   7,
+   50
+  ],
+  "app_store|ca|top_free|top100": [
+   9,
+   100
+  ],
+  "app_store|ca|top_grossing|top50": [
+   8,
+   50
+  ],
+  "app_store|ca|top_grossing|top100": [
+   18,
+   100
+  ],
+  "app_store|de|top_free|top50": [
+   4,
+   50
+  ],
+  "app_store|de|top_free|top100": [
+   6,
+   100
+  ],
+  "app_store|de|top_grossing|top50": [
+   7,
+   50
+  ],
+  "app_store|de|top_grossing|top100": [
+   16,
+   100
+  ],
+  "google_play|us|top_free|top50": [
+   4,
+   50
+  ],
+  "google_play|us|top_free|top100": [
+   7,
+   100
+  ],
+  "google_play|us|top_grossing|top50": [
+   7,
+   50
+  ],
+  "google_play|us|top_grossing|top100": [
+   19,
+   100
+  ],
+  "google_play|gb|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|gb|top_free|top100": [
+   3,
+   100
+  ],
+  "google_play|gb|top_grossing|top50": [
+   9,
+   50
+  ],
+  "google_play|gb|top_grossing|top100": [
+   18,
+   100
+  ],
+  "google_play|au|top_free|top50": [
+   3,
+   50
+  ],
+  "google_play|au|top_free|top100": [
+   6,
+   100
+  ],
+  "google_play|au|top_grossing|top50": [
+   8,
+   50
+  ],
+  "google_play|au|top_grossing|top100": [
+   10,
+   65
+  ],
+  "google_play|ca|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|ca|top_free|top100": [
+   7,
+   100
+  ],
+  "google_play|ca|top_grossing|top50": [
+   10,
+   50
+  ],
+  "google_play|ca|top_grossing|top100": [
+   10,
+   57
+  ],
+  "google_play|de|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|de|top_free|top100": [
+   6,
+   100
+  ],
+  "google_play|de|top_grossing|top50": [
+   7,
+   50
+  ],
+  "google_play|de|top_grossing|top100": [
+   15,
+   100
+  ],
+  "google_play|in|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|in|top_free|top100": [
+   3,
+   100
+  ],
+  "google_play|in|top_grossing|top50": [
+   6,
+   50
+  ],
+  "google_play|in|top_grossing|top100": [
+   7,
+   68
+  ],
+  "google_play|br|top_free|top50": [
+   2,
+   50
+  ],
+  "google_play|br|top_free|top100": [
+   6,
+   100
+  ],
+  "google_play|br|top_grossing|top50": [
+   10,
+   50
+  ],
+  "google_play|br|top_grossing|top100": [
+   10,
+   89
+  ]
+ },
+ "app_store|5 storefronts|top_free|top50 gym4 slots": [
+  27,
+  250
+ ],
+ "app_store|5 storefronts|top_free|top100 gym4 slots": [
+  43,
+  500
+ ],
+ "app_store|5 storefronts|top_grossing|top50 gym4 slots": [
+  45,
+  250
+ ],
+ "app_store|5 storefronts|top_grossing|top100 gym4 slots": [
+  93,
+  500
+ ],
+ "google_play|5 storefronts|top_free|top50 gym4 slots": [
+  16,
+  250
+ ],
+ "google_play|5 storefronts|top_free|top100 gym4 slots": [
+  33,
+  500
+ ],
+ "google_play|5 storefronts|top_grossing|top50 gym4 slots": [
+  41,
+  250
+ ],
+ "google_play|5 storefronts|top_grossing|top100 gym4 slots": [
+  74,
+  422
+ ],
+ "gp_us_top200": {
+  "top_free": [
+   13,
+   200
+  ],
+  "top_grossing": [
+   39,
+   200
+  ]
+ },
+ "chart_segment_detail_top100": {
+  "app_store|us|top_free": {
+   "strength_tracker": 4,
+   "ai_planner": 2,
+   "programs_coaching": 2,
+   "niche_discipline": 1,
+   "home_workout_massmarket": 2,
+   "gym_chain": 10,
+   "wearable_equipment_b2b": 13,
+   "nutrition": 12,
+   "other_fitness": 13,
+   "other_health_or_non_fitness": 41
+  },
+  "app_store|us|top_grossing": {
+   "strength_tracker": 4,
+   "ai_planner": 2,
+   "programs_coaching": 14,
+   "niche_discipline": 0,
+   "home_workout_massmarket": 4,
+   "gym_chain": 0,
+   "wearable_equipment_b2b": 7,
+   "nutrition": 17,
+   "other_fitness": 7,
+   "other_health_or_non_fitness": 45
+  },
+  "google_play|us|top_free": {
+   "strength_tracker": 4,
+   "ai_planner": 3,
+   "programs_coaching": 0,
+   "niche_discipline": 1,
+   "home_workout_massmarket": 8,
+   "gym_chain": 3,
+   "wearable_equipment_b2b": 9,
+   "nutrition": 14,
+   "other_fitness": 10,
+   "other_health_or_non_fitness": 48
+  },
+  "google_play|us|top_grossing": {
+   "strength_tracker": 8,
+   "ai_planner": 4,
+   "programs_coaching": 7,
+   "niche_discipline": 2,
+   "home_workout_massmarket": 6,
+   "gym_chain": 0,
+   "wearable_equipment_b2b": 6,
+   "nutrition": 20,
+   "other_fitness": 13,
+   "other_health_or_non_fitness": 34
+  }
+ },
+ "ios_gym_apps_largest_storefront_not_us": [
+  "Gymondo (DE 72,092 vs US 901)",
+  "Freeletics (DE 53,163 vs US 22,302)",
+  "Fiit (GB 40,700 vs US 0)",
+  "The Body Coach (GB 39,800 vs US 373)",
+  "evvr. Program (AU 29,083 vs US 72)",
+  "SHREDDY (GB 12,521 vs US 1,308)",
+  "Alpha Progression (DE 12,372 vs US 2,367)",
+  "Move With Us (AU 10,921 vs US 7,319)",
+  "KIC Wellness (AU 10,913 vs US 667)",
+  "Transform by Fitaz (AU 8,811 vs US 441)",
+  "performAll (DE 6,220 vs US 10)",
+  "GAINSFIRE Workout Tracker (DE 5,952 vs US 11)",
+  "GymBook (DE 5,258 vs US 2,461)",
+  "Courtney Black Fitness (GB 4,597 vs US 35)",
+  "Morsia (GB 3,799 vs US 718)"
+ ],
+ "ios_gym_apps_largest_storefront_counts": {
+  "us": 131,
+  "de": 10,
+  "gb": 7,
+  "au": 4
+ },
+ "pairs_classified_on_both_stores": 121,
+ "pairs_segment_disagree": 21,
+ "pairs_tier_disagree": 69,
+ "pairs_tier_crosstab_ios_gp": {
+  "ios1_gp1": 27,
+  "ios1_gp2": 7,
+  "ios1_gp3": 3,
+  "ios2_gp1": 26,
+  "ios2_gp2": 25,
+  "ios2_gp3": 6,
+  "ios3_gp1": 4,
+  "ios3_gp2": 23
+ },
+ "segment_conflict_pairs": {
+  "ai_planner / programs_coaching": 4,
+  "strength_tracker / programs_coaching": 4,
+  "massmarket_home_workout / programs_coaching": 2,
+  "programs_coaching / massmarket_home_workout": 2,
+  "ai_planner / coaching_platform_b2b": 1,
+  "massmarket_home_workout / ai_planner": 1,
+  "ai_planner / massmarket_home_workout": 1,
+  "niche_discipline / ai_planner": 1,
+  "nutrition_adjacent / programs_coaching": 1,
+  "programs_coaching / gym_chain_member": 1,
+  "other_fitness / strength_tracker": 1,
+  "programs_coaching / nutrition_adjacent": 1,
+  "strength_tracker / ai_planner": 1
+ }
+}

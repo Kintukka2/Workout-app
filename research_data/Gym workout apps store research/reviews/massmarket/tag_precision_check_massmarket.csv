@@ -1,0 +1,61 @@
+n,app_key,store,date,rating,matched_keyword,is_billing_complaint,note,rid
+1,fitcoach,app_store,2023-07-06,1,renewal,yes,,11ea4cd7b3c3c672
+2,fitcoach,google_play,2023-10-18,1,trial,yes,,9b48ae5e0b031f37
+3,fitcoach,app_store,2023-11-01,1,charged,yes,,4f31555312a30ed9
+4,fitcoach,app_store,2023-06-30,1,Scam,yes,,bdd18d8982e01962
+5,fitcoach,google_play,2023-05-02,1,trial,yes,,a39ac42668614c3b
+6,fitcoach,google_play,2024-04-03,1,cancel,yes,,11985339d8547814
+7,gymverse,app_store,2026-01-10,1,cancel,yes,,e0ca1c9dfc5c92cd
+8,justfit,google_play,2026-12-05,1,cancel,yes,,006eda298e69c495
+9,fitcoach,google_play,2023-05-08,1,refund,yes,,9506202fa07ee8df
+10,fitcoach,app_store,2024-03-05,1,cancel,yes,,6006a86e530dc645
+11,madmuscles,google_play,2026-05-26,1,charge,yes,,645987edfd298cfe
+12,lazyfit,google_play,2026-07-18,1,TRIAL,yes,,0507f9d5be171789
+13,justfit,google_play,2026-12-08,1,cancel,yes,,6b16b41d0587d14d
+14,workout_for_women,app_store,2026-09-24,1,Scam,yes,,90031f02c04f8608
+15,fitcoach,app_store,2023-05-29,1,scam,no,"""scam"" used for a product that does not work",adad5288ae0e725e
+16,muscle_booster,google_play,2026-10-08,1,charge,yes,,c53642803bfc25ff
+17,justfit,google_play,2026-03-22,1,refund,yes,,d09315bf853013d4
+18,workout_for_women,app_store,2026-06-24,1,Scam,yes,,4db81c707ffffdbe
+19,fitcoach,google_play,2023-07-14,1,SCAM,yes,,69e1527c34ab077a
+20,madmuscles,google_play,2026-07-11,1,canceled,yes,,7f573860d744f7f6
+21,madmuscles,google_play,2026-05-29,1,charges,yes,,7d40382ad387607d
+22,betterme,google_play,2026-08-26,2,cancelled,no,cancelled because of crashes,90307d5fdedf61a1
+23,fitcoach,google_play,2024-06-24,1,refund,yes,,6e1cce80971a2e37
+24,fitcoach,app_store,2022-11-14,1,charge,yes,,1006d60bea0b8dfe
+25,fitcoach,app_store,2023-07-15,1,Rip off,yes,,57cd6b06b242bd54
+26,madmuscles,google_play,2026-06-07,1,SCAM,yes,,703ad88f11b32801
+27,madmuscles,google_play,2026-10-09,1,fraud,yes,,b0adecd5e96788b2
+28,lazyfit,google_play,2026-08-12,1,cancel,yes,,2c4cc20d88bee89e
+29,madmuscles,google_play,2026-06-05,1,refund,yes,,cea79de65f6d5b15
+30,justfit,google_play,2026-07-19,1,charged,yes,,95d4bc5a6280d5a0
+31,lazyfit,google_play,2026-10-03,1,charged,yes,,a1aa149257cfd7bb
+32,betterme,app_store,2026-11-10,1,charges,yes,,acc05783576cfe8c
+33,fitcoach,google_play,2023-06-18,1,auto renewal,yes,,1e299791ba5e17f1
+34,betterme,google_play,2026-10-19,1,scam,yes,,01e41ad07761f87b
+35,betterme,google_play,2026-10-08,1,charging,yes,,448601066d46b2c9
+36,betterme,google_play,2026-08-04,1,cancel,yes,,4f5d3918465b2379
+37,gymverse,app_store,2026-01-10,1,renews,no,mentions the renewal date only,040c51a0a7e774e6
+38,muscle_booster,app_store,2026-09-11,1,Renewal,yes,,f8708de1de6b883b
+39,fitcoach,google_play,2024-09-23,1,scam,yes,,11906e6216e2cbd7
+40,betterme,google_play,2026-07-23,1,scam,yes,,c2a3ea49e572bfee
+41,fitcoach,app_store,2023-10-23,1,scam,yes,,caab7f42f5bb394a
+42,thirty_day_fitness_bs,app_store,2021-09-09,1,cancel,yes,,27ca6e021aa17e9a
+43,fitcoach,app_store,2023-05-06,1,Cancel,yes,,7c9c5f530483419d
+44,fitcoach,google_play,2024-05-06,1,cancelled,yes,,15e3e29347b65ffa
+45,gymverse,app_store,2026-05-14,1,cancelled,no,cancelled after a price rise (pricing complaint),27d9fb415946d651
+46,fitcoach,google_play,2023-05-23,1,cancel,yes,,7e3e9bfccfaa0b5f
+47,muscle_booster,app_store,2026-07-22,1,scammed,yes,,9646c60f265734c5
+48,madmuscles,google_play,2026-06-01,1,charged,yes,,23162fced0c4b677
+49,muscle_booster,google_play,2026-07-20,1,charged,yes,,776adb20c3dfb326
+50,fitcoach,google_play,2023-04-12,1,Cancelled,no,cancelled because of content,73773871752e23f9
+51,betterme,app_store,2026-10-09,1,SCAM,yes,,ed9bd1ac19dfc88f
+52,madmuscles,google_play,2026-06-10,1,canceled,yes,,9108e24195b8d4e0
+53,workout_for_women,app_store,2026-04-01,2,scam,no,"""scam"" used for paywall frustration",baa08b5cacead894
+54,fitcoach,app_store,2023-08-25,1,fraud,yes,,6b79592673648a39
+55,madmuscles,google_play,2026-06-07,1,cancelled,yes,,cebf45482269e4e3
+56,muscle_booster,google_play,2026-05-11,1,scam,no,"""scam"" used for content level",8eb8cd4bc7585d0f
+57,fitcoach,app_store,2022-12-23,1,cancel,yes,,653cee4da402ec64
+58,fitcoach,google_play,2023-09-11,1,overcharging,yes,,0e16886bae270e65
+59,workout_for_women,app_store,2026-02-28,1,canceled,yes,,238a1fa5e1e0b08c
+60,madmuscles,google_play,2026-07-25,2,scam,yes,,84e64643610c9dc3

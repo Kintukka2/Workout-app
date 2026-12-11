@@ -1,0 +1,4033 @@
+{
+ "regional_baseline": {
+  "n_apps": 362,
+  "definition": "median of (storefront rating count / US rating count) over universe apps with >= 5,000 US ratings and a count in all five storefronts",
+  "median_ratio": {
+   "gb": 0.1325,
+   "au": 0.0653,
+   "ca": 0.1115,
+   "de": 0.0502
+  }
+ },
+ "niche_leaders_curated": {
+  "powerlifting": {
+   "rows": 6,
+   "sum_ios_us_ratings": 6394,
+   "sum_play_installs": 170425
+  },
+  "program_specific": {
+   "rows": 13,
+   "sum_ios_us_ratings": 116126,
+   "sum_play_installs": 3705366
+  },
+  "olympic_weightlifting": {
+   "rows": 8,
+   "sum_ios_us_ratings": 215,
+   "sum_play_installs": 182
+  },
+  "crossfit_wod": {
+   "rows": 11,
+   "sum_ios_us_ratings": 183307,
+   "sum_play_installs": 6304391
+  },
+  "hyrox_hybrid": {
+   "rows": 9,
+   "sum_ios_us_ratings": 5709,
+   "sum_play_installs": 238926
+  },
+  "calisthenics": {
+   "rows": 10,
+   "sum_ios_us_ratings": 32133,
+   "sum_play_installs": 20655890
+  },
+  "kettlebell": {
+   "rows": 5,
+   "sum_ios_us_ratings": 3308,
+   "sum_play_installs": 1110346
+  },
+  "bodybuilding": {
+   "rows": 9,
+   "sum_ios_us_ratings": 65708,
+   "sum_play_installs": 27997327
+  },
+  "interval_timer": {
+   "rows": 10,
+   "sum_ios_us_ratings": 297764,
+   "sum_play_installs": 32078882
+  },
+  "rep_counter": {
+   "rows": 7,
+   "sum_ios_us_ratings": 33149,
+   "sum_play_installs": 5371604
+  },
+  "calculator_1rm_plate": {
+   "rows": 7,
+   "sum_ios_us_ratings": 2318,
+   "sum_play_installs": 682553
+  },
+  "women_strength": {
+   "rows": 17,
+   "sum_ios_us_ratings": 704503,
+   "sum_play_installs": 112567108
+  },
+  "beginner": {
+   "rows": 6,
+   "sum_ios_us_ratings": 1143778,
+   "sum_play_installs": 49783408
+  }
+ },
+ "niche_subsegments": [
+  {
+   "store": "App Store (US)",
+   "subsegment": "calculator",
+   "apps": 99,
+   "sum_us_ratings_or_installs": 3291,
+   "apps_with_1000_plus": 1,
+   "apps_with_zero": 45,
+   "top1_share_pct": 32.1,
+   "released_2026_pct": 54.5,
+   "not_updated_365d_pct": 27.3,
+   "paid_upfront": 13,
+   "top3": "1-RM (1,056); Bar Is Loaded - Gym Calculator (647); Barbell Plate Calculator (291)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "calisthenics",
+   "apps": 276,
+   "sum_us_ratings_or_installs": 101958,
+   "apps_with_1000_plus": 22,
+   "apps_with_zero": 104,
+   "top1_share_pct": 18.0,
+   "released_2026_pct": 50.4,
+   "not_updated_365d_pct": 18.8,
+   "paid_upfront": 7,
+   "top3": "Pushscroll: Exercise To Scroll (18,397); Thenx: Calisthenics Training (12,455); 100 Push Ups: Just 6 Weeks (9,478)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "crossfit_hyrox",
+   "apps": 250,
+   "sum_us_ratings_or_installs": 116175,
+   "apps_with_1000_plus": 8,
+   "apps_with_zero": 116,
+   "top1_share_pct": 78.5,
+   "released_2026_pct": 20.8,
+   "not_updated_365d_pct": 16.4,
+   "paid_upfront": 2,
+   "top3": "SugarWOD (91,191); ROXFIT: Hybrid Race Training (4,959); SmartWOD Workout Generator (4,840)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "kettlebell",
+   "apps": 70,
+   "sum_us_ratings_or_installs": 4973,
+   "apps_with_1000_plus": 1,
+   "apps_with_zero": 30,
+   "top1_share_pct": 35.2,
+   "released_2026_pct": 55.7,
+   "not_updated_365d_pct": 11.4,
+   "paid_upfront": 5,
+   "top3": "Kettlebell Home Workout (1,749); Stark Kettlebell (548); My Kettlebell Workout (539)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "olympic_weightlifting",
+   "apps": 5,
+   "sum_us_ratings_or_installs": 59,
+   "apps_with_1000_plus": 0,
+   "apps_with_zero": 3,
+   "top1_share_pct": 83.1,
+   "released_2026_pct": 60.0,
+   "not_updated_365d_pct": 0.0,
+   "paid_upfront": 1,
+   "top3": "LiftBuddy: Weightlifting Coach (49); Atlas: Olympic Weightlifting (10); Havyu: AI Weightlifting Coach (0)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "powerlifting",
+   "apps": 65,
+   "sum_us_ratings_or_installs": 30509,
+   "apps_with_1000_plus": 5,
+   "apps_with_zero": 26,
+   "top1_share_pct": 38.4,
+   "released_2026_pct": 49.2,
+   "not_updated_365d_pct": 24.6,
+   "paid_upfront": 3,
+   "top3": "531 Strength (11,703); JuggernautAI (5,653); nSuns 5/3/1 (4,905)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "rep_counter",
+   "apps": 114,
+   "sum_us_ratings_or_installs": 9289,
+   "apps_with_1000_plus": 3,
+   "apps_with_zero": 50,
+   "top1_share_pct": 39.0,
+   "released_2026_pct": 64.9,
+   "not_updated_365d_pct": 7.9,
+   "paid_upfront": 4,
+   "top3": "Push Up Counter & Tracker (3,624); PushFit (2,420); PushFit Pro (1,470)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "App Store (US)",
+   "subsegment": "timer",
+   "apps": 376,
+   "sum_us_ratings_or_installs": 521124,
+   "apps_with_1000_plus": 30,
+   "apps_with_zero": 110,
+   "top1_share_pct": 16.8,
+   "released_2026_pct": 33.8,
+   "not_updated_365d_pct": 29.5,
+   "paid_upfront": 31,
+   "top3": "Interval Timer □ HIIT Timer (87,632); Tabata Timer and HIIT Timer (73,746); Timer Plus - Workouts Timer (61,904)",
+   "metric": "US rating count"
+  },
+  {
+   "store": "Google Play",
+   "subsegment": "calisthenics",
+   "apps": 37,
+   "sum_us_ratings_or_installs": 20382406,
+   "apps_with_1000_plus": 4,
+   "apps_with_zero": 10,
+   "top1_share_pct": 40.1,
+   "released_2026_pct": 35.1,
+   "not_updated_365d_pct": "",
+   "paid_upfront": 0,
+   "top3": "Thenics: Calisthenics Coach (8,182,706); Thenx: Calisthenics Training (3,594,378); Calisteniapp: Workout Programs (3,302,941)",
+   "metric": "max installs (apps_with_1000_plus = apps with 1M+ installs; apps_with_zero = apps under 10k installs)"
+  },
+  {
+   "store": "Google Play",
+   "subsegment": "crossfit_wod",
+   "apps": 7,
+   "sum_us_ratings_or_installs": 4086636,
+   "apps_with_1000_plus": 1,
+   "apps_with_zero": 0,
+   "top1_share_pct": 61.2,
+   "released_2026_pct": 0.0,
+   "not_updated_365d_pct": "",
+   "paid_upfront": 0,
+   "top3": "SmartWOD Timer - WOD timer (2,499,436); CrossFit (552,402); SmartWOD Workout Generator (527,112)",
+   "metric": "max installs (apps_with_1000_plus = apps with 1M+ installs; apps_with_zero = apps under 10k installs)"
+  },
+  {
+   "store": "Google Play",
+   "subsegment": "kettlebell",
+   "apps": 28,
+   "sum_us_ratings_or_installs": 1394179,
+   "apps_with_1000_plus": 0,
+   "apps_with_zero": 20,
+   "top1_share_pct": 56.6,
+   "released_2026_pct": 53.6,
+   "not_updated_365d_pct": "",
+   "paid_upfront": 2,
+   "top3": "Kettlebell (789,260); Kettlebell Home Workout (208,920); Kettlebell workouts for home (177,457)",
+   "metric": "max installs (apps_with_1000_plus = apps with 1M+ installs; apps_with_zero = apps under 10k installs)"
+  },
+  {
+   "store": "Google Play",
+   "subsegment": "powerlifting_calculators",
+   "apps": 68,
+   "sum_us_ratings_or_installs": 1260443,
+   "apps_with_1000_plus": 0,
+   "apps_with_zero": 54,
+   "top1_share_pct": 40.3,
+   "released_2026_pct": 60.3,
+   "not_updated_365d_pct": "",
+   "paid_upfront": 4,
+   "top3": "1 Rep Max Calculator and Log (507,501); Wendler 5/3/1 log (250,066); Wendler Log 531 (138,587)",
+   "metric": "max installs (apps_with_1000_plus = apps with 1M+ installs; apps_with_zero = apps under 10k installs)"
+  },
+  {
+   "store": "Google Play",
+   "subsegment": "rep_counter_single_exercise",
+   "apps": 31,
+   "sum_us_ratings_or_installs": 7850951,
+   "apps_with_1000_plus": 2,
+   "apps_with_zero": 23,
+   "top1_share_pct": 58.9,
+   "released_2026_pct": 74.2,
+   "not_updated_365d_pct": "",
+   "paid_upfront": 0,
+   "top3": "100 Pushups: Push Up Workout (4,626,975); 50 Pull-ups workout BeStronger (2,279,816); Jump Rope Training | Crossrope (453,837)",
+   "metric": "max installs (apps_with_1000_plus = apps with 1M+ installs; apps_with_zero = apps under 10k installs)"
+  },
+  {
+   "store": "Google Play",
+   "subsegment": "timer",
+   "apps": 48,
+   "sum_us_ratings_or_installs": 55253831,
+   "apps_with_1000_plus": 12,
+   "apps_with_zero": 23,
+   "top1_share_pct": 22.0,
+   "released_2026_pct": 33.3,
+   "not_updated_365d_pct": "",
+   "paid_upfront": 1,
+   "top3": "Interval Timer (12,133,278); Tabata Timer: Interval Timer (8,177,914); Giant Stopwatch (7,586,038)",
+   "metric": "max installs (apps_with_1000_plus = apps with 1M+ installs; apps_with_zero = apps under 10k installs)"
+  }
+ ],
+ "program_mentions": {
+  "general_apps_1000_plus_us_ratings": 152,
+  "apps_naming_any_programme": 11,
+  "by_programme": {
+   "Starting Strength": 3,
+   "StrongLifts / 5x5": 5,
+   "5/3/1": 2,
+   "nSuns": 1,
+   "GZCL": 1,
+   "PPL": 6,
+   "PHUL / PHAT": 3,
+   "Candito / Texas / Madcow / Smolov / Sheiko / Greyskull": 2
+  },
+  "named_by": [
+   [
+    "Strong Workout Tracker Gym Log",
+    108575,
+    "Starting Strength; StrongLifts / 5x5"
+   ],
+   [
+    "Fitness AI Gym Workout Planner",
+    56041,
+    "StrongLifts / 5x5"
+   ],
+   [
+    "RepCount - Gym Workout Tracker",
+    13690,
+    "StrongLifts / 5x5"
+   ],
+   [
+    "Boostcamp: Workout Tracker",
+    11372,
+    "5/3/1; nSuns; GZCL; PPL; PHUL / PHAT; Candito / Texas / Madcow / Smolov / Sheiko / Greyskull"
+   ],
+   [
+    "Lyfta: Gym & Workout Tracker",
+    7749,
+    "PPL"
+   ],
+   [
+    "Gymdex: Workout & Gym Planner",
+    2718,
+    "PPL"
+   ],
+   [
+    "Starting Strength (Legacy)",
+    2561,
+    "5/3/1; Starting Strength"
+   ],
+   [
+    "Gym Day: Workout Routine & Log",
+    1401,
+    "Starting Strength; StrongLifts / 5x5; PPL; PHUL / PHAT; Candito / Texas / Madcow / Smolov / Sheiko / Greyskull"
+   ],
+   [
+    "Bolt – Workout & Strength Log",
+    1373,
+    "StrongLifts / 5x5"
+   ],
+   [
+    "Liftly: Gym Tracker & Programs",
+    1217,
+    "PPL; PHUL / PHAT"
+   ],
+   [
+    "THRST",
+    1153,
+    "PPL"
+   ]
+  ]
+ },
+ "regional_ios": {
+  "gb": {
+   "top15_consumer": [
+    [
+     "BetterMe Well-Being Coach",
+     88380,
+     715525,
+     0.9
+    ],
+    [
+     "Workout for Women: Home & Gym",
+     83138,
+     532750,
+     1.2
+    ],
+    [
+     "Nike Training Club",
+     55667,
+     283760,
+     1.5
+    ],
+    [
+     "Seven: 7 Minute Workout",
+     53670,
+     138204,
+     2.9
+    ],
+    [
+     "7 Minute Workout: Exercise App",
+     48306,
+     123932,
+     2.9
+    ],
+    [
+     "Interval Timer □ HIIT Timer",
+     44293,
+     87632,
+     3.8
+    ],
+    [
+     "Fiit: Workouts & Fitness Plans",
+     40700,
+     null,
+     ""
+    ],
+    [
+     "The Body Coach Workout Planner",
+     39800,
+     373,
+     805.3
+    ],
+    [
+     "Hevy - Workout Tracker Gym Log",
+     33373,
+     108325,
+     2.3
+    ],
+    [
+     "FitOn Workouts & Fitness Plans",
+     30095,
+     282650,
+     0.8
+    ],
+    [
+     "JustFit: Lazy Workout & Fit",
+     24797,
+     215964,
+     0.9
+    ],
+    [
+     "Strong Workout Tracker Gym Log",
+     23932,
+     108575,
+     1.7
+    ],
+    [
+     "LazyFit: Workout For Beginners",
+     21275,
+     82817,
+     1.9
+    ],
+    [
+     "Gymverse: Gym Workout Planner",
+     21145,
+     165800,
+     1.0
+    ],
+    [
+     "Timer Plus - Workouts Timer",
+     19193,
+     61904,
+     2.3
+    ]
+   ],
+   "top8_operator": [
+    [
+     "PureGym",
+     233267,
+     null
+    ],
+    [
+     "The Gym Group",
+     127049,
+     847
+    ],
+    [
+     "David Lloyd Clubs",
+     83521,
+     699
+    ],
+    [
+     "Virgin Active UK",
+     71408,
+     684
+    ],
+    [
+     "Everyone Active",
+     70248,
+     280
+    ],
+    [
+     "ClassPass: Fitness & Wellness",
+     24724,
+     200489
+    ],
+    [
+     "Mindbody: Fitness & Wellness",
+     17812,
+     276083
+    ],
+    [
+     "TrueCoach",
+     16550,
+     36218
+    ]
+   ],
+   "n_consumer_apps_with_more_local_than_us_ratings_min300": 30,
+   "local_majority_top12": [
+    [
+     "Fiit: Workouts & Fitness Plans",
+     40700,
+     null
+    ],
+    [
+     "The Body Coach Workout Planner",
+     39800,
+     373
+    ],
+    [
+     "SHREDDY",
+     12521,
+     1308
+    ],
+    [
+     "Workout & Women Fitness－Be Fit",
+     8296,
+     7920
+    ],
+    [
+     "Courtney Black Fitness",
+     4597,
+     35
+    ],
+    [
+     "Morsia",
+     3799,
+     718
+    ],
+    [
+     "Beyond App",
+     2828,
+     984
+    ],
+    [
+     "THRST",
+     1578,
+     1153
+    ],
+    [
+     "Diet & Training by Ann",
+     1420,
+     394
+    ],
+    [
+     "Adrian James: 6 Pack Abs",
+     1323,
+     348
+    ],
+    [
+     "MARCHON TRAINING",
+     1317,
+     381
+    ],
+    [
+     "PUSH Workout & Gym Tracker",
+     1251,
+     697
+    ]
+   ],
+   "largest_operator_vs_largest_consumer": [
+    "PureGym",
+    233267,
+    "BetterMe Well-Being Coach",
+    88380
+   ]
+  },
+  "au": {
+   "top15_consumer": [
+    [
+     "BetterMe Well-Being Coach",
+     51226,
+     715525,
+     1.1
+    ],
+    [
+     "Workout for Women: Home & Gym",
+     46297,
+     532750,
+     1.3
+    ],
+    [
+     "Nike Training Club",
+     32448,
+     283760,
+     1.8
+    ],
+    [
+     "evvr. Program",
+     29083,
+     72,
+     6185.8
+    ],
+    [
+     "Interval Timer □ HIIT Timer",
+     23841,
+     87632,
+     4.2
+    ],
+    [
+     "Seven: 7 Minute Workout",
+     21282,
+     138204,
+     2.4
+    ],
+    [
+     "Hevy - Workout Tracker Gym Log",
+     20535,
+     108325,
+     2.9
+    ],
+    [
+     "FitOn Workouts & Fitness Plans",
+     14287,
+     282650,
+     0.8
+    ],
+    [
+     "Strong Workout Tracker Gym Log",
+     13420,
+     108575,
+     1.9
+    ],
+    [
+     "7 Minute Workout: Exercise App",
+     12712,
+     123932,
+     1.6
+    ],
+    [
+     "LADDER Strength Training Plans",
+     12121,
+     233436,
+     0.8
+    ],
+    [
+     "Centr: Strength & Fitness App",
+     12022,
+     21475,
+     8.6
+    ],
+    [
+     "Move With Us",
+     10921,
+     7319,
+     22.9
+    ],
+    [
+     "KIC Wellness",
+     10913,
+     667,
+     250.6
+    ],
+    [
+     "Gymverse: Gym Workout Planner",
+     10874,
+     165800,
+     1.0
+    ]
+   ],
+   "top8_operator": [
+    [
+     "Mindbody: Fitness & Wellness",
+     47563,
+     276083
+    ],
+    [
+     "Momence",
+     25674,
+     49166
+    ],
+    [
+     "Fernwood Fitness",
+     14972,
+     34
+    ],
+    [
+     "ClassPass: Fitness & Wellness",
+     14148,
+     200489
+    ],
+    [
+     "Fitness App (ABC Trainerize)",
+     11197,
+     70238
+    ],
+    [
+     "Planet Fitness Australia",
+     10782,
+     null
+    ],
+    [
+     "Club Lime - 24/7 Gym Access",
+     7993,
+     38
+    ],
+    [
+     "TrueCoach",
+     4015,
+     36218
+    ]
+   ],
+   "n_consumer_apps_with_more_local_than_us_ratings_min300": 9,
+   "local_majority_top12": [
+    [
+     "evvr. Program",
+     29083,
+     72
+    ],
+    [
+     "Move With Us",
+     10921,
+     7319
+    ],
+    [
+     "KIC Wellness",
+     10913,
+     667
+    ],
+    [
+     "Transform by Fitaz",
+     8811,
+     441
+    ],
+    [
+     "HIIT & Tabata: Interval Timer",
+     2139,
+     1067
+    ],
+    [
+     "EMF",
+     960,
+     1
+    ],
+    [
+     "The Body Coach Workout Planner",
+     645,
+     373
+    ],
+    [
+     "Michelle Bridges 12WBT",
+     538,
+     4
+    ],
+    [
+     "WithU: Personalised fitness",
+     400,
+     92
+    ]
+   ],
+   "largest_operator_vs_largest_consumer": [
+    "Mindbody: Fitness & Wellness",
+    47563,
+    "BetterMe Well-Being Coach",
+    51226
+   ]
+  },
+  "ca": {
+   "top15_consumer": [
+    [
+     "BetterMe Well-Being Coach",
+     84311,
+     715525,
+     1.1
+    ],
+    [
+     "Nike Training Club",
+     72670,
+     283760,
+     2.3
+    ],
+    [
+     "Workout for Women: Home & Gym",
+     59484,
+     532750,
+     1.0
+    ],
+    [
+     "BODi Fitness: Home Workouts",
+     49941,
+     299445,
+     1.5
+    ],
+    [
+     "FitOn Workouts & Fitness Plans",
+     43623,
+     282650,
+     1.4
+    ],
+    [
+     "LADDER Strength Training Plans",
+     27944,
+     233436,
+     1.1
+    ],
+    [
+     "Fitbod: Workout & Gym Planner",
+     25392,
+     292250,
+     0.8
+    ],
+    [
+     "JustFit: Lazy Workout & Fit",
+     24531,
+     215964,
+     1.0
+    ],
+    [
+     "Seven: 7 Minute Workout",
+     23866,
+     138204,
+     1.5
+    ],
+    [
+     "Hevy - Workout Tracker Gym Log",
+     23649,
+     108325,
+     2.0
+    ],
+    [
+     "7 Minute Workout: Exercise App",
+     22844,
+     123932,
+     1.7
+    ],
+    [
+     "LazyFit: Workout For Beginners",
+     16604,
+     82817,
+     1.8
+    ],
+    [
+     "Strong Workout Tracker Gym Log",
+     13032,
+     108575,
+     1.1
+    ],
+    [
+     "Liftoff - Ranked Gym Workouts",
+     12923,
+     107075,
+     1.1
+    ],
+    [
+     "HIIT | Down Dog",
+     11711,
+     48365,
+     2.2
+    ]
+   ],
+   "top8_operator": [
+    [
+     "Mindbody: Fitness & Wellness",
+     46702,
+     276083
+    ],
+    [
+     "Orangetheory Fitness",
+     38497,
+     502010
+    ],
+    [
+     "Planet Fitness",
+     32403,
+     816719
+    ],
+    [
+     "ClassPass: Fitness & Wellness",
+     17178,
+     200489
+    ],
+    [
+     "Fitness App (ABC Trainerize)",
+     12656,
+     70238
+    ],
+    [
+     "YGTA Shine On Health & Fitness",
+     9593,
+     145
+    ],
+    [
+     "Momence",
+     7473,
+     49166
+    ],
+    [
+     "TrueCoach",
+     6108,
+     36218
+    ]
+   ],
+   "n_consumer_apps_with_more_local_than_us_ratings_min300": 4,
+   "local_majority_top12": [
+    [
+     "WithU: Personalised fitness",
+     1269,
+     92
+    ],
+    [
+     "Elite Trainr",
+     684,
+     343
+    ],
+    [
+     "LEANSQUAD: At-Home Fitness App",
+     583,
+     300
+    ],
+    [
+     "Gym Art",
+     300,
+     68
+    ]
+   ],
+   "largest_operator_vs_largest_consumer": [
+    "Mindbody: Fitness & Wellness",
+    46702,
+    "BetterMe Well-Being Coach",
+    84311
+   ]
+  },
+  "de": {
+   "top15_consumer": [
+    [
+     "Gymondo: Fitness Workout Plans",
+     72092,
+     901,
+     1593.9
+    ],
+    [
+     "Seven: 7 Minute Workout",
+     66874,
+     138204,
+     9.6
+    ],
+    [
+     "Freeletics: Workouts & Fitness",
+     53163,
+     22302,
+     47.5
+    ],
+    [
+     "BetterMe Well-Being Coach",
+     44552,
+     715525,
+     1.2
+    ],
+    [
+     "Nike Training Club",
+     40644,
+     283760,
+     2.9
+    ],
+    [
+     "Interval Timer □ HIIT Timer",
+     28528,
+     87632,
+     6.5
+    ],
+    [
+     "Timer Plus - Workouts Timer",
+     19829,
+     61904,
+     6.4
+    ],
+    [
+     "Fitness App: Gym Workout Plan",
+     18610,
+     37642,
+     9.8
+    ],
+    [
+     "Home Workout - No Equipments",
+     17927,
+     131985,
+     2.7
+    ],
+    [
+     "Hevy - Workout Tracker Gym Log",
+     14438,
+     108325,
+     2.7
+    ],
+    [
+     "LazyFit: Workout For Beginners",
+     12955,
+     82817,
+     3.1
+    ],
+    [
+     "Alpha Progression Gym Tracker",
+     12372,
+     2367,
+     104.1
+    ],
+    [
+     "Muscle Booster Workout Tracker",
+     10600,
+     140506,
+     1.5
+    ],
+    [
+     "Strong Workout Tracker Gym Log",
+     10139,
+     108575,
+     1.9
+    ],
+    [
+     "HIIT | Down Dog",
+     9697,
+     48365,
+     4.0
+    ]
+   ],
+   "top8_operator": [
+    [
+     "Urban Sports Club",
+     79787,
+     624
+    ],
+    [
+     "Hansefit",
+     47848,
+     32
+    ],
+    [
+     "MySports: Connect with the gym",
+     38864,
+     116
+    ],
+    [
+     "McFIT App",
+     11084,
+     null
+    ],
+    [
+     "Virtuagym: Fitness & Workouts",
+     10374,
+     8215
+    ],
+    [
+     "Fitness First Germany",
+     7763,
+     40
+    ],
+    [
+     "EGYM Wellpass",
+     7056,
+     18
+    ],
+    [
+     "FITSEVENELEVEN_",
+     3967,
+     26
+    ]
+   ],
+   "n_consumer_apps_with_more_local_than_us_ratings_min300": 36,
+   "local_majority_top12": [
+    [
+     "Gymondo: Fitness Workout Plans",
+     72092,
+     901
+    ],
+    [
+     "Freeletics: Workouts & Fitness",
+     53163,
+     22302
+    ],
+    [
+     "Alpha Progression Gym Tracker",
+     12372,
+     2367
+    ],
+    [
+     "performAll",
+     6220,
+     10
+    ],
+    [
+     "GAINSFIRE Workout Tracker",
+     5952,
+     11
+    ],
+    [
+     "GymBook: Workout Tracker & Log",
+     5258,
+     2461
+    ],
+    [
+     "WeBurn: Home Workout for Women",
+     5198,
+     2365
+    ],
+    [
+     "Push Up Counter - 100 Pushups",
+     4417,
+     859
+    ],
+    [
+     "MCI - Personal Training AI",
+     2977,
+     8
+    ],
+    [
+     "Fitness Point Pro: Home & Gym",
+     2836,
+     1431
+    ],
+    [
+     "Fitness Point: Home & Gym",
+     2282,
+     1164
+    ],
+    [
+     "7 Minute Workout: Desk & Back",
+     2099,
+     316
+    ]
+   ],
+   "largest_operator_vs_largest_consumer": [
+    "Urban Sports Club",
+    79787,
+    "Gymondo: Fitness Workout Plans",
+    72092
+   ]
+  }
+ },
+ "regional_gp_charts": {
+  "in_top_free": {
+   "chart_size": 200,
+   "training_apps": 33,
+   "home_country_training_apps": 6,
+   "by_segment": {
+    "massmarket_home_workout": 21,
+    "strength_tracker": 3,
+    "gym_chain_member": 2,
+    "ai_planner": 3,
+    "niche_discipline": 1,
+    "programs_coaching": 3
+   },
+   "first12": [
+    [
+     12,
+     "RozFit: Daily Home Workout",
+     "India",
+     "massmarket_home_workout"
+    ],
+    [
+     16,
+     "Gym Workout Tracker & Fitness",
+     "Vietnam",
+     "strength_tracker"
+    ],
+    [
+     22,
+     "Home Workout - No Equipment",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     24,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     33,
+     "cult.fit Gym Workout & Fitness",
+     "India",
+     "gym_chain_member"
+    ],
+    [
+     69,
+     "Home Workout: Fitness App",
+     "Vietnam",
+     "massmarket_home_workout"
+    ],
+    [
+     71,
+     "Muscle Monster Workout Planner",
+     "Hong Kong",
+     "ai_planner"
+    ],
+    [
+     72,
+     "Weight Loss for Women: Workout",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     73,
+     "Giant Stopwatch",
+     "United States",
+     "niche_discipline"
+    ],
+    [
+     76,
+     "FITPASS - Fitness & Wellness",
+     "India",
+     "gym_chain_member"
+    ],
+    [
+     86,
+     "Six Pack in 30 Days",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     98,
+     "Lose Weight App for Men",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ]
+   ]
+  },
+  "in_top_grossing": {
+   "chart_size": 68,
+   "training_apps": 10,
+   "home_country_training_apps": 1,
+   "by_segment": {
+    "ai_planner": 5,
+    "strength_tracker": 2,
+    "massmarket_home_workout": 3
+   },
+   "first12": [
+    [
+     3,
+     "Muscle Monster Workout Planner",
+     "Hong Kong",
+     "ai_planner"
+    ],
+    [
+     12,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     16,
+     "Fitify: Fitness, Home Workout",
+     "Czechia",
+     "massmarket_home_workout"
+    ],
+    [
+     17,
+     "Arise: Workout & Fitness RPG",
+     "Spain",
+     "ai_planner"
+    ],
+    [
+     21,
+     "TapFit: Workout & Diet Plan",
+     "Brazil",
+     "massmarket_home_workout"
+    ],
+    [
+     33,
+     "BodBot AI Workout Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     41,
+     "Workout Planner Gym Log・Fit AI",
+     "Türkiye",
+     "ai_planner"
+    ],
+    [
+     46,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     64,
+     "EasyFit - Lazy Workout at Home",
+     "Türkiye",
+     "massmarket_home_workout"
+    ],
+    [
+     68,
+     "Flex Aura - AI Fitness App",
+     "India",
+     "ai_planner"
+    ]
+   ]
+  },
+  "br_top_free": {
+   "chart_size": 200,
+   "training_apps": 64,
+   "home_country_training_apps": 27,
+   "by_segment": {
+    "gym_chain_member": 10,
+    "massmarket_home_workout": 29,
+    "coaching_platform_b2b": 9,
+    "strength_tracker": 8,
+    "niche_discipline": 3,
+    "programs_coaching": 3,
+    "ai_planner": 2
+   },
+   "first12": [
+    [
+     2,
+     "Wellhub (Gympass)",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     4,
+     "TotalPass: fitness e bem-estar",
+     "Brazil",
+     "gym_chain_member"
+    ],
+    [
+     8,
+     "Workout Launcher for Women",
+     "Indonesia",
+     "massmarket_home_workout"
+    ],
+    [
+     10,
+     "DayClass",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     11,
+     "Next Fit",
+     "Brazil",
+     "coaching_platform_b2b"
+    ],
+    [
+     14,
+     "Home Workout: Fitness App",
+     "Vietnam",
+     "massmarket_home_workout"
+    ],
+    [
+     18,
+     "Smart Fit",
+     "Brazil",
+     "gym_chain_member"
+    ],
+    [
+     21,
+     "Yolo Fitness: Lazy Workout",
+     "Vietnam",
+     "massmarket_home_workout"
+    ],
+    [
+     22,
+     "Befit: Gym & Home Workout Plan",
+     "Brazil",
+     "strength_tracker"
+    ],
+    [
+     28,
+     "Gym Workout Tracker & Fitness",
+     "Vietnam",
+     "strength_tracker"
+    ],
+    [
+     29,
+     "SCA Aluno",
+     "Brazil",
+     "coaching_platform_b2b"
+    ],
+    [
+     32,
+     "Panobianco Academia",
+     "Brazil",
+     "gym_chain_member"
+    ]
+   ]
+  },
+  "br_top_grossing": {
+   "chart_size": 89,
+   "training_apps": 21,
+   "home_country_training_apps": 8,
+   "by_segment": {
+    "strength_tracker": 3,
+    "niche_discipline": 3,
+    "coaching_platform_b2b": 3,
+    "massmarket_home_workout": 5,
+    "programs_coaching": 3,
+    "ai_planner": 4
+   },
+   "first12": [
+    [
+     3,
+     "Befit: Gym & Home Workout Plan",
+     "Brazil",
+     "strength_tracker"
+    ],
+    [
+     9,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     12,
+     "Gym WP - Workout Tracker & Log",
+     "Brazil",
+     "strength_tracker"
+    ],
+    [
+     13,
+     "Rise New Hero: RPG Fitness",
+     "Brazil",
+     "niche_discipline"
+    ],
+    [
+     17,
+     "Avaliação Física PRO",
+     "Brazil",
+     "coaching_platform_b2b"
+    ],
+    [
+     18,
+     "Fitify: Fitness, Home Workout",
+     "Czechia",
+     "massmarket_home_workout"
+    ],
+    [
+     22,
+     "BetterMe Well-Being Coach",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     23,
+     "Queima Diária",
+     "Brazil",
+     "programs_coaching"
+    ],
+    [
+     24,
+     "Fitness App: Gym Workout Plan",
+     "Uzbekistan",
+     "programs_coaching"
+    ],
+    [
+     28,
+     "Fitbod: Workout & Gym Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     30,
+     "Home Workout - No Equipment",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     31,
+     "Tecnofit para Personal Trainer",
+     "Brazil",
+     "coaching_platform_b2b"
+    ]
+   ]
+  },
+  "au_top_free": {
+   "chart_size": 200,
+   "training_apps": 47,
+   "home_country_training_apps": 8,
+   "by_segment": {
+    "gym_chain_member": 10,
+    "massmarket_home_workout": 15,
+    "strength_tracker": 7,
+    "niche_discipline": 5,
+    "coaching_platform_b2b": 3,
+    "ai_planner": 4,
+    "programs_coaching": 3
+   },
+   "first12": [
+    [
+     2,
+     "Planet Fitness Australia",
+     "Australia",
+     "gym_chain_member"
+    ],
+    [
+     3,
+     "Chair Workout at Home",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     8,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     11,
+     "ROXFIT",
+     "United Kingdom",
+     "niche_discipline"
+    ],
+    [
+     12,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     28,
+     "GymMaster Member Portal",
+     "New Zealand",
+     "coaching_platform_b2b"
+    ],
+    [
+     31,
+     "HIIT Workout for Men Lite",
+     "China",
+     "massmarket_home_workout"
+    ],
+    [
+     36,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ],
+    [
+     40,
+     "Muscle Builder",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     41,
+     "Hybrid Calisthenics - Fitness",
+     "United States",
+     "niche_discipline"
+    ],
+    [
+     50,
+     "Snap Fitness",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     55,
+     "6 Strong",
+     "Australia",
+     "gym_chain_member"
+    ]
+   ]
+  },
+  "au_top_grossing": {
+   "chart_size": 65,
+   "training_apps": 11,
+   "home_country_training_apps": 3,
+   "by_segment": {
+    "programs_coaching": 3,
+    "ai_planner": 4,
+    "strength_tracker": 3,
+    "massmarket_home_workout": 1
+   },
+   "first12": [
+    [
+     8,
+     "Sweat: Fitness App For Women",
+     "Australia",
+     "programs_coaching"
+    ],
+    [
+     13,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ],
+    [
+     14,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     15,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     21,
+     "Centr: Personal Fitness App",
+     "United States",
+     "programs_coaching"
+    ],
+    [
+     22,
+     "BetterMe Well-Being Coach",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     23,
+     "Fitbod: Workout & Gym Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     48,
+     "Strong Workout Tracker Gym Log",
+     "Singapore",
+     "strength_tracker"
+    ],
+    [
+     49,
+     "Workout Planner Gym Log・Fit AI",
+     "Türkiye",
+     "ai_planner"
+    ],
+    [
+     51,
+     "Move With Us",
+     "Australia",
+     "programs_coaching"
+    ],
+    [
+     53,
+     "Arise: Workout & Fitness RPG",
+     "Spain",
+     "ai_planner"
+    ]
+   ]
+  },
+  "de_top_free": {
+   "chart_size": 200,
+   "training_apps": 35,
+   "home_country_training_apps": 13,
+   "by_segment": {
+    "massmarket_home_workout": 9,
+    "coaching_platform_b2b": 1,
+    "gym_chain_member": 9,
+    "strength_tracker": 5,
+    "ai_planner": 3,
+    "programs_coaching": 5,
+    "niche_discipline": 3
+   },
+   "first12": [
+    [
+     8,
+     "Chair Workout at Home",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     21,
+     "MySports",
+     "Germany",
+     "coaching_platform_b2b"
+    ],
+    [
+     34,
+     "McFIT App",
+     "Germany",
+     "gym_chain_member"
+    ],
+    [
+     38,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     39,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     43,
+     "Basic-Fit",
+     "Netherlands",
+     "gym_chain_member"
+    ],
+    [
+     58,
+     "Home Workout - No Equipment",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     62,
+     "Weight Loss for Women: Workout",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     63,
+     "Alpha Progression Gym Tracker",
+     "Germany",
+     "strength_tracker"
+    ],
+    [
+     65,
+     "Ai Fitness",
+     "Germany",
+     "gym_chain_member"
+    ],
+    [
+     67,
+     "Home Workout App: Fitness",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     68,
+     "FitX App",
+     "Germany",
+     "gym_chain_member"
+    ]
+   ]
+  },
+  "de_top_grossing": {
+   "chart_size": 105,
+   "training_apps": 22,
+   "home_country_training_apps": 9,
+   "by_segment": {
+    "ai_planner": 3,
+    "programs_coaching": 6,
+    "strength_tracker": 7,
+    "massmarket_home_workout": 6
+   },
+   "first12": [
+    [
+     10,
+     "MCI - Personal Training AI",
+     "Germany",
+     "ai_planner"
+    ],
+    [
+     13,
+     "Freeletics: Fitness Workouts",
+     "Germany",
+     "programs_coaching"
+    ],
+    [
+     19,
+     "Gymondo: Fitness & Nutrition",
+     "Germany",
+     "programs_coaching"
+    ],
+    [
+     23,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     24,
+     "Alpha Progression Gym Tracker",
+     "Germany",
+     "strength_tracker"
+    ],
+    [
+     36,
+     "BetterMe Well-Being Coach",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     39,
+     "Weight Loss for Women: Workout",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     40,
+     "Fitify: Fitness, Home Workout",
+     "Czechia",
+     "massmarket_home_workout"
+    ],
+    [
+     44,
+     "MyFitCoach - Workout Planner",
+     "Germany",
+     "programs_coaching"
+    ],
+    [
+     47,
+     "Workout Planner Gym Log・Fit AI",
+     "Türkiye",
+     "ai_planner"
+    ],
+    [
+     53,
+     "Arise: Workout & Fitness RPG",
+     "Spain",
+     "ai_planner"
+    ],
+    [
+     54,
+     "fin fitnesstracker",
+     "Germany",
+     "strength_tracker"
+    ]
+   ]
+  },
+  "gb_top_free": {
+   "chart_size": 200,
+   "training_apps": 37,
+   "home_country_training_apps": 9,
+   "by_segment": {
+    "massmarket_home_workout": 11,
+    "gym_chain_member": 11,
+    "strength_tracker": 5,
+    "programs_coaching": 3,
+    "ai_planner": 4,
+    "niche_discipline": 2,
+    "coaching_platform_b2b": 1
+   },
+   "first12": [
+    [
+     2,
+     "Chair Workout at Home",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     13,
+     "Pure Fitness",
+     "United Kingdom",
+     "gym_chain_member"
+    ],
+    [
+     22,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     28,
+     "The Gym Group",
+     "United Kingdom",
+     "gym_chain_member"
+    ],
+    [
+     31,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     34,
+     "Wellhub (Gympass)",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     40,
+     "Everyone Active",
+     "United Kingdom",
+     "gym_chain_member"
+    ],
+    [
+     42,
+     "David Lloyd Clubs",
+     "United Kingdom",
+     "gym_chain_member"
+    ],
+    [
+     66,
+     "Home Workout: Fitness App",
+     "Vietnam",
+     "massmarket_home_workout"
+    ],
+    [
+     72,
+     "Home Workout - No Equipment",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     85,
+     "Gymproluxe",
+     "United Kingdom",
+     "programs_coaching"
+    ],
+    [
+     93,
+     "Muscle Builder",
+     "Philippines",
+     "massmarket_home_workout"
+    ]
+   ]
+  },
+  "gb_top_grossing": {
+   "chart_size": 120,
+   "training_apps": 22,
+   "home_country_training_apps": 4,
+   "by_segment": {
+    "programs_coaching": 6,
+    "strength_tracker": 7,
+    "ai_planner": 5,
+    "massmarket_home_workout": 4
+   },
+   "first12": [
+    [
+     7,
+     "The Body Coach: Workout Plans",
+     "United Kingdom",
+     "programs_coaching"
+    ],
+    [
+     14,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     24,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ],
+    [
+     28,
+     "Sweat: Fitness App For Women",
+     "Australia",
+     "programs_coaching"
+    ],
+    [
+     33,
+     "Fitbod: Workout & Gym Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     36,
+     "Gymproluxe",
+     "United Kingdom",
+     "programs_coaching"
+    ],
+    [
+     38,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     39,
+     "BetterMe Well-Being Coach",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     42,
+     "Courtney Black Fitness",
+     "United Kingdom",
+     "programs_coaching"
+    ],
+    [
+     45,
+     "CGX: Home of Strength Training",
+     "United Kingdom",
+     "programs_coaching"
+    ],
+    [
+     55,
+     "Strong Workout Tracker Gym Log",
+     "Singapore",
+     "strength_tracker"
+    ],
+    [
+     66,
+     "Liftoff - Ranked Gym Workouts",
+     "Canada",
+     "strength_tracker"
+    ]
+   ]
+  },
+  "ca_top_free": {
+   "chart_size": 200,
+   "training_apps": 44,
+   "home_country_training_apps": 3,
+   "by_segment": {
+    "massmarket_home_workout": 16,
+    "strength_tracker": 7,
+    "gym_chain_member": 5,
+    "niche_discipline": 3,
+    "ai_planner": 5,
+    "programs_coaching": 5,
+    "coaching_platform_b2b": 3
+   },
+   "first12": [
+    [
+     1,
+     "Chair Workout at Home",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     6,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     22,
+     "Planet Fitness",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     23,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     26,
+     "HIIT Workout for Men Lite",
+     "China",
+     "massmarket_home_workout"
+    ],
+    [
+     31,
+     "Muscle Builder",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     32,
+     "Workout Launcher for Women",
+     "Indonesia",
+     "massmarket_home_workout"
+    ],
+    [
+     42,
+     "DayClass",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     43,
+     "Hybrid Calisthenics - Fitness",
+     "United States",
+     "niche_discipline"
+    ],
+    [
+     51,
+     "Home Workout: Fitness App",
+     "Vietnam",
+     "massmarket_home_workout"
+    ],
+    [
+     57,
+     "AF App",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     62,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ]
+   ]
+  },
+  "ca_top_grossing": {
+   "chart_size": 57,
+   "training_apps": 11,
+   "home_country_training_apps": 1,
+   "by_segment": {
+    "ai_planner": 4,
+    "strength_tracker": 4,
+    "massmarket_home_workout": 1,
+    "programs_coaching": 2
+   },
+   "first12": [
+    [
+     11,
+     "Fitbod: Workout & Gym Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     13,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     17,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     21,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ],
+    [
+     25,
+     "BetterMe Well-Being Coach",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     29,
+     "Sweat: Fitness App For Women",
+     "Australia",
+     "programs_coaching"
+    ],
+    [
+     34,
+     "Liftoff - Ranked Gym Workouts",
+     "Canada",
+     "strength_tracker"
+    ],
+    [
+     36,
+     "Workout Planner Gym Log・Fit AI",
+     "Türkiye",
+     "ai_planner"
+    ],
+    [
+     38,
+     "CGX: Home of Strength Training",
+     "United Kingdom",
+     "programs_coaching"
+    ],
+    [
+     44,
+     "Arise: Workout & Fitness RPG",
+     "Spain",
+     "ai_planner"
+    ],
+    [
+     50,
+     "Strong Workout Tracker Gym Log",
+     "Singapore",
+     "strength_tracker"
+    ]
+   ]
+  },
+  "us_top_free": {
+   "chart_size": 200,
+   "training_apps": 38,
+   "home_country_training_apps": 17,
+   "by_segment": {
+    "massmarket_home_workout": 14,
+    "gym_chain_member": 10,
+    "strength_tracker": 5,
+    "ai_planner": 4,
+    "niche_discipline": 2,
+    "coaching_platform_b2b": 1,
+    "programs_coaching": 2
+   },
+   "first12": [
+    [
+     3,
+     "Chair Workout at Home",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     4,
+     "Planet Fitness",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     28,
+     "Liftoff - Ranked Gym Workouts",
+     "Canada",
+     "strength_tracker"
+    ],
+    [
+     29,
+     "Muscle Builder",
+     "Philippines",
+     "massmarket_home_workout"
+    ],
+    [
+     31,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     32,
+     "Crunch Fitness",
+     "United States",
+     "gym_chain_member"
+    ],
+    [
+     34,
+     "DayClass",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     35,
+     "HIIT Workout for Men Lite",
+     "China",
+     "massmarket_home_workout"
+    ],
+    [
+     43,
+     "Fitbod: Workout & Gym Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     46,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     57,
+     "Home Workout - No Equipment",
+     "Hong Kong",
+     "massmarket_home_workout"
+    ],
+    [
+     76,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ]
+   ]
+  },
+  "us_top_grossing": {
+   "chart_size": 200,
+   "training_apps": 50,
+   "home_country_training_apps": 21,
+   "by_segment": {
+    "ai_planner": 7,
+    "strength_tracker": 11,
+    "programs_coaching": 17,
+    "massmarket_home_workout": 11,
+    "niche_discipline": 4
+   },
+   "first12": [
+    [
+     11,
+     "Fitbod: Workout & Gym Planner",
+     "United States",
+     "ai_planner"
+    ],
+    [
+     12,
+     "Gravl: AI Personal Trainer",
+     "Australia",
+     "ai_planner"
+    ],
+    [
+     20,
+     "Hevy - Gym Log Workout Tracker",
+     "Spain",
+     "strength_tracker"
+    ],
+    [
+     22,
+     "BODi Fitness, Workouts, & Gym",
+     "United States",
+     "programs_coaching"
+    ],
+    [
+     23,
+     "BetterMe Well-Being Coach",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     40,
+     "Lyfta: Gym Log Workout Tracker",
+     "Norway",
+     "strength_tracker"
+    ],
+    [
+     43,
+     "Muscle Booster Workout Planner",
+     "Cyprus",
+     "massmarket_home_workout"
+    ],
+    [
+     45,
+     "Liftoff - Ranked Gym Workouts",
+     "Canada",
+     "strength_tracker"
+    ],
+    [
+     50,
+     "Sweat: Fitness App For Women",
+     "Australia",
+     "programs_coaching"
+    ],
+    [
+     51,
+     "Arise: Workout & Fitness RPG",
+     "Spain",
+     "ai_planner"
+    ],
+    [
+     52,
+     "Hybrid Calisthenics - Fitness",
+     "United States",
+     "niche_discipline"
+    ],
+    [
+     54,
+     "JEFIT-Gym Workout Tracker",
+     "United States",
+     "strength_tracker"
+    ]
+   ]
+  }
+ },
+ "de_local_keywords_top6": {
+  "krafttraining": [
+   "Hevy - Gym & Trainingstagebuch",
+   "Fitness App—Gym Workout, Sport",
+   "GymBook: Trainingstagebuch",
+   "Workouts Zuhause - Fitness App",
+   "Alpha Progression Muskelaufbau",
+   "Abnehmen & Fitness für Frauen"
+  ],
+  "trainingsplan": [
+   "Fitness App—Gym Workout, Sport",
+   "Hevy - Gym & Trainingstagebuch",
+   "Alpha Progression Muskelaufbau",
+   "MyFitCoach - Trainingsplan",
+   "GymBook: Trainingstagebuch",
+   "Workouts Zuhause - Fitness App"
+  ],
+  "trainingstagebuch": [
+   "Hevy - Gym & Trainingstagebuch",
+   "GymBook: Trainingstagebuch",
+   "RepCount - Trainingstagebuch",
+   "Strong Workout Tracker Gym Log",
+   "Sport Tracker & Sporttagebuch",
+   "GAINSFIRE Trainingstagebuch"
+  ],
+  "fitnessstudio": [
+   "Fitness App—Gym Workout, Sport",
+   "MySports",
+   "GymBook: Trainingstagebuch",
+   "Technogym - gym & fitness app",
+   "Strong Workout Tracker Gym Log",
+   "Workouts Zuhause - Fitness App"
+  ],
+  "muskelaufbau": [
+   "Workouts Zuhause - Fitness App",
+   "Fitness App—Gym Workout, Sport",
+   "Workout Zuhause für Männer",
+   "Sixpack in 30 Tagen",
+   "Alpha Progression Muskelaufbau",
+   "Freeletics: HIIT Fitness Coach"
+  ]
+ },
+ "australia": {
+  "top_free": {
+   "au": [
+    [
+     1,
+     "ROXFIT: Hybrid Race Training"
+    ],
+    [
+     9,
+     "Hevy - Workout Tracker Gym Log"
+    ],
+    [
+     25,
+     "Lyfta: Gym & Workout Tracker"
+    ],
+    [
+     33,
+     "6 Strong"
+    ],
+    [
+     35,
+     "Liftoff - Ranked Gym Workouts"
+    ],
+    [
+     37,
+     "STNDRD Workout & Fitness Plans"
+    ],
+    [
+     44,
+     "LADDER Strength Training Plans"
+    ],
+    [
+     69,
+     "ALO Wellness Club"
+    ],
+    [
+     73,
+     "Fitbod Workout & Gym Planner"
+    ],
+    [
+     74,
+     "Top Challenger Workout & Train"
+    ],
+    [
+     98,
+     "Nike Training Club"
+    ]
+   ],
+   "us": [
+    [
+     7,
+     "LADDER Strength Training Plans"
+    ],
+    [
+     25,
+     "Hevy - Workout Tracker Gym Log"
+    ],
+    [
+     33,
+     "Liftoff - Ranked Gym Workouts"
+    ],
+    [
+     34,
+     "Fitbod: Workout & Gym Planner"
+    ],
+    [
+     44,
+     "Lyfta: Gym & Workout Tracker"
+    ],
+    [
+     46,
+     "ROXFIT: Hybrid Race Training"
+    ],
+    [
+     72,
+     "Symmetry: Gym Workout Tracker"
+    ],
+    [
+     82,
+     "Top Challenger Workout & Train"
+    ],
+    [
+     96,
+     "ALO Wellness Club"
+    ]
+   ],
+   "au_only": [
+    [
+     33,
+     "6 Strong"
+    ],
+    [
+     37,
+     "STNDRD Workout & Fitness Plans"
+    ],
+    [
+     98,
+     "Nike Training Club"
+    ]
+   ],
+   "us_only": [
+    [
+     72,
+     "Symmetry: Gym Workout Tracker"
+    ]
+   ]
+  },
+  "top_grossing": {
+   "au": [
+    [
+     5,
+     "STNDRD Workout & Fitness Plans"
+    ],
+    [
+     6,
+     "LADDER Strength Training Plans"
+    ],
+    [
+     7,
+     "Sweat: Fitness App For Women"
+    ],
+    [
+     14,
+     "Centr: Personal Fitness App"
+    ],
+    [
+     17,
+     "KIC Wellness"
+    ],
+    [
+     18,
+     "Hevy - Workout Tracker Gym Log"
+    ],
+    [
+     23,
+     "Move With Us"
+    ],
+    [
+     24,
+     "Fitbod Workout & Gym Planner"
+    ],
+    [
+     32,
+     "Strong Workout Tracker Gym Log"
+    ],
+    [
+     36,
+     "Liftoff - Ranked Gym Workouts"
+    ],
+    [
+     46,
+     "Lyfta: Gym & Workout Tracker"
+    ],
+    [
+     55,
+     "ROXFIT: Hybrid Race Training"
+    ],
+    [
+     61,
+     "Gravl: AI Personal Trainer"
+    ],
+    [
+     73,
+     "Transform by Fitaz"
+    ],
+    [
+     77,
+     "Empowered Motherhood Program"
+    ],
+    [
+     86,
+     "Studio Era"
+    ],
+    [
+     89,
+     "LES MILLS+: home workout app"
+    ],
+    [
+     92,
+     "CGX: Home of Strength Training"
+    ],
+    [
+     98,
+     "EvolveYou: Strength For Women"
+    ]
+   ],
+   "us": [
+    [
+     2,
+     "LADDER Strength Training Plans"
+    ],
+    [
+     12,
+     "STNDRD Workout & Fitness Plans"
+    ],
+    [
+     24,
+     "Fitbod: Workout & Gym Planner"
+    ],
+    [
+     28,
+     "Sweat: Fitness App For Women"
+    ],
+    [
+     34,
+     "Hevy - Workout Tracker Gym Log"
+    ],
+    [
+     36,
+     "Liftoff - Ranked Gym Workouts"
+    ],
+    [
+     42,
+     "Alive by Whitney Simmons"
+    ],
+    [
+     51,
+     "BODi Fitness: Home Workouts"
+    ],
+    [
+     52,
+     "Gravl: AI Personal Trainer"
+    ],
+    [
+     54,
+     "Centr: Strength & Fitness App"
+    ],
+    [
+     55,
+     "Strong Workout Tracker Gym Log"
+    ],
+    [
+     61,
+     "The Sculpt Society"
+    ],
+    [
+     66,
+     "The Movement Club App"
+    ],
+    [
+     72,
+     "FORM: Strength, Pilates, Gym"
+    ],
+    [
+     77,
+     "1st Phorm"
+    ],
+    [
+     85,
+     "MWH: Pilates Sculpt Strength"
+    ],
+    [
+     90,
+     "Evlo Fitness"
+    ],
+    [
+     93,
+     "Studio Era"
+    ],
+    [
+     99,
+     "Symmetry: Gym Workout Tracker"
+    ],
+    [
+     100,
+     "CGX: Home of Strength Training"
+    ]
+   ],
+   "au_only": [
+    [
+     17,
+     "KIC Wellness"
+    ],
+    [
+     23,
+     "Move With Us"
+    ],
+    [
+     46,
+     "Lyfta: Gym & Workout Tracker"
+    ],
+    [
+     55,
+     "ROXFIT: Hybrid Race Training"
+    ],
+    [
+     73,
+     "Transform by Fitaz"
+    ],
+    [
+     77,
+     "Empowered Motherhood Program"
+    ],
+    [
+     89,
+     "LES MILLS+: home workout app"
+    ],
+    [
+     98,
+     "EvolveYou: Strength For Women"
+    ]
+   ],
+   "us_only": [
+    [
+     42,
+     "Alive by Whitney Simmons"
+    ],
+    [
+     51,
+     "BODi Fitness: Home Workouts"
+    ],
+    [
+     61,
+     "The Sculpt Society"
+    ],
+    [
+     66,
+     "The Movement Club App"
+    ],
+    [
+     72,
+     "FORM: Strength, Pilates, Gym"
+    ],
+    [
+     77,
+     "1st Phorm"
+    ],
+    [
+     85,
+     "MWH: Pilates Sculpt Strength"
+    ],
+    [
+     90,
+     "Evlo Fitness"
+    ],
+    [
+     99,
+     "Symmetry: Gym Workout Tracker"
+    ]
+   ]
+  },
+  "gym_chain_apps_on_free_chart": {
+   "au": {
+    "n": 15,
+    "first10": [
+     [
+      4,
+      "Planet Fitness Australia"
+     ],
+     [
+      8,
+      "Zoo Fit Members"
+     ],
+     [
+      10,
+      "AF App"
+     ],
+     [
+      12,
+      "Revo Fitness"
+     ],
+     [
+      15,
+      "Fitness Passport"
+     ],
+     [
+      39,
+      "ClassPass: Fitness & Wellness"
+     ],
+     [
+      40,
+      "Plus Fitness Member"
+     ],
+     [
+      42,
+      "Goodlife Health Clubs AU"
+     ],
+     [
+      45,
+      "Snap Fitness"
+     ],
+     [
+      47,
+      "Derrimut Gym"
+     ]
+    ]
+   },
+   "us": {
+    "n": 10,
+    "first10": [
+     [
+      3,
+      "Planet Fitness"
+     ],
+     [
+      14,
+      "Crunch Fitness"
+     ],
+     [
+      21,
+      "New EōS Fitness"
+     ],
+     [
+      24,
+      "ClassPass: Fitness & Wellness"
+     ],
+     [
+      37,
+      "Mindbody: Fitness & Wellness"
+     ],
+     [
+      61,
+      "LA Fitness Mobile"
+     ],
+     [
+      62,
+      "Life Time Digital"
+     ],
+     [
+      74,
+      "AF App"
+     ],
+     [
+      89,
+      "VASA Fitness Mobile"
+     ],
+     [
+      97,
+      "24GO by 24 Hour Fitness"
+     ]
+    ]
+   }
+  },
+  "play_au_top_free": [
+   [
+    8,
+    "Lyfta: Gym Log Workout Tracker",
+    "Norway"
+   ],
+   [
+    11,
+    "ROXFIT",
+    "United Kingdom"
+   ],
+   [
+    12,
+    "Hevy - Gym Log Workout Tracker",
+    "Spain"
+   ],
+   [
+    36,
+    "Gravl: AI Personal Trainer",
+    "Australia"
+   ],
+   [
+    41,
+    "Hybrid Calisthenics - Fitness",
+    "United States"
+   ],
+   [
+    74,
+    "Liftoff - Ranked Gym Workouts",
+    "Canada"
+   ],
+   [
+    78,
+    "Workout Planner Gym Log・Fit AI",
+    "Türkiye"
+   ],
+   [
+    85,
+    "Arise: Workout & Fitness RPG",
+    "Spain"
+   ],
+   [
+    102,
+    "Interval Timer & Tabata Timer",
+    "United States"
+   ],
+   [
+    117,
+    "Fitbod: Workout & Gym Planner",
+    "United States"
+   ],
+   [
+    131,
+    "Nike Training Club",
+    "United States"
+   ],
+   [
+    132,
+    "Symmetry: AI Gym Workout Log",
+    "United States"
+   ],
+   [
+    138,
+    "Boostcamp: Workout Programs",
+    "United States"
+   ],
+   [
+    149,
+    "Gym Workout Tracker & Fitness",
+    "Vietnam"
+   ],
+   [
+    157,
+    "Alpha Progression Gym Tracker",
+    "Germany"
+   ],
+   [
+    168,
+    "GymScape: Fitness RPG Workout",
+    "United States"
+   ],
+   [
+    177,
+    "Military Calisthenics Women",
+    "Hong Kong"
+   ],
+   [
+    181,
+    "Sweat: Fitness App For Women",
+    "Australia"
+   ],
+   [
+    189,
+    "FitNotes - Gym Workout Log",
+    "United Kingdom"
+   ]
+  ],
+  "play_au_top_grossing": [
+   [
+    8,
+    "Sweat: Fitness App For Women",
+    "Australia"
+   ],
+   [
+    13,
+    "Gravl: AI Personal Trainer",
+    "Australia"
+   ],
+   [
+    14,
+    "Hevy - Gym Log Workout Tracker",
+    "Spain"
+   ],
+   [
+    15,
+    "Lyfta: Gym Log Workout Tracker",
+    "Norway"
+   ],
+   [
+    21,
+    "Centr: Personal Fitness App",
+    "United States"
+   ],
+   [
+    23,
+    "Fitbod: Workout & Gym Planner",
+    "United States"
+   ],
+   [
+    48,
+    "Strong Workout Tracker Gym Log",
+    "Singapore"
+   ],
+   [
+    49,
+    "Workout Planner Gym Log・Fit AI",
+    "Türkiye"
+   ],
+   [
+    51,
+    "Move With Us",
+    "Australia"
+   ],
+   [
+    53,
+    "Arise: Workout & Fitness RPG",
+    "Spain"
+   ]
+  ],
+  "australian_built": {
+   "ios_universe_apps_with_pty_seller": 282,
+   "by_segment": {
+    "strength_tracker": 27,
+    "ai_planner": 11,
+    "programs_coaching": 135,
+    "massmarket_home_workout": 11,
+    "gym_chain_member": 46,
+    "wearable_platform_equipment": 4,
+    "coaching_platform_b2b": 5,
+    "nutrition_adjacent": 12,
+    "niche_discipline": 19,
+    "other_fitness": 12
+   },
+   "top20_core": [
+    [
+     "Sweat: Fitness App For Women",
+     "programs_coaching",
+     9114,
+     43405
+    ],
+    [
+     "Centr: Strength & Fitness App",
+     "programs_coaching",
+     12022,
+     21475
+    ],
+    [
+     "evvr. Program",
+     "programs_coaching",
+     29083,
+     72
+    ],
+    [
+     "Move With Us",
+     "programs_coaching",
+     10921,
+     7319
+    ],
+    [
+     "KIC Wellness",
+     "programs_coaching",
+     10913,
+     667
+    ],
+    [
+     "Tammy Fit",
+     "programs_coaching",
+     4041,
+     5634
+    ],
+    [
+     "Transform by Fitaz",
+     "programs_coaching",
+     8811,
+     441
+    ],
+    [
+     "Gravl: AI Personal Trainer",
+     "ai_planner",
+     449,
+     6928
+    ],
+    [
+     "Emily Skye FIT: Workout App",
+     "programs_coaching",
+     1438,
+     2121
+    ],
+    [
+     "Starting Strength (Legacy)",
+     "strength_tracker",
+     138,
+     2561
+    ],
+    [
+     "Ganbaru Method",
+     "programs_coaching",
+     583,
+     772
+    ],
+    [
+     "EMF",
+     "programs_coaching",
+     960,
+     1
+    ],
+    [
+     "Zeno: Workout Plan & Tracker",
+     "strength_tracker",
+     130,
+     496
+    ],
+    [
+     "Michelle Bridges 12WBT",
+     "programs_coaching",
+     538,
+     4
+    ],
+    [
+     "STRONG BY IZZY",
+     "programs_coaching",
+     18,
+     216
+    ],
+    [
+     "StrongEra Strength for Women",
+     "programs_coaching",
+     58,
+     156
+    ],
+    [
+     "Sezzy Timer",
+     "niche_discipline",
+     112,
+     100
+    ],
+    [
+     "CloudFit",
+     "programs_coaching",
+     81,
+     120
+    ],
+    [
+     "Empowered Motherhood Program",
+     "programs_coaching",
+     156,
+     9
+    ],
+    [
+     "BlissBodyU",
+     "programs_coaching",
+     153,
+     0
+    ]
+   ],
+   "largest_pty_strength_trackers": [
+    [
+     "Starting Strength (Legacy)",
+     2561,
+     138
+    ],
+    [
+     "Zeno: Workout Plan & Tracker",
+     496,
+     130
+    ],
+    [
+     "Starting Strength Official",
+     61,
+     3
+    ],
+    [
+     "Metric Lift Strength Training",
+     45,
+     33
+    ],
+    [
+     "Gym Log Workout Tracker LEGEND",
+     25,
+     4
+    ]
+   ],
+   "play_universe_apps_developer_country_australia": 22,
+   "play_top": [
+    [
+     "Sweat: Fitness App For Women",
+     "programs_coaching",
+     10190078
+    ],
+    [
+     "Gym Exercises & Workouts",
+     "programs_coaching",
+     2015316
+    ],
+    [
+     "Gravl: AI Personal Trainer",
+     "ai_planner",
+     1521572
+    ],
+    [
+     "Club Lime - 24/7 Gym Access",
+     "gym_chain_member",
+     166174
+    ],
+    [
+     "Fernwood Fitness",
+     "gym_chain_member",
+     86711
+    ],
+    [
+     "Move With Us",
+     "programs_coaching",
+     85637
+    ],
+    [
+     "Plus Fitness Member",
+     "gym_chain_member",
+     69447
+    ],
+    [
+     "Workout Quest - Fitness RPG",
+     "ai_planner",
+     35097
+    ]
+   ]
+  },
+  "trackers_planners_by_ratings": {
+   "au": [
+    [
+     "Hevy - Workout Tracker Gym Log",
+     20535
+    ],
+    [
+     "Strong Workout Tracker Gym Log",
+     13420
+    ],
+    [
+     "Fitbod: Workout & Gym Planner",
+     9948
+    ],
+    [
+     "Stronglifts 5x5 Workout Plan",
+     6751
+    ],
+    [
+     "Liftoff - Ranked Gym Workouts",
+     6309
+    ],
+    [
+     "JEFIT Workout Plan Gym Tracker",
+     4376
+    ],
+    [
+     "Freeletics: Workouts & Fitness",
+     3675
+    ],
+    [
+     "RepCount - Gym Workout Tracker",
+     1921
+    ],
+    [
+     "Stronger - Gym Workout Planner",
+     1798
+    ],
+    [
+     "Zing AI: Home & Gym Workouts",
+     1718
+    ],
+    [
+     "Fitness AI Gym Workout Planner",
+     1711
+    ],
+    [
+     "GymStreak: AI Personal Trainer",
+     1628
+    ]
+   ],
+   "us": [
+    [
+     "Fitbod: Workout & Gym Planner",
+     292250
+    ],
+    [
+     "Strong Workout Tracker Gym Log",
+     108575
+    ],
+    [
+     "Hevy - Workout Tracker Gym Log",
+     108325
+    ],
+    [
+     "Liftoff - Ranked Gym Workouts",
+     107075
+    ],
+    [
+     "Stronglifts 5x5 Workout Plan",
+     77003
+    ],
+    [
+     "Fitness AI Gym Workout Planner",
+     56041
+    ],
+    [
+     "JEFIT Workout Plan Gym Tracker",
+     47554
+    ],
+    [
+     "SHRED: Fitness & Gym Workouts",
+     40512
+    ],
+    [
+     "SmartGym: Gym & Home Workouts",
+     35290
+    ],
+    [
+     "Zing AI: Home & Gym Workouts",
+     30782
+    ],
+    [
+     "Freeletics: Workouts & Fitness",
+     22302
+    ],
+    [
+     "Stronger - Gym Workout Planner",
+     18234
+    ]
+   ]
+  }
+ },
+ "wearable_segment": {
+  "ios_universe_apps": 121,
+  "ios_sum_us_ratings": 3567865,
+  "ios_top10": [
+   [
+    "Peloton: Fitness & Workouts",
+    820550
+   ],
+   [
+    "Google Health (Fitbit)",
+    718428
+   ],
+   [
+    "Withings",
+    372807
+   ],
+   [
+    "Oura",
+    334216
+   ],
+   [
+    "Da Fit",
+    232879
+   ],
+   [
+    "WHOOP",
+    101932
+   ],
+   [
+    "Zepp",
+    84527
+   ],
+   [
+    "Hume Health",
+    79783
+   ],
+   [
+    "iFIT Workouts",
+    75176
+   ],
+   [
+    "AutoSleep: Watch Sleep Tracker",
+    62001
+   ]
+  ],
+  "ios_apps_on_hf_top100_free": {
+   "us": 12,
+   "gb": 9,
+   "au": 12,
+   "ca": 12,
+   "de": 16
+  },
+  "ios_apps_on_hf_top100_grossing": {
+   "us": 7,
+   "gb": 7,
+   "au": 7,
+   "ca": 9,
+   "de": 12
+  },
+  "gp_universe_apps": 19,
+  "gp_sum_installs": 4691780146,
+  "gp_top10": [
+   [
+    "Samsung Health",
+    2299465564
+   ],
+   [
+    "Health Connect",
+    986999788
+   ],
+   [
+    "Google Fit: Activity Tracking",
+    376818162
+   ],
+   [
+    "Google Health (Fitbit)",
+    323523313
+   ],
+   [
+    "Zepp Life",
+    145154063
+   ],
+   [
+    "Wear OS by Google Smartwatch",
+    125987158
+   ],
+   [
+    "Da Fit",
+    120030490
+   ],
+   [
+    "Mi Fitness (Xiaomi Wear)",
+    85045150
+   ],
+   [
+    "NoiseFit: Health & Fitness",
+    58808387
+   ],
+   [
+    "Garmin Connect™",
+    52649979
+   ]
+  ],
+  "named_rows": [
+   [
+    "Peloton",
+    820550,
+    3858652
+   ],
+   [
+    "Peloton Strength+",
+    17410,
+    8029
+   ],
+   [
+    "Apple Fitness (Fitness+)",
+    11787,
+    null
+   ],
+   [
+    "Google Health (Fitbit)",
+    718428,
+    323523313
+   ],
+   [
+    "Garmin Connect",
+    60508,
+    52649979
+   ],
+   [
+    "Samsung Health",
+    36028,
+    2299465564
+   ],
+   [
+    "WHOOP",
+    101932,
+    1356528
+   ],
+   [
+    "Oura",
+    334216,
+    1515255
+   ],
+   [
+    "Zepp (Amazfit)",
+    84527,
+    39855524
+   ],
+   [
+    "Polar Flow",
+    50551,
+    8390305
+   ],
+   [
+    "Tonal",
+    11195,
+    96595
+   ],
+   [
+    "iFIT",
+    75176,
+    2489032
+   ],
+   [
+    "Technogym",
+    5001,
+    4354264
+   ],
+   [
+    "Speediance",
+    20,
+    49676
+   ],
+   [
+    "Vitruvian",
+    1220,
+    13236
+   ],
+   [
+    "Bevel",
+    18788,
+    null
+   ],
+   [
+    "Athlytic",
+    11392,
+    1310
+   ],
+   [
+    "Strava (reference)",
+    383264,
+    140188087
+   ]
+  ]
+ },
+ "keyword_weakness": {
+  "App Store_us": [
+   [
+    "plate calculator",
+    1,
+    8,
+    0,
+    2,
+    7,
+    "Barbell Plate Calculator",
+    291
+   ],
+   [
+    "hypertrophy",
+    1,
+    6,
+    0,
+    0,
+    6,
+    "RP Hypertrophy",
+    358
+   ],
+   [
+    "rep counter",
+    3,
+    8,
+    1,
+    1,
+    6,
+    "RepCount - Gym Workout Tracker",
+    13690
+   ],
+   [
+    "progressive overload",
+    5,
+    7,
+    0,
+    1,
+    6,
+    "Hevy - Workout Tracker Gym Log",
+    108325
+   ],
+   [
+    "lift log",
+    15,
+    6,
+    1,
+    1,
+    5,
+    "LiftLog",
+    26
+   ],
+   [
+    "rest timer",
+    18,
+    7,
+    0,
+    3,
+    5,
+    "Gym Rest Timer",
+    81
+   ],
+   [
+    "dumbbell workout",
+    19,
+    7,
+    0,
+    6,
+    1,
+    "Dumbbell Home Workout",
+    6730
+   ],
+   [
+    "push pull legs",
+    25,
+    6,
+    2,
+    2,
+    3,
+    "Push Pull Legs Workout・FitPPL",
+    30
+   ],
+   [
+    "barbell",
+    37,
+    6,
+    0,
+    5,
+    3,
+    "Bar Is Loaded - Gym Calculator",
+    647
+   ],
+   [
+    "1rm calculator",
+    64,
+    5,
+    0,
+    5,
+    1,
+    "1RM Calculator",
+    136
+   ],
+   [
+    "kettlebell workout",
+    64,
+    5,
+    0,
+    1,
+    3,
+    "Kettlebell Home Workout",
+    1749
+   ],
+   [
+    "5x5",
+    103,
+    5,
+    0,
+    0,
+    5,
+    "Stronglifts 5x5 Workout Plan",
+    77003
+   ],
+   [
+    "ladder",
+    154,
+    5,
+    2,
+    1,
+    0,
+    "LADDER Strength Training Plans",
+    233436
+   ],
+   [
+    "powerlifting",
+    253,
+    4,
+    0,
+    1,
+    4,
+    "USA Powerlifting",
+    0
+   ],
+   [
+    "online personal trainer",
+    1155,
+    1,
+    1,
+    1,
+    0,
+    "Online Personal Training",
+    477
+   ],
+   [
+    "gym diary",
+    1293,
+    4,
+    0,
+    0,
+    4,
+    "Gym Diary: Workout Tracker Log",
+    125
+   ],
+   [
+    "gym log",
+    1692,
+    3,
+    0,
+    0,
+    3,
+    "Strong Workout Tracker Gym Log",
+    108575
+   ],
+   [
+    "calisthenics",
+    2549,
+    1,
+    0,
+    1,
+    2,
+    "BetterMe Well-Being Coach",
+    715525
+   ]
+  ],
+  "App Store_au": [
+   [
+    "push pull legs",
+    0,
+    9,
+    0,
+    4,
+    3,
+    "Push Pull Legs Workout・FitPPL",
+    3
+   ],
+   [
+    "progressive overload",
+    0,
+    7,
+    0,
+    2,
+    5,
+    "Progressive Overload",
+    0
+   ],
+   [
+    "barbell",
+    1,
+    9,
+    0,
+    5,
+    1,
+    "Barbell Workout at Home & Gym",
+    16
+   ],
+   [
+    "dumbbell workout",
+    2,
+    9,
+    0,
+    6,
+    1,
+    "Dumbbell Home Workout at Home",
+    5
+   ],
+   [
+    "hypertrophy",
+    2,
+    8,
+    0,
+    1,
+    6,
+    "RP Hypertrophy",
+    17
+   ],
+   [
+    "plate calculator",
+    2,
+    7,
+    0,
+    4,
+    2,
+    "Barbell Plate Calculator",
+    1
+   ],
+   [
+    "1rm calculator",
+    3,
+    9,
+    0,
+    5,
+    1,
+    "1RM Calculator: One Rep Max",
+    17
+   ],
+   [
+    "lift log",
+    4,
+    7,
+    0,
+    1,
+    5,
+    "LiftLog",
+    9
+   ],
+   [
+    "kettlebell workout",
+    6,
+    10,
+    0,
+    4,
+    1,
+    "Kettlebell Home Workout",
+    98
+   ],
+   [
+    "rep counter",
+    6,
+    7,
+    0,
+    3,
+    3,
+    "RepCount - Gym Workout Tracker",
+    1921
+   ],
+   [
+    "powerlifting",
+    7,
+    8,
+    0,
+    2,
+    2,
+    "JuggernautAI",
+    203
+   ],
+   [
+    "rest timer",
+    11,
+    8,
+    0,
+    3,
+    4,
+    "Gym Rest Timer",
+    19
+   ],
+   [
+    "5x5",
+    44,
+    6,
+    0,
+    2,
+    2,
+    "StrongLifts 5x5 Workout Plan",
+    6751
+   ],
+   [
+    "gym log",
+    115,
+    5,
+    0,
+    0,
+    4,
+    "Hevy - Workout Tracker Gym Log",
+    20535
+   ],
+   [
+    "online personal trainer",
+    149,
+    4,
+    1,
+    1,
+    0,
+    "Online Personal Training",
+    191
+   ],
+   [
+    "calisthenics",
+    169,
+    3,
+    0,
+    0,
+    1,
+    "BetterMe Well-Being Coach",
+    51226
+   ],
+   [
+    "exercise library",
+    181,
+    5,
+    0,
+    2,
+    3,
+    "Gymmade Exercise Library",
+    0
+   ],
+   [
+    "ai workout",
+    375,
+    2,
+    0,
+    0,
+    2,
+    "Fitbod Workout & Gym Planner",
+    9948
+   ]
+  ],
+  "Google Play_us": [
+   [
+    "plate calculator",
+    99,
+    9,
+    0,
+    1,
+    8,
+    "Barbell Plate Calculator",
+    24797
+   ],
+   [
+    "crossfit",
+    194,
+    7,
+    1,
+    1,
+    3,
+    "CrossFit",
+    552402
+   ],
+   [
+    "rep counter",
+    707,
+    8,
+    1,
+    0,
+    8,
+    "RepCount: Gym Workout Tracker",
+    591630
+   ],
+   [
+    "progressive overload",
+    998,
+    8,
+    0,
+    0,
+    8,
+    "Progressive Overload Tracker",
+    1512
+   ],
+   [
+    "barbell",
+    1005,
+    7,
+    0,
+    0,
+    3,
+    "Barbell Workout at Home & Gym",
+    390228
+   ],
+   [
+    "strong",
+    1206,
+    7,
+    1,
+    0,
+    7,
+    "Strong Workout Tracker Gym Log",
+    4376401
+   ],
+   [
+    "ladder",
+    1674,
+    6,
+    2,
+    0,
+    6,
+    "Ladder: Stash, Invest & Grow",
+    47436
+   ],
+   [
+    "5x5",
+    2167,
+    7,
+    1,
+    1,
+    7,
+    "5x5 Workout Logger",
+    73253
+   ],
+   [
+    "1rm calculator",
+    9180,
+    5,
+    1,
+    2,
+    5,
+    "1 Rep Max Calculator and Log",
+    507501
+   ],
+   [
+    "powerlifting",
+    10072,
+    5,
+    0,
+    1,
+    5,
+    "Intensity - Powerlifting Log",
+    24313
+   ],
+   [
+    "push pull legs",
+    17128,
+    4,
+    0,
+    2,
+    3,
+    "FitPPL: Push Pull Legs Routine",
+    28514
+   ],
+   [
+    "kettlebell workout",
+    25735,
+    3,
+    1,
+    2,
+    4,
+    "Kettlebell Home Workout",
+    208920
+   ],
+   [
+    "ai fitness coach",
+    57218,
+    4,
+    1,
+    0,
+    4,
+    "BodBot AI Workout Planner",
+    12547144
+   ],
+   [
+    "lift log",
+    61337,
+    4,
+    0,
+    1,
+    4,
+    "LiftLog",
+    13064
+   ],
+   [
+    "hiit workout",
+    184158,
+    3,
+    1,
+    1,
+    3,
+    "HIIT & Cardio Workout",
+    4108573
+   ],
+   [
+    "hypertrophy",
+    375678,
+    3,
+    1,
+    0,
+    3,
+    "RP Hypertrophy",
+    44921
+   ],
+   [
+    "strength training for women",
+    538688,
+    1,
+    2,
+    1,
+    2,
+    "EvolveYou: Strength For Women",
+    343434
+   ],
+   [
+    "ai personal trainer",
+    606947,
+    1,
+    4,
+    0,
+    1,
+    "BodBot AI Workout Planner",
+    12547144
+   ]
+  ]
+ },
+ "keywords_weak_on_both_stores_top16": {
+  "1rm calculator": [
+   64,
+   9180
+  ],
+  "5x5": [
+   103,
+   2167
+  ],
+  "barbell": [
+   37,
+   1005
+  ],
+  "hypertrophy": [
+   1,
+   375678
+  ],
+  "kettlebell workout": [
+   64,
+   25735
+  ],
+  "ladder": [
+   154,
+   1674
+  ],
+  "lift log": [
+   15,
+   61337
+  ],
+  "plate calculator": [
+   1,
+   99
+  ],
+  "powerlifting": [
+   253,
+   10072
+  ],
+  "progressive overload": [
+   5,
+   998
+  ],
+  "push pull legs": [
+   25,
+   17128
+  ],
+  "rep counter": [
+   3,
+   707
+  ]
+ }
+}

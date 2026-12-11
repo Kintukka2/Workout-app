@@ -1,0 +1,43 @@
+app,store,country,app_id,store_avg_rating,store_rating_count,store_written_reviews,hist_1,hist_2,hist_3,hist_4,hist_5,hist_mean,current_version,current_version_released,source,as_of
+Strong,app_store,us,464254577,4.862,108576,,,,,,,,6.6.1,2026-12-08,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Strong,app_store,au,464254577,4.849,13421,,,,,,,,6.6.1,2026-12-08,itunes.apple.com/lookup?country=au (store-reported),2026-12-11
+Strong,app_store,gb,464254577,4.862,23932,,,,,,,,6.6.1,2026-12-08,itunes.apple.com/lookup?country=gb (store-reported),2026-12-11
+Strong,google_play,us,io.strongapp.strong,4.284,42823,4326,4096,1429,2538,4889,29859,4.284,v6.3.1,2026-12-04,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Hevy,app_store,us,1458862350,4.923,108484,,,,,,,,3.4.2,2026-12-09,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Hevy,app_store,au,1458862350,4.908,20558,,,,,,,,3.4.2,2026-12-09,itunes.apple.com/lookup?country=au (store-reported),2026-12-11
+Hevy,app_store,gb,1458862350,4.914,33373,,,,,,,,3.4.2,2026-12-09,itunes.apple.com/lookup?country=gb (store-reported),2026-12-11
+Hevy,google_play,us,com.hevy,4.882,300387,7419,1469,215,2211,24403,272072,4.882,3.4.2,2026-12-09,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+JEFIT,app_store,us,449810000,4.762,47558,,,,,,,,17.4.3,2026-12-05,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+JEFIT,app_store,au,449810000,4.729,4376,,,,,,,,17.4.3,2026-12-05,itunes.apple.com/lookup?country=au (store-reported),2026-12-11
+JEFIT,app_store,gb,449810000,4.703,6210,,,,,,,,17.4.3,2026-12-05,itunes.apple.com/lookup?country=gb (store-reported),2026-12-11
+JEFIT,google_play,us,je.fit,4.503,90383,11752,5821,1795,3590,9043,70124,4.503,17.11.0,2026-12-05,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Liftoff,app_store,us,6448081563,4.825,107096,,,,,,,,2.18.7,2026-12-08,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Liftoff,app_store,au,6448081563,4.771,6309,,,,,,,,2.18.7,2026-12-08,itunes.apple.com/lookup?country=au (store-reported),2026-12-11
+Liftoff,app_store,gb,6448081563,4.804,16496,,,,,,,,2.18.7,2026-12-08,itunes.apple.com/lookup?country=gb (store-reported),2026-12-11
+Liftoff,google_play,us,com.gymbros.app,4.745,107956,1270,1802,356,2670,13814,89282,4.746,2.18.6,2026-12-07,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Lyfta,app_store,us,6443740936,4.815,7768,,,,,,,,1.173,2026-12-09,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Lyfta,google_play,us,com.lyfta,4.732,65902,351,2591,167,913,4828,57326,4.734,VARY,2026-12-09,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+RepCount,app_store,us,594982044,4.852,13690,,,,,,,,10.15.0,2026-11-25,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+RepCount,google_play,us,sp.repcount,4.84,8618,202,55,55,165,662,7678,4.84,8.1.0,2026-12-10,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Setgraph,app_store,us,1209781676,4.723,6285,,,,,,,,27.1.1,2026-11-22,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Setgraph,google_play,us,app.setgraph,3.971,383,24,72,11,16,38,244,3.974,3.0.0,2026-09-23,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Boostcamp,app_store,us,1529354455,4.85,11388,,,,,,,,271,2026-12-09,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Boostcamp,google_play,us,com.bpmhealth.boostcamp,4.756,14017,602,193,64,161,2129,11465,4.756,270,2026-12-09,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+StrongLifts 5x5,app_store,us,488580022,4.855,77006,,,,,,,,4.4.4,2026-10-22,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+StrongLifts 5x5,app_store,au,488580022,4.828,6751,,,,,,,,4.4.4,2026-10-22,itunes.apple.com/lookup?country=au (store-reported),2026-12-11
+StrongLifts 5x5,app_store,gb,488580022,4.844,14512,,,,,,,,4.4.4,2026-10-22,itunes.apple.com/lookup?country=gb (store-reported),2026-12-11
+StrongLifts 5x5,google_play,us,com.stronglifts.app,4.174,101433,14015,18803,930,1414,2977,77301,4.174,4.4.2,2026-10-16,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+FitNotes,google_play,us,com.github.jamesgay.fitnotes,4.812,31738,5164,601,299,662,1325,28839,4.812,25.1,2025-10-24,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Symmetry,app_store,us,6474446718,4.802,7447,,,,,,,,8.1.0,2026-12-09,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Symmetry,google_play,us,club.symmetry.application,4.787,405420,759,894,894,11399,56995,335188,4.788,8.1.0,2026-12-08,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Alpha Progression,app_store,us,1462277793,4.92,2370,,,,,,,,7.7.1,2026-11-14,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Alpha Progression,google_play,us,com.alphaprogression.alphaprogression,4.796,21600,1685,563,307,204,818,19706,4.796,7.7.1,2026-11-12,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+StrengthLog,app_store,us,1434229662,4.852,3829,,,,,,,,9.2.4,2026-12-09,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+StrengthLog,google_play,us,com.styrkelabbet.Styrkelabbet,4.645,12066,281,609,261,174,696,10316,4.646,VARY,2026-12-08,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+MacroFactor Workouts,app_store,us,6737156524,4.842,5190,,,,,,,,1.5.1,2026-12-09,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+MacroFactor Workouts,google_play,us,com.sbs.train,4.751,3763,263,110,22,110,199,3315,4.754,1.5.0,2026-12-08,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Gym WP,app_store,us,1524374229,4.801,2349,,,,,,,,3.1.2,2026-12-07,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Gym WP,google_play,us,com.lealApps.pedro.gymWorkoutPlan,4.532,141756,938,10228,759,5513,11826,113308,4.534,10.32.0,2026-12-03,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,com.asianmobile.gymworkout,4.422,65831,83,4802,2401,3601,4201,50723,4.425,44,2026-10-27,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11
+Stronger,app_store,us,1621719397,4.773,18240,,,,,,,,7.0.6,2026-12-07,itunes.apple.com/lookup?country=us (store-reported),2026-12-11
+Stronger,google_play,us,com.atlassmarttech.stronger,4.651,11588,206,347,95,549,1244,9339,4.653,5.2.5,2026-04-20,"android/gp_apps_master.json (store-reported listing, US storefront)",2026-12-11

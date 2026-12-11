@@ -1,0 +1,68 @@
+app,segment,seg,monthly,annual,monthly_usd,annual_usd,source_url
+Strong,Strength tracker,strength_tracker,4.99,29.99,4.99,29.99,https://apps.apple.com/us/app/id464254577 ; https://help.strongapp.io/article/132-strong-pro
+Hevy,Strength tracker,strength_tracker,2.99 (IAP list also 3.99),23.99,2.99,23.99,https://apps.apple.com/us/app/id1458862350 ; https://www.hevyapp.com/
+JEFIT,Strength tracker,strength_tracker,12.99,"69.99 (list price shown as 155.88, 'Save 55%')",12.99,69.99,https://apps.apple.com/us/app/id449810000 ; https://www.jefit.com/elite
+StrongLifts 5x5,Strength tracker,strength_tracker,11.99,59.99,11.99,59.99,https://apps.apple.com/us/app/id488580022
+"FitNotes (Android, James Gay)",Strength tracker,strength_tracker,0,0,0.0,0.0,https://play.google.com/store/apps/details?id=com.github.jamesgay.fitnotes&hl=en_US&gl=US
+"FitNotes - Workout Tracker (iOS listing by a different developer, Evgeny Uralsky)",Strength tracker,strength_tracker,0.99,4.99,0.99,4.99,https://apps.apple.com/us/app/id1059245195
+Lyfta,Strength tracker,strength_tracker,9.99 (Hevy-compiled); IAP points 11.49 / 12.99,49.00 (Hevy-compiled); IAP points 49.99 / 59.99,9.99,49.0,https://apps.apple.com/us/app/id6443740936 ; https://www.hevyapp.com/hevy-pricing-comparison/
+Setgraph,Strength tracker,strength_tracker,9.99,59.99,9.99,59.99,https://apps.apple.com/us/app/id1209781676
+HeavySet,Strength tracker,strength_tracker,none,none,,,https://apps.apple.com/us/app/id1171500310
+RepCount,Strength tracker,strength_tracker,4.99,29.99,4.99,29.99,https://apps.apple.com/us/app/id594982044 ; https://www.repcountapp.com/pricing
+GymBook,Strength tracker,strength_tracker,1.99,8.99,1.99,8.99,https://apps.apple.com/us/app/id650113307
+FitHero,Strength tracker,strength_tracker,5.99,39.99 (also 29.99),5.99,39.99,https://apps.apple.com/us/app/id1465707550
+Liftin',Strength tracker,strength_tracker,2.99,24.99,2.99,24.99,https://apps.apple.com/us/app/id1445041669
+StrengthLog,Strength tracker,strength_tracker,16.90,109.00,16.9,109.0,https://apps.apple.com/us/app/id1434229662
+Liftosaur,Strength tracker,strength_tracker,4.99,39.99,4.99,39.99,https://apps.apple.com/us/app/id1661880849
+Motra (formerly Train Fitness),Strength tracker,strength_tracker,not determinable,not determinable,,,https://apps.apple.com/us/app/id1548577496
+Liftoff,Strength tracker,strength_tracker,14.99 (also 12.99),79.99 per IAP list; 89.99 per Hevy,14.99,79.99,https://apps.apple.com/us/app/id6448081563 ; https://www.hevyapp.com/hevy-pricing-comparison/
+Gymverse (Fitness22; formerly 'Gym Workout Planner'),Strength tracker,strength_tracker,19.99,119.99,19.99,119.99,https://apps.apple.com/us/app/id1048454034 ; https://www.hevyapp.com/hevy-pricing-comparison/
+Burn.fit (BurnFit),Strength tracker,strength_tracker,9.99,"69.99 (also 59.99, 49.99)",9.99,69.99,https://apps.apple.com/us/app/id1503464984
+Fitbod,AI / adaptive planner,ai_planner,15.99,95.99,15.99,95.99,https://apps.apple.com/us/app/id1041517543 ; https://www.hevyapp.com/hevy-pricing-comparison/
+FitnessAI,AI / adaptive planner,ai_planner,"19.99 (also 14.99, 9.99)",89.99 (also 59.99),19.99,89.99,https://apps.apple.com/us/app/id1446224156 ; https://www.revenuecat.com/blog/growth/hard-paywall-vs-soft-paywall/
+Dr. Muscle,AI / adaptive planner,ai_planner,49.99,399.99,49.99,399.99,https://apps.apple.com/us/app/id1073943857
+Alpha Progression,AI / adaptive planner,ai_planner,12.99,79.99,12.99,79.99,https://apps.apple.com/us/app/id1462277793 ; https://alphaprogression.com/en
+JuggernautAI,AI / adaptive planner,ai_planner,34.99,349.99 (web only),34.99,349.99,https://apps.apple.com/us/app/id1515756471 ; https://www.juggernautai.app/pricing
+Evolve AI (Evolve Training App),AI / adaptive planner,ai_planner,14.99 web; 20.99 in-app,131.99 web; 219.99 in-app,14.99,131.99,https://apps.apple.com/us/app/id1631174176 ; https://www.evolvetrainingapp.com/
+RP Hypertrophy,AI / adaptive planner,ai_planner,34.99,299.99,34.99,299.99,https://apps.apple.com/us/app/id1555614554 ; https://rpstrength.com/pages/hypertrophy-app
+MacroFactor Workouts,AI / adaptive planner,ai_planner,11.99,71.99,11.99,71.99,https://apps.apple.com/us/app/id6737156524 ; https://macrofactor.com/workouts/price/
+Zing Coach (Zing AI),AI / adaptive planner,ai_planner,18.99 (inferred),59.99 (inferred),18.99,59.99,https://apps.apple.com/us/app/id1552207792
+Planfit,AI / adaptive planner,ai_planner,11.99-14.99,79.99-89.99,11.99,79.99,https://apps.apple.com/us/app/id1511876936
+GymStreak,AI / adaptive planner,ai_planner,not determinable,not determinable,,,https://apps.apple.com/us/app/id1371187280
+Gravl,AI / adaptive planner,ai_planner,14.99,"79.99 (variants 59.99, 89.99)",14.99,79.99,https://apps.apple.com/us/app/id6450921637 ; https://www.hevyapp.com/hevy-pricing-comparison/
+SHRED,AI / adaptive planner,ai_planner,19.99,119.99,19.99,119.99,https://apps.apple.com/us/app/id1439828095 ; https://www.shred.app/pricing
+SensAI,AI / adaptive planner,ai_planner,6.99,69.99,6.99,69.99,https://apps.apple.com/us/app/id6738963099
+Freeletics,AI / adaptive planner,ai_planner,not sold monthly (inferred),74.99-79.99 (inferred 12-month Coach),,74.99,https://apps.apple.com/us/app/id654810212 ; https://www.freeletics.com/en/faq/
+Boostcamp,Programs / coaching / creator,programs_coaching,14.99,59.99,14.99,59.99,https://apps.apple.com/us/app/id1529354455 ; https://www.boostcamp.app/pro
+Ladder,Programs / coaching / creator,programs_coaching,29.99 (PRO),179.99 (PRO Annual),29.99,179.99,https://apps.apple.com/us/app/id1502936453 ; https://www.joinladder.com/pricing
+Caliber,Programs / coaching / creator,programs_coaching,12.00 (Plus),72.00 (Plus),12.0,72.0,https://apps.apple.com/us/app/id1482405410
+Future,Programs / coaching / creator,programs_coaching,"179 (Core) / 379 (Premium), billed monthly","1,188 (Core, = 99/mo) / 2,388 (Premium, = 199/mo)",179.0,1188.0,https://apps.apple.com/us/app/id1288178982 ; https://future.co/
+Trainwell (formerly CoPilot),Programs / coaching / creator,programs_coaching,"149 per month, billed in 3-month increments",,149.0,,https://apps.apple.com/us/app/id1466445684 ; https://www.trainwell.net/
+Centr,Programs / coaching / creator,programs_coaching,29.99,119.99,29.99,119.99,https://apps.apple.com/us/app/id1382530817
+Sweat,Programs / coaching / creator,programs_coaching,24.99,134.99,24.99,134.99,https://apps.apple.com/us/app/id1049234587
+Peloton App,Programs / coaching / creator,programs_coaching,15.99 (App One) / 28.99 (App+),159.00 (App One) / 289.00 (App+),15.99,159.0,https://apps.apple.com/us/app/id792750948 ; https://www.onepeloton.com/membership
+Nike Training Club,Programs / coaching / creator,programs_coaching,0,0,0.0,0.0,https://apps.apple.com/us/app/id301521403
+Apple Fitness+,Programs / coaching / creator,programs_coaching,9.99,79.99,9.99,79.99,https://www.apple.com/apple-fitness-plus/
+Gymshark Training,Programs / coaching / creator,programs_coaching,not found,not found,,,https://apps.apple.com/us/app/id1139151320
+EvolveYou,Programs / coaching / creator,programs_coaching,22.99-24.99,119.99-139.99,22.99,119.99,https://apps.apple.com/us/app/id1446735127
+Alive by Whitney Simmons,Programs / coaching / creator,programs_coaching,19.99,119.99,19.99,119.99,https://apps.apple.com/us/app/id1488020055
+CGX by Caroline Girvan,Programs / coaching / creator,programs_coaching,12.99,99.99,12.99,99.99,https://apps.apple.com/us/app/id1624488454
+Stronger by the Day,Programs / coaching / creator,programs_coaching,16.99,99.99,16.99,99.99,https://apps.apple.com/us/app/id1591765440
+TrainHeroic,Programs / coaching / creator,programs_coaching,4.99 (Athlete Pro); coach plans 9.99-399.99,29.99 (Athlete Pro),4.99,29.99,https://apps.apple.com/us/app/id955074569 ; https://www.trainheroic.com/pricing/
+Playbook,Programs / coaching / creator,programs_coaching,14.99,99.99,14.99,99.99,https://apps.apple.com/us/app/id1107266414 ; https://www.playbookapp.io/
+Tonal,Programs / coaching / creator,programs_coaching,59.95 (12-month commitment),,59.95,,https://tonal.com/pages/membership
+Muscle Booster (Welltech),Mass-market,massmarket_home_workout,19.99-24.99 (also 14.99),59.99 (in-app); 71.99 per Hevy,19.99,59.99,https://apps.apple.com/us/app/id1446447749 ; https://www.hevyapp.com/hevy-pricing-comparison/
+BetterMe,Mass-market,massmarket_home_workout,9.99-19.99 (also 6.99),19.99-29.99 (products named 'Annual Subscription'),9.99,19.99,https://apps.apple.com/us/app/id1264546236 ; https://betterme.world/en/subscription-terms
+MadMuscles (AmoApps),Mass-market,massmarket_home_workout,not found,not found,,,https://play.google.com/store/apps/details?id=com.amomedia.madmuscles&hl=en_US&gl=US
+JustFit,Mass-market,massmarket_home_workout,19.99,69.99-79.99,19.99,69.99,https://apps.apple.com/us/app/id1574460221
+Home Workout - No Equipment (Leap),Mass-market,massmarket_home_workout,9.99 (also 14.99),39.99 in-app list (range 23.99-69.99); 41.99 per Hevy,9.99,39.99,https://apps.apple.com/us/app/id1313192037 ; https://www.hevyapp.com/hevy-pricing-comparison/
+Fitify,Mass-market,massmarket_home_workout,9.99-14.99 (also 6.49),69.99,9.99,69.99,https://apps.apple.com/us/app/id1463386686
+FitOn,Mass-market,massmarket_home_workout,not determinable,not determinable,,,https://apps.apple.com/us/app/id1442473191
+Sworkit,Mass-market,massmarket_home_workout,9.99-14.99,59.99-79.99,9.99,59.99,https://apps.apple.com/us/app/id527219710
+30 Day Fitness - Home Workout (seller: Mosaic S.r.l.),Mass-market,massmarket_home_workout,,,,,https://apps.apple.com/us/app/id1099771240
+Planet Fitness,Mass-market,massmarket_home_workout,0 (app),0 (app),0.0,0.0,https://apps.apple.com/us/app/id399857015
+Gym Workout Planner & Gym Log (Leap),Other found (not in reference set),massmarket_home_workout,,29.99,,29.99,https://apps.apple.com/us/app/id1602190236
+Stronger - Gym Workout Planner (Atlas),Other found (not in reference set),strength_tracker,12.99 (also 19.99),39.99-69.99 (also 29.99),12.99,39.99,https://apps.apple.com/us/app/id1621719397
+SmartGym,Other found (not in reference set),ai_planner,6.99 (User Account); 9.99 (Premium+),39.99 (User Account),6.99,39.99,https://apps.apple.com/us/app/id922744883
+Symmetry,Other found (not in reference set),strength_tracker,14.99,49.99-59.99 (offer 34.99),14.99,49.99,https://apps.apple.com/us/app/id6474446718
+Gym WP,Other found (not in reference set),strength_tracker,9.99,49.99-59.99,9.99,49.99,https://apps.apple.com/us/app/id1524374229

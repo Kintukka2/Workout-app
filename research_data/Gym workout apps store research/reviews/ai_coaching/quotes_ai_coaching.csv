@@ -1,0 +1,353 @@
+app,group,store,country,date,stars,app_version,thumbs_up,kind,topic,quote,quote_from,review_chars,review_key
+Fitbod,ai_planner,app_store,us,2022-07-15,5,5.12.1,167,praise,planning_removed,I never have to think about what exercises I should,text,1454,b05e72c908f2
+Fitbod,ai_planner,google_play,us,2025-11-12,5,7.21.0-2,38,praise,equipment_travel,it's even amazing when traveling because I can tell it what is available,text,360,b351fe9cf90c
+Fitbod,ai_planner,google_play,us,2026-02-21,5,8.5.0-1,36,praise,adaptive_progression,asks at the end of each set how many reps you would have been able to do more,text,486,3418c7ccab1b
+Fitbod,ai_planner,google_play,us,2026-12-05,5,8.40.1-0,0,praise,planning_removed,"If you hate planning, it does for you. You come to the gym and your plan is ready",text,263,7b216292bccc
+Fitbod,ai_planner,google_play,us,2026-12-05,5,8.40.1-0,0,praise,replaces_trainer,There is no need for an expensive trainer.,text,105,6e00ce5d8324
+Fitbod,ai_planner,app_store,us,2026-12-09,5,8.41.0,0,praise,exercise_instructions,This app helps me visualize and read how to properly do these workout,text,80,0993a113f8a4
+Fitbod,ai_planner,google_play,us,2021-09-16,3,2.14.1,71,complaint,price,For that price this should be a one time purchase.,text,482,535666dcdaf0
+Fitbod,ai_planner,app_store,us,2024-09-27,1,6.42.0,0,complaint,ignores_exclusions,"the AI is everything but intelligent, it kept suggesting them",text,1394,c1f57a5455d2
+Fitbod,ai_planner,google_play,us,2025-01-06,2,,123,complaint,workout_quality,the second one was way too easy and the third had things I simply can't do,text,495,6ea68b38cd9f
+Fitbod,ai_planner,google_play,us,2026-06-11,1,8.21.0-0,10,complaint,ignores_equipment,"It recommends weights I've told it I do not have every single workout, and constantly suggests I work muscles at 0% recovery.",text,467,2cffe29e4389
+Fitbod,ai_planner,google_play,us,2026-07-26,4,8.26.0-0,1,complaint,ignores_equipment,when you put the equipment you have it still suggests the other equipment you don't have,text,500,e6e416d68b85
+Fitbod,ai_planner,app_store,us,2026-08-17,1,8.29.0,1,complaint,ai_quality,the “AI” just shuffles workouts with no rhyme or reason,text,1424,d3581b0d395e
+Fitbod,ai_planner,google_play,us,2026-11-17,2,8.39.0-0,1,complaint,workout_quality,The Plan-based AI tends to either make exercises/workouts far too easy or hard,text,499,05cabea20085
+Fitbod,ai_planner,app_store,us,2026-11-27,2,8.40.0,0,complaint,ux_reliability,I hate that this is the best app currently for the money,text,1806,ea2fa952df1b
+Fitbod,ai_planner,google_play,us,2026-12-04,1,8.40.1-0,18,complaint,android_bugs,Broken since February 2025. Still broken 12/2026.,text,399,21c3a24e57df
+Fitbod,ai_planner,google_play,us,2026-12-07,2,8.40.1-0,0,complaint,paywall_after_onboarding,App walks you through 5 minutes of questions and then hits you with the pay-to-play screen.,text,114,4b80324603ea
+Fitbod,ai_planner,google_play,us,2026-12-08,2,8.40.1-0,0,complaint,price,they bait you in having you answer questions they drop the price on you $15 a month,text,122,d52c126e345c
+Fitbod,ai_planner,app_store,us,2026-12-10,1,8.41.0,0,complaint,paywall_after_onboarding,I wish they could have given like a week of free workout without credit card info,text,106,2daf0fbbf17b
+Fitbod,ai_planner,google_play,us,2022-02-09,4,3.2.1,52,request,save_workout_android,the Android version is missing the ability to save a workout,text,475,ff294a98b518
+Fitbod,ai_planner,google_play,us,2023-12-21,4,6.22.6,35,request,move_workout_date,It would be immensely helpful if users could move workouts from one date to another.,text,492,7524ae0d214c
+Fitbod,ai_planner,google_play,us,2023-01-29,3,3.26.4,43,incident,price_increase,it's gone up from £54.99 to £71.99 yearly subscription,text,480,8b2e2b51f044
+Fitbod,ai_planner,app_store,us,2025-05-30,2,7.8.0,0,incident,algorithm_update,they pushed an update that screwed up the algorithm (confirmed by support),text,1315,e2f402285130
+Fitbod,ai_planner,google_play,us,2026-05-28,1,8.19.0-2,5,incident,free_tier_removed,But now I can't do anything without getting the popup about plans.,text,500,79b4f9b58c56
+Fitbod,ai_planner,google_play,us,2026-06-05,1,8.20.0-2,10,incident,free_tier_removed,The free version was perfect for me: daily workout plans and the ability to log workouts.,text,461,ce7f1edda1af
+Fitbod,ai_planner,google_play,us,2026-11-14,2,8.39.0-0,1,incident,lapsed_subscriber_locked_out,can't access my records now after subscription is off,text,313,f4d2f97c1e4a
+Fitbod,ai_planner,app_store,us,2026-12-09,4,8.41.0,0,incident,ai_coach_beta,The coach beta is one of the dumbest AIs out there. It cannot adapt mid workout,text,159,26d266059a91
+Fitbod,ai_planner,app_store,us,2026-10-30,1,8.38.0,0,inorganic,rating_prompt,I will keep submitting 1-star ratings until that changes.,text,129,59cb25e0e9a9
+FitnessAI,ai_planner,app_store,us,2019-03-20,5,2.1,6,praise,adaptive_progression,gradually increases the difficulty of those workouts,text,852,4d2158162679
+FitnessAI,ai_planner,app_store,us,2019-05-14,5,2.4,32,praise,tells_exactly_what_to_do,"FitnessAI shows you exactly how much of each exercise to do, and how to do them properly",text,1004,f95260e83bd9
+FitnessAI,ai_planner,app_store,us,2020-08-29,5,4.5,8,praise,planning_removed,it’s does most of my planning when it comes to workout plans,text,955,e84e37906337
+FitnessAI,ai_planner,app_store,us,2021-01-05,5,4.98,28,praise,replaces_trainer,Like a personal trainer but you don’t need to make conversation with anyone,title,1198,662c627ccbeb
+FitnessAI,ai_planner,google_play,us,2025-04-15,5,13.1,1,praise,adaptive_progression,builds my workout but learns from what I accomplish to better help me,text,104,0e784a3032c9
+FitnessAI,ai_planner,app_store,us,2021-11-11,4,7.6,0,complaint,equipment_change,It’s nice until you change gyms,title,1650,7be00a63557c
+FitnessAI,ai_planner,app_store,us,2024-03-24,2,8.12.12,0,complaint,ai_distrust,First and foremost this is an algorithm not an AI.,text,1726,3c1e94a0280a
+FitnessAI,ai_planner,google_play,us,2024-11-28,1,,7,complaint,wrong_weights,The a.i went from 3 sets to 0 weights to 9 sets at 195lbs.,text,118,edc2a8d2b93c
+FitnessAI,ai_planner,app_store,us,2024-12-18,1,12.0,0,complaint,repetitive,its just the same 20 workouts,text,865,6310f5106024
+FitnessAI,ai_planner,app_store,us,2024-12-27,2,12.1,0,complaint,stagnation,0 new exercises added in the 3 full years ive used this app,text,3838,46e30d34ae06
+FitnessAI,ai_planner,app_store,us,2025-07-16,2,13.7,0,complaint,stagnation,It's been months now with basically no substantial updates.,text,1797,8b9690013d8e
+FitnessAI,ai_planner,google_play,us,2025-11-30,1,14.5,0,complaint,upsell,prompts payment and subscription on every click,text,72,a8c0b231a1a0
+FitnessAI,ai_planner,google_play,us,2026-03-16,1,15.3.1,1,complaint,progression_bug,constantly records that previous sessions were a failure and thus reduces the weights/reps,text,465,6d11ffffee31
+FitnessAI,ai_planner,google_play,us,2026-07-11,3,20.2,1,complaint,android_bugs,stopped working after I paid for the lifetime membership,text,120,c666e931503c
+FitnessAI,ai_planner,app_store,au,2026-11-26,1,25.4,0,complaint,ai_distrust,Doesn’t feel like an ai app. Just feels like a standard exercise app.,text,231,204a183fcc85
+FitnessAI,ai_planner,app_store,us,2026-11-28,4,25.4,0,request,data_export,The only things It's missing is an API or an automated way to export your data.,text,690,3fc39b93b7ac
+FitnessAI,ai_planner,app_store,us,2024-12-13,1,12.0,0,incident,paid_body_scan_addon,Scan your body and have to pay 10 DOLLARS to see results,title,370,4132a69c752c
+FitnessAI,ai_planner,google_play,us,2025-03-19,1,2.6,29,incident,billing_dispute,FitnessAI charged me £79.99 after the trial ended—but not through Google Play.,text,401,b3dd5f8a38c8
+FitnessAI,ai_planner,google_play,us,2025-11-27,1,,0,incident,billing_dispute,They ended up charging me $70 right away even if I ended up canceling and deleting the app.,text,196,83eb46ec4111
+FitnessAI,ai_planner,app_store,us,2026-11-06,1,25.4,0,incident,billing_dispute,I’m still getting charged the $20 a month for it,text,196,2c8ef3068533
+FitnessAI,ai_planner,app_store,us,2026-11-30,5,26.0,0,responsiveness,refund_after_review,somehow Fitness AI managed to charge me again for a year subscription,text,522,a58519686cea
+FitnessAI,ai_planner,app_store,us,2024-02-06,1,8.12.10,1,switching,plain_tools,Your better off using notes on your phone.,text,184,d0ee081e959d
+FitnessAI,ai_planner,app_store,us,2026-10-23,1,25.4,0,inorganic,rating_prompt,I’ve probably given the app 50 meaningless five-star reviews. It asks every time after I log a workout.,text,240,f5dbe26e9b25
+SmartGym,ai_planner,app_store,us,2018-01-18,3,2.0.2,3,praise,one_time_purchase,I much prefer its one time payment approach,text,1218,2c91d022c7bb
+SmartGym,ai_planner,app_store,us,2021-06-24,5,5.5,105,praise,guided_like_trainer,as if you had a trainer telling you what exercises to do,text,941,502992467abc
+SmartGym,ai_planner,app_store,us,2026-01-03,5,7.7.7,23,praise,apple_watch_sync,it always stays perfectly in sync,text,484,e5fcde318117
+SmartGym,ai_planner,app_store,us,2026-08-20,5,7.11.2,27,praise,results,this app has helped me lose 42 pounds,text,604,6820f389fef6
+SmartGym,ai_planner,app_store,us,2026-12-01,5,8.1.2,0,praise,equipment_level_fit,I love that the app gives custom workouts based on level and equipment available.,text,202,afca7a1c6595
+SmartGym,ai_planner,app_store,us,2026-12-09,5,8.1.2,0,praise,replaces_notebook,carrying a notebook around to track my last reps. This app does it all for me,text,152,54bc502e4024
+SmartGym,ai_planner,app_store,us,2024-08-06,1,7.4.7,2,complaint,ai_distrust,it really just seems to be a super simple algorithm that just randomly select workouts based on the body parts you choose,text,957,c7ae988f967d
+SmartGym,ai_planner,app_store,us,2026-01-12,1,7.7.7,0,complaint,ai_distrust,AI must mean advanced ignorance because intelligent isn’t the right term,text,937,935840e95b7a
+SmartGym,ai_planner,app_store,us,2026-02-10,2,7.7.8,1,complaint,wrong_weights,Even after months of use the weights it recommends are kind of all over the place.,text,292,0658945efa34
+SmartGym,ai_planner,app_store,us,2026-02-18,2,7.7.8,0,complaint,paywall_after_onboarding,Wasted my time setting it up and reading through it to not get any benefit from it.,text,144,667cf82c9b7b
+SmartGym,ai_planner,app_store,us,2026-11-06,1,8.1,0,complaint,ai_distrust,Major downhill with AI integration,text,34,2d8018525444
+SmartGym,ai_planner,app_store,us,2026-11-13,2,8.1.1,0,complaint,complexity,The app is way too complicated for me.,text,562,7f9ac324bf31
+SmartGym,ai_planner,app_store,us,2026-11-25,2,8.1.2,0,complaint,watch_sync,It seems like lately syncing my workouts with my Apple Watch is not possible.,text,334,ad8d55b24670
+SmartGym,ai_planner,app_store,us,2026-12-02,1,8.1.2,0,complaint,cancellation,Intentionally difficult to cancel.,text,196,54a1621774b4
+SmartGym,ai_planner,app_store,us,2026-12-06,3,8.1.2,0,complaint,watch_sync,"The watch app has many bugs, not syncing properly",text,187,ead4bb951fd4
+SmartGym,ai_planner,app_store,us,2026-11-25,3,8.1.2,0,request,lifetime_plan,Wish they had a forever version. Been a customer for 3+ years.,text,96,1e0eefe9bdc5
+SmartGym,ai_planner,app_store,us,2026-11-27,2,8.1.2,0,request,rpe_rir,there is no option for rate of perceived exertion (RPE) or reps in reserve (RIR),text,171,f77f144561a3
+SmartGym,ai_planner,app_store,us,2024-06-06,1,7.4.2,0,incident,price_increase,I was paying $2.99 a month for the past 18 months. And now forced to pay more with recent updates.,text,934,e3880bcef486
+SmartGym,ai_planner,app_store,gb,2026-11-08,1,8.1.1,0,incident,free_tier_reduced,"Since then the app functionality is lost, I can’t even update my weights.",text,468,16170cd0827e
+SmartGym,ai_planner,app_store,us,2026-11-29,1,8.1.2,0,incident,data_loss,all of my routines were gone,text,231,80d513bad1a0
+SmartGym,ai_planner,app_store,us,2026-12-08,2,8.1.2,0,incident,data_loss,All workout data prior to February 2026 disappeared.,title,486,810fe9da37b9
+SmartGym,ai_planner,app_store,us,2026-10-12,1,8.0.3,1,inorganic,rating_prompt,They make u rate it before u even get to like try to use it,text,82,b560753e9a9e
+Zing AI,ai_planner,google_play,us,2023-10-16,4,1.0.14,6,praise,replaces_trainer,the next best thing to having a personal trainer,text,497,0b7d00eb8a08
+Zing AI,ai_planner,google_play,us,2023-11-07,5,1.0.15,20,praise,flexible_duration_target,"I can easily adjust my workout to target a different set of muscles, and change the length of my workout if desired.",text,480,cbaa675b510d
+Zing AI,ai_planner,app_store,us,2024-03-04,3,1.62.2,1,praise,muscle_recovery_view,it displays the percentages of muscle fatigue and programs workouts accordingly,text,964,c0b1b27bb61b
+Zing AI,ai_planner,app_store,us,2025-03-28,4,1.102.0,0,praise,swap_when_busy,It allows you to keep your flow going in the gym when a piece of equipment you need is occupied.,text,2263,d95c24ca2bae
+Zing AI,ai_planner,app_store,us,2026-01-09,4,1.118.1,0,praise,ai_chat,the AI trainer has been very helpful for troubleshooting my split and best exercises,text,1286,d240791dd0be
+Zing AI,ai_planner,google_play,us,2026-06-26,5,1.8.0,0,praise,planning_removed,This app building a workout program for you is what makes it awesome.,text,69,effd528ede88
+Zing AI,ai_planner,google_play,us,2024-04-26,1,1.0.23.2,32,complaint,discount_ladder,"each time you turn down a deal, there is a new offer following that at a discounted price",text,448,838a3b4f6570
+Zing AI,ai_planner,google_play,us,2024-07-22,2,,1,complaint,layered_paywall,I payed the 3 month plan just to realise I have to pay 23 euros more for the body scan??,text,499,e655322c5249
+Zing AI,ai_planner,google_play,us,2024-09-30,1,1.0.28,7,complaint,too_easy_ignores_level,very easy body weight workouts even though I said I was a intermediate level and have access to a full gym,text,499,1a1a75aeee7c
+Zing AI,ai_planner,google_play,us,2025-07-03,1,,0,complaint,ignores_injury,I said I have a shoulder injury but it jeeps adding extremely rigorous explosive shoulder exercises.,text,500,9781499f7657
+Zing AI,ai_planner,google_play,us,2026-08-15,2,1.11.1,1,complaint,advertised_feature_missing,"Minimal motion tracking... bait and switch, tbh.",text,353,a675fbf5a8a2
+Zing AI,ai_planner,app_store,au,2026-09-22,2,1.127.0,0,complaint,ai_distrust,"The AI coach asked great question but nothing comes of it, just the same recommendations over and over.",text,374,8abf1057a0c1
+Zing AI,ai_planner,google_play,us,2024-02-27,3,1.0.22.2,24,request,skip_and_return,"Kinda annoying that you can't skip exercises and come back to them. Sometimes, gym equipment is busy being used by someone else.",text,387,3ebd46e947b2
+Zing AI,ai_planner,google_play,us,2026-08-06,5,1.5.1,0,request,custom_exercises,"this could be a great app if you had more exercises to choose from,or were able to add exercises.",text,97,bee2c5e04115
+Zing AI,ai_planner,app_store,us,2025-08-22,1,1.113.0,0,incident,web_checkout_pricing,I’m being charged more than TWICE as much as my wife,text,1353,292dfe00d872
+Zing AI,ai_planner,google_play,us,2026-08-03,1,1.3.2,2,incident,billing_dispute,charges a sneaky $67 auto-subscription every 3 months without sending a single email notification,text,322,4faee77664e8
+Zing AI,ai_planner,app_store,us,2026-11-11,3,1.128.0,0,responsiveness,support_tickets,If you are not online when they respond they close the ticket and the problem remains unresolved.,text,262,dc2f691a32f6
+Zing AI,ai_planner,app_store,us,2026-09-22,1,1.127.0,0,switching,fitbod_cheaper,I have more on Fitbod for $10 a month.,text,89,4d66cb3bc4cc
+Zing AI,ai_planner,app_store,gb,2025-07-15,1,1.110.0,0,inorganic,rating_disbelief,how it has 4.6 stars is beyond me,text,1455,e60252bc4f4d
+Freeletics,ai_planner,app_store,us,2020-07-23,5,6.27.1,25,praise,planning_removed,it keeps me motivated and makes it easy to work out without having to think about it,text,1257,a410c9f7d5aa
+Freeletics,ai_planner,google_play,us,2024-07-15,5,24.26.2,124,praise,value,probably the best 'automatic' workout app for the price,text,264,eaeb2c74ac2d
+Freeletics,ai_planner,google_play,us,2024-11-10,5,24.40.1,206,praise,balanced_adaptive,"balancing the muscle groups so even if one group is sore, I am still able to do the next workout",text,385,1ea05d725c79
+Freeletics,ai_planner,app_store,gb,2026-11-04,5,26.43.0,0,praise,level_equipment_time_fit,"easy to follow exercises based on my level, goals, equipment and time",text,142,1a8550e8c05f
+Freeletics,ai_planner,google_play,us,2026-12-03,5,26.47.1,0,praise,videos,Great videos to do the movements to perfection.,text,67,3151e37b48cf
+Freeletics,ai_planner,google_play,us,2018-12-28,1,5.13.3,290,complaint,paywall_name,"it wanted me to pay. Kinda puzzled me, considering the name is Freeletics",text,471,ee00a012dcd7
+Freeletics,ai_planner,app_store,us,2020-03-22,2,6.9.0,4,complaint,ai_distrust,that’s all marketing BS. There is no AI or adjustments or changes.,text,1324,7a3c16d0d7a7
+Freeletics,ai_planner,google_play,us,2020-03-28,2,6.11.2,136,complaint,loyalty_pricing,"If you want a better price, make sure you unsubscribe and then resubscribe each year!",text,490,05edf4961ec5
+Freeletics,ai_planner,google_play,us,2021-10-24,3,7.40.0,137,complaint,too_hard_for_beginner,knee jumps on my second session!,text,500,76a11f632224
+Freeletics,ai_planner,app_store,us,2024-08-14,2,24.31.2,1,complaint,no_customization,the inability to manually customize makes it very frustrating to use,text,1652,b9d3d81433eb
+Freeletics,ai_planner,app_store,au,2024-10-01,4,24.37.0,0,complaint,no_customization,You pick your goals and then do what computer man says.,text,1772,874019e762ed
+Freeletics,ai_planner,google_play,us,2025-12-21,1,23.9.1,188,complaint,ai_coach_quality,The 'coach' oscillates between workouts that are far too easy or so hard they'll leave you unable to train for a week after,text,500,f5846c3b63fd
+Freeletics,ai_planner,app_store,us,2026-10-22,4,26.41.1,0,complaint,watch_app,the watch app is just garbage,text,442,db29fdc7abdb
+Freeletics,ai_planner,google_play,us,2026-12-03,4,26.47.1,3,complaint,repetitive_plateau,"the sessions will be repetitive, causing a plateau effect",text,356,9b82c592dafe
+Freeletics,ai_planner,app_store,gb,2026-10-18,4,26.40.0,0,request,exclude_for_injury,I would like the option to exclude certain exercises because some keep showing even if I can’t do them due to injury,text,136,3eaacbe8714e
+Freeletics,ai_planner,app_store,gb,2026-10-30,4,26.42.0,0,request,talk_to_coach,wish there was a way to talk to the coach and suggest alternative exercises with options,text,474,0e07ce021abc
+Freeletics,ai_planner,google_play,us,2024-09-07,1,24.34.0,127,incident,renewal_no_refund,Freeletics just charged me $99.99 for a year-long subscription I didn't want!,text,424,3da25d7e4980
+Freeletics,ai_planner,google_play,us,2026-07-13,1,26.26.1,10,incident,renewal_no_refund,Annual subscription auto-renewed with no reminder.,text,499,fc8f8101cfda
+Freeletics,ai_planner,google_play,us,2026-12-02,1,26.46.0,0,incident,renewal_vs_promo,"my 1 year subscription was renewed for approximately 110€, whilst there is a black friday offer for 40€",text,211,1ebcf8f1c25e
+Freeletics,ai_planner,google_play,us,2026-12-02,1,26.47.1,0,incident,off_store_billing,Got snaked into a subscription that has been activated outside of the app store.,text,206,d9178ec176ff
+GymStreak,ai_planner,app_store,us,2021-05-15,4,2.31,0,praise,swap_exercises,what I like best is that you can swap exercises you don’t like,text,712,c0d93f7c586a
+GymStreak,ai_planner,google_play,us,2022-03-27,5,3.1.2,56,praise,exercise_instructions,Shows you exactly how to do workouts. Both by writing instructions & 3D view.,text,497,de85d92ed9a5
+GymStreak,ai_planner,app_store,us,2022-04-17,5,3.1.2,0,praise,planning_removed,It takes the guesswork out of ‘what’ to do and ‘how’ (proper form).,text,800,521569d6a6ab
+GymStreak,ai_planner,google_play,us,2025-09-09,4,6.1.6,16,praise,tracking,it's pretty solid for tracking your progress,text,332,8e57854cffd1
+GymStreak,ai_planner,app_store,us,2026-07-02,5,6.3.11,0,praise,beginner_friendly,very beginner friendly and just an over all great help,text,159,c8ea769001e4
+GymStreak,ai_planner,google_play,us,2022-07-28,1,3.1.4,54,complaint,countdown_paywall,They then flash a one time sale price at you with a 3 minute expiry time before you have even used the app!,text,269,14ba7e6108dd
+GymStreak,ai_planner,google_play,us,2022-10-27,1,3.2.3,4,complaint,workout_quality,it gave me a variety of randomly ordered chest exercises totalling over 30 sets!,text,494,85254ea8c398
+GymStreak,ai_planner,google_play,us,2026-02-12,3,6.2.5,9,complaint,ignores_equipment,I set my goals and my equipment available and all I get are bodyweight and banded workouts?,text,409,3a18dbc4c950
+GymStreak,ai_planner,google_play,us,2026-05-21,1,6.3.9,5,complaint,login_lockout,being locked out of an account I paid for is extremely frustrating,text,420,6796c9c61583
+GymStreak,ai_planner,app_store,us,2026-07-22,1,6.3.12,0,complaint,countdown_paywall,It’s gonna give you a super big discount on a two minute timer.,text,329,625400058c92
+GymStreak,ai_planner,google_play,us,2026-08-19,1,6.4.1,7,complaint,ai_distrust,when it works its mostly ai slop,text,197,14492143819c
+GymStreak,ai_planner,app_store,us,2026-09-15,3,6.4.3,0,complaint,ai_support,it’s all AI customer support which understands like half of the time what I’m looking for,text,1243,58557a0c2abe
+GymStreak,ai_planner,google_play,us,2026-01-26,1,6.2.4,4,incident,ads_then_paywall_2026,The ads make it seem like it would be akin to those gamificagion apps with social elements,text,162,999108629790
+GymStreak,ai_planner,google_play,us,2026-02-04,1,6.2.4,5,incident,ads_then_paywall_2026,asks u questions for 20 minutes long and afterwards u need to pay before U see anything,text,159,eeadf01c1d77
+GymStreak,ai_planner,google_play,us,2026-02-10,1,6.2.5,13,incident,ads_then_paywall_2026,makes you spend several minutes picking everything you want before letting you know that the entire app is behind a pay wall,text,209,5b2c25c1cac0
+GymStreak,ai_planner,google_play,us,2026-01-24,1,6.2.4,34,responsiveness,no_refund_no_reply,there has been no meaningful response and no refund,text,471,513255a6e8fe
+GymStreak,ai_planner,app_store,us,2022-06-07,2,3.1.4,0,inorganic,rating_prompt,asks you to review it every time you click something,text,72,c9c0a9d8d4e5
+GymStreak,ai_planner,app_store,us,2022-10-16,2,3.2.3,5,inorganic,rating_disbelief,These must be paid reviews or people who are beginners in the gym.,text,761,e5ba7ba0b787
+Gravl,ai_planner,app_store,us,2025-01-31,5,1.23.0,1,praise,equipment_profiles,it builds my daily workout using only the equipment I have available at the time,text,1102,c1ddff34bfa7
+Gravl,ai_planner,google_play,us,2025-04-10,5,1.29,19,praise,progressive_overload,suggests when to increase weight and reps to maximize performance,text,499,d2e08f4c80c2
+Gravl,ai_planner,app_store,us,2025-07-24,5,1.34,1,praise,support_data_import,They also imported all my data from my previous app,text,403,5d7277267371
+Gravl,ai_planner,google_play,us,2025-12-12,5,1.36.4,25,praise,value,"price is $60/yr, that's $5 a month. I feel I already get that value from the app",text,488,206bd6c93f04
+Gravl,ai_planner,app_store,us,2026-10-05,4,1.53.1,0,praise,equipment_profiles,being able to tell it which plates my gym actually has makes the workouts feel tailored instead of generic,text,755,e9bfcb57b945
+Gravl,ai_planner,google_play,us,2026-12-08,5,1.54.5,0,praise,simplicity,"it makes lifting very simple for someone who's tried a while to create and stick to routines, while getting overwhelmed by progression and choices",text,200,254c7f2644d3
+Gravl,ai_planner,google_play,us,2026-12-09,5,1.54.5,0,praise,ai_assistant_form_check,I like being able to ask questions and have my form checked. it really is like having your own personal trainer.,text,236,1e6f7b95aaeb
+Gravl,ai_planner,google_play,us,2024-12-30,2,1.20.1,132,complaint,no_trial,cannot commit $60 to TRY an app,text,477,9d46eca223d2
+Gravl,ai_planner,google_play,us,2025-02-06,3,1.22.0,116,complaint,paywall_after_onboarding,"after you go through the entire setup process, THEN they hit you with the sign up for the payment plan",text,496,58f9ed44c668
+Gravl,ai_planner,app_store,us,2025-11-12,1,1.36.2,1,complaint,watch_sync,it constantly loses connectivity to my iPhone,text,461,409390547ae2
+Gravl,ai_planner,google_play,us,2025-11-26,2,1.36.4,9,complaint,ai_distrust,I had to customize around the AI’s suggestions so much,text,497,d4c4bcdfa84a
+Gravl,ai_planner,google_play,us,2026-04-27,4,1.42.2,1,complaint,weights_too_heavy,the AI sometimes greatly overestimates strength capabilities when suggesting weight progression,text,499,089e0c2fc9d1
+Gravl,ai_planner,app_store,us,2026-07-12,1,1.48,0,complaint,weights_too_heavy,It regularly attempts to push me into weights I can’t handle.,text,803,994ba4ba1e59
+Gravl,ai_planner,google_play,us,2026-08-18,2,1.51,21,complaint,paywall_after_onboarding,it did not ask for that until I had spent 10 minutes loading all information,text,330,29cb5fa1e3e7
+Gravl,ai_planner,google_play,us,2026-09-19,1,1.52.1,1,complaint,weights_too_heavy,It wanted me to do a 110 lb plate-loaded chest press as a warm-up,text,500,f7f4e3dc7bf7
+Gravl,ai_planner,app_store,us,2026-12-04,5,1.54.5,0,request,injury_input,Wish it had a feature where you could ad an injury then that would adjust my weights and workouts accordingly,text,109,199b4dfab10c
+Gravl,ai_planner,app_store,us,2026-11-04,1,1.53.6,0,incident,comparative_ads,could you please stop publicly attacking other apps?,text,319,9d03da98dbdc
+Gravl,ai_planner,app_store,us,2026-11-26,5,1.54.4,0,incident,promo_pricing,Seeing a ton of advertisements right now for $6 bucks for this app. I’m paying $15.,text,115,57ee99190e69
+Gravl,ai_planner,app_store,us,2025-05-03,5,1.30.0,1,switching,from_fitbod,"Stumbled upon Gravl, via Reddit. At first I figured it was just a Fitbod clone.",text,916,6e146c00d8a5
+Gravl,ai_planner,app_store,us,2026-10-12,1,1.53.4,0,switching,from_fitbod,It's literally the reason I moved away from Fitbod.,text,321,408b1db83d2e
+Gravl,ai_planner,google_play,us,2026-03-13,1,,1,inorganic,rating_disbelief,1 star due to fake reviews claiming it's free to use.,text,270,70564b90a124
+Planfit,ai_planner,google_play,us,2023-09-20,5,3.60.5,20,praise,free_tier,you can still get everything you need with the free plan and not have to pay like $120 for other apps,text,403,f3c26c1fb3fb
+Planfit,ai_planner,google_play,us,2024-02-22,5,3.72.4,69,praise,adapts_to_condition,"It's nice to be able to tell the app that ""I'm not feeling 100% today"" and have it changed the routine",text,469,7533b0cc3bed
+Planfit,ai_planner,app_store,us,2024-06-18,5,3.87.6,7,praise,gym_equipment_lookup,you don't have to manually select which machines they do and do not have,text,927,7d7963e0ef9e
+Planfit,ai_planner,app_store,us,2026-10-22,5,3.250.2,0,praise,beginner_guidance,Didn’t really know what to do in the gym. Started to see results fast when I started using this app,text,269,a750e37f73a5
+Planfit,ai_planner,google_play,us,2026-11-15,5,3.256.4,3,praise,free_tier_ad_unlock,just watch one ad and you unlock that days workout,text,230,b7b5b110c543
+Planfit,ai_planner,app_store,us,2024-07-17,2,3.91.3,0,complaint,offline,Does not work offline,title,501,334926499509
+Planfit,ai_planner,google_play,us,2024-10-07,1,3.98.3,53,complaint,paywall_after_onboarding,"at the very end, it tried to get me to sign up for a paid subscription. It was around $104/year.",text,487,cf6a4b4aed91
+Planfit,ai_planner,app_store,us,2025-04-02,3,3.118.13,0,complaint,ignores_exclusions,you can exclude exercises that you do not want to do BUT the app will still stick them in the workout plan,text,677,f954859001c8
+Planfit,ai_planner,app_store,us,2025-05-01,3,3.120.11,0,complaint,watch_app,the Apple Watch app is VERY buggy,text,577,75f89cf3518e
+Planfit,ai_planner,google_play,us,2025-06-03,3,3.122.6,10,complaint,ignores_injury,"This seems like a good resource if you're not injured, but otherwise, stick to a real PT",text,317,06d199128c40
+Planfit,ai_planner,google_play,us,2025-10-26,2,3.146.3,0,complaint,ignores_equipment,I told it Bodyweight exercises but it kept giving me dumbell and machine exercises,text,456,0df8a6154fc2
+Planfit,ai_planner,google_play,us,2026-11-23,3,3.258.12,0,complaint,ignores_goal,they have been giving me things like stair master and biking,text,315,193e1b46b179
+Planfit,ai_planner,app_store,us,2023-11-01,5,3.62.4,7,request,injury_input,an area where end user is asked for current body injuries so that the exercises are suggested factoring that,text,396,2c9fceb0cd14
+Planfit,ai_planner,app_store,us,2026-09-09,4,3.235.7,0,request,free_exercise_replace,I wish being able to replace exercises was available for free. Sometimes machines aren’t available,text,155,d92eb13d6b10
+Planfit,ai_planner,app_store,us,2026-04-03,1,3.182.5,0,incident,charged_during_trial,two days into the free trial they charge me 40$,text,210,4c0952c06408
+Planfit,ai_planner,app_store,us,2026-08-25,1,3.231.3,0,incident,charged_during_trial,It said 7 day free trial and it charged me $86.89 the same day I started the free trial.,text,366,953b3eefbc1b
+Planfit,ai_planner,google_play,us,2026-12-10,1,1.0.0,0,incident,data_loss,"App has reset all my data, I would like a refund.",text,175,4442588ede58
+Planfit,ai_planner,app_store,us,2026-08-03,1,3.224.8,0,inorganic,rating_prompt,stop asking me for reviews every20 seconds,text,104,fcc388f0020b
+BodBot,ai_planner,google_play,us,2019-01-02,5,4.74,134,praise,injury_accommodation,none of them could take into account the injuries I have that can prevent me from doing certain exercises,text,378,56e23e611582
+BodBot,ai_planner,google_play,us,2019-01-02,5,4.74,134,praise,better_than_trainers,has been better for me than most of the personal trainers I've worked with,text,378,56e23e611582
+BodBot,ai_planner,app_store,us,2019-06-20,5,6.69,14,praise,adapts_in_workout,It keeps me pushing myself by adjusting my workouts based on how difficult sets were.,text,1121,87631e16d4a1
+BodBot,ai_planner,google_play,us,2019-12-17,5,5.29,163,praise,equipment_fit,The ability to add or remove equipment has been great,text,767,b192c16d18b8
+BodBot,ai_planner,google_play,us,2020-02-05,5,5.42,120,praise,adapts_in_workout,It will change up your reps or weight on demand & in between sets too!,text,675,5155850af110
+BodBot,ai_planner,app_store,us,2026-05-26,5,9.06,0,praise,long_tenure,BodBot has been my key training app for almost a decade and going strong.,text,129,e1168f5f3695
+BodBot,ai_planner,google_play,us,2023-12-09,3,6.168,96,complaint,repetitive_bias,It positively LOVES hamstring and shoulder exercises and V-sit holds.,text,468,40880785e43c
+BodBot,ai_planner,app_store,us,2025-11-06,1,8.92,0,complaint,ai_distrust,"AI non-existant, just algorithms.",title,682,89d7a77d7520
+BodBot,ai_planner,google_play,us,2025-11-08,2,6.243,58,complaint,stale_weights,I no longer want to keep remaking everything daily.,text,483,556692e99558
+BodBot,ai_planner,app_store,us,2026-01-28,1,9.0,0,complaint,complexity,The app requires a LOT of familiarization and setup before you can use it,text,455,935a61bc01bf
+BodBot,ai_planner,google_play,us,2026-06-15,1,6.273,2,complaint,offline,There is no offline mode so you can't get your workout loaded before you go to the gym,text,498,4344e3d1e52c
+BodBot,ai_planner,google_play,us,2026-11-29,2,6.301,6,complaint,paywall_after_onboarding,be upfront about it instead of making me waste 20 minutes putting in my information and preferences before telling me how much it costs,text,332,438f1a9d65b6
+BodBot,ai_planner,app_store,us,2026-03-11,4,9.01,0,request,regressions,I wish I had a way to tell the app that a particular exercise is out of my ability and it offer alternative options,text,241,1cac74341cba
+BodBot,ai_planner,google_play,us,2026-05-28,5,6.267,18,request,menstrual_cycle,Could you pls account for periods?,text,499,3d157cbee066
+BodBot,ai_planner,google_play,us,2026-11-18,1,6.301,1,request,conversational_editing,Needs a chatgpt or similar chatbot api to allow conversationally editing exercise preferences.,text,494,a8e05bb0cfb6
+BodBot,ai_planner,google_play,us,2026-12-05,4,6.303,0,request,on_demand_workout,I wish it had on demand on click workout. I don't stick to a weekly schedule,text,87,c4eb59daf4b3
+MyFitCoach,ai_planner,google_play,us,2024-02-09,5,4.64,11,praise,planning_removed,it takes the out the complicated decision making at commercial gyms,text,493,a2cb2adbd86a
+MyFitCoach,ai_planner,google_play,us,2024-09-30,4,4.71,11,praise,adaptive_progression,I like that it adjusts my workout based on my previous set,text,496,6ac84f1f4ac9
+MyFitCoach,ai_planner,google_play,us,2025-05-10,5,4.79,11,praise,swap_exercises,if you dont like your excerice you can easily replace it with something different that still targets your group,text,290,fc4589cd95f4
+MyFitCoach,ai_planner,app_store,us,2026-11-09,5,1.23.1,0,praise,machine_confidence,It helped me gain confidence in how to use many machines at the gym that I was afraid to use,text,1060,1ee68c5ccc78
+MyFitCoach,ai_planner,app_store,us,2026-11-12,5,1.23.1,0,praise,adapts_to_breaks_injury,"It adjusts quickly if I’ve had to take time off, it adjusts to certain workouts because of my back",text,233,c54c9d7be55e
+MyFitCoach,ai_planner,google_play,us,2024-09-23,1,4.71,24,complaint,paywall_after_onboarding,don't make the app free and then charge after the onboarding process,text,252,ab37f1d1bcdc
+MyFitCoach,ai_planner,app_store,us,2024-11-21,1,1.16,1,complaint,ad_mismatch,The ad I saw for this app on instagram didn’t fit the way the app was built.,text,330,d44a5a1aa8c0
+MyFitCoach,ai_planner,app_store,us,2026-11-21,1,1.23.2,0,complaint,limited_swaps,There are very limited choices when you need to swap and exercise for a different machine type,text,178,3febad6333b1
+MyFitCoach,ai_planner,app_store,us,2026-11-26,1,1.23.2,0,complaint,bugs,I've had multiple workouts that the app simply doesn't record,text,1172,d0ceb0128775
+MyFitCoach,ai_planner,google_play,us,2026-12-02,2,4.104,0,complaint,paywall_after_onboarding,you have to pay to see the results of the questionnaire,text,205,b7568201420e
+MyFitCoach,ai_planner,google_play,us,2024-09-28,4,4.71,17,request,save_multiple_plans,you have to start a new workout and the old one and stats are lost forever,text,496,b343bd33b53d
+MyFitCoach,ai_planner,google_play,us,2025-07-11,1,4.82,18,incident,guarantee_conditions,Their money back guarantee isn't good unless you've done at least 8 60 minute sessions in a two week span,text,496,1ad136083ee0
+MyFitCoach,ai_planner,app_store,us,2026-10-12,1,1.22.4,0,incident,web_billing_cancellation,cancelled via subscriptions in IOS…well that doesn’t actually cancel the subscription! You have to cancel on their website.,text,247,326d81b01c64
+MyFitCoach,ai_planner,google_play,us,2026-11-11,1,,0,incident,web_billing_cancellation,charged me again even after I cancelled and now the AI agent just keeps sending me the same information,text,161,ebb391790232
+MyFitCoach,ai_planner,app_store,us,2026-10-06,1,1.22.3,0,responsiveness,chatbot_support,Reaching out to customer service puts you in contact with a chat bot that can’t answer basic questions.,text,375,14fc26023342
+MyFitCoach,ai_planner,app_store,us,2025-07-23,1,1.17.9,0,switching,llm_alternative,you can simply use AI to create better workouts for free,text,484,b8ce2cf1b1b6
+MyFitCoach,ai_planner,google_play,us,2026-12-02,2,4.104,0,switching,llm_alternative,which I was able to get more for free through Gemini or any other AI,text,205,b7568201420e
+Dr. Muscle,ai_planner,app_store,us,2019-04-27,4,2.5.997,0,praise,replaces_trainer,I think this app probably would make a sensible alternative to a personal trainer for a lot of people.,text,570,e96dd6913564
+Dr. Muscle,ai_planner,google_play,us,2020-07-15,5,2.6,28,praise,plateau_broken,have been progressively increasing strength in virtually every lift the entire time,text,549,653f3f42c041
+Dr. Muscle,ai_planner,google_play,us,2021-02-14,5,2.6,16,praise,autopilot,all I have to do is show up and do what I'm told,text,124,5f68e03a6406
+Dr. Muscle,ai_planner,app_store,us,2025-09-08,5,3.2508.1914,0,praise,progressive_overload,it makes it so much easier to advance in progressive overloading my lifts,text,359,4f2954e2a669
+Dr. Muscle,ai_planner,google_play,us,2026-02-17,5,4.2602.0823,1,praise,human_oversight,overseeing the AI and checking in with me every so often to help me stay on track,text,347,411d2ed20927
+Dr. Muscle,ai_planner,google_play,us,2022-02-19,3,2.6,8,complaint,wrong_weights,it tried to increment my weighted crunch from 12 reps at 20 lbs to 8 reps at 75 lbs!,text,367,ace26c900cb9
+Dr. Muscle,ai_planner,app_store,us,2023-01-30,2,2.6.2184,2,complaint,repetitive,In 7 months the app changed exercises twice.,text,2324,868188e44750
+Dr. Muscle,ai_planner,app_store,us,2023-06-07,1,2.6.2267,2,complaint,ux,The app looks like it’s webpage after webpage on the phone,text,292,b8b6819c901f
+Dr. Muscle,ai_planner,google_play,us,2023-12-20,3,2.6,4,complaint,price,I just can't justify a price which is more than my gym membership,text,326,4c6f18a58415
+Dr. Muscle,ai_planner,google_play,us,2024-07-15,1,2.7,13,complaint,price,"For >$500/year, Dr Muscle falls short.",text,500,cb1d434fe9f6
+Dr. Muscle,ai_planner,google_play,us,2026-05-06,1,4.2604.2030,0,complaint,ai_distrust,gives you a cookie cutter response that has nothing to do with what you asked it,text,480,f47d07a15c13
+Dr. Muscle,ai_planner,google_play,us,2026-08-04,1,4.2607.2138,1,complaint,repetitive,pretty much the same 7 exercises ad infinitum,text,73,13ea39927659
+Dr. Muscle,ai_planner,app_store,us,2025-07-28,1,3.2507.1111,0,incident,data_loss,"All of the progress, work outs, accomplishments, PRs, weight history, all gone.",text,363,d8cc4c982218
+Dr. Muscle,ai_planner,app_store,us,2025-10-24,1,3.2509.2618,0,responsiveness,ai_bot_support,There is ZERO customer support - just some AI bot.,text,672,ac191e636771
+Dr. Muscle,ai_planner,app_store,us,2025-03-24,4,2.9.2897,0,switching,fitbod_price_anchor,I downloaded it looking for an alt for fitbod’s $69.99/yr.,text,838,1878f0d600f6
+JuggernautAI,ai_planner,google_play,us,2021-01-09,5,1.0.4,18,praise,like_a_coach,It's hard to imagine how anything could be closer to having a real coach with you.,text,381,1a2c57d1a5f1
+JuggernautAI,ai_planner,app_store,us,2021-05-24,5,1.2.2,1,praise,autoregulation,The system adjust to you and your fatigue level in real time.,text,398,6e932481876b
+JuggernautAI,ai_planner,app_store,us,2022-02-13,4,1.2.7,0,praise,replaces_spreadsheets,"I don’t need 1,000 spreadsheet anymore to build my plans.",text,1205,f21d846d8d8b
+JuggernautAI,ai_planner,google_play,us,2022-05-25,4,1.3.3,20,praise,schedule_flexibility,Best app program I've ever seen for someone who wants to get stronger but also has a life outside the gym.,text,500,d56e6cad9531
+JuggernautAI,ai_planner,app_store,us,2026-07-29,5,2.6.6,0,praise,results,have achieved new PRs even at 50,text,162,a56be843049e
+JuggernautAI,ai_planner,google_play,us,2021-07-27,3,1.2.6,32,complaint,price,they need to drop the price down to like $15/mo,text,410,ce8aae24eedd
+JuggernautAI,ai_planner,google_play,us,2021-08-18,1,1.2.7,27,complaint,paywall_after_onboarding,put the $34.99 charge up front before we answer numerous questilons,text,372,9c27c28303f6
+JuggernautAI,ai_planner,google_play,us,2022-01-08,1,,24,complaint,price,"This is an app... a pre-programmed, already written algorithm.",text,490,81e8f0572679
+JuggernautAI,ai_planner,app_store,us,2022-03-07,1,1.2.7,0,complaint,excess_volume,the powerbuilding app CRUSHES me with volume no matter what parameters I set up,text,766,d188466a8453
+JuggernautAI,ai_planner,app_store,us,2023-10-11,1,1.7.5,1,complaint,ai_distrust,AI in moniker only,title,945,c778b4cbf269
+JuggernautAI,ai_planner,app_store,us,2025-05-15,4,2.4.1,1,complaint,session_length,expects the workout to be around 1.5-2 hrs to complete,text,507,644fdda34a64
+JuggernautAI,ai_planner,app_store,us,2026-01-02,1,2.5.11,0,complaint,injury_handling,Why does it ask you if you are rehabing an injury or if your muscle groups are fatigued if the app prescribes you to squat every session anyway?,text,217,fee3db2136cb
+JuggernautAI,ai_planner,google_play,us,2026-02-18,1,2.5.11,1,complaint,ai_distrust,It does not adjust mid session or even mid week or month to suit strength or energy levels or injury.,text,494,971f7d5239cb
+JuggernautAI,ai_planner,google_play,us,2026-03-25,1,2.5.11,3,complaint,ai_expectation_gap,I was under the impression that you could chat with the AI to set up your workouts based on what equipment you have but that's not the case.,text,382,ac4434c5f297
+JuggernautAI,ai_planner,google_play,us,2026-04-07,1,,1,complaint,paywall_after_onboarding,has you fill out a long questionnaire and then doesn't let you proceed unless you pay 35$/mo for premium,text,167,4369eb44054b
+JuggernautAI,ai_planner,google_play,us,2026-08-31,2,3.0.8,0,complaint,bugs,love the program but the app is unbelievably glitchy,text,109,d57401adf33d
+JuggernautAI,ai_planner,google_play,us,2026-07-30,4,2.6.6,0,request,rearrange_days,would be nice if you could rearrange training days,text,310,c4ae093a9243
+JuggernautAI,ai_planner,google_play,us,2025-09-04,1,2.5.6,0,switching,llm_alternative,Chatgpt prints better programming,text,497,09f366c2ba73
+Arise,ai_planner,app_store,us,2026-02-09,4,1.3.6,0,praise,gamification,"if you miss a Daily Quest, the penalty is a reduction in “XP”",text,1435,fae46c9a4fb5
+Arise,ai_planner,google_play,us,2026-09-10,5,1.4.8,50,praise,routine_building,I appreciated this app helping me setup/stick to a routine.,text,491,d1299aca068a
+Arise,ai_planner,google_play,us,2026-09-12,5,1.4.8,14,praise,gamification,"Tracking my stats (Strength, Agility, etc.) like an RPG makes real-life progress addictive.",text,267,c99fba11c6d6
+Arise,ai_planner,google_play,us,2026-11-11,5,1.4.10,19,praise,alternative_exercises,I love how ot provides other workouts that use the same muscles,text,352,e714408ddaa7
+Arise,ai_planner,app_store,us,2026-07-02,3,1.4.1,1,complaint,login_bug,every time i open the app i have to enroll all over again,text,204,a60f672de98b
+Arise,ai_planner,google_play,us,2026-09-10,5,1.4.8,50,complaint,discount_ladder,"Protip, don't select the first paid option, as it drops the price down if you decline.",text,491,d1299aca068a
+Arise,ai_planner,google_play,us,2026-09-18,1,1.4.8,55,complaint,discount_ladder,predatory full price subscription is slapped in your face only to be immediately followed by a cheaper offer,text,391,b8a5f6074244
+Arise,ai_planner,google_play,us,2026-10-30,1,1.4.10,5,complaint,ignores_equipment,I had clearly mentioned I don't have any gym equipment and preferred body weight exercises only.,text,500,fe3f9d2bead6
+Arise,ai_planner,google_play,us,2026-11-03,1,1.4.10,55,complaint,paywall_after_onboarding,only to reveal a hidden paywall at the final step. (but not before asking you to rate them 5 stars),text,387,2ff79660e762
+Arise,ai_planner,app_store,us,2026-11-24,1,1.4.10,0,complaint,subscription_not_recognised,it logged me out and now it won’t recognize my subscription,text,330,0f6f6dc97163
+Arise,ai_planner,google_play,us,2026-12-08,2,1.4.10,1,complaint,ai_distrust,"fir a system supposedly backed by AI there is no actual conversation about goals, starting point, or ability",text,391,071c82cdced5
+Arise,ai_planner,google_play,us,2026-12-10,3,1.4.10,0,complaint,ignores_level_equipment,what begginer can do clap push ups? and i said i have no equipments,text,485,35e841736cd6
+Arise,ai_planner,app_store,us,2026-11-15,4,1.4.10,0,request,ranked_duels,ranked head to head duels too would be cool,text,166,6d3d21aaa561
+Arise,ai_planner,app_store,us,2026-05-14,1,1.3.8,2,incident,refund_dispute,Money back guarantee is a lie,title,511,1f403706087e
+Arise,ai_planner,google_play,us,2026-07-12,4,1.4.2,8,incident,price_points,"As of July 2026, $4.99/wk or $39.99/yr.",text,334,e43783dcbf27
+Arise,ai_planner,app_store,us,2026-08-08,3,1.4.8,1,incident,ads_claim_free,I was told in a YouTube ad that this was a free app and that I wouldn’t have to pay.,text,639,3a0c1023a25d
+Arise,ai_planner,google_play,us,2026-07-29,1,1.4.6,46,switching,human_trainer,"I will give 1000 monthly to my gym trainer, and he can actually push my limits.",text,485,8ff5bb5f0e44
+Arise,ai_planner,app_store,us,2026-07-12,1,1.4.4,0,inorganic,rating_disbelief,Beware of bot reviews,text,188,cb79a790ac18
+Arise,ai_planner,google_play,us,2026-07-29,1,1.4.6,12,inorganic,rating_prompt_before_use,Asks for a Google review before ever showing a price or asking for money.,text,500,635eeb6df13b
+Arise,ai_planner,app_store,us,2026-08-30,3,1.4.8,0,inorganic,rating_prompt_before_use,I haven’t even started exercising but I have to rate the app,text,60,bad6e4d9fc39
+Arise,ai_planner,google_play,us,2026-12-06,1,1.4.10,0,inorganic,rating_prompt_before_use,asking for a review before signing up is insane,text,181,43ba38abd792
+Muscle Monster,ai_planner,app_store,us,2024-11-02,5,2.7.2,1,praise,planning_removed,This app creates my workout and it is something that I can easily follow.,text,431,128a35f4d02d
+Muscle Monster,ai_planner,google_play,us,2026-07-11,5,3.22.0,48,praise,structured_beginner_plans,21-day plans are well structured and easy to stick to for beginners,text,483,78abb129c8d8
+Muscle Monster,ai_planner,app_store,us,2026-12-07,5,3.28.0,0,praise,instructions,"The instructions are clear, the diagrams are helpful and the voice encouraging.",text,96,1bf7fe8ab380
+Muscle Monster,ai_planner,google_play,us,2026-12-09,5,3.28.0,0,praise,cheaper_than_trainer,at a fraction of what a personal trainer would cost,text,281,629a6b0bd44b
+Muscle Monster,ai_planner,app_store,us,2024-03-12,1,1.5.0,2,complaint,ad_mismatch,there is no single exercise showed in this app that uses a gym equipment,text,459,31be8b985a83
+Muscle Monster,ai_planner,google_play,us,2026-07-01,1,3.21.0,2,complaint,ignores_equipment,the ai generator constantly gives me gym equipment to use even though I have specified I only have dumbells,text,496,d2eff563c03a
+Muscle Monster,ai_planner,google_play,us,2026-07-17,1,3.22.1,2,complaint,discount_ladder,"Every time you cancel,they drop the price.",text,500,331c98bec24d
+Muscle Monster,ai_planner,app_store,us,2026-12-09,1,3.28.0,0,complaint,aggressive_upsell,All AI and force you for subscription like Temu and Shein apps.,text,63,dc52fb1f5e07
+Muscle Monster,ai_planner,app_store,us,2026-08-03,4,3.23.0,0,request,equipment_settings,I wish there was a way to put in what equipment you have or don’t have to update the workouts.,text,418,fabf13184f4a
+Muscle Monster,ai_planner,app_store,us,2025-07-29,1,3.3.1,1,incident,refund_conditions,you have to have used the product for 15 days and prove it but must cancel within 30 days,text,679,0191fcc5edd6
+Muscle Monster,ai_planner,google_play,us,2026-11-05,1,3.26.0,23,incident,checkout_addon,I was charged an additional 34.95 for an ebook I did not purchase!,text,362,343ab5196d40
+Muscle Monster,ai_planner,google_play,us,2026-07-18,3,3.22.1,2,switching,llm_alternative,You can get the same results if not better from An AI platform of your choice.,text,275,fe037e86c3ba
+Muscle Monster,ai_planner,google_play,us,2026-07-25,3,3.21.0,1,inorganic,rating_disbelief,"if you're downloading this app only because of its high 5-star rating, I'd suggest looking a little deeper",text,490,651052bfc114
+Muscle Monster,ai_planner,app_store,us,2026-10-12,5,3.25.0,0,inorganic,incentivised_review,I am leaving this review to get free trail for few days then will decide,text,98,530066b5ef1b
+Muscle Monster,ai_planner,app_store,us,2026-10-16,1,3.26.0,0,inorganic,incentivised_review,Stupid app made me give a review for free trial,text,54,7cc1b840d641
+Muscle Monster,ai_planner,google_play,us,2026-12-02,5,3.28.0,0,inorganic,incentivised_review,this is compulsory to post 5 star in order to get premium service for 7 days free,text,149,2138a4bfe34b
+Muscle Monster,ai_planner,google_play,us,2026-12-09,5,,0,inorganic,incentivised_review,this app gives you free redemption code for giving 5 star,text,94,b925d1da85a2
+Pro Gym Workout,ai_planner,google_play,us,2020-03-05,5,5.3,393,praise,gym_confidence,thanks to this app im getting more confident in my workouts in the gym,text,440,45143f2dc80a
+Pro Gym Workout,ai_planner,google_play,us,2020-03-20,5,5.3,327,praise,exercise_demos,this one has the best examples of how to do the exercise properly,text,324,3ff4c4689ce0
+Pro Gym Workout,ai_planner,google_play,us,2020-07-22,5,5.4,461,praise,free_content,you can be fit without paying for it,text,334,399787d01125
+Pro Gym Workout,ai_planner,google_play,us,2021-08-16,3,5.4,250,complaint,repetitive,It's redundant and you will hit a plateau.,text,250,2ddb6c45b2d2
+Pro Gym Workout,ai_planner,google_play,us,2024-02-08,1,6.0,74,complaint,repetitive,"The app has only one day of exercise, which is repeated every day for the whole plan.",text,425,1821c4316738
+Pro Gym Workout,ai_planner,google_play,us,2026-08-19,1,6.6,5,complaint,no_tracking,it doesn't track workouts completed,text,297,fb0271432e95
+Pro Gym Workout,ai_planner,google_play,us,2026-09-05,1,6.6,0,complaint,paywall_after_onboarding,how about you charge first before wasting my time first!,text,56,8a2c83925fbd
+Pro Gym Workout,ai_planner,google_play,us,2026-07-27,1,,0,incident,paid_content_relocked,where are all the workouts that I bought,text,83,3f9f9432c235
+Pro Gym Workout,ai_planner,google_play,us,2026-09-12,1,6.6,0,incident,ai_subscription_shift_2026,it used to be very simple app.. but now everything is ads and ai thing,text,96,a5000c562590
+Pro Gym Workout,ai_planner,app_store,us,2026-11-10,4,2.4,0,incident,free_plans_removed,the free programs were my go to,text,302,d347e40a4f2e
+Pro Gym Workout,ai_planner,google_play,us,2026-11-16,1,,0,incident,ai_subscription_shift_2026,Ai Update worst update I don't like this I like earlier app,text,59,b17792c689e4
+Caliber,human_coaching,google_play,us,2021-03-16,4,1.1.16,3,praise,coach_adapts_to_equipment,With Cailber I've been able to make progress with a pair of 15 lbs dumbbells.,text,552,e7ea2239c968
+Caliber,human_coaching,google_play,us,2022-12-26,5,2.5.3,20,praise,progress_stats,motivates you to keep going,text,368,5f4e25efcebb
+Caliber,human_coaching,google_play,us,2023-01-23,5,2.5.3,24,praise,beginner_guidance,fantastic for someone like me who's nervous and self conscious trying to figure out what to do,text,478,72a476c4c132
+Caliber,human_coaching,app_store,us,2024-12-16,5,4.2.4,1,praise,coach_accountability,"Whenever I send him a message, he responds quickly",text,1083,3bed39cdae67
+Caliber,human_coaching,google_play,us,2026-12-01,5,5.18.0,0,praise,free_tier,All. For. Free. Havent spent a penny.,text,195,d2238d1e87ea
+Caliber,human_coaching,app_store,us,2026-12-02,5,5.18.0,0,praise,free_tier,The free version is so good it feels like a premium version.,text,197,426a23da77d0
+Caliber,human_coaching,app_store,us,2026-12-09,5,5.18.0,0,praise,coach_accountability,"Appreciate the accountability, tracking, and the work with my trainer",text,95,05b7ca06034f
+Caliber,human_coaching,app_store,us,2023-02-19,1,3.0.2,1,complaint,coaching_commitment_price,without first plunking down $600 for a three-month commitment,text,1000,fc5a342ae98f
+Caliber,human_coaching,google_play,us,2023-06-07,1,3.1.8,34,complaint,upsell_popups,each time you open the app you have to close 3 popups!!!!,text,454,d6c019ad7f52
+Caliber,human_coaching,app_store,us,2023-12-06,1,3.2.1,2,complaint,coach_generic,"The trainer, while nice, offered very generic messages 1-2x per week.",text,1155,80b0dfaaba3f
+Caliber,human_coaching,app_store,us,2024-08-12,2,4.1.6,0,complaint,offline,it simply refuses to load without an internet connection,text,805,faa72ffbe97c
+Caliber,human_coaching,google_play,us,2026-04-11,1,,0,complaint,paywall_after_onboarding,after answering a bunch of questions they want you to pay a monthly or annual fee to see the programs they designed for you,text,158,633f31355aa0
+Caliber,human_coaching,google_play,us,2023-10-17,3,3.1.25,21,request,auto_progression,Automatic weight progression is a basic function that most competitor apps have,text,500,4bbb70d9e22d
+Caliber,human_coaching,google_play,us,2025-08-05,1,5.5.1,16,incident,free_features_paywalled,Substitutions on workouts are not free. Creating a custom exercise is NOT free. These features used to be free.,text,397,895498df78ce
+Caliber,human_coaching,google_play,us,2026-02-16,4,5.12.0,2,incident,free_features_paywalled,discovered tracking cardio is paywalled,text,497,49b0ccfdc8d4
+Caliber,human_coaching,google_play,us,2026-08-31,1,5.15.1,4,incident,free_features_paywalled,A lot of previously free features have been taken out of the basic version and put behind a paywall.,text,493,6678845d4027
+Caliber,human_coaching,google_play,us,2025-10-11,1,5.7.1,0,switching,to_strong,I now use the Strong App instead because I can write all my templates at once,text,498,9bf3e983171f
+Future,human_coaching,app_store,us,2021-05-20,5,3.1.6,46,praise,accountability,I don’t want to let my trainer down!,text,1200,b3893ebec33a
+Future,human_coaching,google_play,us,2023-05-27,5,1.7.3,8,praise,coach_adapts_schedule,"my coach can switch up my weekly routines at any time to accommodate my changing schedule, travel, and workout plans with friends",text,356,c3a62b569d41
+Future,human_coaching,google_play,us,2025-12-24,5,4.9.5,0,praise,consistency,Helped keep me consistent which has been my #1 struggle.,text,88,1ea70326f8ef
+Future,human_coaching,app_store,us,2026-11-12,5,2026.21,0,praise,human_over_ai,No ai could do for me what she does!,text,175,366bbcd61c2c
+Future,human_coaching,app_store,us,2026-11-14,5,2026.21,0,praise,accountability,"My trainer is a constant call to action, with a human touch.",text,368,303e601a972a
+Future,human_coaching,app_store,us,2020-08-19,1,2.8.0,2,complaint,coach_ignored_feedback,The personal trainer I had incorporated none of my feedback into my weekly workout routines.,text,897,ea6a0b61fb01
+Future,human_coaching,app_store,us,2023-05-10,2,3.14,0,complaint,remote_coach_limits,"the remote trainer was not able to provide the level of expertise, including modifications and alternatives, that a live, in-person trainer would be able to",text,1516,4fb181aa8a4c
+Future,human_coaching,app_store,us,2023-08-20,1,3.22,1,complaint,price,"At a monthly price tag of $200, the app is simply not worth it in my opinion.",text,2284,15d4da9834af
+Future,human_coaching,google_play,us,2024-04-05,1,3.3.5,8,complaint,android_parity,I am paying the same amount as Apple users and I get less features,text,369,75f3a68c163f
+Future,human_coaching,google_play,us,2025-11-16,2,4.8.9,14,complaint,android_parity,this version still lacks basics like exercise history and mid-session swaps,text,490,c381fbb06ce4
+Future,human_coaching,google_play,us,2026-05-12,4,5.1.29,1,complaint,app_vs_coach,"The coach experience deserves 5 stars. Unfortunately, the app experience has been trending in the wrong direction.",text,267,d1a6709027a8
+Future,human_coaching,google_play,us,2026-07-23,1,5.1.39,1,complaint,android_parity,Android app feels like an afterthought,text,38,a58a836824ad
+Future,human_coaching,app_store,us,2026-07-29,3,2026.13,0,complaint,affordability,wellness is gate-kept by the well-off,text,2083,cc1be64021cd
+Future,human_coaching,app_store,us,2026-11-09,1,2026.21,0,complaint,watch_app,The amount of issues I’ve had with the watchOS not loading.,text,350,076e9ffc4d80
+Future,human_coaching,google_play,us,2025-05-28,4,4.6.0,1,request,offline_workouts,there should be a way to download workouts to use when you're somewhere without service,text,500,6515098d5e5a
+Future,human_coaching,app_store,us,2023-10-04,1,3.28,1,incident,price_increase_2023,This app was great until they raised the price.,title,1372,a3ecd793a3bf
+Future,human_coaching,app_store,us,2023-10-24,2,3.29.1,1,incident,price_increase_2023,Service level is dropping off and price going up,title,1600,540e3bec6e9f
+Future,human_coaching,app_store,us,2026-10-21,1,2026.19,0,incident,coach_reassigned,my coach was reassigned and I was handed off like a ticket in a queue,text,675,31a964faa7a9
+Future,human_coaching,app_store,us,2023-11-05,1,3.30,2,inorganic,planted_review_claim,Don’t trust the 5 star recent reviews,title,497,8eac466143aa
+Trainwell,human_coaching,app_store,us,2021-06-17,5,14.1,4,praise,human_accountability,"On the other end of this app, however, is an actual human being, who can work around my schedule and equipment",text,1352,527bfea0ee54
+Trainwell,human_coaching,google_play,us,2023-07-06,5,1.20230624.1,16,praise,cheaper_than_in_person,"having a coach helps me to stay accountable, without the pricetag of 1-on-1 personal trainer sessions",text,389,daf58e94106d
+Trainwell,human_coaching,google_play,us,2023-07-07,4,1.20230624.1,5,praise,consistency,I've never been more consistent with exercise,text,322,1e24b42222ca
+Trainwell,human_coaching,google_play,us,2025-06-11,5,1.20250527.1,9,praise,human_accountability,Having an actual human trainer to be accountable to plus wanting to maintain my streak have kept me in the game.,text,445,43b0415542c8
+Trainwell,human_coaching,google_play,us,2025-11-18,5,1.20251031.1,2,praise,flexibility,"I have accountability, routine, and someone else to organize the actual workouts and progress for me.",text,474,6a8405ca3f4b
+Trainwell,human_coaching,app_store,us,2026-10-22,5,32.4.0,0,praise,delivers_personalisation,Trainwell is the only one that delivers consistently.,text,586,8b96307aa134
+Trainwell,human_coaching,google_play,us,2024-02-23,2,,8,complaint,onboarding_call_barrier,why can't we get a text or something instead?,text,410,73d6575346dc
+Trainwell,human_coaching,app_store,us,2024-12-11,3,30.1.5,1,complaint,automated_coach_messages,So you realize it was not your nice caring trainer all this time,text,547,3b0669e66064
+Trainwell,human_coaching,google_play,us,2025-02-07,2,1.20241221.1,9,complaint,wear_os_watch,The watch pairing is shockingly bad though.,text,401,a05ad0d2778e
+Trainwell,human_coaching,google_play,us,2025-02-07,2,1.20241221.1,9,complaint,paused_account_access,they completely block access to your old workouts,text,401,a05ad0d2778e
+Trainwell,human_coaching,app_store,us,2026-01-26,1,31.3.3,0,complaint,price_opacity,they will charge you every 3 months $537,text,214,d166dc4a3dc5
+Trainwell,human_coaching,google_play,us,2026-02-16,1,1.20260102.2,2,complaint,wear_os_watch,I have a galaxy watch 5 pro and the watch app has been broken for months now,text,431,09af67735aed
+Trainwell,human_coaching,app_store,us,2025-10-07,4,31.2.1,0,request,move_missed_workout,If I miss a day I should be able to go back and update that workout to be today.,text,580,a3207bb6d419
+Trainwell,human_coaching,google_play,us,2026-06-12,2,1.20260409.1,0,request,chest_strap,I wish this app were compatible with a chest strap for heart rate monitoring.,text,473,e14a98e985f9
+Trainwell,human_coaching,app_store,us,2023-05-12,1,24.1.5,0,incident,price_dispute_2023,At sign up cost is stated as $99/month or $279/3 months. At billing however it was $297,text,689,1fce20b24081
+Trainwell,human_coaching,google_play,us,2025-05-31,4,1.20250514.2,2,incident,price_points,only $179 USD/month (billed in 3-month increments),text,176,5f2691505155
+Trainwell,human_coaching,app_store,us,2025-06-05,1,31.0.3,1,incident,coach_laid_off,suddenly out of nowhere my trainer was laid off without any notice to me,text,836,0d025ad0409e
+Aaptiv,content_classes,google_play,us,2019-09-05,3,4.2.4-prod,203,praise,planning_removed,I'm no longer wasting time trying to figure out what to do next at the gym or what song to play next on the phone.,text,337,248135e45dcc
+Aaptiv,content_classes,google_play,us,2020-06-08,4,5.5.2-prod,25,praise,audio_coach,I love that it's a coach in your ear rather than having to look at my phone.,text,499,a7c1fa183cb2
+Aaptiv,content_classes,google_play,us,2020-08-29,5,5.7.1-prod,27,praise,audio_coach,Who can watch a screen while doing a burpee??,text,355,0e9f8259d527
+Aaptiv,content_classes,google_play,us,2026-10-31,5,18.3.0,7,praise,trainers,no trainers compare to the ones here,text,403,4417f737defe
+Aaptiv,content_classes,app_store,us,2026-12-06,5,18.4.0,0,praise,like_a_trainer,it’s like having a personal trainer on your phone,text,293,3ab96484b761
+Aaptiv,content_classes,google_play,us,2020-08-29,5,5.7.1-prod,27,complaint,not_for_beginners,"If you're a beginner, maybe swerve on this app.",text,355,0e9f8259d527
+Aaptiv,content_classes,app_store,au,2026-11-03,1,18.3.0,0,complaint,accessibility,updates have introduced significant accessibility issues to this app,text,572,cc02a02a568c
+Aaptiv,content_classes,google_play,us,2026-11-14,1,18.4.0,0,complaint,cancellation,"Must provide payment for 7 day trial, and then there is no where to cancel.",text,112,7fd6909f8750
+Aaptiv,content_classes,app_store,us,2026-11-30,5,18.4.0,0,request,tracking,"the only thing I wish it had was more of a tracking system calorie tracker, weight tracker",text,309,3f9e2a1fae74
+Aaptiv,content_classes,app_store,us,2019-05-03,3,7.4.6,114,incident,content_removed_2019,the app suddenly deleted a whole slew of content without any notice,text,1431,6fd4734a6eec
+Aaptiv,content_classes,app_store,us,2019-05-19,5,7.4.7,341,incident,content_removed_2019,they pulled ALL my favorite classes and my two favorite trainers. They did not give notice.,text,1289,d5d8377b7ab2
+Aaptiv,content_classes,google_play,us,2019-11-25,1,4.6.4-prod,101,incident,trial_billing,"12 hours before the trial was up, my account was processed for a 1 year membership",text,350,58011ecdbce1
+Aaptiv,content_classes,google_play,us,2021-05-07,1,6.1.8-prod,12,incident,music_change_2021,Aaptiv removed the ability to hear these workouts with the songs that they were designed to use.,text,888,c430643fc7fc
+Aaptiv,content_classes,google_play,us,2026-08-10,1,17.11.0,0,incident,gym_network_pivot_2026,now I have to try to get a refund with their AI bot,text,397,6361ad975462
+Aaptiv,content_classes,app_store,us,2026-10-19,1,18.2.0,0,incident,music_trainers_2026,they destroyed it with new music choices that are terrible and removed my favorite trainers,text,212,de9368536544
+Aaptiv,content_classes,app_store,us,2026-11-03,1,18.3.0,0,incident,price_increase_2026,Price jacked up $10 in 3 months,text,91,1eb17cdaeb3a

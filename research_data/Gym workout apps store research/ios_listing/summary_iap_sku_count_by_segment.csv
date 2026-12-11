@@ -1,0 +1,9 @@
+segment,apps,apps_with_iap_list,median_skus,share_at_10_cap_pct,median_distinct_prices,share_2plus_prices_same_period_pct,share_promo_legacy_named_pct
+strength_tracker,56,43,10.0,51.2,5.0,39.5,23.3
+ai_planner,28,26,10.0,80.8,6.5,65.4,34.6
+programs_coaching,92,83,6.0,44.6,4.0,37.3,10.8
+massmarket_home_workout,30,30,10.0,93.3,7.0,66.7,20.0
+gym_chain_member,12,1,1.0,0.0,1.0,0.0,0.0
+coaching_platform_b2b,10,2,6.5,0.0,6.0,50.0,0.0
+wearable_platform_equipment,12,7,10.0,57.1,4.0,57.1,28.6
+ALL,240,192,10.0,58.3,5.0,46.9,18.8

@@ -1,0 +1,99 @@
+check,app,store,metric,value,n
+spanish_or_portuguese_reviews_heuristic,Strong,app_store,share_pct,0.0,677
+ios_vs_android_parity_mentions,Strong,app_store,reviews,2,677
+spanish_or_portuguese_reviews_heuristic,Strong,google_play,share_pct,0.3,1131
+ios_vs_android_parity_mentions,Strong,google_play,reviews,3,1131
+spanish_or_portuguese_reviews_heuristic,Hevy,app_store,share_pct,1.4,695
+ios_vs_android_parity_mentions,Hevy,app_store,reviews,0,695
+spanish_or_portuguese_reviews_heuristic,Hevy,google_play,share_pct,0.8,1002
+ios_vs_android_parity_mentions,Hevy,google_play,reviews,2,8105
+spanish_or_portuguese_reviews_heuristic,JEFIT,app_store,share_pct,0.0,665
+ios_vs_android_parity_mentions,JEFIT,app_store,reviews,2,665
+spanish_or_portuguese_reviews_heuristic,JEFIT,google_play,share_pct,0.3,1040
+ios_vs_android_parity_mentions,JEFIT,google_play,reviews,1,1040
+spanish_or_portuguese_reviews_heuristic,Liftoff,app_store,share_pct,0.8,645
+ios_vs_android_parity_mentions,Liftoff,app_store,reviews,0,645
+spanish_or_portuguese_reviews_heuristic,Liftoff,google_play,share_pct,0.1,1033
+ios_vs_android_parity_mentions,Liftoff,google_play,reviews,1,3912
+spanish_or_portuguese_reviews_heuristic,Lyfta,app_store,share_pct,2.1,340
+ios_vs_android_parity_mentions,Lyfta,app_store,reviews,0,340
+spanish_or_portuguese_reviews_heuristic,Lyfta,google_play,share_pct,0.3,975
+ios_vs_android_parity_mentions,Lyfta,google_play,reviews,0,1266
+spanish_or_portuguese_reviews_heuristic,RepCount,app_store,share_pct,0.0,500
+ios_vs_android_parity_mentions,RepCount,app_store,reviews,0,500
+spanish_or_portuguese_reviews_heuristic,RepCount,google_play,share_pct,0.0,532
+ios_vs_android_parity_mentions,RepCount,google_play,reviews,0,532
+spanish_or_portuguese_reviews_heuristic,Setgraph,app_store,share_pct,0.3,339
+ios_vs_android_parity_mentions,Setgraph,app_store,reviews,0,339
+spanish_or_portuguese_reviews_heuristic,Setgraph,google_play,share_pct,0.0,94
+ios_vs_android_parity_mentions,Setgraph,google_play,reviews,6,94
+spanish_or_portuguese_reviews_heuristic,Boostcamp,app_store,share_pct,0.0,386
+ios_vs_android_parity_mentions,Boostcamp,app_store,reviews,0,386
+spanish_or_portuguese_reviews_heuristic,Boostcamp,google_play,share_pct,0.0,992
+ios_vs_android_parity_mentions,Boostcamp,google_play,reviews,0,992
+spanish_or_portuguese_reviews_heuristic,StrongLifts 5x5,app_store,share_pct,0.0,682
+ios_vs_android_parity_mentions,StrongLifts 5x5,app_store,reviews,0,682
+spanish_or_portuguese_reviews_heuristic,StrongLifts 5x5,google_play,share_pct,0.1,1000
+ios_vs_android_parity_mentions,StrongLifts 5x5,google_play,reviews,0,1000
+spanish_or_portuguese_reviews_heuristic,FitNotes,google_play,share_pct,0.0,1115
+ios_vs_android_parity_mentions,FitNotes,google_play,reviews,2,1115
+spanish_or_portuguese_reviews_heuristic,Symmetry,app_store,share_pct,40.7,135
+ios_vs_android_parity_mentions,Symmetry,app_store,reviews,0,135
+spanish_or_portuguese_reviews_heuristic,Symmetry,google_play,share_pct,3.0,928
+ios_vs_android_parity_mentions,Symmetry,google_play,reviews,0,1487
+spanish_or_portuguese_reviews_heuristic,Alpha Progression,app_store,share_pct,0.0,263
+ios_vs_android_parity_mentions,Alpha Progression,app_store,reviews,0,263
+spanish_or_portuguese_reviews_heuristic,Alpha Progression,google_play,share_pct,0.2,1052
+ios_vs_android_parity_mentions,Alpha Progression,google_play,reviews,0,1052
+spanish_or_portuguese_reviews_heuristic,StrengthLog,app_store,share_pct,0.4,251
+ios_vs_android_parity_mentions,StrengthLog,app_store,reviews,0,251
+spanish_or_portuguese_reviews_heuristic,StrengthLog,google_play,share_pct,0.0,794
+ios_vs_android_parity_mentions,StrengthLog,google_play,reviews,1,794
+spanish_or_portuguese_reviews_heuristic,MacroFactor Workouts,app_store,share_pct,0.3,308
+ios_vs_android_parity_mentions,MacroFactor Workouts,app_store,reviews,1,308
+spanish_or_portuguese_reviews_heuristic,MacroFactor Workouts,google_play,share_pct,0.4,466
+ios_vs_android_parity_mentions,MacroFactor Workouts,google_play,reviews,0,466
+spanish_or_portuguese_reviews_heuristic,Gym WP,app_store,share_pct,20.2,89
+ios_vs_android_parity_mentions,Gym WP,app_store,reviews,1,89
+spanish_or_portuguese_reviews_heuristic,Gym WP,google_play,share_pct,4.8,1003
+ios_vs_android_parity_mentions,Gym WP,google_play,reviews,1,1003
+spanish_or_portuguese_reviews_heuristic,Gym Workout Tracker & Fitness (BG.Studio),google_play,share_pct,0.0,1088
+ios_vs_android_parity_mentions,Gym Workout Tracker & Fitness (BG.Studio),google_play,reviews,0,2178
+spanish_or_portuguese_reviews_heuristic,Stronger,app_store,share_pct,0.0,389
+ios_vs_android_parity_mentions,Stronger,app_store,reviews,0,389
+spanish_or_portuguese_reviews_heuristic,Stronger,google_play,share_pct,0.0,746
+ios_vs_android_parity_mentions,Stronger,google_play,reviews,1,746
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Strong,both,reviews,5,1808
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Strong,both,avg_rating,3.2,5
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Hevy,both,reviews,86,8800
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Hevy,both,avg_rating,4.73,86
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",JEFIT,both,reviews,3,1705
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",JEFIT,both,avg_rating,2.33,3
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Liftoff,both,reviews,1,4557
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Liftoff,both,avg_rating,1.0,1
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Lyfta,both,reviews,1,1606
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Lyfta,both,avg_rating,5.0,1
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",RepCount,both,reviews,0,1032
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",RepCount,both,avg_rating,,0
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Setgraph,both,reviews,0,433
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Setgraph,both,avg_rating,,0
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Boostcamp,both,reviews,0,1378
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Boostcamp,both,avg_rating,,0
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",StrongLifts 5x5,both,reviews,5,1682
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",StrongLifts 5x5,both,avg_rating,1.2,5
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",FitNotes,both,reviews,4,1115
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",FitNotes,both,avg_rating,4.5,4
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Symmetry,both,reviews,1,1622
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Symmetry,both,avg_rating,5.0,1
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Alpha Progression,both,reviews,2,1315
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Alpha Progression,both,avg_rating,5.0,2
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",StrengthLog,both,reviews,0,1045
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",StrengthLog,both,avg_rating,,0
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",MacroFactor Workouts,both,reviews,2,774
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",MacroFactor Workouts,both,avg_rating,3.5,2
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Gym WP,both,reviews,2,1092
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Gym WP,both,avg_rating,1.5,2
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Gym Workout Tracker & Fitness (BG.Studio),both,reviews,0,2178
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Gym Workout Tracker & Fitness (BG.Studio),both,avg_rating,,0
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Stronger,both,reviews,2,1135
+"ai_assistant_named (ChatGPT, Claude, Gemini, Grok, Copilot)",Stronger,both,avg_rating,3.0,2

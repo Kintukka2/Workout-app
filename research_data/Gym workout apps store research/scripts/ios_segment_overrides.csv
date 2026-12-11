@@ -1,0 +1,184 @@
+app_id,segment,subsegment,name,note
+6748354574,gym_chain_member,,Ai-Fitness,German gym chain member app (chart app)
+1484612659,ai_planner,,MyFitCoach - Workout Planner,algorithmic personalised strength plan
+1608405896,ai_planner,,Top Challenger Workout & Train,adaptive daily workouts + gamification
+1625663333,programs_coaching,,performAll,DE athlete-branded plans
+6838277833,coaching_platform_b2b,,Rack and Stack,multi-gym member app
+6748287495,health_medical,vitals,Q Cardio Monitor,blood pressure
+1446699736,coaching_platform_b2b,,Active World,leisure-centre management member app
+1520530067,wearable_platform_equipment,,Boxbollen / Footbollen,connected boxing ball
+6448081563,strength_tracker,,Liftoff - Ranked Gym Workouts,workout tracker with strength ranks
+6756000479,other_fitness,activity_general,Sweatmates: Partner Fitness,workout accountability / social
+408047715,other_fitness,endurance_platform,TrainingPeaks: Plan Train Lift,endurance training platform
+6766233167,massmarket_home_workout,,DayClass,guided low-impact plans from Simple.Life
+1044950341,massmarket_home_workout,,Streaks Workout,short home workouts
+766098740,niche_discipline,rep_counter,PushFit Pro,push-up counter
+473539105,other_fitness,activity_general,Workout Calendar - Motivation,workout-day calendar
+1440259704,health_medical,,Airway Gym,sleep apnea exercises
+1444592762,mind_sleep_habit,,Progressive Muscle Relaxation.,relaxation
+1483216578,other_fitness,running,Enduco: Personal Trainingplans,running / cycling plans
+6453477555,health_other,,Sensitive Body Gym,not a gym app
+1031660123,programs_coaching,,BODi Fitness: Home Workouts,branded program library (Beachbody)
+1483001711,programs_coaching,,LES MILLS+: home workout app,branded class library
+1537610947,programs_coaching,,WeGLOW: Home Workout for Women,influencer programs
+1624488454,programs_coaching,,CGX: Home of Strength Training,influencer programs (Caroline Girvan)
+1380628670,nutrition_adjacent,,Slimming World,diet programme
+6499464775,niche_discipline,timer,Norwegian 4x4: VO2 Max HIIT,interval protocol timer
+6444850772,other_fitness,dance_combat_sport,Dancefitme: Fun weight loss,dance workouts
+1445510165,nutrition_adjacent,,Deliciously Ella: Feel Better,recipes + wellness
+6472631698,other_fitness,walking_steps,INTVL,walk / run game
+1183437203,health_medical,,Perifit Care,kegel device
+1047722007,health_medical,,PhysiApp,physio exercises
+1542785501,other_fitness,running,Trait - Lauftraining,running plans
+769155678,massmarket_home_workout,,CARROT Fit,7-minute style workouts
+1438373600,programs_coaching,,Transform by Fitaz,brand programs
+6446785354,other_fitness,walking_steps,MUUVR – Prämien für Sport,activity rewards
+1669709468,other_fitness,yoga_pilates_mobility,Your Reformer - At Home,reformer pilates
+1464632516,wearable_platform_equipment,,Evolt Active,body composition scanner
+6502148807,wearable_platform_equipment,,JRing,smart ring
+6755752514,programs_coaching,,ShredFast,brand programs
+1175807581,non_fitness,,Periodic Timer + Custom Sounds,generic timer
+711042537,other_fitness,running,Pro Starter,race start practice
+1142095221,health_other,,Clock Yourself,brain-body exercise
+455578451,non_fitness,,Einstein Brain Training Games,brain games
+347858530,other_fitness,walking_steps,Map My Tracks: Outdoor GPS,GPS tracker
+6443683822,programs_coaching,,The Movement Club App,on-demand classes
+1501827013,gym_chain_member,gym_access_network,Hansefit,corporate fitness network
+6800712796,gym_chain_member,gym_access_network,Epassi,corporate fitness network
+1322189546,health_medical,,CoreEX,PT clinic exercises
+1488614267,gym_chain_member,,Better UK,leisure centres
+6781699989,wearable_platform_equipment,apple_health_data_utility,SportVitals: Daily Readiness,readiness from Apple Health
+289429364,niche_discipline,timer,UltraTimer,interval timer
+1055157819,mind_sleep_habit,,ChangeGame - Dr. Joe Dispenza,
+1550031805,programs_coaching,,Empowered Motherhood Program,pre/postnatal exercise
+6738774428,other_fitness,walking_steps,move2pay,activity rewards
+6743547737,mind_sleep_habit,,PowNap,
+6755496044,wearable_platform_equipment,,LightMyWatts,training zones to lights
+1104990681,other_fitness,dance_combat_sport,Aikido Encyclopedia,
+1572448756,mind_sleep_habit,,ShakeItOff-TRE®,
+6501993983,health_medical,,Wibbi Vive,rehab
+1544369502,massmarket_home_workout,,XBX and 5BX,classic bodyweight plans
+6787284454,non_fitness,,Glimmernest,
+395697237,mind_sleep_habit,,Vital-EQ Respiroguide Pro,breathing
+6805156658,programs_coaching,,HAUS BODY,studio brand
+6808326637,other_fitness,running,MtnRnr,
+6788975978,wearable_platform_equipment,apple_health_data_utility,Vigor: Body Energy,
+6826335681,other_fitness,running,Tread: Shoe Mileage Tracker,
+1144016292,mind_sleep_habit,,Autogenes Training - AT,
+6759801498,mind_sleep_habit,,Autogenes Training – AT-Profi,
+1504273365,programs_coaching,,Rückbildung nach der Geburt,postnatal workouts
+6742009670,gym_chain_member,,FITOMAT,studio operator app
+6755603815,niche_discipline,crossfit_hyrox,ROXLAP,Hyrox lap counter
+6757778021,wearable_platform_equipment,,Cycle Now!,indoor bike companion
+6760286775,other_fitness,running,TEMPR,triathlon plans
+6761738557,mind_sleep_habit,,ToneScape,
+6779241069,niche_discipline,crossfit_hyrox,Hytraxx,Hyrox race companion
+6789417528,coaching_platform_b2b,,Coach Vault,coach-client platform app
+6816172118,other_fitness,walking_steps,StepVault,
+6819404778,strength_tracker,,Skullset,Greyskull LP tracker
+6832126374,wearable_platform_equipment,,ErgPulse,HR to Concept2
+1206433997,coaching_platform_b2b,,MySports: Connect with the gym,multi-gym member platform (Magicline)
+946460861,gym_chain_member,gym_access_network,EVERSPORTS Book & Find Sports,booking marketplace
+6444313653,health_medical,insurer_telehealth,TK-Coach,health insurer
+1164801111,wearable_platform_equipment,apple_watch_utility,AutoSleep: Watch Sleep Tracker,Apple Watch sleep tracker
+1347435975,mind_sleep_habit,,Smart Alarm Clock for Watch,
+6831867966,mind_sleep_habit,,CSMTx: Ambient Rain+,
+1467720176,nutrition_adjacent,weight_loss,Simple: AI Weight Loss Coach,fasting / nutrition coach
+488580022,strength_tracker,single_program,Stronglifts 5x5 Workout Plan,5x5 lifting log
+869170275,massmarket_home_workout,curated_publisher,Butt Workout: Fitness at Home,
+869058995,programs_coaching,,Aaptiv: #1 Audio Fitness App,audio class library
+665516348,niche_discipline,crossfit_hyrox,SugarWOD,CrossFit box WOD tracking
+949905528,programs_coaching,,TRX: Strength & Home Workouts,equipment-brand class library
+1252077383,programs_coaching,,Tone It Up: Workout For Women,brand programs
+472322122,programs_coaching,,Daily Burn: Home Workouts,on-demand video library
+1442111093,programs_coaching,,V Shred: Nutrition & Fitness,brand fitness + diet programs
+6743036247,massmarket_home_workout,,Arise: Level Up Workout Game,gamified home workouts
+1474170096,mind_sleep_habit,,FitMind: Mental Fitness,meditation
+1490238689,mind_sleep_habit,,Luvly: Face Yoga Exercises,face yoga
+1166317885,health_medical,vitals,OMRON connect US/CAN/EMEA,blood-pressure device companion
+1532014748,health_medical,vitals,iHealth MyVitals,medical device companion
+1189345596,ai_planner,,Volt: Strength Training Plans,AI-personalised S&C plans
+1511876936,ai_planner,,Planfit - Gym Workout Planner,generated personalised plans
+1439828095,ai_planner,,SHRED: Fitness & Gym Workouts,builds custom plan around goals / equipment
+1287964023,ai_planner,,Keep Trainer: Gym Workout Log,positions itself as AI fitness coach
+6471547318,ai_planner,,Muscle Monster Workout Planner,AI-driven tailored plan
+6741765734,niche_discipline,calisthenics,Pushscroll: Exercise To Scroll,push-ups to unlock screen time
+1337083258,programs_coaching,,obé | Fitness for women,class library
+1577283718,programs_coaching,,MadFit: Home Fitness Workouts,influencer programs
+839432729,programs_coaching,,HASfit: Home Workout Programs,trainer-brand programs
+1520242025,programs_coaching,,Body by Blogilates,influencer programs
+1501671678,wearable_platform_equipment,,Tempo: Home Workout & Fitness,connected home gym
+1595991156,other_fitness,activity_general,Sweatpals: Fitness Near You,fitness events / community
+534460198,wearable_platform_equipment,apple_health_data_utility,RunGap - Workout Data Manager,workout data sync
+1051342211,other_fitness,activity_general,"Challenges - Compete, Get Fit",activity challenges
+1453444814,other_fitness,activity_general,GymRats · Fitness challenge,group workout check-in challenges
+1485950159,mind_sleep_habit,,Face Exercises,face yoga
+828244687,health_other,,Stand Up! The Work Break Timer,
+1302056349,programs_coaching,exercise_library,Muscle & Motion: Strength,anatomy / exercise library + plans
+1482405410,programs_coaching,human_coaching,Caliber: Strength Training,coaching + tracker
+314841648,other_fitness,running,iCardio Workout Tracker,GPS / HR cardio tracker
+1127885574,health_medical,,Omada Joint & Muscle Health,MSK care
+551162217,niche_discipline,rep_counter,PushFit,push-up counter
+1589286264,gym_chain_member,,CLUB4 App,gym chain
+6740252941,nutrition_adjacent,,Mealo: Pocket AI Fitness Coach,AI calorie tracking
+6744650800,nutrition_adjacent,,Gym Geek Calorie Counter,calorie counter
+1359084503,strength_tracker,single_program,5x5 Workout - Zen Labs,5x5 log
+1543220823,wearable_platform_equipment,apple_health_data_utility,Health Stats: Fitness Tracker,Apple Health stats
+591655999,health_medical,vitals,Heart Graph,
+1626456077,health_medical,,Mayn: For Men’s Health,
+1274191954,niche_discipline,calculator,1-RM,one-rep-max calculator
+963289426,other_fitness,activity_general,ACTIVE - Fitness Events,event finder
+1217794588,gym_chain_member,,cult.fit Gym Workout & Fitness,gym chain + classes
+1265489771,niche_discipline,calisthenics,Calisteniapp: Fit & Strong,
+1509531048,niche_discipline,calisthenics,Thenics,
+1628906521,niche_discipline,crossfit_hyrox,Mayhem Athlete - Fitness App,CrossFit Mayhem programming
+1553742219,strength_tracker,,Corecircle: Social Fitness,social workout tracking
+1482990976,other_fitness,activity_general,Orange Zones Workout Tracker,heart-rate zone class tracker
+1476321786,other_fitness,dance_combat_sport,Jazzercise On Demand,dance fitness classes
+1288178982,programs_coaching,human_coaching,Future: Health Coaching,1:1 remote personal training
+1283273690,coaching_platform_b2b,,MFIT Personal,app for personal trainers
+1555614554,ai_planner,,RP Hypertrophy,algorithmic hypertrophy programming
+1609643131,programs_coaching,human_coaching,ATG Online Coaching,online coaching
+1445516231,coaching_platform_b2b,,FitnessKit: Personal Trainer,trainer-client app
+6807935170,strength_tracker,,Push/Pull/Legs,PPL tracker
+1601477533,gym_chain_member,,BodySpace Studios,studio app
+1663332864,gym_chain_member,,Sportsbox,club app
+1552944845,wearable_platform_equipment,,Perch Fitness,velocity-based training hardware
+6790211711,strength_tracker,single_program,stronglifts,5x5 tracker
+6757769125,health_other,,AbMaxx: Become Shredded,AI abs photo analysis
+6446849696,health_medical,vitals,Health Coach-Fit&Heart Health,heart health tracker
+6744857810,health_other,,Younger: Body Age&Health Coach,body age
+6746278715,health_other,,Nori AI: Personal Health Coach,AI health coach
+963138902,health_medical,,Elvie Trainer,pelvic floor device
+348867501,health_other,,Muscle Trigger Points,reference
+6447750488,non_fitness,,Stopwatch & Countdown Timer,generic timer
+1491875998,non_fitness,,Fitafy: The Fitness Dating App,dating
+6758915075,health_other,,Lymphia: Lymphatic Exercises,lymphatic exercises
+1300316494,other_fitness,running,Yes.Fit,virtual races
+994130208,coaching_platform_b2b,,AimHarder,box management / WOD tracking
+1149322730,programs_coaching,exercise_library,Muscle & Motion: Anatomy,anatomy education
+1476284055,nutrition_adjacent,,Oomph: AI Nutrition & Workouts,AI nutrition + workouts
+6471625877,nutrition_adjacent,,Soma Gym & AI Calorie Tracker,calorie tracker + gym
+952694580,programs_coaching,,Keep - AI 运动教练,Keep (China) workouts
+1448023123,coaching_platform_b2b,,Lenus eHealth,coach platform
+6448201245,coaching_platform_b2b,,HubFit,coach platform
+1396095665,coaching_platform_b2b,,Harbiz,coach platform
+6448747670,gym_chain_member,,VivaGym MyApp,gym chain
+6751341244,gym_chain_member,,KickHouse App,studio chain
+505253234,other_fitness,walking_steps,Charity Miles,charity walking / running
+1598112424,other_fitness,walking_steps,STEPN,move-to-earn
+1596403446,mind_sleep_habit,,Me+ Lifestyle Routine,routine planner
+6476712925,programs_coaching,,Peloton Strength+,Peloton's standalone strength app (no hardware needed)
+1244920288,programs_coaching,human_coaching,Trainiac by Wellhub,personal trainer matching
+6478579365,other_fitness,activity_general,Checkin: Fitness Arena Game,activity territory game
+441880705,non_fitness,,Xero Accounting for business,accounting
+1636176641,health_other,,Pulsetto Wellness,vagus nerve device
+6747623785,non_fitness,,Macaron AI - Your personal AI,general AI assistant
+1631790409,other_fitness,dance_combat_sport,Starri - Move to music,motion rhythm fitness game
+1067860796,other_fitness,yoga_pilates_mobility,Asana Rebel: Get in Shape,yoga-inspired fitness
+1446030164,gym_chain_member,,Buzz Gym,gym operator member app
+1172160488,gym_chain_member,,YGTA Shine On Health & Fitness,YMCA of Greater Toronto
+1226350261,other_fitness,activity_general,Teamfit - train as a team,team activity challenges
+1503517375,gym_chain_member,,FITSEVENELEVEN_,German gym chain
+1425547780,other_fitness,dance_combat_sport,Fit For Footy-Elite Training,football-specific training
+892366151,wearable_platform_equipment,,Tacx Training™,smart cycling trainer companion

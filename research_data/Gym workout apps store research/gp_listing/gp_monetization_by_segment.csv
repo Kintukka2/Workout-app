@@ -1,0 +1,9 @@
+segment,apps,free_pct,paid_upfront_n,offers_iap_pct,ad_supported_pct,free_iap_no_ads_pct,free_iap_and_ads_pct,free_ads_no_iap_pct,free_no_iap_no_ads_pct,iap_apps_with_range,iap_min_median_usd,iap_max_median_usd,iap_max_p25_usd,iap_max_p75_usd,iap_max_highest_usd,iap_max_ge_100_pct,iap_max_ge_200_pct,iap_min_le_2_pct
+strength_tracker,42,97.6,1,90.5,16.7,73.8,16.7,0.0,7.1,38,3.49,72.49,39.99,99.99,359.99,21.1,7.9,34.2
+ai_planner,15,100.0,0,100.0,13.3,86.7,13.3,0.0,0.0,15,6.49,109.99,74.99,154.99,249.99,53.3,6.7,13.3
+programs_coaching,41,100.0,0,85.4,19.5,70.7,14.6,4.9,9.8,35,8.99,134.99,89.49,194.99,800.0,62.9,20.0,31.4
+massmarket_home_workout,40,100.0,0,92.5,72.5,27.5,65.0,7.5,0.0,37,3.99,69.99,44.99,99.99,359.99,16.2,2.7,35.1
+gym_chain_member,15,100.0,0,6.7,6.7,6.7,0.0,6.7,86.7,1,3.99,39.99,39.99,39.99,39.99,0.0,0.0,0.0
+coaching_platform_b2b,10,100.0,0,10.0,10.0,10.0,0.0,10.0,80.0,1,6.99,59.99,59.99,59.99,59.99,0.0,0.0,0.0
+niche_discipline,10,100.0,0,80.0,50.0,40.0,40.0,10.0,10.0,8,1.24,10.49,8.49,79.99,119.99,25.0,0.0,62.5
+ALL,173,99.4,1,78.0,30.6,52.0,26.0,4.6,16.8,135,4.99,79.99,49.99,132.49,800.0,34.1,8.9,32.6

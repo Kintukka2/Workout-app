@@ -1,0 +1,316 @@
+app,store,country,date,stars,kind,topic,quote,quoted_from,review_date,app_version,helpful_votes,corpus_rid
+Ladder,appstore,au,2026-06-13,3,complaint,Apple Watch integration,the Apple Watch integration has a long way to go,text,2026-06-13,4.8.0,0,50
+Ladder,appstore,gb,2026-06-23,1,complaint,support: pause refused,asked if my annual membership could be paused or extended. The request was refused,text,2026-06-23,4.9.2,0,223
+Ladder,appstore,us,2026-10-05,3,complaint,production value vs Fitness+,As a former Apple Fitness+ user,text,2026-10-05,4.13.1,0,582
+Ladder,appstore,us,2026-11-04,1,complaint,price,If it were half the price I might have still paid for it.,text,2026-11-04,4.16.1,1,599
+Ladder,appstore,us,2026-11-05,1,complaint,forced in-app workout rating,if I don’t rate it wont let me finish the workout,text,2026-11-05,4.16.2,2,622
+Ladder,appstore,us,2026-11-08,3,complaint,not for true beginners,it is not for BEGINNER beginners,text,2026-11-08,4.16.2,0,645
+Ladder,appstore,us,2026-11-12,1,complaint,swap exercise: audio does not follow,the narration follows the original plan while the video shows the swap,text,2026-11-12,4.16.2,1,747
+Ladder,appstore,us,2026-11-24,3,complaint,app quality behind the coaching,"The coaches & programming are top tier, however the app itself is lacking.",text,2026-11-24,4.16.4,0,891
+Ladder,appstore,us,2026-12-08,4,complaint,customer service,"App 10/10, Customer Service 3/10",title,2026-12-08,4.17.0,0,1071
+Ladder,appstore,au,2026-09-20,1,inorganic,forced in-app rating after each workout,Forcing people to rate the app after EVERY workout is poor form.,text,2026-09-20,4.13.0,0,131
+Ladder,appstore,us,2023-08-17,5,praise,coach-led weekly programming,a variety of coaches design six week programs with a new week of workouts released each Sunday,text,2023-08-17,1.27.3,2,442
+Ladder,appstore,us,2023-12-10,5,praise,value on top of a gym membership,it helps me get the most out of my gym membership,text,2023-12-10,2.0.10,4,450
+Ladder,appstore,us,2026-10-05,3,praise,structure: no planning,It takes the guesswork out of deciding what to do each day,text,2026-10-05,4.13.1,0,582
+Ladder,appstore,us,2026-12-08,5,praise,audio coaching in the gym,I feel like I get to take a friend with me to the gym,text,2026-12-08,4.17.0,0,1072
+Ladder,appstore,gb,2026-12-09,5,praise,weight logging and visible progression,"you’re able to track weights used, it shows clear progression set by set/week by week",text,2026-12-09,4.17.0,0,400
+Ladder,appstore,us,2026-12-09,5,praise,community cheering,"I didn’t think I’d be into strangers cheering me on, but it’s turned out to be a great bonus",text,2026-12-09,4.17.0,0,1086
+Ladder,appstore,us,2026-11-22,3,request,restart a program at week one,I really wish there were an option to go back and start at week one.,text,2026-11-22,4.16.4,0,868
+Ladder,appstore,us,2025-04-22,5,switching,Alpha Progression to Ladder,I switched from Alpha Progression and that feature was really nice.,text,2025-04-22,3.5.2,0,513
+Ladder,appstore,us,2026-03-31,5,switching,Fitbod to Ladder,I come from Fitbod myself,text,2026-03-31,4.5.2,0,542
+Ladder,appstore,au,2026-04-17,3,switching,"too rigid, left for SHRED",found it a little too rigid for my liking. Swapped to Shred instead.,text,2026-04-17,4.6.1,1,7
+Ladder,appstore,au,2026-06-09,5,switching,Peloton to Ladder for the gym,"I was an avid peloton user, but wanted something more gym friendly.",text,2026-06-09,4.8.0,0,45
+Ladder,appstore,us,2026-10-27,5,switching,from an AI planner to coach-led,"I came from a AI workout app that was ok, it helped me with the basics, but I think I ended up hitting a plateau",text,2026-10-27,4.15.0,4,588
+Ladder,appstore,us,2026-11-11,5,switching,Ladder back to BODi on price,went back to Bodi because they had a huge sale,text,2026-11-11,4.16.2,0,720
+Ladder,appstore,us,2026-12-05,5,switching,Peloton to Ladder,Peloton to Ladder,text,2026-12-05,4.17.0,0,1037
+Nike Training Club,appstore,us,2022-05-23,3,complaint,video format in a gym,Videos aren’t as useful in hotel gyms,text,2022-05-23,6.34.0,48,1652
+Nike Training Club,googleplay,us,2025-01-14,1,complaint,2022 switch to class videos,"I HATE that almost all of the workouts are now videos, it's basically YouTube at this point.",text,2025-01-14,6.62.0,121,2632
+Nike Training Club,googleplay,us,2025-09-29,2,complaint,workouts not recorded,None of my workouts are being recorded in the activity section.,text,2025-09-29,6.67.0,38,3063
+Nike Training Club,googleplay,us,2026-01-22,1,complaint,app feels abandoned,It feels like the app has been abandoned,text,2026-01-22,6.69.2,24,3160
+Nike Training Club,googleplay,us,2026-07-12,1,complaint,program progress lost,NTC deleted my program progress,text,2026-07-12,6.72.0,20,3255
+Nike Training Club,googleplay,us,2026-10-29,1,complaint,no search or filter,absolutely useless with no search or filter function,text,2026-10-29,,0,3315
+Nike Training Club,googleplay,us,2026-12-03,2,complaint,activity history loss,you will certainly lose part of your activity history at some point,text,2026-12-03,6.73.2,7,3331
+Nike Training Club,appstore,us,2019-07-18,2,incident,2019 programs moved to premium,it takes the training programs and makes them premium only,text,2019-07-18,6.2.0,320,1559
+Nike Training Club,appstore,us,2020-07-08,5,incident,premium made free in 2020,They made their premium content free,text,2020-07-08,6.12.1,627,1602
+Nike Training Club,googleplay,us,2022-07-12,1,incident,class format removed exercise preview,Converting the majority of the workouts to Class format has eliminated the ability to preview the exercises in each workout.,text,2022-07-12,6.36.0,120,2383
+Nike Training Club,googleplay,us,2024-10-19,1,incident,offline downloads removed,The download feature of the workouts has been removed.,text,2024-10-19,6.59.0,147,2515
+Nike Training Club,appstore,us,2026-03-24,5,praise,coaching cues,Their cues are so good.,text,2026-03-24,6.70.0,7,2003
+Nike Training Club,appstore,us,2026-11-17,5,praise,"professional trainers, not influencers",This app also has trained professionals rather than fitness influencers,text,2026-11-17,6.72.1,0,2162
+Nike Training Club,appstore,us,2026-12-08,5,praise,free and ad-free,a lot of other free apps have ads at the most awkward moments,text,2026-12-08,6.72.1,0,2175
+Nike Training Club,appstore,us,2025-09-15,3,request,iPad / TV app,there is no true iPad app,text,2025-09-15,6.68.1,0,1882
+Nike Training Club,appstore,us,2026-04-06,1,request,bring back the old self-paced format,We know the app is free but I’m willing to pay for the old format.,text,2026-04-06,6.63.0,1,2013
+Nike Training Club,googleplay,us,2026-08-09,3,request,Spotify and wearable sync,Spotify integration is still missing,text,2026-08-09,6.72.0,77,3283
+Nike Training Club,appstore,us,2026-09-05,5,request,favourites,I REALLY wish it had a favorites option,text,2026-09-05,6.72.1,7,2112
+Nike Training Club,googleplay,us,2025-07-23,4,switching,Android user wanting Ladder,I was expecting something like Ladder (not available on Android),text,2025-07-23,6.67.0,15,3016
+FitOn,googleplay,us,2021-07-15,1,complaint,ads and forced workout rating,the app FORCES you to watch their ads and rate every single workout,text,2021-07-15,4.0,283,4578
+FitOn,googleplay,us,2025-06-21,1,complaint,billing after cancellation,I canceled four years ago and they are still charging me a yearly fee,text,2025-06-21,3.4.1,10,5287
+FitOn,googleplay,us,2025-08-08,3,complaint,"no structure, no full-gym programs",It's definitely not made for anyone trying to stick to a program and actually finish it in a structured way.,text,2025-08-08,7.0.0,14,5323
+FitOn,googleplay,us,2025-08-08,3,complaint,no full-gym programs,there are zero programs for anyone with access to full gym,text,2025-08-08,7.0.0,14,5323
+FitOn,googleplay,us,2025-08-09,3,complaint,instructor chatter,the instructors NEVER STOP TALKING,text,2025-08-09,7.0.0,23,5324
+FitOn,appstore,us,2026-05-14,1,complaint,cheaper-looking sets,Now it looks like they are working in someone’s basement on a cement floor,text,2026-05-14,v7.4.1,2,4371
+FitOn,appstore,us,2026-11-04,1,complaint,casting paywall still resented in 2026,casting workouts to a television is no longer free and is locked behind buying FitOn Pro,text,2026-11-04,v7.6.2,0,4398
+FitOn,appstore,us,2026-11-06,1,complaint,upgrade pop-ups and forced workout rating,Why am I getting five pop up ads before I even start a workout?,text,2026-11-06,v7.6.2,0,4399
+FitOn,appstore,us,2026-12-06,2,complaint,new video editing style,I HATE the new editing on the videos,text,2026-12-06,v7.6.2,0,4404
+FitOn,googleplay,us,2023-01-26,2,incident,casting moved behind Pro (2023),It was great...until they took away the ability to cast on your TV without paying.,text,2023-01-26,5.3.1,241,4632
+FitOn,googleplay,us,2023-09-20,3,incident,casting moved behind Pro (2023),to take away something that was already part of the app?,text,2023-09-20,6.0.0,190,4718
+FitOn,appstore,us,2024-01-17,1,incident,"casting paywalled, Dec 2023 - Jan 2024",What was once a free cool feature is now behind a pay wall!,text,2024-01-17,v6.3.0,1,4106
+FitOn,appstore,gb,2025-12-16,1,inorganic,forced rating of each workout,Forced to pay and forced to leave a review on each exercise!,text,2025-12-16,v7.2.3,0,3725
+FitOn,googleplay,us,2021-01-01,5,praise,free workout library,if all you want are workout programs it's all free!,text,2021-01-01,3.4.1,250,4523
+FitOn,googleplay,us,2025-09-04,5,praise,cheap Pro tier,All for only $29/year!,text,2025-09-04,7.0.0,107,5338
+FitOn,appstore,us,2026-09-22,5,praise,beginner-friendly instruction,They explain each move before you do them so even a beginner can learn,text,2026-09-22,v7.6.1,0,4393
+FitOn,appstore,au,2026-10-16,5,praise,pick by time and type,I can find exactly the workout I need based on the time I have available and the type of exercise I feel like doing,text,2026-10-16,v7.6.2,0,3534
+FitOn,googleplay,us,2025-07-15,3,request,exercise breakdown before starting,I really wish the workouts/programs included a breakdown of the specific exercises,text,2025-07-15,7.0.0,11,5300
+FitOn,googleplay,us,2026-11-19,5,request,own music in the free tier,You can't turn on the music during the workout in the free version which is sad.,text,2026-11-19,7.6.1,8,5542
+FitOn,googleplay,us,2020-02-28,5,switching,NTC to FitOn when NTC charged,I used to use Nike Training,text,2020-02-28,2.1,4,4436
+FitOn,appstore,us,2024-01-22,2,switching,FitOn back to Aaptiv,Going back to Aaptiv after my subscription here is done.,text,2024-01-22,v6.3.0,0,4111
+FitOn,googleplay,us,2025-07-28,2,switching,NTC to FitOn after class format,i ditched NTC,text,2025-07-28,,1,5310
+Peloton,appstore,us,2020-03-20,3,complaint,explicit language,they’re almost ALL explicit with no way to filter out the bad language,text,2020-03-20,12.5.2,12,5821
+Peloton,googleplay,us,2021-02-24,1,complaint,Android feature parity,because I use Android I don't get the same features,text,2021-02-24,1.0.320275,276,6636
+Peloton,googleplay,us,2026-06-01,2,complaint,social pop-up during workouts,a social window pops out and tells me everybody who else is working out when I am,text,2026-06-01,3.69.0,4,7527
+Peloton,appstore,us,2026-12-01,1,complaint,hardware ads to paying members,Can you stop giving me a peloton advertisement every time I open the app??,text,2026-12-01,15.137.0,0,6467
+Peloton,appstore,us,2026-12-02,1,complaint,price of All-Access,They now want $50 a month ($600 a year) to access the cycling and any other classes on the equipment,text,2026-12-02,15.137.0,0,6468
+Peloton,appstore,us,2026-12-02,1,complaint,price vs gym membership,Costs as much as a mid/low level gym membership and all you get are videos of people working out.,text,2026-12-02,15.137.0,0,6469
+Peloton,googleplay,us,2026-12-04,2,complaint,Android feature parity,"there is no way to stack classes, no way to select your favorite instructors",text,2026-12-04,3.82.1,0,7611
+Peloton,appstore,us,2026-12-09,3,complaint,music,Music diversity is terrible,title,2026-12-09,15.138.0,0,6476
+Peloton,googleplay,us,2025-08-22,1,developer_reply,specific fix reply,"This has been resolved in the latest app release, version 3.57.",developer_reply,2025-08-15,3.56.0,19,7309
+Peloton,googleplay,us,2024-01-01,1,incident,2023-24 app tiering,"$12.99 used to get you unlimited cardio classes, now you're limited to 3/month, and you have to pay $24 for unlimited.",text,2024-01-01,3.14.1,122,6783
+Peloton,appstore,us,2025-10-09,1,incident,Oct 2025 new app: loading failures,Videos aren’t loading. I can’t access my membership now.,text,2025-10-09,15.115.1,1,6051
+Peloton,appstore,us,2025-10-12,1,incident,Oct 2025 relaunch and price increase,Price increase,title,2025-10-12,15.115.1,0,6059
+Peloton,appstore,us,2026-01-09,1,incident,navigation redesign Jan 2026,I can’t find anything on the updated app.,text,2026-01-09,15.118.1,2,6147
+Peloton,googleplay,us,2026-04-04,2,incident,Wear OS connection broken by update,has broken the Wear OS device connection,text,2026-04-04,3.67.0,3,7472
+Peloton,appstore,us,2026-07-02,1,incident,July 2026 crash-on-launch update,App crashes every time I go to the classes screen,text,2026-07-02,15.127.0,0,6334
+Peloton,appstore,us,2026-02-25,5,praise,useful without Peloton hardware,Even without the peloton equipment users can and will benefit from the app based membership.,text,2026-02-25,15.120.1,2,6210
+Peloton,appstore,us,2026-04-02,5,praise,instructor attachment,Doing my workouts with Katie makes it worth the workout.,text,2026-04-02,15.122.0,8,6256
+Peloton,appstore,us,2026-07-09,5,praise,short strength classes,"I just started doing the 20 minute weights workout, which is amazing as well.",text,2026-07-09,15.127.1,5,6345
+Peloton,googleplay,us,2026-04-22,4,request,search by playlist,I wish you could search by playlist!,text,2026-04-22,3.67.3,8,7506
+Peloton,googleplay,us,2026-11-05,4,request,manual workout entry,can't add workouts manually.,text,2026-11-05,3.81.0,2,7604
+Peloton,googleplay,us,2023-12-31,2,switching,Peloton to Les Mills+,"switched to les Mills, WAY better value",text,2023-12-31,3.9.0,25,6778
+Peloton,appstore,us,2026-02-24,2,switching,Peloton back to Apple Fitness+,I might cancel and go back to Apple Fitness.,text,2026-02-24,15.120.1,0,6209
+Peloton Strength+,appstore,us,2025-01-05,5,complaint,synthetic voice,This sounds like bad 2012 Siri.,text,2025-01-05,1.1.0,4,7762
+Peloton Strength+,appstore,us,2025-04-15,2,complaint,phone interaction every set,Always have to pick up phone.,text,2025-04-15,1.7.0,1,7901
+Peloton Strength+,appstore,us,2025-04-15,2,complaint,no personality,there is no personality to these workouts,text,2025-04-15,1.7.0,1,7901
+Peloton Strength+,appstore,us,2026-02-03,2,complaint,weights cannot be edited after finishing,If you forget to enter the weights during the workout and press “finish” then you can’t edit.,text,2026-02-03,1.14.0,0,8010
+Peloton Strength+,appstore,us,2026-08-21,3,complaint,previous lifts hard to see,It’s way too difficult to see “previous lifts” during a workout.,text,2026-08-21,1.16.0,0,8061
+Peloton Strength+,appstore,us,2026-09-22,2,complaint,battery drain in the gym,Very hard to use for an hour unless you brought a charger to the gym.,text,2026-09-22,1.16.0,0,8066
+Peloton Strength+,appstore,us,2026-10-11,3,complaint,one weight for all sets,Only able to enter one single weight for all 3 sets needs fixing.,text,2026-10-11,1.16.0,0,8068
+Peloton Strength+,googleplay,us,2026-12-08,3,complaint,class weights not tracked in main app,stop manually typing workouts into FitNotes,text,2026-12-08,1.6.1,1,8091
+Peloton Strength+,appstore,us,2026-06-11,1,incident,perceived abandonment mid-2026,Abandoned App !,title,2026-06-11,1.16.0,0,8044
+Peloton Strength+,appstore,us,2026-06-18,1,incident,classes marked exclusive to upsell,you have to upgrade to another tier at more than twice the price,text,2026-06-18,1.16.0,0,8046
+Peloton Strength+,appstore,us,2024-12-05,5,praise,equipment-aware generator,The ability to select your equipment and easily set parameters around the workout is awesome.,text,2024-12-05,1.0.0,1,7639
+Peloton Strength+,appstore,us,2025-06-17,4,praise,autopilot at the gym,"I prefer to go on autopilot at the gym and just have someone tell me what to do, and this app is great for that.",text,2025-06-17,1.10.0,0,7939
+Peloton Strength+,appstore,us,2026-10-19,5,praise,minimal talking,"Very clear, clean, varied workout done with minimal talking and timing",text,2026-10-19,1.16.0,0,8069
+Peloton Strength+,appstore,us,2024-12-07,3,request,add sets / exercises mid-workout,why can’t I add a 4th set in my workout? Why can’t I add another exercise mid workout?,text,2024-12-07,1.0.0,1,7668
+Peloton Strength+,appstore,us,2026-08-21,3,request,custom exercises,You cannot add a custom exercise or movement.,text,2026-08-21,1.16.0,0,8061
+Peloton Strength+,appstore,us,2026-12-08,4,request,Hyrox equipment,Please add Hyrox-specific equipment to this app.,text,2026-12-08,1.17.0,0,8079
+Peloton Strength+,appstore,us,2025-09-14,4,switching,looking for a better tracker,Currently trying to find an app to track my workouts better.,text,2025-09-14,1.12.0,0,7978
+Peloton Strength+,appstore,us,2025-10-05,5,switching,Fitbod to Peloton Strength+,I have been using fitbod for over 8 years,text,2025-10-05,1.12.0,0,7984
+Peloton Strength+,googleplay,us,2026-10-05,2,switching,compared with Gravl,I like the customization from Gravl where I can specifically list what weights I have in my gym,text,2026-10-05,1.6.1,0,8089
+Peloton Strength+,appstore,us,2026-11-18,3,switching,compared with Fitbod,I usually use fitbod which takes a similar approach but provides guidance on what weights to use and tracks my performance over time.,text,2026-11-18,1.17.0,0,8077
+Sweat,googleplay,us,2022-04-10,1,complaint,logged weights lost,I have imput all the information to detail (weights/rpe and equipment) just for it to get deleted,text,2022-04-10,6.30,181,9260
+Sweat,appstore,au,2025-07-02,1,complaint,charged after cancelling trial,I cancelled BEFORE this first week - and now they’ve just charged me the one month subscription,text,2025-07-02,7.6,1,8115
+Sweat,googleplay,us,2025-09-30,1,complaint,annual plan without trial,$134.99 a year with no trial,text,2025-09-30,7.6.5,18,10021
+Sweat,googleplay,us,2025-11-14,3,complaint,lift history deleted,"deletes my lift history for an exercise, making it necessary for me to record them separately as backup",text,2025-11-14,7.6.6,5,10029
+Sweat,appstore,au,2026-04-10,1,complaint,no audio coaching in strength workouts,it acts more like a timer than a coaching experience,text,2026-04-10,7.7.3,0,8207
+Sweat,appstore,us,2026-04-20,2,complaint,few new programs,They haven’t really released a lot of new programs,text,2026-04-20,7.7.3,0,8609
+Sweat,googleplay,us,2026-09-01,1,complaint,hard paywall before preview,there is no way to preview the app without paying,text,2026-09-01,7.8.2,4,10095
+Sweat,googleplay,us,2026-09-13,3,complaint,supersets in a crowded gym,Gyms can be very crowded and its hard to hop from one machine to another,text,2026-09-13,8.0,7,10097
+Sweat,googleplay,us,2026-10-24,1,complaint,fixed exercise order,you can't move the exercises around,text,2026-10-24,,1,10101
+Sweat,googleplay,us,2026-11-14,3,complaint,repetitive for advanced lifters,it gets repetitive for advanced lifters,text,2026-11-14,8.3,0,10107
+Sweat,googleplay,us,2021-06-10,5,praise,organised progression vs free content,"the key is how they are organized, the fact that they are mixed every week, that they get more challenging every time",text,2021-06-10,6.7,299,9177
+Sweat,googleplay,us,2026-11-03,5,praise,long-term consistency,nothing has kept me excited enough to be consistent,text,2026-11-03,8.2,2,10102
+Sweat,appstore,us,2026-11-25,5,praise,"annual price, no ads",very affordable with the yearly subscription. NO ADS,text,2026-11-25,8.3.1,0,8978
+Sweat,appstore,us,2026-11-26,5,praise,substitution when a machine is busy,I love that I can customize the workout if a machine isn't available,text,2026-11-26,8.3.1,0,8981
+Sweat,appstore,us,2026-11-26,5,praise,weight tracking,I am able to track the weight I'm lifting to look for improvements,text,2026-11-26,8.3.1,0,8981
+Sweat,googleplay,us,2026-12-02,5,praise,structure: no thinking,I select a program and I don't have to think about what to do.,text,2026-12-02,8.4,0,10109
+Sweat,googleplay,us,2025-08-24,3,request,shorter versions of program workouts,most workouts take 45min - 1hr to complete from warmup to cool down,text,2025-08-24,7.6.3,12,10016
+Sweat,appstore,us,2026-03-14,4,request,jump between exercises when equipment is taken,Sometimes the equipment I need is being used and I want to jump to the next session and then go back,text,2026-03-14,7.7,1,8563
+Sweat,googleplay,us,2026-09-13,3,request,skip a set and return,I also wish you were able to skip a set and then go back to it.,text,2026-09-13,8.0,7,10097
+Sweat,appstore,us,2026-11-26,4,request,notes field,My only recommendation is to add a “notes” secrion into the workouts,text,2026-11-26,8.3.1,0,8980
+SHRED,appstore,us,2025-12-03,2,complaint,AI chatbot before basics,the app prioritizing an unnecessary AI chatbot instead of fixing basic workout programming tools,text,2025-12-03,5.3.3,0,10653
+SHRED,googleplay,us,2025-12-28,4,complaint,circuits ignore gym layout,certain workouts require rotating between machines that aren’t realistically located near each other,text,2025-12-28,v2.8.6,4,10995
+SHRED,appstore,us,2026-02-10,2,complaint,impractical supersets,this app will having you doing cable exercises and hip thrusts in the same set with a 45 second rest,text,2026-02-10,5.3.8,1,10673
+SHRED,googleplay,us,2026-02-20,2,complaint,time estimates vs real gym,Estimated workout time is very unrealistic due to gym conditions.,text,2026-02-20,3.0.3,8,11022
+SHRED,googleplay,us,2026-03-09,4,complaint,workout restarts when leaving the app,"even check a text, it crashes and restarts the entire workout",text,2026-03-09,3.0.5,3,11037
+SHRED,googleplay,us,2026-03-14,1,complaint,entered weights lost,This app will also lose track of your weight you put in.,text,2026-03-14,3.0.5,4,11042
+SHRED,googleplay,us,2026-08-24,2,complaint,Android behind iOS,just moved from apple to android and the app functionality is massively reduced,text,2026-08-24,3.1.4,0,11082
+SHRED,appstore,us,2026-09-01,3,complaint,repetitive generated programming,"I wanted structured, balanced programming without having to design and correct every workout myself",text,2026-09-01,5.5.2,1,10732
+SHRED,appstore,us,2026-09-30,2,complaint,support silence,I’ve reached out via email and their support over 8 times,text,2026-09-30,5.5.4,0,10737
+SHRED,appstore,us,2026-12-01,1,complaint,renewal price jump,It’s worth the $60 but then jumps to $160 if you keep it after 1 year,text,2026-12-01,6.0.1,0,10742
+SHRED,appstore,us,2023-11-15,5,incident,Nov 2023 free features moved to premium,almost all free features are going to be included for premium users,text,2023-11-15,3.1.5,0,10353
+SHRED,googleplay,us,2026-07-21,1,incident,2026 updates ignore equipment settings,it ignores equipment settings,text,2026-07-21,3.1.3,3,11077
+SHRED,appstore,us,2019-10-22,5,praise,gym anxiety of beginners,Scared of what people would think of me,text,2019-10-22,1.2.1,6,10176
+SHRED,appstore,us,2025-08-01,5,praise,exercise breakdowns,it has the best exercise breakdowns if you need help with your form,text,2025-08-01,5.0.9,1,10623
+SHRED,appstore,us,2025-10-07,5,praise,adapts to any equipment,You’re traveling in a hotel gym with limited weight and cardio machines this app has a workout for you.,text,2025-10-07,5.1.5,1,10637
+SHRED,appstore,us,2026-12-03,5,praise,"set tracker, timer, equipment profiles per gym","I like the weight/rep/set tracker format and the built-in timer, the fact that you can set up different equipment profiles (if I’m at different gyms)",text,2026-12-03,6.0.2,0,10743
+SHRED,appstore,us,2026-12-08,5,praise,progression handled by the app,"I used to get distracted trying to switch up workouts and log weight to make sure I was improving, but this app does it all for me",text,2026-12-08,6.0.2,0,10748
+SHRED,googleplay,us,2021-09-02,3,request,notes per exercise,There is no way to make a note for an individual exercise.,text,2021-09-02,1.9.1,32,10816
+SHRED,appstore,us,2026-09-21,2,request,muscle-group heatmaps,we’ve been asking for muscle group heatmaps for months,text,2026-09-21,5.5.3,0,10735
+SHRED,appstore,us,2024-04-24,5,switching,BodyFit to SHRED,"Bodyfit, stopped working for a few weeks",text,2024-04-24,3.4.0,0,10460
+Alive by Whitney Simmons,googleplay,us,2025-07-07,3,complaint,Android worse for the same price,the Android version of the app is much worse than the Apple version but for the same price,text,2025-07-07,1.19.0,1,12179
+Alive by Whitney Simmons,googleplay,us,2026-06-08,1,complaint,charged a year after cancelling trial,I canceled before the seven days and got charged a full year of membership.,text,2026-06-08,1.3.5,1,12211
+Alive by Whitney Simmons,googleplay,us,2026-06-15,1,complaint,too many taps to log,sooo many buttons to push to just enter your dang workout,text,2026-06-15,1.20.14,1,12212
+Alive by Whitney Simmons,googleplay,us,2026-06-16,2,complaint,set logging not saved on Android,It will save my reps and weight for my first set but won't save for my other sets.,text,2026-06-16,1.20.14,1,12213
+Alive by Whitney Simmons,appstore,us,2026-09-21,5,complaint,silent demo videos,The only con I have is that she doesn’t talk at all,text,2026-09-21,1.34.1,0,11693
+Alive by Whitney Simmons,appstore,us,2026-09-30,2,complaint,no-refund policy,My issue lies with the customer service and no-refund policy.,text,2026-09-30,1.34.1,0,11694
+Alive by Whitney Simmons,googleplay,us,2026-10-12,3,complaint,workout lost when app closes,When I accidentally close the app everything is gone and I have to retype every set.,text,2026-10-12,1.22.3,0,12219
+Alive by Whitney Simmons,appstore,us,2026-11-05,2,complaint,too easy for experienced users,I think all of the programs are purely for beginners just starting out.,text,2026-11-05,1.36.2,0,11702
+Alive by Whitney Simmons,appstore,us,2026-11-08,4,complaint,programs feel the same across coaches,I see no difference in coaches training styles,text,2026-11-08,1.36.2,0,11704
+Alive by Whitney Simmons,googleplay,us,2025-08-14,1,developer_reply,"specific, non-templated reply",We've been going through and trying to replicate the items you mentioned.,developer_reply,2025-07-07,1.19.0,36,12174
+Alive by Whitney Simmons,googleplay,us,2024-01-22,1,incident,Jan 2024 Android update,app and workout restarts if I leave the screen,text,2024-01-22,1.12.1,16,12071
+Alive by Whitney Simmons,googleplay,us,2021-07-29,5,praise,weight and rep tracking,I like that I can add weights and reps to track my progress.,text,2021-07-29,1.1.11,35,11880
+Alive by Whitney Simmons,appstore,us,2023-06-20,2,praise,plan reduces gym awkwardness,helps me feel a thousand times less awkward at the gym because I walk in with my ALIVE plan,text,2023-06-20,1.7.10,1,11256
+Alive by Whitney Simmons,googleplay,us,2025-11-13,5,praise,Android improving,I've seen steady improvements with the Android experience,text,2025-11-13,1.19.19,60,12202
+Alive by Whitney Simmons,appstore,us,2026-03-03,5,praise,swap and reorder for a busy gym,ability to swap out exercises or reorder the program to be shy girl friendly,text,2026-03-03,1.22.4,0,11655
+Alive by Whitney Simmons,appstore,us,2026-09-14,5,praise,no mental work for an advanced lifter,I just wanted to find something where didn’t have to do any mental work,text,2026-09-14,1.34.1,0,11692
+Alive by Whitney Simmons,appstore,us,2026-10-08,3,praise,hit start and go,I enjoy this app for its programs and easy “hit start and go” feeling!,text,2026-10-08,1.36.0,0,11697
+Alive by Whitney Simmons,googleplay,us,2026-10-31,5,praise,supporting the creator,"I love that I'm supporting Whitney, who I've followed for years",text,2026-10-31,1.22.8,0,12221
+Alive by Whitney Simmons,appstore,us,2025-08-18,3,request,coaching rather than demo videos,I just wish the videos were more coaching videos as opposed to demonstrations!,text,2025-08-18,1.19.4,0,11617
+Alive by Whitney Simmons,appstore,us,2026-01-13,4,request,build your own workout,I wish there was a feature to build your own workout in the app,text,2026-01-13,1.21.2,0,11637
+Alive by Whitney Simmons,googleplay,us,2026-01-31,4,request,search by machine or exercise,I do wish that there was a search feature for specific machines & exercises,text,2026-01-31,1.19.22,4,12205
+Alive by Whitney Simmons,googleplay,us,2026-04-13,2,request,Health Connect,there’s no support for Health Connect on Android,text,2026-04-13,1.20.4,7,12208
+Alive by Whitney Simmons,googleplay,us,2026-08-17,2,request,show target RPE during the set,please put the RPE for each exercise in the actual exercise after starting the workout,text,2026-08-17,1.21.10,2,12216
+Alive by Whitney Simmons,appstore,us,2023-10-06,1,switching,Alive back to Sweat,I will be going back to Sweat.,text,2023-10-06,1.9.0,0,11304
+Centr,appstore,us,2019-02-10,2,complaint,celebrity is only the face,Chris Hemsworth is just the face of the app,text,2019-02-10,1.0.9,22,12425
+Centr,appstore,us,2020-01-05,3,complaint,uncoached demo workouts,They simply showed the person doing the exercise but didn’t discuss technique,text,2020-01-05,1.5.2,73,12486
+Centr,googleplay,us,2020-12-26,1,complaint,no refund after trial lapse,"if you forgot to cancel your subscription before the trial ends, then there's no refund whatsover",text,2020-12-26,2.2.1.20201223.1,358,13217
+Centr,googleplay,us,2025-08-01,1,complaint,"workout lost on app switch, weights not saved",weights/reps don't save,text,2025-08-01,7.6.2,7,13934
+Centr,googleplay,us,2025-08-30,1,complaint,charged after cancelling,I still received a charge for another year,text,2025-08-30,7.6.4,36,13961
+Centr,appstore,us,2026-11-01,3,complaint,few new coached workouts,I find they not really kept up with more workouts. Coached specifically.,text,2026-11-01,10.9.0,0,13078
+Centr,appstore,us,2026-11-02,4,complaint,community faded,Miss the OG community!,text,2026-11-02,10.9.0,0,13080
+Centr,appstore,us,2026-11-14,4,complaint,equipment upsell,don’t love the constant badgering to buy their products. Just want to workout.,text,2026-11-14,10.9.0,0,13081
+Centr,appstore,us,2025-09-21,1,incident,triple charge Sept 2025,They charged me 3 times for the year subscription in 2 days,text,2025-09-21,7.6.5,1,12761
+Centr,appstore,us,2025-09-27,1,incident,Sept 2025 update locked out paying members,I updated the app and got locked out even though I paid for the yearly plan.,text,2025-09-27,7.6.6,1,12763
+Centr,googleplay,us,2026-08-15,1,incident,pivot to selling equipment (2026),Now it's in a slow decline to become a platform to sell overpriced gym equipment.,text,2026-08-15,10.3.0,4,14183
+Centr,googleplay,us,2026-08-26,1,incident,desktop / web access shut off Aug 2026,they completely shut off desktop support for the application,text,2026-08-26,10.3.1,2,14193
+Centr,googleplay,us,2026-11-09,3,incident,web access removed (2026),access to workout programs through a laptop seems to have been taken away,text,2026-11-09,10.4.0,0,14209
+Centr,appstore,us,2025-10-06,5,inorganic,burst reviewer who never reviews,I’ve never written a review but I have used Centr for years now,text,2025-10-06,7.7.1,0,12850
+Centr,appstore,us,2025-10-06,5,praise,long-term return use,"no matter what fitness phase I’m in, I always find myself coming back to it",text,2025-10-06,7.7.1,1,12827
+Centr,appstore,us,2026-10-10,5,praise,all-in-one planner,"The planner includes your meals, workouts, meditations, and blog articles.",text,2026-10-10,10.8.1,0,13075
+Centr,googleplay,us,2026-11-29,5,praise,progression across levels,nice progress from beginner to more advanced stages,text,2026-11-29,10.4.0,1,14215
+Centr,googleplay,us,2020-09-16,4,request,turn off built-in music,I would like to be able to turn off the music in the workout so I can play my own music,text,2020-09-16,1.19.1.20200821.1,57,13209
+Centr,googleplay,us,2021-03-09,4,request,track lifts for progressive overload,"As progressive overload is integral to building muscle, you need to know exactly what you have lifted previously.",text,2021-03-09,2.6.0.20210223.1,69,13239
+Centr,googleplay,us,2026-11-25,4,request,show last weights before the workout,"adding weight info I used, before(!) I start a workout so I know what to prep",text,2026-11-25,10.4.1,3,14212
+Centr,appstore,us,2019-08-06,1,switching,Centr vs Fitbod for equipment-aware plans,An app like FitBod does a much better job of this.,text,2019-08-06,1.3.0,2,12475
+EvolveYou,appstore,gb,2025-11-28,1,complaint,no workout history,There’s no way of tracking and viewing your previous workouts so you can’t see what reps or weights you have done in weeks before.,text,2025-11-28,9.2.1,1,14388
+EvolveYou,appstore,gb,2026-06-16,3,complaint,previous weights forgotten,Forgets my previous weights on an exercise so annoying to track progress,text,2026-06-16,9.6.1,1,14408
+EvolveYou,appstore,us,2026-07-31,3,complaint,unreliable set logging,"the app is not able to save workouts (weights, reps and sets) reliably or accurately",text,2026-07-31,9.7.3,0,15054
+EvolveYou,googleplay,us,2026-08-22,1,complaint,renewal without reminder,No notification or email was sent prior to being billed another year.,text,2026-08-22,9.7.7,7,16048
+EvolveYou,googleplay,us,2026-09-19,1,complaint,app cancel does not cancel web subscription,"If you cancel in the app, this does not cancel on their website",text,2026-09-19,9.8.2,1,16052
+EvolveYou,appstore,gb,2026-09-26,1,complaint,trial charged on day one,it charges you on the day of subscribing so you actually DON’T have a 7-day trial,text,2026-09-26,9.8.2,0,14417
+EvolveYou,appstore,us,2026-10-08,2,complaint,cancellation only on website,Can’t cancel in the app and makes you go to their website.,text,2026-10-08,9.8.3,0,15057
+EvolveYou,googleplay,us,2026-11-01,5,complaint,"good programs, slow app","The coaches and the programs are AMAZING. But the app is so slow, freezing all the time",text,2026-11-01,9.9.1,2,16053
+EvolveYou,googleplay,us,2026-07-20,1,developer_reply,policy-citing reply,"Unfortunately, our 7 day trial is only available for new subscribers and on our annual subscriptions.",developer_reply,2026-07-15,9.7.0,7,16046
+EvolveYou,googleplay,us,2026-05-24,1,incident,price increase and trainers leaving,Prices have increased over 100% in the last year (including with promo) and the programs & trainers drop like flies.,text,2026-05-24,,3,16040
+EvolveYou,googleplay,us,2026-09-04,1,incident,"instructors left, programs removed",many of the best instructors left and weren’t replaced with the same quality,text,2026-09-04,,0,16049
+EvolveYou,appstore,us,2025-05-15,5,inorganic,burst reviewer who never reviews,I don’t even write reviews,text,2025-05-15,8.6.14,0,14957
+EvolveYou,appstore,gb,2026-01-22,5,praise,planned workouts,I love waking up knowing my workouts are all planned out,text,2026-01-22,9.3.0,4,14397
+EvolveYou,appstore,gb,2026-05-08,5,praise,weight and rep tracking,I can track the weight/reps I am doing which is great as it pushes me to do better!,text,2026-05-08,9.5.9,5,14406
+EvolveYou,appstore,gb,2026-06-25,5,praise,gym less daunting,It’s made going to the gym so much less daunting,text,2026-06-25,9.7.0,5,14409
+EvolveYou,appstore,gb,2026-09-08,5,praise,community,honestly my favourite part is the community,text,2026-09-08,9.8.0,6,14414
+EvolveYou,appstore,gb,2026-09-09,5,praise,no time wasted deciding,not having to waste time figuring out what to do,text,2026-09-09,9.8.0,6,14416
+EvolveYou,appstore,gb,2026-10-26,4,request,lock screen and Apple Watch,Lock screen and Apple Watch functionality really would make this 5 stars.,text,2026-10-26,9.9.1,1,14418
+EvolveYou,googleplay,us,2026-12-01,3,request,switch circuits to straight sets,Some programs have circuit style which I wish it would have an option to switch to the sets,text,2026-12-01,9.10.0,0,16055
+EvolveYou,appstore,us,2026-12-05,4,request,better exercise alternatives,I was trying to find an alternative exercise to the sled push because my gym doesn’t have one,text,2026-12-05,9.10.1,0,15061
+EvolveYou,appstore,us,2024-08-12,1,switching,EvolveYou to Sweat,I ended up having to purchase a subscription with Sweat instead.,text,2024-08-12,8.0.5,0,14845
+EvolveYou,appstore,gb,2025-10-21,1,switching,prefers Shreddy,I found the competitor App Shreddy much better,text,2025-10-21,9.0.11,0,14386
+EvolveYou,appstore,us,2026-01-05,3,switching,EvolveYou to Ladder,I’ve used Ladder which is a much better and more user friendly app,text,2026-01-05,9.3.0,0,15003
+BODi,googleplay,us,2025-05-22,1,complaint,auto-renewal with a single email,they auto charge your card the next billing cycle with one little email,text,2025-05-22,,2,17754
+BODi,googleplay,us,2025-06-18,3,complaint,no casting from phone,the big drawback of not being able to cast from the phone,text,2025-06-18,10.0.1,6,17789
+BODi,appstore,us,2025-07-05,1,complaint,renewal without effective notice,"I was charged nearly $200 for a subscription renewal I didn’t want, didn’t use, and wasn’t properly notified about",text,2025-07-05,10.0.0,0,16454
+BODi,appstore,us,2025-09-02,1,complaint,"content loved, app disliked","Love BODi, Hate the app",title,2025-09-02,10.4.0,1,16457
+BODi,googleplay,us,2026-04-08,2,complaint,no weight tracking in lifting programs,Many programs also want you to track weights but there is nowhere in the app to track weight,text,2026-04-08,10.11.0,6,18001
+BODi,appstore,us,2026-08-05,2,complaint,promotion enrols in supplement subscription,they were also setting me up for a shakeology subscription,text,2026-08-05,11.8.1,0,16757
+BODi,googleplay,us,2026-10-28,2,complaint,accountability groups missed,I miss when there were fun little groups the coaches had to make me stay consistent,text,2026-10-28,11.5.0,0,18096
+BODi,appstore,us,2026-12-02,1,complaint,"unwanted renewal, no refund",I was charged $179 for a BODi subscription renewal I didn’t want.,text,2026-12-02,11.17.0,0,16951
+BODi,googleplay,us,2025-05-03,5,incident,2025 renewal price increase,my yearly payment is due at the end of the month and it's gone up almost $100,text,2025-05-03,9.13.0,46,17728
+BODi,googleplay,us,2026-08-02,3,incident,price doubled then eased,after 4 years of use and loyalty they're asking everyone to pay double,text,2026-08-02,11.2.3,5,18059
+BODi,googleplay,us,2026-08-02,3,incident,price eased by Aug 2026,prices more reasonable now,text,2026-08-02,11.2.3,5,18059
+BODi,googleplay,us,2020-07-25,5,inorganic,store-review prompt nagging,It seriously asks me to post a review every other day.,text,2020-07-25,4.1.2,3,17095
+BODi,appstore,us,2018-06-23,5,praise,home instead of intimidating gym,I get super intimidated by all the people in so much better shape than me.,text,2018-06-23,2.12.1,22,16299
+BODi,appstore,us,2026-02-26,5,praise,multi-decade loyalty,"For the past 18 years, I’ve kept finding programs here",text,2026-02-26,10.16.0,0,16463
+BODi,googleplay,us,2026-11-07,5,praise,trainer cues,I also appreciate the cues the trainers give that can improve your form or technique.,text,2026-11-07,5.5.1,0,18100
+BODi,appstore,us,2026-12-03,5,praise,always a program to follow,you can really make it a no brainer to get it done everyday,text,2026-12-03,11.17.0,0,16953
+BODi,appstore,us,2026-12-01,5,request,reset a finished program,"I’d like to reset programs so they are easy to follow the second, third, etc time through",text,2026-12-01,11.16.0,0,16945
+BODi,googleplay,us,2026-07-23,1,switching,YouTube as the free alternative,There is plenty of free workout videos/programs on Youtube.,text,2026-07-23,11.2.1,0,18054
+Playbook,appstore,us,2022-05-01,1,complaint,creator popularity over quality,"The creators, some just Instagram stars, have started their own series based on their popularity.",text,2022-05-01,1.173.2,1,18141
+Playbook,appstore,us,2024-04-10,1,complaint,double charging,they had been charging me twice from November to February,text,2024-04-10,1.196.1,1,18218
+Playbook,appstore,us,2025-11-03,2,complaint,uneven creator quality,It’s overwhelming and there seems to be no quality control.,text,2025-11-03,1.214.2,0,18431
+Playbook,appstore,us,2025-11-03,2,complaint,vs YouTube,Barely Better than YouTube,title,2025-11-03,1.214.2,0,18431
+Playbook,googleplay,us,2026-05-05,3,complaint,logs stopped saving,I stopped writing it down in my book bc of this feature and then one day POOF! No logs.,text,2026-05-05,2.106.4,2,19580
+Playbook,appstore,us,2026-07-17,1,complaint,support is chatbots,Just AI chatbots telling me over and over that someone will come back to me,text,2026-07-17,1.222.2,0,18619
+Playbook,appstore,us,2026-11-29,3,complaint,no in-app feedback channel,I don’t see any other way to provide feedback so I have to leave a review.,text,2026-11-29,1.238.0,0,18734
+Playbook,googleplay,us,2026-05-25,1,developer_reply,specific fix reply,the timer sound music playback interruption issue will be fixed in the next release.,developer_reply,2026-05-25,2.106.5,3,19603
+Playbook,appstore,us,2026-11-27,2,incident,Nov 2026 rest-timer redesign,the new update made the rest go full screen and I can’t look at the workout or add weights while resting,text,2026-11-27,1.238.0,0,18729
+Playbook,appstore,us,2020-02-03,4,praise,for gym-goers who do not know what to do,this is the best one if you have a gym but don’t know what to do (like me.),text,2020-02-03,1.126.4,4,18111
+Playbook,googleplay,us,2022-06-04,5,praise,low price,"Seriously, best 8 bucks a month EVER.",text,2022-06-04,2.52.0,25,18813
+Playbook,googleplay,us,2025-11-28,5,praise,followed the creator on Instagram first,her workout clips were what truly got me interested in weightlifting,text,2025-11-28,2.104.3,3,19417
+Playbook,googleplay,us,2026-11-25,4,praise,manual advance suits a busy gym,I do my workouts in a gym and cant always get to the next machine,text,2026-11-25,2.117.1,1,19765
+Playbook,googleplay,us,2026-11-26,5,praise,simple tracking,a simple way to track (from a lady who hates digital tracking),text,2026-11-26,2.117.0,0,19766
+Playbook,appstore,us,2026-12-07,5,praise,no thinking,I love that I don’t have to think about anything.,text,2026-12-07,1.239.0,0,18742
+Playbook,googleplay,us,2026-05-25,1,request,pause subscription,no option to pause subscription,text,2026-05-25,2.106.5,3,19603
+Playbook,appstore,us,2025-07-03,5,switching,from BODi on price,I’ve used beach bodi before for a while but the playbook app is cheaper,text,2025-07-03,1.210.2,1,18374
+Bodybuilding.com,appstore,us,2025-05-30,5,complaint,feed inside a lifting app,They added doomscrolling to a bodybuilding app,text,2025-05-30,5.1.2,2,20221
+Bodybuilding.com,appstore,us,2026-01-29,4,complaint,supplement upsell,Every single aspect of this app has been made worse so they can spam you to buy supplements.,text,2026-01-29,5.2.2,0,20352
+Bodybuilding.com,appstore,us,2026-06-04,1,complaint,battery drain,I can’t go into the gym with less than 50%,text,2026-06-04,5.3.2,0,20389
+Bodybuilding.com,googleplay,us,2026-09-04,1,complaint,timers keep you on the phone,made it look like I couldn't get off my phone at the gym,text,2026-09-04,5.3.3,1,21488
+Bodybuilding.com,appstore,us,2026-10-10,1,complaint,data erased,Im literally paying for app that erases all my data.,text,2026-10-10,5.3.5,0,20426
+Bodybuilding.com,appstore,us,2026-10-20,1,complaint,support is an AI bot,gotten no response other than an AI bot,text,2026-10-20,5.3.5,0,20429
+Bodybuilding.com,googleplay,us,2026-10-31,1,complaint,missing logging basics,you can't log your weight in decimal increments,text,2026-10-31,5.3.8,2,21500
+Bodybuilding.com,googleplay,us,2026-11-06,1,complaint,no new programs,it's been 6 years no new workout program added,text,2026-11-06,5.3.8,0,21502
+Bodybuilding.com,googleplay,us,2024-12-29,1,incident,effort tracker removed,"there's no longer an effort tracker, which was useful for tracking progressive overload",text,2024-12-29,5.0.2,142,20600
+Bodybuilding.com,googleplay,us,2025-01-05,1,incident,"Dec 2024 overhaul: progress lost, forced follow-along","I lost all my progress, I can't just look at the overview workout anymore and have to follow along with the workout, nor can I manually complete a set or workout.",text,2025-01-05,5.0.2,216,20758
+Bodybuilding.com,googleplay,us,2025-01-07,1,incident,Dec 2024 overhaul,The app was completely overhauled recently and it's now almost unusable.,text,2025-01-07,5.0.3,128,20790
+Bodybuilding.com,googleplay,us,2026-01-01,1,incident,social feed prioritised,The app has basically prioritised a social media feed instead of a place to find appropriate work outs and track your progress,text,2026-01-01,5.1.2,2,21428
+Bodybuilding.com,googleplay,us,2026-06-23,3,incident,content removed in migration,the recipes and bonus video content of the programs I was following were removed,text,2026-06-23,5.3.3,78,21470
+Bodybuilding.com,appstore,us,2025-01-08,1,praise,old app as reliable tracker,"it was still a reliable way to track sets, training sessions, and progress",text,2025-01-08,5.0.3,7,19880
+Bodybuilding.com,appstore,us,2026-06-22,4,praise,known programs with tracking,Love having the programs I’ve followed on BodyBuilding.com for years built in an app that tracks progress.,text,2026-06-22,5.3.3,0,20391
+Bodybuilding.com,googleplay,us,2026-11-30,5,praise,developer seen as listening,it does seem they are actually listening to people and they are trying to fix a lot of issues,text,2026-11-30,5.3.9,0,21504
+Bodybuilding.com,googleplay,us,2025-09-03,1,request,rest-pause and drop sets,no support for rest pause sets or drop sets like the old app,text,2025-09-03,5.1.2,57,21366
+Bodybuilding.com,appstore,us,2025-01-06,1,switching,leaving for Boostcamp,moving to Boostcamp,text,2025-01-06,5.0.2,0,19862
+Bodybuilding.com,appstore,us,2025-02-22,1,switching,leaving for Strong,The Strong app is a million times better,text,2025-02-22,5.1.1,0,20058
+Bodybuilding.com,appstore,us,2026-06-04,1,switching,leaving for Hevy,I’m switching to Hevy.,text,2026-06-04,5.3.2,0,20389
+Tonal,appstore,us,2021-09-06,3,complaint,"short programs, weak progression",anyone experienced knows how important progressive overload and smart programming are,text,2021-09-06,4.0.1,1,21573
+Tonal,googleplay,us,2025-09-09,1,complaint,no Android watch support,No Google / Android smart watch support,text,2025-09-09,7.36.0,13,22190
+Tonal,appstore,us,2026-01-26,2,complaint,mandatory membership on top of hardware,The biggest issue is the mandatory monthly membership.,text,2026-01-26,7.48.1,0,21914
+Tonal,appstore,us,2026-05-11,3,complaint,custom exercise weights not saved,IT NEVER SAVES THE WEIGHT I USED FOR CUSTOM EXERCISES,text,2026-05-11,8.16.2,0,21930
+Tonal,appstore,us,2026-05-16,2,incident,AI assistant judged half-baked (May 2026),you’ve rushed to put out a half-baked TIA,text,2026-05-16,8.16.2,0,21932
+Tonal,appstore,us,2026-10-30,5,praise,automatic tracking and streaks,Tracking workouts is gamified and entertaining.,text,2026-10-30,8.40.0,0,21961
+Tonal,googleplay,us,2021-09-01,3,request,Spotify,I'd like to be able to connect Spotify to my programs.,text,2021-09-01,4.0.0,29,22003
+Tonal,googleplay,us,2026-02-08,1,request,pause membership,two years later and I still can't pause my membership easily,text,2026-02-08,4.21.0,7,22207
+Tonal,appstore,us,2026-10-13,5,switching,from Orangetheory and gyms,"I spent years going to Orangetheory and other traditional gyms, but I never really saw any real, lasting physical changes until I got my Tonal.",text,2026-10-13,8.40.0,0,21954
+Keep Trainer,appstore,us,2022-03-12,1,complaint,purchases and history lost,everything you have purchased and your exercise history disappeared and asked you to pay again,text,2022-03-12,1.32.0,0,22855
+Keep Trainer,googleplay,us,2024-07-28,1,complaint,cannot log in,i can't even login,text,2024-07-28,1.33.0,2,24040
+Keep Trainer,googleplay,us,2023-01-22,1,incident,service effectively shut down,Was a good app but the company shut it down.,text,2023-01-22,1.33.0,2,24022
+Keep Trainer,googleplay,us,2026-06-22,1,incident,2026 relaunch with ads and cross-promotion,"the new version is such a nightmare. full of ads, keep telling me to use some pilates app",text,2026-06-22,4.2.0,0,24048
+Keep Trainer,appstore,us,2018-04-03,5,praise,"simple, no subscription (2018)","no BS no subscriptions, simple, clean and intuitive interface",text,2018-04-03,1.4.0,8,22226
+Keep Trainer,appstore,us,2018-09-19,5,praise,free sessions without card,This was the first one that I found that didn’t require me to give them my credit card number for a free trial.,text,2018-09-19,1.17.0,24,22278
+Apple Fitness,appstore,us,2026-06-27,1,complaint,trainer chatter,not every second needs to be filled with their voice and annoying motivational cues,text,2026-06-27,2.7,1,24416
+Apple Fitness,appstore,us,2026-10-18,2,complaint,casting to non-Apple TVs,getting it to cast to any of my TVs is completely up to chance,text,2026-10-18,8.5,1,24627
+Apple Fitness,appstore,us,2026-12-08,1,incident,v8.5 sync and blank screen,My app stays blank and doesn’t sync with my watch since the latest update,text,2026-12-08,8.5,0,24734
+Apple Fitness,appstore,us,2022-05-22,3,praise,"trainers, variety, music","I do love the variety of trainers, workouts, and music styles.",text,2022-05-22,1.3.7,16,24072
+Apple Fitness,appstore,us,2026-01-05,5,praise,Fitness+ classes vs tracking complaints,I can only assume that the relatively low review score for this app is based on the technical fitness tracking capabilities and not on the Fitness+ workouts,text,2026-01-05,2.4,0,24230
+Apple Fitness,appstore,us,2026-04-12,5,praise,trainer motivation,it feels really good to have a trainer motivate you through a workout,text,2026-04-12,2.7,0,24236
+Apple Fitness,appstore,us,2023-04-16,4,request,rest days that keep streaks,let us schedule rest days or input sick days,text,2023-04-16,1.4,17,24107
+Apple Fitness,appstore,us,2026-01-03,2,request,community and challenges,"Where this app really falls short is in camaraderie, competition, and motivation.",text,2026-01-03,2.4,0,24229
+Apple Fitness,appstore,us,2026-08-16,3,request,history comparisons,the app don’t show past runs together,text,2026-08-16,2.7,2,24508
+Apple Fitness,appstore,us,2026-12-06,4,request,search saved stacks,I would love it even more if I could sort or filter/search my named stacks!,text,2026-12-06,8.5,0,24731
+Gymondo,appstore,gb,2023-05-24,1,complaint,language switches to German,on signing up the app changed the language to German with no way to switch back to English,text,2023-05-24,2023.9.0,0,24816
+Gymondo,googleplay,us,2025-06-18,1,complaint,auto-renewal without notice,Company does automatic renewal without informing customers,text,2025-06-18,2025.11.0,3,25285
+Gymondo,googleplay,us,2026-03-14,1,complaint,workouts not counted,Workouts are not being counted as completed.,text,2026-03-14,2026.5.1,2,25294
+Gymondo,appstore,gb,2026-03-31,1,incident,English users locked out / German only,is now impossible to use unless you have a subscription or speak German,text,2026-03-31,2026.6.0,0,24820
+Gymondo,googleplay,us,2026-05-22,1,incident,paying members locked out after plan rename (2026),they've locked out access to all the workouts after changing the name of the membership programme,text,2026-05-22,2026.10.0.tv,4,25297
+Gymondo,googleplay,us,2020-05-08,3,praise,schedule and progress tests,it gives you a training schedule (+tests to measure progress),text,2020-05-08,4.2.1,91,25039
+Gymondo,googleplay,us,2020-05-23,5,praise,home classes for the shy,"As someone who is too shy to do in person workout classes, this app was perfect for me.",text,2020-05-23,4.2.1,83,25058
+Gymondo,googleplay,us,2025-10-19,5,request,show when an exercise was last done,please add the option to write the date of each exercise below it so we can see when we last did that exercise,text,2025-10-19,2025.20.0,8,25290
+The Body Coach,appstore,gb,2025-06-25,3,complaint,monthly workouts get repetitive,"the model of 5 new workouts you get on your plan each month, get boring after once",text,2025-06-25,1.114,0,25797
+The Body Coach,googleplay,us,2025-12-02,1,complaint,paywall with no trial or refund,"I don't like how you are put behind a pay wall, with no trial or refund, without seeing the app at all.",text,2025-12-02,2.7.0,43,26742
+The Body Coach,googleplay,us,2026-01-05,2,complaint,nothing for unfit seniors,there are absolutely NO workouts suitable for unfit seniors starting from scratch,text,2026-01-05,2.9.0,7,26754
+The Body Coach,googleplay,us,2026-01-13,3,complaint,coach's on-screen negativity,the only negative is Joe's negativity,text,2026-01-13,2.9.0,4,26756
+The Body Coach,googleplay,us,2026-09-07,3,complaint,paid app vs own YouTube channel,not worth it for £14 a month when half the videos are on youtube,text,2026-09-07,2.26.0,0,26825
+The Body Coach,appstore,gb,2026-10-08,3,complaint,support bot,the ‘bot’ sends me in circles,text,2026-10-08,2.28.0,0,25931
+The Body Coach,googleplay,us,2026-06-15,5,praise,no calorie counting,Not having to count calories suits me.,text,2026-06-15,2.19.2,8,26812
+The Body Coach,googleplay,us,2026-09-16,5,praise,coach personality,"I love the way Joe delivers training, the joy and encouragement.",text,2026-09-16,2.27.0,2,26828
+The Body Coach,googleplay,us,2026-10-13,5,praise,feels like being cheered on,feel like you have someone cheering you on,text,2026-10-13,2.28.0,0,26832
+The Body Coach,appstore,gb,2026-12-04,5,praise,home instead of gym,You really don’t need a gym membership to get stronger and more toned.,text,2026-12-04,2.32.0,0,25961
+The Body Coach,appstore,gb,2021-01-17,3,request,copy days or weeks in the planner,there’s no option to copy days or weeks,text,2021-01-17,1.5,9,25372
+The Body Coach,googleplay,us,2026-05-03,3,request,next-exercise preview,The workouts don't have picture-in-picture showing the next exercise,text,2026-05-03,2.17.0,0,26778

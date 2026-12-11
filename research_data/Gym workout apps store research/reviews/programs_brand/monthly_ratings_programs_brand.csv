@@ -1,0 +1,1878 @@
+app,store,country,month,reviews,mean_rating,share_1_2_star,partial_month
+Ladder,appstore,us,2026-11,381,4.774,0.042,1
+Ladder,appstore,us,2026-12,119,4.84,0.0336,1
+Ladder,appstore,au,2026-03,3,5.0,0.0,1
+Ladder,appstore,au,2026-04,9,4.444,0.1111,0
+Ladder,appstore,au,2026-05,28,4.821,0.0357,0
+Ladder,appstore,au,2026-06,20,4.9,0.0,0
+Ladder,appstore,au,2026-07,29,4.793,0.0345,0
+Ladder,appstore,au,2026-08,33,5.0,0.0,0
+Ladder,appstore,au,2026-09,16,4.688,0.0625,0
+Ladder,appstore,au,2026-10,27,5.0,0.0,0
+Ladder,appstore,au,2026-11,31,4.677,0.0645,0
+Ladder,appstore,au,2026-12,4,5.0,0.0,1
+Ladder,appstore,gb,2026-06,29,4.724,0.069,1
+Ladder,appstore,gb,2026-07,38,4.842,0.0263,0
+Ladder,appstore,gb,2026-08,36,4.861,0.0278,0
+Ladder,appstore,gb,2026-09,34,5.0,0.0,0
+Ladder,appstore,gb,2026-10,31,4.839,0.0323,0
+Ladder,appstore,gb,2026-11,25,4.68,0.04,0
+Ladder,appstore,gb,2026-12,7,4.857,0.0,1
+Nike Training Club,appstore,us,2024-12,20,3.7,0.3,1
+Nike Training Club,appstore,us,2025-01,41,3.756,0.2439,0
+Nike Training Club,appstore,us,2025-02,30,3.933,0.2333,0
+Nike Training Club,appstore,us,2025-03,19,3.684,0.2632,0
+Nike Training Club,appstore,us,2025-04,19,3.895,0.2105,0
+Nike Training Club,appstore,us,2025-05,15,4.6,0.0667,0
+Nike Training Club,appstore,us,2025-06,23,4.261,0.087,0
+Nike Training Club,appstore,us,2025-07,12,4.583,0.0,0
+Nike Training Club,appstore,us,2025-08,17,3.471,0.2941,0
+Nike Training Club,appstore,us,2025-09,19,4.263,0.1053,0
+Nike Training Club,appstore,us,2025-10,13,2.692,0.5385,0
+Nike Training Club,appstore,us,2025-11,17,4.176,0.1176,0
+Nike Training Club,appstore,us,2025-12,16,4.5,0.0,0
+Nike Training Club,appstore,us,2026-01,24,4.0,0.125,0
+Nike Training Club,appstore,us,2026-02,20,4.3,0.15,0
+Nike Training Club,appstore,us,2026-03,26,4.154,0.1538,0
+Nike Training Club,appstore,us,2026-04,16,4.0,0.125,0
+Nike Training Club,appstore,us,2026-05,30,4.467,0.1,0
+Nike Training Club,appstore,us,2026-06,22,3.864,0.2727,0
+Nike Training Club,appstore,us,2026-07,18,4.278,0.1667,0
+Nike Training Club,appstore,us,2026-08,14,3.857,0.2857,0
+Nike Training Club,appstore,us,2026-09,21,4.143,0.1429,0
+Nike Training Club,appstore,us,2026-10,21,4.143,0.0952,0
+Nike Training Club,appstore,us,2026-11,17,4.353,0.1176,0
+Nike Training Club,appstore,us,2026-12,10,3.7,0.3,1
+Nike Training Club,appstore,au,2021-08,6,5.0,0.0,1
+Nike Training Club,appstore,au,2021-09,3,4.667,0.0,0
+Nike Training Club,appstore,au,2021-10,6,4.833,0.0,0
+Nike Training Club,appstore,au,2021-11,2,3.0,0.5,0
+Nike Training Club,appstore,au,2021-12,11,3.364,0.2727,0
+Nike Training Club,appstore,au,2022-01,9,2.778,0.4444,0
+Nike Training Club,appstore,au,2022-02,3,3.333,0.3333,0
+Nike Training Club,appstore,au,2022-03,21,2.048,0.7143,0
+Nike Training Club,appstore,au,2022-04,14,2.143,0.7143,0
+Nike Training Club,appstore,au,2022-05,13,2.538,0.5385,0
+Nike Training Club,appstore,au,2022-06,8,2.375,0.625,0
+Nike Training Club,appstore,au,2022-07,3,1.333,1.0,0
+Nike Training Club,appstore,au,2022-08,4,1.75,0.75,0
+Nike Training Club,appstore,au,2022-09,3,3.0,0.6667,0
+Nike Training Club,appstore,au,2022-10,1,5.0,0.0,0
+Nike Training Club,appstore,au,2022-11,2,2.0,1.0,0
+Nike Training Club,appstore,au,2022-12,1,1.0,1.0,0
+Nike Training Club,appstore,au,2023-01,2,3.0,0.5,0
+Nike Training Club,appstore,au,2023-02,3,3.667,0.3333,0
+Nike Training Club,appstore,au,2023-03,3,3.333,0.3333,0
+Nike Training Club,appstore,au,2023-04,1,1.0,1.0,0
+Nike Training Club,appstore,au,2023-05,2,2.0,0.5,0
+Nike Training Club,appstore,au,2023-08,4,2.0,0.75,0
+Nike Training Club,appstore,au,2023-09,10,2.1,0.7,0
+Nike Training Club,appstore,au,2023-10,3,3.667,0.3333,0
+Nike Training Club,appstore,au,2024-01,2,3.0,0.5,0
+Nike Training Club,appstore,au,2024-02,1,2.0,1.0,0
+Nike Training Club,appstore,au,2024-03,1,1.0,1.0,0
+Nike Training Club,appstore,au,2024-04,2,1.5,1.0,0
+Nike Training Club,appstore,au,2024-06,1,1.0,1.0,0
+Nike Training Club,appstore,au,2024-07,2,2.0,0.5,0
+Nike Training Club,appstore,au,2024-08,1,4.0,0.0,0
+Nike Training Club,appstore,au,2024-09,1,1.0,1.0,0
+Nike Training Club,appstore,au,2024-10,3,2.333,0.6667,0
+Nike Training Club,appstore,au,2024-11,6,4.333,0.1667,0
+Nike Training Club,appstore,au,2024-12,2,3.0,0.5,0
+Nike Training Club,appstore,au,2025-01,4,4.5,0.0,0
+Nike Training Club,appstore,au,2025-02,1,5.0,0.0,0
+Nike Training Club,appstore,au,2025-03,2,2.5,0.5,0
+Nike Training Club,appstore,au,2025-04,3,3.667,0.0,0
+Nike Training Club,appstore,au,2025-05,4,3.5,0.25,0
+Nike Training Club,appstore,au,2025-06,3,4.0,0.3333,0
+Nike Training Club,appstore,au,2025-08,3,3.667,0.3333,0
+Nike Training Club,appstore,au,2025-09,3,5.0,0.0,0
+Nike Training Club,appstore,au,2025-12,2,2.0,0.5,0
+Nike Training Club,appstore,au,2026-01,4,4.25,0.25,0
+Nike Training Club,appstore,au,2026-02,2,5.0,0.0,0
+Nike Training Club,appstore,au,2026-03,1,5.0,0.0,0
+Nike Training Club,appstore,au,2026-04,2,5.0,0.0,0
+Nike Training Club,appstore,au,2026-05,2,3.0,0.5,0
+Nike Training Club,appstore,au,2026-06,1,5.0,0.0,0
+Nike Training Club,appstore,au,2026-07,1,5.0,0.0,0
+Nike Training Club,appstore,au,2026-08,2,4.5,0.0,1
+Nike Training Club,appstore,gb,2022-04,5,3.0,0.4,1
+Nike Training Club,appstore,gb,2022-05,15,2.6,0.6,0
+Nike Training Club,appstore,gb,2022-06,9,2.222,0.6667,0
+Nike Training Club,appstore,gb,2022-07,4,2.0,0.5,0
+Nike Training Club,appstore,gb,2022-08,5,2.2,0.6,0
+Nike Training Club,appstore,gb,2022-09,5,2.0,0.8,0
+Nike Training Club,appstore,gb,2022-10,4,2.0,0.5,0
+Nike Training Club,appstore,gb,2022-11,2,5.0,0.0,0
+Nike Training Club,appstore,gb,2022-12,3,2.667,0.3333,0
+Nike Training Club,appstore,gb,2023-01,5,3.0,0.4,0
+Nike Training Club,appstore,gb,2023-02,2,3.0,0.5,0
+Nike Training Club,appstore,gb,2023-03,3,2.333,0.6667,0
+Nike Training Club,appstore,gb,2023-04,2,2.5,0.5,0
+Nike Training Club,appstore,gb,2023-05,1,2.0,1.0,0
+Nike Training Club,appstore,gb,2023-06,1,1.0,1.0,0
+Nike Training Club,appstore,gb,2023-07,9,2.556,0.5556,0
+Nike Training Club,appstore,gb,2023-08,15,2.867,0.4,0
+Nike Training Club,appstore,gb,2023-09,11,2.455,0.5455,0
+Nike Training Club,appstore,gb,2023-10,3,1.0,1.0,0
+Nike Training Club,appstore,gb,2023-11,1,1.0,1.0,0
+Nike Training Club,appstore,gb,2023-12,1,5.0,0.0,0
+Nike Training Club,appstore,gb,2024-01,3,2.667,0.6667,0
+Nike Training Club,appstore,gb,2024-02,3,4.667,0.0,0
+Nike Training Club,appstore,gb,2024-03,5,3.2,0.4,0
+Nike Training Club,appstore,gb,2024-04,2,3.5,0.5,0
+Nike Training Club,appstore,gb,2024-06,3,2.667,0.3333,0
+Nike Training Club,appstore,gb,2024-07,2,4.0,0.0,0
+Nike Training Club,appstore,gb,2024-08,5,3.6,0.4,0
+Nike Training Club,appstore,gb,2024-10,1,1.0,1.0,0
+Nike Training Club,appstore,gb,2024-11,7,3.857,0.2857,0
+Nike Training Club,appstore,gb,2024-12,3,2.333,0.6667,0
+Nike Training Club,appstore,gb,2025-01,3,5.0,0.0,0
+Nike Training Club,appstore,gb,2025-02,5,4.2,0.2,0
+Nike Training Club,appstore,gb,2025-03,3,3.667,0.3333,0
+Nike Training Club,appstore,gb,2025-04,2,5.0,0.0,0
+Nike Training Club,appstore,gb,2025-05,2,5.0,0.0,0
+Nike Training Club,appstore,gb,2025-06,1,5.0,0.0,0
+Nike Training Club,appstore,gb,2025-07,3,2.333,0.6667,0
+Nike Training Club,appstore,gb,2025-08,2,3.0,0.5,0
+Nike Training Club,appstore,gb,2025-09,1,2.0,1.0,0
+Nike Training Club,appstore,gb,2025-10,1,4.0,0.0,0
+Nike Training Club,appstore,gb,2025-11,1,1.0,1.0,0
+Nike Training Club,appstore,gb,2025-12,2,5.0,0.0,0
+Nike Training Club,appstore,gb,2026-01,4,4.5,0.0,0
+Nike Training Club,appstore,gb,2026-02,4,5.0,0.0,0
+Nike Training Club,appstore,gb,2026-03,5,5.0,0.0,0
+Nike Training Club,appstore,gb,2026-04,5,4.6,0.0,0
+Nike Training Club,appstore,gb,2026-05,1,5.0,0.0,0
+Nike Training Club,appstore,gb,2026-06,2,3.0,0.5,0
+Nike Training Club,appstore,gb,2026-07,4,3.75,0.25,0
+Nike Training Club,appstore,gb,2026-08,5,4.8,0.0,0
+Nike Training Club,appstore,gb,2026-09,1,1.0,1.0,0
+Nike Training Club,appstore,gb,2026-10,1,4.0,0.0,0
+Nike Training Club,appstore,gb,2026-11,2,2.0,0.5,1
+Nike Training Club,googleplay,us,2024-09,46,3.196,0.413,1
+Nike Training Club,googleplay,us,2024-10,56,2.875,0.5,0
+Nike Training Club,googleplay,us,2024-11,37,2.811,0.4595,0
+Nike Training Club,googleplay,us,2024-12,35,2.543,0.5429,0
+Nike Training Club,googleplay,us,2025-01,47,2.723,0.4468,0
+Nike Training Club,googleplay,us,2025-02,118,4.203,0.1186,0
+Nike Training Club,googleplay,us,2025-03,100,3.64,0.27,0
+Nike Training Club,googleplay,us,2025-04,36,3.556,0.2778,0
+Nike Training Club,googleplay,us,2025-05,42,2.762,0.4524,0
+Nike Training Club,googleplay,us,2025-06,31,2.452,0.6129,0
+Nike Training Club,googleplay,us,2025-07,41,3.707,0.2439,0
+Nike Training Club,googleplay,us,2025-08,22,2.5,0.5909,0
+Nike Training Club,googleplay,us,2025-09,18,2.944,0.4444,0
+Nike Training Club,googleplay,us,2025-10,25,2.6,0.52,0
+Nike Training Club,googleplay,us,2025-11,25,2.24,0.64,0
+Nike Training Club,googleplay,us,2025-12,24,2.167,0.7083,0
+Nike Training Club,googleplay,us,2026-01,29,2.345,0.6207,0
+Nike Training Club,googleplay,us,2026-02,24,2.875,0.4583,0
+Nike Training Club,googleplay,us,2026-03,17,2.118,0.6471,0
+Nike Training Club,googleplay,us,2026-04,13,1.692,0.7692,0
+Nike Training Club,googleplay,us,2026-05,12,2.25,0.75,0
+Nike Training Club,googleplay,us,2026-06,15,3.067,0.4,0
+Nike Training Club,googleplay,us,2026-07,26,2.692,0.5769,0
+Nike Training Club,googleplay,us,2026-08,22,1.955,0.6818,0
+Nike Training Club,googleplay,us,2026-09,8,2.5,0.625,0
+Nike Training Club,googleplay,us,2026-10,13,1.846,0.7692,0
+Nike Training Club,googleplay,us,2026-11,14,3.143,0.4286,0
+Nike Training Club,googleplay,us,2026-12,4,3.0,0.5,1
+FitOn,appstore,us,2022-11,24,4.25,0.1667,1
+FitOn,appstore,us,2022-12,11,3.273,0.3636,0
+FitOn,appstore,us,2023-01,15,2.867,0.4667,0
+FitOn,appstore,us,2023-02,23,3.391,0.2609,0
+FitOn,appstore,us,2023-03,13,3.385,0.3846,0
+FitOn,appstore,us,2023-04,14,3.643,0.2857,0
+FitOn,appstore,us,2023-05,6,3.667,0.3333,0
+FitOn,appstore,us,2023-06,9,3.111,0.3333,0
+FitOn,appstore,us,2023-07,13,3.462,0.2308,0
+FitOn,appstore,us,2023-08,9,3.889,0.2222,0
+FitOn,appstore,us,2023-09,6,4.0,0.1667,0
+FitOn,appstore,us,2023-10,8,2.875,0.5,0
+FitOn,appstore,us,2023-11,11,2.636,0.5455,0
+FitOn,appstore,us,2023-12,14,2.5,0.5,0
+FitOn,appstore,us,2024-01,40,2.175,0.725,0
+FitOn,appstore,us,2024-02,12,2.75,0.3333,0
+FitOn,appstore,us,2024-03,10,3.4,0.3,0
+FitOn,appstore,us,2024-04,12,3.5,0.3333,0
+FitOn,appstore,us,2024-05,10,3.4,0.2,0
+FitOn,appstore,us,2024-06,6,4.5,0.0,0
+FitOn,appstore,us,2024-07,6,3.333,0.3333,0
+FitOn,appstore,us,2024-08,6,3.833,0.1667,0
+FitOn,appstore,us,2024-09,11,3.0,0.3636,0
+FitOn,appstore,us,2024-10,8,2.0,0.75,0
+FitOn,appstore,us,2024-11,7,3.571,0.1429,0
+FitOn,appstore,us,2024-12,12,2.333,0.6667,0
+FitOn,appstore,us,2025-01,17,2.471,0.5882,0
+FitOn,appstore,us,2025-02,8,3.25,0.375,0
+FitOn,appstore,us,2025-03,14,2.929,0.3571,0
+FitOn,appstore,us,2025-04,9,3.111,0.4444,0
+FitOn,appstore,us,2025-05,6,3.833,0.3333,0
+FitOn,appstore,us,2025-06,7,3.429,0.4286,0
+FitOn,appstore,us,2025-07,14,4.0,0.2143,0
+FitOn,appstore,us,2025-08,9,4.778,0.0,0
+FitOn,appstore,us,2025-09,9,4.333,0.1111,0
+FitOn,appstore,us,2025-10,7,4.571,0.0,0
+FitOn,appstore,us,2025-11,12,3.25,0.3333,0
+FitOn,appstore,us,2025-12,8,3.25,0.5,0
+FitOn,appstore,us,2026-01,8,3.875,0.25,0
+FitOn,appstore,us,2026-02,5,3.4,0.4,0
+FitOn,appstore,us,2026-03,9,3.889,0.2222,0
+FitOn,appstore,us,2026-04,4,5.0,0.0,0
+FitOn,appstore,us,2026-05,7,3.0,0.4286,0
+FitOn,appstore,us,2026-06,4,4.5,0.0,0
+FitOn,appstore,us,2026-07,5,4.0,0.2,0
+FitOn,appstore,us,2026-08,5,3.0,0.4,0
+FitOn,appstore,us,2026-09,7,4.143,0.1429,0
+FitOn,appstore,us,2026-10,2,5.0,0.0,0
+FitOn,appstore,us,2026-11,5,3.4,0.4,0
+FitOn,appstore,us,2026-12,3,1.333,1.0,1
+FitOn,appstore,au,2020-08,3,5.0,0.0,1
+FitOn,appstore,au,2020-09,8,4.5,0.125,0
+FitOn,appstore,au,2020-10,5,5.0,0.0,0
+FitOn,appstore,au,2020-11,4,4.5,0.0,0
+FitOn,appstore,au,2020-12,9,4.444,0.1111,0
+FitOn,appstore,au,2021-01,10,4.3,0.2,0
+FitOn,appstore,au,2021-02,4,4.0,0.25,0
+FitOn,appstore,au,2021-03,4,4.0,0.25,0
+FitOn,appstore,au,2021-04,7,5.0,0.0,0
+FitOn,appstore,au,2021-05,2,4.5,0.0,0
+FitOn,appstore,au,2021-06,2,5.0,0.0,0
+FitOn,appstore,au,2021-07,1,4.0,0.0,0
+FitOn,appstore,au,2021-08,7,3.571,0.2857,0
+FitOn,appstore,au,2021-09,11,4.273,0.1818,0
+FitOn,appstore,au,2021-10,4,4.75,0.0,0
+FitOn,appstore,au,2021-11,10,4.2,0.2,0
+FitOn,appstore,au,2021-12,6,3.667,0.3333,0
+FitOn,appstore,au,2022-01,12,4.25,0.1667,0
+FitOn,appstore,au,2022-02,6,5.0,0.0,0
+FitOn,appstore,au,2022-03,5,4.2,0.2,0
+FitOn,appstore,au,2022-04,9,3.222,0.4444,0
+FitOn,appstore,au,2022-05,3,3.667,0.3333,0
+FitOn,appstore,au,2022-06,3,3.667,0.3333,0
+FitOn,appstore,au,2022-07,5,5.0,0.0,0
+FitOn,appstore,au,2022-08,4,4.75,0.0,0
+FitOn,appstore,au,2022-09,5,4.4,0.2,0
+FitOn,appstore,au,2022-10,6,5.0,0.0,0
+FitOn,appstore,au,2022-11,3,3.667,0.3333,0
+FitOn,appstore,au,2022-12,3,3.667,0.3333,0
+FitOn,appstore,au,2023-01,4,3.25,0.5,0
+FitOn,appstore,au,2023-03,4,3.75,0.25,0
+FitOn,appstore,au,2023-05,1,5.0,0.0,0
+FitOn,appstore,au,2023-06,1,1.0,1.0,0
+FitOn,appstore,au,2023-07,2,1.5,1.0,0
+FitOn,appstore,au,2023-08,1,2.0,1.0,0
+FitOn,appstore,au,2023-09,2,2.5,0.5,0
+FitOn,appstore,au,2023-11,1,5.0,0.0,0
+FitOn,appstore,au,2024-01,3,4.333,0.0,0
+FitOn,appstore,au,2024-02,1,5.0,0.0,0
+FitOn,appstore,au,2024-05,1,5.0,0.0,0
+FitOn,appstore,au,2024-06,1,5.0,0.0,0
+FitOn,appstore,au,2024-07,3,4.0,0.3333,0
+FitOn,appstore,au,2024-08,1,1.0,1.0,0
+FitOn,appstore,au,2024-09,2,3.0,0.5,0
+FitOn,appstore,au,2024-10,1,4.0,0.0,0
+FitOn,appstore,au,2025-01,1,5.0,0.0,0
+FitOn,appstore,au,2025-03,2,5.0,0.0,0
+FitOn,appstore,au,2025-05,1,4.0,0.0,0
+FitOn,appstore,au,2025-07,1,5.0,0.0,0
+FitOn,appstore,au,2025-10,1,5.0,0.0,0
+FitOn,appstore,au,2025-12,1,1.0,1.0,0
+FitOn,appstore,au,2026-08,2,3.0,0.5,0
+FitOn,appstore,au,2026-10,1,5.0,0.0,1
+FitOn,appstore,gb,2021-06,3,3.667,0.0,1
+FitOn,appstore,gb,2021-07,2,5.0,0.0,0
+FitOn,appstore,gb,2021-08,3,5.0,0.0,0
+FitOn,appstore,gb,2021-09,4,4.75,0.0,0
+FitOn,appstore,gb,2021-10,3,3.667,0.3333,0
+FitOn,appstore,gb,2021-11,13,4.385,0.1538,0
+FitOn,appstore,gb,2021-12,13,4.462,0.0769,0
+FitOn,appstore,gb,2022-01,23,4.87,0.0,0
+FitOn,appstore,gb,2022-02,9,4.0,0.2222,0
+FitOn,appstore,gb,2022-03,10,4.3,0.2,0
+FitOn,appstore,gb,2022-04,10,3.9,0.2,0
+FitOn,appstore,gb,2022-05,15,4.067,0.2,0
+FitOn,appstore,gb,2022-06,7,3.857,0.2857,0
+FitOn,appstore,gb,2022-07,8,4.125,0.25,0
+FitOn,appstore,gb,2022-08,9,4.111,0.2222,0
+FitOn,appstore,gb,2022-09,4,4.0,0.25,0
+FitOn,appstore,gb,2022-10,9,3.444,0.3333,0
+FitOn,appstore,gb,2022-11,1,1.0,1.0,0
+FitOn,appstore,gb,2022-12,1,5.0,0.0,0
+FitOn,appstore,gb,2023-01,6,3.333,0.3333,0
+FitOn,appstore,gb,2023-02,1,3.0,0.0,0
+FitOn,appstore,gb,2023-03,1,3.0,0.0,0
+FitOn,appstore,gb,2023-04,5,3.0,0.6,0
+FitOn,appstore,gb,2023-06,2,2.0,0.5,0
+FitOn,appstore,gb,2023-08,1,1.0,1.0,0
+FitOn,appstore,gb,2023-09,1,1.0,1.0,0
+FitOn,appstore,gb,2024-01,1,5.0,0.0,0
+FitOn,appstore,gb,2024-02,2,3.5,0.5,0
+FitOn,appstore,gb,2024-03,4,3.75,0.0,0
+FitOn,appstore,gb,2024-04,1,1.0,1.0,0
+FitOn,appstore,gb,2024-05,2,5.0,0.0,0
+FitOn,appstore,gb,2024-07,2,3.5,0.5,0
+FitOn,appstore,gb,2024-08,2,3.0,0.5,0
+FitOn,appstore,gb,2024-09,1,1.0,1.0,0
+FitOn,appstore,gb,2025-02,2,3.0,0.5,0
+FitOn,appstore,gb,2025-03,2,4.0,0.0,0
+FitOn,appstore,gb,2025-05,1,5.0,0.0,0
+FitOn,appstore,gb,2025-08,2,3.5,0.5,0
+FitOn,appstore,gb,2025-10,1,1.0,1.0,0
+FitOn,appstore,gb,2025-11,2,3.0,0.0,0
+FitOn,appstore,gb,2025-12,3,1.333,1.0,0
+FitOn,appstore,gb,2026-02,1,5.0,0.0,0
+FitOn,appstore,gb,2026-03,1,5.0,0.0,0
+FitOn,appstore,gb,2026-04,1,3.0,0.0,0
+FitOn,appstore,gb,2026-06,1,1.0,1.0,0
+FitOn,appstore,gb,2026-08,3,3.0,0.3333,0
+FitOn,appstore,gb,2026-09,1,2.0,1.0,1
+FitOn,googleplay,us,2023-07,25,3.68,0.2,1
+FitOn,googleplay,us,2023-08,34,3.176,0.4118,0
+FitOn,googleplay,us,2023-09,27,3.37,0.2963,0
+FitOn,googleplay,us,2023-10,26,3.423,0.3077,0
+FitOn,googleplay,us,2023-11,37,3.054,0.4054,0
+FitOn,googleplay,us,2023-12,34,3.882,0.2353,0
+FitOn,googleplay,us,2024-01,46,2.957,0.4565,0
+FitOn,googleplay,us,2024-02,37,3.405,0.3243,0
+FitOn,googleplay,us,2024-03,24,3.583,0.3333,0
+FitOn,googleplay,us,2024-04,25,3.96,0.16,0
+FitOn,googleplay,us,2024-05,20,3.7,0.25,0
+FitOn,googleplay,us,2024-06,18,2.556,0.6111,0
+FitOn,googleplay,us,2024-07,27,4.074,0.1852,0
+FitOn,googleplay,us,2024-08,20,3.95,0.25,0
+FitOn,googleplay,us,2024-09,25,3.24,0.36,0
+FitOn,googleplay,us,2024-10,30,3.467,0.3,0
+FitOn,googleplay,us,2024-11,20,3.5,0.3,0
+FitOn,googleplay,us,2024-12,23,3.174,0.3913,0
+FitOn,googleplay,us,2025-01,47,2.532,0.617,0
+FitOn,googleplay,us,2025-02,33,3.152,0.4242,0
+FitOn,googleplay,us,2025-03,22,3.591,0.3182,0
+FitOn,googleplay,us,2025-04,16,2.938,0.4375,0
+FitOn,googleplay,us,2025-05,18,3.333,0.3333,0
+FitOn,googleplay,us,2025-06,13,2.846,0.3846,0
+FitOn,googleplay,us,2025-07,23,3.696,0.2174,0
+FitOn,googleplay,us,2025-08,18,3.0,0.4444,0
+FitOn,googleplay,us,2025-09,24,3.625,0.25,0
+FitOn,googleplay,us,2025-10,17,3.412,0.2941,0
+FitOn,googleplay,us,2025-11,17,3.353,0.3529,0
+FitOn,googleplay,us,2025-12,18,2.833,0.5556,0
+FitOn,googleplay,us,2026-01,24,3.75,0.2917,0
+FitOn,googleplay,us,2026-02,21,2.857,0.5238,0
+FitOn,googleplay,us,2026-03,6,4.167,0.1667,0
+FitOn,googleplay,us,2026-04,12,3.583,0.3333,0
+FitOn,googleplay,us,2026-05,14,3.357,0.4286,0
+FitOn,googleplay,us,2026-06,7,2.286,0.4286,0
+FitOn,googleplay,us,2026-07,15,3.267,0.4,0
+FitOn,googleplay,us,2026-08,11,3.364,0.3636,0
+FitOn,googleplay,us,2026-09,12,3.25,0.4167,0
+FitOn,googleplay,us,2026-10,5,4.0,0.2,0
+FitOn,googleplay,us,2026-11,9,3.778,0.2222,1
+Peloton,appstore,us,2025-07,9,3.222,0.3333,1
+Peloton,appstore,us,2025-08,20,3.6,0.35,0
+Peloton,appstore,us,2025-09,25,3.48,0.28,0
+Peloton,appstore,us,2025-10,47,2.383,0.5957,0
+Peloton,appstore,us,2025-11,28,3.321,0.3929,0
+Peloton,appstore,us,2025-12,27,3.259,0.4074,0
+Peloton,appstore,us,2026-01,46,3.435,0.3478,0
+Peloton,appstore,us,2026-02,37,2.486,0.6216,0
+Peloton,appstore,us,2026-03,35,3.429,0.3429,0
+Peloton,appstore,us,2026-04,32,3.281,0.375,0
+Peloton,appstore,us,2026-05,18,3.222,0.3333,0
+Peloton,appstore,us,2026-06,22,3.091,0.4545,0
+Peloton,appstore,us,2026-07,43,2.837,0.5116,0
+Peloton,appstore,us,2026-08,19,3.263,0.3684,0
+Peloton,appstore,us,2026-09,29,3.448,0.3103,0
+Peloton,appstore,us,2026-10,21,2.429,0.5714,0
+Peloton,appstore,us,2026-11,30,2.5,0.5667,0
+Peloton,appstore,us,2026-12,12,2.75,0.5,1
+Peloton,appstore,au,2014-12,1,1.0,1.0,0
+Peloton,appstore,au,2021-06,1,5.0,0.0,0
+Peloton,appstore,au,2021-08,4,4.0,0.25,0
+Peloton,appstore,au,2021-09,3,5.0,0.0,0
+Peloton,appstore,au,2021-12,2,4.5,0.0,0
+Peloton,appstore,au,2022-02,1,2.0,1.0,0
+Peloton,appstore,au,2022-03,2,2.5,0.5,0
+Peloton,appstore,au,2022-04,3,4.667,0.0,0
+Peloton,appstore,au,2022-05,1,1.0,1.0,0
+Peloton,appstore,au,2022-07,1,5.0,0.0,0
+Peloton,appstore,au,2022-08,1,5.0,0.0,0
+Peloton,appstore,au,2022-10,1,5.0,0.0,0
+Peloton,appstore,au,2023-01,1,5.0,0.0,0
+Peloton,appstore,au,2023-05,1,4.0,0.0,0
+Peloton,appstore,au,2023-09,1,5.0,0.0,0
+Peloton,appstore,au,2023-11,1,4.0,0.0,0
+Peloton,appstore,au,2024-01,1,5.0,0.0,0
+Peloton,appstore,au,2024-03,2,4.5,0.0,0
+Peloton,appstore,au,2024-05,1,5.0,0.0,0
+Peloton,appstore,au,2024-10,2,5.0,0.0,0
+Peloton,appstore,au,2025-01,1,5.0,0.0,0
+Peloton,appstore,au,2025-02,2,5.0,0.0,0
+Peloton,appstore,au,2025-04,1,5.0,0.0,0
+Peloton,appstore,au,2025-06,2,5.0,0.0,0
+Peloton,appstore,au,2025-12,2,4.5,0.0,0
+Peloton,appstore,au,2026-10,1,1.0,1.0,0
+Peloton,appstore,au,2026-12,1,5.0,0.0,1
+Peloton,appstore,gb,2021-08,4,4.0,0.25,1
+Peloton,appstore,gb,2021-09,11,3.818,0.1818,0
+Peloton,appstore,gb,2021-10,4,4.5,0.0,0
+Peloton,appstore,gb,2021-11,4,3.25,0.25,0
+Peloton,appstore,gb,2021-12,4,4.25,0.25,0
+Peloton,appstore,gb,2022-01,10,4.8,0.0,0
+Peloton,appstore,gb,2022-02,5,3.0,0.4,0
+Peloton,appstore,gb,2022-03,3,3.667,0.3333,0
+Peloton,appstore,gb,2022-04,10,4.6,0.0,0
+Peloton,appstore,gb,2022-05,6,4.333,0.1667,0
+Peloton,appstore,gb,2022-06,4,4.5,0.0,0
+Peloton,appstore,gb,2022-07,5,3.2,0.4,0
+Peloton,appstore,gb,2022-08,4,3.75,0.25,0
+Peloton,appstore,gb,2022-09,1,1.0,1.0,0
+Peloton,appstore,gb,2022-10,5,2.8,0.4,0
+Peloton,appstore,gb,2022-11,6,3.0,0.5,0
+Peloton,appstore,gb,2023-01,6,4.0,0.1667,0
+Peloton,appstore,gb,2023-02,2,3.0,0.5,0
+Peloton,appstore,gb,2023-03,4,2.75,0.5,0
+Peloton,appstore,gb,2023-04,3,3.333,0.3333,0
+Peloton,appstore,gb,2023-05,1,5.0,0.0,0
+Peloton,appstore,gb,2023-07,5,3.8,0.2,0
+Peloton,appstore,gb,2023-08,3,3.0,0.3333,0
+Peloton,appstore,gb,2023-09,3,3.333,0.3333,0
+Peloton,appstore,gb,2023-10,4,3.75,0.25,0
+Peloton,appstore,gb,2023-11,4,3.5,0.25,0
+Peloton,appstore,gb,2024-01,3,2.333,0.6667,0
+Peloton,appstore,gb,2024-02,6,2.833,0.5,0
+Peloton,appstore,gb,2024-03,6,3.167,0.1667,0
+Peloton,appstore,gb,2024-04,2,1.0,1.0,0
+Peloton,appstore,gb,2024-05,2,3.0,0.5,0
+Peloton,appstore,gb,2024-06,4,2.0,0.75,0
+Peloton,appstore,gb,2024-07,2,5.0,0.0,0
+Peloton,appstore,gb,2024-08,1,5.0,0.0,0
+Peloton,appstore,gb,2024-09,4,3.25,0.5,0
+Peloton,appstore,gb,2024-10,3,3.333,0.3333,0
+Peloton,appstore,gb,2024-11,2,1.0,1.0,0
+Peloton,appstore,gb,2025-01,3,3.667,0.0,0
+Peloton,appstore,gb,2025-02,2,4.5,0.0,0
+Peloton,appstore,gb,2025-03,3,4.333,0.0,0
+Peloton,appstore,gb,2025-04,4,4.0,0.25,0
+Peloton,appstore,gb,2025-05,3,3.333,0.3333,0
+Peloton,appstore,gb,2025-06,1,1.0,1.0,0
+Peloton,appstore,gb,2025-08,1,5.0,0.0,0
+Peloton,appstore,gb,2025-09,1,3.0,0.0,0
+Peloton,appstore,gb,2025-10,3,2.333,0.6667,0
+Peloton,appstore,gb,2025-11,2,3.0,0.5,0
+Peloton,appstore,gb,2026-01,2,3.0,0.5,0
+Peloton,appstore,gb,2026-02,2,4.0,0.0,0
+Peloton,appstore,gb,2026-03,2,2.5,0.5,0
+Peloton,appstore,gb,2026-04,1,5.0,0.0,0
+Peloton,appstore,gb,2026-05,2,3.5,0.5,0
+Peloton,appstore,gb,2026-07,2,3.0,0.5,0
+Peloton,appstore,gb,2026-08,3,2.333,0.6667,0
+Peloton,appstore,gb,2026-09,1,5.0,0.0,0
+Peloton,appstore,gb,2026-10,4,3.25,0.5,0
+Peloton,appstore,gb,2026-11,2,4.5,0.0,1
+Peloton,googleplay,us,2023-11,26,2.692,0.5385,1
+Peloton,googleplay,us,2023-12,38,3.0,0.4737,0
+Peloton,googleplay,us,2024-01,71,3.056,0.4789,0
+Peloton,googleplay,us,2024-02,58,3.466,0.3621,0
+Peloton,googleplay,us,2024-03,41,3.39,0.3415,0
+Peloton,googleplay,us,2024-04,28,2.964,0.4643,0
+Peloton,googleplay,us,2024-05,25,4.04,0.2,0
+Peloton,googleplay,us,2024-06,20,3.6,0.35,0
+Peloton,googleplay,us,2024-07,22,3.682,0.2727,0
+Peloton,googleplay,us,2024-08,20,2.85,0.45,0
+Peloton,googleplay,us,2024-09,26,3.5,0.3077,0
+Peloton,googleplay,us,2024-10,14,2.714,0.5714,0
+Peloton,googleplay,us,2024-11,25,3.52,0.32,0
+Peloton,googleplay,us,2024-12,23,3.217,0.3913,0
+Peloton,googleplay,us,2025-01,30,4.0,0.1667,0
+Peloton,googleplay,us,2025-02,19,3.158,0.4211,0
+Peloton,googleplay,us,2025-03,20,2.9,0.5,0
+Peloton,googleplay,us,2025-04,19,3.684,0.2632,0
+Peloton,googleplay,us,2025-05,17,3.0,0.4706,0
+Peloton,googleplay,us,2025-06,15,4.067,0.1333,0
+Peloton,googleplay,us,2025-07,13,3.462,0.3077,0
+Peloton,googleplay,us,2025-08,38,2.132,0.7105,0
+Peloton,googleplay,us,2025-09,20,3.5,0.3,0
+Peloton,googleplay,us,2025-10,25,2.84,0.52,0
+Peloton,googleplay,us,2025-11,15,2.733,0.4667,0
+Peloton,googleplay,us,2025-12,20,3.7,0.35,0
+Peloton,googleplay,us,2026-01,30,3.267,0.3333,0
+Peloton,googleplay,us,2026-02,14,3.357,0.2857,0
+Peloton,googleplay,us,2026-03,21,3.19,0.4286,0
+Peloton,googleplay,us,2026-04,41,2.22,0.6585,0
+Peloton,googleplay,us,2026-05,17,2.882,0.5294,0
+Peloton,googleplay,us,2026-06,21,2.571,0.5714,0
+Peloton,googleplay,us,2026-07,8,3.125,0.375,0
+Peloton,googleplay,us,2026-08,13,3.462,0.3077,0
+Peloton,googleplay,us,2026-09,15,2.8,0.6,0
+Peloton,googleplay,us,2026-10,16,2.25,0.75,0
+Peloton,googleplay,us,2026-11,11,2.909,0.3636,0
+Peloton,googleplay,us,2026-12,5,3.6,0.4,1
+Peloton Strength+,appstore,us,2024-12,140,3.943,0.1857,0
+Peloton Strength+,appstore,us,2025-01,65,4.031,0.1231,0
+Peloton Strength+,appstore,us,2025-02,33,3.848,0.2424,0
+Peloton Strength+,appstore,us,2025-03,34,4.029,0.1765,0
+Peloton Strength+,appstore,us,2025-04,24,3.833,0.125,0
+Peloton Strength+,appstore,us,2025-05,16,3.0,0.4375,0
+Peloton Strength+,appstore,us,2025-06,17,3.353,0.2353,0
+Peloton Strength+,appstore,us,2025-07,17,3.176,0.2353,0
+Peloton Strength+,appstore,us,2025-08,10,4.3,0.1,0
+Peloton Strength+,appstore,us,2025-09,12,2.667,0.5,0
+Peloton Strength+,appstore,us,2025-10,7,2.714,0.7143,0
+Peloton Strength+,appstore,us,2025-11,6,4.167,0.1667,0
+Peloton Strength+,appstore,us,2025-12,7,2.143,0.7143,0
+Peloton Strength+,appstore,us,2026-01,5,3.8,0.2,0
+Peloton Strength+,appstore,us,2026-02,8,2.375,0.5,0
+Peloton Strength+,appstore,us,2026-03,10,3.4,0.2,0
+Peloton Strength+,appstore,us,2026-04,8,2.25,0.75,0
+Peloton Strength+,appstore,us,2026-05,6,3.667,0.3333,0
+Peloton Strength+,appstore,us,2026-06,8,2.875,0.25,0
+Peloton Strength+,appstore,us,2026-07,8,3.625,0.375,0
+Peloton Strength+,appstore,us,2026-08,7,3.286,0.1429,0
+Peloton Strength+,appstore,us,2026-09,4,2.5,0.5,0
+Peloton Strength+,appstore,us,2026-10,4,3.75,0.0,0
+Peloton Strength+,appstore,us,2026-11,7,3.143,0.4286,0
+Peloton Strength+,appstore,us,2026-12,1,4.0,0.0,1
+Peloton Strength+,googleplay,us,2026-08,3,4.667,0.0,0
+Peloton Strength+,googleplay,us,2026-09,5,4.0,0.2,0
+Peloton Strength+,googleplay,us,2026-10,2,2.5,0.5,0
+Peloton Strength+,googleplay,us,2026-11,1,1.0,1.0,0
+Peloton Strength+,googleplay,us,2026-12,1,3.0,0.0,1
+Sweat,appstore,us,2026-02,47,4.787,0.0213,1
+Sweat,appstore,us,2026-03,47,4.489,0.0851,0
+Sweat,appstore,us,2026-04,46,4.391,0.1304,0
+Sweat,appstore,us,2026-05,54,4.741,0.0556,0
+Sweat,appstore,us,2026-06,49,4.816,0.0204,0
+Sweat,appstore,us,2026-07,30,4.633,0.0667,0
+Sweat,appstore,us,2026-08,64,4.703,0.0625,0
+Sweat,appstore,us,2026-09,37,4.784,0.027,0
+Sweat,appstore,us,2026-10,78,4.744,0.0513,0
+Sweat,appstore,us,2026-11,43,4.581,0.0698,0
+Sweat,appstore,us,2026-12,5,5.0,0.0,1
+Sweat,appstore,au,2025-04,6,5.0,0.0,1
+Sweat,appstore,au,2025-05,12,4.75,0.0,0
+Sweat,appstore,au,2025-06,5,3.4,0.4,0
+Sweat,appstore,au,2025-07,6,4.333,0.1667,0
+Sweat,appstore,au,2025-08,14,4.857,0.0,0
+Sweat,appstore,au,2025-09,6,4.5,0.0,0
+Sweat,appstore,au,2025-10,7,4.714,0.0,0
+Sweat,appstore,au,2025-11,6,4.5,0.1667,0
+Sweat,appstore,au,2025-12,10,4.3,0.1,0
+Sweat,appstore,au,2026-01,25,4.88,0.0,0
+Sweat,appstore,au,2026-02,5,4.8,0.0,0
+Sweat,appstore,au,2026-03,9,4.444,0.0,0
+Sweat,appstore,au,2026-04,12,4.0,0.25,0
+Sweat,appstore,au,2026-05,14,4.143,0.2143,0
+Sweat,appstore,au,2026-06,12,4.583,0.0833,0
+Sweat,appstore,au,2026-07,11,4.909,0.0,0
+Sweat,appstore,au,2026-08,8,4.625,0.125,0
+Sweat,appstore,au,2026-09,10,5.0,0.0,0
+Sweat,appstore,au,2026-10,11,4.455,0.0909,0
+Sweat,appstore,au,2026-11,9,4.778,0.0,0
+Sweat,appstore,au,2026-12,2,4.0,0.0,1
+Sweat,googleplay,us,2022-03,34,4.176,0.1765,1
+Sweat,googleplay,us,2022-04,69,3.841,0.2464,0
+Sweat,googleplay,us,2022-05,43,3.326,0.3721,0
+Sweat,googleplay,us,2022-06,45,3.356,0.3333,0
+Sweat,googleplay,us,2022-07,35,3.914,0.2,0
+Sweat,googleplay,us,2022-08,39,3.795,0.2308,0
+Sweat,googleplay,us,2022-09,19,3.316,0.4211,0
+Sweat,googleplay,us,2022-10,26,3.885,0.1923,0
+Sweat,googleplay,us,2022-11,15,4.2,0.1333,0
+Sweat,googleplay,us,2022-12,20,3.55,0.35,0
+Sweat,googleplay,us,2023-01,26,4.0,0.1923,0
+Sweat,googleplay,us,2023-02,23,4.261,0.1304,0
+Sweat,googleplay,us,2023-03,21,4.524,0.0952,0
+Sweat,googleplay,us,2023-04,16,4.25,0.125,0
+Sweat,googleplay,us,2023-05,15,3.6,0.3333,0
+Sweat,googleplay,us,2023-06,21,4.0,0.2381,0
+Sweat,googleplay,us,2023-07,21,3.429,0.3333,0
+Sweat,googleplay,us,2023-08,16,3.938,0.25,0
+Sweat,googleplay,us,2023-09,22,3.591,0.3182,0
+Sweat,googleplay,us,2023-10,11,3.818,0.2727,0
+Sweat,googleplay,us,2023-11,19,3.737,0.2105,0
+Sweat,googleplay,us,2023-12,21,3.095,0.4286,0
+Sweat,googleplay,us,2024-01,29,4.138,0.1724,0
+Sweat,googleplay,us,2024-02,15,4.867,0.0,0
+Sweat,googleplay,us,2024-03,17,3.412,0.3529,0
+Sweat,googleplay,us,2024-04,14,4.214,0.2143,0
+Sweat,googleplay,us,2024-05,11,3.636,0.3636,0
+Sweat,googleplay,us,2024-06,5,4.0,0.2,0
+Sweat,googleplay,us,2024-07,9,2.778,0.5556,0
+Sweat,googleplay,us,2024-08,15,4.4,0.0667,0
+Sweat,googleplay,us,2024-09,5,4.6,0.0,0
+Sweat,googleplay,us,2024-10,13,3.692,0.3077,0
+Sweat,googleplay,us,2024-11,8,4.125,0.125,0
+Sweat,googleplay,us,2024-12,12,3.917,0.1667,0
+Sweat,googleplay,us,2025-01,21,4.667,0.0476,0
+Sweat,googleplay,us,2025-02,6,5.0,0.0,0
+Sweat,googleplay,us,2025-03,7,3.857,0.1429,0
+Sweat,googleplay,us,2025-04,12,4.083,0.1667,0
+Sweat,googleplay,us,2025-05,10,4.1,0.1,0
+Sweat,googleplay,us,2025-06,9,3.778,0.3333,0
+Sweat,googleplay,us,2025-07,4,3.5,0.25,0
+Sweat,googleplay,us,2025-08,8,4.5,0.0,0
+Sweat,googleplay,us,2025-09,4,3.25,0.25,0
+Sweat,googleplay,us,2025-10,2,5.0,0.0,0
+Sweat,googleplay,us,2025-11,8,3.5,0.25,0
+Sweat,googleplay,us,2025-12,6,4.667,0.0,0
+Sweat,googleplay,us,2026-01,10,4.8,0.0,0
+Sweat,googleplay,us,2026-02,8,4.5,0.125,0
+Sweat,googleplay,us,2026-03,9,3.556,0.3333,0
+Sweat,googleplay,us,2026-04,13,4.615,0.0,0
+Sweat,googleplay,us,2026-05,2,5.0,0.0,0
+Sweat,googleplay,us,2026-06,3,3.0,0.3333,0
+Sweat,googleplay,us,2026-07,2,5.0,0.0,0
+Sweat,googleplay,us,2026-08,10,3.0,0.5,0
+Sweat,googleplay,us,2026-09,5,3.8,0.2,0
+Sweat,googleplay,us,2026-10,2,3.0,0.5,0
+Sweat,googleplay,us,2026-11,6,3.5,0.3333,0
+Sweat,googleplay,us,2026-12,3,5.0,0.0,1
+SHRED,appstore,us,2022-05,3,3.0,0.6667,1
+SHRED,appstore,us,2022-06,2,5.0,0.0,0
+SHRED,appstore,us,2022-07,4,4.5,0.0,0
+SHRED,appstore,us,2022-08,3,4.333,0.0,0
+SHRED,appstore,us,2022-10,5,4.8,0.0,0
+SHRED,appstore,us,2022-11,5,4.2,0.2,0
+SHRED,appstore,us,2022-12,11,4.273,0.1818,0
+SHRED,appstore,us,2023-01,14,3.0,0.4286,0
+SHRED,appstore,us,2023-02,3,4.333,0.0,0
+SHRED,appstore,us,2023-03,8,4.375,0.125,0
+SHRED,appstore,us,2023-04,3,4.333,0.0,0
+SHRED,appstore,us,2023-05,5,4.4,0.2,0
+SHRED,appstore,us,2023-06,8,4.25,0.125,0
+SHRED,appstore,us,2023-07,6,4.333,0.1667,0
+SHRED,appstore,us,2023-08,9,4.0,0.1111,0
+SHRED,appstore,us,2023-09,4,4.25,0.25,0
+SHRED,appstore,us,2023-10,6,3.333,0.3333,0
+SHRED,appstore,us,2023-11,44,4.909,0.0227,0
+SHRED,appstore,us,2023-12,26,4.462,0.1154,0
+SHRED,appstore,us,2024-01,13,4.692,0.0,0
+SHRED,appstore,us,2024-02,10,4.8,0.0,0
+SHRED,appstore,us,2024-03,10,3.7,0.2,0
+SHRED,appstore,us,2024-04,13,4.538,0.0769,0
+SHRED,appstore,us,2024-05,13,4.231,0.1538,0
+SHRED,appstore,us,2024-06,5,4.2,0.2,0
+SHRED,appstore,us,2024-07,14,3.286,0.3571,0
+SHRED,appstore,us,2024-08,15,4.333,0.1333,0
+SHRED,appstore,us,2024-09,14,4.286,0.1429,0
+SHRED,appstore,us,2024-10,11,3.091,0.2727,0
+SHRED,appstore,us,2024-11,10,3.9,0.2,0
+SHRED,appstore,us,2024-12,15,4.467,0.0667,0
+SHRED,appstore,us,2025-01,5,3.4,0.2,0
+SHRED,appstore,us,2025-02,11,4.636,0.0,0
+SHRED,appstore,us,2025-03,13,3.231,0.3846,0
+SHRED,appstore,us,2025-04,8,4.25,0.125,0
+SHRED,appstore,us,2025-05,6,3.667,0.1667,0
+SHRED,appstore,us,2025-06,7,2.286,0.7143,0
+SHRED,appstore,us,2025-07,12,3.667,0.25,0
+SHRED,appstore,us,2025-08,9,4.222,0.1111,0
+SHRED,appstore,us,2025-09,4,3.25,0.25,0
+SHRED,appstore,us,2025-10,7,3.0,0.5714,0
+SHRED,appstore,us,2025-11,10,3.7,0.2,0
+SHRED,appstore,us,2025-12,11,3.545,0.2727,0
+SHRED,appstore,us,2026-01,6,3.333,0.3333,0
+SHRED,appstore,us,2026-02,11,3.455,0.3636,0
+SHRED,appstore,us,2026-03,11,3.818,0.2727,0
+SHRED,appstore,us,2026-04,11,3.273,0.3636,0
+SHRED,appstore,us,2026-05,7,4.286,0.1429,0
+SHRED,appstore,us,2026-06,9,3.889,0.2222,0
+SHRED,appstore,us,2026-07,4,3.75,0.25,0
+SHRED,appstore,us,2026-08,9,2.556,0.5556,0
+SHRED,appstore,us,2026-09,7,3.143,0.2857,0
+SHRED,appstore,us,2026-10,2,5.0,0.0,0
+SHRED,appstore,us,2026-11,1,1.0,1.0,0
+SHRED,appstore,us,2026-12,7,4.286,0.1429,1
+SHRED,googleplay,us,2020-08,2,5.0,0.0,0
+SHRED,googleplay,us,2020-09,6,4.333,0.1667,0
+SHRED,googleplay,us,2020-10,14,4.214,0.1429,0
+SHRED,googleplay,us,2020-11,6,4.167,0.0,0
+SHRED,googleplay,us,2020-12,6,4.667,0.0,0
+SHRED,googleplay,us,2021-01,8,3.5,0.25,0
+SHRED,googleplay,us,2021-02,8,3.625,0.25,0
+SHRED,googleplay,us,2021-03,4,1.5,0.75,0
+SHRED,googleplay,us,2021-04,4,3.5,0.25,0
+SHRED,googleplay,us,2021-07,4,3.75,0.0,0
+SHRED,googleplay,us,2021-08,5,3.2,0.4,0
+SHRED,googleplay,us,2021-09,2,3.0,0.0,0
+SHRED,googleplay,us,2021-10,2,5.0,0.0,0
+SHRED,googleplay,us,2021-11,4,3.0,0.25,0
+SHRED,googleplay,us,2021-12,3,2.333,0.3333,0
+SHRED,googleplay,us,2022-01,3,4.333,0.0,0
+SHRED,googleplay,us,2022-02,2,2.0,0.5,0
+SHRED,googleplay,us,2022-03,2,3.5,0.0,0
+SHRED,googleplay,us,2022-04,5,1.6,0.8,0
+SHRED,googleplay,us,2022-05,2,3.0,0.5,0
+SHRED,googleplay,us,2022-06,3,2.667,0.3333,0
+SHRED,googleplay,us,2022-08,1,1.0,1.0,0
+SHRED,googleplay,us,2022-10,2,4.0,0.0,0
+SHRED,googleplay,us,2022-11,1,4.0,0.0,0
+SHRED,googleplay,us,2022-12,4,1.25,1.0,0
+SHRED,googleplay,us,2023-01,1,5.0,0.0,0
+SHRED,googleplay,us,2023-02,2,1.0,1.0,0
+SHRED,googleplay,us,2023-03,2,1.5,1.0,0
+SHRED,googleplay,us,2023-06,1,3.0,0.0,0
+SHRED,googleplay,us,2023-07,1,4.0,0.0,0
+SHRED,googleplay,us,2023-08,1,3.0,0.0,0
+SHRED,googleplay,us,2023-09,1,1.0,1.0,0
+SHRED,googleplay,us,2023-10,2,2.0,0.5,0
+SHRED,googleplay,us,2023-11,5,4.2,0.2,0
+SHRED,googleplay,us,2023-12,5,3.4,0.4,0
+SHRED,googleplay,us,2024-01,3,3.333,0.3333,0
+SHRED,googleplay,us,2024-02,6,3.333,0.3333,0
+SHRED,googleplay,us,2024-03,4,2.5,0.75,0
+SHRED,googleplay,us,2024-04,9,4.0,0.2222,0
+SHRED,googleplay,us,2024-05,6,3.667,0.3333,0
+SHRED,googleplay,us,2024-06,1,3.0,0.0,0
+SHRED,googleplay,us,2024-07,2,4.0,0.0,0
+SHRED,googleplay,us,2024-08,5,2.2,0.6,0
+SHRED,googleplay,us,2024-09,8,4.0,0.125,0
+SHRED,googleplay,us,2024-10,3,3.0,0.3333,0
+SHRED,googleplay,us,2024-11,6,3.667,0.3333,0
+SHRED,googleplay,us,2024-12,3,3.667,0.3333,0
+SHRED,googleplay,us,2025-01,4,4.0,0.25,0
+SHRED,googleplay,us,2025-02,3,4.0,0.0,0
+SHRED,googleplay,us,2025-03,3,3.333,0.3333,0
+SHRED,googleplay,us,2025-04,4,4.25,0.25,0
+SHRED,googleplay,us,2025-05,2,5.0,0.0,0
+SHRED,googleplay,us,2025-06,9,3.778,0.2222,0
+SHRED,googleplay,us,2025-07,6,4.333,0.0,0
+SHRED,googleplay,us,2025-08,8,3.375,0.375,0
+SHRED,googleplay,us,2025-09,11,3.0,0.3636,0
+SHRED,googleplay,us,2025-10,9,3.0,0.3333,0
+SHRED,googleplay,us,2025-11,4,3.25,0.25,0
+SHRED,googleplay,us,2025-12,4,4.0,0.0,0
+SHRED,googleplay,us,2026-01,17,3.941,0.1765,0
+SHRED,googleplay,us,2026-02,13,3.615,0.3077,0
+SHRED,googleplay,us,2026-03,22,2.818,0.4545,0
+SHRED,googleplay,us,2026-04,9,3.667,0.3333,0
+SHRED,googleplay,us,2026-05,11,3.182,0.3636,0
+SHRED,googleplay,us,2026-06,9,3.0,0.4444,0
+SHRED,googleplay,us,2026-07,3,2.667,0.3333,0
+SHRED,googleplay,us,2026-08,4,2.5,0.75,0
+SHRED,googleplay,us,2026-09,3,1.667,0.6667,0
+SHRED,googleplay,us,2026-10,6,2.5,0.6667,0
+SHRED,googleplay,us,2026-12,1,5.0,0.0,1
+Alive by Whitney Simmons,appstore,us,2023-03,4,4.75,0.0,1
+Alive by Whitney Simmons,appstore,us,2023-04,12,4.083,0.1667,0
+Alive by Whitney Simmons,appstore,us,2023-05,17,4.176,0.1176,0
+Alive by Whitney Simmons,appstore,us,2023-06,22,3.318,0.3636,0
+Alive by Whitney Simmons,appstore,us,2023-07,8,3.25,0.375,0
+Alive by Whitney Simmons,appstore,us,2023-08,15,4.733,0.0,0
+Alive by Whitney Simmons,appstore,us,2023-09,19,4.474,0.1053,0
+Alive by Whitney Simmons,appstore,us,2023-10,19,4.158,0.1053,0
+Alive by Whitney Simmons,appstore,us,2023-11,18,4.444,0.1111,0
+Alive by Whitney Simmons,appstore,us,2023-12,20,4.5,0.0,0
+Alive by Whitney Simmons,appstore,us,2024-01,29,4.345,0.1034,0
+Alive by Whitney Simmons,appstore,us,2024-02,28,3.5,0.2857,0
+Alive by Whitney Simmons,appstore,us,2024-03,22,4.591,0.0455,0
+Alive by Whitney Simmons,appstore,us,2024-04,19,3.316,0.2632,0
+Alive by Whitney Simmons,appstore,us,2024-05,7,4.286,0.0,0
+Alive by Whitney Simmons,appstore,us,2024-06,12,3.583,0.3333,0
+Alive by Whitney Simmons,appstore,us,2024-07,13,3.846,0.1538,0
+Alive by Whitney Simmons,appstore,us,2024-08,9,5.0,0.0,0
+Alive by Whitney Simmons,appstore,us,2024-09,10,4.4,0.0,0
+Alive by Whitney Simmons,appstore,us,2024-10,8,4.125,0.125,0
+Alive by Whitney Simmons,appstore,us,2024-11,6,3.5,0.3333,0
+Alive by Whitney Simmons,appstore,us,2024-12,12,3.917,0.1667,0
+Alive by Whitney Simmons,appstore,us,2025-01,17,4.118,0.1765,0
+Alive by Whitney Simmons,appstore,us,2025-02,14,4.214,0.1429,0
+Alive by Whitney Simmons,appstore,us,2025-03,11,4.182,0.0909,0
+Alive by Whitney Simmons,appstore,us,2025-04,12,4.167,0.0833,0
+Alive by Whitney Simmons,appstore,us,2025-05,12,4.167,0.1667,0
+Alive by Whitney Simmons,appstore,us,2025-06,4,3.25,0.25,0
+Alive by Whitney Simmons,appstore,us,2025-07,8,4.25,0.125,0
+Alive by Whitney Simmons,appstore,us,2025-08,5,4.4,0.0,0
+Alive by Whitney Simmons,appstore,us,2025-09,2,4.0,0.0,0
+Alive by Whitney Simmons,appstore,us,2025-10,3,3.333,0.3333,0
+Alive by Whitney Simmons,appstore,us,2025-11,7,4.286,0.0,0
+Alive by Whitney Simmons,appstore,us,2025-12,4,4.25,0.25,0
+Alive by Whitney Simmons,appstore,us,2026-01,12,3.417,0.3333,0
+Alive by Whitney Simmons,appstore,us,2026-02,8,3.875,0.25,0
+Alive by Whitney Simmons,appstore,us,2026-03,6,4.0,0.1667,0
+Alive by Whitney Simmons,appstore,us,2026-04,10,3.0,0.3,0
+Alive by Whitney Simmons,appstore,us,2026-05,7,4.0,0.1429,0
+Alive by Whitney Simmons,appstore,us,2026-06,3,4.667,0.0,0
+Alive by Whitney Simmons,appstore,us,2026-07,5,3.8,0.2,0
+Alive by Whitney Simmons,appstore,us,2026-08,6,3.667,0.3333,0
+Alive by Whitney Simmons,appstore,us,2026-09,3,4.0,0.3333,0
+Alive by Whitney Simmons,appstore,us,2026-10,6,3.5,0.1667,0
+Alive by Whitney Simmons,appstore,us,2026-11,6,3.667,0.3333,1
+Alive by Whitney Simmons,googleplay,us,2020-07,13,2.923,0.5385,0
+Alive by Whitney Simmons,googleplay,us,2020-08,59,3.627,0.2712,0
+Alive by Whitney Simmons,googleplay,us,2020-09,31,3.161,0.3871,0
+Alive by Whitney Simmons,googleplay,us,2020-10,11,3.455,0.2727,0
+Alive by Whitney Simmons,googleplay,us,2020-11,7,4.857,0.0,0
+Alive by Whitney Simmons,googleplay,us,2020-12,2,3.5,0.5,0
+Alive by Whitney Simmons,googleplay,us,2021-01,14,4.714,0.0,0
+Alive by Whitney Simmons,googleplay,us,2021-02,7,3.286,0.4286,0
+Alive by Whitney Simmons,googleplay,us,2021-03,6,4.667,0.0,0
+Alive by Whitney Simmons,googleplay,us,2021-04,5,3.4,0.4,0
+Alive by Whitney Simmons,googleplay,us,2021-05,5,3.8,0.0,0
+Alive by Whitney Simmons,googleplay,us,2021-06,1,1.0,1.0,0
+Alive by Whitney Simmons,googleplay,us,2021-07,13,3.538,0.3077,0
+Alive by Whitney Simmons,googleplay,us,2021-08,4,3.25,0.5,0
+Alive by Whitney Simmons,googleplay,us,2021-09,1,5.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2021-10,3,2.333,0.6667,0
+Alive by Whitney Simmons,googleplay,us,2021-11,15,2.533,0.5333,0
+Alive by Whitney Simmons,googleplay,us,2021-12,11,3.636,0.1818,0
+Alive by Whitney Simmons,googleplay,us,2022-01,6,3.833,0.0,0
+Alive by Whitney Simmons,googleplay,us,2022-02,7,3.714,0.1429,0
+Alive by Whitney Simmons,googleplay,us,2022-03,5,5.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2022-04,2,3.0,0.5,0
+Alive by Whitney Simmons,googleplay,us,2022-05,3,5.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2022-06,3,3.667,0.3333,0
+Alive by Whitney Simmons,googleplay,us,2022-08,4,4.75,0.0,0
+Alive by Whitney Simmons,googleplay,us,2022-09,5,3.4,0.4,0
+Alive by Whitney Simmons,googleplay,us,2022-10,1,5.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2022-11,2,2.0,0.5,0
+Alive by Whitney Simmons,googleplay,us,2022-12,2,2.0,0.5,0
+Alive by Whitney Simmons,googleplay,us,2023-01,7,3.286,0.2857,0
+Alive by Whitney Simmons,googleplay,us,2023-02,6,2.5,0.5,0
+Alive by Whitney Simmons,googleplay,us,2023-03,15,1.867,0.7333,0
+Alive by Whitney Simmons,googleplay,us,2023-04,7,3.143,0.2857,0
+Alive by Whitney Simmons,googleplay,us,2023-05,5,3.4,0.4,0
+Alive by Whitney Simmons,googleplay,us,2023-06,9,2.444,0.5556,0
+Alive by Whitney Simmons,googleplay,us,2023-07,4,2.5,0.25,0
+Alive by Whitney Simmons,googleplay,us,2023-08,6,2.833,0.5,0
+Alive by Whitney Simmons,googleplay,us,2023-09,7,3.571,0.0,0
+Alive by Whitney Simmons,googleplay,us,2023-10,6,3.333,0.1667,0
+Alive by Whitney Simmons,googleplay,us,2023-11,4,2.75,0.25,0
+Alive by Whitney Simmons,googleplay,us,2023-12,11,3.091,0.2727,0
+Alive by Whitney Simmons,googleplay,us,2024-01,51,2.412,0.5686,0
+Alive by Whitney Simmons,googleplay,us,2024-02,18,2.222,0.6667,0
+Alive by Whitney Simmons,googleplay,us,2024-03,5,2.2,0.6,0
+Alive by Whitney Simmons,googleplay,us,2024-04,9,2.667,0.5556,0
+Alive by Whitney Simmons,googleplay,us,2024-05,2,4.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2024-06,5,4.2,0.0,0
+Alive by Whitney Simmons,googleplay,us,2024-07,5,3.8,0.2,0
+Alive by Whitney Simmons,googleplay,us,2024-08,1,4.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2024-09,6,2.167,0.6667,0
+Alive by Whitney Simmons,googleplay,us,2024-10,5,2.2,0.8,0
+Alive by Whitney Simmons,googleplay,us,2024-11,4,2.0,0.5,0
+Alive by Whitney Simmons,googleplay,us,2024-12,4,1.25,1.0,0
+Alive by Whitney Simmons,googleplay,us,2025-01,6,2.833,0.5,0
+Alive by Whitney Simmons,googleplay,us,2025-02,5,2.4,0.6,0
+Alive by Whitney Simmons,googleplay,us,2025-03,1,4.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2025-04,3,3.333,0.3333,0
+Alive by Whitney Simmons,googleplay,us,2025-05,1,3.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2025-06,1,1.0,1.0,0
+Alive by Whitney Simmons,googleplay,us,2025-07,19,2.368,0.5789,0
+Alive by Whitney Simmons,googleplay,us,2025-08,1,4.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2025-09,7,1.857,0.8571,0
+Alive by Whitney Simmons,googleplay,us,2025-11,2,3.0,0.5,0
+Alive by Whitney Simmons,googleplay,us,2025-12,1,4.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2026-01,2,3.5,0.0,0
+Alive by Whitney Simmons,googleplay,us,2026-03,2,5.0,0.0,0
+Alive by Whitney Simmons,googleplay,us,2026-04,3,2.667,0.6667,0
+Alive by Whitney Simmons,googleplay,us,2026-06,3,1.333,1.0,0
+Alive by Whitney Simmons,googleplay,us,2026-07,2,4.5,0.0,0
+Alive by Whitney Simmons,googleplay,us,2026-08,1,2.0,1.0,0
+Alive by Whitney Simmons,googleplay,us,2026-09,2,3.5,0.0,0
+Alive by Whitney Simmons,googleplay,us,2026-10,3,4.333,0.0,0
+Alive by Whitney Simmons,googleplay,us,2026-11,3,4.0,0.0,1
+Centr,appstore,us,2024-05,25,4.76,0.04,1
+Centr,appstore,us,2024-06,34,4.588,0.0882,0
+Centr,appstore,us,2024-07,8,3.5,0.25,0
+Centr,appstore,us,2024-08,12,4.0,0.1667,0
+Centr,appstore,us,2024-09,8,3.875,0.125,0
+Centr,appstore,us,2024-10,4,3.75,0.25,0
+Centr,appstore,us,2024-11,9,3.444,0.2222,0
+Centr,appstore,us,2024-12,3,3.333,0.3333,0
+Centr,appstore,us,2025-01,10,3.6,0.3,0
+Centr,appstore,us,2025-02,7,4.857,0.0,0
+Centr,appstore,us,2025-03,12,3.917,0.1667,0
+Centr,appstore,us,2025-04,13,3.462,0.3077,0
+Centr,appstore,us,2025-05,7,4.286,0.1429,0
+Centr,appstore,us,2025-06,6,3.833,0.1667,0
+Centr,appstore,us,2025-07,7,2.714,0.4286,0
+Centr,appstore,us,2025-08,10,3.1,0.4,0
+Centr,appstore,us,2025-09,8,3.25,0.375,0
+Centr,appstore,us,2025-10,212,4.792,0.033,0
+Centr,appstore,us,2025-11,11,3.727,0.2727,0
+Centr,appstore,us,2025-12,9,2.667,0.5556,0
+Centr,appstore,us,2026-01,10,3.0,0.5,0
+Centr,appstore,us,2026-02,17,3.412,0.2941,0
+Centr,appstore,us,2026-03,4,2.0,0.75,0
+Centr,appstore,us,2026-04,6,3.833,0.1667,0
+Centr,appstore,us,2026-05,5,4.0,0.2,0
+Centr,appstore,us,2026-06,11,4.182,0.1818,0
+Centr,appstore,us,2026-07,8,3.875,0.25,0
+Centr,appstore,us,2026-08,7,3.571,0.2857,0
+Centr,appstore,us,2026-09,8,4.25,0.125,0
+Centr,appstore,us,2026-10,4,4.75,0.0,0
+Centr,appstore,us,2026-11,4,4.0,0.0,0
+Centr,appstore,us,2026-12,1,1.0,1.0,1
+Centr,appstore,au,2022-07,1,5.0,0.0,1
+Centr,appstore,au,2022-08,7,3.714,0.2857,0
+Centr,appstore,au,2022-09,4,5.0,0.0,0
+Centr,appstore,au,2022-10,4,4.0,0.25,0
+Centr,appstore,au,2022-11,5,3.6,0.4,0
+Centr,appstore,au,2022-12,5,3.6,0.4,0
+Centr,appstore,au,2023-01,9,3.333,0.4444,0
+Centr,appstore,au,2023-02,7,2.571,0.4286,0
+Centr,appstore,au,2023-03,5,3.4,0.4,0
+Centr,appstore,au,2023-04,6,2.833,0.5,0
+Centr,appstore,au,2023-05,8,4.0,0.25,0
+Centr,appstore,au,2023-06,3,3.0,0.3333,0
+Centr,appstore,au,2023-07,5,3.4,0.4,0
+Centr,appstore,au,2023-08,8,2.625,0.5,0
+Centr,appstore,au,2023-09,3,2.333,0.6667,0
+Centr,appstore,au,2023-10,5,3.8,0.2,0
+Centr,appstore,au,2023-11,6,3.667,0.3333,0
+Centr,appstore,au,2024-01,5,4.0,0.2,0
+Centr,appstore,au,2024-03,2,5.0,0.0,0
+Centr,appstore,au,2024-04,4,4.0,0.25,0
+Centr,appstore,au,2024-05,13,5.0,0.0,0
+Centr,appstore,au,2024-06,14,4.857,0.0,0
+Centr,appstore,au,2024-07,4,4.5,0.0,0
+Centr,appstore,au,2024-08,2,4.5,0.0,0
+Centr,appstore,au,2024-09,4,3.25,0.5,0
+Centr,appstore,au,2024-10,3,3.667,0.3333,0
+Centr,appstore,au,2024-11,1,2.0,1.0,0
+Centr,appstore,au,2024-12,4,3.75,0.25,0
+Centr,appstore,au,2025-01,2,5.0,0.0,0
+Centr,appstore,au,2025-02,3,4.333,0.0,0
+Centr,appstore,au,2025-04,3,4.667,0.0,0
+Centr,appstore,au,2025-05,3,4.333,0.0,0
+Centr,appstore,au,2025-06,2,5.0,0.0,0
+Centr,appstore,au,2025-07,5,3.4,0.4,0
+Centr,appstore,au,2025-08,1,5.0,0.0,0
+Centr,appstore,au,2025-09,2,5.0,0.0,0
+Centr,appstore,au,2025-10,1,3.0,0.0,0
+Centr,appstore,au,2025-11,3,5.0,0.0,0
+Centr,appstore,au,2025-12,1,1.0,1.0,0
+Centr,appstore,au,2026-01,4,2.75,0.5,0
+Centr,appstore,au,2026-02,3,2.333,0.6667,0
+Centr,appstore,au,2026-03,5,5.0,0.0,0
+Centr,appstore,au,2026-04,2,4.0,0.0,0
+Centr,appstore,au,2026-05,1,4.0,0.0,0
+Centr,appstore,au,2026-06,2,5.0,0.0,0
+Centr,appstore,au,2026-07,3,3.0,0.3333,0
+Centr,appstore,au,2026-08,2,1.0,1.0,0
+Centr,appstore,au,2026-10,5,5.0,0.0,1
+Centr,googleplay,us,2023-12,28,3.821,0.1786,1
+Centr,googleplay,us,2024-01,47,4.128,0.1702,0
+Centr,googleplay,us,2024-02,38,4.421,0.0526,0
+Centr,googleplay,us,2024-03,29,3.966,0.1379,0
+Centr,googleplay,us,2024-04,22,4.5,0.0909,0
+Centr,googleplay,us,2024-05,28,4.821,0.0357,0
+Centr,googleplay,us,2024-06,76,4.684,0.0526,0
+Centr,googleplay,us,2024-07,35,4.6,0.0857,0
+Centr,googleplay,us,2024-08,22,4.455,0.0909,0
+Centr,googleplay,us,2024-09,25,4.28,0.12,0
+Centr,googleplay,us,2024-10,27,4.444,0.1111,0
+Centr,googleplay,us,2024-11,27,4.074,0.1111,0
+Centr,googleplay,us,2024-12,15,3.8,0.2667,0
+Centr,googleplay,us,2025-01,34,4.088,0.1765,0
+Centr,googleplay,us,2025-02,26,4.385,0.1538,0
+Centr,googleplay,us,2025-03,54,3.185,0.4074,0
+Centr,googleplay,us,2025-04,20,3.85,0.2,0
+Centr,googleplay,us,2025-05,20,3.7,0.25,0
+Centr,googleplay,us,2025-06,18,4.278,0.1667,0
+Centr,googleplay,us,2025-07,23,4.0,0.1739,0
+Centr,googleplay,us,2025-08,29,3.897,0.2414,0
+Centr,googleplay,us,2025-09,18,3.444,0.3333,0
+Centr,googleplay,us,2025-10,75,4.693,0.04,0
+Centr,googleplay,us,2025-11,20,2.85,0.45,0
+Centr,googleplay,us,2025-12,17,3.529,0.3529,0
+Centr,googleplay,us,2026-01,22,3.636,0.3636,0
+Centr,googleplay,us,2026-02,12,4.25,0.1667,0
+Centr,googleplay,us,2026-03,16,3.875,0.25,0
+Centr,googleplay,us,2026-04,20,3.2,0.45,0
+Centr,googleplay,us,2026-05,9,4.444,0.1111,0
+Centr,googleplay,us,2026-06,4,5.0,0.0,0
+Centr,googleplay,us,2026-07,2,4.5,0.0,0
+Centr,googleplay,us,2026-08,19,2.211,0.6842,0
+Centr,googleplay,us,2026-09,6,2.667,0.5,0
+Centr,googleplay,us,2026-10,7,1.857,0.7143,0
+Centr,googleplay,us,2026-11,8,3.25,0.375,0
+Centr,googleplay,us,2026-12,2,3.0,0.5,1
+EvolveYou,appstore,us,2023-05,9,4.111,0.2222,1
+EvolveYou,appstore,us,2023-06,22,4.636,0.0,0
+EvolveYou,appstore,us,2023-07,23,4.652,0.0435,0
+EvolveYou,appstore,us,2023-08,27,3.333,0.3333,0
+EvolveYou,appstore,us,2023-09,10,4.8,0.0,0
+EvolveYou,appstore,us,2023-10,15,3.533,0.2667,0
+EvolveYou,appstore,us,2023-11,15,3.867,0.1333,0
+EvolveYou,appstore,us,2023-12,26,3.692,0.2308,0
+EvolveYou,appstore,us,2024-01,42,3.429,0.2857,0
+EvolveYou,appstore,us,2024-02,11,4.182,0.1818,0
+EvolveYou,appstore,us,2024-03,21,4.0,0.1429,0
+EvolveYou,appstore,us,2024-04,8,4.25,0.0,0
+EvolveYou,appstore,us,2024-05,11,3.273,0.2727,0
+EvolveYou,appstore,us,2024-06,11,3.909,0.2727,0
+EvolveYou,appstore,us,2024-07,27,3.074,0.3704,0
+EvolveYou,appstore,us,2024-08,14,2.071,0.7143,0
+EvolveYou,appstore,us,2024-09,7,2.143,0.7143,0
+EvolveYou,appstore,us,2024-10,13,3.154,0.3846,0
+EvolveYou,appstore,us,2024-11,13,3.692,0.2308,0
+EvolveYou,appstore,us,2024-12,15,2.733,0.5333,0
+EvolveYou,appstore,us,2025-01,10,1.5,0.9,0
+EvolveYou,appstore,us,2025-02,6,3.333,0.3333,0
+EvolveYou,appstore,us,2025-03,8,1.75,0.75,0
+EvolveYou,appstore,us,2025-04,6,2.833,0.3333,0
+EvolveYou,appstore,us,2025-05,47,4.638,0.0851,0
+EvolveYou,appstore,us,2025-06,1,1.0,1.0,0
+EvolveYou,appstore,us,2025-07,3,2.333,0.6667,0
+EvolveYou,appstore,us,2025-08,4,2.5,0.5,0
+EvolveYou,appstore,us,2025-09,5,3.0,0.4,0
+EvolveYou,appstore,us,2025-10,2,2.5,0.5,0
+EvolveYou,appstore,us,2025-11,2,3.5,0.5,0
+EvolveYou,appstore,us,2025-12,7,1.143,1.0,0
+EvolveYou,appstore,us,2026-01,10,4.4,0.0,0
+EvolveYou,appstore,us,2026-02,8,4.25,0.125,0
+EvolveYou,appstore,us,2026-03,9,3.222,0.4444,0
+EvolveYou,appstore,us,2026-04,9,2.333,0.6667,0
+EvolveYou,appstore,us,2026-05,9,3.889,0.2222,0
+EvolveYou,appstore,us,2026-06,2,4.0,0.0,0
+EvolveYou,appstore,us,2026-07,5,2.6,0.4,0
+EvolveYou,appstore,us,2026-09,2,3.0,0.5,0
+EvolveYou,appstore,us,2026-10,2,1.5,1.0,0
+EvolveYou,appstore,us,2026-11,2,3.5,0.0,0
+EvolveYou,appstore,us,2026-12,1,4.0,0.0,1
+EvolveYou,appstore,gb,2023-05,3,4.0,0.0,1
+EvolveYou,appstore,gb,2023-06,5,5.0,0.0,0
+EvolveYou,appstore,gb,2023-07,12,4.667,0.0833,0
+EvolveYou,appstore,gb,2023-08,7,3.857,0.1429,0
+EvolveYou,appstore,gb,2023-09,8,4.5,0.0,0
+EvolveYou,appstore,gb,2023-10,5,3.6,0.4,0
+EvolveYou,appstore,gb,2023-11,4,2.75,0.5,0
+EvolveYou,appstore,gb,2023-12,6,1.833,0.8333,0
+EvolveYou,appstore,gb,2024-01,19,2.947,0.4211,0
+EvolveYou,appstore,gb,2024-02,5,4.8,0.0,0
+EvolveYou,appstore,gb,2024-03,5,3.6,0.2,0
+EvolveYou,appstore,gb,2024-04,9,2.889,0.5556,0
+EvolveYou,appstore,gb,2024-05,6,2.167,0.6667,0
+EvolveYou,appstore,gb,2024-06,3,4.333,0.0,0
+EvolveYou,appstore,gb,2024-07,3,2.667,0.6667,0
+EvolveYou,appstore,gb,2024-08,9,1.556,0.8889,0
+EvolveYou,appstore,gb,2024-09,2,2.0,0.5,0
+EvolveYou,appstore,gb,2024-10,3,3.667,0.3333,0
+EvolveYou,appstore,gb,2024-11,7,2.714,0.4286,0
+EvolveYou,appstore,gb,2024-12,6,3.167,0.5,0
+EvolveYou,appstore,gb,2025-01,3,1.0,1.0,0
+EvolveYou,appstore,gb,2025-03,8,2.25,0.75,0
+EvolveYou,appstore,gb,2025-04,1,1.0,1.0,0
+EvolveYou,appstore,gb,2025-05,24,4.917,0.0,0
+EvolveYou,appstore,gb,2025-09,2,4.0,0.0,0
+EvolveYou,appstore,gb,2025-10,3,2.667,0.6667,0
+EvolveYou,appstore,gb,2025-11,3,2.333,0.6667,0
+EvolveYou,appstore,gb,2025-12,4,1.0,1.0,0
+EvolveYou,appstore,gb,2026-01,5,4.0,0.2,0
+EvolveYou,appstore,gb,2026-02,2,3.5,0.5,0
+EvolveYou,appstore,gb,2026-03,1,1.0,1.0,0
+EvolveYou,appstore,gb,2026-04,3,4.0,0.3333,0
+EvolveYou,appstore,gb,2026-05,3,2.333,0.6667,0
+EvolveYou,appstore,gb,2026-06,2,4.0,0.0,0
+EvolveYou,appstore,gb,2026-07,3,1.667,0.6667,0
+EvolveYou,appstore,gb,2026-08,1,1.0,1.0,0
+EvolveYou,appstore,gb,2026-09,4,4.0,0.25,0
+EvolveYou,appstore,gb,2026-10,1,4.0,0.0,1
+EvolveYou,googleplay,us,2021-01,15,4.133,0.1333,1
+EvolveYou,googleplay,us,2021-02,30,4.133,0.1,0
+EvolveYou,googleplay,us,2021-03,24,4.708,0.0417,0
+EvolveYou,googleplay,us,2021-04,11,4.818,0.0,0
+EvolveYou,googleplay,us,2021-05,16,4.625,0.0625,0
+EvolveYou,googleplay,us,2021-06,16,4.688,0.0,0
+EvolveYou,googleplay,us,2021-07,25,4.0,0.16,0
+EvolveYou,googleplay,us,2021-08,8,4.0,0.125,0
+EvolveYou,googleplay,us,2021-09,12,3.583,0.25,0
+EvolveYou,googleplay,us,2021-10,13,4.154,0.1538,0
+EvolveYou,googleplay,us,2021-11,19,3.842,0.1579,0
+EvolveYou,googleplay,us,2021-12,26,4.038,0.1923,0
+EvolveYou,googleplay,us,2022-01,23,4.13,0.2174,0
+EvolveYou,googleplay,us,2022-02,27,4.222,0.1852,0
+EvolveYou,googleplay,us,2022-03,13,3.615,0.2308,0
+EvolveYou,googleplay,us,2022-04,16,4.5,0.0625,0
+EvolveYou,googleplay,us,2022-05,15,4.067,0.1333,0
+EvolveYou,googleplay,us,2022-06,19,3.368,0.3158,0
+EvolveYou,googleplay,us,2022-07,18,3.611,0.2778,0
+EvolveYou,googleplay,us,2022-08,26,3.423,0.3846,0
+EvolveYou,googleplay,us,2022-09,18,3.889,0.1667,0
+EvolveYou,googleplay,us,2022-10,13,2.846,0.5385,0
+EvolveYou,googleplay,us,2022-11,20,3.7,0.25,0
+EvolveYou,googleplay,us,2022-12,11,3.818,0.0909,0
+EvolveYou,googleplay,us,2023-01,23,3.13,0.3913,0
+EvolveYou,googleplay,us,2023-02,21,3.571,0.2857,0
+EvolveYou,googleplay,us,2023-03,18,3.0,0.5,0
+EvolveYou,googleplay,us,2023-04,19,3.947,0.2105,0
+EvolveYou,googleplay,us,2023-05,8,4.0,0.125,0
+EvolveYou,googleplay,us,2023-06,12,3.5,0.1667,0
+EvolveYou,googleplay,us,2023-07,14,4.0,0.2143,0
+EvolveYou,googleplay,us,2023-08,18,3.833,0.2778,0
+EvolveYou,googleplay,us,2023-09,8,4.0,0.125,0
+EvolveYou,googleplay,us,2023-10,10,4.1,0.1,0
+EvolveYou,googleplay,us,2023-11,11,3.273,0.3636,0
+EvolveYou,googleplay,us,2023-12,23,3.348,0.3043,0
+EvolveYou,googleplay,us,2024-01,38,2.816,0.4211,0
+EvolveYou,googleplay,us,2024-02,9,4.222,0.2222,0
+EvolveYou,googleplay,us,2024-03,16,3.625,0.25,0
+EvolveYou,googleplay,us,2024-04,7,3.143,0.4286,0
+EvolveYou,googleplay,us,2024-05,14,3.286,0.2857,0
+EvolveYou,googleplay,us,2024-06,7,3.571,0.2857,0
+EvolveYou,googleplay,us,2024-07,21,3.095,0.4286,0
+EvolveYou,googleplay,us,2024-08,20,2.8,0.35,0
+EvolveYou,googleplay,us,2024-09,13,3.0,0.4615,0
+EvolveYou,googleplay,us,2024-10,10,3.5,0.4,0
+EvolveYou,googleplay,us,2024-11,5,3.0,0.4,0
+EvolveYou,googleplay,us,2024-12,10,2.2,0.7,0
+EvolveYou,googleplay,us,2025-01,8,2.125,0.75,0
+EvolveYou,googleplay,us,2025-02,4,1.25,1.0,0
+EvolveYou,googleplay,us,2025-03,7,2.857,0.4286,0
+EvolveYou,googleplay,us,2025-04,6,3.0,0.5,0
+EvolveYou,googleplay,us,2025-05,25,4.64,0.04,0
+EvolveYou,googleplay,us,2025-06,1,5.0,0.0,0
+EvolveYou,googleplay,us,2025-07,2,3.0,0.5,0
+EvolveYou,googleplay,us,2025-08,6,1.5,0.8333,0
+EvolveYou,googleplay,us,2025-09,3,3.333,0.3333,0
+EvolveYou,googleplay,us,2025-10,5,1.8,0.6,0
+EvolveYou,googleplay,us,2025-11,5,2.6,0.4,0
+EvolveYou,googleplay,us,2025-12,3,2.333,0.6667,0
+EvolveYou,googleplay,us,2026-01,6,2.5,0.6667,0
+EvolveYou,googleplay,us,2026-02,7,2.286,0.5714,0
+EvolveYou,googleplay,us,2026-03,2,1.0,1.0,0
+EvolveYou,googleplay,us,2026-04,3,2.667,0.3333,0
+EvolveYou,googleplay,us,2026-05,4,2.5,0.5,0
+EvolveYou,googleplay,us,2026-06,3,3.667,0.3333,0
+EvolveYou,googleplay,us,2026-07,2,1.0,1.0,0
+EvolveYou,googleplay,us,2026-08,2,3.0,0.5,0
+EvolveYou,googleplay,us,2026-09,4,1.5,1.0,0
+EvolveYou,googleplay,us,2026-11,2,3.5,0.5,0
+EvolveYou,googleplay,us,2026-12,1,3.0,0.0,1
+BODi,appstore,us,2026-03,55,4.855,0.0182,1
+BODi,appstore,us,2026-04,50,4.82,0.02,0
+BODi,appstore,us,2026-05,65,4.785,0.0462,0
+BODi,appstore,us,2026-06,54,4.833,0.037,0
+BODi,appstore,us,2026-07,56,4.679,0.0536,0
+BODi,appstore,us,2026-08,74,4.676,0.0541,0
+BODi,appstore,us,2026-09,46,4.63,0.087,0
+BODi,appstore,us,2026-10,38,4.711,0.0526,0
+BODi,appstore,us,2026-11,43,4.814,0.0465,0
+BODi,appstore,us,2026-12,19,4.474,0.1053,1
+BODi,appstore,au,2024-09,3,5.0,0.0,0
+BODi,appstore,au,2024-10,2,5.0,0.0,0
+BODi,appstore,au,2024-11,1,5.0,0.0,0
+BODi,appstore,au,2024-12,2,5.0,0.0,0
+BODi,appstore,au,2025-08,1,5.0,0.0,0
+BODi,appstore,au,2025-09,1,5.0,0.0,0
+BODi,appstore,au,2025-10,1,5.0,0.0,0
+BODi,appstore,au,2026-05,2,5.0,0.0,0
+BODi,appstore,au,2026-06,1,5.0,0.0,1
+BODi,appstore,gb,2021-08,5,5.0,0.0,1
+BODi,appstore,gb,2021-09,4,5.0,0.0,0
+BODi,appstore,gb,2021-10,2,5.0,0.0,0
+BODi,appstore,gb,2021-11,2,3.0,0.5,0
+BODi,appstore,gb,2021-12,1,5.0,0.0,0
+BODi,appstore,gb,2022-01,4,5.0,0.0,0
+BODi,appstore,gb,2022-02,2,5.0,0.0,0
+BODi,appstore,gb,2022-03,3,5.0,0.0,0
+BODi,appstore,gb,2022-04,1,5.0,0.0,0
+BODi,appstore,gb,2022-05,4,5.0,0.0,0
+BODi,appstore,gb,2022-06,3,5.0,0.0,0
+BODi,appstore,gb,2022-07,3,4.667,0.0,0
+BODi,appstore,gb,2022-08,9,4.889,0.0,0
+BODi,appstore,gb,2022-09,2,1.0,1.0,0
+BODi,appstore,gb,2022-10,4,4.75,0.0,0
+BODi,appstore,gb,2022-11,4,4.0,0.25,0
+BODi,appstore,gb,2022-12,4,3.75,0.25,0
+BODi,appstore,gb,2023-01,3,5.0,0.0,0
+BODi,appstore,gb,2023-02,4,4.75,0.0,0
+BODi,appstore,gb,2023-03,8,4.875,0.0,0
+BODi,appstore,gb,2023-04,8,4.0,0.25,0
+BODi,appstore,gb,2023-05,5,5.0,0.0,0
+BODi,appstore,gb,2023-06,7,3.0,0.4286,0
+BODi,appstore,gb,2023-07,7,4.286,0.1429,0
+BODi,appstore,gb,2023-08,3,5.0,0.0,0
+BODi,appstore,gb,2023-09,3,5.0,0.0,0
+BODi,appstore,gb,2023-10,1,4.0,0.0,0
+BODi,appstore,gb,2023-11,3,3.667,0.3333,0
+BODi,appstore,gb,2023-12,1,5.0,0.0,0
+BODi,appstore,gb,2024-01,3,5.0,0.0,0
+BODi,appstore,gb,2024-02,1,5.0,0.0,0
+BODi,appstore,gb,2024-03,2,5.0,0.0,0
+BODi,appstore,gb,2024-06,10,5.0,0.0,0
+BODi,appstore,gb,2024-07,7,5.0,0.0,0
+BODi,appstore,gb,2024-08,6,5.0,0.0,0
+BODi,appstore,gb,2024-09,2,4.5,0.0,0
+BODi,appstore,gb,2024-10,6,5.0,0.0,0
+BODi,appstore,gb,2024-12,3,4.667,0.0,0
+BODi,appstore,gb,2025-01,5,4.6,0.0,0
+BODi,appstore,gb,2025-02,5,5.0,0.0,0
+BODi,appstore,gb,2025-03,3,4.333,0.0,0
+BODi,appstore,gb,2025-04,5,5.0,0.0,0
+BODi,appstore,gb,2025-05,4,5.0,0.0,0
+BODi,appstore,gb,2025-06,1,2.0,1.0,0
+BODi,appstore,gb,2025-07,2,5.0,0.0,0
+BODi,appstore,gb,2025-08,4,5.0,0.0,0
+BODi,appstore,gb,2025-09,2,5.0,0.0,0
+BODi,appstore,gb,2025-10,3,4.667,0.0,0
+BODi,appstore,gb,2025-11,2,5.0,0.0,0
+BODi,appstore,gb,2026-01,3,5.0,0.0,0
+BODi,appstore,gb,2026-02,4,5.0,0.0,0
+BODi,appstore,gb,2026-04,1,5.0,0.0,0
+BODi,appstore,gb,2026-05,2,5.0,0.0,0
+BODi,appstore,gb,2026-07,2,5.0,0.0,0
+BODi,appstore,gb,2026-08,1,5.0,0.0,0
+BODi,appstore,gb,2026-09,1,5.0,0.0,1
+BODi,googleplay,us,2023-08,6,3.333,0.3333,1
+BODi,googleplay,us,2023-09,6,2.667,0.5,0
+BODi,googleplay,us,2023-10,11,2.727,0.5455,0
+BODi,googleplay,us,2023-11,11,3.0,0.4545,0
+BODi,googleplay,us,2023-12,7,3.571,0.4286,0
+BODi,googleplay,us,2024-01,9,2.333,0.6667,0
+BODi,googleplay,us,2024-02,7,2.857,0.5714,0
+BODi,googleplay,us,2024-03,19,2.789,0.4737,0
+BODi,googleplay,us,2024-04,9,2.778,0.6667,0
+BODi,googleplay,us,2024-05,9,2.667,0.4444,0
+BODi,googleplay,us,2024-06,17,2.176,0.6471,0
+BODi,googleplay,us,2024-07,9,2.556,0.5556,0
+BODi,googleplay,us,2024-08,88,4.67,0.0568,0
+BODi,googleplay,us,2024-09,58,4.431,0.1034,0
+BODi,googleplay,us,2024-10,39,4.436,0.0769,0
+BODi,googleplay,us,2024-11,29,4.759,0.0345,0
+BODi,googleplay,us,2024-12,38,4.421,0.1053,0
+BODi,googleplay,us,2025-01,50,4.4,0.1,0
+BODi,googleplay,us,2025-02,30,4.5,0.0667,0
+BODi,googleplay,us,2025-03,31,4.387,0.0968,0
+BODi,googleplay,us,2025-04,34,4.765,0.0294,0
+BODi,googleplay,us,2025-05,44,4.432,0.1136,0
+BODi,googleplay,us,2025-06,38,4.237,0.1579,0
+BODi,googleplay,us,2025-07,35,4.486,0.1143,0
+BODi,googleplay,us,2025-08,27,4.037,0.2222,0
+BODi,googleplay,us,2025-09,34,4.353,0.1176,0
+BODi,googleplay,us,2025-10,14,3.929,0.2857,0
+BODi,googleplay,us,2025-11,10,4.1,0.2,0
+BODi,googleplay,us,2025-12,4,2.75,0.5,0
+BODi,googleplay,us,2026-01,4,1.5,0.75,0
+BODi,googleplay,us,2026-02,37,4.514,0.0811,0
+BODi,googleplay,us,2026-03,28,4.571,0.1071,0
+BODi,googleplay,us,2026-04,26,4.577,0.1154,0
+BODi,googleplay,us,2026-05,18,4.444,0.1111,0
+BODi,googleplay,us,2026-06,9,3.778,0.2222,0
+BODi,googleplay,us,2026-07,7,2.429,0.5714,0
+BODi,googleplay,us,2026-08,7,1.714,0.7143,0
+BODi,googleplay,us,2026-09,24,4.292,0.1667,0
+BODi,googleplay,us,2026-10,8,4.5,0.125,0
+BODi,googleplay,us,2026-11,6,4.833,0.0,0
+BODi,googleplay,us,2026-12,3,2.333,0.6667,1
+Playbook,appstore,us,2024-11,2,4.5,0.0,1
+Playbook,appstore,us,2024-12,16,3.938,0.25,0
+Playbook,appstore,us,2025-01,23,4.652,0.087,0
+Playbook,appstore,us,2025-02,15,4.667,0.0667,0
+Playbook,appstore,us,2025-03,12,4.583,0.0833,0
+Playbook,appstore,us,2025-04,21,3.762,0.2857,0
+Playbook,appstore,us,2025-05,19,3.632,0.3158,0
+Playbook,appstore,us,2025-06,19,3.895,0.2105,0
+Playbook,appstore,us,2025-07,13,4.231,0.1538,0
+Playbook,appstore,us,2025-08,15,4.2,0.2,0
+Playbook,appstore,us,2025-09,16,4.312,0.125,0
+Playbook,appstore,us,2025-10,11,4.0,0.1818,0
+Playbook,appstore,us,2025-11,17,4.588,0.1176,0
+Playbook,appstore,us,2025-12,18,4.278,0.1667,0
+Playbook,appstore,us,2026-01,31,4.516,0.0968,0
+Playbook,appstore,us,2026-02,21,3.81,0.2381,0
+Playbook,appstore,us,2026-03,18,3.778,0.2778,0
+Playbook,appstore,us,2026-04,24,4.375,0.1667,0
+Playbook,appstore,us,2026-05,21,4.714,0.0476,0
+Playbook,appstore,us,2026-06,30,3.967,0.1667,0
+Playbook,appstore,us,2026-07,17,4.118,0.2353,0
+Playbook,appstore,us,2026-08,23,4.87,0.0,0
+Playbook,appstore,us,2026-09,29,4.69,0.069,0
+Playbook,appstore,us,2026-10,24,4.625,0.0833,0
+Playbook,appstore,us,2026-11,33,4.212,0.1818,0
+Playbook,appstore,us,2026-12,12,4.667,0.0833,1
+Playbook,googleplay,us,2023-12,10,4.4,0.1,1
+Playbook,googleplay,us,2024-01,54,4.722,0.037,0
+Playbook,googleplay,us,2024-02,19,4.684,0.0526,0
+Playbook,googleplay,us,2024-03,19,4.474,0.1053,0
+Playbook,googleplay,us,2024-04,22,4.409,0.0455,0
+Playbook,googleplay,us,2024-05,32,4.938,0.0,0
+Playbook,googleplay,us,2024-06,27,4.037,0.1481,0
+Playbook,googleplay,us,2024-07,27,4.593,0.0741,0
+Playbook,googleplay,us,2024-08,21,3.619,0.3333,0
+Playbook,googleplay,us,2024-09,21,4.571,0.0952,0
+Playbook,googleplay,us,2024-10,19,4.895,0.0,0
+Playbook,googleplay,us,2024-11,12,4.75,0.0833,0
+Playbook,googleplay,us,2024-12,22,4.636,0.0909,0
+Playbook,googleplay,us,2025-01,37,4.622,0.0811,0
+Playbook,googleplay,us,2025-02,20,4.75,0.05,0
+Playbook,googleplay,us,2025-03,25,4.56,0.08,0
+Playbook,googleplay,us,2025-04,21,4.714,0.0476,0
+Playbook,googleplay,us,2025-05,20,4.95,0.0,0
+Playbook,googleplay,us,2025-06,25,4.44,0.12,0
+Playbook,googleplay,us,2025-07,23,4.478,0.1304,0
+Playbook,googleplay,us,2025-08,18,4.944,0.0,0
+Playbook,googleplay,us,2025-09,13,4.692,0.0769,0
+Playbook,googleplay,us,2025-10,13,4.923,0.0,0
+Playbook,googleplay,us,2025-11,19,3.947,0.2632,0
+Playbook,googleplay,us,2025-12,18,4.889,0.0,0
+Playbook,googleplay,us,2026-01,47,4.617,0.0851,0
+Playbook,googleplay,us,2026-02,20,4.75,0.0,0
+Playbook,googleplay,us,2026-03,38,4.553,0.0789,0
+Playbook,googleplay,us,2026-04,33,4.576,0.0606,0
+Playbook,googleplay,us,2026-05,41,4.073,0.1463,0
+Playbook,googleplay,us,2026-06,34,4.382,0.1471,0
+Playbook,googleplay,us,2026-07,25,4.72,0.0,0
+Playbook,googleplay,us,2026-08,28,4.536,0.0714,0
+Playbook,googleplay,us,2026-09,17,4.882,0.0,0
+Playbook,googleplay,us,2026-10,29,4.655,0.0345,0
+Playbook,googleplay,us,2026-11,21,3.81,0.2857,0
+Playbook,googleplay,us,2026-12,10,4.7,0.0,1
+Bodybuilding.com,appstore,us,2025-02,148,1.203,0.9595,1
+Bodybuilding.com,appstore,us,2025-03,69,1.319,0.9275,0
+Bodybuilding.com,appstore,us,2025-04,52,1.346,0.9231,0
+Bodybuilding.com,appstore,us,2025-05,22,1.818,0.7727,0
+Bodybuilding.com,appstore,us,2025-06,13,1.385,0.8462,0
+Bodybuilding.com,appstore,us,2025-07,13,1.308,0.9231,0
+Bodybuilding.com,appstore,us,2025-08,9,2.222,0.5556,0
+Bodybuilding.com,appstore,us,2025-09,15,1.6,0.9333,0
+Bodybuilding.com,appstore,us,2025-10,18,1.389,0.9444,0
+Bodybuilding.com,appstore,us,2025-11,8,1.625,0.75,0
+Bodybuilding.com,appstore,us,2025-12,18,1.167,1.0,0
+Bodybuilding.com,appstore,us,2026-01,37,1.297,0.973,0
+Bodybuilding.com,appstore,us,2026-02,12,1.167,1.0,0
+Bodybuilding.com,appstore,us,2026-03,10,1.6,0.8,0
+Bodybuilding.com,appstore,us,2026-04,5,1.0,1.0,0
+Bodybuilding.com,appstore,us,2026-05,7,1.429,0.8571,0
+Bodybuilding.com,appstore,us,2026-06,7,1.429,0.8571,0
+Bodybuilding.com,appstore,us,2026-07,5,2.0,0.8,0
+Bodybuilding.com,appstore,us,2026-08,5,1.6,1.0,0
+Bodybuilding.com,appstore,us,2026-09,11,1.636,0.8182,0
+Bodybuilding.com,appstore,us,2026-10,15,1.467,0.8667,0
+Bodybuilding.com,appstore,us,2026-12,1,1.0,1.0,1
+Bodybuilding.com,googleplay,us,2024-12,58,1.069,1.0,1
+Bodybuilding.com,googleplay,us,2025-01,381,1.097,0.9816,0
+Bodybuilding.com,googleplay,us,2025-02,118,1.195,0.9492,0
+Bodybuilding.com,googleplay,us,2025-03,48,1.042,1.0,0
+Bodybuilding.com,googleplay,us,2025-04,45,1.111,1.0,0
+Bodybuilding.com,googleplay,us,2025-05,42,1.143,0.9762,0
+Bodybuilding.com,googleplay,us,2025-06,22,1.182,0.9545,0
+Bodybuilding.com,googleplay,us,2025-07,20,1.15,0.95,0
+Bodybuilding.com,googleplay,us,2025-08,20,1.0,1.0,0
+Bodybuilding.com,googleplay,us,2025-09,26,1.077,1.0,0
+Bodybuilding.com,googleplay,us,2025-10,14,1.0,1.0,0
+Bodybuilding.com,googleplay,us,2025-11,10,1.1,1.0,0
+Bodybuilding.com,googleplay,us,2025-12,18,1.5,0.8333,0
+Bodybuilding.com,googleplay,us,2026-01,21,1.19,0.9524,0
+Bodybuilding.com,googleplay,us,2026-02,6,1.0,1.0,0
+Bodybuilding.com,googleplay,us,2026-03,3,1.0,1.0,0
+Bodybuilding.com,googleplay,us,2026-04,3,2.333,0.6667,0
+Bodybuilding.com,googleplay,us,2026-05,7,1.143,1.0,0
+Bodybuilding.com,googleplay,us,2026-06,5,1.4,0.8,0
+Bodybuilding.com,googleplay,us,2026-07,5,1.0,1.0,0
+Bodybuilding.com,googleplay,us,2026-08,2,1.0,1.0,0
+Bodybuilding.com,googleplay,us,2026-09,14,1.571,0.7857,0
+Bodybuilding.com,googleplay,us,2026-10,7,1.143,1.0,0
+Bodybuilding.com,googleplay,us,2026-11,4,2.0,0.75,0
+Bodybuilding.com,googleplay,us,2026-12,1,1.0,1.0,1
+Tonal,appstore,us,2019-04,1,5.0,0.0,0
+Tonal,appstore,us,2019-12,4,5.0,0.0,0
+Tonal,appstore,us,2020-01,1,3.0,0.0,0
+Tonal,appstore,us,2020-04,5,5.0,0.0,0
+Tonal,appstore,us,2020-05,6,3.833,0.1667,0
+Tonal,appstore,us,2020-08,1,3.0,0.0,0
+Tonal,appstore,us,2020-09,2,5.0,0.0,0
+Tonal,appstore,us,2020-11,2,5.0,0.0,0
+Tonal,appstore,us,2020-12,4,3.0,0.5,0
+Tonal,appstore,us,2021-01,27,4.852,0.037,0
+Tonal,appstore,us,2021-02,2,2.5,0.5,0
+Tonal,appstore,us,2021-03,1,5.0,0.0,0
+Tonal,appstore,us,2021-04,3,2.0,0.6667,0
+Tonal,appstore,us,2021-05,2,3.0,0.5,0
+Tonal,appstore,us,2021-07,1,5.0,0.0,0
+Tonal,appstore,us,2021-08,1,1.0,1.0,0
+Tonal,appstore,us,2021-09,14,4.357,0.0714,0
+Tonal,appstore,us,2021-10,8,4.125,0.125,0
+Tonal,appstore,us,2021-11,5,3.0,0.4,0
+Tonal,appstore,us,2021-12,13,4.231,0.0769,0
+Tonal,appstore,us,2022-01,12,4.0,0.1667,0
+Tonal,appstore,us,2022-02,11,2.455,0.5455,0
+Tonal,appstore,us,2022-03,17,4.059,0.1765,0
+Tonal,appstore,us,2022-04,8,3.625,0.25,0
+Tonal,appstore,us,2022-05,11,3.727,0.1818,0
+Tonal,appstore,us,2022-06,17,4.176,0.1765,0
+Tonal,appstore,us,2022-07,10,3.9,0.3,0
+Tonal,appstore,us,2022-08,7,3.429,0.2857,0
+Tonal,appstore,us,2022-09,8,3.5,0.25,0
+Tonal,appstore,us,2022-10,3,4.333,0.0,0
+Tonal,appstore,us,2022-11,10,3.8,0.3,0
+Tonal,appstore,us,2022-12,13,4.308,0.0769,0
+Tonal,appstore,us,2023-01,14,4.643,0.0714,0
+Tonal,appstore,us,2023-02,6,3.5,0.3333,0
+Tonal,appstore,us,2023-03,3,5.0,0.0,0
+Tonal,appstore,us,2023-04,4,5.0,0.0,0
+Tonal,appstore,us,2023-05,4,3.5,0.25,0
+Tonal,appstore,us,2023-06,6,4.667,0.0,0
+Tonal,appstore,us,2023-07,5,4.6,0.0,0
+Tonal,appstore,us,2023-08,7,3.857,0.2857,0
+Tonal,appstore,us,2023-09,4,5.0,0.0,0
+Tonal,appstore,us,2023-10,2,3.0,0.5,0
+Tonal,appstore,us,2023-11,4,2.5,0.5,0
+Tonal,appstore,us,2023-12,17,4.471,0.1176,0
+Tonal,appstore,us,2024-01,9,4.556,0.0,0
+Tonal,appstore,us,2024-02,2,5.0,0.0,0
+Tonal,appstore,us,2024-03,7,5.0,0.0,0
+Tonal,appstore,us,2024-04,21,4.571,0.0952,0
+Tonal,appstore,us,2024-05,7,4.0,0.2857,0
+Tonal,appstore,us,2024-06,8,4.25,0.125,0
+Tonal,appstore,us,2024-07,5,2.6,0.6,0
+Tonal,appstore,us,2024-08,2,3.0,0.5,0
+Tonal,appstore,us,2024-09,2,3.5,0.5,0
+Tonal,appstore,us,2024-10,1,1.0,1.0,0
+Tonal,appstore,us,2024-12,3,3.667,0.3333,0
+Tonal,appstore,us,2025-01,7,2.857,0.4286,0
+Tonal,appstore,us,2025-02,6,3.333,0.3333,0
+Tonal,appstore,us,2025-03,3,5.0,0.0,0
+Tonal,appstore,us,2025-05,1,5.0,0.0,0
+Tonal,appstore,us,2025-06,2,4.5,0.0,0
+Tonal,appstore,us,2025-07,4,4.0,0.25,0
+Tonal,appstore,us,2025-08,1,2.0,1.0,0
+Tonal,appstore,us,2025-09,1,5.0,0.0,0
+Tonal,appstore,us,2025-10,1,5.0,0.0,0
+Tonal,appstore,us,2025-11,2,5.0,0.0,0
+Tonal,appstore,us,2025-12,2,4.5,0.0,0
+Tonal,appstore,us,2026-01,6,3.5,0.3333,0
+Tonal,appstore,us,2026-02,8,4.0,0.25,0
+Tonal,appstore,us,2026-03,2,5.0,0.0,0
+Tonal,appstore,us,2026-04,4,5.0,0.0,0
+Tonal,appstore,us,2026-05,5,4.0,0.2,0
+Tonal,appstore,us,2026-06,6,3.833,0.3333,0
+Tonal,appstore,us,2026-07,3,5.0,0.0,0
+Tonal,appstore,us,2026-08,3,1.667,0.6667,0
+Tonal,appstore,us,2026-09,6,4.167,0.1667,0
+Tonal,appstore,us,2026-10,10,5.0,0.0,0
+Tonal,appstore,us,2026-11,5,5.0,0.0,1
+Tonal,googleplay,us,2019-04,3,5.0,0.0,0
+Tonal,googleplay,us,2019-05,1,5.0,0.0,0
+Tonal,googleplay,us,2019-08,1,5.0,0.0,0
+Tonal,googleplay,us,2019-10,1,5.0,0.0,0
+Tonal,googleplay,us,2019-12,1,5.0,0.0,0
+Tonal,googleplay,us,2020-02,1,5.0,0.0,0
+Tonal,googleplay,us,2020-03,1,3.0,0.0,0
+Tonal,googleplay,us,2020-04,1,5.0,0.0,0
+Tonal,googleplay,us,2020-05,1,5.0,0.0,0
+Tonal,googleplay,us,2020-07,1,2.0,1.0,0
+Tonal,googleplay,us,2020-11,2,5.0,0.0,0
+Tonal,googleplay,us,2020-12,1,5.0,0.0,0
+Tonal,googleplay,us,2021-01,9,5.0,0.0,0
+Tonal,googleplay,us,2021-03,2,5.0,0.0,0
+Tonal,googleplay,us,2021-04,1,5.0,0.0,0
+Tonal,googleplay,us,2021-05,2,3.5,0.5,0
+Tonal,googleplay,us,2021-06,3,3.667,0.3333,0
+Tonal,googleplay,us,2021-07,2,3.5,0.5,0
+Tonal,googleplay,us,2021-08,2,2.5,0.5,0
+Tonal,googleplay,us,2021-09,10,3.8,0.2,0
+Tonal,googleplay,us,2021-10,4,2.5,0.5,0
+Tonal,googleplay,us,2021-11,8,4.125,0.125,0
+Tonal,googleplay,us,2021-12,7,3.429,0.2857,0
+Tonal,googleplay,us,2022-01,6,4.833,0.0,0
+Tonal,googleplay,us,2022-02,6,4.667,0.0,0
+Tonal,googleplay,us,2022-03,11,3.273,0.2727,0
+Tonal,googleplay,us,2022-04,7,4.571,0.0,0
+Tonal,googleplay,us,2022-05,8,3.375,0.375,0
+Tonal,googleplay,us,2022-06,7,3.0,0.4286,0
+Tonal,googleplay,us,2022-07,5,3.6,0.2,0
+Tonal,googleplay,us,2022-08,4,3.75,0.25,0
+Tonal,googleplay,us,2022-09,1,5.0,0.0,0
+Tonal,googleplay,us,2022-10,3,5.0,0.0,0
+Tonal,googleplay,us,2022-11,4,4.75,0.0,0
+Tonal,googleplay,us,2022-12,8,4.375,0.0,0
+Tonal,googleplay,us,2023-01,5,4.4,0.2,0
+Tonal,googleplay,us,2023-03,2,3.0,0.5,0
+Tonal,googleplay,us,2023-04,3,4.667,0.0,0
+Tonal,googleplay,us,2023-05,3,5.0,0.0,0
+Tonal,googleplay,us,2023-06,4,5.0,0.0,0
+Tonal,googleplay,us,2023-07,4,4.25,0.25,0
+Tonal,googleplay,us,2023-09,6,4.0,0.1667,0
+Tonal,googleplay,us,2023-10,5,3.4,0.4,0
+Tonal,googleplay,us,2023-12,1,1.0,1.0,0
+Tonal,googleplay,us,2024-01,2,3.0,0.5,0
+Tonal,googleplay,us,2024-02,6,4.833,0.0,0
+Tonal,googleplay,us,2024-03,1,5.0,0.0,0
+Tonal,googleplay,us,2024-04,2,4.5,0.0,0
+Tonal,googleplay,us,2024-05,3,3.667,0.3333,0
+Tonal,googleplay,us,2024-06,4,5.0,0.0,0
+Tonal,googleplay,us,2024-07,3,4.0,0.3333,0
+Tonal,googleplay,us,2024-08,8,3.875,0.25,0
+Tonal,googleplay,us,2024-09,1,5.0,0.0,0
+Tonal,googleplay,us,2024-10,3,5.0,0.0,0
+Tonal,googleplay,us,2024-11,2,5.0,0.0,0
+Tonal,googleplay,us,2024-12,1,1.0,1.0,0
+Tonal,googleplay,us,2025-01,4,5.0,0.0,0
+Tonal,googleplay,us,2025-02,2,3.0,0.5,0
+Tonal,googleplay,us,2025-03,4,2.75,0.5,0
+Tonal,googleplay,us,2025-04,1,5.0,0.0,0
+Tonal,googleplay,us,2025-05,1,1.0,1.0,0
+Tonal,googleplay,us,2025-06,2,5.0,0.0,0
+Tonal,googleplay,us,2025-07,2,3.5,0.5,0
+Tonal,googleplay,us,2025-08,2,4.0,0.0,0
+Tonal,googleplay,us,2025-09,6,3.167,0.3333,0
+Tonal,googleplay,us,2025-10,3,4.0,0.3333,0
+Tonal,googleplay,us,2025-11,3,3.667,0.3333,0
+Tonal,googleplay,us,2025-12,5,5.0,0.0,0
+Tonal,googleplay,us,2026-01,1,5.0,0.0,0
+Tonal,googleplay,us,2026-02,2,3.0,0.5,0
+Tonal,googleplay,us,2026-03,5,2.8,0.6,0
+Tonal,googleplay,us,2026-04,1,5.0,0.0,0
+Tonal,googleplay,us,2026-08,2,4.5,0.0,0
+Tonal,googleplay,us,2026-09,5,5.0,0.0,0
+Tonal,googleplay,us,2026-10,4,5.0,0.0,1
+Keep Trainer,appstore,us,2020-03,25,4.48,0.12,1
+Keep Trainer,appstore,us,2020-04,45,4.511,0.0889,0
+Keep Trainer,appstore,us,2020-05,42,3.667,0.3095,0
+Keep Trainer,appstore,us,2020-06,27,4.074,0.1852,0
+Keep Trainer,appstore,us,2020-07,25,3.88,0.24,0
+Keep Trainer,appstore,us,2020-08,13,3.692,0.2308,0
+Keep Trainer,appstore,us,2020-09,46,2.283,0.6304,0
+Keep Trainer,appstore,us,2020-10,16,3.625,0.3125,0
+Keep Trainer,appstore,us,2020-11,18,4.444,0.1111,0
+Keep Trainer,appstore,us,2020-12,12,4.417,0.0833,0
+Keep Trainer,appstore,us,2021-01,15,4.733,0.0667,0
+Keep Trainer,appstore,us,2021-02,6,5.0,0.0,0
+Keep Trainer,appstore,us,2021-03,19,4.316,0.1579,0
+Keep Trainer,appstore,us,2021-04,17,4.471,0.0588,0
+Keep Trainer,appstore,us,2021-05,12,4.417,0.0833,0
+Keep Trainer,appstore,us,2021-06,27,4.667,0.0741,0
+Keep Trainer,appstore,us,2021-07,20,4.55,0.1,0
+Keep Trainer,appstore,us,2021-08,18,4.889,0.0,0
+Keep Trainer,appstore,us,2021-09,9,4.333,0.1111,0
+Keep Trainer,appstore,us,2021-10,10,4.5,0.1,0
+Keep Trainer,appstore,us,2021-11,7,5.0,0.0,0
+Keep Trainer,appstore,us,2021-12,11,4.455,0.0909,0
+Keep Trainer,appstore,us,2022-01,16,4.125,0.1875,0
+Keep Trainer,appstore,us,2022-02,6,4.833,0.0,0
+Keep Trainer,appstore,us,2022-03,13,4.0,0.2308,0
+Keep Trainer,appstore,us,2022-04,15,4.467,0.1333,0
+Keep Trainer,appstore,us,2022-05,8,4.875,0.0,0
+Keep Trainer,appstore,us,2026-04,1,5.0,0.0,0
+Keep Trainer,appstore,us,2026-05,1,5.0,0.0,1
+Keep Trainer,googleplay,us,2021-01,1,5.0,0.0,1
+Keep Trainer,googleplay,us,2021-02,81,4.58,0.0864,0
+Keep Trainer,googleplay,us,2021-03,80,4.588,0.0625,0
+Keep Trainer,googleplay,us,2021-04,70,4.714,0.0429,0
+Keep Trainer,googleplay,us,2021-05,89,4.742,0.0562,0
+Keep Trainer,googleplay,us,2021-06,98,4.551,0.0816,0
+Keep Trainer,googleplay,us,2021-07,57,4.579,0.0702,0
+Keep Trainer,googleplay,us,2021-08,55,4.491,0.0909,0
+Keep Trainer,googleplay,us,2021-09,35,4.514,0.0857,0
+Keep Trainer,googleplay,us,2021-10,37,4.378,0.1351,0
+Keep Trainer,googleplay,us,2021-11,27,4.593,0.0741,0
+Keep Trainer,googleplay,us,2021-12,26,4.231,0.1538,0
+Keep Trainer,googleplay,us,2022-01,30,4.6,0.0333,0
+Keep Trainer,googleplay,us,2022-02,30,4.8,0.0333,0
+Keep Trainer,googleplay,us,2022-03,27,4.593,0.037,0
+Keep Trainer,googleplay,us,2022-04,27,4.37,0.1481,0
+Keep Trainer,googleplay,us,2022-05,21,4.667,0.0,0
+Keep Trainer,googleplay,us,2022-06,33,4.576,0.0909,0
+Keep Trainer,googleplay,us,2022-07,16,2.812,0.5625,0
+Keep Trainer,googleplay,us,2022-08,11,3.091,0.4545,0
+Keep Trainer,googleplay,us,2022-09,4,2.25,0.5,0
+Keep Trainer,googleplay,us,2022-10,4,2.0,0.75,0
+Keep Trainer,googleplay,us,2022-11,6,1.5,0.8333,0
+Keep Trainer,googleplay,us,2022-12,5,2.6,0.6,0
+Keep Trainer,googleplay,us,2023-01,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2023-02,2,4.0,0.0,0
+Keep Trainer,googleplay,us,2023-03,2,3.0,0.5,0
+Keep Trainer,googleplay,us,2023-04,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2023-05,2,3.0,0.5,0
+Keep Trainer,googleplay,us,2023-07,6,3.333,0.3333,0
+Keep Trainer,googleplay,us,2023-09,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2023-11,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2024-02,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2024-06,1,3.0,0.0,0
+Keep Trainer,googleplay,us,2024-07,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2024-08,1,2.0,1.0,0
+Keep Trainer,googleplay,us,2024-09,1,2.0,1.0,0
+Keep Trainer,googleplay,us,2024-11,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2025-05,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2026-04,2,5.0,0.0,0
+Keep Trainer,googleplay,us,2026-05,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2026-06,1,1.0,1.0,0
+Keep Trainer,googleplay,us,2026-09,1,5.0,0.0,0
+Keep Trainer,googleplay,us,2026-10,2,5.0,0.0,1
+Apple Fitness,appstore,us,2026-04,51,2.235,0.5882,1
+Apple Fitness,appstore,us,2026-05,71,2.127,0.6479,0
+Apple Fitness,appstore,us,2026-06,64,2.281,0.6094,0
+Apple Fitness,appstore,us,2026-07,56,2.161,0.5714,0
+Apple Fitness,appstore,us,2026-08,54,2.259,0.5741,0
+Apple Fitness,appstore,us,2026-09,60,2.2,0.65,0
+Apple Fitness,appstore,us,2026-10,60,2.017,0.7167,0
+Apple Fitness,appstore,us,2026-11,63,2.19,0.6349,0
+Apple Fitness,appstore,us,2026-12,21,2.048,0.6667,1
+Gymondo,appstore,us,2019-11,2,3.0,0.0,0
+Gymondo,appstore,us,2020-01,3,3.0,0.3333,0
+Gymondo,appstore,us,2020-02,5,4.6,0.0,0
+Gymondo,appstore,us,2020-03,7,5.0,0.0,0
+Gymondo,appstore,us,2020-04,20,4.55,0.1,0
+Gymondo,appstore,us,2020-05,8,3.0,0.5,0
+Gymondo,appstore,us,2020-06,4,4.0,0.25,0
+Gymondo,appstore,us,2020-07,2,5.0,0.0,0
+Gymondo,appstore,us,2020-08,4,3.25,0.5,0
+Gymondo,appstore,us,2020-09,1,5.0,0.0,0
+Gymondo,appstore,us,2020-10,2,5.0,0.0,0
+Gymondo,appstore,us,2021-02,3,3.333,0.3333,0
+Gymondo,appstore,us,2021-04,2,1.0,1.0,0
+Gymondo,appstore,us,2021-07,2,1.5,1.0,0
+Gymondo,appstore,us,2021-12,2,1.0,1.0,0
+Gymondo,appstore,us,2022-01,1,2.0,1.0,0
+Gymondo,appstore,us,2022-02,1,1.0,1.0,0
+Gymondo,appstore,us,2022-04,1,1.0,1.0,0
+Gymondo,appstore,us,2022-07,1,2.0,1.0,0
+Gymondo,appstore,us,2022-12,2,1.0,1.0,0
+Gymondo,appstore,us,2023-01,2,2.0,1.0,0
+Gymondo,appstore,us,2023-02,1,1.0,1.0,0
+Gymondo,appstore,us,2023-11,1,1.0,1.0,0
+Gymondo,appstore,us,2026-07,1,1.0,1.0,1
+Gymondo,appstore,gb,2019-10,1,1.0,1.0,0
+Gymondo,appstore,gb,2019-12,1,1.0,1.0,0
+Gymondo,appstore,gb,2020-01,1,1.0,1.0,0
+Gymondo,appstore,gb,2020-02,1,5.0,0.0,0
+Gymondo,appstore,gb,2020-03,3,4.667,0.0,0
+Gymondo,appstore,gb,2020-04,20,4.15,0.2,0
+Gymondo,appstore,gb,2020-05,11,3.818,0.1818,0
+Gymondo,appstore,gb,2020-06,9,5.0,0.0,0
+Gymondo,appstore,gb,2020-07,5,4.2,0.2,0
+Gymondo,appstore,gb,2020-08,3,2.333,0.6667,0
+Gymondo,appstore,gb,2020-10,1,5.0,0.0,0
+Gymondo,appstore,gb,2020-12,1,1.0,1.0,0
+Gymondo,appstore,gb,2021-01,4,4.0,0.25,0
+Gymondo,appstore,gb,2021-02,1,5.0,0.0,0
+Gymondo,appstore,gb,2021-03,2,1.0,1.0,0
+Gymondo,appstore,gb,2021-04,1,1.0,1.0,0
+Gymondo,appstore,gb,2021-06,2,3.5,0.5,0
+Gymondo,appstore,gb,2021-07,2,5.0,0.0,0
+Gymondo,appstore,gb,2021-08,1,1.0,1.0,0
+Gymondo,appstore,gb,2022-02,5,2.6,0.6,0
+Gymondo,appstore,gb,2022-04,1,1.0,1.0,0
+Gymondo,appstore,gb,2022-06,1,3.0,0.0,0
+Gymondo,appstore,gb,2023-01,1,1.0,1.0,0
+Gymondo,appstore,gb,2023-04,1,1.0,1.0,0
+Gymondo,appstore,gb,2023-05,1,1.0,1.0,0
+Gymondo,appstore,gb,2024-01,1,1.0,1.0,0
+Gymondo,appstore,gb,2024-04,1,5.0,0.0,0
+Gymondo,appstore,gb,2024-12,1,1.0,1.0,0
+Gymondo,appstore,gb,2026-03,1,1.0,1.0,1
+Gymondo,googleplay,us,2016-05,2,4.5,0.0,0
+Gymondo,googleplay,us,2017-03,3,3.667,0.0,0
+Gymondo,googleplay,us,2017-06,2,5.0,0.0,0
+Gymondo,googleplay,us,2017-07,1,5.0,0.0,0
+Gymondo,googleplay,us,2017-09,1,3.0,0.0,0
+Gymondo,googleplay,us,2017-10,1,4.0,0.0,0
+Gymondo,googleplay,us,2018-03,2,2.5,0.5,0
+Gymondo,googleplay,us,2018-05,1,5.0,0.0,0
+Gymondo,googleplay,us,2018-08,2,5.0,0.0,0
+Gymondo,googleplay,us,2018-11,3,3.667,0.3333,0
+Gymondo,googleplay,us,2018-12,1,5.0,0.0,0
+Gymondo,googleplay,us,2019-01,3,5.0,0.0,0
+Gymondo,googleplay,us,2019-02,1,5.0,0.0,0
+Gymondo,googleplay,us,2019-04,3,5.0,0.0,0
+Gymondo,googleplay,us,2019-06,1,5.0,0.0,0
+Gymondo,googleplay,us,2019-07,1,2.0,1.0,0
+Gymondo,googleplay,us,2019-08,2,5.0,0.0,0
+Gymondo,googleplay,us,2019-10,1,5.0,0.0,0
+Gymondo,googleplay,us,2019-11,4,4.5,0.0,0
+Gymondo,googleplay,us,2020-01,6,3.5,0.3333,0
+Gymondo,googleplay,us,2020-02,12,3.833,0.3333,0
+Gymondo,googleplay,us,2020-03,26,3.731,0.2308,0
+Gymondo,googleplay,us,2020-04,42,4.524,0.119,0
+Gymondo,googleplay,us,2020-05,42,4.333,0.119,0
+Gymondo,googleplay,us,2020-06,25,4.0,0.16,0
+Gymondo,googleplay,us,2020-07,27,3.963,0.1852,0
+Gymondo,googleplay,us,2020-08,9,4.444,0.1111,0
+Gymondo,googleplay,us,2020-09,8,2.875,0.375,0
+Gymondo,googleplay,us,2020-10,5,3.4,0.4,0
+Gymondo,googleplay,us,2020-11,5,2.8,0.6,0
+Gymondo,googleplay,us,2020-12,7,4.429,0.1429,0
+Gymondo,googleplay,us,2021-01,18,3.0,0.5,0
+Gymondo,googleplay,us,2021-02,16,3.625,0.3125,0
+Gymondo,googleplay,us,2021-03,8,4.125,0.25,0
+Gymondo,googleplay,us,2021-04,1,5.0,0.0,0
+Gymondo,googleplay,us,2021-05,4,4.25,0.25,0
+Gymondo,googleplay,us,2021-06,2,5.0,0.0,0
+Gymondo,googleplay,us,2021-07,5,4.2,0.2,0
+Gymondo,googleplay,us,2021-08,2,4.5,0.0,0
+Gymondo,googleplay,us,2021-09,4,4.0,0.0,0
+Gymondo,googleplay,us,2021-10,1,3.0,0.0,0
+Gymondo,googleplay,us,2021-11,2,4.5,0.0,0
+Gymondo,googleplay,us,2022-01,5,3.2,0.4,0
+Gymondo,googleplay,us,2022-02,5,2.8,0.4,0
+Gymondo,googleplay,us,2022-03,2,2.0,0.5,0
+Gymondo,googleplay,us,2022-04,8,3.5,0.25,0
+Gymondo,googleplay,us,2022-05,2,3.5,0.5,0
+Gymondo,googleplay,us,2022-08,1,5.0,0.0,0
+Gymondo,googleplay,us,2022-09,1,5.0,0.0,0
+Gymondo,googleplay,us,2022-10,1,3.0,0.0,0
+Gymondo,googleplay,us,2022-11,2,4.0,0.0,0
+Gymondo,googleplay,us,2022-12,1,1.0,1.0,0
+Gymondo,googleplay,us,2023-01,5,2.6,0.6,0
+Gymondo,googleplay,us,2023-06,3,3.0,0.6667,0
+Gymondo,googleplay,us,2023-07,1,1.0,1.0,0
+Gymondo,googleplay,us,2023-08,1,2.0,1.0,0
+Gymondo,googleplay,us,2023-09,2,3.0,0.5,0
+Gymondo,googleplay,us,2023-10,1,1.0,1.0,0
+Gymondo,googleplay,us,2023-11,2,1.0,1.0,0
+Gymondo,googleplay,us,2023-12,3,3.0,0.3333,0
+Gymondo,googleplay,us,2024-01,4,2.0,0.75,0
+Gymondo,googleplay,us,2024-02,2,1.5,1.0,0
+Gymondo,googleplay,us,2024-04,1,1.0,1.0,0
+Gymondo,googleplay,us,2024-05,1,1.0,1.0,0
+Gymondo,googleplay,us,2024-06,2,3.5,0.5,0
+Gymondo,googleplay,us,2024-07,1,2.0,1.0,0
+Gymondo,googleplay,us,2024-08,1,1.0,1.0,0
+Gymondo,googleplay,us,2024-10,2,1.0,1.0,0
+Gymondo,googleplay,us,2024-11,2,5.0,0.0,0
+Gymondo,googleplay,us,2025-01,3,2.333,0.6667,0
+Gymondo,googleplay,us,2025-02,2,4.5,0.0,0
+Gymondo,googleplay,us,2025-03,3,1.333,1.0,0
+Gymondo,googleplay,us,2025-04,1,5.0,0.0,0
+Gymondo,googleplay,us,2025-06,4,1.75,0.75,0
+Gymondo,googleplay,us,2025-07,1,4.0,0.0,0
+Gymondo,googleplay,us,2025-09,2,1.5,1.0,0
+Gymondo,googleplay,us,2025-10,2,5.0,0.0,0
+Gymondo,googleplay,us,2025-11,1,3.0,0.0,0
+Gymondo,googleplay,us,2026-01,1,1.0,1.0,0
+Gymondo,googleplay,us,2026-02,1,1.0,1.0,0
+Gymondo,googleplay,us,2026-03,2,1.0,1.0,0
+Gymondo,googleplay,us,2026-04,1,1.0,1.0,0
+Gymondo,googleplay,us,2026-05,1,1.0,1.0,0
+Gymondo,googleplay,us,2026-06,1,1.0,1.0,0
+Gymondo,googleplay,us,2026-07,1,1.0,1.0,0
+Gymondo,googleplay,us,2026-09,1,5.0,0.0,0
+Gymondo,googleplay,us,2026-10,1,4.0,0.0,0
+Gymondo,googleplay,us,2026-12,1,5.0,0.0,1
+The Body Coach,appstore,us,2021-09,3,5.0,0.0,0
+The Body Coach,appstore,us,2021-10,1,5.0,0.0,0
+The Body Coach,appstore,us,2021-12,1,5.0,0.0,0
+The Body Coach,appstore,us,2022-01,1,5.0,0.0,0
+The Body Coach,appstore,us,2022-08,1,5.0,0.0,0
+The Body Coach,appstore,us,2023-02,1,5.0,0.0,0
+The Body Coach,appstore,us,2023-05,1,5.0,0.0,0
+The Body Coach,appstore,us,2024-03,1,5.0,0.0,0
+The Body Coach,appstore,us,2024-07,1,5.0,0.0,0
+The Body Coach,appstore,us,2026-05,1,5.0,0.0,0
+The Body Coach,appstore,us,2026-07,1,5.0,0.0,0
+The Body Coach,appstore,us,2026-10,1,5.0,0.0,1
+The Body Coach,appstore,gb,2021-07,12,2.833,0.5,1
+The Body Coach,appstore,gb,2021-08,16,4.375,0.0625,0
+The Body Coach,appstore,gb,2021-09,6,4.333,0.1667,0
+The Body Coach,appstore,gb,2021-10,6,3.833,0.1667,0
+The Body Coach,appstore,gb,2021-11,6,4.0,0.1667,0
+The Body Coach,appstore,gb,2021-12,7,3.857,0.2857,0
+The Body Coach,appstore,gb,2022-01,16,4.188,0.125,0
+The Body Coach,appstore,gb,2022-02,8,4.25,0.25,0
+The Body Coach,appstore,gb,2022-03,12,3.833,0.1667,0
+The Body Coach,appstore,gb,2022-04,16,4.875,0.0,0
+The Body Coach,appstore,gb,2022-05,17,4.412,0.1176,0
+The Body Coach,appstore,gb,2022-06,5,4.0,0.2,0
+The Body Coach,appstore,gb,2022-07,6,4.833,0.0,0
+The Body Coach,appstore,gb,2022-08,5,4.4,0.0,0
+The Body Coach,appstore,gb,2022-09,7,4.143,0.1429,0
+The Body Coach,appstore,gb,2022-10,4,5.0,0.0,0
+The Body Coach,appstore,gb,2022-11,6,3.333,0.3333,0
+The Body Coach,appstore,gb,2022-12,6,3.333,0.3333,0
+The Body Coach,appstore,gb,2023-01,9,4.111,0.1111,0
+The Body Coach,appstore,gb,2023-02,9,3.667,0.3333,0
+The Body Coach,appstore,gb,2023-03,18,3.611,0.2778,0
+The Body Coach,appstore,gb,2023-04,11,4.455,0.0909,0
+The Body Coach,appstore,gb,2023-05,9,4.556,0.1111,0
+The Body Coach,appstore,gb,2023-06,7,4.571,0.0,0
+The Body Coach,appstore,gb,2023-07,6,4.667,0.0,0
+The Body Coach,appstore,gb,2023-08,6,4.333,0.1667,0
+The Body Coach,appstore,gb,2023-09,9,4.0,0.2222,0
+The Body Coach,appstore,gb,2023-10,1,5.0,0.0,0
+The Body Coach,appstore,gb,2023-11,1,2.0,1.0,0
+The Body Coach,appstore,gb,2023-12,5,3.4,0.4,0
+The Body Coach,appstore,gb,2024-01,6,4.333,0.1667,0
+The Body Coach,appstore,gb,2024-02,5,4.8,0.0,0
+The Body Coach,appstore,gb,2024-03,6,4.667,0.0,0
+The Body Coach,appstore,gb,2024-04,7,4.143,0.1429,0
+The Body Coach,appstore,gb,2024-05,6,4.333,0.1667,0
+The Body Coach,appstore,gb,2024-06,4,4.5,0.0,0
+The Body Coach,appstore,gb,2024-07,6,4.667,0.0,0
+The Body Coach,appstore,gb,2024-08,3,4.333,0.0,0
+The Body Coach,appstore,gb,2024-09,3,4.667,0.0,0
+The Body Coach,appstore,gb,2024-10,4,4.5,0.0,0
+The Body Coach,appstore,gb,2024-11,4,3.5,0.25,0
+The Body Coach,appstore,gb,2024-12,4,4.0,0.25,0
+The Body Coach,appstore,gb,2025-01,6,4.833,0.0,0
+The Body Coach,appstore,gb,2025-02,8,5.0,0.0,0
+The Body Coach,appstore,gb,2025-03,1,5.0,0.0,0
+The Body Coach,appstore,gb,2025-04,6,4.833,0.0,0
+The Body Coach,appstore,gb,2025-05,2,3.0,0.5,0
+The Body Coach,appstore,gb,2025-06,4,3.5,0.25,0
+The Body Coach,appstore,gb,2025-07,1,5.0,0.0,0
+The Body Coach,appstore,gb,2025-08,4,4.5,0.0,0
+The Body Coach,appstore,gb,2025-09,7,4.143,0.1429,0
+The Body Coach,appstore,gb,2025-10,1,1.0,1.0,0
+The Body Coach,appstore,gb,2025-12,6,2.167,0.6667,0
+The Body Coach,appstore,gb,2026-03,2,4.0,0.0,0
+The Body Coach,appstore,gb,2026-05,46,4.522,0.1087,0
+The Body Coach,appstore,gb,2026-06,19,4.737,0.0,0
+The Body Coach,appstore,gb,2026-07,15,4.733,0.0667,0
+The Body Coach,appstore,gb,2026-08,14,4.857,0.0,0
+The Body Coach,appstore,gb,2026-09,14,4.429,0.1429,0
+The Body Coach,appstore,gb,2026-10,21,4.619,0.0476,0
+The Body Coach,appstore,gb,2026-11,11,5.0,0.0,0
+The Body Coach,appstore,gb,2026-12,2,5.0,0.0,1
+The Body Coach,googleplay,us,2021-12,93,4.14,0.1613,0
+The Body Coach,googleplay,us,2022-01,122,3.975,0.1803,0
+The Body Coach,googleplay,us,2022-02,41,4.366,0.0732,0
+The Body Coach,googleplay,us,2022-03,16,3.938,0.25,0
+The Body Coach,googleplay,us,2022-04,15,4.133,0.1333,0
+The Body Coach,googleplay,us,2022-05,18,3.5,0.2778,0
+The Body Coach,googleplay,us,2022-06,11,4.091,0.1818,0
+The Body Coach,googleplay,us,2022-07,17,4.471,0.0588,0
+The Body Coach,googleplay,us,2022-08,8,4.375,0.125,0
+The Body Coach,googleplay,us,2022-09,12,3.583,0.3333,0
+The Body Coach,googleplay,us,2022-10,26,4.115,0.1154,0
+The Body Coach,googleplay,us,2022-11,9,4.222,0.1111,0
+The Body Coach,googleplay,us,2022-12,13,3.615,0.3846,0
+The Body Coach,googleplay,us,2023-01,20,4.45,0.1,0
+The Body Coach,googleplay,us,2023-02,20,3.75,0.25,0
+The Body Coach,googleplay,us,2023-03,14,3.214,0.4286,0
+The Body Coach,googleplay,us,2023-04,21,3.333,0.3333,0
+The Body Coach,googleplay,us,2023-05,13,4.769,0.0,0
+The Body Coach,googleplay,us,2023-06,8,4.125,0.125,0
+The Body Coach,googleplay,us,2023-07,8,4.125,0.25,0
+The Body Coach,googleplay,us,2023-08,5,3.2,0.4,0
+The Body Coach,googleplay,us,2023-09,12,3.917,0.25,0
+The Body Coach,googleplay,us,2023-10,11,4.636,0.0909,0
+The Body Coach,googleplay,us,2023-11,24,3.25,0.375,0
+The Body Coach,googleplay,us,2023-12,15,3.8,0.3333,0
+The Body Coach,googleplay,us,2024-01,19,4.0,0.2105,0
+The Body Coach,googleplay,us,2024-02,15,4.4,0.1333,0
+The Body Coach,googleplay,us,2024-03,14,3.429,0.3571,0
+The Body Coach,googleplay,us,2024-04,11,4.182,0.1818,0
+The Body Coach,googleplay,us,2024-05,7,5.0,0.0,0
+The Body Coach,googleplay,us,2024-06,9,4.556,0.1111,0
+The Body Coach,googleplay,us,2024-07,8,4.75,0.0,0
+The Body Coach,googleplay,us,2024-08,4,3.0,0.5,0
+The Body Coach,googleplay,us,2024-09,9,4.889,0.0,0
+The Body Coach,googleplay,us,2024-10,9,4.0,0.2222,0
+The Body Coach,googleplay,us,2024-11,7,4.0,0.1429,0
+The Body Coach,googleplay,us,2024-12,8,4.125,0.125,0
+The Body Coach,googleplay,us,2025-01,15,4.2,0.1333,0
+The Body Coach,googleplay,us,2025-02,9,4.111,0.2222,0
+The Body Coach,googleplay,us,2025-03,9,4.0,0.2222,0
+The Body Coach,googleplay,us,2025-04,4,4.5,0.0,0
+The Body Coach,googleplay,us,2025-05,5,4.2,0.2,0
+The Body Coach,googleplay,us,2025-06,8,4.25,0.125,0
+The Body Coach,googleplay,us,2025-07,3,5.0,0.0,0
+The Body Coach,googleplay,us,2025-08,6,4.333,0.1667,0
+The Body Coach,googleplay,us,2025-09,7,5.0,0.0,0
+The Body Coach,googleplay,us,2025-10,7,3.143,0.4286,0
+The Body Coach,googleplay,us,2025-11,1,1.0,1.0,0
+The Body Coach,googleplay,us,2025-12,8,3.5,0.375,0
+The Body Coach,googleplay,us,2026-01,10,3.0,0.5,0
+The Body Coach,googleplay,us,2026-02,11,4.455,0.0909,0
+The Body Coach,googleplay,us,2026-03,4,3.75,0.25,0
+The Body Coach,googleplay,us,2026-04,3,5.0,0.0,0
+The Body Coach,googleplay,us,2026-05,27,4.815,0.0,0
+The Body Coach,googleplay,us,2026-06,9,4.778,0.0,0
+The Body Coach,googleplay,us,2026-07,5,5.0,0.0,0
+The Body Coach,googleplay,us,2026-08,5,4.8,0.0,0
+The Body Coach,googleplay,us,2026-09,6,4.5,0.0,0
+The Body Coach,googleplay,us,2026-10,4,4.0,0.25,0
+The Body Coach,googleplay,us,2026-11,2,5.0,0.0,1

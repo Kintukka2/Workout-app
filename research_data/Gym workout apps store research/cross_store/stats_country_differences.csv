@@ -1,0 +1,69 @@
+measure,store,set,country,value,numerator,denominator,detail
+iOS rating count as % of US,app_store,gym_core_3_segments universe,gb,14.9,485328,3257455,
+iOS rating count as % of US,app_store,gym_core_3_segments universe,au,9.2,299772,3257455,
+iOS rating count as % of US,app_store,gym_core_3_segments universe,ca,13.9,453187,3257455,
+iOS rating count as % of US,app_store,gym_core_3_segments universe,de,10.2,332365,3257455,
+iOS rating count as % of US,app_store,strength_tracker universe,gb,21.1,132562,628207,
+iOS rating count as % of US,app_store,strength_tracker universe,au,11.1,69460,628207,
+iOS rating count as % of US,app_store,strength_tracker universe,ca,14.4,90203,628207,
+iOS rating count as % of US,app_store,strength_tracker universe,de,12.3,77354,628207,
+iOS rating count as % of US,app_store,ai_planner universe,gb,9.8,60277,614856,
+iOS rating count as % of US,app_store,ai_planner universe,au,5.3,32737,614856,
+iOS rating count as % of US,app_store,ai_planner universe,ca,9.7,59665,614856,
+iOS rating count as % of US,app_store,ai_planner universe,de,12.0,73812,614856,
+iOS rating count as % of US,app_store,programs_coaching universe,gb,14.5,292489,2014392,
+iOS rating count as % of US,app_store,programs_coaching universe,au,9.8,197575,2014392,
+iOS rating count as % of US,app_store,programs_coaching universe,ca,15.1,303319,2014392,
+iOS rating count as % of US,app_store,programs_coaching universe,de,9.0,181199,2014392,
+iOS rating count as % of US,app_store,massmarket_home_workout universe,gb,15.8,568693,3609106,
+iOS rating count as % of US,app_store,massmarket_home_workout universe,au,7.1,254976,3609106,
+iOS rating count as % of US,app_store,massmarket_home_workout universe,ca,11.2,405932,3609106,
+iOS rating count as % of US,app_store,massmarket_home_workout universe,de,8.4,302496,3609106,
+iOS rating count as % of US,app_store,registry gym/strength set,gb,15.3,532464,3472879,
+iOS rating count as % of US,app_store,registry gym/strength set,au,8.8,305760,3472879,
+iOS rating count as % of US,app_store,registry gym/strength set,ca,13.3,460166,3472879,
+iOS rating count as % of US,app_store,registry gym/strength set,de,9.4,326101,3472879,
+apps shared with US top_free top 100,app_store,Health & Fitness chart,gb,41.0,41,100,
+apps shared with US top_free top 100,app_store,Health & Fitness chart,au,46.0,46,100,
+apps shared with US top_free top 100,app_store,Health & Fitness chart,ca,55.0,55,100,
+apps shared with US top_free top 100,app_store,Health & Fitness chart,de,24.0,24,100,
+apps shared with US top_grossing top 50,app_store,Health & Fitness chart,gb,29.0,29,50,
+apps shared with US top_grossing top 50,app_store,Health & Fitness chart,au,34.0,34,50,
+apps shared with US top_grossing top 50,app_store,Health & Fitness chart,ca,41.0,41,50,
+apps shared with US top_grossing top 50,app_store,Health & Fitness chart,de,21.0,21,50,
+apps shared with US top_free top 100,google_play,Health & Fitness chart,gb,45.0,45,100,
+apps shared with US top_free top 100,google_play,Health & Fitness chart,au,48.0,48,100,
+apps shared with US top_free top 100,google_play,Health & Fitness chart,ca,61.0,61,100,
+apps shared with US top_free top 100,google_play,Health & Fitness chart,de,29.0,29,100,
+apps shared with US top_free top 100,google_play,Health & Fitness chart,in,22.0,22,100,
+apps shared with US top_free top 100,google_play,Health & Fitness chart,br,26.0,26,100,
+apps shared with US top_grossing top 50,google_play,Health & Fitness chart,gb,33.0,33,50,
+apps shared with US top_grossing top 50,google_play,Health & Fitness chart,au,35.0,35,50,
+apps shared with US top_grossing top 50,google_play,Health & Fitness chart,ca,37.0,37,50,
+apps shared with US top_grossing top 50,google_play,Health & Fitness chart,de,22.0,22,50,
+apps shared with US top_grossing top 50,google_play,Health & Fitness chart,in,14.0,14,50,
+apps shared with US top_grossing top 50,google_play,Health & Fitness chart,br,15.0,15,50,
+registry gym/strength apps in top_free top 100,app_store,registry gym/strength set,us,8.0,8,100,Ladder 7; Hevy 25; Liftoff 33; Fitbod 34; Lyfta 44; Symmetry 72; Top Challenger Workout & Train 82; ALO Wellness Club 96
+registry gym/strength apps in top_free top 100,app_store,registry gym/strength set,gb,7.0,7,100,Hevy 6; Liftoff 29; Lyfta 35; Logr 53; Top Challenger Workout & Train 66; Fitbod 79; ALO Wellness Club 87
+registry gym/strength apps in top_free top 100,app_store,registry gym/strength set,au,9.0,9,100,Hevy 9; Lyfta 25; Liftoff 35; STNDRD 37; Ladder 44; ALO Wellness Club 69; Fitbod 73; Top Challenger Workout & Train 74
+registry gym/strength apps in top_free top 100,app_store,registry gym/strength set,ca,9.0,9,100,Hevy 3; Lyfta 7; Ladder 22; Liftoff 34; Logr 36; Fitbod 39; Top Challenger Workout & Train 47; STNDRD 58
+registry gym/strength apps in top_free top 100,app_store,registry gym/strength set,de,6.0,6,100,Hevy 15; fin fitnesstracker 20; Lyfta 29; Logr 45; Fitness Online 55; MCI 71
+registry gym/strength apps in top_grossing top 100,app_store,registry gym/strength set,us,22.0,22,100,Ladder 2; STNDRD 12; Fitbod 24; Sweat 28; Hevy 34; Liftoff 36; Gymverse 37; Alive (W. Simmons) 42
+registry gym/strength apps in top_grossing top 100,app_store,registry gym/strength set,gb,19.0,19,100,The Body Coach 6; Ladder 12; Hevy 17; Fitbod 22; Sweat 25; Strong 31; Courtney Black Fitness 33; ShredFast 38
+registry gym/strength apps in top_grossing top 100,app_store,registry gym/strength set,au,19.0,19,100,STNDRD 5; Ladder 6; Sweat 7; Centr 14; KIC Wellness 17; Hevy 18; Move With Us 23; Fitbod 24
+registry gym/strength apps in top_grossing top 100,app_store,registry gym/strength set,ca,20.0,20,100,Ladder 2; STNDRD 5; Sweat 14; Fitbod 15; Hevy 23; BODi 33; Lyfta 35; Studio Era 41
+registry gym/strength apps in top_grossing top 100,app_store,registry gym/strength set,de,17.0,17,100,MCI 6; Freeletics 19; Hevy 34; Sweat 35; MyFitCoach 41; fin fitnesstracker 42; Gymondo 48; Lyfta 55
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,us,7.0,7,100,Liftoff 28; Lyfta 31; Fitbod 43; Hevy 46; Gravl 76; Symmetry 91; Arise 99
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,gb,3.0,3,100,Hevy 22; Lyfta 31; Gymproluxe 85
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,au,6.0,6,100,Lyfta 8; Hevy 12; Gravl 36; Liftoff 74; FitAI (Social Tech) 78; Arise 85
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,ca,7.0,7,100,Lyfta 6; Hevy 23; Gravl 62; Arise 76; Liftoff 86; Fitbod 87; FitAI (Social Tech) 95
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,de,6.0,6,100,Lyfta 38; Hevy 39; Alpha Progression 63; Arise 83; Gymtone 89; fin fitnesstracker 96
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,in,3.0,3,100,BG.Studio Gym Tracker 16; Hevy 24; Muscle Monster 71
+registry gym/strength apps in top_free top 100,google_play,registry gym/strength set,br,6.0,6,100,Befit 22; BG.Studio Gym Tracker 28; Hevy 55; Gym WP 62; Gymnamic 86; Fitbod 88
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,us,21.0,21,100,Fitbod 11; Gravl 12; Hevy 20; BODi 22; Lyfta 40; Muscle Booster 43; Liftoff 45; Sweat 50
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,gb,19.0,19,100,The Body Coach 7; Hevy 14; Gravl 24; Sweat 28; Fitbod 33; Gymproluxe 36; Lyfta 38; Courtney Black Fitness 42
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,au,11.0,11,65,Sweat 8; Gravl 13; Hevy 14; Lyfta 15; Centr 21; Fitbod 23; KIC Wellness 29; Strong 48
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,ca,10.0,10,57,Fitbod 11; Hevy 13; Lyfta 17; Gravl 21; Sweat 29; Liftoff 34; FitAI (Social Tech) 36; CGX 38
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,de,16.0,16,100,MCI 10; Freeletics 13; Gymondo 19; Hevy 23; Alpha Progression 24; MyFitCoach 44; FitAI (Social Tech) 47; Arise 53
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,in,7.0,7,68,Muscle Monster 3; Hevy 12; Arise 17; BodBot 33; FitAI (Social Tech) 41; Lyfta 46; Flex Aura 68
+registry gym/strength apps in top_grossing top 100,google_play,registry gym/strength set,br,11.0,11,89,Befit 3; Hevy 9; Gym WP 12; Queima Diária 23; Fitness Online 24; Fitbod 28; FitAI (Social Tech) 37; Muscle Monster 45

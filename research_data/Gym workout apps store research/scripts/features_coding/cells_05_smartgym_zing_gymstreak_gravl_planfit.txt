@@ -1,0 +1,213 @@
+# app|feature|value|source keys|detail   (see cells_01 for conventions)
+
+# ---------------------------------------------------------------- SMARTGYM
+smartgym|ios|yes|iosm|id922744883
+smartgym|android|no|smartgym_site;d_gp|"for iPhone, iPad, Mac, and Apple Watch"; not in the Google Play dataset
+smartgym|web_app|no|smartgym_site|Apple platforms only
+smartgym|ipad|yes|ios;iosm|"Powerful iPad app"
+smartgym|mac|yes|iosm;smartgym_site|Native Mac platform on listing
+smartgym|apple_watch|yes|smartgym_site;ios|Standalone: "Completely independent. No iPhone. No internet."; routines created on the watch
+smartgym|wear_os|no|smartgym_site|Apple platforms only
+smartgym|live_activities|yes|d_ai|Persistent Live Activities (9to5Mac, 15 Sep 2025, via note 08)
+smartgym|siri_shortcuts|yes|ios;iosn|"Use Siri to start your workout"; Siri AI integration and Siri Shortcuts with parameters (v8.0, Sep 2026)
+smartgym|offline_use|yes|smartgym_site|Watch app works with no internet and syncs on reconnect
+smartgym|cloud_sync|yes|smartgym_site|"Change something on one, it syncs everywhere"
+smartgym|entry_model|Routine view with per-exercise sets; optional one-set-at-a-time screen with a +/- workout keyboard and a context-aware Smart Action Button|iosn|v7.11 (23 Jul 2026)
+smartgym|warmup_sets|partial|iosn|Routine segments Main / Warm-Up / Cool-Down and stretch suggestions (v7.9.5); warm-up set tagging not stated
+smartgym|other_set_types|partial|iosn|"change the set type directly from the keyboard" (types not listed)
+smartgym|auto_rest_timer|partial|ios|Custom timer per exercise; automatic start not stated
+smartgym|cardio_timed|yes|ios|HIIT with voice guidance; distance and timers
+smartgym|voice_camera_logging|yes|iosn|Siri AI: dictate a workout as text, ask about the next set and log it by voice (v8.0); natural-language workout creation on phone and watch
+smartgym|library_size|730+|smartgym_site|
+smartgym|custom_exercises|yes|ios|With own images; secondary muscles (v7.10)
+smartgym|video_animation|yes|ios|Images and animations
+smartgym|muscle_maps|yes|iosn|Muscle maps (expanded on large screens, v8.1)
+smartgym|instructions|yes|smartgym_site|
+smartgym|equipment_filters|yes|ios|Workouts adjusted to available equipment
+smartgym|routine_builder|yes|ios|Free tier: 2 routines
+smartgym|program_library|130+ pre-made workouts|ios|
+smartgym|periodised_programs|partial|smartgym_site|Smart Trainer rewrites the program at plateaus or block changes
+smartgym|auto_progression|yes|ios|Smart Trainer adjusts sets, reps and weight, with explanations
+smartgym|ai_plan_generation|yes|ios;iosn|Smart Trainer; natural-language creation (v8.0); pasted text converted on device (note 08)
+smartgym|coach_assigned_plans|yes|ios;iosm|Personal-trainer mode manages students' routines; in-app purchases "Manage 10 / 20 / 50 Students"
+smartgym|exercise_charts|yes|ios|
+smartgym|pr_tracking|yes|smartgym_site;iosn|
+smartgym|volume_per_muscle|partial|smartgym_site|Charts with muscle-group breakdowns
+smartgym|muscle_heat_map|yes|ios|"Track your muscles fatigue"; muscle recovery view
+smartgym|body_measurements|yes|ios|Free tier: 2 measures
+smartgym|calendar_streaks|yes|iosn|Calendar, goals and streaks
+smartgym|yearly_recap|yes|iosn|Year In Review in 18 chapters (v8.2, 10 Dec 2026); weekly and monthly Workout Summary
+smartgym|sharing_cards|yes|iosn;ios|Share button per Year-in-Review chapter; routine sharing; SharePlay
+smartgym|coach_mode|yes|ios;iosm|Personal Trainer mode with student management
+smartgym|apple_health|yes|ios|
+smartgym|import_other_apps|partial|iosn|Shows workouts from third-party apps via Apple Health (v7.8.2); no log import described
+smartgym|ai_chat_coach|partial|iosn;d_ai|"Exercise Questions" answers questions about the 730 exercises (on-device model); no open coaching chat confirmed
+smartgym|ai_log_analysis|yes|ios;iosn|Smart Trainer feedback and tips; Year-in-Review "Game Plan"
+smartgym|ai_form_feedback|partial|ios|Trainer mode only: "Use Augmented Reality to analyze your students' posture"
+smartgym|free_tier_limits|2 routines, 3 workouts, 2 measures|ios|
+smartgym|price|$6.99/mo or $39.99/yr; Premium+ $9.99/mo; trainer tiers $14.99-44.99/mo (7-day trial)|d_pricing;iosm;smartgym_site|
+smartgym|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- ZING AI
+zing|ios|yes|iosm|id1552207792
+zing|android|yes|gpm|coach.zing.fitness
+zing|ipad|no|iosm|No iPad platform on listing
+zing|mac|no|iosm|Listing not flagged Mac-compatible
+zing|apple_watch|yes|ios;iosm|"Seamlessly integrate with Apple Watch"; scope not described
+zing|entry_model|Guided workout player with HD video; manual set logging not documented|site;ios|
+zing|cardio_timed|yes|ios|Strength, HIIT, stretching, recovery
+zing|voice_camera_logging|partial|ios|Zing Vision uses the phone camera "to track movements in real-time"; rep or load capture not stated
+zing|library_size|almost 500|ios|
+zing|video_animation|yes|site|HD video guidance
+zing|program_library|Les Mills library: 19 programs, 200+ workouts (added Mar 2026)|iosn|
+zing|auto_progression|yes|ios|"Dynamic AI Workout Progression"
+zing|ai_plan_generation|yes|ios|
+zing|adaptive_scheduling|yes|ios|Coach schedules workouts; daily energy, mood and sleep check-ins adjust the plan
+zing|muscle_heat_map|partial|ios|"tracks muscle fatigue levels"; display not described
+zing|strength_score_standards|yes|ios|Strength Score
+zing|body_measurements|yes|ios|AI Body Scan (body fat, lean mass); HealthKit measurements
+zing|follow|partial|ios|"invite friends to your Fitness Circle"
+zing|sharing_cards|partial|ios|"share achievements with friends"
+zing|challenges|yes|ios|Monthly challenges
+zing|apple_health|yes|ios|
+zing|health_connect|yes|site|"Apple Health and Google Health (Health Connect)"
+zing|ai_chat_coach|yes|iosn;d_ai|Chat with coach; four personalities (v1.113.1, Aug 2025)
+zing|ai_log_analysis|partial|ios|Daily check-ins and activity data adjust the plan
+zing|ai_form_feedback|yes|ios;d_ai|Zing Vision real-time form monitoring; no independent accuracy test (note 08)
+zing|free_tier_limits|not found|d_pricing|
+zing|price|Zing Premium $18.99 (monthly, inferred); $29.99/3 months; $59.99 (annual, inferred); Body Scan Report $19.99|iosm;d_pricing|Plan durations not stated on listing
+zing|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- GYMSTREAK
+gymstreak|ios|yes|iosm|id1371187280
+gymstreak|android|yes|gpm|com.gymstreak.GymStreakAI
+gymstreak|web_app|no|site|Own comparison: pick Hevy to "log from a web browser too"
+gymstreak|ipad|no|iosm|No iPad platform on listing
+gymstreak|mac|no|iosm|Listing not flagged Mac-compatible
+gymstreak|apple_watch|yes|site|"Log sets from your wrist with the Apple Watch app"
+gymstreak|wear_os|yes|gp|"Wear OS & Widget Integration"
+gymstreak|widgets|yes|gp|
+gymstreak|live_activities|yes|site|Rest timer in a Live Activity
+gymstreak|entry_model|Per-exercise screen: enter weight and reps, tick the set, rest timer runs; demo video above the inputs|site|
+gymstreak|supersets_circuits|yes|site|
+gymstreak|drop_sets|yes|site|
+gymstreak|warmup_sets|yes|site|
+gymstreak|auto_rest_timer|yes|site|"tick the set and your rest timer runs"
+gymstreak|cardio_timed|yes|iosn|Cardio summaries; distance running
+gymstreak|voice_camera_logging|partial|site|Workouts created or edited by chatting with the AI coach; food logged by photo or speech; sets logged manually
+gymstreak|custom_exercises|yes|iosn|
+gymstreak|video_animation|yes|site|Video demo per exercise
+gymstreak|muscle_maps|yes|site|Front-and-back muscle map per exercise
+gymstreak|instructions|yes|site|
+gymstreak|equipment_filters|yes|iosn;site|Equipment profile drives generation
+gymstreak|routine_builder|yes|site|"build your own workouts from the exercise library"
+gymstreak|auto_progression|yes|iosn|Auto weight increases, toggle per plan (v6.3.4)
+gymstreak|ai_plan_generation|yes|ios;site|Plan from a short chat about goal, days, time and equipment
+gymstreak|exercise_charts|yes|ios|
+gymstreak|volume_per_muscle|partial|iosn|"muscle balance chart"
+gymstreak|strength_score_standards|partial|iosn;site|Gym ranks from XP (Rookie to GOAT), not strength standards
+gymstreak|body_measurements|yes|site|Free
+gymstreak|progress_photos|yes|site|Free
+gymstreak|calendar_streaks|yes|iosn|Workout streaks
+gymstreak|feed|no|site|Own comparison: "No feed or friends"
+gymstreak|follow|no|site|Own comparison: "No feed or friends"
+gymstreak|sharing_cards|yes|site|Share cards for workouts and PRs
+gymstreak|challenges|yes|site;iosn|Daily and weekly quests; 28-day challenge
+gymstreak|apple_health|yes|site|
+gymstreak|health_connect|yes|site|
+gymstreak|ai_chat_coach|yes|site|"Spot, the AI coach you can talk to" (Premium)
+gymstreak|ai_log_analysis|partial|site|Daily briefing from the AI coach
+gymstreak|free_tier_limits|Free: see the generated plan, browse library, track weight, measurements, photos. Logging workouts, AI coach and food search need Premium|site|"it is not a free workout logger"
+gymstreak|price|Several price points ($9.99-29.99 and above); durations not identifiable|iosm;d_pricing|
+gymstreak|lifetime_option|partial|d_pricing|A "Forever Plan" product appears on the store list (terms not verified)
+
+# ---------------------------------------------------------------- GRAVL
+gravl|ios|yes|iosm|id6450921637
+gravl|android|yes|gpm|com.liteup.getgains
+gravl|ipad|no|iosm|No iPad platform on listing
+gravl|mac|no|iosm|Listing not flagged Mac-compatible
+gravl|apple_watch|yes|ios|"A standalone Apple Watch app": log sets, rest timers, finish a session; Premium
+gravl|wear_os|yes|site|"Run the whole workout from your Apple Watch, Wear OS watch, or Garmin"
+gravl|widgets|yes|iosn|Activity widget
+gravl|live_activities|yes|iosn|Workout timer in Dynamic Island
+gravl|offline_use|partial|ios|Exercise videos downloadable for offline use; offline logging not stated
+gravl|cloud_sync|yes|iosn|Split and workouts sync across devices
+gravl|entry_model|Prescribed sets prefilled with reps and weight; one tap marks a set done and starts the rest timer; optional Easy / Hard rating|site;ios|
+gravl|previous_values_prefill|yes|site|"Every set comes prefilled with reps and weight"
+gravl|rpe_rir|partial|ios|Easy / Hard set rating instead of RPE or RIR
+gravl|warmup_sets|yes|iosn;site|Warm-up sets generated and logged
+gravl|other_set_types|partial|iosn|Pyramid sets
+gravl|auto_rest_timer|yes|site|"Tap when it's done and the rest timer starts"
+gravl|plate_calculator|yes|iosn|Plate calculator and plate inventory per gym
+gravl|one_rm_estimate|yes|ios|Estimated 1RM drives prescriptions; per gym
+gravl|unilateral_assisted_bodyweight|partial|iosn|Weighted bodyweight exercises; per-side logging not found
+gravl|cardio_timed|yes|iosn|Cardio and time-based exercises; loaded carries
+gravl|voice_camera_logging|partial|site;iosn|AI turns a photo, PDF or social-media post into a workout; sets still logged by tap
+gravl|library_size|300+ trainer-led videos|ios|
+gravl|custom_exercises|yes|iosn|Also from social-media links (v1.49)
+gravl|video_animation|yes|ios|
+gravl|instructions|yes|site|"how-to videos for every exercise"
+gravl|equipment_filters|yes|site;iosn|Gym profiles; find your gym to preload equipment; custom equipment
+gravl|routine_builder|yes|iosn|Favourite workouts; shared splits
+gravl|program_library|creator training plans (count not stated)|iosn|Added v1.53 (Sep 2026)
+gravl|periodised_programs|partial|iosn|Creator plans "with progressive phases"
+gravl|auto_progression|yes|ios|Rep ladder then weight step; explains each target (v1.51)
+gravl|ai_plan_generation|yes|ios|
+gravl|deload_handling|yes|iosn|Deload info in Weight Insights (v1.50)
+gravl|adaptive_scheduling|yes|iosn;site|Readiness score (v1.54), injuries (v1.52), week reorganisation, muscle recovery
+gravl|exercise_charts|yes|ios|Analytics are Premium
+gravl|pr_tracking|yes|iosn|Records per gym
+gravl|muscle_heat_map|yes|site|Muscle recovery tracking
+gravl|strength_score_standards|yes|ios|Strength Score against standards for body weight and sex
+gravl|body_measurements|yes|iosn|
+gravl|progress_photos|yes|iosn|Capture, gallery, before/after (v1.47, Jun 2026)
+gravl|calendar_streaks|yes|iosn|Streaks with freezes
+gravl|yearly_recap|partial|iosn|Monthly Review Stories (v1.52); yearly recap not found
+gravl|feed|yes|site;iosn|
+gravl|follow|yes|site|Friends
+gravl|comments|yes|iosn|Comments and claps
+gravl|sharing_cards|yes|site;iosn|Share editor with templates and stickers (v1.47)
+gravl|leaderboards|yes|site|Strength Score leaderboard among friends
+gravl|challenges|yes|iosn|Friend Groups with dated challenges (v1.54, Nov 2026)
+gravl|apple_health|yes|ios|
+gravl|health_connect|yes|gp;site|
+gravl|strava|yes|ios|
+gravl|garmin|yes|iosn;site|Garmin watch app with real-time sync (v1.48, 11 Jul 2026); Garmin Connect import
+gravl|public_api|partial|site|"Developers" section linked on site; not examined
+gravl|import_other_apps|partial|site;iosn|Routines from photos, PDFs, links; activities from Apple Health and Garmin; no log import from other trackers found
+gravl|ai_chat_coach|partial|iosn;site|In-app support assistant and human coaches by message; no training chat described
+gravl|ai_log_analysis|yes|iosn|AI summaries of completed workouts (v1.47); target-weight explanations
+gravl|free_tier_limits|"Free to start"; full plans, Apple Watch app and analytics need Premium (Hevy's table: no free tier)|ios;hevy_cmp_price|
+gravl|price|$14.99/mo; $34.99/3 months; $79.99/yr|iosm;d_pricing|
+gravl|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- PLANFIT
+planfit|ios|yes|iosm|id1511876936
+planfit|android|yes|gpm|com.mih.planfit; listing shows ads
+planfit|ipad|yes|iosm|iPad screenshots on listing
+planfit|mac|partial|iosm|iPhone/iPad app flagged as runnable on Apple-silicon Mac
+planfit|apple_watch|yes|ios|Premium: "Track your workout seamlessly from your wrist"
+planfit|live_activities|partial|iosn|"workout lock screen" referenced in notes
+planfit|entry_model|Plan prescribes sets, reps and weight; "Log your sets with a single tap"; Premium coach counts down reps and rest|ios|
+planfit|previous_values_prefill|yes|ios|Plan supplies "the right reps & weights"
+planfit|supersets_circuits|yes|iosn|
+planfit|auto_rest_timer|yes|ios|"Automated rest timers adjust to your workout intensity"
+planfit|library_size|1,100+ exercise videos|ios|
+planfit|video_animation|yes|ios|
+planfit|instructions|yes|ios|Machine and equipment guide
+planfit|equipment_filters|yes|ios;iosn|Plan built around registered gym equipment
+planfit|periodised_programs|partial|ios|"Long-Term Workout Plan" maps out weeks ahead
+planfit|auto_progression|yes|ios|"calculates the precise weight and repetitions"
+planfit|ai_plan_generation|yes|ios|
+planfit|adaptive_scheduling|yes|ios|Plan "adapts to your schedule and progress"; muscle recovery
+planfit|exercise_charts|yes|ios|Exercise Performance Tracking and Analysis (Premium)
+planfit|muscle_heat_map|yes|ios|Muscle Recovery Tracking (Premium)
+planfit|body_measurements|yes|iosn|Body records
+planfit|calendar_streaks|yes|site|Workout streaks
+planfit|feed|yes|ios;gp|"Fitness community to share workout plans"
+planfit|sharing_cards|yes|iosn|Image templates for sharing workout records
+planfit|apple_health|yes|ios|
+planfit|health_connect|yes|gp|
+planfit|free_tier_limits|Free "for a lifetime": planner, equipment guide, workout log, community (ads on Android); Premium: real-time coach, muscle recovery, performance analysis, Apple Watch|ios;gpm|
+planfit|price|$11.99-14.99/mo; $79.99-89.99/yr (several test price points)|iosm;d_pricing|
+planfit|lifetime_option|no|d_pricing|None listed

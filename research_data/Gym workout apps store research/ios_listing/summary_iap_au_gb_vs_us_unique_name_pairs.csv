@@ -1,0 +1,405 @@
+app_id,app_title,segment,iap_name,inferred_period,country,us_price,local_price,local_over_us
+1031660123,BODi Fitness: Home Workouts,programs_coaching,BODi (monthly),monthly,AU,35.0,12.99,0.371
+1031660123,BODi Fitness: Home Workouts,programs_coaching,BODi (12-month),annual,AU,179.0,119.0,0.665
+1031660123,BODi Fitness: Home Workouts,programs_coaching,BODi (monthly),monthly,GB,35.0,35.0,1.0
+1031660123,BODi Fitness: Home Workouts,programs_coaching,BODi (12-month),annual,GB,179.0,179.0,1.0
+1031660123,BODi Fitness: Home Workouts,programs_coaching,BODi (3-month),quarterly,GB,89.0,89.0,1.0
+1031660123,BODi Fitness: Home Workouts,programs_coaching,BODi (6-month),semiannual,GB,119.0,119.0,1.0
+1049234587,Sweat: Fitness App For Women,programs_coaching,Sweat Yearly Subscription,annual,AU,134.99,134.99,1.0
+1049234587,Sweat: Fitness App For Women,programs_coaching,Sweat Yearly Subscription,annual,GB,134.99,99.99,0.741
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,Annual Subscription,annual,AU,83.99,83.99,1.0
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,Fitplan Quarterly Subscription,quarterly,AU,38.99,38.99,1.0
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,Annual Subscription,annual,GB,83.99,83.99,1.0
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,Fitplan Quarterly Subscription,quarterly,GB,38.99,38.99,1.0
+1114387800,Fitness App: Gym Workout Plan,programs_coaching,Full unlimited access /monthly,monthly,AU,6.99,10.99,1.572
+1114387800,Fitness App: Gym Workout Plan,programs_coaching,Full unlimited access /annual,annual,AU,59.99,87.99,1.467
+1114387800,Fitness App: Gym Workout Plan,programs_coaching,Full unlimited access /monthly,monthly,GB,6.99,6.49,0.928
+1114387800,Fitness App: Gym Workout Plan,programs_coaching,Full unlimited access /annual,annual,GB,59.99,49.99,0.833
+1144968481,AFLETE,programs_coaching,GraceFit Guide,one_off,AU,35.99,59.99,1.667
+1144968481,AFLETE,programs_coaching,8 Week Bulk V2,one_off,AU,19.99,29.99,1.5
+1144968481,AFLETE,programs_coaching,RC Power Building Program,unknown,AU,11.99,19.99,1.667
+1144968481,AFLETE,programs_coaching,Get Fit With Hannaoeberg,unknown,AU,22.99,39.99,1.739
+1144968481,AFLETE,programs_coaching,FitOeberg Summer Guide,one_off,AU,26.99,39.99,1.482
+1144968481,AFLETE,programs_coaching,Dylan Intermediate Program,unknown,AU,14.99,22.99,1.534
+1144968481,AFLETE,programs_coaching,GraceFit Guide,one_off,GB,35.99,34.99,0.972
+1144968481,AFLETE,programs_coaching,8 Week Bulk V2,one_off,GB,19.99,19.99,1.0
+1144968481,AFLETE,programs_coaching,RC Power Building Program,unknown,GB,11.99,11.99,1.0
+1144968481,AFLETE,programs_coaching,Dylan Intermediate Program,unknown,GB,14.99,14.99,1.0
+1189345596,Volt: Strength Training Plans,ai_planner,Training Monthly Plan,monthly,AU,19.99,29.99,1.5
+1189345596,Volt: Strength Training Plans,ai_planner,Training 3 Month Plan,quarterly,AU,39.99,59.99,1.5
+1189345596,Volt: Strength Training Plans,ai_planner,Training Yearly Plan,annual,AU,129.99,199.99,1.539
+1189345596,Volt: Strength Training Plans,ai_planner,Training Monthly Plan,monthly,GB,19.99,19.99,1.0
+1189345596,Volt: Strength Training Plans,ai_planner,Training 3 Month Plan,quarterly,GB,39.99,39.99,1.0
+1189345596,Volt: Strength Training Plans,ai_planner,Training Yearly Plan,annual,GB,129.99,129.99,1.0
+1190148494,Jillian Michaels | Fitness App,programs_coaching,Monthly Access,monthly,AU,19.99,29.99,1.5
+1190148494,Jillian Michaels | Fitness App,programs_coaching,Monthly Access,monthly,GB,19.99,19.99,1.0
+1209781676,Setgraph: Gym Workout Tracker,strength_tracker,Pro Membership (Monthly),monthly,AU,9.99,9.99,1.0
+1209781676,Setgraph: Gym Workout Tracker,strength_tracker,Pro Membership,annual,AU,59.99,59.99,1.0
+1209781676,Setgraph: Gym Workout Tracker,strength_tracker,Lifetime Pro Membership,lifetime,AU,199.99,209.99,1.05
+1209781676,Setgraph: Gym Workout Tracker,strength_tracker,Pro Membership (Monthly),monthly,GB,9.99,5.99,0.6
+1209781676,Setgraph: Gym Workout Tracker,strength_tracker,Pro Membership,annual,GB,59.99,39.99,0.667
+1209781676,Setgraph: Gym Workout Tracker,strength_tracker,Lifetime Pro Membership,lifetime,GB,199.99,129.99,0.65
+1252077383,Tone It Up: Workout For Women,programs_coaching,Monthly Membership,monthly,AU,14.99,24.49,1.634
+1252077383,Tone It Up: Workout For Women,programs_coaching,Limited-Time Offer: Monthly,monthly,AU,11.49,18.99,1.653
+1252077383,Tone It Up: Workout For Women,programs_coaching,Yearly Membership,annual,AU,99.99,164.99,1.65
+1252077383,Tone It Up: Workout For Women,programs_coaching,Special! Yearly Membership,annual,AU,83.99,117.99,1.405
+1252077383,Tone It Up: Workout For Women,programs_coaching,September Monthly Membership,monthly,AU,14.99,24.49,1.634
+1252077383,Tone It Up: Workout For Women,programs_coaching,Monthly Membership,monthly,GB,14.99,14.49,0.967
+1252077383,Tone It Up: Workout For Women,programs_coaching,Yearly Studio Membership,annual,GB,83.99,75.99,0.905
+1252077383,Tone It Up: Workout For Women,programs_coaching,Limited-Time Offer: Monthly,monthly,GB,11.49,10.99,0.956
+1252077383,Tone It Up: Workout For Women,programs_coaching,Yearly Membership,annual,GB,99.99,97.99,0.98
+1252077383,Tone It Up: Workout For Women,programs_coaching,Special! Yearly Membership,annual,GB,83.99,75.99,0.905
+1252077383,Tone It Up: Workout For Women,programs_coaching,September Monthly Membership,monthly,GB,14.99,14.49,0.967
+1302056349,Muscle & Motion: Strength,programs_coaching,Individual Monthly,monthly,AU,14.99,22.99,1.534
+1302056349,Muscle & Motion: Strength,programs_coaching,Yearly Subscription Bonus,annual,AU,89.0,149.0,1.674
+1302056349,Muscle & Motion: Strength,programs_coaching,Professional Monthly,monthly,AU,24.99,39.99,1.6
+1302056349,Muscle & Motion: Strength,programs_coaching,Individual Yearly (Free Trial),annual,AU,89.0,149.0,1.674
+1302056349,Muscle & Motion: Strength,programs_coaching,Pro Yearly (Free Trial),annual,AU,149.0,229.0,1.537
+1302056349,Muscle & Motion: Strength,programs_coaching,Business Yearly,annual,AU,499.0,799.0,1.601
+1302056349,Muscle & Motion: Strength,programs_coaching,Individual Monthly,monthly,GB,14.99,14.99,1.0
+1302056349,Muscle & Motion: Strength,programs_coaching,Yearly Subscription Bonus,annual,GB,89.0,89.0,1.0
+1302056349,Muscle & Motion: Strength,programs_coaching,Professional Monthly,monthly,GB,24.99,24.99,1.0
+1302056349,Muscle & Motion: Strength,programs_coaching,Individual Yearly (Free Trial),annual,GB,89.0,89.0,1.0
+1302056349,Muscle & Motion: Strength,programs_coaching,Pro Yearly (Free Trial),annual,GB,149.0,149.0,1.0
+1302056349,Muscle & Motion: Strength,programs_coaching,Business Yearly,annual,GB,499.0,499.0,1.0
+1333303155,Tammy Fit,programs_coaching,Monthly Subscription,monthly,AU,16.49,24.99,1.515
+1333303155,Tammy Fit,programs_coaching,Yearly Subscription,annual,AU,74.99,114.99,1.533
+1333303155,Tammy Fit,programs_coaching,Quarterly Subscription,quarterly,AU,38.99,59.99,1.539
+1333303155,Tammy Fit,programs_coaching,6 Week Gym Booty Challenge,one_off,AU,84.99,129.99,1.529
+1333303155,Tammy Fit,programs_coaching,8 Week Challenge,one_off,AU,94.99,149.99,1.579
+1333303155,Tammy Fit,programs_coaching,8 Week Curve Builder Challenge,one_off,AU,94.99,149.99,1.579
+1333303155,Tammy Fit,programs_coaching,4 Week Beach Body Challenge,one_off,AU,74.99,119.99,1.6
+1333303155,Tammy Fit,programs_coaching,8 Week Tone & Shred Challenge,one_off,AU,99.99,149.99,1.5
+1333303155,Tammy Fit,programs_coaching,4 Week Body Blast,one_off,AU,44.99,69.99,1.556
+1333303155,Tammy Fit,programs_coaching,Monthly Subscription,monthly,GB,16.49,14.49,0.879
+1333303155,Tammy Fit,programs_coaching,Yearly Subscription,annual,GB,74.99,66.99,0.893
+1333303155,Tammy Fit,programs_coaching,Quarterly Subscription,quarterly,GB,38.99,34.99,0.897
+1333303155,Tammy Fit,programs_coaching,6 Week Gym Booty Challenge,one_off,GB,84.99,79.99,0.941
+1333303155,Tammy Fit,programs_coaching,8 Week Challenge,one_off,GB,94.99,99.99,1.053
+1333303155,Tammy Fit,programs_coaching,8 Week Curve Builder Challenge,one_off,GB,94.99,99.99,1.053
+1333303155,Tammy Fit,programs_coaching,4 Week Beach Body Challenge,one_off,GB,74.99,69.99,0.933
+1333303155,Tammy Fit,programs_coaching,4 Week Body Blast,one_off,GB,44.99,44.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Lifetime Premium Version,lifetime,AU,31.99,49.99,1.563
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,12 weeks fat destroyer,one_off,AU,1.99,2.99,1.503
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Ads free App,unknown,AU,4.99,7.99,1.601
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,3 days advance bodybuilder,one_off,AU,3.99,5.99,1.501
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,6 week fat loss & bodybuilding,one_off,AU,3.99,5.99,1.501
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Premium Version 3 months,quarterly,AU,18.99,29.99,1.579
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Belly fat destroyer in 4 weeks,one_off,AU,4.99,7.99,1.601
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Quick belly fat loss,unknown,AU,7.99,12.99,1.626
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Mass gainer 3 months,one_off,AU,9.99,14.99,1.501
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Lifetime Premium Version,lifetime,GB,31.99,29.99,0.937
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,12 weeks fat destroyer,one_off,GB,1.99,1.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Ads free App,unknown,GB,4.99,4.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,3 days advance bodybuilder,one_off,GB,3.99,3.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,6 week fat loss & bodybuilding,one_off,GB,3.99,3.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Premium Version 3 months,quarterly,GB,18.99,19.99,1.053
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Belly fat destroyer in 4 weeks,one_off,GB,4.99,4.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Quick belly fat loss,unknown,GB,7.99,7.99,1.0
+1356230320,Gym Workout: Trainer & Tracker,strength_tracker,Mass gainer 3 months,one_off,GB,9.99,9.99,1.0
+1371187280,GymStreak: AI Personal Trainer,ai_planner,Workout Planner & Calorie Logs,unknown,AU,100.99,154.99,1.535
+1371187280,GymStreak: AI Personal Trainer,ai_planner,GymStreak Premium Plan,unknown,AU,9.99,14.99,1.501
+1371187280,GymStreak: AI Personal Trainer,ai_planner,Workout Planner & Calorie Logs,unknown,GB,100.99,89.99,0.891
+1371187280,GymStreak: AI Personal Trainer,ai_planner,GymStreak Forever Plan,lifetime,GB,22.99,22.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month (Standard),monthly,AU,29.99,29.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month (standard),monthly,AU,19.99,19.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,12 Months (Standard),annual,AU,119.99,119.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,3 Months (Standard),quarterly,AU,59.99,59.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month,monthly,AU,29.99,29.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month (foundation),monthly,AU,15.99,15.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,3 Months (standard),quarterly,AU,47.99,47.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,Centr Monthly,monthly,AU,29.99,29.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,12 Months (standard),annual,AU,119.99,119.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,12 Month (Black Friday),annual,AU,89.99,89.99,1.0
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month (Standard),monthly,GB,29.99,22.99,0.767
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month (standard),monthly,GB,19.99,15.49,0.775
+1382530817,Centr: Strength & Fitness App,programs_coaching,12 Months (Standard),annual,GB,119.99,93.99,0.783
+1382530817,Centr: Strength & Fitness App,programs_coaching,3 Months (Standard),quarterly,GB,59.99,44.99,0.75
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month,monthly,GB,29.99,22.99,0.767
+1382530817,Centr: Strength & Fitness App,programs_coaching,1 Month (foundation),monthly,GB,15.99,12.49,0.781
+1382530817,Centr: Strength & Fitness App,programs_coaching,3 Months (standard),quarterly,GB,47.99,36.99,0.771
+1382530817,Centr: Strength & Fitness App,programs_coaching,Centr Monthly,monthly,GB,29.99,22.99,0.767
+1382530817,Centr: Strength & Fitness App,programs_coaching,12 Months (standard),annual,GB,119.99,93.99,0.783
+1382530817,Centr: Strength & Fitness App,programs_coaching,12 Month (Black Friday),annual,GB,89.99,69.99,0.778
+1429328712,Pvolve Streaming,programs_coaching,PVOLVE Streaming,unknown,AU,224.99,349.99,1.556
+1429328712,Pvolve Streaming,programs_coaching,P.volve,unknown,AU,19.99,32.99,1.65
+1429328712,Pvolve Streaming,programs_coaching,PVOLVE Streaming,unknown,GB,224.99,229.99,1.022
+1429328712,Pvolve Streaming,programs_coaching,P.volve,unknown,GB,19.99,19.49,0.975
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,Monthly Subscription,monthly,AU,12.99,19.99,1.539
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,Free Trial Monthly,monthly,AU,12.99,21.49,1.654
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,SHRED UNLIMITED (MONTHLY),monthly,AU,19.99,32.99,1.65
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,SHRED UNLIMITED (WEEKLY),weekly,AU,9.99,16.49,1.651
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,Monthly Subscription,monthly,GB,12.99,11.99,0.923
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,SHRED UNLIMITED (MONTHLY),monthly,GB,19.99,19.99,1.0
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,SHRED UNLIMITED (WEEKLY),weekly,GB,9.99,9.99,1.0
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,VSU,unknown,AU,19.99,30.99,1.55
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Female Fat Loss App Bundle,one_off,AU,54.99,89.99,1.636
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Fat Loss App Bundle,one_off,AU,54.99,89.99,1.636
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Get Ripped Bundle,one_off,AU,54.99,89.99,1.636
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Skinny Fat App Bundle,one_off,AU,54.99,89.99,1.636
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Hard Gainer Bundle,one_off,AU,84.99,129.99,1.529
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Move Bundle,one_off,AU,46.99,69.99,1.489
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Female Get Toned Bundle,one_off,AU,64.99,99.99,1.539
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Female Skinny Fat App Bundle,one_off,AU,54.99,89.99,1.636
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,VSU,unknown,GB,19.99,18.49,0.925
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Female Fat Loss App Bundle,one_off,GB,54.99,49.99,0.909
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Fat Loss App Bundle,one_off,GB,54.99,49.99,0.909
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Get Ripped Bundle,one_off,GB,54.99,49.99,0.909
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Skinny Fat App Bundle,one_off,GB,54.99,49.99,0.909
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Male Hard Gainer Bundle,one_off,GB,84.99,79.99,0.941
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Move Bundle,one_off,GB,46.99,49.99,1.064
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Female Get Toned Bundle,one_off,GB,64.99,59.99,0.923
+1442111093,V Shred: Nutrition & Fitness,programs_coaching,Female Skinny Fat App Bundle,one_off,GB,54.99,49.99,0.909
+1444767766,Macrofit Fitness,programs_coaching,Monthly Premium Workout,monthly,AU,9.99,14.99,1.501
+1445819600,1st Phorm,programs_coaching,Premium: Monthly Subscription,monthly,AU,29.99,49.99,1.667
+1445819600,1st Phorm,programs_coaching,Premium: Yearly Subscription,annual,AU,179.99,299.99,1.667
+1445819600,1st Phorm,programs_coaching,Premium: Monthly Subscription,monthly,GB,29.99,29.99,1.0
+1445819600,1st Phorm,programs_coaching,Standard: Monthly Subscription,monthly,GB,9.99,9.99,1.0
+1445819600,1st Phorm,programs_coaching,Premium: Yearly Subscription,annual,GB,179.99,179.99,1.0
+1445819600,1st Phorm,programs_coaching,Standard: Yearly Subscription,annual,GB,79.99,79.99,1.0
+1446224156,Fitness AI Gym Workout Planner,ai_planner,FitnessAI - Annual Member,annual,AU,89.99,149.99,1.667
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Weekly Membership,weekly,AU,3.99,6.49,1.627
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Annual Membership 3,annual,AU,89.99,149.99,1.667
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Annual Membership,annual,AU,59.99,90.99,1.517
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Monthly Membership,monthly,AU,9.99,14.99,1.501
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Annual Membership 3,annual,GB,89.99,87.99,0.978
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Annual Membership,annual,GB,59.99,54.99,0.917
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Monthly Membership 3,monthly,GB,14.99,14.49,0.967
+1446224156,Fitness AI Gym Workout Planner,ai_planner,Monthly Membership,monthly,GB,9.99,8.99,0.9
+1446735127,EvolveYou: Strength For Women,programs_coaching,Monthly Subscription,monthly,AU,22.99,34.99,1.522
+1446735127,EvolveYou: Strength For Women,programs_coaching,Monthly subscription,monthly,AU,24.99,39.99,1.6
+1446735127,EvolveYou: Strength For Women,programs_coaching,Monthly,monthly,AU,17.49,27.99,1.6
+1446735127,EvolveYou: Strength For Women,programs_coaching,Monthly Subscription,monthly,GB,22.99,19.99,0.87
+1446735127,EvolveYou: Strength For Women,programs_coaching,Monthly subscription,monthly,GB,24.99,24.99,1.0
+1446735127,EvolveYou: Strength For Women,programs_coaching,Monthly,monthly,GB,17.49,17.49,1.0
+1458862350,Hevy - Workout Tracker Gym Log,strength_tracker,Hevy Pro - Yearly,annual,AU,23.99,38.99,1.625
+1458862350,Hevy - Workout Tracker Gym Log,strength_tracker,Hevy Pro - Lifetime,lifetime,AU,74.99,119.99,1.6
+1458862350,Hevy - Workout Tracker Gym Log,strength_tracker,Hevy Pro - Yearly,annual,GB,23.99,23.49,0.979
+1458862350,Hevy - Workout Tracker Gym Log,strength_tracker,Hevy Pro - Lifetime,lifetime,GB,74.99,74.99,1.0
+1482405410,Caliber: Strength Training,programs_coaching,Caliber Supporter (Monthly),monthly,AU,3.0,5.0,1.667
+1483001711,LES MILLS+: home workout app,programs_coaching,LES MILLS+ Premium Monthly,monthly,AU,29.99,52.9,1.764
+1483001711,LES MILLS+: home workout app,programs_coaching,LES MILLS+ Base Monthly,monthly,AU,14.99,25.49,1.7
+1483001711,LES MILLS+: home workout app,programs_coaching,Premium Annual,annual,AU,179.99,319.0,1.772
+1483001711,LES MILLS+: home workout app,programs_coaching,Base Annual,annual,AU,89.99,159.0,1.767
+1483001711,LES MILLS+: home workout app,programs_coaching,LES MILLS+ Premium Monthly,monthly,GB,29.99,29.99,1.0
+1483001711,LES MILLS+: home workout app,programs_coaching,LES MILLS+ Base Monthly,monthly,GB,14.99,14.99,1.0
+1483001711,LES MILLS+: home workout app,programs_coaching,Premium Annual,annual,GB,179.99,179.99,1.0
+1483001711,LES MILLS+: home workout app,programs_coaching,Base Annual,annual,GB,89.99,89.99,1.0
+1484612659,MyFitCoach - Workout Planner,ai_planner,MyFitCoach Quarterly Plan,quarterly,AU,22.99,39.99,1.739
+1484612659,MyFitCoach - Workout Planner,ai_planner,MyFitCoach Monthly Plan,monthly,GB,9.99,8.99,0.9
+1484612659,MyFitCoach - Workout Planner,ai_planner,MyFitCoach Quarterly Plan,quarterly,GB,22.99,19.99,0.87
+1488020055,Alive by Whitney Simmons,programs_coaching,Alive Premium - Monthly,monthly,AU,19.99,29.99,1.5
+1488020055,Alive by Whitney Simmons,programs_coaching,Alive Premium - Yearly,annual,AU,119.99,194.99,1.625
+1488020055,Alive by Whitney Simmons,programs_coaching,Alive Premium - Monthly,monthly,GB,19.99,19.99,1.0
+1488020055,Alive by Whitney Simmons,programs_coaching,Alive Premium - Yearly,annual,GB,119.99,116.99,0.975
+1502936453,LADDER Strength Training Plans,programs_coaching,PRO,monthly,AU,29.99,24.99,0.833
+1502936453,LADDER Strength Training Plans,programs_coaching,PRO+,unknown,AU,34.99,34.99,1.0
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE,unknown,AU,44.99,44.99,1.0
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE+,unknown,AU,49.99,49.99,1.0
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE+ Annual,annual,AU,479.99,799.99,1.667
+1502936453,LADDER Strength Training Plans,programs_coaching,PRO+ (Annual),annual,AU,329.99,499.99,1.515
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE Annual,annual,AU,449.99,699.99,1.556
+1502936453,LADDER Strength Training Plans,programs_coaching,PRO,monthly,GB,29.99,14.99,0.5
+1502936453,LADDER Strength Training Plans,programs_coaching,PRO+,unknown,GB,34.99,19.99,0.571
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE,unknown,GB,44.99,40.99,0.911
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE+,unknown,GB,49.99,49.99,1.0
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE+ Annual,annual,GB,479.99,499.99,1.042
+1502936453,LADDER Strength Training Plans,programs_coaching,PRO+ (Annual),annual,GB,329.99,299.99,0.909
+1502936453,LADDER Strength Training Plans,programs_coaching,ELITE Annual,annual,GB,449.99,399.99,0.889
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Monthly Plan A,monthly,AU,11.99,14.99,1.25
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Annual Plan A,annual,AU,79.99,99.99,1.25
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Monthly Plan B,monthly,AU,12.99,21.99,1.693
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Annual Plan E,annual,AU,87.99,106.99,1.216
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Annual Plan B,annual,AU,79.99,131.99,1.65
+1511876936,Planfit - Gym Workout Planner,ai_planner,Premium Monthly Subscription,monthly,AU,14.99,19.99,1.334
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Monthly Plan C,monthly,AU,11.99,14.99,1.25
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Student Annual Plan,annual,AU,79.99,99.99,1.25
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Monthly Plan A,monthly,GB,11.99,9.99,0.833
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Annual Plan A,annual,GB,79.99,54.99,0.687
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Monthly Plan B,monthly,GB,12.99,10.49,0.808
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Annual Plan E,annual,GB,87.99,59.99,0.682
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Annual Plan B,annual,GB,79.99,62.99,0.787
+1511876936,Planfit - Gym Workout Planner,ai_planner,Premium Monthly Subscription,monthly,GB,14.99,12.99,0.867
+1511876936,Planfit - Gym Workout Planner,ai_planner,Planfit Premium Monthly Plan C,monthly,GB,11.99,9.99,0.833
+1520242025,Body by Blogilates,programs_coaching,Monthly Subscription,monthly,AU,3.99,6.49,1.627
+1520242025,Body by Blogilates,programs_coaching,All-Access Subscription(Month),monthly,AU,6.99,10.49,1.501
+1520242025,Body by Blogilates,programs_coaching,Yearly Subscription,annual,AU,39.99,65.99,1.65
+1520242025,Body by Blogilates,programs_coaching,Journey Yearly Subscription,annual,AU,69.99,102.99,1.471
+1520242025,Body by Blogilates,programs_coaching,Monthly Subscription,monthly,GB,3.99,3.99,1.0
+1520242025,Body by Blogilates,programs_coaching,All-Access Subscription(Month),monthly,GB,6.99,6.49,0.928
+1520242025,Body by Blogilates,programs_coaching,Yearly Subscription,annual,GB,39.99,38.99,0.975
+1520242025,Body by Blogilates,programs_coaching,Journey Yearly Subscription,annual,GB,69.99,62.99,0.9
+1523442465,Move With Us,programs_coaching,Monthly Membership,monthly,AU,18.99,24.99,1.316
+1523442465,Move With Us,programs_coaching,Get Started,unknown,AU,49.99,59.99,1.2
+1523442465,Move With Us,programs_coaching,Monthly Membership,monthly,GB,18.99,19.99,1.053
+1523442465,Move With Us,programs_coaching,Evolve Challenge,one_off,GB,79.99,79.99,1.0
+1524686854,Strength by Mari,programs_coaching,Monthly,monthly,AU,11.99,19.99,1.667
+1524686854,Strength by Mari,programs_coaching,Annually,annual,AU,99.99,149.99,1.5
+1524686854,Strength by Mari,programs_coaching,6 Months,semiannual,AU,59.99,99.99,1.667
+1524686854,Strength by Mari,programs_coaching,Monthly,monthly,GB,11.99,9.99,0.833
+1524686854,Strength by Mari,programs_coaching,Annually,annual,GB,99.99,81.99,0.82
+1524686854,Strength by Mari,programs_coaching,6 Months,semiannual,GB,59.99,52.99,0.883
+1537610947,WeGLOW: Home Workout for Women,programs_coaching,WEGLOW: Home Workout for Women,unknown,GB,119.99,94.99,0.792
+1552207792,Zing AI: Home & Gym Workouts,ai_planner,Body Scan Report,unknown,AU,19.99,29.99,1.5
+1552207792,Zing AI: Home & Gym Workouts,ai_planner,Zing Premium 3 Months,quarterly,AU,29.99,49.99,1.667
+1552207792,Zing AI: Home & Gym Workouts,ai_planner,Body Scan Report,unknown,GB,19.99,19.99,1.0
+1552207792,Zing AI: Home & Gym Workouts,ai_planner,Zing Premium 3 Months,quarterly,GB,29.99,29.99,1.0
+1563460661,LEAN with Lilly,programs_coaching,Monthly Subscription,monthly,AU,22.99,39.99,1.739
+1563460661,LEAN with Lilly,programs_coaching,Quarterly Subscription,quarterly,AU,52.99,52.99,1.0
+1563460661,LEAN with Lilly,programs_coaching,Annual Subscription,annual,AU,158.99,249.99,1.572
+1563460661,LEAN with Lilly,programs_coaching,50% off Annual Subscription,annual,AU,79.99,129.99,1.625
+1563460661,LEAN with Lilly,programs_coaching,30% off 3 Month Subscription,quarterly,AU,52.99,52.99,1.0
+1563460661,LEAN with Lilly,programs_coaching,Monthly Subscription,monthly,GB,22.99,16.99,0.739
+1563460661,LEAN with Lilly,programs_coaching,Quarterly Subscription,quarterly,GB,52.99,39.99,0.755
+1563460661,LEAN with Lilly,programs_coaching,Annual Subscription,annual,GB,158.99,119.99,0.755
+1563460661,LEAN with Lilly,programs_coaching,50% off Annual Subscription,annual,GB,79.99,59.99,0.75
+1563460661,LEAN with Lilly,programs_coaching,30% off 3 Month Subscription,quarterly,GB,52.99,39.99,0.755
+1573298047,STNDRD Workout & Fitness Plans,programs_coaching,STNDRD6: Amplify,unknown,AU,24.99,39.99,1.6
+1573298047,STNDRD Workout & Fitness Plans,programs_coaching,Challenge Access 8209,one_off,GB,35.0,35.0,1.0
+1577283718,MadFit: Home Fitness Workouts,programs_coaching,6 Monthly,semiannual,AU,79.99,119.99,1.5
+1577283718,MadFit: Home Fitness Workouts,programs_coaching,1 Month,monthly,AU,29.99,49.99,1.667
+1577283718,MadFit: Home Fitness Workouts,programs_coaching,Lifetime,lifetime,AU,199.99,299.99,1.5
+1577283718,MadFit: Home Fitness Workouts,programs_coaching,6 Monthly,semiannual,GB,79.99,64.99,0.812
+1577283718,MadFit: Home Fitness Workouts,programs_coaching,1 Month,monthly,GB,29.99,29.99,1.0
+1577283718,MadFit: Home Fitness Workouts,programs_coaching,Lifetime,lifetime,GB,199.99,199.99,1.0
+1621719397,Stronger - Gym Workout Planner,strength_tracker,Stronger PRO Monthly,monthly,AU,12.99,19.99,1.539
+1621719397,Stronger - Gym Workout Planner,strength_tracker,Stronger Pro,unknown,AU,59.99,89.99,1.5
+1621719397,Stronger - Gym Workout Planner,strength_tracker,STRONGER PRO ANNUAL,annual,AU,69.99,99.99,1.429
+1621719397,Stronger - Gym Workout Planner,strength_tracker,Stronger PRO annual,annual,AU,49.99,79.99,1.6
+1621719397,Stronger - Gym Workout Planner,strength_tracker,Stronger PRO Monthly,monthly,GB,12.99,9.99,0.769
+1621719397,Stronger - Gym Workout Planner,strength_tracker,Stronger Pro,unknown,GB,59.99,49.99,0.833
+1621719397,Stronger - Gym Workout Planner,strength_tracker,STRONGER PRO ANNUAL,annual,GB,69.99,59.99,0.857
+1621719397,Stronger - Gym Workout Planner,strength_tracker,Stronger PRO annual,annual,GB,49.99,49.99,1.0
+395686735,Workout Trainer AI,ai_planner,PRO+ Monthly Subscription,monthly,AU,6.99,10.99,1.572
+395686735,Workout Trainer AI,ai_planner,1 Year PRO Access (60% off!!!),annual,AU,19.99,29.99,1.5
+395686735,Workout Trainer AI,ai_planner,3 Months PRO Access (60% off!!!),quarterly,AU,9.99,14.99,1.501
+395686735,Workout Trainer AI,ai_planner,Lose It. Tone It!,unknown,AU,9.99,14.99,1.501
+395686735,Workout Trainer AI,ai_planner,Annual PRO+,annual,AU,59.99,83.99,1.4
+395686735,Workout Trainer AI,ai_planner,Monthly PRO+,monthly,AU,9.99,14.99,1.501
+395686735,Workout Trainer AI,ai_planner,6 Pack Toned Abs,one_off,AU,9.99,14.99,1.501
+395686735,Workout Trainer AI,ai_planner,1 Year Membership of PRO+,annual,AU,59.99,99.99,1.667
+395686735,Workout Trainer AI,ai_planner,Slim & Trim Bootcamp,unknown,AU,9.99,14.99,1.501
+395686735,Workout Trainer AI,ai_planner,Bikini Beach Babe,unknown,AU,9.99,14.99,1.501
+395686735,Workout Trainer AI,ai_planner,PRO+ Monthly Subscription,monthly,GB,6.99,4.99,0.714
+395686735,Workout Trainer AI,ai_planner,1 Year PRO Access (60% off!!!),annual,GB,19.99,19.99,1.0
+395686735,Workout Trainer AI,ai_planner,3 Months PRO Access (60% off!!!),quarterly,GB,9.99,9.99,1.0
+395686735,Workout Trainer AI,ai_planner,Lose It. Tone It!,unknown,GB,9.99,9.99,1.0
+395686735,Workout Trainer AI,ai_planner,Annual PRO+,annual,GB,59.99,52.99,0.883
+395686735,Workout Trainer AI,ai_planner,Monthly PRO+,monthly,GB,9.99,9.99,1.0
+395686735,Workout Trainer AI,ai_planner,6 Pack Toned Abs,one_off,GB,9.99,9.99,1.0
+395686735,Workout Trainer AI,ai_planner,1 Year Membership of PRO+,annual,GB,59.99,59.99,1.0
+395686735,Workout Trainer AI,ai_planner,Slim & Trim Bootcamp,unknown,GB,9.99,9.99,1.0
+395686735,Workout Trainer AI,ai_planner,Bikini Beach Babe,unknown,GB,9.99,9.99,1.0
+449810000,JEFIT Workout Plan Gym Tracker,strength_tracker,Elite Monthly Subscription,monthly,AU,12.99,19.49,1.5
+449810000,JEFIT Workout Plan Gym Tracker,strength_tracker,Elite Yearly (50% off),annual,AU,69.99,99.99,1.429
+449810000,JEFIT Workout Plan Gym Tracker,strength_tracker,Elite Yearly (50% off),annual,GB,69.99,69.99,1.0
+464254577,Strong Workout Tracker Gym Log,strength_tracker,Strong PRO (6 Months),semiannual,AU,19.99,27.49,1.375
+464254577,Strong Workout Tracker Gym Log,strength_tracker,Strong PRO,unknown,AU,3.99,5.49,1.376
+464254577,Strong Workout Tracker Gym Log,strength_tracker,Strong PRO (6 Months),semiannual,GB,19.99,17.99,0.9
+464254577,Strong Workout Tracker Gym Log,strength_tracker,Strong PRO,unknown,GB,3.99,3.49,0.875
+472322122,Daily Burn: Home Workouts,programs_coaching,Monthly Basic,monthly,AU,14.99,21.49,1.434
+472322122,Daily Burn: Home Workouts,programs_coaching,DailyBurn All Access,unknown,AU,9.99,14.99,1.501
+472322122,Daily Burn: Home Workouts,programs_coaching,DailyBurn All Access,unknown,GB,9.99,7.99,0.8
+488580022,Stronglifts 5x5 Workout Plan,strength_tracker,Pro Weekly,weekly,AU,4.99,7.99,1.601
+488580022,Stronglifts 5x5 Workout Plan,strength_tracker,Pro Weekly,weekly,GB,4.99,4.99,1.0
+536049508,Full Fitness : Workout Trainer,programs_coaching,Yearly Subscription,annual,AU,49.99,79.99,1.6
+536049508,Full Fitness : Workout Trainer,programs_coaching,Monthly Access,monthly,AU,14.99,22.99,1.534
+536049508,Full Fitness : Workout Trainer,programs_coaching,6 Month Subscription,semiannual,AU,38.99,59.99,1.539
+536049508,Full Fitness : Workout Trainer,programs_coaching,Yearly Subscription,annual,GB,49.99,49.99,1.0
+536049508,Full Fitness : Workout Trainer,programs_coaching,Monthly Access,monthly,GB,14.99,14.99,1.0
+536049508,Full Fitness : Workout Trainer,programs_coaching,6 Month Subscription,semiannual,GB,38.99,39.99,1.026
+601617403,ALO Wellness Club,programs_coaching,Journey to Handstand,unknown,AU,19.99,29.99,1.5
+601617403,ALO Wellness Club,programs_coaching,Ashtanga Yoga Primary Series,unknown,AU,49.99,79.99,1.6
+601617403,ALO Wellness Club,programs_coaching,True Strength,unknown,AU,29.99,49.99,1.667
+601617403,ALO Wellness Club,programs_coaching,Pure Flexibility Classes - Ashley Galvin,unknown,AU,39.99,59.99,1.5
+601617403,ALO Wellness Club,programs_coaching,True Strength Evolution 1 - Dylan Werner,unknown,AU,39.99,59.99,1.5
+601617403,ALO Wellness Club,programs_coaching,True Flexibility,unknown,AU,39.99,59.99,1.5
+601617403,ALO Wellness Club,programs_coaching,BodyStrong - Ashley Galvin,unknown,AU,39.99,59.99,1.5
+601617403,ALO Wellness Club,programs_coaching,Barre Sculpt - Jacquelyn Umof,unknown,AU,39.99,59.99,1.5
+601617403,ALO Wellness Club,programs_coaching,FlyStrong - Dylan Werner,unknown,AU,39.99,59.99,1.5
+601617403,ALO Wellness Club,programs_coaching,Journey to Handstand,unknown,GB,19.99,19.99,1.0
+601617403,ALO Wellness Club,programs_coaching,Ashtanga Yoga Primary Series,unknown,GB,49.99,49.99,1.0
+601617403,ALO Wellness Club,programs_coaching,True Strength,unknown,GB,29.99,29.99,1.0
+601617403,ALO Wellness Club,programs_coaching,Pure Flexibility Classes - Ashley Galvin,unknown,GB,39.99,39.99,1.0
+601617403,ALO Wellness Club,programs_coaching,True Strength Evolution 1 - Dylan Werner,unknown,GB,39.99,39.99,1.0
+601617403,ALO Wellness Club,programs_coaching,True Flexibility,unknown,GB,39.99,39.99,1.0
+601617403,ALO Wellness Club,programs_coaching,BodyStrong - Ashley Galvin,unknown,GB,39.99,39.99,1.0
+601617403,ALO Wellness Club,programs_coaching,FlyStrong - Dylan Werner,unknown,GB,39.99,39.99,1.0
+6446000532,Built With Science+,ai_planner,Monthly Membership,monthly,AU,29.99,39.99,1.333
+6446000532,Built With Science+,ai_planner,Annual Membership,annual,AU,189.0,299.0,1.582
+6446000532,Built With Science+,ai_planner,Intermediate Program Unlock,one_off,AU,49.0,79.0,1.612
+6446000532,Built With Science+,ai_planner,Beginner Program Unlock,one_off,AU,49.0,79.0,1.612
+6446000532,Built With Science+,ai_planner,Monthly Membership,monthly,GB,29.99,29.99,1.0
+6446000532,Built With Science+,ai_planner,Annual Membership,annual,GB,189.0,199.0,1.053
+6446000532,Built With Science+,ai_planner,Intermediate Program Unlock,one_off,GB,49.0,49.0,1.0
+6446000532,Built With Science+,ai_planner,Beginner Program Unlock,one_off,GB,49.0,49.0,1.0
+6451746641,Arrow: Workout & Macro Tracker,strength_tracker,Secret Discount (Gold Access),unknown,AU,17.49,29.99,1.715
+6451746641,Arrow: Workout & Macro Tracker,strength_tracker,Secret Discount (Gold Access),unknown,GB,17.49,17.99,1.029
+6471547318,Muscle Monster Workout Planner,ai_planner,1-Month E-book Premium,monthly,AU,9.99,14.99,1.501
+6471547318,Muscle Monster Workout Planner,ai_planner,LUCKY DRAW PRIZE,unknown,AU,29.99,49.99,1.667
+6471547318,Muscle Monster Workout Planner,ai_planner,LUCKY DRAW PRIZE,unknown,GB,29.99,29.99,1.0
+6474446718,Symmetry: Gym Workout Tracker,strength_tracker,Symmetry Pro Anual Free Trial,annual,AU,59.99,79.99,1.333
+6474446718,Symmetry: Gym Workout Tracker,strength_tracker,Plan Mensual,monthly,AU,14.99,22.99,1.534
+6474446718,Symmetry: Gym Workout Tracker,strength_tracker,Symmetry Pro Anual Free Trial,annual,GB,59.99,49.99,0.833
+6474446718,Symmetry: Gym Workout Tracker,strength_tracker,Plan Mensual,monthly,GB,14.99,14.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Weekly,weekly,AU,9.99,9.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Swoosh Pro Yearly,annual,AU,149.99,89.99,0.6
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Monthly,monthly,AU,19.99,29.99,1.5
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro (Yearly),annual,AU,59.99,99.99,1.667
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo AI Body Scan Discounted,unknown,AU,5.99,9.99,1.668
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Weekly Discounted,weekly,AU,6.99,9.99,1.429
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Yearly Discounted,annual,AU,119.99,199.99,1.667
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Unlimited,unknown,AU,149.99,229.99,1.533
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Weekly,weekly,GB,9.99,6.99,0.7
+6739682904,Thelo: AI Workout Planner,ai_planner,Swoosh Pro Yearly,annual,GB,149.99,59.99,0.4
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Monthly,monthly,GB,19.99,19.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro (Yearly),annual,GB,59.99,59.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo AI Body Scan Discounted,unknown,GB,5.99,5.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Weekly Discounted,weekly,GB,6.99,6.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Yearly Discounted,annual,GB,119.99,119.99,1.0
+6739682904,Thelo: AI Workout Planner,ai_planner,Thelo Pro Unlimited,unknown,GB,149.99,149.99,1.0
+696350076,Fitlist Workout Log & Planner,strength_tracker,Fitlist Pro Monthly,monthly,AU,3.99,5.99,1.501
+696350076,Fitlist Workout Log & Planner,strength_tracker,Fitlist Pro Yearly,annual,AU,24.99,39.99,1.6
+696350076,Fitlist Workout Log & Planner,strength_tracker,Unlimted Routines,unknown,AU,2.99,4.99,1.669
+696350076,Fitlist Workout Log & Planner,strength_tracker,Charts & History,unknown,AU,1.99,2.99,1.503
+696350076,Fitlist Workout Log & Planner,strength_tracker,Pre-built Workout Routines,unknown,AU,1.99,2.99,1.503
+696350076,Fitlist Workout Log & Planner,strength_tracker,Ad Free,one_off,AU,2.99,4.99,1.669
+696350076,Fitlist Workout Log & Planner,strength_tracker,Fitlist Pro Monthly,monthly,GB,3.99,3.99,1.0
+696350076,Fitlist Workout Log & Planner,strength_tracker,Fitlist Pro Yearly,annual,GB,24.99,24.99,1.0
+696350076,Fitlist Workout Log & Planner,strength_tracker,Unlimted Routines,unknown,GB,2.99,2.99,1.0
+696350076,Fitlist Workout Log & Planner,strength_tracker,Charts & History,unknown,GB,1.99,1.99,1.0
+696350076,Fitlist Workout Log & Planner,strength_tracker,Pre-built Workout Routines,unknown,GB,1.99,1.99,1.0
+696350076,Fitlist Workout Log & Planner,strength_tracker,Ad Free,one_off,GB,2.99,2.99,1.0
+839432729,HASfit: Home Workout Programs,programs_coaching,HASfit Subscription One Month,monthly,AU,6.99,9.99,1.429
+839432729,HASfit: Home Workout Programs,programs_coaching,HASfit Subscription One Year,annual,AU,49.99,69.99,1.4
+839432729,HASfit: Home Workout Programs,programs_coaching,HASfit Subscription One Month,monthly,GB,6.99,6.99,1.0
+839432729,HASfit: Home Workout Programs,programs_coaching,HASfit Subscription One Year,annual,GB,49.99,44.99,0.9
+869058995,Aaptiv: #1 Audio Fitness App,programs_coaching,On-demand subscription,unknown,GB,9.99,7.99,0.8
+922744883,SmartGym: Gym & Home Workouts,ai_planner,Manage 10 Students Monthly,monthly,AU,14.99,19.49,1.3
+922744883,SmartGym: Gym & Home Workouts,ai_planner,Manage 20 Students Monthly,monthly,AU,24.99,33.99,1.36
+922744883,SmartGym: Gym & Home Workouts,ai_planner,Legacy Plan,unknown,AU,29.99,49.99,1.667
+922744883,SmartGym: Gym & Home Workouts,ai_planner,User Account Monthly,monthly,AU,6.99,9.99,1.429
+922744883,SmartGym: Gym & Home Workouts,ai_planner,User Account Yearly,annual,AU,39.99,59.99,1.5
+922744883,SmartGym: Gym & Home Workouts,ai_planner,SmartGym Premium+ Monthly,monthly,AU,9.99,14.99,1.501
+922744883,SmartGym: Gym & Home Workouts,ai_planner,Manage 10 Students Monthly,monthly,GB,14.99,13.99,0.933
+922744883,SmartGym: Gym & Home Workouts,ai_planner,Manage 20 Students Monthly,monthly,GB,24.99,22.99,0.92
+922744883,SmartGym: Gym & Home Workouts,ai_planner,Legacy Plan,unknown,GB,29.99,29.99,1.0
+922744883,SmartGym: Gym & Home Workouts,ai_planner,User Account Monthly,monthly,GB,6.99,6.99,1.0
+922744883,SmartGym: Gym & Home Workouts,ai_planner,User Account Yearly,annual,GB,39.99,38.99,0.975
+922744883,SmartGym: Gym & Home Workouts,ai_planner,SmartGym Premium+ Monthly,monthly,GB,9.99,9.99,1.0
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Membership Monthly,monthly,AU,4.99,7.49,1.501
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Membership Yearly,annual,AU,39.99,58.99,1.475
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Training Club℠ Monthly,monthly,AU,19.99,29.99,1.5
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX™ All Access Monthly,monthly,AU,19.99,29.99,1.5
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Training Club℠ Annual,annual,AU,199.99,299.99,1.5
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Membership Monthly,monthly,GB,4.99,4.49,0.9
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Membership Yearly,annual,GB,39.99,36.99,0.925
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX Training Club℠ Monthly,monthly,GB,19.99,17.49,0.875
+949905528,TRX: Strength & Home Workouts,programs_coaching,TRX™ All Access Monthly,monthly,GB,19.99,19.99,1.0
+952694580,Keep - AI 运动教练,programs_coaching,Keep 连续包月会员,monthly,AU,2.99,4.99,1.669
+952694580,Keep - AI 运动教练,programs_coaching,Keep VIP 自动订阅 1 个月,monthly,AU,2.99,4.99,1.669
+952694580,Keep - AI 运动教练,programs_coaching,App 内购项目「1680 K币」,one_off,AU,24.99,39.99,1.6
+952694580,Keep - AI 运动教练,programs_coaching,Keep 连续包月会员,monthly,GB,2.99,2.99,1.0
+952694580,Keep - AI 运动教练,programs_coaching,Keep VIP 自动订阅 1 个月,monthly,GB,2.99,2.99,1.0
+952694580,Keep - AI 运动教练,programs_coaching,连续包年会员,annual,GB,29.99,29.99,1.0
+952694580,Keep - AI 运动教练,programs_coaching,App 内购项目「1780 K币」,one_off,GB,27.49,24.99,0.909

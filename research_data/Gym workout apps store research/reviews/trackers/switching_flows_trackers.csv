@@ -1,0 +1,256 @@
+from_app,to_app,store,n_explicit_switch,n_preference_only,n_total
+Strong,Hevy,all_stores,15,2,17
+JEFIT,Hevy,all_stores,9,3,12
+Notes app / notebook / paper,Hevy,all_stores,3,5,8
+StrongLifts 5x5,Hevy,all_stores,5,3,8
+Fitbod,Hevy,all_stores,6,0,6
+Fitbod,MacroFactor Workouts,all_stores,4,1,5
+MacroFactor Workouts,Hevy,all_stores,3,2,5
+Spreadsheet (Excel / Google Sheets),Hevy,all_stores,4,1,5
+Bodybuilding.com / BodySpace,Hevy,all_stores,4,0,4
+JEFIT,Strong,all_stores,3,1,4
+Lyfta,Hevy,all_stores,1,3,4
+Notes app / notebook / paper,Boostcamp,all_stores,2,2,4
+Notes app / notebook / paper,JEFIT,all_stores,3,1,4
+Notes app / notebook / paper,RepCount,all_stores,2,2,4
+Notes app / notebook / paper,Strong,all_stores,4,0,4
+StrongLifts 5x5,Notes app / notebook / paper,all_stores,4,0,4
+Fitbod,JEFIT,all_stores,3,0,3
+Hevy,Lyfta,all_stores,1,2,3
+Notes app / notebook / paper,FitNotes,all_stores,3,0,3
+RP Hypertrophy,MacroFactor Workouts,all_stores,3,0,3
+Spreadsheet (Excel / Google Sheets),Boostcamp,all_stores,2,1,3
+StrongLifts 5x5,Spreadsheet (Excel / Google Sheets),all_stores,2,1,3
+Bodybuilding.com / BodySpace,Strong,all_stores,2,0,2
+Boostcamp,Hevy,all_stores,1,1,2
+Hevy,Alpha Progression,all_stores,2,0,2
+Hevy,FitNotes,all_stores,2,0,2
+Hevy,Liftoff,all_stores,2,0,2
+Hevy,MacroFactor Workouts,all_stores,2,0,2
+Hevy,Strong,all_stores,1,1,2
+JEFIT,MacroFactor Workouts,all_stores,2,0,2
+JEFIT,Notes app / notebook / paper,all_stores,2,0,2
+Liftoff,Hevy,all_stores,1,1,2
+Liftoff,Notes app / notebook / paper,all_stores,2,0,2
+Liftoff,Symmetry,all_stores,0,2,2
+RP Hypertrophy,Alpha Progression,all_stores,1,1,2
+Spreadsheet (Excel / Google Sheets),Strong,all_stores,0,2,2
+Spreadsheet (Excel / Google Sheets),StrongLifts 5x5,all_stores,2,0,2
+Stronger,Hevy,all_stores,1,1,2
+Alpha Progression,Hevy,all_stores,1,0,1
+Alpha Progression,Lyfta,all_stores,1,0,1
+Apple Fitness / Fitness+,Hevy,all_stores,1,0,1
+Bodybuilding.com / BodySpace,Alpha Progression,all_stores,1,0,1
+Bodybuilding.com / BodySpace,StrengthLog,all_stores,1,0,1
+Boostcamp,FitNotes,all_stores,0,1,1
+Boostcamp,JEFIT,all_stores,1,0,1
+Boostcamp,MyFitnessPal,all_stores,1,0,1
+Boostcamp,Spreadsheet (Excel / Google Sheets),all_stores,1,0,1
+Boostcamp,StrengthLog,all_stores,0,1,1
+ChatGPT / AI chatbot,Hevy,all_stores,1,0,1
+ChatGPT / AI chatbot,Symmetry,all_stores,0,1,1
+Dr. Muscle,Alpha Progression,all_stores,1,0,1
+FitNotes,Alpha Progression,all_stores,1,0,1
+Fitbod,Lyfta,all_stores,1,0,1
+Fitness AI,Strong,all_stores,1,0,1
+Fitness Point,Strong,all_stores,1,0,1
+Fitocracy,JEFIT,all_stores,1,0,1
+Gravl,MacroFactor Workouts,all_stores,1,0,1
+Gym WP,Hevy,all_stores,1,0,1
+Gym WP,Notes app / notebook / paper,all_stores,1,0,1
+Gym WP,Trainerize,all_stores,0,1,1
+Gymaholic,StrongLifts 5x5,all_stores,1,0,1
+Gymshark Training,Hevy,all_stores,1,0,1
+Gymshark Training,Lyfta,all_stores,1,0,1
+Gymverse,Alpha Progression,all_stores,1,0,1
+Hevy,Boostcamp,all_stores,0,1,1
+Hevy,JEFIT,all_stores,1,0,1
+JEFIT,Alpha Progression,all_stores,0,1,1
+JEFIT,Boostcamp,all_stores,1,0,1
+JEFIT,Fitbod,all_stores,1,0,1
+JEFIT,Strava,all_stores,1,0,1
+JEFIT,Stronger,all_stores,1,0,1
+Liftoff,Fitbod,all_stores,0,1,1
+Liftoff,Spreadsheet (Excel / Google Sheets),all_stores,0,1,1
+Liftoff,Strong,all_stores,1,0,1
+Lyfta,Gravl,all_stores,0,1,1
+Lyfta,Liftoff,all_stores,1,0,1
+MacroFactor Workouts,Notes app / notebook / paper,all_stores,0,1,1
+MacroFactor Workouts,Strong,all_stores,1,0,1
+MacroFactor Workouts,StrongLifts 5x5,all_stores,0,1,1
+MyFitnessPal,JEFIT,all_stores,0,1,1
+MyFitnessPal,Strong,all_stores,1,0,1
+Notes app / notebook / paper,Alpha Progression,all_stores,1,0,1
+Notes app / notebook / paper,Gym WP,all_stores,1,0,1
+Notes app / notebook / paper,MacroFactor Workouts,all_stores,0,1,1
+Notes app / notebook / paper,Setgraph,all_stores,1,0,1
+RP Hypertrophy,Hevy,all_stores,1,0,1
+RepCount,Spreadsheet (Excel / Google Sheets),all_stores,0,1,1
+RepCount,Strong,all_stores,1,0,1
+Samsung Health,Hevy,all_stores,1,0,1
+Setgraph,Notes app / notebook / paper,all_stores,0,1,1
+Spreadsheet (Excel / Google Sheets),FitNotes,all_stores,1,0,1
+Spreadsheet (Excel / Google Sheets),JEFIT,all_stores,1,0,1
+Spreadsheet (Excel / Google Sheets),MacroFactor Workouts,all_stores,1,0,1
+Spreadsheet (Excel / Google Sheets),RepCount,all_stores,1,0,1
+Spreadsheet (Excel / Google Sheets),Setgraph,all_stores,0,1,1
+Spreadsheet (Excel / Google Sheets),StrengthLog,all_stores,1,0,1
+StrengthLog,Hevy,all_stores,1,0,1
+StrengthLog,MacroFactor Workouts,all_stores,1,0,1
+Strong,Alpha Progression,all_stores,1,0,1
+Strong,Boostcamp,all_stores,1,0,1
+Strong,JEFIT,all_stores,0,1,1
+Strong,Lyfta,all_stores,0,1,1
+Strong,MyFitnessPal,all_stores,0,1,1
+Strong,Notes app / notebook / paper,all_stores,1,0,1
+StrongLifts 5x5,Alpha Progression,all_stores,1,0,1
+StrongLifts 5x5,Caliber,all_stores,1,0,1
+StrongLifts 5x5,ChatGPT / AI chatbot,all_stores,0,1,1
+StrongLifts 5x5,FitNotes,all_stores,0,1,1
+StrongLifts 5x5,JEFIT,all_stores,1,0,1
+StrongLifts 5x5,StrengthLog,all_stores,0,1,1
+StrongLifts 5x5,Strong,all_stores,1,0,1
+Stronger,Liftoff,all_stores,0,1,1
+Symmetry,Liftoff,all_stores,0,1,1
+Trainerize,Hevy,all_stores,0,1,1
+Strong,Hevy,app_store,5,0,5
+Fitbod,Hevy,app_store,4,0,4
+Notes app / notebook / paper,RepCount,app_store,2,2,4
+Notes app / notebook / paper,Hevy,app_store,2,1,3
+Notes app / notebook / paper,JEFIT,app_store,2,1,3
+Spreadsheet (Excel / Google Sheets),Boostcamp,app_store,2,1,3
+Spreadsheet (Excel / Google Sheets),Hevy,app_store,3,0,3
+Fitbod,JEFIT,app_store,2,0,2
+Fitbod,MacroFactor Workouts,app_store,2,0,2
+Hevy,Alpha Progression,app_store,2,0,2
+Hevy,Strong,app_store,1,1,2
+JEFIT,Hevy,app_store,1,1,2
+JEFIT,Notes app / notebook / paper,app_store,2,0,2
+JEFIT,Strong,app_store,1,1,2
+Notes app / notebook / paper,Boostcamp,app_store,2,0,2
+Spreadsheet (Excel / Google Sheets),Strong,app_store,0,2,2
+Bodybuilding.com / BodySpace,Hevy,app_store,1,0,1
+Bodybuilding.com / BodySpace,Strong,app_store,1,0,1
+Boostcamp,Hevy,app_store,1,0,1
+Boostcamp,MyFitnessPal,app_store,1,0,1
+Boostcamp,Spreadsheet (Excel / Google Sheets),app_store,1,0,1
+Dr. Muscle,Alpha Progression,app_store,1,0,1
+Fitbod,Lyfta,app_store,1,0,1
+Fitness AI,Strong,app_store,1,0,1
+Fitness Point,Strong,app_store,1,0,1
+Gymaholic,StrongLifts 5x5,app_store,1,0,1
+Gymshark Training,Lyfta,app_store,1,0,1
+Hevy,Liftoff,app_store,1,0,1
+Hevy,Lyfta,app_store,0,1,1
+Hevy,MacroFactor Workouts,app_store,1,0,1
+JEFIT,Boostcamp,app_store,1,0,1
+JEFIT,Fitbod,app_store,1,0,1
+Liftoff,Hevy,app_store,1,0,1
+Liftoff,Notes app / notebook / paper,app_store,1,0,1
+Liftoff,Strong,app_store,1,0,1
+MacroFactor Workouts,Hevy,app_store,1,0,1
+MacroFactor Workouts,StrongLifts 5x5,app_store,0,1,1
+MyFitnessPal,JEFIT,app_store,0,1,1
+Notes app / notebook / paper,MacroFactor Workouts,app_store,0,1,1
+Notes app / notebook / paper,Setgraph,app_store,1,0,1
+Notes app / notebook / paper,Strong,app_store,1,0,1
+RP Hypertrophy,Alpha Progression,app_store,1,0,1
+RP Hypertrophy,MacroFactor Workouts,app_store,1,0,1
+RepCount,Spreadsheet (Excel / Google Sheets),app_store,0,1,1
+Setgraph,Notes app / notebook / paper,app_store,0,1,1
+Spreadsheet (Excel / Google Sheets),JEFIT,app_store,1,0,1
+Spreadsheet (Excel / Google Sheets),MacroFactor Workouts,app_store,1,0,1
+Spreadsheet (Excel / Google Sheets),RepCount,app_store,1,0,1
+Spreadsheet (Excel / Google Sheets),Setgraph,app_store,0,1,1
+Spreadsheet (Excel / Google Sheets),StrengthLog,app_store,1,0,1
+Strong,Alpha Progression,app_store,1,0,1
+Strong,Notes app / notebook / paper,app_store,1,0,1
+StrongLifts 5x5,Alpha Progression,app_store,1,0,1
+StrongLifts 5x5,Caliber,app_store,1,0,1
+StrongLifts 5x5,ChatGPT / AI chatbot,app_store,0,1,1
+StrongLifts 5x5,JEFIT,app_store,1,0,1
+StrongLifts 5x5,Spreadsheet (Excel / Google Sheets),app_store,1,0,1
+Stronger,Liftoff,app_store,0,1,1
+Symmetry,Liftoff,app_store,0,1,1
+JEFIT,Hevy,google_play,8,2,10
+Strong,Hevy,google_play,6,2,8
+StrongLifts 5x5,Hevy,google_play,5,3,8
+Lyfta,Hevy,google_play,1,3,4
+MacroFactor Workouts,Hevy,google_play,2,2,4
+Notes app / notebook / paper,Hevy,google_play,1,3,4
+StrongLifts 5x5,Notes app / notebook / paper,google_play,4,0,4
+Bodybuilding.com / BodySpace,Hevy,google_play,3,0,3
+Fitbod,MacroFactor Workouts,google_play,2,1,3
+Notes app / notebook / paper,FitNotes,google_play,3,0,3
+Hevy,FitNotes,google_play,2,0,2
+Hevy,Lyfta,google_play,1,1,2
+JEFIT,MacroFactor Workouts,google_play,2,0,2
+JEFIT,Strong,google_play,2,0,2
+Liftoff,Symmetry,google_play,0,2,2
+Notes app / notebook / paper,Boostcamp,google_play,0,2,2
+RP Hypertrophy,MacroFactor Workouts,google_play,2,0,2
+Spreadsheet (Excel / Google Sheets),Hevy,google_play,1,1,2
+Spreadsheet (Excel / Google Sheets),StrongLifts 5x5,google_play,2,0,2
+StrongLifts 5x5,Spreadsheet (Excel / Google Sheets),google_play,1,1,2
+Stronger,Hevy,google_play,1,1,2
+Alpha Progression,Hevy,google_play,1,0,1
+Alpha Progression,Lyfta,google_play,1,0,1
+Bodybuilding.com / BodySpace,Alpha Progression,google_play,1,0,1
+Bodybuilding.com / BodySpace,StrengthLog,google_play,1,0,1
+Bodybuilding.com / BodySpace,Strong,google_play,1,0,1
+Boostcamp,FitNotes,google_play,0,1,1
+Boostcamp,Hevy,google_play,0,1,1
+Boostcamp,JEFIT,google_play,1,0,1
+Boostcamp,StrengthLog,google_play,0,1,1
+ChatGPT / AI chatbot,Hevy,google_play,1,0,1
+ChatGPT / AI chatbot,Symmetry,google_play,0,1,1
+FitNotes,Alpha Progression,google_play,1,0,1
+Fitbod,Hevy,google_play,1,0,1
+Fitbod,JEFIT,google_play,1,0,1
+Fitocracy,JEFIT,google_play,1,0,1
+Gravl,MacroFactor Workouts,google_play,1,0,1
+Gym WP,Hevy,google_play,1,0,1
+Gym WP,Notes app / notebook / paper,google_play,1,0,1
+Gym WP,Trainerize,google_play,0,1,1
+Gymshark Training,Hevy,google_play,1,0,1
+Gymverse,Alpha Progression,google_play,1,0,1
+Hevy,Boostcamp,google_play,0,1,1
+Hevy,JEFIT,google_play,1,0,1
+Hevy,Liftoff,google_play,1,0,1
+Hevy,MacroFactor Workouts,google_play,1,0,1
+JEFIT,Alpha Progression,google_play,0,1,1
+JEFIT,Strava,google_play,1,0,1
+JEFIT,Stronger,google_play,1,0,1
+Liftoff,Hevy,google_play,0,1,1
+Liftoff,Notes app / notebook / paper,google_play,1,0,1
+Liftoff,Spreadsheet (Excel / Google Sheets),google_play,0,1,1
+Lyfta,Gravl,google_play,0,1,1
+MacroFactor Workouts,Notes app / notebook / paper,google_play,0,1,1
+MacroFactor Workouts,Strong,google_play,1,0,1
+Notes app / notebook / paper,Alpha Progression,google_play,1,0,1
+Notes app / notebook / paper,Gym WP,google_play,1,0,1
+Notes app / notebook / paper,Strong,google_play,1,0,1
+RP Hypertrophy,Alpha Progression,google_play,0,1,1
+RP Hypertrophy,Hevy,google_play,1,0,1
+RepCount,Strong,google_play,1,0,1
+Samsung Health,Hevy,google_play,1,0,1
+Spreadsheet (Excel / Google Sheets),FitNotes,google_play,1,0,1
+StrengthLog,Hevy,google_play,1,0,1
+StrengthLog,MacroFactor Workouts,google_play,1,0,1
+Strong,Boostcamp,google_play,1,0,1
+Strong,JEFIT,google_play,0,1,1
+Strong,Lyfta,google_play,0,1,1
+Strong,MyFitnessPal,google_play,0,1,1
+StrongLifts 5x5,FitNotes,google_play,0,1,1
+StrongLifts 5x5,Strong,google_play,1,0,1
+Trainerize,Hevy,google_play,0,1,1
+Strong,Hevy,app_store_au_gb,4,0,4
+Notes app / notebook / paper,Strong,app_store_au_gb,2,0,2
+Apple Fitness / Fitness+,Hevy,app_store_au_gb,1,0,1
+Fitbod,Hevy,app_store_au_gb,1,0,1
+Liftoff,Fitbod,app_store_au_gb,0,1,1
+Lyfta,Liftoff,app_store_au_gb,1,0,1
+MyFitnessPal,Strong,app_store_au_gb,1,0,1
+Notes app / notebook / paper,Hevy,app_store_au_gb,0,1,1
+Notes app / notebook / paper,JEFIT,app_store_au_gb,1,0,1
+StrongLifts 5x5,StrengthLog,app_store_au_gb,0,1,1

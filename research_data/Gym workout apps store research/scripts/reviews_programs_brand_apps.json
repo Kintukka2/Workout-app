@@ -1,0 +1,23 @@
+{
+  "_comment": "App set for the program-led / creator-led / brand training app review study (collection date 11 December 2026). Order = priority order of the brief. ios_id from ios/ios_universe.csv; gp_id from android/gp_universe.csv and gp_android_vs_ios_match.csv, except com.peloton.draper and com.tonal.companion (found with a Play search on 11 Dec 2026, not in the Android universe). gp_id null = app absent from Google Play (Ladder: see 02_google_play_landscape.md; Apple Fitness: Apple-only). ios_extra = extra App Store storefronts: 'big5' = AU and GB pages 1-4 mostrecent as the brief asks for the five largest apps (by US rating count); 'home' = analyst extension, home-market storefront for apps whose US feed is thin or whose home market is not the US.",
+  "apps": [
+    {"app": "Ladder", "ios_id": 1502936453, "gp_id": null, "ios_extra": {"au": "big5", "gb": "big5"}},
+    {"app": "Nike Training Club", "ios_id": 301521403, "gp_id": "com.nike.ntc", "ios_extra": {"au": "big5", "gb": "big5"}},
+    {"app": "FitOn", "ios_id": 1442473191, "gp_id": "com.fiton.android", "ios_extra": {"au": "big5", "gb": "big5"}},
+    {"app": "Peloton", "ios_id": 792750948, "gp_id": "com.onepeloton.callisto", "ios_extra": {"au": "big5", "gb": "big5"}},
+    {"app": "Peloton Strength+", "ios_id": 6476712925, "gp_id": "com.peloton.draper", "ios_extra": {}},
+    {"app": "Sweat", "ios_id": 1049234587, "gp_id": "com.kaylaitsines.sweatwithkayla", "ios_extra": {"au": "home"}},
+    {"app": "SHRED", "ios_id": 1439828095, "gp_id": "app.shred.android", "ios_extra": {}},
+    {"app": "Alive by Whitney Simmons", "ios_id": 1488020055, "gp_id": "com.cc.alive", "ios_extra": {}},
+    {"app": "Centr", "ios_id": 1382530817, "gp_id": "com.centr.app", "ios_extra": {"au": "home"}},
+    {"app": "EvolveYou", "ios_id": 1446735127, "gp_id": "com.celassimplicity.toneandsculptapp", "ios_extra": {"gb": "home"}},
+    {"app": "BODi", "ios_id": 1031660123, "gp_id": "com.beachbody.bod", "ios_extra": {"au": "big5", "gb": "big5"}},
+    {"app": "Playbook", "ios_id": 1107266414, "gp_id": "io.playbookapp.android", "ios_extra": {}},
+    {"app": "Bodybuilding.com", "ios_id": 1389506691, "gp_id": "com.bodybuilding.rise", "ios_extra": {}},
+    {"app": "Tonal", "ios_id": 1437460744, "gp_id": "com.tonal.companion", "ios_extra": {}},
+    {"app": "Keep Trainer", "ios_id": 1287964023, "gp_id": "com.gotokeep.keep.intl", "ios_extra": {}},
+    {"app": "Apple Fitness", "ios_id": 1208224953, "gp_id": null, "ios_extra": {}},
+    {"app": "Gymondo", "ios_id": 1011796416, "gp_id": "de.gymondo.app.gymondo", "ios_extra": {"gb": "home"}},
+    {"app": "The Body Coach", "ios_id": 1502129212, "gp_id": "com.thebodycoach", "ios_extra": {"gb": "home_full"}}
+  ]
+}

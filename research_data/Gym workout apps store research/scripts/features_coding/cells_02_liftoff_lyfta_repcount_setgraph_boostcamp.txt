@@ -1,0 +1,207 @@
+# app|feature|value|source keys|detail   (see cells_01 for conventions)
+
+# ---------------------------------------------------------------- LIFTOFF
+liftoff|ios|yes|iosm|id6448081563
+liftoff|android|yes|gpm|com.gymbros.app
+liftoff|ipad|yes|iosm|iPad screenshots on listing
+liftoff|mac|no|iosm|Listing not flagged Mac-compatible
+liftoff|apple_watch|yes|iosn;liftoff_site|"Apple Watch support is here! Track workouts from your wrist" (v2.17.1, 11 Oct 2026); standalone use not stated
+liftoff|widgets|yes|liftoff_site|"Rank and streak widgets on your home screen"
+liftoff|live_activities|yes|liftoff_site|Rest timer on Lock Screen, Dynamic Island and wrist
+liftoff|entry_model|Exercise / set / rep logging; every set scored on a 1-1000 strength rating (bodyweight- and sex-adjusted)|liftoff_site;ios|Screen layout not documented in vendor materials
+liftoff|auto_rest_timer|partial|liftoff_site|Rest timer exists (Lock Screen, Dynamic Island); automatic start not stated
+liftoff|one_rm_estimate|yes|liftoff_site|"estimated 1RM over time"
+liftoff|cardio_timed|yes|ios|"from weightlifting to cardio"
+liftoff|library_size|600 (500+ ranked free)|ios;iosn|Site also says "400 ranked exercises"
+liftoff|custom_exercises|yes|ios|Custom images and descriptions
+liftoff|equipment_filters|partial|liftoff_site|Generator plans from equipment; library filter not described
+liftoff|routine_builder|yes|ios;liftoff_site|Presets and routines
+liftoff|auto_progression|partial|liftoff_site|Generated programs come "with progression baked in"; rules not described
+liftoff|ai_plan_generation|yes|iosn;liftoff_site|Custom plan and weekly schedule from goal, focus, experience, joints to protect (v2.18.7, 8 Dec 2026)
+liftoff|adaptive_scheduling|yes|iosn|"weekly schedule, move them to another day, and add other activities"
+liftoff|exercise_charts|yes|liftoff_site|1RM, volume, best sets; long time frames are Pro
+liftoff|pr_tracking|yes|liftoff_site|
+liftoff|muscle_heat_map|yes|liftoff_site;ios|"Bodygraph": body silhouette shaded by per-muscle strength rank
+liftoff|strength_score_standards|yes|liftoff_site;ios|Nine ranks (Wood to Olympian) per lift and overall
+liftoff|body_measurements|yes|liftoff_site|Bodyweight, body fat and 15 measurements
+liftoff|calendar_streaks|yes|ios;liftoff_site|Workout streaks; daily quests
+liftoff|follow|yes|ios|"Follow friends"
+liftoff|sharing_cards|yes|ios|"easy, stylish social sharing"
+liftoff|leaderboards|yes|ios;liftoff_site|Friends, country and world
+liftoff|challenges|yes|ios|Community challenges; daily and weekly quests
+liftoff|apple_health|yes|liftoff_site|Reads steps, calories, measurements; writes workouts
+liftoff|strava|yes|liftoff_site;n08|"Strava post sharing as an official Strava partner"
+liftoff|import_other_apps|yes|liftoff_site|"CSV import that moves your history over from Strong or Hevy"
+liftoff|free_tier_limits|Core tracking and ranks on 500+ exercises free; Pro: deeper rank analytics, long-timeframe charts, AI food scanning|liftoff_site;iosn|
+liftoff|price|Liftoff Pro $12.99-14.99/mo; $79.99-89.99/yr|iosm;hevy_cmp_price;d_pricing|IAP list shows $12.99 and $79.99; Hevy's table (14 Oct 2026) $14.99 / $89.99
+liftoff|lifetime_option|no|d_pricing;hevy_cmp_price|None listed
+
+# ---------------------------------------------------------------- LYFTA
+lyfta|ios|yes|iosm|id6443740936
+lyfta|android|yes|gpm|com.lyfta
+lyfta|web_app|yes|site|Vendor meta: app "for iPhone, Android, Apple Watch, Wear OS and the web"; scope of web version not described
+lyfta|ipad|yes|iosm|iPad screenshots on listing
+lyfta|mac|partial|iosm|iPhone/iPad app flagged as runnable on Apple-silicon Mac
+lyfta|apple_watch|yes|ios|"Log workouts with Apple Watch"; standalone use not stated
+lyfta|wear_os|yes|gp|"Log workouts from your Wear OS watch" plus Tiles
+lyfta|widgets|yes|ios|
+lyfta|siri_shortcuts|partial|ios|"widgets and shortcuts" (type of shortcut not specified)
+lyfta|account_required|yes|site|"create an account and start a workout"
+lyfta|entry_model|Set rows with weight, reps, RPE and notes; previous weights and reps shown while training|ios;gp|
+lyfta|previous_values_prefill|yes|ios;site|"See your previous weights and reps while you train"; "reuse last-time weights"
+lyfta|rpe_rir|yes|gp|RPE and reps in reserve
+lyfta|supersets_circuits|yes|ios|
+lyfta|drop_sets|yes|ios|
+lyfta|warmup_sets|yes|ios|
+lyfta|other_set_types|yes|ios|Failure sets
+lyfta|exercise_notes|yes|ios|
+lyfta|auto_rest_timer|yes|ios|"automatic rest timers"
+lyfta|one_rm_estimate|yes|ios|
+lyfta|library_size|5,000+|ios|
+lyfta|custom_exercises|yes|ios|
+lyfta|video_animation|yes|ios|Video demonstrations, free
+lyfta|instructions|yes|site|
+lyfta|equipment_filters|yes|ios|"search by muscle group or equipment"
+lyfta|routine_builder|yes|ios|Unlimited routines on free tier
+lyfta|program_library|"hundreds of free programs"; more in Premium|site;gp|
+lyfta|ai_plan_generation|partial|site|"Generate workouts" tool; method not described
+lyfta|exercise_charts|yes|ios;gp|Longer chart ranges are Premium
+lyfta|pr_tracking|yes|ios|
+lyfta|volume_per_muscle|yes|gp|"muscle-group insights" (Premium)
+lyfta|strength_score_standards|yes|gp;site|"strength comparisons" (Premium); "strength benchmarks"
+lyfta|body_measurements|yes|site|Integrated body measurement tracker
+lyfta|calendar_streaks|yes|ios|Streaks and milestones
+lyfta|yearly_recap|partial|gp|Weekly and monthly recaps (Premium); yearly recap not found
+lyfta|follow|yes|ios|"Follow friends, share workouts"
+lyfta|challenges|yes|ios|Monthly challenges
+lyfta|coach_mode|partial|site|Site footer links a "Coach" product; not examined
+lyfta|apple_health|yes|ios|
+lyfta|strava|yes|ios|
+lyfta|csv_export|no|n06|User-reported (HN, 29 Jun 2026, via note 06): "no access or control over my data"; no export in vendor materials
+lyfta|import_other_apps|yes|gp|Hevy or Strong CSV
+lyfta|free_tier_limits|Unlimited logging and routines, full exercise library with videos, no ads; Premium: advanced insights, all-time progress, recaps, muscle-group insights, strength comparisons, extra programs|ios;gp|
+lyfta|price|about $9.99-12.99/mo; $49-59.99/yr; $149 lifetime (competitor-compiled)|iosm;hevy_cmp_price;d_pricing|Store uses one product name for all plans, so durations are not identifiable (note 04)
+lyfta|lifetime_option|yes|hevy_cmp_price;d_pricing|"Lyfta for Life" $149 as compiled by Hevy (14 Oct 2026); not confirmed on store list
+
+# ---------------------------------------------------------------- REPCOUNT
+repcount|ios|yes|iosm|id594982044
+repcount|android|yes|gpm|sp.repcount
+repcount|ipad|yes|iosn|"On iPad and larger iPhones in landscape, Profile opens its pages side by side" (v10.9.0); listing shows iPhone screenshots only
+repcount|mac|no|iosm|Listing not flagged Mac-compatible
+repcount|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+repcount|live_activities|yes|ios|Rest countdown on lock screen and Dynamic Island
+repcount|siri_shortcuts|yes|ios;iosn|Start a workout or routine with Siri or Shortcuts; export via Shortcuts (v10.4.0)
+repcount|offline_use|yes|ios|"Works offline, even in a basement gym"
+repcount|cloud_sync|yes|ios|Sync between iPhone and Android after sign-in
+repcount|account_required|no|repcount_pricing;site|"No account or card needed"; optional account for sync
+repcount|entry_model|Set rows pre-filled with last time's weights and reps; check off a set|ios|"each set starts from last time's numbers"
+repcount|previous_values_prefill|yes|ios|"Every workout starts with the weights and reps from last time"
+repcount|supersets_circuits|yes|ios;repcount_pricing|Premium
+repcount|drop_sets|yes|ios;repcount_pricing|Premium
+repcount|warmup_sets|yes|ios|
+repcount|other_set_types|partial|iosn|Timed types: max reps in a set time, rep target for time (v10.6.0); carry types (v10.4.0)
+repcount|exercise_notes|yes|ios|Notes on any set, exercise or workout
+repcount|auto_rest_timer|yes|ios;iosn|Optional auto-start when a set is completed (added v10.5.0, 18 Jul 2026)
+repcount|one_rm_estimate|yes|ios|Premium chart
+repcount|unilateral_assisted_bodyweight|partial|ios|Bodyweight exercises (assisted or weighted); per-side logging not found
+repcount|cardio_timed|yes|ios|Timed holds; cardio with time, distance and calories
+repcount|custom_exercises|yes|ios|Unlimited on free tier
+repcount|video_animation|partial|ios|"Built-in exercises show a demo" (format not stated)
+repcount|muscle_maps|yes|ios|"the muscles they work"
+repcount|routine_builder|yes|ios|Unlimited on free tier
+repcount|program_library|built-in routines (count not stated)|ios|
+repcount|exercise_charts|yes|ios|Premium
+repcount|pr_tracking|yes|ios|Premium; per rep range, all-time and per year
+repcount|body_measurements|partial|ios|Body weight only
+repcount|calendar_streaks|partial|iosn|Calendar in the log by month or year (v10.11.0); no streaks found
+repcount|sharing_cards|yes|ios;iosn|Share a finished workout as an image or story
+repcount|apple_health|yes|ios|
+repcount|health_connect|yes|gp|
+repcount|csv_export|yes|ios;repcount_pricing|Premium; Excel (CSV); also via Shortcuts
+repcount|free_tier_limits|Unlimited workouts, routines, custom exercises; notes, rest timer, sync, offline, Health; Premium: charts, PRs, in-workout history, supersets, drop sets, CSV export|repcount_pricing;ios|
+repcount|price|$4.99/mo; $29.99/yr (1-week trial on annual, iOS)|repcount_pricing;iosm|
+repcount|lifetime_option|no|repcount_pricing;d_pricing|None listed
+
+# ---------------------------------------------------------------- SETGRAPH
+setgraph|ios|yes|iosm|id1209781676
+setgraph|android|yes|gpm|app.setgraph (Setgraph 3.0, updated 23 Sep 2026)
+setgraph|ipad|yes|iosm|iPad screenshots on listing
+setgraph|mac|no|iosm|Listing not flagged Mac-compatible
+setgraph|apple_watch|yes|ios;iosn|Core functions on watch; v27.0 (Oct 2026): session started on iPhone is taken over by the watch; complication
+setgraph|live_activities|yes|ios|Rest timer on Lock Screen or Dynamic Island
+setgraph|cloud_sync|yes|gpn|
+setgraph|entry_model|Exercise-centred lists; set sheet with reps and weight keyboards; swipe to replicate the previous set|ios;iosn|"Instantly log sets with minimal taps"
+setgraph|previous_values_prefill|yes|ios|"Swipe to replicate previous sets"
+setgraph|supersets_circuits|yes|iosn|Multisets: supersets, dropsets and circuits on one screen (v26.6.0, 23 Jun 2026)
+setgraph|drop_sets|yes|iosn|Multiset preset
+setgraph|warmup_sets|yes|iosn|Set labels such as Warm-up (v26.2.0, Dec 2025)
+setgraph|other_set_types|yes|iosn|Custom set labels; partial reps (v10.3.1, Aug 2025)
+setgraph|exercise_notes|yes|ios|
+setgraph|auto_rest_timer|yes|ios|"Rest timers start automatically after recording a set"; "Next Set Due" notification
+setgraph|plate_calculator|yes|ios|"Smart Plates"
+setgraph|one_rm_estimate|yes|ios|Choice of 1RM formula; percentage tables
+setgraph|cardio_timed|yes|iosn|Duration field (v26.4.3, May 2026); calories, incline
+setgraph|video_animation|partial|iosn|Illustrations of start, middle and end of each movement (v26.9.2, Sep 2026); no video
+setgraph|routine_builder|yes|ios|Lists, programs and routines
+setgraph|folders|yes|iosn|Folders shareable by link (v26.3.0)
+setgraph|ai_plan_generation|yes|ios;iosn|"Personalized Workout Plans"; called AI Workout Planner in v10.0.2 (Mar 2025)
+setgraph|exercise_charts|yes|ios|
+setgraph|pr_tracking|yes|iosn|Records tab per exercise (v26.8.0, Aug 2026)
+setgraph|volume_per_muscle|yes|iosn|Muscle group summaries: sets, volume, reps (v26.4.0)
+setgraph|muscle_heat_map|yes|iosn|Muscle Recovery "color-coded body overview" (v26.4.0, Mar 2026)
+setgraph|body_measurements|partial|iosn|Body weight tracking with goal projections (v26.0.1)
+setgraph|calendar_streaks|yes|ios;iosn|Calendar; streaks with earned rest days (v26.5.0, May 2026)
+setgraph|sharing_cards|yes|iosn|Share cards (v26.8.0)
+setgraph|apple_health|yes|ios|
+setgraph|csv_export|yes|iosn|"Export your set and session data as CSV files from Account settings" (v26.3.0)
+setgraph|free_tier_limits|Free tier with limits; "Unlock unlimited access with a Pro Membership" (limits not itemised)|d_pricing|
+setgraph|price|$9.99/mo; $59.99/yr; $199.99 lifetime|iosm;d_pricing|Hevy's table lists $4.99 / $29.99 (conflict noted in note 04)
+setgraph|lifetime_option|yes|iosm|$199.99
+
+# ---------------------------------------------------------------- BOOSTCAMP
+boostcamp|ios|yes|iosm|id1529354455
+boostcamp|android|yes|gpm|com.bpmhealth.boostcamp
+boostcamp|web_app|partial|boostcamp_best|Program builder available "in-app or on desktop"; no web logging described
+boostcamp|ipad|yes|iosm|iPad screenshots on listing
+boostcamp|mac|no|iosm|Listing not flagged Mac-compatible
+boostcamp|apple_watch|yes|iosn;iosm|Added v270 (2 Dec 2026): "Log sets, see your heart rate and calories, even without your phone"; site FAQ and Oct 2026 comparison page still say there is none
+boostcamp|wear_os|no|site|Site FAQ: "there's no Apple Watch or Wear OS app right now" (Apple Watch part outdated since Dec 2026)
+boostcamp|live_activities|yes|ios|Set and rest timer on Lock Screen and Dynamic Island
+boostcamp|offline_use|yes|ios|"Offline."
+boostcamp|account_required|yes|site|"Download the app, create an account, and pick a program"
+boostcamp|entry_model|Set rows with weight, reps and RPE (rep or RPE ranges); current set highlighted, finished exercises collapse|ios;iosn;boostcamp_best|
+boostcamp|previous_values_prefill|yes|site|"Previous weights, rest timer, and plate calculator are right there"
+boostcamp|rpe_rir|yes|ios;boostcamp_best|Set-level RPE 6-10 in half steps, free; RIR hints in the RPE picker
+boostcamp|supersets_circuits|yes|ios|Free
+boostcamp|drop_sets|yes|ios|Free
+boostcamp|warmup_sets|yes|ios;boostcamp_best|Warm-up templates; free generator limited to 5 uses
+boostcamp|auto_rest_timer|yes|boostcamp_best|Per-exercise auto rest timer, free
+boostcamp|plate_calculator|yes|boostcamp_pro|10 free uses, unlimited on Pro
+boostcamp|one_rm_estimate|yes|ios;boostcamp_best|e1RM (Brzycki); charts are Pro
+boostcamp|cardio_timed|partial|boostcamp_best|Exercises can be logged as timed; cardio logging not described
+boostcamp|custom_exercises|yes|boostcamp_pro|Unlimited on Pro (free cap not stated)
+boostcamp|video_animation|yes|ios|Form videos
+boostcamp|routine_builder|yes|ios;boostcamp_pro|Custom program builder with no cap, free
+boostcamp|program_library|11,000+ (store) to 14,000+ (site) programs incl. 130+ coach programs|ios;boostcamp_pro|Library free; 20+ exclusive coach programs are Pro
+boostcamp|periodised_programs|yes|ios|Coach plans "with progressions, periodization, and deloads" (nSuns, GZCLP, 5/3/1)
+boostcamp|auto_progression|yes|iosn;boostcamp_pro|Auto Progression (Pro), added v266 (2 Oct 2026); works with programs and empty workouts
+boostcamp|ai_plan_generation|yes|ios;iosn|AI Coach builds a multi-week plan from a questionnaire ("Create programs with AI", Mar 2026); Smart Workouts (Dec 2026)
+boostcamp|deload_handling|yes|ios|Inside coach programs
+boostcamp|exercise_charts|yes|boostcamp_pro|Per-exercise records and charts are Pro
+boostcamp|pr_tracking|yes|ios;boostcamp_pro|Live PR badges and PR boards, free
+boostcamp|volume_per_muscle|yes|boostcamp_pro|Muscle Tracker (Pro)
+boostcamp|muscle_heat_map|yes|ios;boostcamp_pro|Per-muscle volume heatmap (Pro)
+boostcamp|strength_score_standards|yes|boostcamp_pro|Strength Score 0-100 (DOTS-based), score view free; level, max and balance views Pro
+boostcamp|body_measurements|partial|iosn|Bodyweight sync with Apple Health (v264); other measurements not found
+boostcamp|progress_photos|partial|iosn|Gym photos on profile and behind share graphics (v268); dated progress-photo comparison not described
+boostcamp|calendar_streaks|yes|iosn;site|History Calendar (v268, Nov 2026); streaks cited on site
+boostcamp|yearly_recap|yes|ios;iosn|Weekly Sunday reports and year-end Wrapped
+boostcamp|feed|yes|iosn|Community social feed (v263, 25 Jul 2026)
+boostcamp|follow|yes|iosn|"follow your friends"
+boostcamp|sharing_cards|yes|iosn|Share graphics with own photo
+boostcamp|apple_health|yes|ios;iosn|Workouts and bodyweight
+boostcamp|csv_export|no|n06|User-reported (Reddit, 29 Jan 2026, via note 06): "lack of data export"; no export in vendor materials
+boostcamp|ai_chat_coach|partial|iosn|AI assistant for support questions only (v267, Oct 2026)
+boostcamp|free_tier_limits|Programs, tracker, RPE, rest timers, PR boards, supersets, drop sets, weekly report, Strength Score view, uncapped program builder free; plate calculator 10 uses; warm-up generator 5 uses|boostcamp_pro;boostcamp_best|Pro: Auto Progression, Personalized Programs, analytics, Muscle Tracker, exclusive programs
+boostcamp|price|$14.99/mo; $59.99/yr (7-day trial on annual)|boostcamp_pro;iosm|
+boostcamp|lifetime_option|no|boostcamp_pro|No lifetime plan on pricing page

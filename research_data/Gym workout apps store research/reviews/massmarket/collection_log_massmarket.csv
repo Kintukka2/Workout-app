@@ -1,0 +1,81 @@
+store,country,app_key,app,app_id,sort,pages_with_reviews,reviews_returned,fetched_utc_first,fetched_utc_last
+app_store,au,betterme,BetterMe,1264546236,mostrecent,4,200,2026-12-11T08:11:25Z,2026-12-11T08:11:29Z
+app_store,gb,betterme,BetterMe,1264546236,mostrecent,4,200,2026-12-11T08:11:30Z,2026-12-11T08:11:34Z
+app_store,us,betterme,BetterMe,1264546236,mostrecent,10,500,2026-12-11T08:11:05Z,2026-12-11T08:11:18Z
+app_store,us,betterme,BetterMe,1264546236,mosthelpful,4,200,2026-12-11T08:11:19Z,2026-12-11T08:11:23Z
+app_store,au,workout_for_women,Workout for Women: Home & Gym,839285684,mostrecent,4,200,2026-12-11T08:11:56Z,2026-12-11T08:12:00Z
+app_store,gb,workout_for_women,Workout for Women: Home & Gym,839285684,mostrecent,4,200,2026-12-11T08:12:02Z,2026-12-11T08:12:06Z
+app_store,us,workout_for_women,Workout for Women: Home & Gym,839285684,mostrecent,10,500,2026-12-11T08:11:36Z,2026-12-11T08:11:49Z
+app_store,us,workout_for_women,Workout for Women: Home & Gym,839285684,mosthelpful,4,200,2026-12-11T08:11:50Z,2026-12-11T08:18:05Z
+app_store,au,justfit,JustFit,1574460221,mostrecent,4,200,2026-12-11T08:12:17Z,2026-12-11T08:12:21Z
+app_store,gb,justfit,JustFit,1574460221,mostrecent,4,200,2026-12-11T08:12:22Z,2026-12-11T08:12:27Z
+app_store,us,justfit,JustFit,1574460221,mostrecent,10,500,2026-12-11T08:12:07Z,2026-12-11T08:18:16Z
+app_store,us,justfit,JustFit,1574460221,mosthelpful,4,200,2026-12-11T08:12:12Z,2026-12-11T08:12:16Z
+app_store,au,gymverse,Gymverse,1048454034,mostrecent,4,200,2026-12-11T08:12:48Z,2026-12-11T08:12:52Z
+app_store,gb,gymverse,Gymverse,1048454034,mostrecent,4,200,2026-12-11T08:12:54Z,2026-12-11T08:12:58Z
+app_store,us,gymverse,Gymverse,1048454034,mostrecent,10,500,2026-12-11T08:12:28Z,2026-12-11T08:12:40Z
+app_store,us,gymverse,Gymverse,1048454034,mosthelpful,4,200,2026-12-11T08:12:42Z,2026-12-11T08:12:46Z
+app_store,au,muscle_booster,Muscle Booster,1446447749,mostrecent,4,200,2026-12-11T08:13:21Z,2026-12-11T08:13:25Z
+app_store,gb,muscle_booster,Muscle Booster,1446447749,mostrecent,4,200,2026-12-11T08:13:26Z,2026-12-11T08:13:30Z
+app_store,us,muscle_booster,Muscle Booster,1446447749,mostrecent,10,500,2026-12-11T08:12:59Z,2026-12-11T08:13:13Z
+app_store,us,muscle_booster,Muscle Booster,1446447749,mosthelpful,4,200,2026-12-11T08:13:15Z,2026-12-11T08:13:19Z
+app_store,us,home_workout,Home Workout - No Equipment,1313192037,mostrecent,10,500,2026-12-11T08:13:32Z,2026-12-11T08:13:44Z
+app_store,us,home_workout,Home Workout - No Equipment,1313192037,mosthelpful,4,200,2026-12-11T08:13:45Z,2026-12-11T08:13:50Z
+app_store,us,seven,Seven,650276551,mostrecent,10,500,2026-12-11T08:13:51Z,2026-12-11T08:21:13Z
+app_store,us,seven,Seven,650276551,mosthelpful,4,200,2026-12-11T08:14:02Z,2026-12-11T08:14:07Z
+app_store,us,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),1099771240,mostrecent,10,500,2026-12-11T08:14:08Z,2026-12-11T08:14:21Z
+app_store,us,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),1099771240,mosthelpful,4,200,2026-12-11T08:14:22Z,2026-12-11T08:14:27Z
+app_store,us,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),1167377348,mostrecent,10,500,2026-12-11T08:14:28Z,2026-12-11T08:14:40Z
+app_store,us,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),1167377348,mosthelpful,4,200,2026-12-11T08:14:42Z,2026-12-11T08:14:46Z
+app_store,us,fitcoach,FitCoach,1438092960,mostrecent,10,500,2026-12-11T08:14:47Z,2026-12-11T08:15:00Z
+app_store,us,fitcoach,FitCoach,1438092960,mosthelpful,4,200,2026-12-11T08:15:01Z,2026-12-11T08:15:05Z
+app_store,us,fitness_coach_luni,Fitness Coach (Luni),1472638797,mostrecent,10,500,2026-12-11T08:15:07Z,2026-12-11T08:15:19Z
+app_store,us,fitness_coach_luni,Fitness Coach (Luni),1472638797,mosthelpful,4,200,2026-12-11T08:15:21Z,2026-12-11T08:15:25Z
+app_store,us,lazyfit,LazyFit,1669413773,mostrecent,10,500,2026-12-11T08:15:26Z,2026-12-11T08:21:17Z
+app_store,us,lazyfit,LazyFit,1669413773,mosthelpful,4,200,2026-12-11T08:15:39Z,2026-12-11T08:15:44Z
+app_store,us,gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),1602190236,mostrecent,2,67,2026-12-11T08:10:35Z,2026-12-11T08:21:31Z
+app_store,us,gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),1602190236,mosthelpful,2,67,2026-12-11T08:10:39Z,2026-12-11T08:21:49Z
+app_store,us,fitify,Fitify,1463386686,mostrecent,5,205,2026-12-11T08:15:45Z,2026-12-11T08:22:09Z
+app_store,us,fitify,Fitify,1463386686,mosthelpful,4,200,2026-12-11T08:15:54Z,2026-12-11T08:15:58Z
+app_store,us,vgfit,Fitness & Bodybuilding (VGFIT),1362318909,mostrecent,1,49,2026-12-11T08:16:00Z,2026-12-11T08:22:28Z
+app_store,us,vgfit,Fitness & Bodybuilding (VGFIT),1362318909,mosthelpful,1,49,2026-12-11T08:16:02Z,2026-12-11T08:22:47Z
+app_store,us,six_pack,Six Pack in 30 Days,1338655056,mostrecent,10,500,2026-12-11T08:16:05Z,2026-12-11T08:16:18Z
+app_store,us,six_pack,Six Pack in 30 Days,1338655056,mosthelpful,4,200,2026-12-11T08:16:19Z,2026-12-11T08:16:24Z
+app_store,us,planet_fitness,Planet Fitness,399857015,mostrecent,10,500,2026-12-11T08:16:25Z,2026-12-11T08:16:37Z
+app_store,us,planet_fitness,Planet Fitness,399857015,mosthelpful,4,200,2026-12-11T08:16:39Z,2026-12-11T08:16:43Z
+google_play,us,betterme,BetterMe,com.gen.workoutme,newest,6,900,2026-12-11T08:38:03.252Z,2026-12-11T08:38:07.978Z
+google_play,us,betterme,BetterMe,com.gen.workoutme,helpful,2,300,2026-12-11T08:38:09.139Z,2026-12-11T08:38:10.048Z
+google_play,us,workout_for_women,Workout for Women: Home & Gym,net.workoutinc.seven_7minutesfitness_forwomen,newest,6,900,2026-12-11T08:38:11.510Z,2026-12-11T08:38:16.584Z
+google_play,us,workout_for_women,Workout for Women: Home & Gym,net.workoutinc.seven_7minutesfitness_forwomen,helpful,2,300,2026-12-11T08:38:17.674Z,2026-12-11T08:38:18.828Z
+google_play,us,justfit,JustFit,fitness.home.workout.weight.loss,newest,6,900,2026-12-11T08:38:20.345Z,2026-12-11T08:38:25.546Z
+google_play,us,justfit,JustFit,fitness.home.workout.weight.loss,helpful,2,300,2026-12-11T08:38:26.593Z,2026-12-11T08:38:27.757Z
+google_play,us,gymverse,Gymverse,com.fitness22.workout,newest,6,900,2026-12-11T08:38:29.368Z,2026-12-11T08:38:34.191Z
+google_play,us,gymverse,Gymverse,com.fitness22.workout,helpful,2,300,2026-12-11T08:38:35.285Z,2026-12-11T08:38:36.423Z
+google_play,us,muscle_booster,Muscle Booster,musclebooster.workout.home.gym.abs.loseweight,newest,6,900,2026-12-11T08:49:45.895Z,2026-12-11T08:49:50.742Z
+google_play,us,muscle_booster,Muscle Booster,musclebooster.workout.home.gym.abs.loseweight,helpful,2,300,2026-12-11T08:49:51.848Z,2026-12-11T08:49:52.686Z
+google_play,us,home_workout,Home Workout - No Equipment,homeworkout.homeworkouts.noequipment,newest,6,900,2026-12-11T08:38:47.328Z,2026-12-11T08:38:51.884Z
+google_play,us,home_workout,Home Workout - No Equipment,homeworkout.homeworkouts.noequipment,helpful,2,300,2026-12-11T08:38:52.959Z,2026-12-11T08:38:54.165Z
+google_play,us,seven,Seven,se.perigee.android.seven,newest,6,900,2026-12-11T08:38:55.654Z,2026-12-11T08:39:00.672Z
+google_play,us,seven,Seven,se.perigee.android.seven,helpful,2,300,2026-12-11T08:39:01.776Z,2026-12-11T08:39:02.976Z
+google_play,us,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),com.popularapp.thirtydayfitnesschallenge,newest,6,900,2026-12-11T08:39:04.545Z,2026-12-11T08:39:09.492Z
+google_play,us,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),com.popularapp.thirtydayfitnesschallenge,helpful,2,300,2026-12-11T08:39:10.593Z,2026-12-11T08:39:11.755Z
+google_play,us,fitcoach,FitCoach,net.workout.lose.weight.fitness.fit.coach,newest,6,900,2026-12-11T08:39:13.208Z,2026-12-11T08:39:18.493Z
+google_play,us,fitcoach,FitCoach,net.workout.lose.weight.fitness.fit.coach,helpful,2,300,2026-12-11T08:39:19.519Z,2026-12-11T08:39:20.649Z
+google_play,us,fitness_coach_leap,Fitness Coach: Weight Loss (Leap),fitnesscoach.workoutplanner.weightloss,newest,6,900,2026-12-11T08:39:22.091Z,2026-12-11T08:39:27.142Z
+google_play,us,fitness_coach_leap,Fitness Coach: Weight Loss (Leap),fitnesscoach.workoutplanner.weightloss,helpful,2,300,2026-12-11T08:39:28.253Z,2026-12-11T08:39:29.315Z
+google_play,us,lazyfit,LazyFit,com.mejordailytracker.app,newest,6,900,2026-12-11T08:39:31.025Z,2026-12-11T08:39:35.950Z
+google_play,us,lazyfit,LazyFit,com.mejordailytracker.app,helpful,2,300,2026-12-11T08:39:37.069Z,2026-12-11T08:39:38.166Z
+google_play,us,madmuscles,MadMuscles,com.amomedia.madmuscles,newest,6,900,2026-12-11T08:39:40.068Z,2026-12-11T08:39:45.193Z
+google_play,us,madmuscles,MadMuscles,com.amomedia.madmuscles,helpful,2,300,2026-12-11T08:39:46.267Z,2026-12-11T08:39:47.247Z
+google_play,us,gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),gymworkout.gym.gymlog.gymtrainer,newest,6,900,2026-12-11T08:39:48.840Z,2026-12-11T08:39:53.580Z
+google_play,us,gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),gymworkout.gym.gymlog.gymtrainer,helpful,2,300,2026-12-11T08:39:54.671Z,2026-12-11T08:39:55.774Z
+google_play,us,fitify,Fitify,com.fitifyworkouts.bodyweight.workoutapp,newest,6,900,2026-12-11T08:39:57.468Z,2026-12-11T08:40:02.387Z
+google_play,us,fitify,Fitify,com.fitifyworkouts.bodyweight.workoutapp,helpful,2,300,2026-12-11T08:40:03.504Z,2026-12-11T08:40:04.629Z
+google_play,us,vgfit,Fitness & Bodybuilding (VGFIT),softin.my.fast.fitness,newest,6,900,2026-12-11T08:40:06.146Z,2026-12-11T08:40:11.150Z
+google_play,us,vgfit,Fitness & Bodybuilding (VGFIT),softin.my.fast.fitness,helpful,2,300,2026-12-11T08:40:12.207Z,2026-12-11T08:40:13.260Z
+google_play,us,six_pack,Six Pack in 30 Days,sixpack.sixpackabs.absworkout,newest,6,900,2026-12-11T08:40:14.673Z,2026-12-11T08:40:20.062Z
+google_play,us,six_pack,Six Pack in 30 Days,sixpack.sixpackabs.absworkout,helpful,2,300,2026-12-11T08:40:21.036Z,2026-12-11T08:40:22.217Z
+google_play,us,planet_fitness,Planet Fitness,com.planetfitness,newest,6,900,2026-12-11T08:40:23.895Z,2026-12-11T08:40:28.803Z
+google_play,us,planet_fitness,Planet Fitness,com.planetfitness,helpful,2,300,2026-12-11T08:40:29.980Z,2026-12-11T08:40:30.931Z
+google_play,us,workout_for_women_leap,Workout for Women: Fitness App (Leap),women.workout.female.fitness,newest,6,900,2026-12-11T08:40:32.576Z,2026-12-11T08:40:37.555Z
+google_play,us,workout_for_women_leap,Workout for Women: Fitness App (Leap),women.workout.female.fitness,helpful,2,300,2026-12-11T08:40:38.705Z,2026-12-11T08:40:39.730Z

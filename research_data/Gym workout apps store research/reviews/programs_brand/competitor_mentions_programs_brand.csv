@@ -1,0 +1,904 @@
+app,store,competitor,competitor_type,reviews_mentioning,from_competitor,to_competitor,mixed,unclear,mean_rating_of_mentioning_reviews,share_1_2_star
+ALL APPS,all,personal trainer (human),offline_alternative,338,8,2,0,328,4.763,0.0325
+ALL APPS,all,YouTube,free_content_or_creator,250,5,17,0,228,3.16,0.412
+ALL APPS,all,Instagram / TikTok,free_content_or_creator,214,0,1,0,213,3.453,0.3505
+ALL APPS,all,Fitbit,wearable_or_health_platform,99,5,3,0,91,3.333,0.3434
+ALL APPS,all,Garmin,wearable_or_health_platform,73,0,1,0,72,3.26,0.3014
+ALL APPS,all,Google Fit / Samsung Health,wearable_or_health_platform,73,0,1,0,72,2.986,0.3836
+ALL APPS,all,pen and paper / notes / spreadsheet,offline_alternative,65,1,7,0,57,2.923,0.4308
+ALL APPS,all,Apple Fitness+,training_app_or_service,55,3,5,0,47,3.364,0.3818
+ALL APPS,all,BODi / Beachbody,training_app_or_service,48,5,4,0,39,4.271,0.1667
+ALL APPS,all,CrossFit,offline_alternative,45,3,1,0,41,4.6,0.0222
+ALL APPS,all,Peloton,training_app_or_service,40,4,1,0,35,3.8,0.25
+ALL APPS,all,MyFitnessPal,nutrition_app,32,1,2,0,29,4.0,0.0625
+ALL APPS,all,Strava,wearable_or_health_platform,27,0,0,0,27,3.0,0.3704
+ALL APPS,all,Fitbod,tracker_or_planner_app,25,7,2,1,15,3.96,0.2
+ALL APPS,all,Nike Training Club,training_app_or_service,16,3,1,0,12,3.375,0.375
+ALL APPS,all,Sweat,training_app_or_service,15,1,3,0,11,3.467,0.3333
+ALL APPS,all,Les Mills,training_app_or_service,12,1,2,0,9,2.75,0.4167
+ALL APPS,all,SHRED,training_app_or_service,11,0,1,0,10,3.182,0.4545
+ALL APPS,all,iFit,training_app_or_service,10,2,0,0,8,3.5,0.2
+ALL APPS,all,Orangetheory,offline_alternative,9,2,0,0,7,4.556,0.1111
+ALL APPS,all,ChatGPT / AI chatbot,ai_chatbot,7,0,0,0,7,2.0,0.8571
+ALL APPS,all,Ladder,training_app_or_service,7,0,2,0,5,3.143,0.2857
+ALL APPS,all,Strong (tracker),tracker_or_planner_app,7,0,1,0,6,3.714,0.1429
+ALL APPS,all,Centr,training_app_or_service,6,0,0,0,6,3.833,0.1667
+ALL APPS,all,JEFIT,tracker_or_planner_app,6,0,2,0,4,2.333,0.6667
+ALL APPS,all,Openfit,training_app_or_service,6,1,0,0,5,2.0,0.8333
+ALL APPS,all,Planet Fitness,offline_alternative,6,1,0,0,5,4.0,0.1667
+ALL APPS,all,Fiit,training_app_or_service,5,0,0,0,5,4.4,0.2
+ALL APPS,all,FitOn,training_app_or_service,5,1,0,0,4,3.0,0.4
+ALL APPS,all,Hevy,tracker_or_planner_app,5,0,1,0,4,2.0,0.6
+ALL APPS,all,Noom,nutrition_app,5,0,0,0,5,4.6,0.0
+ALL APPS,all,WHOOP,wearable_or_health_platform,5,0,0,0,5,3.4,0.4
+ALL APPS,all,WeightWatchers,nutrition_app,5,0,0,0,5,4.2,0.0
+ALL APPS,all,8fit,training_app_or_service,4,1,0,0,3,4.0,0.0
+ALL APPS,all,Aaptiv,training_app_or_service,4,0,1,0,3,3.0,0.5
+ALL APPS,all,Bodybuilding.com,training_app_or_service,4,1,0,0,3,4.75,0.0
+ALL APPS,all,Boostcamp,tracker_or_planner_app,4,0,2,0,2,1.0,1.0
+ALL APPS,all,BetterMe,training_app_or_service,3,0,0,0,3,5.0,0.0
+ALL APPS,all,ClassPass,offline_alternative,3,1,0,0,2,4.0,0.0
+ALL APPS,all,Gymshark,training_app_or_service,3,0,0,0,3,2.333,0.6667
+ALL APPS,all,Alive (Whitney Simmons),training_app_or_service,2,0,0,0,2,3.5,0.5
+ALL APPS,all,Alo Moves,training_app_or_service,2,0,0,0,2,5.0,0.0
+ALL APPS,all,Asana Rebel,training_app_or_service,2,0,0,0,2,4.5,0.0
+ALL APPS,all,F45,offline_alternative,2,1,0,0,1,4.5,0.0
+ALL APPS,all,Gymverse,tracker_or_planner_app,2,0,0,0,2,2.5,0.5
+ALL APPS,all,Melissa Wood Health,training_app_or_service,2,1,0,0,1,4.5,0.0
+ALL APPS,all,Pvolve,training_app_or_service,2,0,0,0,2,4.0,0.0
+ALL APPS,all,RP Hypertrophy,tracker_or_planner_app,2,0,1,0,1,1.0,1.0
+ALL APPS,all,Sculpt Society,training_app_or_service,2,0,0,0,2,4.0,0.0
+ALL APPS,all,The Body Coach,training_app_or_service,2,0,0,0,2,5.0,0.0
+ALL APPS,all,Tonal,training_app_or_service,2,0,0,0,2,3.0,0.5
+ALL APPS,all,Alpha Progression,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+ALL APPS,all,Chloe Ting,free_content_or_creator,1,0,0,0,1,4.0,0.0
+ALL APPS,all,Daily Burn,training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,all,Down Dog,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,all,Echelon,training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,all,EvolveYou,training_app_or_service,1,0,0,0,1,4.0,0.0
+ALL APPS,all,Freeletics,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,all,Future,training_app_or_service,1,0,0,0,1,4.0,0.0
+ALL APPS,all,Madeline Moves,training_app_or_service,1,1,0,0,0,5.0,0.0
+ALL APPS,all,StrongLifts,tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+ALL APPS,all,Tone It Up,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,all,TrainHeroic,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+ALL APPS,all,V Shred,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,all,Zwift,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,appstore,personal trainer (human),offline_alternative,251,7,2,0,242,4.737,0.0398
+ALL APPS,appstore,Instagram / TikTok,free_content_or_creator,156,0,0,0,156,3.872,0.2436
+ALL APPS,appstore,YouTube,free_content_or_creator,125,2,10,0,113,3.56,0.312
+ALL APPS,appstore,Apple Fitness+,training_app_or_service,54,3,5,0,46,3.333,0.3889
+ALL APPS,appstore,Fitbit,wearable_or_health_platform,45,4,1,0,40,3.289,0.3556
+ALL APPS,appstore,pen and paper / notes / spreadsheet,offline_alternative,43,1,3,0,39,3.256,0.3488
+ALL APPS,appstore,CrossFit,offline_alternative,42,3,1,0,38,4.667,0.0
+ALL APPS,appstore,Peloton,training_app_or_service,38,4,1,0,33,3.921,0.2105
+ALL APPS,appstore,Garmin,wearable_or_health_platform,37,0,1,0,36,2.946,0.4054
+ALL APPS,appstore,BODi / Beachbody,training_app_or_service,35,4,2,0,29,4.314,0.1714
+ALL APPS,appstore,Fitbod,tracker_or_planner_app,21,6,2,1,12,4.238,0.1429
+ALL APPS,appstore,MyFitnessPal,nutrition_app,19,1,1,0,17,4.053,0.0526
+ALL APPS,appstore,Strava,wearable_or_health_platform,18,0,0,0,18,3.222,0.2778
+ALL APPS,appstore,Sweat,training_app_or_service,14,1,3,0,10,3.643,0.2857
+ALL APPS,appstore,Nike Training Club,training_app_or_service,11,1,1,0,9,3.818,0.1818
+ALL APPS,appstore,SHRED,training_app_or_service,10,0,1,0,9,3.0,0.5
+ALL APPS,appstore,Les Mills,training_app_or_service,8,1,0,0,7,3.5,0.125
+ALL APPS,appstore,Orangetheory,offline_alternative,7,0,0,0,7,4.429,0.1429
+ALL APPS,appstore,Strong (tracker),tracker_or_planner_app,6,0,1,0,5,3.5,0.1667
+ALL APPS,appstore,Centr,training_app_or_service,5,0,0,0,5,3.6,0.2
+ALL APPS,appstore,Ladder,training_app_or_service,5,0,2,0,3,2.8,0.4
+ALL APPS,appstore,Planet Fitness,offline_alternative,5,1,0,0,4,4.6,0.0
+ALL APPS,appstore,WHOOP,wearable_or_health_platform,5,0,0,0,5,3.4,0.4
+ALL APPS,appstore,Bodybuilding.com,training_app_or_service,4,1,0,0,3,4.75,0.0
+ALL APPS,appstore,Fiit,training_app_or_service,4,0,0,0,4,5.0,0.0
+ALL APPS,appstore,Aaptiv,training_app_or_service,3,0,1,0,2,3.333,0.3333
+ALL APPS,appstore,BetterMe,training_app_or_service,3,0,0,0,3,5.0,0.0
+ALL APPS,appstore,Boostcamp,tracker_or_planner_app,3,0,2,0,1,1.0,1.0
+ALL APPS,appstore,ChatGPT / AI chatbot,ai_chatbot,3,0,0,0,3,1.667,1.0
+ALL APPS,appstore,ClassPass,offline_alternative,3,1,0,0,2,4.0,0.0
+ALL APPS,appstore,FitOn,training_app_or_service,3,0,0,0,3,3.0,0.3333
+ALL APPS,appstore,Hevy,tracker_or_planner_app,3,0,1,0,2,2.0,0.6667
+ALL APPS,appstore,JEFIT,tracker_or_planner_app,3,0,1,0,2,3.333,0.3333
+ALL APPS,appstore,Openfit,training_app_or_service,3,1,0,0,2,2.333,0.6667
+ALL APPS,appstore,WeightWatchers,nutrition_app,3,0,0,0,3,5.0,0.0
+ALL APPS,appstore,iFit,training_app_or_service,3,1,0,0,2,3.0,0.3333
+ALL APPS,appstore,Alo Moves,training_app_or_service,2,0,0,0,2,5.0,0.0
+ALL APPS,appstore,Asana Rebel,training_app_or_service,2,0,0,0,2,4.5,0.0
+ALL APPS,appstore,Gymverse,tracker_or_planner_app,2,0,0,0,2,2.5,0.5
+ALL APPS,appstore,Melissa Wood Health,training_app_or_service,2,1,0,0,1,4.5,0.0
+ALL APPS,appstore,Noom,nutrition_app,2,0,0,0,2,5.0,0.0
+ALL APPS,appstore,Pvolve,training_app_or_service,2,0,0,0,2,4.0,0.0
+ALL APPS,appstore,Tonal,training_app_or_service,2,0,0,0,2,3.0,0.5
+ALL APPS,appstore,8fit,training_app_or_service,1,0,0,0,1,4.0,0.0
+ALL APPS,appstore,Alive (Whitney Simmons),training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,appstore,Alpha Progression,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+ALL APPS,appstore,Chloe Ting,free_content_or_creator,1,0,0,0,1,4.0,0.0
+ALL APPS,appstore,Daily Burn,training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,appstore,Down Dog,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,appstore,Echelon,training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,appstore,EvolveYou,training_app_or_service,1,0,0,0,1,4.0,0.0
+ALL APPS,appstore,F45,offline_alternative,1,1,0,0,0,4.0,0.0
+ALL APPS,appstore,Future,training_app_or_service,1,0,0,0,1,4.0,0.0
+ALL APPS,appstore,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+ALL APPS,appstore,Gymshark,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,appstore,Madeline Moves,training_app_or_service,1,1,0,0,0,5.0,0.0
+ALL APPS,appstore,RP Hypertrophy,tracker_or_planner_app,1,0,1,0,0,1.0,1.0
+ALL APPS,appstore,Sculpt Society,training_app_or_service,1,0,0,0,1,3.0,0.0
+ALL APPS,appstore,StrongLifts,tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+ALL APPS,appstore,The Body Coach,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,appstore,Tone It Up,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,appstore,TrainHeroic,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+ALL APPS,appstore,V Shred,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,appstore,Zwift,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,googleplay,YouTube,free_content_or_creator,125,3,7,0,115,2.76,0.512
+ALL APPS,googleplay,personal trainer (human),offline_alternative,87,1,0,0,86,4.839,0.0115
+ALL APPS,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,72,0,1,0,71,3.014,0.375
+ALL APPS,googleplay,Instagram / TikTok,free_content_or_creator,58,0,1,0,57,2.328,0.6379
+ALL APPS,googleplay,Fitbit,wearable_or_health_platform,54,1,2,0,51,3.37,0.3333
+ALL APPS,googleplay,Garmin,wearable_or_health_platform,36,0,0,0,36,3.583,0.1944
+ALL APPS,googleplay,pen and paper / notes / spreadsheet,offline_alternative,22,0,4,0,18,2.273,0.5909
+ALL APPS,googleplay,BODi / Beachbody,training_app_or_service,13,1,2,0,10,4.154,0.1538
+ALL APPS,googleplay,MyFitnessPal,nutrition_app,13,0,1,0,12,3.923,0.0769
+ALL APPS,googleplay,Strava,wearable_or_health_platform,9,0,0,0,9,2.556,0.5556
+ALL APPS,googleplay,iFit,training_app_or_service,7,1,0,0,6,3.714,0.1429
+ALL APPS,googleplay,Nike Training Club,training_app_or_service,5,2,0,0,3,2.4,0.8
+ALL APPS,googleplay,ChatGPT / AI chatbot,ai_chatbot,4,0,0,0,4,2.25,0.75
+ALL APPS,googleplay,Fitbod,tracker_or_planner_app,4,1,0,0,3,2.5,0.5
+ALL APPS,googleplay,Les Mills,training_app_or_service,4,0,2,0,2,1.25,1.0
+ALL APPS,googleplay,8fit,training_app_or_service,3,1,0,0,2,4.0,0.0
+ALL APPS,googleplay,CrossFit,offline_alternative,3,0,0,0,3,3.667,0.3333
+ALL APPS,googleplay,JEFIT,tracker_or_planner_app,3,0,1,0,2,1.333,1.0
+ALL APPS,googleplay,Noom,nutrition_app,3,0,0,0,3,4.333,0.0
+ALL APPS,googleplay,Openfit,training_app_or_service,3,0,0,0,3,1.667,1.0
+ALL APPS,googleplay,FitOn,training_app_or_service,2,1,0,0,1,3.0,0.5
+ALL APPS,googleplay,Gymshark,training_app_or_service,2,0,0,0,2,1.0,1.0
+ALL APPS,googleplay,Hevy,tracker_or_planner_app,2,0,0,0,2,2.0,0.5
+ALL APPS,googleplay,Ladder,training_app_or_service,2,0,0,0,2,4.0,0.0
+ALL APPS,googleplay,Orangetheory,offline_alternative,2,2,0,0,0,5.0,0.0
+ALL APPS,googleplay,Peloton,training_app_or_service,2,0,0,0,2,1.5,1.0
+ALL APPS,googleplay,WeightWatchers,nutrition_app,2,0,0,0,2,3.0,0.0
+ALL APPS,googleplay,Aaptiv,training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,googleplay,Alive (Whitney Simmons),training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Apple Fitness+,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Boostcamp,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+ALL APPS,googleplay,Centr,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,F45,offline_alternative,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Fiit,training_app_or_service,1,0,0,0,1,2.0,1.0
+ALL APPS,googleplay,Freeletics,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Planet Fitness,offline_alternative,1,0,0,0,1,1.0,1.0
+ALL APPS,googleplay,RP Hypertrophy,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+ALL APPS,googleplay,SHRED,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Sculpt Society,training_app_or_service,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+ALL APPS,googleplay,Sweat,training_app_or_service,1,0,0,0,1,1.0,1.0
+ALL APPS,googleplay,The Body Coach,training_app_or_service,1,0,0,0,1,5.0,0.0
+Ladder,all,personal trainer (human),offline_alternative,60,1,2,0,57,4.967,0.0
+Ladder,all,Instagram / TikTok,free_content_or_creator,24,0,0,0,24,4.708,0.0833
+Ladder,all,CrossFit,offline_alternative,9,1,0,0,8,5.0,0.0
+Ladder,all,Peloton,training_app_or_service,9,2,1,0,6,5.0,0.0
+Ladder,all,YouTube,free_content_or_creator,8,0,0,0,8,4.875,0.0
+Ladder,all,BODi / Beachbody,training_app_or_service,6,2,1,0,3,5.0,0.0
+Ladder,all,MyFitnessPal,nutrition_app,5,1,1,0,3,4.8,0.0
+Ladder,all,Fitbod,tracker_or_planner_app,4,2,0,1,1,5.0,0.0
+Ladder,all,Garmin,wearable_or_health_platform,4,0,0,0,4,3.75,0.25
+Ladder,all,Apple Fitness+,training_app_or_service,3,0,0,0,3,4.333,0.0
+Ladder,all,Bodybuilding.com,training_app_or_service,2,0,0,0,2,5.0,0.0
+Ladder,all,Fiit,training_app_or_service,2,0,0,0,2,5.0,0.0
+Ladder,all,pen and paper / notes / spreadsheet,offline_alternative,2,0,0,0,2,5.0,0.0
+Ladder,all,Alpha Progression,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+Ladder,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,2.0,1.0
+Ladder,all,Fitbit,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Ladder,all,JEFIT,tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Ladder,all,Planet Fitness,offline_alternative,1,0,0,0,1,5.0,0.0
+Ladder,all,SHRED,training_app_or_service,1,0,1,0,0,3.0,0.0
+Ladder,all,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Ladder,all,StrongLifts,tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Ladder,all,WHOOP,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Ladder,appstore,personal trainer (human),offline_alternative,60,1,2,0,57,4.967,0.0
+Ladder,appstore,Instagram / TikTok,free_content_or_creator,24,0,0,0,24,4.708,0.0833
+Ladder,appstore,CrossFit,offline_alternative,9,1,0,0,8,5.0,0.0
+Ladder,appstore,Peloton,training_app_or_service,9,2,1,0,6,5.0,0.0
+Ladder,appstore,YouTube,free_content_or_creator,8,0,0,0,8,4.875,0.0
+Ladder,appstore,BODi / Beachbody,training_app_or_service,6,2,1,0,3,5.0,0.0
+Ladder,appstore,MyFitnessPal,nutrition_app,5,1,1,0,3,4.8,0.0
+Ladder,appstore,Fitbod,tracker_or_planner_app,4,2,0,1,1,5.0,0.0
+Ladder,appstore,Garmin,wearable_or_health_platform,4,0,0,0,4,3.75,0.25
+Ladder,appstore,Apple Fitness+,training_app_or_service,3,0,0,0,3,4.333,0.0
+Ladder,appstore,Bodybuilding.com,training_app_or_service,2,0,0,0,2,5.0,0.0
+Ladder,appstore,Fiit,training_app_or_service,2,0,0,0,2,5.0,0.0
+Ladder,appstore,pen and paper / notes / spreadsheet,offline_alternative,2,0,0,0,2,5.0,0.0
+Ladder,appstore,Alpha Progression,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+Ladder,appstore,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,2.0,1.0
+Ladder,appstore,Fitbit,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Ladder,appstore,JEFIT,tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Ladder,appstore,Planet Fitness,offline_alternative,1,0,0,0,1,5.0,0.0
+Ladder,appstore,SHRED,training_app_or_service,1,0,1,0,0,3.0,0.0
+Ladder,appstore,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Ladder,appstore,StrongLifts,tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Ladder,appstore,WHOOP,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Nike Training Club,all,YouTube,free_content_or_creator,34,2,1,0,31,1.912,0.7647
+Nike Training Club,all,personal trainer (human),offline_alternative,23,1,0,0,22,4.522,0.087
+Nike Training Club,all,Apple Fitness+,training_app_or_service,11,0,1,0,10,3.636,0.3636
+Nike Training Club,all,Google Fit / Samsung Health,wearable_or_health_platform,9,0,0,0,9,3.222,0.2222
+Nike Training Club,all,Fitbit,wearable_or_health_platform,3,1,0,0,2,4.333,0.0
+Nike Training Club,all,Instagram / TikTok,free_content_or_creator,3,0,0,0,3,2.333,0.6667
+Nike Training Club,all,Peloton,training_app_or_service,3,0,0,0,3,4.0,0.0
+Nike Training Club,all,pen and paper / notes / spreadsheet,offline_alternative,3,0,2,0,1,1.0,1.0
+Nike Training Club,all,Garmin,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Nike Training Club,all,Alo Moves,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,all,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,all,BetterMe,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,all,Chloe Ting,free_content_or_creator,1,0,0,0,1,4.0,0.0
+Nike Training Club,all,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+Nike Training Club,all,Down Dog,training_app_or_service,1,0,0,0,1,1.0,1.0
+Nike Training Club,all,FitOn,training_app_or_service,1,0,0,0,1,2.0,1.0
+Nike Training Club,all,Future,training_app_or_service,1,0,0,0,1,4.0,0.0
+Nike Training Club,all,Gymshark,training_app_or_service,1,0,0,0,1,1.0,1.0
+Nike Training Club,all,Ladder,training_app_or_service,1,0,0,0,1,4.0,0.0
+Nike Training Club,all,Planet Fitness,offline_alternative,1,0,0,0,1,3.0,0.0
+Nike Training Club,all,Strava,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+Nike Training Club,all,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,YouTube,free_content_or_creator,19,0,1,0,18,2.105,0.7368
+Nike Training Club,appstore,personal trainer (human),offline_alternative,19,1,0,0,18,4.632,0.0526
+Nike Training Club,appstore,Apple Fitness+,training_app_or_service,11,0,1,0,10,3.636,0.3636
+Nike Training Club,appstore,Instagram / TikTok,free_content_or_creator,3,0,0,0,3,2.333,0.6667
+Nike Training Club,appstore,Peloton,training_app_or_service,3,0,0,0,3,4.0,0.0
+Nike Training Club,appstore,Alo Moves,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,BetterMe,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,Chloe Ting,free_content_or_creator,1,0,0,0,1,4.0,0.0
+Nike Training Club,appstore,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,Down Dog,training_app_or_service,1,0,0,0,1,1.0,1.0
+Nike Training Club,appstore,FitOn,training_app_or_service,1,0,0,0,1,2.0,1.0
+Nike Training Club,appstore,Fitbit,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,Future,training_app_or_service,1,0,0,0,1,4.0,0.0
+Nike Training Club,appstore,Planet Fitness,offline_alternative,1,0,0,0,1,3.0,0.0
+Nike Training Club,appstore,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Nike Training Club,appstore,pen and paper / notes / spreadsheet,offline_alternative,1,0,1,0,0,1.0,1.0
+Nike Training Club,googleplay,YouTube,free_content_or_creator,15,2,0,0,13,1.667,0.8
+Nike Training Club,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,9,0,0,0,9,3.222,0.2222
+Nike Training Club,googleplay,personal trainer (human),offline_alternative,4,0,0,0,4,4.0,0.25
+Nike Training Club,googleplay,Fitbit,wearable_or_health_platform,2,1,0,0,1,4.0,0.0
+Nike Training Club,googleplay,Garmin,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Nike Training Club,googleplay,pen and paper / notes / spreadsheet,offline_alternative,2,0,1,0,1,1.0,1.0
+Nike Training Club,googleplay,Gymshark,training_app_or_service,1,0,0,0,1,1.0,1.0
+Nike Training Club,googleplay,Ladder,training_app_or_service,1,0,0,0,1,4.0,0.0
+Nike Training Club,googleplay,Strava,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+FitOn,all,Fitbit,wearable_or_health_platform,32,0,1,0,31,3.656,0.25
+FitOn,all,YouTube,free_content_or_creator,17,0,5,0,12,2.412,0.5882
+FitOn,all,Instagram / TikTok,free_content_or_creator,16,0,0,0,16,4.25,0.125
+FitOn,all,personal trainer (human),offline_alternative,16,0,0,0,16,4.438,0.125
+FitOn,all,Google Fit / Samsung Health,wearable_or_health_platform,14,0,0,0,14,2.786,0.4286
+FitOn,all,Garmin,wearable_or_health_platform,13,0,1,0,12,2.769,0.3846
+FitOn,all,Apple Fitness+,training_app_or_service,8,1,0,0,7,3.375,0.5
+FitOn,all,BODi / Beachbody,training_app_or_service,8,1,2,0,5,3.875,0.25
+FitOn,all,CrossFit,offline_alternative,6,1,0,0,5,5.0,0.0
+FitOn,all,Nike Training Club,training_app_or_service,4,2,0,0,2,3.25,0.5
+FitOn,all,Noom,nutrition_app,4,0,0,0,4,4.5,0.0
+FitOn,all,Sweat,training_app_or_service,2,0,0,0,2,5.0,0.0
+FitOn,all,WeightWatchers,nutrition_app,2,0,0,0,2,4.0,0.0
+FitOn,all,8fit,training_app_or_service,1,0,0,0,1,4.0,0.0
+FitOn,all,Aaptiv,training_app_or_service,1,0,1,0,0,2.0,1.0
+FitOn,all,Asana Rebel,training_app_or_service,1,0,0,0,1,4.0,0.0
+FitOn,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,5.0,0.0
+FitOn,all,ClassPass,offline_alternative,1,1,0,0,0,5.0,0.0
+FitOn,all,Fiit,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,all,Fitbod,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+FitOn,all,Les Mills,training_app_or_service,1,1,0,0,0,5.0,0.0
+FitOn,all,Openfit,training_app_or_service,1,0,0,0,1,2.0,1.0
+FitOn,all,Orangetheory,offline_alternative,1,0,0,0,1,5.0,0.0
+FitOn,all,Planet Fitness,offline_alternative,1,1,0,0,0,5.0,0.0
+FitOn,all,SHRED,training_app_or_service,1,0,0,0,1,1.0,1.0
+FitOn,all,Sculpt Society,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,all,Strava,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+FitOn,all,The Body Coach,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,appstore,Fitbit,wearable_or_health_platform,14,0,0,0,14,4.214,0.1429
+FitOn,appstore,Instagram / TikTok,free_content_or_creator,14,0,0,0,14,4.429,0.1429
+FitOn,appstore,personal trainer (human),offline_alternative,8,0,0,0,8,3.875,0.25
+FitOn,appstore,Apple Fitness+,training_app_or_service,7,1,0,0,6,3.143,0.5714
+FitOn,appstore,YouTube,free_content_or_creator,7,0,3,0,4,2.143,0.7143
+FitOn,appstore,CrossFit,offline_alternative,6,1,0,0,5,5.0,0.0
+FitOn,appstore,Garmin,wearable_or_health_platform,6,0,1,0,5,2.667,0.5
+FitOn,appstore,BODi / Beachbody,training_app_or_service,5,1,1,0,3,4.0,0.2
+FitOn,appstore,Sweat,training_app_or_service,2,0,0,0,2,5.0,0.0
+FitOn,appstore,8fit,training_app_or_service,1,0,0,0,1,4.0,0.0
+FitOn,appstore,Aaptiv,training_app_or_service,1,0,1,0,0,2.0,1.0
+FitOn,appstore,Asana Rebel,training_app_or_service,1,0,0,0,1,4.0,0.0
+FitOn,appstore,ClassPass,offline_alternative,1,1,0,0,0,5.0,0.0
+FitOn,appstore,Fiit,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,appstore,Fitbod,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+FitOn,appstore,Les Mills,training_app_or_service,1,1,0,0,0,5.0,0.0
+FitOn,appstore,Nike Training Club,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,appstore,Noom,nutrition_app,1,0,0,0,1,5.0,0.0
+FitOn,appstore,Openfit,training_app_or_service,1,0,0,0,1,2.0,1.0
+FitOn,appstore,Orangetheory,offline_alternative,1,0,0,0,1,5.0,0.0
+FitOn,appstore,Planet Fitness,offline_alternative,1,1,0,0,0,5.0,0.0
+FitOn,appstore,SHRED,training_app_or_service,1,0,0,0,1,1.0,1.0
+FitOn,appstore,The Body Coach,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,appstore,WeightWatchers,nutrition_app,1,0,0,0,1,5.0,0.0
+FitOn,googleplay,Fitbit,wearable_or_health_platform,18,0,1,0,17,3.222,0.3333
+FitOn,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,14,0,0,0,14,2.786,0.4286
+FitOn,googleplay,YouTube,free_content_or_creator,10,0,2,0,8,2.6,0.5
+FitOn,googleplay,personal trainer (human),offline_alternative,8,0,0,0,8,5.0,0.0
+FitOn,googleplay,Garmin,wearable_or_health_platform,7,0,0,0,7,2.857,0.2857
+FitOn,googleplay,BODi / Beachbody,training_app_or_service,3,0,1,0,2,3.667,0.3333
+FitOn,googleplay,Nike Training Club,training_app_or_service,3,2,0,0,1,2.667,0.6667
+FitOn,googleplay,Noom,nutrition_app,3,0,0,0,3,4.333,0.0
+FitOn,googleplay,Instagram / TikTok,free_content_or_creator,2,0,0,0,2,3.0,0.0
+FitOn,googleplay,Apple Fitness+,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,googleplay,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,5.0,0.0
+FitOn,googleplay,Sculpt Society,training_app_or_service,1,0,0,0,1,5.0,0.0
+FitOn,googleplay,Strava,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+FitOn,googleplay,WeightWatchers,nutrition_app,1,0,0,0,1,3.0,0.0
+Peloton,all,Garmin,wearable_or_health_platform,16,0,0,0,16,2.438,0.5
+Peloton,all,Apple Fitness+,training_app_or_service,15,2,3,0,10,2.933,0.5333
+Peloton,all,Fitbit,wearable_or_health_platform,14,0,0,0,14,2.5,0.7143
+Peloton,all,YouTube,free_content_or_creator,14,0,2,0,12,2.286,0.6429
+Peloton,all,Google Fit / Samsung Health,wearable_or_health_platform,11,0,0,0,11,1.636,0.8182
+Peloton,all,Strava,wearable_or_health_platform,11,0,0,0,11,2.727,0.4545
+Peloton,all,personal trainer (human),offline_alternative,7,0,0,0,7,5.0,0.0
+Peloton,all,Instagram / TikTok,free_content_or_creator,6,0,0,0,6,2.167,0.6667
+Peloton,all,Les Mills,training_app_or_service,5,0,2,0,3,2.0,0.6
+Peloton,all,iFit,training_app_or_service,5,2,0,0,3,3.8,0.2
+Peloton,all,Nike Training Club,training_app_or_service,3,0,0,0,3,3.667,0.3333
+Peloton,all,BODi / Beachbody,training_app_or_service,2,0,0,0,2,5.0,0.0
+Peloton,all,CrossFit,offline_alternative,2,0,0,0,2,5.0,0.0
+Peloton,all,Fiit,training_app_or_service,2,0,0,0,2,3.5,0.5
+Peloton,all,Orangetheory,offline_alternative,2,0,0,0,2,5.0,0.0
+Peloton,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,1.0,1.0
+Peloton,all,ClassPass,offline_alternative,1,0,0,0,1,4.0,0.0
+Peloton,all,Zwift,training_app_or_service,1,0,0,0,1,1.0,1.0
+Peloton,appstore,Apple Fitness+,training_app_or_service,15,2,3,0,10,2.933,0.5333
+Peloton,appstore,Garmin,wearable_or_health_platform,7,0,0,0,7,2.714,0.4286
+Peloton,appstore,Strava,wearable_or_health_platform,6,0,0,0,6,3.5,0.1667
+Peloton,appstore,personal trainer (human),offline_alternative,5,0,0,0,5,5.0,0.0
+Peloton,appstore,Fitbit,wearable_or_health_platform,4,0,0,0,4,3.75,0.25
+Peloton,appstore,YouTube,free_content_or_creator,3,0,0,0,3,3.0,0.3333
+Peloton,appstore,CrossFit,offline_alternative,2,0,0,0,2,5.0,0.0
+Peloton,appstore,Les Mills,training_app_or_service,2,0,0,0,2,3.0,0.0
+Peloton,appstore,Nike Training Club,training_app_or_service,2,0,0,0,2,4.5,0.0
+Peloton,appstore,Orangetheory,offline_alternative,2,0,0,0,2,5.0,0.0
+Peloton,appstore,iFit,training_app_or_service,2,1,0,0,1,3.0,0.5
+Peloton,appstore,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+Peloton,appstore,ClassPass,offline_alternative,1,0,0,0,1,4.0,0.0
+Peloton,appstore,Fiit,training_app_or_service,1,0,0,0,1,5.0,0.0
+Peloton,appstore,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,2.0,1.0
+Peloton,appstore,Zwift,training_app_or_service,1,0,0,0,1,1.0,1.0
+Peloton,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,11,0,0,0,11,1.636,0.8182
+Peloton,googleplay,YouTube,free_content_or_creator,11,0,2,0,9,2.091,0.7273
+Peloton,googleplay,Fitbit,wearable_or_health_platform,10,0,0,0,10,2.0,0.9
+Peloton,googleplay,Garmin,wearable_or_health_platform,9,0,0,0,9,2.222,0.5556
+Peloton,googleplay,Instagram / TikTok,free_content_or_creator,5,0,0,0,5,2.2,0.6
+Peloton,googleplay,Strava,wearable_or_health_platform,5,0,0,0,5,1.8,0.8
+Peloton,googleplay,Les Mills,training_app_or_service,3,0,2,0,1,1.333,1.0
+Peloton,googleplay,iFit,training_app_or_service,3,1,0,0,2,4.333,0.0
+Peloton,googleplay,personal trainer (human),offline_alternative,2,0,0,0,2,5.0,0.0
+Peloton,googleplay,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+Peloton,googleplay,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,1.0,1.0
+Peloton,googleplay,Fiit,training_app_or_service,1,0,0,0,1,2.0,1.0
+Peloton,googleplay,Nike Training Club,training_app_or_service,1,0,0,0,1,2.0,1.0
+Peloton Strength+,all,personal trainer (human),offline_alternative,10,1,0,0,9,4.9,0.0
+Peloton Strength+,all,Fitbod,tracker_or_planner_app,8,3,0,0,5,4.625,0.0
+Peloton Strength+,all,Strava,wearable_or_health_platform,6,0,0,0,6,3.333,0.1667
+Peloton Strength+,all,Ladder,training_app_or_service,3,0,1,0,2,3.333,0.3333
+Peloton Strength+,all,pen and paper / notes / spreadsheet,offline_alternative,2,0,0,0,2,4.5,0.0
+Peloton Strength+,all,Apple Fitness+,training_app_or_service,1,0,0,0,1,3.0,0.0
+Peloton Strength+,all,CrossFit,offline_alternative,1,0,0,0,1,3.0,0.0
+Peloton Strength+,all,Garmin,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+Peloton Strength+,all,Les Mills,training_app_or_service,1,0,0,0,1,4.0,0.0
+Peloton Strength+,all,Planet Fitness,offline_alternative,1,0,0,0,1,5.0,0.0
+Peloton Strength+,all,Tonal,training_app_or_service,1,0,0,0,1,5.0,0.0
+Peloton Strength+,all,YouTube,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Peloton Strength+,appstore,personal trainer (human),offline_alternative,10,1,0,0,9,4.9,0.0
+Peloton Strength+,appstore,Fitbod,tracker_or_planner_app,7,2,0,0,5,4.714,0.0
+Peloton Strength+,appstore,Strava,wearable_or_health_platform,6,0,0,0,6,3.333,0.1667
+Peloton Strength+,appstore,Ladder,training_app_or_service,3,0,1,0,2,3.333,0.3333
+Peloton Strength+,appstore,pen and paper / notes / spreadsheet,offline_alternative,2,0,0,0,2,4.5,0.0
+Peloton Strength+,appstore,Apple Fitness+,training_app_or_service,1,0,0,0,1,3.0,0.0
+Peloton Strength+,appstore,CrossFit,offline_alternative,1,0,0,0,1,3.0,0.0
+Peloton Strength+,appstore,Garmin,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+Peloton Strength+,appstore,Les Mills,training_app_or_service,1,0,0,0,1,4.0,0.0
+Peloton Strength+,appstore,Planet Fitness,offline_alternative,1,0,0,0,1,5.0,0.0
+Peloton Strength+,appstore,Tonal,training_app_or_service,1,0,0,0,1,5.0,0.0
+Peloton Strength+,appstore,YouTube,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Peloton Strength+,googleplay,Fitbod,tracker_or_planner_app,1,1,0,0,0,4.0,0.0
+Sweat,all,personal trainer (human),offline_alternative,42,0,0,0,42,4.905,0.0
+Sweat,all,Instagram / TikTok,free_content_or_creator,20,0,0,0,20,4.25,0.15
+Sweat,all,Garmin,wearable_or_health_platform,15,0,0,0,15,4.333,0.0
+Sweat,all,Fitbit,wearable_or_health_platform,12,0,1,0,11,3.917,0.0833
+Sweat,all,Google Fit / Samsung Health,wearable_or_health_platform,10,0,0,0,10,3.5,0.2
+Sweat,all,YouTube,free_content_or_creator,10,0,1,0,9,2.9,0.5
+Sweat,all,CrossFit,offline_alternative,7,1,1,0,5,4.714,0.0
+Sweat,all,MyFitnessPal,nutrition_app,6,0,0,0,6,4.0,0.0
+Sweat,all,pen and paper / notes / spreadsheet,offline_alternative,5,0,0,0,5,3.8,0.0
+Sweat,all,Apple Fitness+,training_app_or_service,4,0,0,0,4,4.0,0.0
+Sweat,all,BODi / Beachbody,training_app_or_service,4,0,0,0,4,5.0,0.0
+Sweat,all,Peloton,training_app_or_service,3,0,0,0,3,4.667,0.0
+Sweat,all,iFit,training_app_or_service,3,0,0,0,3,2.333,0.3333
+Sweat,all,Nike Training Club,training_app_or_service,2,0,0,0,2,3.5,0.5
+Sweat,all,8fit,training_app_or_service,1,0,0,0,1,3.0,0.0
+Sweat,all,EvolveYou,training_app_or_service,1,0,0,0,1,4.0,0.0
+Sweat,all,F45,offline_alternative,1,0,0,0,1,5.0,0.0
+Sweat,all,Ladder,training_app_or_service,1,0,0,0,1,1.0,1.0
+Sweat,all,Planet Fitness,offline_alternative,1,0,0,0,1,1.0,1.0
+Sweat,all,Strava,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Sweat,appstore,personal trainer (human),offline_alternative,24,0,0,0,24,5.0,0.0
+Sweat,appstore,Instagram / TikTok,free_content_or_creator,16,0,0,0,16,4.312,0.125
+Sweat,appstore,CrossFit,offline_alternative,7,1,1,0,5,4.714,0.0
+Sweat,appstore,Apple Fitness+,training_app_or_service,4,0,0,0,4,4.0,0.0
+Sweat,appstore,BODi / Beachbody,training_app_or_service,4,0,0,0,4,5.0,0.0
+Sweat,appstore,pen and paper / notes / spreadsheet,offline_alternative,4,0,0,0,4,3.75,0.0
+Sweat,appstore,MyFitnessPal,nutrition_app,3,0,0,0,3,3.667,0.0
+Sweat,appstore,Peloton,training_app_or_service,3,0,0,0,3,4.667,0.0
+Sweat,appstore,Fitbit,wearable_or_health_platform,2,0,0,0,2,3.5,0.0
+Sweat,appstore,Garmin,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Sweat,appstore,YouTube,free_content_or_creator,2,0,0,0,2,4.0,0.0
+Sweat,appstore,EvolveYou,training_app_or_service,1,0,0,0,1,4.0,0.0
+Sweat,appstore,Ladder,training_app_or_service,1,0,0,0,1,1.0,1.0
+Sweat,appstore,Nike Training Club,training_app_or_service,1,0,0,0,1,5.0,0.0
+Sweat,appstore,iFit,training_app_or_service,1,0,0,0,1,3.0,0.0
+Sweat,googleplay,personal trainer (human),offline_alternative,18,0,0,0,18,4.778,0.0
+Sweat,googleplay,Garmin,wearable_or_health_platform,13,0,0,0,13,4.308,0.0
+Sweat,googleplay,Fitbit,wearable_or_health_platform,10,0,1,0,9,4.0,0.1
+Sweat,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,10,0,0,0,10,3.5,0.2
+Sweat,googleplay,YouTube,free_content_or_creator,8,0,1,0,7,2.625,0.625
+Sweat,googleplay,Instagram / TikTok,free_content_or_creator,4,0,0,0,4,4.0,0.25
+Sweat,googleplay,MyFitnessPal,nutrition_app,3,0,0,0,3,4.333,0.0
+Sweat,googleplay,iFit,training_app_or_service,2,0,0,0,2,2.0,0.5
+Sweat,googleplay,8fit,training_app_or_service,1,0,0,0,1,3.0,0.0
+Sweat,googleplay,F45,offline_alternative,1,0,0,0,1,5.0,0.0
+Sweat,googleplay,Nike Training Club,training_app_or_service,1,0,0,0,1,2.0,1.0
+Sweat,googleplay,Planet Fitness,offline_alternative,1,0,0,0,1,1.0,1.0
+Sweat,googleplay,Strava,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Sweat,googleplay,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,4.0,0.0
+SHRED,all,personal trainer (human),offline_alternative,32,2,0,0,30,4.844,0.0312
+SHRED,all,CrossFit,offline_alternative,9,0,0,0,9,4.444,0.0
+SHRED,all,Fitbod,tracker_or_planner_app,6,1,1,0,4,4.0,0.1667
+SHRED,all,Instagram / TikTok,free_content_or_creator,4,0,0,0,4,4.5,0.0
+SHRED,all,Apple Fitness+,training_app_or_service,3,0,0,0,3,3.0,0.3333
+SHRED,all,Google Fit / Samsung Health,wearable_or_health_platform,3,0,1,0,2,3.0,0.3333
+SHRED,all,pen and paper / notes / spreadsheet,offline_alternative,3,0,0,0,3,3.667,0.3333
+SHRED,all,BODi / Beachbody,training_app_or_service,2,1,0,0,1,5.0,0.0
+SHRED,all,Orangetheory,offline_alternative,2,1,0,0,1,5.0,0.0
+SHRED,all,Aaptiv,training_app_or_service,1,0,0,0,1,5.0,0.0
+SHRED,all,Bodybuilding.com,training_app_or_service,1,1,0,0,0,5.0,0.0
+SHRED,all,Centr,training_app_or_service,1,0,0,0,1,5.0,0.0
+SHRED,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,1.0,1.0
+SHRED,all,Fitbit,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+SHRED,all,Garmin,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+SHRED,all,Strava,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+SHRED,all,V Shred,training_app_or_service,1,0,0,0,1,1.0,1.0
+SHRED,all,YouTube,free_content_or_creator,1,0,0,0,1,3.0,0.0
+SHRED,appstore,personal trainer (human),offline_alternative,31,2,0,0,29,4.839,0.0323
+SHRED,appstore,CrossFit,offline_alternative,9,0,0,0,9,4.444,0.0
+SHRED,appstore,Fitbod,tracker_or_planner_app,5,1,1,0,3,4.0,0.2
+SHRED,appstore,Instagram / TikTok,free_content_or_creator,4,0,0,0,4,4.5,0.0
+SHRED,appstore,Apple Fitness+,training_app_or_service,3,0,0,0,3,3.0,0.3333
+SHRED,appstore,pen and paper / notes / spreadsheet,offline_alternative,3,0,0,0,3,3.667,0.3333
+SHRED,appstore,Aaptiv,training_app_or_service,1,0,0,0,1,5.0,0.0
+SHRED,appstore,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+SHRED,appstore,Bodybuilding.com,training_app_or_service,1,1,0,0,0,5.0,0.0
+SHRED,appstore,Centr,training_app_or_service,1,0,0,0,1,5.0,0.0
+SHRED,appstore,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,1.0,1.0
+SHRED,appstore,Fitbit,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+SHRED,appstore,Garmin,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+SHRED,appstore,Orangetheory,offline_alternative,1,0,0,0,1,5.0,0.0
+SHRED,appstore,Strava,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+SHRED,appstore,V Shred,training_app_or_service,1,0,0,0,1,1.0,1.0
+SHRED,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,3,0,1,0,2,3.0,0.3333
+SHRED,googleplay,BODi / Beachbody,training_app_or_service,1,1,0,0,0,5.0,0.0
+SHRED,googleplay,Fitbod,tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+SHRED,googleplay,Orangetheory,offline_alternative,1,1,0,0,0,5.0,0.0
+SHRED,googleplay,YouTube,free_content_or_creator,1,0,0,0,1,3.0,0.0
+SHRED,googleplay,personal trainer (human),offline_alternative,1,0,0,0,1,5.0,0.0
+Alive by Whitney Simmons,all,Instagram / TikTok,free_content_or_creator,35,0,1,0,34,4.057,0.1429
+Alive by Whitney Simmons,all,YouTube,free_content_or_creator,31,0,2,0,29,3.742,0.2903
+Alive by Whitney Simmons,all,personal trainer (human),offline_alternative,13,0,0,0,13,4.846,0.0
+Alive by Whitney Simmons,all,Peloton,training_app_or_service,3,0,0,0,3,5.0,0.0
+Alive by Whitney Simmons,all,Strong (tracker),tracker_or_planner_app,3,0,0,0,3,4.333,0.0
+Alive by Whitney Simmons,all,Sweat,training_app_or_service,3,0,2,0,1,2.0,0.6667
+Alive by Whitney Simmons,all,pen and paper / notes / spreadsheet,offline_alternative,3,0,0,0,3,4.333,0.0
+Alive by Whitney Simmons,all,Apple Fitness+,training_app_or_service,2,0,1,0,1,2.0,1.0
+Alive by Whitney Simmons,all,Garmin,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Alive by Whitney Simmons,all,Bodybuilding.com,training_app_or_service,1,0,0,0,1,4.0,0.0
+Alive by Whitney Simmons,all,Centr,training_app_or_service,1,0,0,0,1,3.0,0.0
+Alive by Whitney Simmons,all,Gymshark,training_app_or_service,1,0,0,0,1,5.0,0.0
+Alive by Whitney Simmons,all,MyFitnessPal,nutrition_app,1,0,0,0,1,4.0,0.0
+Alive by Whitney Simmons,appstore,Instagram / TikTok,free_content_or_creator,32,0,0,0,32,4.312,0.0625
+Alive by Whitney Simmons,appstore,YouTube,free_content_or_creator,20,0,2,0,18,4.5,0.1
+Alive by Whitney Simmons,appstore,personal trainer (human),offline_alternative,13,0,0,0,13,4.846,0.0
+Alive by Whitney Simmons,appstore,Peloton,training_app_or_service,3,0,0,0,3,5.0,0.0
+Alive by Whitney Simmons,appstore,Sweat,training_app_or_service,3,0,2,0,1,2.0,0.6667
+Alive by Whitney Simmons,appstore,pen and paper / notes / spreadsheet,offline_alternative,3,0,0,0,3,4.333,0.0
+Alive by Whitney Simmons,appstore,Apple Fitness+,training_app_or_service,2,0,1,0,1,2.0,1.0
+Alive by Whitney Simmons,appstore,Garmin,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Alive by Whitney Simmons,appstore,Strong (tracker),tracker_or_planner_app,2,0,0,0,2,4.0,0.0
+Alive by Whitney Simmons,appstore,Bodybuilding.com,training_app_or_service,1,0,0,0,1,4.0,0.0
+Alive by Whitney Simmons,appstore,Centr,training_app_or_service,1,0,0,0,1,3.0,0.0
+Alive by Whitney Simmons,appstore,Gymshark,training_app_or_service,1,0,0,0,1,5.0,0.0
+Alive by Whitney Simmons,appstore,MyFitnessPal,nutrition_app,1,0,0,0,1,4.0,0.0
+Alive by Whitney Simmons,googleplay,YouTube,free_content_or_creator,11,0,0,0,11,2.364,0.6364
+Alive by Whitney Simmons,googleplay,Instagram / TikTok,free_content_or_creator,3,0,1,0,2,1.333,1.0
+Alive by Whitney Simmons,googleplay,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,5.0,0.0
+Centr,all,personal trainer (human),offline_alternative,30,2,0,0,28,4.7,0.0333
+Centr,all,BODi / Beachbody,training_app_or_service,9,0,0,0,9,4.0,0.2222
+Centr,all,YouTube,free_content_or_creator,6,0,0,0,6,2.833,0.3333
+Centr,all,pen and paper / notes / spreadsheet,offline_alternative,6,0,0,0,6,4.333,0.0
+Centr,all,Apple Fitness+,training_app_or_service,5,0,0,0,5,4.6,0.0
+Centr,all,MyFitnessPal,nutrition_app,4,0,0,0,4,3.25,0.0
+Centr,all,Peloton,training_app_or_service,4,0,0,0,4,2.75,0.5
+Centr,all,CrossFit,offline_alternative,3,0,0,0,3,3.667,0.3333
+Centr,all,Garmin,wearable_or_health_platform,3,0,0,0,3,4.667,0.0
+Centr,all,Google Fit / Samsung Health,wearable_or_health_platform,3,0,0,0,3,4.333,0.0
+Centr,all,Instagram / TikTok,free_content_or_creator,3,0,0,0,3,4.0,0.3333
+Centr,all,SHRED,training_app_or_service,3,0,0,0,3,5.0,0.0
+Centr,all,Fitbod,tracker_or_planner_app,2,0,1,0,1,3.0,0.5
+Centr,all,Les Mills,training_app_or_service,2,0,0,0,2,2.5,0.5
+Centr,all,Nike Training Club,training_app_or_service,2,0,0,0,2,3.0,0.5
+Centr,all,Orangetheory,offline_alternative,2,1,0,0,1,5.0,0.0
+Centr,all,Pvolve,training_app_or_service,2,0,0,0,2,4.0,0.0
+Centr,all,BetterMe,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,all,Freeletics,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,all,Gymverse,tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+Centr,all,Planet Fitness,offline_alternative,1,0,0,0,1,5.0,0.0
+Centr,all,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,all,The Body Coach,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,appstore,personal trainer (human),offline_alternative,16,1,0,0,15,4.625,0.0625
+Centr,appstore,BODi / Beachbody,training_app_or_service,7,0,0,0,7,3.857,0.2857
+Centr,appstore,Apple Fitness+,training_app_or_service,5,0,0,0,5,4.6,0.0
+Centr,appstore,pen and paper / notes / spreadsheet,offline_alternative,5,0,0,0,5,4.4,0.0
+Centr,appstore,YouTube,free_content_or_creator,4,0,0,0,4,2.5,0.5
+Centr,appstore,MyFitnessPal,nutrition_app,3,0,0,0,3,3.0,0.0
+Centr,appstore,Peloton,training_app_or_service,3,0,0,0,3,3.333,0.3333
+Centr,appstore,Fitbod,tracker_or_planner_app,2,0,1,0,1,3.0,0.5
+Centr,appstore,Garmin,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Centr,appstore,Instagram / TikTok,free_content_or_creator,2,0,0,0,2,5.0,0.0
+Centr,appstore,Les Mills,training_app_or_service,2,0,0,0,2,2.5,0.5
+Centr,appstore,Nike Training Club,training_app_or_service,2,0,0,0,2,3.0,0.5
+Centr,appstore,Pvolve,training_app_or_service,2,0,0,0,2,4.0,0.0
+Centr,appstore,SHRED,training_app_or_service,2,0,0,0,2,5.0,0.0
+Centr,appstore,BetterMe,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,appstore,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+Centr,appstore,Gymverse,tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+Centr,appstore,Orangetheory,offline_alternative,1,0,0,0,1,5.0,0.0
+Centr,appstore,Planet Fitness,offline_alternative,1,0,0,0,1,5.0,0.0
+Centr,appstore,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,googleplay,personal trainer (human),offline_alternative,14,1,0,0,13,4.786,0.0
+Centr,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,3,0,0,0,3,4.333,0.0
+Centr,googleplay,BODi / Beachbody,training_app_or_service,2,0,0,0,2,4.5,0.0
+Centr,googleplay,CrossFit,offline_alternative,2,0,0,0,2,3.0,0.5
+Centr,googleplay,YouTube,free_content_or_creator,2,0,0,0,2,3.5,0.0
+Centr,googleplay,Freeletics,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,googleplay,Garmin,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Centr,googleplay,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,2.0,1.0
+Centr,googleplay,MyFitnessPal,nutrition_app,1,0,0,0,1,4.0,0.0
+Centr,googleplay,Orangetheory,offline_alternative,1,1,0,0,0,5.0,0.0
+Centr,googleplay,Peloton,training_app_or_service,1,0,0,0,1,1.0,1.0
+Centr,googleplay,SHRED,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,googleplay,The Body Coach,training_app_or_service,1,0,0,0,1,5.0,0.0
+Centr,googleplay,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,4.0,0.0
+EvolveYou,all,YouTube,free_content_or_creator,35,0,1,0,34,4.0,0.1429
+EvolveYou,all,Instagram / TikTok,free_content_or_creator,33,0,0,0,33,3.455,0.3636
+EvolveYou,all,personal trainer (human),offline_alternative,20,0,0,0,20,4.9,0.0
+EvolveYou,all,MyFitnessPal,nutrition_app,5,0,0,0,5,3.6,0.2
+EvolveYou,all,Sweat,training_app_or_service,5,1,1,0,3,2.2,0.6
+EvolveYou,all,Alive (Whitney Simmons),training_app_or_service,2,0,0,0,2,3.5,0.5
+EvolveYou,all,Ladder,training_app_or_service,2,0,1,0,1,3.5,0.0
+EvolveYou,all,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+EvolveYou,all,F45,offline_alternative,1,1,0,0,0,4.0,0.0
+EvolveYou,all,Fitbod,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+EvolveYou,all,Garmin,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+EvolveYou,all,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+EvolveYou,all,Hevy,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+EvolveYou,all,Madeline Moves,training_app_or_service,1,1,0,0,0,5.0,0.0
+EvolveYou,all,Nike Training Club,training_app_or_service,1,0,1,0,0,3.0,0.0
+EvolveYou,all,Sculpt Society,training_app_or_service,1,0,0,0,1,3.0,0.0
+EvolveYou,all,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,3.0,0.0
+EvolveYou,all,Tone It Up,training_app_or_service,1,0,0,0,1,5.0,0.0
+EvolveYou,all,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,5.0,0.0
+EvolveYou,appstore,Instagram / TikTok,free_content_or_creator,22,0,0,0,22,3.864,0.2273
+EvolveYou,appstore,YouTube,free_content_or_creator,21,0,1,0,20,4.048,0.0952
+EvolveYou,appstore,personal trainer (human),offline_alternative,14,0,0,0,14,4.857,0.0
+EvolveYou,appstore,Sweat,training_app_or_service,4,1,1,0,2,2.5,0.5
+EvolveYou,appstore,MyFitnessPal,nutrition_app,2,0,0,0,2,4.5,0.0
+EvolveYou,appstore,Alive (Whitney Simmons),training_app_or_service,1,0,0,0,1,2.0,1.0
+EvolveYou,appstore,F45,offline_alternative,1,1,0,0,0,4.0,0.0
+EvolveYou,appstore,Fitbod,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+EvolveYou,appstore,Hevy,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+EvolveYou,appstore,Ladder,training_app_or_service,1,0,1,0,0,3.0,0.0
+EvolveYou,appstore,Madeline Moves,training_app_or_service,1,1,0,0,0,5.0,0.0
+EvolveYou,appstore,Nike Training Club,training_app_or_service,1,0,1,0,0,3.0,0.0
+EvolveYou,appstore,Sculpt Society,training_app_or_service,1,0,0,0,1,3.0,0.0
+EvolveYou,appstore,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,3.0,0.0
+EvolveYou,appstore,Tone It Up,training_app_or_service,1,0,0,0,1,5.0,0.0
+EvolveYou,appstore,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,5.0,0.0
+EvolveYou,googleplay,YouTube,free_content_or_creator,14,0,0,0,14,3.929,0.2143
+EvolveYou,googleplay,Instagram / TikTok,free_content_or_creator,11,0,0,0,11,2.636,0.6364
+EvolveYou,googleplay,personal trainer (human),offline_alternative,6,0,0,0,6,5.0,0.0
+EvolveYou,googleplay,MyFitnessPal,nutrition_app,3,0,0,0,3,3.0,0.3333
+EvolveYou,googleplay,Alive (Whitney Simmons),training_app_or_service,1,0,0,0,1,5.0,0.0
+EvolveYou,googleplay,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+EvolveYou,googleplay,Garmin,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+EvolveYou,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+EvolveYou,googleplay,Ladder,training_app_or_service,1,0,0,0,1,4.0,0.0
+EvolveYou,googleplay,Sweat,training_app_or_service,1,0,0,0,1,1.0,1.0
+BODi,all,YouTube,free_content_or_creator,10,0,1,0,9,2.8,0.6
+BODi,all,personal trainer (human),offline_alternative,9,0,0,0,9,5.0,0.0
+BODi,all,Openfit,training_app_or_service,5,1,0,0,4,2.0,0.8
+BODi,all,Fitbit,wearable_or_health_platform,3,0,0,0,3,3.667,0.0
+BODi,all,Instagram / TikTok,free_content_or_creator,3,0,0,0,3,2.0,0.6667
+BODi,all,Peloton,training_app_or_service,3,0,0,0,3,4.0,0.3333
+BODi,all,pen and paper / notes / spreadsheet,offline_alternative,3,0,1,0,2,3.333,0.0
+BODi,all,Aaptiv,training_app_or_service,1,0,0,0,1,2.0,1.0
+BODi,all,Apple Fitness+,training_app_or_service,1,0,0,0,1,3.0,0.0
+BODi,all,BetterMe,training_app_or_service,1,0,0,0,1,5.0,0.0
+BODi,all,Centr,training_app_or_service,1,0,0,0,1,5.0,0.0
+BODi,all,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+BODi,all,Daily Burn,training_app_or_service,1,0,0,0,1,2.0,1.0
+BODi,all,Garmin,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+BODi,all,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+BODi,all,Les Mills,training_app_or_service,1,0,0,0,1,1.0,1.0
+BODi,all,Noom,nutrition_app,1,0,0,0,1,5.0,0.0
+BODi,all,WHOOP,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+BODi,all,WeightWatchers,nutrition_app,1,0,0,0,1,5.0,0.0
+BODi,appstore,personal trainer (human),offline_alternative,3,0,0,0,3,5.0,0.0
+BODi,appstore,Openfit,training_app_or_service,2,1,0,0,1,2.5,0.5
+BODi,appstore,Peloton,training_app_or_service,2,0,0,0,2,5.0,0.0
+BODi,appstore,YouTube,free_content_or_creator,2,0,0,0,2,5.0,0.0
+BODi,appstore,Apple Fitness+,training_app_or_service,1,0,0,0,1,3.0,0.0
+BODi,appstore,BetterMe,training_app_or_service,1,0,0,0,1,5.0,0.0
+BODi,appstore,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+BODi,appstore,Daily Burn,training_app_or_service,1,0,0,0,1,2.0,1.0
+BODi,appstore,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,1.0,1.0
+BODi,appstore,Noom,nutrition_app,1,0,0,0,1,5.0,0.0
+BODi,appstore,WHOOP,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+BODi,appstore,WeightWatchers,nutrition_app,1,0,0,0,1,5.0,0.0
+BODi,appstore,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,3.0,0.0
+BODi,googleplay,YouTube,free_content_or_creator,8,0,1,0,7,2.25,0.75
+BODi,googleplay,personal trainer (human),offline_alternative,6,0,0,0,6,5.0,0.0
+BODi,googleplay,Fitbit,wearable_or_health_platform,3,0,0,0,3,3.667,0.0
+BODi,googleplay,Openfit,training_app_or_service,3,0,0,0,3,1.667,1.0
+BODi,googleplay,Instagram / TikTok,free_content_or_creator,2,0,0,0,2,2.5,0.5
+BODi,googleplay,pen and paper / notes / spreadsheet,offline_alternative,2,0,1,0,1,3.5,0.0
+BODi,googleplay,Aaptiv,training_app_or_service,1,0,0,0,1,2.0,1.0
+BODi,googleplay,Centr,training_app_or_service,1,0,0,0,1,5.0,0.0
+BODi,googleplay,Garmin,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+BODi,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+BODi,googleplay,Les Mills,training_app_or_service,1,0,0,0,1,1.0,1.0
+BODi,googleplay,Peloton,training_app_or_service,1,0,0,0,1,2.0,1.0
+Playbook,all,personal trainer (human),offline_alternative,26,1,0,0,25,4.769,0.0385
+Playbook,all,Instagram / TikTok,free_content_or_creator,17,0,0,0,17,3.882,0.2353
+Playbook,all,YouTube,free_content_or_creator,11,2,0,0,9,4.0,0.2727
+Playbook,all,BODi / Beachbody,training_app_or_service,3,0,0,0,3,5.0,0.0
+Playbook,all,CrossFit,offline_alternative,2,0,0,0,2,5.0,0.0
+Playbook,all,Garmin,wearable_or_health_platform,2,0,0,0,2,5.0,0.0
+Playbook,all,Hevy,tracker_or_planner_app,2,0,0,0,2,3.5,0.0
+Playbook,all,pen and paper / notes / spreadsheet,offline_alternative,2,0,0,0,2,3.5,0.0
+Playbook,all,Melissa Wood Health,training_app_or_service,1,1,0,0,0,5.0,0.0
+Playbook,all,MyFitnessPal,nutrition_app,1,0,0,0,1,5.0,0.0
+Playbook,all,SHRED,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,all,Strava,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+Playbook,all,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+Playbook,all,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,all,TrainHeroic,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+Playbook,all,iFit,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,appstore,personal trainer (human),offline_alternative,18,1,0,0,17,4.722,0.0556
+Playbook,appstore,Instagram / TikTok,free_content_or_creator,10,0,0,0,10,3.7,0.3
+Playbook,appstore,YouTube,free_content_or_creator,5,1,0,0,4,2.8,0.6
+Playbook,appstore,BODi / Beachbody,training_app_or_service,2,0,0,0,2,5.0,0.0
+Playbook,appstore,Garmin,wearable_or_health_platform,2,0,0,0,2,5.0,0.0
+Playbook,appstore,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+Playbook,appstore,Hevy,tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+Playbook,appstore,Melissa Wood Health,training_app_or_service,1,1,0,0,0,5.0,0.0
+Playbook,appstore,SHRED,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,appstore,Strava,wearable_or_health_platform,1,0,0,0,1,4.0,0.0
+Playbook,appstore,Strong (tracker),tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+Playbook,appstore,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,appstore,TrainHeroic,tracker_or_planner_app,1,1,0,0,0,5.0,0.0
+Playbook,appstore,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,4.0,0.0
+Playbook,googleplay,personal trainer (human),offline_alternative,8,0,0,0,8,4.875,0.0
+Playbook,googleplay,Instagram / TikTok,free_content_or_creator,7,0,0,0,7,4.143,0.1429
+Playbook,googleplay,YouTube,free_content_or_creator,6,1,0,0,5,5.0,0.0
+Playbook,googleplay,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,googleplay,CrossFit,offline_alternative,1,0,0,0,1,5.0,0.0
+Playbook,googleplay,Hevy,tracker_or_planner_app,1,0,0,0,1,3.0,0.0
+Playbook,googleplay,MyFitnessPal,nutrition_app,1,0,0,0,1,5.0,0.0
+Playbook,googleplay,iFit,training_app_or_service,1,0,0,0,1,5.0,0.0
+Playbook,googleplay,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,3.0,0.0
+Bodybuilding.com,all,Instagram / TikTok,free_content_or_creator,37,0,0,0,37,1.162,0.9459
+Bodybuilding.com,all,pen and paper / notes / spreadsheet,offline_alternative,25,1,3,0,21,1.92,0.76
+Bodybuilding.com,all,personal trainer (human),offline_alternative,8,0,0,0,8,3.0,0.375
+Bodybuilding.com,all,YouTube,free_content_or_creator,6,0,1,0,5,3.333,0.3333
+Bodybuilding.com,all,JEFIT,tracker_or_planner_app,5,0,2,0,3,1.8,0.8
+Bodybuilding.com,all,SHRED,training_app_or_service,5,0,0,0,5,2.2,0.8
+Bodybuilding.com,all,Boostcamp,tracker_or_planner_app,4,0,2,0,2,1.0,1.0
+Bodybuilding.com,all,Fitbod,tracker_or_planner_app,3,0,0,0,3,2.0,0.6667
+Bodybuilding.com,all,BODi / Beachbody,training_app_or_service,2,0,1,0,1,2.0,0.5
+Bodybuilding.com,all,Hevy,tracker_or_planner_app,2,0,1,0,1,1.0,1.0
+Bodybuilding.com,all,RP Hypertrophy,tracker_or_planner_app,2,0,1,0,1,1.0,1.0
+Bodybuilding.com,all,8fit,training_app_or_service,1,0,0,0,1,4.0,0.0
+Bodybuilding.com,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,all,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,all,Gymshark,training_app_or_service,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,all,Gymverse,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,all,MyFitnessPal,nutrition_app,1,0,0,0,1,5.0,0.0
+Bodybuilding.com,all,Peloton,training_app_or_service,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,all,Strong (tracker),tracker_or_planner_app,1,0,1,0,0,1.0,1.0
+Bodybuilding.com,all,Tonal,training_app_or_service,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,appstore,Instagram / TikTok,free_content_or_creator,18,0,0,0,18,1.333,0.8889
+Bodybuilding.com,appstore,pen and paper / notes / spreadsheet,offline_alternative,11,1,1,0,9,1.818,0.8182
+Bodybuilding.com,appstore,personal trainer (human),offline_alternative,7,0,0,0,7,2.857,0.4286
+Bodybuilding.com,appstore,SHRED,training_app_or_service,5,0,0,0,5,2.2,0.8
+Bodybuilding.com,appstore,Boostcamp,tracker_or_planner_app,3,0,2,0,1,1.0,1.0
+Bodybuilding.com,appstore,JEFIT,tracker_or_planner_app,2,0,1,0,1,2.5,0.5
+Bodybuilding.com,appstore,Fitbod,tracker_or_planner_app,1,0,0,0,1,4.0,0.0
+Bodybuilding.com,appstore,Gymverse,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,appstore,Hevy,tracker_or_planner_app,1,0,1,0,0,1.0,1.0
+Bodybuilding.com,appstore,MyFitnessPal,nutrition_app,1,0,0,0,1,5.0,0.0
+Bodybuilding.com,appstore,Peloton,training_app_or_service,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,appstore,RP Hypertrophy,tracker_or_planner_app,1,0,1,0,0,1.0,1.0
+Bodybuilding.com,appstore,Strong (tracker),tracker_or_planner_app,1,0,1,0,0,1.0,1.0
+Bodybuilding.com,appstore,Tonal,training_app_or_service,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,appstore,YouTube,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Bodybuilding.com,googleplay,Instagram / TikTok,free_content_or_creator,19,0,0,0,19,1.0,1.0
+Bodybuilding.com,googleplay,pen and paper / notes / spreadsheet,offline_alternative,14,0,2,0,12,2.0,0.7143
+Bodybuilding.com,googleplay,YouTube,free_content_or_creator,5,0,1,0,4,3.0,0.4
+Bodybuilding.com,googleplay,JEFIT,tracker_or_planner_app,3,0,1,0,2,1.333,1.0
+Bodybuilding.com,googleplay,BODi / Beachbody,training_app_or_service,2,0,1,0,1,2.0,0.5
+Bodybuilding.com,googleplay,Fitbod,tracker_or_planner_app,2,0,0,0,2,1.0,1.0
+Bodybuilding.com,googleplay,8fit,training_app_or_service,1,0,0,0,1,4.0,0.0
+Bodybuilding.com,googleplay,Boostcamp,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,googleplay,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,googleplay,Gymshark,training_app_or_service,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,googleplay,Hevy,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,googleplay,RP Hypertrophy,tracker_or_planner_app,1,0,0,0,1,1.0,1.0
+Bodybuilding.com,googleplay,personal trainer (human),offline_alternative,1,0,0,0,1,4.0,0.0
+Tonal,all,personal trainer (human),offline_alternative,13,0,0,0,13,4.385,0.0
+Tonal,all,Google Fit / Samsung Health,wearable_or_health_platform,7,0,0,0,7,1.857,0.8571
+Tonal,all,Peloton,training_app_or_service,7,2,0,0,5,3.286,0.4286
+Tonal,all,YouTube,free_content_or_creator,7,0,0,0,7,3.571,0.2857
+Tonal,all,Fitbit,wearable_or_health_platform,6,0,0,0,6,3.5,0.3333
+Tonal,all,BODi / Beachbody,training_app_or_service,2,0,0,0,2,5.0,0.0
+Tonal,all,CrossFit,offline_alternative,2,0,0,0,2,4.5,0.0
+Tonal,all,Garmin,wearable_or_health_platform,2,0,0,0,2,4.0,0.0
+Tonal,all,Apple Fitness+,training_app_or_service,1,0,0,0,1,1.0,1.0
+Tonal,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,2.0,1.0
+Tonal,all,MyFitnessPal,nutrition_app,1,0,0,0,1,3.0,0.0
+Tonal,all,Orangetheory,offline_alternative,1,0,0,0,1,5.0,0.0
+Tonal,all,Strava,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+Tonal,all,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Tonal,all,WHOOP,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Tonal,all,iFit,training_app_or_service,1,0,0,0,1,4.0,0.0
+Tonal,appstore,personal trainer (human),offline_alternative,11,0,0,0,11,4.364,0.0
+Tonal,appstore,Peloton,training_app_or_service,7,2,0,0,5,3.286,0.4286
+Tonal,appstore,BODi / Beachbody,training_app_or_service,2,0,0,0,2,5.0,0.0
+Tonal,appstore,CrossFit,offline_alternative,2,0,0,0,2,4.5,0.0
+Tonal,appstore,Fitbit,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+Tonal,appstore,YouTube,free_content_or_creator,2,0,0,0,2,4.5,0.0
+Tonal,appstore,Apple Fitness+,training_app_or_service,1,0,0,0,1,1.0,1.0
+Tonal,appstore,Garmin,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+Tonal,appstore,Orangetheory,offline_alternative,1,0,0,0,1,5.0,0.0
+Tonal,appstore,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Tonal,appstore,WHOOP,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Tonal,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,7,0,0,0,7,1.857,0.8571
+Tonal,googleplay,YouTube,free_content_or_creator,5,0,0,0,5,3.2,0.4
+Tonal,googleplay,Fitbit,wearable_or_health_platform,4,0,0,0,4,3.0,0.5
+Tonal,googleplay,personal trainer (human),offline_alternative,2,0,0,0,2,4.5,0.0
+Tonal,googleplay,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,2.0,1.0
+Tonal,googleplay,Garmin,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Tonal,googleplay,MyFitnessPal,nutrition_app,1,0,0,0,1,3.0,0.0
+Tonal,googleplay,Strava,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+Tonal,googleplay,iFit,training_app_or_service,1,0,0,0,1,4.0,0.0
+Keep Trainer,all,personal trainer (human),offline_alternative,13,0,0,0,13,5.0,0.0
+Keep Trainer,all,Google Fit / Samsung Health,wearable_or_health_platform,11,0,0,0,11,4.364,0.0
+Keep Trainer,all,Fitbit,wearable_or_health_platform,5,0,0,0,5,4.8,0.0
+Keep Trainer,all,MyFitnessPal,nutrition_app,4,0,1,0,3,4.5,0.0
+Keep Trainer,all,BODi / Beachbody,training_app_or_service,3,0,0,0,3,5.0,0.0
+Keep Trainer,all,YouTube,free_content_or_creator,2,0,0,0,2,5.0,0.0
+Keep Trainer,all,8fit,training_app_or_service,1,1,0,0,0,5.0,0.0
+Keep Trainer,all,Apple Fitness+,training_app_or_service,1,0,0,0,1,2.0,1.0
+Keep Trainer,all,Garmin,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Keep Trainer,all,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Keep Trainer,appstore,personal trainer (human),offline_alternative,3,0,0,0,3,5.0,0.0
+Keep Trainer,appstore,Apple Fitness+,training_app_or_service,1,0,0,0,1,2.0,1.0
+Keep Trainer,appstore,BODi / Beachbody,training_app_or_service,1,0,0,0,1,5.0,0.0
+Keep Trainer,appstore,MyFitnessPal,nutrition_app,1,0,0,0,1,5.0,0.0
+Keep Trainer,appstore,YouTube,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Keep Trainer,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,11,0,0,0,11,4.364,0.0
+Keep Trainer,googleplay,personal trainer (human),offline_alternative,10,0,0,0,10,5.0,0.0
+Keep Trainer,googleplay,Fitbit,wearable_or_health_platform,5,0,0,0,5,4.8,0.0
+Keep Trainer,googleplay,MyFitnessPal,nutrition_app,3,0,1,0,2,4.333,0.0
+Keep Trainer,googleplay,BODi / Beachbody,training_app_or_service,2,0,0,0,2,5.0,0.0
+Keep Trainer,googleplay,8fit,training_app_or_service,1,1,0,0,0,5.0,0.0
+Keep Trainer,googleplay,Garmin,wearable_or_health_platform,1,0,0,0,1,5.0,0.0
+Keep Trainer,googleplay,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Keep Trainer,googleplay,YouTube,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Apple Fitness,all,Fitbit,wearable_or_health_platform,19,4,1,0,14,2.158,0.6842
+Apple Fitness,all,Garmin,wearable_or_health_platform,9,0,0,0,9,1.333,0.8889
+Apple Fitness,all,Peloton,training_app_or_service,6,0,0,0,6,2.333,0.5
+Apple Fitness,all,BODi / Beachbody,training_app_or_service,5,1,0,0,4,2.8,0.6
+Apple Fitness,all,Strava,wearable_or_health_platform,4,0,0,0,4,2.0,0.75
+Apple Fitness,all,CrossFit,offline_alternative,2,0,0,0,2,3.0,0.0
+Apple Fitness,all,FitOn,training_app_or_service,2,0,0,0,2,3.5,0.0
+Apple Fitness,all,Nike Training Club,training_app_or_service,2,1,0,0,1,3.5,0.0
+Apple Fitness,all,WHOOP,wearable_or_health_platform,2,0,0,0,2,1.0,1.0
+Apple Fitness,all,YouTube,free_content_or_creator,2,0,0,0,2,1.0,1.0
+Apple Fitness,all,pen and paper / notes / spreadsheet,offline_alternative,2,0,1,0,1,2.5,0.5
+Apple Fitness,all,Aaptiv,training_app_or_service,1,0,0,0,1,3.0,0.0
+Apple Fitness,all,Centr,training_app_or_service,1,0,0,0,1,2.0,1.0
+Apple Fitness,all,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,2.0,1.0
+Apple Fitness,all,ClassPass,offline_alternative,1,0,0,0,1,3.0,0.0
+Apple Fitness,all,Echelon,training_app_or_service,1,0,0,0,1,2.0,1.0
+Apple Fitness,all,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+Apple Fitness,all,Melissa Wood Health,training_app_or_service,1,0,0,0,1,4.0,0.0
+Apple Fitness,all,MyFitnessPal,nutrition_app,1,0,0,0,1,2.0,1.0
+Apple Fitness,all,Orangetheory,offline_alternative,1,0,0,0,1,1.0,1.0
+Apple Fitness,all,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Apple Fitness,all,personal trainer (human),offline_alternative,1,0,0,0,1,2.0,1.0
+Apple Fitness,appstore,Fitbit,wearable_or_health_platform,19,4,1,0,14,2.158,0.6842
+Apple Fitness,appstore,Garmin,wearable_or_health_platform,9,0,0,0,9,1.333,0.8889
+Apple Fitness,appstore,Peloton,training_app_or_service,6,0,0,0,6,2.333,0.5
+Apple Fitness,appstore,BODi / Beachbody,training_app_or_service,5,1,0,0,4,2.8,0.6
+Apple Fitness,appstore,Strava,wearable_or_health_platform,4,0,0,0,4,2.0,0.75
+Apple Fitness,appstore,CrossFit,offline_alternative,2,0,0,0,2,3.0,0.0
+Apple Fitness,appstore,FitOn,training_app_or_service,2,0,0,0,2,3.5,0.0
+Apple Fitness,appstore,Nike Training Club,training_app_or_service,2,1,0,0,1,3.5,0.0
+Apple Fitness,appstore,WHOOP,wearable_or_health_platform,2,0,0,0,2,1.0,1.0
+Apple Fitness,appstore,YouTube,free_content_or_creator,2,0,0,0,2,1.0,1.0
+Apple Fitness,appstore,pen and paper / notes / spreadsheet,offline_alternative,2,0,1,0,1,2.5,0.5
+Apple Fitness,appstore,Aaptiv,training_app_or_service,1,0,0,0,1,3.0,0.0
+Apple Fitness,appstore,Centr,training_app_or_service,1,0,0,0,1,2.0,1.0
+Apple Fitness,appstore,ChatGPT / AI chatbot,ai_chatbot,1,0,0,0,1,2.0,1.0
+Apple Fitness,appstore,ClassPass,offline_alternative,1,0,0,0,1,3.0,0.0
+Apple Fitness,appstore,Echelon,training_app_or_service,1,0,0,0,1,2.0,1.0
+Apple Fitness,appstore,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,1.0,1.0
+Apple Fitness,appstore,Melissa Wood Health,training_app_or_service,1,0,0,0,1,4.0,0.0
+Apple Fitness,appstore,MyFitnessPal,nutrition_app,1,0,0,0,1,2.0,1.0
+Apple Fitness,appstore,Orangetheory,offline_alternative,1,0,0,0,1,1.0,1.0
+Apple Fitness,appstore,Sweat,training_app_or_service,1,0,0,0,1,5.0,0.0
+Apple Fitness,appstore,personal trainer (human),offline_alternative,1,0,0,0,1,2.0,1.0
+Gymondo,all,YouTube,free_content_or_creator,5,0,1,0,4,2.8,0.6
+Gymondo,all,personal trainer (human),offline_alternative,2,0,0,0,2,4.5,0.0
+Gymondo,all,FitOn,training_app_or_service,1,0,0,0,1,4.0,0.0
+Gymondo,all,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+Gymondo,all,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Gymondo,appstore,YouTube,free_content_or_creator,3,0,1,0,2,2.667,0.6667
+Gymondo,appstore,personal trainer (human),offline_alternative,2,0,0,0,2,4.5,0.0
+Gymondo,appstore,Instagram / TikTok,free_content_or_creator,1,0,0,0,1,5.0,0.0
+Gymondo,googleplay,YouTube,free_content_or_creator,2,0,0,0,2,3.0,0.5
+Gymondo,googleplay,FitOn,training_app_or_service,1,0,0,0,1,4.0,0.0
+Gymondo,googleplay,Google Fit / Samsung Health,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+The Body Coach,all,YouTube,free_content_or_creator,50,1,2,0,47,3.2,0.38
+The Body Coach,all,personal trainer (human),offline_alternative,13,0,0,0,13,4.923,0.0
+The Body Coach,all,Instagram / TikTok,free_content_or_creator,11,0,0,0,11,3.818,0.2727
+The Body Coach,all,pen and paper / notes / spreadsheet,offline_alternative,8,0,0,0,8,3.0,0.5
+The Body Coach,all,Fitbit,wearable_or_health_platform,3,0,0,0,3,4.0,0.0
+The Body Coach,all,MyFitnessPal,nutrition_app,3,0,0,0,3,4.0,0.0
+The Body Coach,all,Centr,training_app_or_service,2,0,0,0,2,4.0,0.0
+The Body Coach,all,Les Mills,training_app_or_service,2,0,0,0,2,4.0,0.0
+The Body Coach,all,Nike Training Club,training_app_or_service,2,0,0,0,2,3.5,0.5
+The Body Coach,all,WeightWatchers,nutrition_app,2,0,0,0,2,4.0,0.0
+The Body Coach,all,Alo Moves,training_app_or_service,1,0,0,0,1,5.0,0.0
+The Body Coach,all,Asana Rebel,training_app_or_service,1,0,0,0,1,5.0,0.0
+The Body Coach,all,FitOn,training_app_or_service,1,1,0,0,0,2.0,1.0
+The Body Coach,all,Peloton,training_app_or_service,1,0,0,0,1,5.0,0.0
+The Body Coach,appstore,YouTube,free_content_or_creator,24,1,2,0,21,3.792,0.25
+The Body Coach,appstore,Instagram / TikTok,free_content_or_creator,8,0,0,0,8,4.125,0.25
+The Body Coach,appstore,pen and paper / notes / spreadsheet,offline_alternative,7,0,0,0,7,3.143,0.4286
+The Body Coach,appstore,personal trainer (human),offline_alternative,6,0,0,0,6,4.833,0.0
+The Body Coach,appstore,Centr,training_app_or_service,2,0,0,0,2,4.0,0.0
+The Body Coach,appstore,Les Mills,training_app_or_service,2,0,0,0,2,4.0,0.0
+The Body Coach,appstore,MyFitnessPal,nutrition_app,2,0,0,0,2,4.0,0.0
+The Body Coach,appstore,Nike Training Club,training_app_or_service,2,0,0,0,2,3.5,0.5
+The Body Coach,appstore,Alo Moves,training_app_or_service,1,0,0,0,1,5.0,0.0
+The Body Coach,appstore,Asana Rebel,training_app_or_service,1,0,0,0,1,5.0,0.0
+The Body Coach,appstore,Fitbit,wearable_or_health_platform,1,0,0,0,1,3.0,0.0
+The Body Coach,appstore,Peloton,training_app_or_service,1,0,0,0,1,5.0,0.0
+The Body Coach,appstore,WeightWatchers,nutrition_app,1,0,0,0,1,5.0,0.0
+The Body Coach,googleplay,YouTube,free_content_or_creator,26,0,0,0,26,2.654,0.5
+The Body Coach,googleplay,personal trainer (human),offline_alternative,7,0,0,0,7,5.0,0.0
+The Body Coach,googleplay,Instagram / TikTok,free_content_or_creator,3,0,0,0,3,3.0,0.3333
+The Body Coach,googleplay,Fitbit,wearable_or_health_platform,2,0,0,0,2,4.5,0.0
+The Body Coach,googleplay,FitOn,training_app_or_service,1,1,0,0,0,2.0,1.0
+The Body Coach,googleplay,MyFitnessPal,nutrition_app,1,0,0,0,1,4.0,0.0
+The Body Coach,googleplay,WeightWatchers,nutrition_app,1,0,0,0,1,3.0,0.0
+The Body Coach,googleplay,pen and paper / notes / spreadsheet,offline_alternative,1,0,0,0,1,2.0,1.0

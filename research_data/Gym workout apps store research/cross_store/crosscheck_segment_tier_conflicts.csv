@@ -1,0 +1,122 @@
+canonical_name,ios_segment,ios_tier,ios_class_rule,gp_segment,gp_tier,gp_class_basis,segment,segment_rule,segment_agree,tier_agree,ios_us_rating_count,gp_max_installs,gp_ratings,ios_keywords_top10_us,gp_keywords_top10_us,registry_id
+Pro Gym Workout (FitCraft),strength_tracker,2,name_tracker,ai_planner,1,title:ai,strength_tracker,conflict: iOS label kept (evidence level 2 >= 2),0,0,4522,11773198,80204,0,0,XS020
+Keep Trainer,ai_planner,2,manual_override,programs_coaching,1,manual_override,ai_planner,conflict: iOS label kept (evidence level 3 >= 3),0,0,14038,8563042,109832,0,0,XS024
+SHRED,ai_planner,1,manual_override,massmarket_home_workout,3,title:gym_home,ai_planner,conflict: iOS label kept (evidence level 3 >= 2),0,0,40512,128420,2005,9,1,XS033
+Arise,massmarket_home_workout,2,manual_override,ai_planner,1,summary:ai_fitness,massmarket_home_workout,conflict: iOS label kept (evidence level 3 >= 1),0,0,20996,2286785,285673,0,0,XS034
+GymDone,strength_tracker,2,name_tracker,programs_coaching,1,title:gym,strength_tracker,conflict: iOS label kept (evidence level 2 >= 2),0,0,386,2966121,11221,0,14,XS045
+Volt,ai_planner,2,manual_override,coaching_platform_b2b,3,manual_override,ai_planner,conflict: iOS label kept (evidence level 3 >= 3),0,0,16947,548977,2434,0,0,XS054
+Gym Workout (Takalogy),massmarket_home_workout,3,publisher_massmarket,programs_coaching,2,title:gym,massmarket_home_workout,conflict: iOS label kept (evidence level 2 >= 2),0,0,957,198755,2186,1,0,XS135
+Personal Training Coach,strength_tracker,3,desc_log,programs_coaching,2,description:gym,strength_tracker,conflict: iOS label kept (evidence level 1 >= 1),0,0,213,242421,1457,0,2,XS145
+RP Hypertrophy,ai_planner,3,manual_override,programs_coaching,2,title:gym,ai_planner,conflict: iOS label kept (evidence level 3 >= 2),0,0,358,44921,194,1,1,XS174
+Flat Tummy App for Women,programs_coaching,2,fallback_workout,nutrition_adjacent,3,summary:nutrition,nutrition_adjacent,conflict: Play label kept (evidence level 1 > 0),0,0,4849,354413,804,0,0,XS286
+6 Strong,programs_coaching,1,fallback_workout,gym_chain_member,2,manual_override,gym_chain_member,conflict: Play label kept (evidence level 3 > 0),0,0,,4285,,0,0,XS287
+Freeletics,ai_planner,1,desc_ai,programs_coaching,1,manual_override,programs_coaching,conflict: Play label kept (evidence level 3 > 1),0,1,22302,38930465,260917,1,1,XS004
+Gymverse,massmarket_home_workout,1,publisher_massmarket,programs_coaching,1,title:gym,massmarket_home_workout,conflict: iOS label kept (evidence level 2 >= 2),0,1,165800,3929957,48313,27,17,XS008
+Gym Exercises & Workouts (A. First),strength_tracker,2,desc_log,programs_coaching,2,title:library,programs_coaching,conflict: Play label kept (evidence level 2 > 1),0,1,3819,2015316,23867,1,3,XS055
+Boostcamp,strength_tracker,2,name_tracker,programs_coaching,2,manual_override,programs_coaching,conflict: Play label kept (evidence level 3 > 2),0,1,11372,725516,14017,1,1,XS065
+MyFitCoach,ai_planner,1,manual_override,programs_coaching,1,summary:gym,ai_planner,conflict: iOS label kept (evidence level 3 >= 1),0,1,6909,936006,9318,1,1,XS070
+HASfit,programs_coaching,2,manual_override,massmarket_home_workout,2,title:home,programs_coaching,conflict: iOS label kept (evidence level 3 >= 2),0,1,7275,355509,6494,0,0,XS087
+JuggernautAI,niche_discipline,2,name_discipline,ai_planner,2,manual_override,ai_planner,conflict: Play label kept (evidence level 3 > 2),0,1,5653,103635,2619,1,0,XS101
+WeGLOW,programs_coaching,2,manual_override,massmarket_home_workout,2,title:home,programs_coaching,conflict: iOS label kept (evidence level 3 >= 2),0,1,5402,103268,1132,0,2,XS102
+Pump Club,nutrition_adjacent,2,name_nutrition,programs_coaching,2,manual_override,programs_coaching,conflict: Play label kept (evidence level 3 > 2),0,1,3947,135713,2482,0,0,XS110
+Sweatmates,other_fitness,2,manual_override,strength_tracker,2,description:tracker,other_fitness,conflict: iOS label kept (evidence level 3 >= 1),0,1,22289,29446,1775,0,0,XS285
+Fitness & Bodybuilding (VGFIT),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:gym>high_volume_publisher,massmarket_home_workout,both_agree,1,0,6455,19720252,229637,4,5,XS010
+Gym Workout Planner (Leap),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:tracker>high_volume_publisher,massmarket_home_workout,both_agree,1,0,1433,14108617,237404,4,19,XS017
+BodBot,ai_planner,2,name_ai,ai_planner,1,title:ai_fitness,ai_planner,both_agree,1,0,2913,12547144,75615,1,8,XS019
+Gym WP,strength_tracker,2,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,0,2349,10160592,141756,0,5,XS023
+Muscle Monster,ai_planner,2,manual_override,ai_planner,1,title:gym>summary:ai,ai_planner,both_agree,1,0,11947,8083333,101675,1,10,XS026
+FitnessAI,ai_planner,1,name_ai,ai_planner,2,title:ai,ai_planner,both_agree,1,0,56041,98836,1377,10,3,XS028
+Alive (W. Simmons),programs_coaching,1,fallback_workout,programs_coaching,2,manual_override,programs_coaching,both_agree,1,0,45062,147582,959,3,0,XS030
+Symmetry,strength_tracker,2,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,0,7436,3041668,405420,0,2,XS042
+FitProSport,programs_coaching,3,fallback_workout,programs_coaching,2,manual_override,programs_coaching,both_agree,1,0,50,3270808,36223,0,0,XS043
+BTFIT,programs_coaching,3,fallback_workout,programs_coaching,2,manual_override,programs_coaching,both_agree,1,0,308,2967473,13158,1,0,XS046
+EvolveYou,programs_coaching,1,fallback_workout,programs_coaching,3,manual_override,programs_coaching,both_agree,1,0,19757,343434,6391,2,1,XS052
+Alpha Progression,strength_tracker,2,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,0,2367,2095025,21600,0,5,XS058
+Gravl,ai_planner,2,name_ai,ai_planner,1,title:ai_fitness,ai_planner,both_agree,1,0,6928,1521572,18788,2,7,XS059
+Befit,strength_tracker,2,name_tracker,strength_tracker,1,title:gym_home>summary:tracker,strength_tracker,both_agree,1,0,3124,1886314,12500,0,1,XS060
+Gym Day (Anthony Ng),strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,1401,1935449,30219,1,0,XS063
+Daily Burn,programs_coaching,2,manual_override,programs_coaching,3,summary:human_coach,programs_coaching,both_agree,1,0,14261,349327,683,0,0,XS067
+My Workout Plan (MyWorkoutPlan),strength_tracker,3,name_planner_desc_log,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,353,1666168,13599,0,0,XS071
+obé,programs_coaching,2,manual_override,programs_coaching,3,manual_override,programs_coaching,both_agree,1,0,11819,25019,811,0,0,XS078
+GymUp,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,28,1045277,12576,0,0,XS091
+Move With Us,programs_coaching,1,fallback_workout,programs_coaching,2,description:gym,programs_coaching,both_agree,1,0,7319,85637,2472,0,0,XS094
+Setgraph,strength_tracker,2,name_tracker,strength_tracker,3,title:tracker,strength_tracker,both_agree,1,0,6285,93312,383,0,1,XS098
+STNDRD,programs_coaching,1,name_planner,programs_coaching,2,manual_override,programs_coaching,both_agree,1,0,5155,119123,1216,1,0,XS105
+BurnFit,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,145,591069,11164,0,0,XS109
+Gymwork,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,308,466302,10652,0,0,XS120
+Gymtone,programs_coaching,3,name_planner,programs_coaching,1,title:gym,programs_coaching,both_agree,1,0,1017,297053,49739,0,0,XS125
+Flex Aura,ai_planner,3,name_ai,ai_planner,2,title:ai_fitness,ai_planner,both_agree,1,0,5,301522,,0,0,XS139
+CGX,programs_coaching,2,manual_override,programs_coaching,1,title:gym,programs_coaching,both_agree,1,0,1019,145601,1258,0,0,XS144
+Pumped Workout Tracker Gym Log,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,51,197494,10841,0,0,XS153
+Liftosaur,strength_tracker,3,desc_log,strength_tracker,2,summary:tracker,strength_tracker,both_agree,1,0,468,109611,1242,0,5,XS162
+FitHero,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,187,115894,1053,0,3,XS166
+Resilient,programs_coaching,3,fallback_workout,programs_coaching,2,title:gym,programs_coaching,both_agree,1,0,701,31409,208,0,0,XS171
+BUFF,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,271,57740,414,0,0,XS175
+Gymproluxe,programs_coaching,2,fallback_workout,programs_coaching,1,manual_override,programs_coaching,both_agree,1,0,119,68241,365,0,0,XS176
+Fitness Logbook,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,299,16695,202,0,2,XS183
+Gym Workout Tracker Log (Yuri Koshiishi),strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,27,33059,370,0,4,XS186
+Reps (TrackReps),strength_tracker,2,name_tracker,strength_tracker,3,title:tracker,strength_tracker,both_agree,1,0,60,6005,101,0,1,XS193
+AI Fitness Coach,ai_planner,3,name_ai,ai_planner,2,title:ai_fitness,ai_planner,both_agree,1,0,30,15601,47,0,3,XS194
+fin fitnesstracker,strength_tracker,1,name_tracker,strength_tracker,2,summary:tracker,strength_tracker,both_agree,1,0,0,14679,,0,0,XS195
+Logr,strength_tracker,1,name_tracker,strength_tracker,3,title:tracker,strength_tracker,both_agree,1,0,28,456,,0,1,XS203
+Vigor,strength_tracker,3,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,0,1,1775,,0,3,XS205
+Workout for Women (Fast Builder),massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,2,title:home,massmarket_home_workout,both_agree,1,0,532750,2167661,34553,15,1,XS226
+Six Pack in 30 Days (Leap),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,38811,213300341,2870858,5,5,XS227
+Lose Weight in 30 Days (Leap),massmarket_home_workout,2,name_weightloss,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,21601,136734330,1252973,0,0,XS228
+Lose Weight for Women (Leap),massmarket_home_workout,2,name_weightloss,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,2365,134224275,1235804,1,5,XS230
+Lose Weight for Men (Leap),massmarket_home_workout,2,name_weightloss,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,3005,133375692,2783520,2,4,XS231
+Workout for Women (Leap),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,31097,100727449,843750,6,1,XS232
+Lose Belly Fat (Leap),massmarket_home_workout,2,name_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,13740,108761954,518294,2,5,XS233
+Height Increase Workout (Leap),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,2302,100670707,787537,0,0,XS234
+Arm Workout (Leap),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,2214,73604289,513456,0,1,XS236
+30 Day Fitness (Leap),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,28744,49213584,549775,1,0,XS239
+Fitify,massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,12331,32377262,572029,0,2,XS244
+Workout for Women at Home (Leap),massmarket_home_workout,3,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,1407,18673566,226626,0,0,XS256
+Fitness Coach (Leap),massmarket_home_workout,3,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,4,16548174,312192,0,1,XS259
+Home Workout (Sharpster),massmarket_home_workout,3,name_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,0,919,14217910,107813,0,0,XS261
+DayClass,massmarket_home_workout,2,manual_override,massmarket_home_workout,1,manual_override,massmarket_home_workout,both_agree,1,0,11507,346901,10950,0,0,XS274
+Abs Workout (Veev),massmarket_home_workout,3,publisher_massmarket,massmarket_home_workout,2,title:home,massmarket_home_workout,both_agree,1,0,662,3170478,22276,0,0,XS280
+Dumbbell Home Workouts (Brandon Lee),massmarket_home_workout,3,name_massmarket,massmarket_home_workout,2,title:gym_home,massmarket_home_workout,both_agree,1,0,586,2404918,29489,1,1,XS282
+UpFit Women (Nexoft),massmarket_home_workout,3,publisher_massmarket,massmarket_home_workout,2,title:home,massmarket_home_workout,both_agree,1,0,74,2251136,25265,0,0,XS284
+Muscle Booster,massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,1,title:gym>description:ai>high_volume_publisher,massmarket_home_workout,both_agree,1,1,140506,52654383,258840,3,9,XS001
+Nike Training Club,programs_coaching,1,fallback_workout,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,283760,29147851,372467,6,16,XS002
+FitOn,programs_coaching,1,name_planner,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,282650,10499624,97129,1,0,XS003
+Fitbod,ai_planner,1,name_planner_desc_ai,ai_planner,1,manual_override,ai_planner,both_agree,1,1,292250,4972518,32360,47,16,XS005
+BODi,programs_coaching,1,manual_override,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,299445,2412260,27911,0,0,XS006
+Hevy,strength_tracker,1,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,1,108325,9120035,300387,28,36,XS009
+Strong,strength_tracker,1,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,1,108575,4376401,42823,34,18,XS011
+JEFIT,strength_tracker,1,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,1,47554,9889364,90383,13,12,XS013
+Sweat,programs_coaching,1,fallback_workout,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,43405,10190078,39360,2,2,XS014
+Liftoff,strength_tracker,1,manual_override,strength_tracker,1,title:gym>description:tracker,strength_tracker,both_agree,1,1,107075,2251252,107956,11,6,XS016
+Fitness Online,programs_coaching,1,name_planner,programs_coaching,1,title:gym,programs_coaching,both_agree,1,1,37642,9646425,83471,17,14,XS018
+StrongLifts 5x5,strength_tracker,1,manual_override,strength_tracker,1,manual_override,strength_tracker,both_agree,1,1,77003,2381880,101433,5,2,XS021
+Lyfta,strength_tracker,1,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,1,7749,5269331,65902,3,17,XS029
+Playbook,programs_coaching,2,dev_coach_vendor,programs_coaching,2,summary:gym,programs_coaching,both_agree,1,1,38037,519290,12193,0,1,XS031
+Centr,programs_coaching,1,fallback_workout,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,21475,2166961,17475,1,0,XS035
+FITTR,programs_coaching,2,fallback_workout,programs_coaching,2,manual_override,programs_coaching,both_agree,1,1,2422,3996228,21155,0,0,XS036
+Zing AI,ai_planner,2,name_ai,ai_planner,2,title:ai,ai_planner,both_agree,1,1,30782,619694,8635,4,2,XS038
+Bodybuilding.com,programs_coaching,2,fallback_workout,programs_coaching,2,title:gym,programs_coaching,both_agree,1,1,29169,771067,8425,2,1,XS039
+Gymondo,programs_coaching,1,name_planner,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,901,2875845,25269,0,0,XS047
+Muscle & Motion,programs_coaching,2,manual_override,programs_coaching,2,manual_override,programs_coaching,both_agree,1,1,7806,1860075,20042,2,2,XS049
+Stronger,strength_tracker,2,name_planner_desc_log,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,1,18234,648577,11588,6,1,XS050
+GymStreak,ai_planner,2,name_ai,ai_planner,2,title:ai_fitness,ai_planner,both_agree,1,1,15903,594200,9568,1,2,XS056
+Planfit,ai_planner,2,manual_override,ai_planner,2,manual_override,ai_planner,both_agree,1,1,8656,1429723,27725,0,6,XS057
+RepCount,strength_tracker,1,name_tracker,strength_tracker,1,title:tracker,strength_tracker,both_agree,1,1,13690,591630,8618,13,13,XS062
+Caliber,programs_coaching,2,manual_override,programs_coaching,2,manual_override,programs_coaching,both_agree,1,1,7475,733943,4848,3,7,XS074
+MadFit,programs_coaching,2,manual_override,programs_coaching,2,manual_override,programs_coaching,both_agree,1,1,6219,455563,1244,0,0,XS089
+The Body Coach,programs_coaching,1,name_planner,programs_coaching,1,manual_override,programs_coaching,both_agree,1,1,373,930299,8481,0,0,XS093
+StrengthLog,strength_tracker,2,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,1,3829,449616,12066,1,6,XS096
+MacroFactor Workouts,strength_tracker,2,name_tracker,strength_tracker,2,summary:tracker,strength_tracker,both_agree,1,1,5181,133511,3763,1,0,XS103
+GAINSFIRE Workout Tracker,strength_tracker,2,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,1,11,288606,,0,0,XS140
+Gym Tracker & Log (Artur Fijal),strength_tracker,2,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,1,924,102779,3687,1,5,XS152
+MCI,ai_planner,1,name_ai,ai_planner,1,title:ai_fitness,ai_planner,both_agree,1,1,8,192185,,0,0,XS156
+Courtney Black Fitness,programs_coaching,1,fallback_workout,programs_coaching,1,summary:gym,programs_coaching,both_agree,1,1,35,120038,,0,0,XS170
+5x5 Workout (SaraSoft),strength_tracker,2,name_tracker,strength_tracker,2,title:tracker,strength_tracker,both_agree,1,1,74,73253,1064,1,2,XS177
+BetterMe,massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,1,manual_override,massmarket_home_workout,both_agree,1,1,715525,46026710,667168,1,0,XS224
+Home Workout (Leap),massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,1,131985,304898110,4067606,19,36,XS225
+JustFit,massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,1,215964,12570956,134695,0,0,XS229
+Seven,massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,1,title:home,massmarket_home_workout,both_agree,1,1,138204,12914232,121746,1,1,XS235
+FitCoach (Welltech),massmarket_home_workout,1,publisher_massmarket,massmarket_home_workout,1,summary:home,massmarket_home_workout,both_agree,1,1,65192,36910785,151362,1,1,XS237
+HIIT (Yoga Buddhi),massmarket_home_workout,2,name_massmarket,massmarket_home_workout,2,title:home,massmarket_home_workout,both_agree,1,1,48365,1624173,71116,1,1,XS248
+Home Workout (Takalogy),massmarket_home_workout,2,publisher_massmarket,massmarket_home_workout,2,title:home,massmarket_home_workout,both_agree,1,1,10739,5351109,56628,1,1,XS265
+SheFit,massmarket_home_workout,2,name_massmarket,massmarket_home_workout,2,title:home,massmarket_home_workout,both_agree,1,1,3345,5322226,27904,0,0,XS272

@@ -1,0 +1,53 @@
+play_group,permission,sensitive_class,apps,pct_of_apps
+Other,full network access,other,171,98.8
+Other,view network connections,other,170,98.3
+Other,prevent device from sleeping,wake_lock,169,97.7
+Other,control vibration,other,151,87.3
+Other,run at startup,run_at_startup,144,83.2
+Storage,read the contents of your USB storage,storage,127,73.4
+Photos/Media/Files,read the contents of your USB storage,storage,127,73.4
+Photos/Media/Files,modify or delete the contents of your USB storage,storage,117,67.6
+Storage,modify or delete the contents of your USB storage,storage,117,67.6
+Camera,take pictures and videos,camera,102,59.0
+Wi-Fi connection information,view Wi-Fi connections,other,85,49.1
+Other,read Google service configuration,other,71,41.0
+Other,Google Play license check,license_check,66,38.2
+Location,approximate location (network-based),location_approx,46,26.6
+Microphone,record audio,microphone,46,26.6
+Location,precise location (GPS and network-based),location_precise,45,26.0
+Other,pair with Bluetooth devices,bluetooth,31,17.9
+Other,change your audio settings,other,29,16.8
+Device ID & call information,read phone status and identity,phone_state,25,14.5
+Phone,read phone status and identity,phone_state,25,14.5
+Wearable sensors/Activity data,body sensors (like heart rate monitors),body_sensors,25,14.5
+Calendar,add or modify calendar events and send email to guests without owners' knowledge,calendar,24,13.9
+Other,access Bluetooth settings,bluetooth,24,13.9
+Calendar,read calendar events plus confidential information,calendar,23,13.3
+Other,use accounts on the device,accounts,22,12.7
+Contacts,read your contacts,contacts,21,12.1
+Other,draw over other apps,draw_over_apps,19,11.0
+Other,reorder running apps,other,14,8.1
+Contacts,find accounts on the device,accounts,14,8.1
+Identity,find accounts on the device,accounts,14,8.1
+Other,control Near Field Communication,nfc,9,5.2
+Other,control flashlight,other,7,4.0
+Other,change network connectivity,other,6,3.5
+Other,disable your screen lock,other,5,2.9
+Other,connect and disconnect from Wi-Fi,other,5,2.9
+Other,toggle sync on and off,other,5,2.9
+Other,install shortcuts,other,5,2.9
+Other,read sync settings,other,5,2.9
+Other,create accounts and set passwords,accounts,4,2.3
+Other,expand/collapse status bar,other,4,2.3
+Other,set an alarm,exact_alarm,4,2.3
+Other,allow Wi-Fi Multicast reception,other,4,2.3
+Device & app history,retrieve running apps,other,3,1.7
+Other,change system display settings,other,3,1.7
+Phone,directly call phone numbers,phone_state,3,1.7
+Other,modify system settings,other,3,1.7
+Contacts,modify your contacts,contacts,2,1.2
+Identity,read your own contact card,other,1,0.6
+Identity,add or remove accounts,accounts,1,0.6
+Other,send sticky broadcast,other,1,0.6
+Other,uninstall shortcuts,other,1,0.6
+Phone,read call log,phone_state,1,0.6

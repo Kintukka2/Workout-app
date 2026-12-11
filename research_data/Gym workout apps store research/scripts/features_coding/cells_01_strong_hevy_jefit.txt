@@ -1,0 +1,204 @@
+# Manual coding for note 24 (feature matrix). One line per cell:
+#   app|feature|value|source keys (semicolon-separated)|detail
+# value is yes / partial / no / unknown for boolean features, free text for the
+# descriptive ones (entry_model, library_size, program_library, free_tier_limits, price).
+# Cells not listed are written as "unknown" by features_05_build_matrix.py.
+# "competitor-stated" = taken from another vendor's comparison page (named in sources).
+
+# ---------------------------------------------------------------- STRONG
+strong|ios|yes|iosm|App Store listing id464254577
+strong|android|yes|gpm|io.strongapp.strong
+strong|web_app|no|site;hevy_cmp_strong|Vendor: "Strong is available on iPhone, Android, and Apple Watch"; no web app listed
+strong|ipad|no|iosm|Listing carries iPhone and Apple Watch screenshots only (no iPad platform)
+strong|mac|no|iosm|Listing not flagged as runnable on Apple-silicon Mac
+strong|apple_watch|yes|ios;strong_h_watch|Standalone logging ("with or without your iPhone") plus Live Sync; watchOS 10+; plate calculator not on watch
+strong|wear_os|yes|gpn|Google Play "What's new in Strong 6.3: Wear OS App" (listing updated 4 Dec 2026); Hevy's 13 Nov 2026 table still listed none
+strong|widgets|yes|iosn|Calendar and Activity home-screen widgets (v6.4.0, 28 May 2026); Workouts Per Week widget
+strong|live_activities|yes|iosn|Live Activity and Dynamic Island for rest timers (v6.5.0, 12 Aug 2026)
+strong|siri_shortcuts|yes|site|"Siri Shortcuts" in vendor feature list
+strong|offline_use|yes|hevy_cmp_strong|Competitor-stated: logging, routines and history work offline and sync later; no vendor statement found
+strong|cloud_sync|yes|ios;strong_h_acct|"Strong Cloud keeps your workouts automatically synced between devices"
+strong|account_required|yes|strong_h_acct|"All users will be prompted to sign up for an account before using Strong" (email, Facebook, Apple)
+strong|entry_model|Set row: Previous / weight / reps (+RPE under reps) / checkbox; competitor counts 2-3 taps per set|strong_h_first;hevy_cmp_strong|Enter weight and reps, tap checkbox; Add Set button; swipe to delete
+strong|previous_values_prefill|yes|hevy_cmp_strong|Competitor-stated "pre-filled set values"; vendor help article does not describe the Previous column
+strong|rpe_rir|yes|site;strong_h_cat_log|RPE only (help article "About RPE"); RIR not found
+strong|supersets_circuits|yes|ios;strong_h_super|Created differently on iPhone (multi-select + Superset) and Android (… menu); 3+ exercises = circuit; Next button jumps to the paired exercise
+strong|drop_sets|yes|ios|Set tag
+strong|warmup_sets|yes|ios;strong_h_pro|Warm-up set tag (free); Warm-up Calculator is PRO
+strong|other_set_types|yes|ios|Failure set tag
+strong|exercise_notes|yes|ios;iosn|Workout, template and exercise notes; formatted notes added v6.6.0 (19 Nov 2026)
+strong|auto_rest_timer|yes|strong_h_rest|Default 2:00, "triggers immediately after a set is completed"; per-exercise durations, separate for warm-up and working sets
+strong|plate_calculator|yes|strong_h_plate|PRO only; opened from the weight keyboard; bar type per exercise; not on Apple Watch
+strong|one_rm_estimate|yes|ios|"calculate your one rep max"; 1RM progression graph
+strong|unilateral_assisted_bodyweight|partial|ios|Assisted Bodyweight exercise type; per-side (unilateral) logging not found
+strong|cardio_timed|yes|ios|"cardio and strength exercises"; Duration exercise type
+strong|library_size|~250 (competitor-stated; vendor gives no count)|hevy_cmp_strong|
+strong|custom_exercises|yes|ios;hevy_cmp_strong|Unlimited on free tier (competitor-stated)
+strong|video_animation|yes|ios|"growing library of animated videos"; Android 6.3 adds exercise photos and videos
+strong|instructions|yes|ios|"Detailed exercise instructions"
+strong|routine_builder|yes|ios|Templates; free tier capped at 3
+strong|folders|yes|iosn|Template folders (v6.6.1 fix refers to "Folder changes")
+strong|program_library|no (competitor-stated)|hevy_cmp_strong|Hevy table: "Program library: No"; vendor lists none
+strong|auto_progression|no|d_ai;hevy_cmp_strong|"Strong relies solely on user input" (competitor-stated); no progression feature on site
+strong|ai_plan_generation|no|d_ai;hevy_cmp_strong|No program generation
+strong|adaptive_scheduling|partial|site|"Workout Scheduling" in vendor feature list; no adaptive rescheduling described
+strong|coach_assigned_plans|no|hevy_cmp_strong|Competitor-stated: no coach platform
+strong|exercise_charts|yes|ios;strong_h_pro|"Access to all Charts" is PRO
+strong|pr_tracking|yes|ios|Records screen
+strong|muscle_heat_map|yes|site|"Muscle Heat Map" in vendor feature list
+strong|body_measurements|yes|ios;strong_h_pro|Body-part measurements are PRO; weight tracking free (competitor-stated)
+strong|progress_photos|yes|ios|"Add notes and progress pictures to your workouts"
+strong|calendar_streaks|yes|iosn|Calendar widget "for tracking monthly workouts and weekly streaks" (v6.4.0); Hevy's page says no streak feature
+strong|feed|no|hevy_cmp_strong|Competitor-stated: "personal logbook with no social features"
+strong|follow|no|hevy_cmp_strong|Competitor-stated
+strong|comments|no|hevy_cmp_strong|Competitor-stated
+strong|sharing_cards|partial|ios;site|Share sheet / links for workouts and templates; image cards not found
+strong|leaderboards|no|hevy_cmp_strong|Competitor-stated
+strong|challenges|no|hevy_cmp_strong|Competitor-stated
+strong|coach_mode|no|hevy_cmp_strong|Competitor-stated: "No dedicated coach platform"
+strong|apple_health|yes|ios|
+strong|health_connect|yes|strong_h_cat_int;gpn|Help article "Google Fit + Health Connect Integration on Strong 6.0"; calories to Health Connect in 6.3
+strong|strava|no|hevy_cmp_strong|Competitor-stated integration list: Apple Health, Health Connect only (13 Nov 2026)
+strong|csv_export|yes|ios;strong_h_export|Workouts and measurements; Settings > Export Strong Data
+strong|import_other_apps|partial|gpn;strong_h_export;hevy_cmp_strong|Android 6.3 notes list "CSV Import"; help article (2021) says exports cannot be re-imported; Hevy: "no data importing option"
+strong|ai_chat_coach|no|d_ai|No AI feature on site (note 08)
+strong|ai_log_analysis|no|d_ai|
+strong|free_tier_limits|Unlimited workouts; 3 routines; PRO: unlimited templates, all charts, body-part measurements, plate and warm-up calculators, themes|ios;strong_h_pro|
+strong|price|$4.99/mo; $29.99/yr; $99.99 lifetime|iosm;d_pricing|US App Store, 11 Dec 2026
+strong|lifetime_option|yes|iosm|"Strong PRO Forever" $99.99
+
+# ---------------------------------------------------------------- HEVY
+hevy|ios|yes|iosm|id1458862350
+hevy|android|yes|gpm|com.hevy
+hevy|web_app|yes|site|"Use Hevy on Web -> hevy.com": create and plan routines, analyse exercise progress
+hevy|ipad|yes|iosm|iPad screenshots on listing
+hevy|mac|no|iosm|Listing not flagged Mac-compatible (web app available)
+hevy|apple_watch|yes|ios;hevy_cmp_strong|Standalone logging: "Log sets, start rest timers, and finish your workout without touching your phone"; supersets must be created on phone first
+hevy|wear_os|yes|gp;gpn|"Easily track your workouts on your Wear OS Watch"; redesigned Dec 2026
+hevy|widgets|yes|site_f_widgets|Home-screen widgets (calendar and others)
+hevy|live_activities|yes|site_f_live_activity|
+hevy|offline_use|yes|ios;hevy_cmp_strong|"Work out offline"; Trainer plan changes and library saves need a connection
+hevy|cloud_sync|yes|ios|"Your data syncs across all your devices"
+hevy|account_required|yes|hevy_cmp_strong|Own page: sign up with email, Google or Apple before the first workout
+hevy|entry_model|Set row: SET / PREVIOUS / KG-LBS / REPS / (RPE) / checkmark; vendor claims "2 tap set logging"|site_f_track-exercises;hevy_cmp_strong|Tap a previous value to copy it into the set; tap set number to change set type
+hevy|previous_values_prefill|yes|site_f_track-exercises;site_f_exercise-programming-options|PREVIOUS column (last time overall or within the routine, setting); sets, weight and reps auto-added when an exercise is added
+hevy|rpe_rir|yes|site_f_how-to-calculate-rpe|RPE 6-10 per set (setting); RIR not offered
+hevy|supersets_circuits|yes|site_f_what-are-supersets|"+ Add To Superset" from the exercise menu; multi-exercise circuits; smart superset scrolling setting
+hevy|drop_sets|yes|site_f_workout-set-types|Rest timer does not start before a drop set
+hevy|warmup_sets|yes|site_f_workout-set-types;site_f_warm-up-set-calculator|Warm-up set type plus percentage-based warm-up calculator
+hevy|other_set_types|yes|site_f_workout-set-types|Failure sets
+hevy|exercise_notes|yes|site_f_exercise-notes|Routine notes, workout notes and pinned exercise notes (rebuilt Oct 2026)
+hevy|auto_rest_timer|yes|site_f_workout-rest-timer|Per-exercise duration (5 s to 5 min), "triggered once you mark a set as completed", +/- 15 s; one duration per exercise
+hevy|plate_calculator|yes|site_f_weight-plate-calculator|Free; available plates and bar weight configurable
+hevy|one_rm_estimate|yes|site_f_exercise-library|"projected 1RM" per exercise
+hevy|unilateral_assisted_bodyweight|partial|site_f_custom-exercises|Weighted and assisted bodyweight exercise types; per-side logging not found
+hevy|cardio_timed|yes|ios;site_f_custom-exercises|Duration and distance exercise types
+hevy|voice_camera_logging|partial|site_cu_oct26|Not in the app; Hevy inside ChatGPT works "by text or voice" (Oct 2026)
+hevy|library_size|400+ (feature pages); "~450" on comparison page|site_f_exercise-library;hevy_cmp_strong|
+hevy|custom_exercises|yes|site_f_custom-exercises|7 on free tier, unlimited on Pro; image, equipment, primary and secondary muscles
+hevy|video_animation|yes|ios;site_f_exercise-library|"A demonstrational animation" per exercise
+hevy|muscle_maps|yes|site_f_exercise-library;hevy_cmp_strong|Primary and secondary muscle targets per exercise
+hevy|instructions|yes|ios|"step-by-step instructions"
+hevy|equipment_filters|yes|site_f_exercise-library|"built-in filters for equipment and muscle targets"
+hevy|routine_builder|yes|ios;site_f_share-folders-routines|Rep or rep-range targets, rest timers, notes
+hevy|folders|yes|site_f_share-folders-routines|"create folders to organize your routines and share them"
+hevy|program_library|26 splits plus routine library (free)|hevy_cmp_strong|Own statement on comparison page
+hevy|auto_progression|yes|ios;site_f_workout-plan-generator|Trainer (Pro): "automatically adjusts your working weights"; not available on self-built routines (note 06)
+hevy|ai_plan_generation|yes|site_f_workout-plan-generator;d_ai|Hevy Trainer (Pro, 2026): algorithmic generator; vendor says it does not rely on AI
+hevy|deload_handling|yes|site_f_workout-plan-generator|"Deload Weeks" setting inside Trainer
+hevy|coach_assigned_plans|yes|site_f_trainer-platform|Via Hevy Coach: trainers build and assign programs; clients train in Hevy
+hevy|exercise_charts|yes|ios;hevy_cmp_strong|Free tier limited to the last 3 months
+hevy|pr_tracking|yes|ios;site_f_live_pr|Live PR notification; yearly PR badges (v3.3.0, Nov 2026)
+hevy|volume_per_muscle|yes|site_f_sets-per-muscle-group-per-week|Sets per muscle group per week, month or year
+hevy|muscle_heat_map|yes|site_f_sets-per-muscle-group-per-week|"Last 7 days body graph" highlights trained muscles
+hevy|strength_score_standards|yes|hevy_cmp_jefit|Own comparison page: "Strength Levels for a wide range of exercises"
+hevy|body_measurements|yes|ios|
+hevy|progress_photos|yes|ios|
+hevy|calendar_streaks|yes|ios;site_f_gym_consistency|Monthly, yearly, multi-year calendars; weekly streak
+hevy|yearly_recap|yes|site_f_year_in_review;site_f_monthly_report|Year in Review plus monthly report
+hevy|feed|yes|ios;site_f_social|Can be muted (private profile)
+hevy|follow|yes|ios|
+hevy|comments|yes|iosn|Likes and comments on workouts
+hevy|sharing_cards|yes|site_f_shareable|
+hevy|leaderboards|yes|site_f_gym_leaderboard;site_f_gyms|Friends and gym leaderboards per exercise (Gym Profiles, Oct 2026)
+hevy|challenges|no|hevy_cmp_jefit|Own comparison lists only leaderboards and a weekly streak counter under "Challenges and streaks"
+hevy|coach_mode|yes|site_f_trainer-platform|Hevy Coach: separate paid platform and app (30-day trial)
+hevy|apple_health|yes|ios|
+hevy|health_connect|yes|hevy_cmp_strong|Own integration list
+hevy|strava|yes|ios;site_f_strava-integration|Automatic upload of saved workouts
+hevy|garmin|partial|site_f_hevy-heart-rate;n08|Heart rate over Bluetooth LE only; no set sync (note 08: Garmin reportedly blocks pushing sets back)
+hevy|fitbit|partial|site_f_hevy-heart-rate|Heart rate over Bluetooth LE only
+hevy|whoop|partial|site_f_hevy-heart-rate|Heart rate over Bluetooth LE only
+hevy|public_api|yes|site;d_ai|"Public API" link on site; REST API requires Hevy Pro (note 08); official ChatGPT app and Claude connector
+hevy|csv_export|yes|hevy_cmp_strong|Workouts and measurements as CSV
+hevy|import_other_apps|yes|hevy_cmp_strong|Imports Strong CSV history
+hevy|ai_chat_coach|partial|iosn;site_f_hevy-claude|No in-app chat; official Claude connector and ChatGPT app read history and write routines
+hevy|ai_log_analysis|partial|site_f_hevy-claude;iosn|Via external assistants; Trainer gives rule-based plateau tips
+hevy|free_tier_limits|Unlimited logging, no ads; 4 routines; 7 custom exercises; graphs and muscle charts limited to last 3 months|hevy_cmp_strong;hevy_cmp_price|Pro adds Trainer, unlimited routines and exercises, full history analytics
+hevy|price|$2.99/mo; $23.99/yr; $74.99 lifetime|iosm;hevy_cmp_price|US, 11 Dec 2026
+hevy|lifetime_option|yes|iosm|$74.99
+
+# ---------------------------------------------------------------- JEFIT
+jefit|ios|yes|iosm|id449810000
+jefit|android|yes|gpm|je.fit
+jefit|web_app|yes|site|"JEFIT runs on iPhone, Android, Apple Watch, Wear OS and the web"
+jefit|ipad|no|iosm|No iPad platform on listing
+jefit|mac|partial|iosm|iPhone app flagged as runnable on Apple-silicon Mac
+jefit|apple_watch|yes|ios;jefit_elite|"Live-sync your workout between JEFIT and your Apple Watch"; free tier: 3 lifetime watch workouts
+jefit|wear_os|yes|site;gp|"Live-sync your gym workout between JEFIT and your Wear OS smartwatch"
+jefit|widgets|yes|ios|"Add a widget to jump straight into today's workout"
+jefit|live_activities|yes|ios|"set count and rest timer right on your lock screen"
+jefit|offline_use|partial|hevy_cmp_jefit|Competitor-stated: "Functional, but several features require connection"
+jefit|cloud_sync|yes|iosn;site|Automatic sync across phone, watch and web (v17.3.4, Nov 2026)
+jefit|entry_model|One exercise per screen, side-scrolling (competitor-stated); vendor: "Every set, in a tap"; interval timer can auto-log sets|site;hevy_cmp_jefit;iosn|No empty workouts (competitor-stated)
+jefit|previous_values_prefill|yes|iosn;hevy_cmp_jefit|"Adding a set ... copies your last set automatically" (v17.4.2); pre-filled previous values
+jefit|rpe_rir|partial|hevy_cmp_jefit|Competitor-stated: RPE entered post-workout, not per set
+jefit|supersets_circuits|yes|ios;iosn|Supersets skip the rest timer between paired exercises (v17.3.5)
+jefit|drop_sets|yes|ios|Set tag
+jefit|warmup_sets|yes|ios|Set tag
+jefit|other_set_types|yes|ios|Failure tag
+jefit|exercise_notes|yes|ios|"Add notes and progress photos to any workout"
+jefit|auto_rest_timer|yes|ios;hevy_cmp_jefit|"custom rest timer, stopwatch, or countdown for any exercise"
+jefit|plate_calculator|no|hevy_cmp_jefit|Competitor-stated: "None available"; app lets users edit available plates for prescriptions (v17.2.1)
+jefit|one_rm_estimate|yes|ios|Automatic 1RM per exercise
+jefit|unilateral_assisted_bodyweight|partial|iosn|Assisted exercises handled in load progression (v17.2.4); per-side logging not found
+jefit|cardio_timed|yes|iosn|Multi-set cardio; interval timers
+jefit|library_size|1,400+|ios|
+jefit|custom_exercises|yes|ios;jefit_elite|Free: up to 7 (vendor); Hevy's page says 3
+jefit|video_animation|yes|ios|"HD video instructions and animations"
+jefit|muscle_maps|yes|ios;hevy_cmp_jefit|Percentage allocation of primary and secondary muscles (competitor-stated)
+jefit|instructions|yes|ios|
+jefit|equipment_filters|yes|site|Library "filterable by muscle and equipment"
+jefit|routine_builder|yes|ios;jefit_elite|Free: 2 plans kept
+jefit|program_library|400+ pro-created plans (Elite) plus community plans|jefit_elite|
+jefit|periodised_programs|yes|iosn;jefit_elite|Mesocycle periodization for DIY plans (v17.1.0) and all plans (v17.2.4); Elite
+jefit|auto_progression|yes|ios;jefit_elite|"AI-powered progressive overload"; Elite
+jefit|ai_plan_generation|yes|ios;jefit_elite|Adaptive Plan; Elite (first four weeks free, competitor-stated)
+jefit|deload_handling|yes|iosn|Adaptive Plans "pause weight progressions during deload weeks" (v17.2.1)
+jefit|adaptive_scheduling|yes|iosn|Adaptive Plan rebuilds the week; short-break / long-break / fresh-plan options (v17.4.0); pick training days
+jefit|coach_assigned_plans|yes|hevy_cmp_jefit;site|Competitor-stated: Coach Mode assigns plans to clients; site footer links "Coach"
+jefit|exercise_charts|yes|ios;jefit_elite|Free: 14 days of progress-stats history; advanced analytics Elite
+jefit|pr_tracking|yes|jefit_elite|"Recovery map & PRs" on free tier
+jefit|volume_per_muscle|yes|ios|"weekly sets per muscle"
+jefit|muscle_heat_map|yes|ios|Muscle map and muscle recovery chart
+jefit|body_measurements|yes|ios|Weight, body fat, measurements
+jefit|progress_photos|yes|ios|
+jefit|calendar_streaks|yes|jefit_elite;hevy_cmp_jefit|Training calendar; weekly streak counter (competitor-stated)
+jefit|yearly_recap|yes|iosn|"Year in Review 2026" (Dec 2026); monthly workout recap
+jefit|feed|yes|jefit_elite;iosn|Community / activity feed
+jefit|follow|yes|iosn|"share and follow badges"
+jefit|sharing_cards|yes|iosn|Routine shared as one image with QR code (v17.3.3); workout share image
+jefit|leaderboards|yes|iosn;hevy_cmp_jefit|Contest leaderboard
+jefit|challenges|yes|iosn|"Finish Strong 2026" challenge; monthly challenges (competitor-stated)
+jefit|coach_mode|yes|hevy_cmp_jefit|Competitor-stated: Coach Mode toggled in Settings; site footer links "Coach"
+jefit|apple_health|yes|iosn|
+jefit|health_connect|yes|hevy_cmp_jefit|Competitor-stated integration list
+jefit|strava|yes|hevy_cmp_jefit;n08|Competitor-stated; named Strava strength partner (note 08)
+jefit|public_api|partial|iosn;d_ai|No public API found; Claude (v17.4.0) and ChatGPT (v17.4.2) connectors
+jefit|csv_export|partial|hevy_cmp_jefit|Competitor-stated: "CSV export (on web)"
+jefit|import_other_apps|no|hevy_cmp_jefit|Competitor-stated: "no import"
+jefit|ai_chat_coach|partial|ios;d_ai|"Adaptive AI Coach" (Elite) and AI coaching page; chat interface not confirmed
+jefit|ai_log_analysis|yes|ios|"analyzes your past workout logs to suggest exactly what weight and reps to lift next"
+jefit|free_tier_limits|Logging, supersets, rest timers, library, calendar, PRs free; 7 custom exercises; 2 plans; 10 lifetime Instant workouts; 3 lifetime Apple Watch workouts; 14 days of stats history|jefit_elite|Elite: analytics, Adaptive Plan, progressive overload, periodization, 400+ plans
+jefit|price|$12.99/mo; $69.99/yr|jefit_elite;iosm|Legacy $6.99 / $39.99 products still listed
+jefit|lifetime_option|no|jefit_elite|No lifetime purchase offered

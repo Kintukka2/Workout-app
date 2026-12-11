@@ -1,0 +1,21 @@
+app,store,country,date,reviews,five_star,five_star_share,median_words,avg_reviews_per_day_recent_sample,ratio_to_average_day
+Peloton Strength+,appstore,us,2024-12-04,10,9,0.9,48.0,0.63,15.8
+SHRED,appstore,us,2023-11-22,16,16,1.0,33.5,0.3,53.6
+Centr,appstore,us,2024-05-11,9,9,1.0,68,0.53,16.9
+Centr,appstore,us,2024-06-16,23,23,1.0,55,0.53,43.3
+Centr,appstore,us,2025-10-06,129,123,0.953,40,0.53,242.8
+Centr,appstore,us,2025-10-07,16,15,0.938,37.0,0.53,30.1
+Centr,appstore,us,2025-10-08,8,7,0.875,41.5,0.53,15.1
+Centr,appstore,us,2025-10-10,29,28,0.966,49,0.53,54.6
+Centr,appstore,au,2024-05-11,8,8,1.0,41.5,0.13,62.2
+Centr,appstore,au,2024-06-15,8,7,0.875,40.0,0.13,62.2
+Centr,googleplay,us,2024-06-16,14,13,0.929,26.5,0.82,17.2
+EvolveYou,appstore,us,2025-05-14,23,22,0.957,43,0.38,59.8
+EvolveYou,appstore,us,2025-05-15,15,14,0.933,76,0.38,39.0
+EvolveYou,appstore,gb,2025-05-15,10,10,1.0,49.5,0.16,62.5
+EvolveYou,googleplay,us,2025-05-14,8,7,0.875,40.5,0.42,19.1
+EvolveYou,googleplay,us,2025-05-15,11,10,0.909,43,0.42,26.3
+BODi,googleplay,us,2024-08-30,8,7,0.875,34.5,0.74,10.8
+Tonal,appstore,us,2021-01-07,13,13,1.0,45,0.17,78.3
+Keep Trainer,googleplay,us,2021-03-14,8,7,0.875,8.0,0.43,18.6
+The Body Coach,googleplay,us,2021-12-10,36,32,0.889,29.5,0.48,75.6

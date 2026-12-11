@@ -1,0 +1,10 @@
+domain,urls_in_xml_sitemaps,largest_sections_by_first_path_segment,source,as_of,label
+jefit.com,"33,143","routines 18,451; post 12,537; exercises 1,274; blog 836; features 23",https://www.jefit.com/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+runna.com,"3,735",8 locale folders x ~415 each; blog 118; pace-charts 101; guides 49; partners 32; pace-guides 29,https://www.runna.com/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+strengthlog.com,"2,597","tag 1,320; remainder mostly article URLs",https://www.strengthlog.com/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+boostcamp.app,"1,931","users 1,240; coaches 321; blogs 260; exercises 31; best 19; features 16; vs 9; alternatives 5",https://www.boostcamp.app/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+gravl.ai,"1,525",7 translated folders x 137-277 each; macros 142; help 108; blog 9,https://www.gravl.ai/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+hevyapp.com,523,exercises 125; es 111; features 52; use-cases 23; help 16; muscle 16; equipment 10; compare 9,https://www.hevyapp.com/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+joinladder.com,28,team 16; pricing; quiz; groups; hilary,https://www.joinladder.com/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+strong.app,5,root; cloud; love; style-tags; share-link-expired,https://www.strong.app/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)
+fitbod.me,not accessible (HTTP 403),,https://fitbod.me/sitemap.xml (and child sitemaps),2026-12-11,own measurement (count of <loc> entries; up to 40 child sitemaps read)

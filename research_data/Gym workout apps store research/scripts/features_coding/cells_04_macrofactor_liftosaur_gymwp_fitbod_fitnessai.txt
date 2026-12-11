@@ -1,0 +1,193 @@
+# app|feature|value|source keys|detail   (see cells_01 for conventions)
+
+# ---------------------------------------------------------------- MACROFACTOR WORKOUTS
+macrofactorworkouts|ios|yes|iosm|id6737156524; launched Jan 2026
+macrofactorworkouts|android|yes|gpm|com.sbs.train
+macrofactorworkouts|ipad|yes|iosm;iosn|iPad screenshots; large-screen layout (v1.3.1, Sep 2026)
+macrofactorworkouts|mac|partial|iosm|iPhone/iPad app flagged as runnable on Apple-silicon Mac
+macrofactorworkouts|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+macrofactorworkouts|live_activities|yes|iosn|Added v1.2.0 (12 May 2026)
+macrofactorworkouts|siri_shortcuts|partial|mf_help|Help article "Managing Shortcuts (Workouts)" exists; content not read
+macrofactorworkouts|cloud_sync|yes|mf_help|"Force Data Syncing (Workouts)" article
+macrofactorworkouts|account_required|yes|site_price|"Sign in with the same account you use for MacroFactor"
+macrofactorworkouts|entry_model|Set row: set number / previous performance / weight / reps / checkmark; app advances to the next exercise when sets are done|mf_help_log|Rest timer adjustable in 10 s steps
+macrofactorworkouts|previous_values_prefill|yes|mf_help_log;ios|Previous-performance column ("No Previous" if new); Smart Progression supplies targets
+macrofactorworkouts|rpe_rir|yes|ios;mf_help|RIR (per set and per program); RPE not found
+macrofactorworkouts|supersets_circuits|yes|ios;mf_help|
+macrofactorworkouts|drop_sets|yes|site;mf_help|
+macrofactorworkouts|warmup_sets|yes|ios;mf_help|Smart warm-ups; custom warm-up scheme (v1.1.7)
+macrofactorworkouts|other_set_types|yes|ios;mf_help|Myo-reps, failure sets, partial reps
+macrofactorworkouts|exercise_notes|yes|site|Notes for exercise and workout
+macrofactorworkouts|auto_rest_timer|yes|mf_help_log|"The rest timer on the right starts after you complete a set"
+macrofactorworkouts|plate_calculator|yes|site|"based on available plates and bars"
+macrofactorworkouts|unilateral_assisted_bodyweight|yes|site;mf_help|"Track weights and reps on your right and left sides"; bodyweight contribution setting
+macrofactorworkouts|cardio_timed|partial|iosn|"basic cardio support" (v1.1.1, Jan 2026)
+macrofactorworkouts|library_size|900+ (site); 600+ demo videos|site|
+macrofactorworkouts|custom_exercises|yes|ios|
+macrofactorworkouts|video_animation|yes|ios;iosn|Technique videos by Jeff Nippard; 500 more added Dec 2026
+macrofactorworkouts|muscle_maps|partial|mf_help|"Muscle Groups" dashboard article; exercise-level map not confirmed
+macrofactorworkouts|instructions|yes|ios|Tips and cues
+macrofactorworkouts|equipment_filters|yes|ios;mf_help|Gym profiles per location; equipment settings
+macrofactorworkouts|routine_builder|yes|ios|
+macrofactorworkouts|program_library|Importable Jeff Nippard programs; otherwise generated|ios;mf_help_import|.xlsx import only
+macrofactorworkouts|periodised_programs|yes|mf_help;iosn|Periodization for custom programs; static, linear, reverse-linear, undulating rep schemes (v1.4.1)
+macrofactorworkouts|auto_progression|yes|ios;d_ai|Smart Progression: rule-based, not generative AI (note 08)
+macrofactorworkouts|ai_plan_generation|yes|ios;iosn|Smart Generation from goals, level, equipment, time; rule-based
+macrofactorworkouts|deload_handling|yes|mf_help|"Deload First Cycle or Last Cycle" setting
+macrofactorworkouts|adaptive_scheduling|partial|mf_help|Change program schedule, skip a workout; FAQ on missed workouts
+macrofactorworkouts|exercise_charts|yes|ios|
+macrofactorworkouts|pr_tracking|yes|ios|
+macrofactorworkouts|volume_per_muscle|yes|site;iosn|Charts of volume per muscle; muscle-group set counts in the program editor (v1.1.5)
+macrofactorworkouts|strength_score_standards|partial|mf_help;iosn|"Levels" feature (detail page v1.1.8); definition not read
+macrofactorworkouts|body_measurements|yes|site;mf_help|
+macrofactorworkouts|progress_photos|yes|site;mf_help|Before-and-after photos
+macrofactorworkouts|sharing_cards|partial|mf_help|Program and workout sharing as files; before-and-after photo sharing
+macrofactorworkouts|apple_health|yes|mf_help_int|Apple Health on iOS; example given is step data
+macrofactorworkouts|health_connect|yes|mf_help_int|Google Health Connect on Android
+macrofactorworkouts|strava|no|mf_help_int|Devices and apps "will not connect directly"; only via Apple Health or Health Connect
+macrofactorworkouts|garmin|no|mf_help_int|Only indirectly through the health platforms
+macrofactorworkouts|fitbit|no|mf_help_int|Only indirectly through the health platforms
+macrofactorworkouts|whoop|no|mf_help_int|Only indirectly through the health platforms
+macrofactorworkouts|csv_export|yes|mf_help_export;site|Spreadsheet export (quick or granular); file type not stated
+macrofactorworkouts|import_other_apps|partial|mf_help_import|.xlsx files in MacroFactor's format and Jeff Nippard programs; no Hevy or Strong importer
+macrofactorworkouts|ai_chat_coach|no|d_ai|No chat (note 08)
+macrofactorworkouts|free_tier_limits|None: "does not offer a free subscription tier" (7-day trial)|ios|
+macrofactorworkouts|price|$11.99/mo; $47.99/6 months; $71.99/yr; $89.99/yr bundle with nutrition app|site;site_price|
+macrofactorworkouts|lifetime_option|no|site|Monthly, 6-month and yearly only
+
+# ---------------------------------------------------------------- LIFTOSAUR
+liftosaur|ios|yes|iosm|id1661880849
+liftosaur|android|yes|gpm|com.liftosaur.www.twa
+liftosaur|web_app|yes|site;ios|"or use as a web app"; web editor for programs
+liftosaur|ipad|yes|iosm|iPad screenshots on listing
+liftosaur|mac|partial|iosm|iPhone/iPad app flagged as runnable on Apple-silicon Mac; web app
+liftosaur|apple_watch|yes|iosm;iosn|Watch app runs the workout; complications (v7.4, Jun 2026)
+liftosaur|wear_os|no|n06|Wear OS app is the top-voted open request (125 votes, GitHub, read 11 Dec 2026)
+liftosaur|cloud_sync|yes|ios|"Cloud backup and cross-device sync"
+liftosaur|entry_model|Program prescribes each set; set row shows target, reps, weight; tap the checkmark to complete; current set row expands|site;iosn|"it just tells me the weight and reps and I tap once" (store review quoted by vendor)
+liftosaur|previous_values_prefill|yes|ios|Program logic sets next weights and reps automatically
+liftosaur|rpe_rir|yes|site|"Log RPE per set"; weights by % of 1RM or RPE
+liftosaur|supersets_circuits|partial|iosn;n06|Circuits such as Tabata or EMOM via "auto" timers (v7.6, Jul 2026); supersets still an open request (59 votes)
+liftosaur|drop_sets|yes|site|Via Liftoscript
+liftosaur|warmup_sets|yes|site|Warm-up sets generated; "Add Warmup Set"
+liftosaur|other_set_types|yes|site;ios|AMRAP (5+), myo-reps via scripts
+liftosaur|auto_rest_timer|yes|ios;site|Rest timers, scriptable per set
+liftosaur|plate_calculator|yes|site|Available plates and bar weight; rounding to loadable weights
+liftosaur|one_rm_estimate|yes|site|"1RM & RPE Support"
+liftosaur|unilateral_assisted_bodyweight|partial|iosn|Unilateral time-based exercises get left and right timers (v117, Sep 2026)
+liftosaur|cardio_timed|partial|iosn|Time-based exercises since v7.6 (Jul 2026); no cardio logging described
+liftosaur|custom_exercises|yes|iosn|With images
+liftosaur|equipment_filters|partial|ios|"Equipment rounding & exercise substitutions"
+liftosaur|routine_builder|yes|ios|Liftoscript text programs, UI editor, web editor
+liftosaur|program_library|about 18 built-in programs (GZCL family, 5/3/1 for beginners, Starting Strength and others)|site|
+liftosaur|periodised_programs|yes|site|"Weekly Periodization": 12+ week programs with weekly undulation
+liftosaur|auto_progression|yes|site|Linear, double and rep-sum progressions or any scripted logic
+liftosaur|ai_plan_generation|partial|iosn;n06|No generator; MCP/API lets ChatGPT or Claude write programs
+liftosaur|deload_handling|yes|ios|Deload rules scriptable per exercise
+liftosaur|coach_assigned_plans|partial|iosn|Friends or a coach can edit your program (v126, 16 Nov 2026)
+liftosaur|exercise_charts|yes|ios|
+liftosaur|volume_per_muscle|yes|site|Weekly volume per muscle group, prescribed and completed
+liftosaur|body_measurements|yes|site|
+liftosaur|follow|yes|iosn|Friends (v126)
+liftosaur|comments|partial|iosn|Likes on friends' workouts
+liftosaur|coach_mode|partial|iosn|"if you a coach - you can manage programs of your clients" (v126)
+liftosaur|apple_health|yes|iosn|Workouts; sleep and nutrition read (v7.7)
+liftosaur|strava|no|n06|Open request (32 votes)
+liftosaur|garmin|no|n06|Open request (29 votes)
+liftosaur|public_api|yes|iosn;n06|API and MCP server (release note v120, Sep 2026); "API access" request had 51 votes
+liftosaur|import_other_apps|partial|site|Programs importable by link; no history import found
+liftosaur|ai_chat_coach|partial|iosn|No in-app chat; MCP for ChatGPT or Claude
+liftosaur|free_tier_limits|Core tracking and programs free; premium adds extras (not itemised)|d_pricing;site|
+liftosaur|price|$4.99/mo; $39.99/yr; $99.99 lifetime|iosm|
+liftosaur|lifetime_option|yes|iosm|$99.99
+
+# ---------------------------------------------------------------- GYM WP
+gymwp|ios|yes|iosm|id1524374229
+gymwp|android|yes|gpm|com.lealApps.pedro.gymWorkoutPlan; listing shows ads
+gymwp|ipad|no|iosm|No iPad platform on listing
+gymwp|mac|partial|iosm|iPhone app flagged as runnable on Apple-silicon Mac
+gymwp|apple_watch|yes|iosm|Apple Watch screenshots on listing; scope not described
+gymwp|widgets|yes|iosn|Muscle fatigue widgets (v2.3.51, Jul 2026)
+gymwp|entry_model|Log sets, reps, weight and rest time per exercise|gp|Layout not documented
+gymwp|auto_rest_timer|partial|gp|Rest time logged per exercise; automatic start not stated
+gymwp|cardio_timed|partial|gp|Cardio and HIIT exercises
+gymwp|library_size|500+|ios|
+gymwp|custom_exercises|yes|ios|"customize workouts and exercises"
+gymwp|video_animation|partial|ios|"step-by-step illustrations"
+gymwp|instructions|yes|ios|
+gymwp|equipment_filters|yes|gp|"Filter Exercises by Equipments and Muscle Group"
+gymwp|routine_builder|yes|ios|
+gymwp|program_library|50+ plans|ios|
+gymwp|auto_progression|partial|gp;iosn|"smart recommendations for exercises, sets, reps, weight"; Smart Suggestions (v2.3.55)
+gymwp|ai_plan_generation|yes|gp|"Personalized Workout Plan uses artificial intelligence"
+gymwp|adaptive_scheduling|partial|gp|Muscle-recovery view suggests which muscle to train
+gymwp|coach_assigned_plans|partial|ios|"add a personalized plan from your personal trainer" (manual entry)
+gymwp|exercise_charts|yes|ios|
+gymwp|muscle_heat_map|yes|ios|"Muscle Fatigue Monitoring"
+gymwp|body_measurements|yes|ios|Weight, measurements, BMI, body fat
+gymwp|calendar_streaks|partial|ios|Training calendar / history; streaks not found
+gymwp|yearly_recap|yes|gpn|2026 retrospective (Dec 2026)
+gymwp|ai_log_analysis|partial|iosn|"Smart Suggestions, which analyzes your performance and workout history"
+gymwp|free_tier_limits|Free tier with ads on Android; premium limits not itemised|gpm;hevy_cmp_price|
+gymwp|price|$9.99/mo; $49.99-59.99/yr|iosm;d_pricing|
+gymwp|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- FITBOD
+fitbod|ios|yes|iosm|id1041517543
+fitbod|android|yes|gpm|com.fitbod.fitbod
+fitbod|ipad|no|iosm|No iPad screenshots on listing (Boostcamp's table lists iPad support)
+fitbod|mac|partial|iosm|iPhone app flagged as runnable on Apple-silicon Mac
+fitbod|apple_watch|yes|ios|"Available for iOS and Apple Watch"; standalone use not stated
+fitbod|wear_os|partial|gp|"Integrated with Wear OS, with quick access to your workout with the Tile"
+fitbod|entry_model|Generated workout; sets logged against suggested reps and weight|ios|Layout not documented (site and help centre block automated access)
+fitbod|previous_values_prefill|yes|ios|Generated sets carry recommended weights and reps
+fitbod|cardio_timed|yes|ios|"Cardio, mobility, pregnancy-safe exercises"
+fitbod|plate_calculator|yes|d_ai|Added 2026 per founder interview relayed in note 08 (search snippet)
+fitbod|library_size|1,000+|ios|
+fitbod|video_animation|yes|ios|"Hi-res, multi-angle videos"
+fitbod|instructions|yes|ios|
+fitbod|equipment_filters|yes|ios|"Search exercises by muscle group, equipment type or keyword"
+fitbod|routine_builder|yes|ios|"save, build, or use your favorite strength training workouts"
+fitbod|periodised_programs|partial|ios|"Non-linear periodization" inside the generator; no program library
+fitbod|auto_progression|yes|ios|
+fitbod|ai_plan_generation|yes|ios|Per-session generated workouts
+fitbod|adaptive_scheduling|yes|ios;gp|Recovery tracking drives exercise selection
+fitbod|coach_assigned_plans|no|ios|Trainers answer questions by email only
+fitbod|strength_score_standards|partial|d_ai|"Exercise Percentiles" added 2026 (note 08, search snippet)
+fitbod|apple_health|yes|ios|
+fitbod|strava|yes|ios|
+fitbod|fitbit|yes|ios|"Integrated with Strava and Fitbit"
+fitbod|public_api|no|d_ai|Not found (note 08)
+fitbod|ai_chat_coach|no|d_ai|No chat on listing
+fitbod|free_tier_limits|No ongoing free tier; "3-workout free trial" (competitor-stated)|boostcamp_best;hevy_cmp_price|
+fitbod|price|$15.99/mo; $95.99/yr (older $12.99 / $79.99 products listed)|iosm;d_pricing|
+fitbod|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- FITNESSAI
+fitnessai|ios|yes|iosm|id1446224156
+fitnessai|android|yes|gpm|com.fitnessai.android
+fitnessai|ipad|no|iosm|No iPad platform on listing
+fitnessai|mac|partial|iosm|iPhone app flagged as runnable on Apple-silicon Mac
+fitnessai|apple_watch|yes|iosm;site|"Sync your performance automatically ... with Apple Watch"
+fitnessai|live_activities|yes|iosn|Live Activities to "log sets, and manage rest periods without keeping the app open" (v25.0, Oct 2026)
+fitnessai|entry_model|Generated sets with prescribed reps and weight; sets can be logged from the Live Activity|iosn;ios|
+fitnessai|previous_values_prefill|yes|ios|Algorithm sets "sets, reps and weights for each exercise every time"
+fitnessai|auto_rest_timer|partial|iosn|Rest periods managed from the Live Activity; auto-start not stated
+fitnessai|cardio_timed|yes|iosn;ios|Time-based exercises (v26.0, 28 Nov 2026); cardio plan
+fitnessai|video_animation|yes|site|"Guided videos and muscle visuals"
+fitnessai|muscle_maps|yes|site|"muscle visuals"
+fitnessai|equipment_filters|yes|iosn;site|Search shows exercises fitting your equipment first
+fitnessai|routine_builder|yes|iosn|Custom routines (v26.1)
+fitnessai|auto_progression|yes|ios;site|"AI-driven progressive overload"
+fitnessai|ai_plan_generation|yes|ios|Algorithmic daily plan
+fitnessai|adaptive_scheduling|partial|site|"Adaptive Recovery" adjusts intensity
+fitnessai|exercise_charts|yes|iosn|Body Activity and Strength Progress charts (v22.0)
+fitnessai|body_measurements|partial|site|"Body Composition Tracking"; 3D BodyScan visualisation
+fitnessai|calendar_streaks|yes|iosn|Weekly streak and achievement badges (v23.0, Aug 2026)
+fitnessai|challenges|yes|site;iosn|"Structured Challenges. Real Stakes."
+fitnessai|apple_health|yes|ios|
+fitnessai|ai_chat_coach|no|d_ai|No chat found (note 08)
+fitnessai|ai_form_feedback|no|d_ai|3D BodyScan is body-composition visualisation, not form analysis
+fitnessai|free_tier_limits|Hard paywall: features need a trial or subscription (RevenueCat, cited in note 04)|d_pricing|
+fitnessai|price|$3.99/wk; $19.99/mo; $89.99/yr (several price points listed)|iosm;d_pricing|
+fitnessai|lifetime_option|no|d_pricing|None listed

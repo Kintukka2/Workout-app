@@ -1,0 +1,50 @@
+store,scope,segment,apps,paid_upfront_pct,offers_iap_pct,ad_supported_pct,free_iap_no_ads_pct,free_iap_and_ads_pct,free_ads_no_iap_pct,free_no_iap_no_ads_pct,price_model,share_of_segment_pct
+google_play,"universe, all tiers",strength_tracker,127,1.6,78.0,15.0,65.4,12.6,2.4,18.1,,
+google_play,"universe, tier 1-2",strength_tracker,42,2.4,90.5,16.7,73.8,16.7,0.0,7.1,,
+app_store,"universe, all tiers (US)",strength_tracker,1468,1.3,,,,,,,,
+app_store,"universe, tier 1-2 (US)",strength_tracker,56,10.7,,,,,,,,
+google_play,"universe, all tiers",ai_planner,55,0.0,90.9,5.5,85.5,5.5,0.0,9.1,,
+google_play,"universe, tier 1-2",ai_planner,15,0.0,100.0,13.3,86.7,13.3,0.0,0.0,,
+app_store,"universe, all tiers (US)",ai_planner,568,0.4,,,,,,,,
+app_store,"universe, tier 1-2 (US)",ai_planner,28,3.6,,,,,,,,
+google_play,"universe, all tiers",programs_coaching,88,5.7,72.7,20.5,55.7,17.0,3.4,18.2,,
+google_play,"universe, tier 1-2",programs_coaching,41,0.0,85.4,19.5,70.7,14.6,4.9,9.8,,
+app_store,"universe, all tiers (US)",programs_coaching,1601,1.7,,,,,,,,
+app_store,"universe, tier 1-2 (US)",programs_coaching,92,6.5,,,,,,,,
+google_play,"universe, all tiers",massmarket_home_workout,117,0.0,80.3,59.0,35.9,44.4,14.5,5.1,,
+google_play,"universe, tier 1-2",massmarket_home_workout,76,0.0,81.6,69.7,27.6,53.9,15.8,2.6,,
+app_store,"universe, all tiers (US)",massmarket_home_workout,795,2.1,,,,,,,,
+app_store,"universe, tier 1-2 (US)",massmarket_home_workout,101,7.9,,,,,,,,
+google_play,"universe, all tiers",gym_core_3_segments,270,2.6,78.9,14.8,66.3,12.6,2.2,16.3,,
+google_play,"universe, tier 1-2",gym_core_3_segments,98,1.0,89.8,17.3,74.5,15.3,2.0,7.1,,
+app_store,"universe, all tiers (US)",gym_core_3_segments,3637,1.3,,,,,,,,
+app_store,"universe, tier 1-2 (US)",gym_core_3_segments,176,7.4,,,,,,,,
+app_store,registry apps with a parsed US listing page,strength_tracker,54,11.1,77.8,,,,,,,
+app_store,registry apps with a parsed US listing page,ai_planner,27,3.7,96.3,,,,,,,
+app_store,registry apps with a parsed US listing page,programs_coaching,94,6.4,91.5,,,,,,,
+app_store,registry apps with a parsed US listing page,massmarket_home_workout,30,0.0,100.0,,,,,,,
+registry (both stores),price_model label,ai_planner,11,,,,,,,,free + IAP (ads unknown: iOS only),34.4
+registry (both stores),price_model label,ai_planner,18,,,,,,,,"free + IAP, no ads",56.2
+registry (both stores),price_model label,ai_planner,2,,,,,,,,free + ads + IAP,6.2
+registry (both stores),price_model label,ai_planner,1,,,,,,,,paid upfront,3.1
+registry (both stores),price_model label,massmarket_home_workout,8,,,,,,,,free + IAP (ads unknown: iOS only),11.8
+registry (both stores),price_model label,massmarket_home_workout,18,,,,,,,,"free + IAP, no ads",26.5
+registry (both stores),price_model label,massmarket_home_workout,3,,,,,,,,free + ads,4.4
+registry (both stores),price_model label,massmarket_home_workout,33,,,,,,,,free + ads + IAP,48.5
+registry (both stores),price_model label,massmarket_home_workout,6,,,,,,,,free download (IAP not captured),8.8
+registry (both stores),price_model label,programs_coaching,24,,,,,,,,free + IAP (ads unknown: iOS only),22.6
+registry (both stores),price_model label,programs_coaching,61,,,,,,,,"free + IAP, no ads",57.5
+registry (both stores),price_model label,programs_coaching,1,,,,,,,,free + ads,0.9
+registry (both stores),price_model label,programs_coaching,7,,,,,,,,free + ads + IAP,6.6
+registry (both stores),price_model label,programs_coaching,1,,,,,,,,free download (IAP not captured),0.9
+registry (both stores),price_model label,programs_coaching,2,,,,,,,,"free download, no IAP (plan billed outside the store)",1.9
+registry (both stores),price_model label,programs_coaching,4,,,,,,,,"free, no IAP, no ads",3.8
+registry (both stores),price_model label,programs_coaching,4,,,,,,,,paid upfront,3.8
+registry (both stores),price_model label,programs_coaching,2,,,,,,,,paid upfront + IAP,1.9
+registry (both stores),price_model label,strength_tracker,15,,,,,,,,free + IAP (ads unknown: iOS only),19.2
+registry (both stores),price_model label,strength_tracker,34,,,,,,,,"free + IAP, no ads",43.6
+registry (both stores),price_model label,strength_tracker,10,,,,,,,,free + ads + IAP,12.8
+registry (both stores),price_model label,strength_tracker,8,,,,,,,,"free, no IAP (ads unknown: iOS only)",10.3
+registry (both stores),price_model label,strength_tracker,4,,,,,,,,"free, no IAP, no ads",5.1
+registry (both stores),price_model label,strength_tracker,4,,,,,,,,paid upfront,5.1
+registry (both stores),price_model label,strength_tracker,3,,,,,,,,paid upfront + IAP,3.8

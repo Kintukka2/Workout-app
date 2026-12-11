@@ -1,0 +1,384 @@
+type,scope,country,collection,keyword,requested,returned,status,fetched_at_utc,note
+chart,health_fitness,us,top_free,,200,200,ok,2026-12-11T06:58:24.288Z,
+chart,health_fitness,us,top_paid,,200,2,ok,2026-12-11T06:58:24.404Z,store returned 2 of 200 requested
+chart,health_fitness,us,top_grossing,,200,200,ok,2026-12-11T06:58:25.247Z,
+chart,health_fitness,gb,top_free,,200,200,ok,2026-12-11T06:58:25.547Z,
+chart,health_fitness,gb,top_paid,,200,0,empty,2026-12-11T06:58:25.736Z,HTTP 200 with no app list in payload (store returned an empty chart)
+chart,health_fitness,gb,top_grossing,,200,120,ok,2026-12-11T06:58:26.275Z,store returned 120 of 200 requested
+chart,health_fitness,au,top_free,,200,200,ok,2026-12-11T06:58:26.741Z,
+chart,health_fitness,au,top_paid,,200,0,empty,2026-12-11T06:58:26.919Z,HTTP 200 with no app list in payload (store returned an empty chart)
+chart,health_fitness,au,top_grossing,,200,65,ok,2026-12-11T06:58:27.400Z,store returned 65 of 200 requested
+chart,health_fitness,ca,top_free,,200,200,ok,2026-12-11T06:58:28.015Z,
+chart,health_fitness,ca,top_paid,,200,0,empty,2026-12-11T06:58:28.110Z,HTTP 200 with no app list in payload (store returned an empty chart)
+chart,health_fitness,ca,top_grossing,,200,57,ok,2026-12-11T06:58:28.584Z,store returned 57 of 200 requested
+chart,health_fitness,de,top_free,,200,200,ok,2026-12-11T06:58:29.187Z,
+chart,health_fitness,de,top_paid,,200,0,empty,2026-12-11T06:58:29.321Z,HTTP 200 with no app list in payload (store returned an empty chart)
+chart,health_fitness,de,top_grossing,,200,105,ok,2026-12-11T06:58:29.906Z,store returned 105 of 200 requested
+chart,health_fitness,in,top_free,,200,200,ok,2026-12-11T06:58:30.430Z,
+chart,health_fitness,in,top_paid,,200,8,ok,2026-12-11T06:58:30.612Z,store returned 8 of 200 requested
+chart,health_fitness,in,top_grossing,,200,68,ok,2026-12-11T06:58:31.030Z,store returned 68 of 200 requested
+chart,health_fitness,br,top_free,,200,200,ok,2026-12-11T06:58:31.595Z,
+chart,health_fitness,br,top_paid,,200,0,empty,2026-12-11T06:58:31.716Z,HTTP 200 with no app list in payload (store returned an empty chart)
+chart,health_fitness,br,top_grossing,,200,89,ok,2026-12-11T06:58:32.283Z,store returned 89 of 200 requested
+chart,overall,us,top_free,,200,200,ok,2026-12-11T06:58:32.790Z,
+chart,overall,us,top_paid,,200,113,ok,2026-12-11T06:58:33.074Z,store returned 113 of 200 requested
+chart,overall,us,top_grossing,,200,200,ok,2026-12-11T06:58:33.592Z,
+chart_recheck,health_fitness,us,top_free,,200,200,ok,2026-12-11T07:26:34.004Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 50/50"
+chart_recheck,health_fitness,us,top_paid,,200,2,ok,2026-12-11T07:26:34.115Z,"second snapshot; first returned 2; shared apps in top 10: 2/2, in top 50: 2/2"
+chart_recheck,health_fitness,us,top_grossing,,200,200,ok,2026-12-11T07:26:34.734Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,gb,top_free,,200,200,ok,2026-12-11T07:26:35.184Z,"second snapshot; first returned 200; shared apps in top 10: 9/10, in top 50: 49/50"
+chart_recheck,health_fitness,gb,top_paid,,200,0,empty,2026-12-11T07:26:35.272Z,"second snapshot; first returned 0; shared apps in top 10: 0/0, in top 50: 0/0"
+chart_recheck,health_fitness,gb,top_grossing,,200,120,ok,2026-12-11T07:26:35.895Z,"second snapshot; first returned 120; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,au,top_free,,200,200,ok,2026-12-11T07:26:36.350Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 50/50"
+chart_recheck,health_fitness,au,top_paid,,200,0,empty,2026-12-11T07:26:36.474Z,"second snapshot; first returned 0; shared apps in top 10: 0/0, in top 50: 0/0"
+chart_recheck,health_fitness,au,top_grossing,,200,65,ok,2026-12-11T07:26:36.998Z,"second snapshot; first returned 65; shared apps in top 10: 10/10, in top 50: 50/50"
+chart_recheck,health_fitness,ca,top_free,,200,200,ok,2026-12-11T07:26:37.545Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,ca,top_paid,,200,0,empty,2026-12-11T07:26:37.681Z,"second snapshot; first returned 0; shared apps in top 10: 0/0, in top 50: 0/0"
+chart_recheck,health_fitness,ca,top_grossing,,200,57,ok,2026-12-11T07:26:38.207Z,"second snapshot; first returned 57; shared apps in top 10: 10/10, in top 50: 50/50"
+chart_recheck,health_fitness,de,top_free,,200,200,ok,2026-12-11T07:26:38.750Z,"second snapshot; first returned 200; shared apps in top 10: 9/10, in top 50: 50/50"
+chart_recheck,health_fitness,de,top_paid,,200,0,empty,2026-12-11T07:26:38.876Z,"second snapshot; first returned 0; shared apps in top 10: 0/0, in top 50: 0/0"
+chart_recheck,health_fitness,de,top_grossing,,200,106,ok,2026-12-11T07:26:39.450Z,"second snapshot; first returned 105; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,in,top_free,,200,199,ok,2026-12-11T07:26:39.957Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,in,top_paid,,200,8,ok,2026-12-11T07:26:40.135Z,"second snapshot; first returned 8; shared apps in top 10: 8/8, in top 50: 8/8"
+chart_recheck,health_fitness,in,top_grossing,,200,67,ok,2026-12-11T07:26:40.612Z,"second snapshot; first returned 68; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,br,top_free,,200,200,ok,2026-12-11T07:26:41.161Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 49/50"
+chart_recheck,health_fitness,br,top_paid,,200,0,empty,2026-12-11T07:26:41.274Z,"second snapshot; first returned 0; shared apps in top 10: 0/0, in top 50: 0/0"
+chart_recheck,health_fitness,br,top_grossing,,200,89,ok,2026-12-11T07:26:41.841Z,"second snapshot; first returned 89; shared apps in top 10: 10/10, in top 50: 50/50"
+chart_recheck,overall,us,top_free,,200,200,ok,2026-12-11T07:26:42.388Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 48/50"
+chart_recheck,overall,us,top_paid,,200,113,ok,2026-12-11T07:26:42.678Z,"second snapshot; first returned 113; shared apps in top 10: 9/10, in top 50: 50/50"
+chart_recheck,overall,us,top_grossing,,200,200,ok,2026-12-11T07:26:43.199Z,"second snapshot; first returned 200; shared apps in top 10: 10/10, in top 50: 49/50"
+search,,us,,gym workout,50,30,ok,2026-12-11T06:58:41.496Z,store returned 30 of 50 requested
+search,,us,,gym,50,30,ok,2026-12-11T06:58:41.862Z,store returned 30 of 50 requested
+search,,us,,workout,50,30,ok,2026-12-11T06:58:42.302Z,store returned 30 of 50 requested
+search,,us,,fitness,50,30,ok,2026-12-11T06:58:42.666Z,store returned 30 of 50 requested
+search,,us,,workout tracker,50,30,ok,2026-12-11T06:58:43.082Z,store returned 30 of 50 requested
+search,,us,,gym tracker,50,13,ok,2026-12-11T06:58:43.421Z,store returned 13 of 50 requested
+search,,us,,gym log,50,9,ok,2026-12-11T06:58:43.832Z,store returned 9 of 50 requested
+search,,us,,workout log,50,12,ok,2026-12-11T06:58:44.243Z,store returned 12 of 50 requested
+search,,us,,lift log,50,20,ok,2026-12-11T06:58:44.671Z,store returned 20 of 50 requested
+search,,us,,training log,50,30,ok,2026-12-11T06:58:45.061Z,store returned 30 of 50 requested
+search,,us,,gym diary,50,30,ok,2026-12-11T06:58:45.527Z,store returned 30 of 50 requested
+search,,us,,workout journal,50,29,ok,2026-12-11T06:58:45.866Z,store returned 29 of 50 requested
+search,,us,,weight lifting,50,30,ok,2026-12-11T06:58:46.274Z,store returned 30 of 50 requested
+search,,us,,weightlifting tracker,50,30,ok,2026-12-11T06:58:46.663Z,store returned 30 of 50 requested
+search,,us,,weight training,50,14,ok,2026-12-11T06:58:47.093Z,store returned 14 of 50 requested
+search,,us,,strength training,50,15,ok,2026-12-11T06:58:47.425Z,store returned 15 of 50 requested
+search,,us,,resistance training,50,30,ok,2026-12-11T06:58:47.885Z,store returned 30 of 50 requested
+search,,us,,workout planner,50,13,ok,2026-12-11T06:58:48.261Z,store returned 13 of 50 requested
+search,,us,,gym workout planner,50,13,ok,2026-12-11T06:58:48.679Z,store returned 13 of 50 requested
+search,,us,,gym planner,50,15,ok,2026-12-11T06:58:49.067Z,store returned 15 of 50 requested
+search,,us,,workout plan,50,13,ok,2026-12-11T06:58:49.460Z,store returned 13 of 50 requested
+search,,us,,workout routine,50,26,ok,2026-12-11T06:58:49.873Z,store returned 26 of 50 requested
+search,,us,,gym routine,50,10,ok,2026-12-11T06:58:50.257Z,store returned 10 of 50 requested
+search,,us,,workout app,50,30,ok,2026-12-11T06:58:50.680Z,store returned 30 of 50 requested
+search,,us,,gym app,50,25,ok,2026-12-11T06:58:51.078Z,store returned 25 of 50 requested
+search,,us,,lifting app,50,30,ok,2026-12-11T06:58:51.504Z,store returned 30 of 50 requested
+search,,us,,exercise tracker,50,19,ok,2026-12-11T06:58:51.880Z,store returned 19 of 50 requested
+search,,us,,exercise library,50,29,ok,2026-12-11T06:58:52.303Z,store returned 29 of 50 requested
+search,,us,,bodybuilding,50,11,ok,2026-12-11T06:58:52.650Z,store returned 11 of 50 requested
+search,,us,,powerlifting,50,28,ok,2026-12-11T06:58:53.124Z,store returned 28 of 50 requested
+search,,us,,muscle building,50,30,ok,2026-12-11T06:58:53.501Z,store returned 30 of 50 requested
+search,,us,,hypertrophy,50,20,ok,2026-12-11T06:58:53.870Z,store returned 20 of 50 requested
+search,,us,,progressive overload,50,30,ok,2026-12-11T06:58:54.268Z,store returned 30 of 50 requested
+search,,us,,push pull legs,50,15,ok,2026-12-11T06:58:54.647Z,store returned 15 of 50 requested
+search,,us,,5x5,50,29,ok,2026-12-11T06:58:55.106Z,store returned 29 of 50 requested
+search,,us,,rep counter,50,30,ok,2026-12-11T06:58:55.489Z,store returned 30 of 50 requested
+search,,us,,rest timer,50,29,ok,2026-12-11T06:58:55.887Z,store returned 29 of 50 requested
+search,,us,,1rm calculator,50,30,ok,2026-12-11T06:58:56.274Z,store returned 30 of 50 requested
+search,,us,,plate calculator,50,30,ok,2026-12-11T06:58:56.684Z,store returned 30 of 50 requested
+search,,us,,barbell,50,29,ok,2026-12-11T06:58:57.048Z,store returned 29 of 50 requested
+search,,us,,dumbbell workout,50,30,ok,2026-12-11T06:58:57.478Z,store returned 30 of 50 requested
+search,,us,,kettlebell workout,50,30,ok,2026-12-11T06:58:57.896Z,store returned 30 of 50 requested
+search,,us,,calisthenics,50,30,ok,2026-12-11T06:58:58.305Z,store returned 30 of 50 requested
+search,,us,,crossfit,50,13,ok,2026-12-11T06:58:58.661Z,store returned 13 of 50 requested
+search,,us,,hiit workout,50,30,ok,2026-12-11T06:58:59.088Z,store returned 30 of 50 requested
+search,,us,,abs workout,50,11,ok,2026-12-11T06:58:59.481Z,store returned 11 of 50 requested
+search,,us,,home workout,50,20,ok,2026-12-11T06:58:59.855Z,store returned 20 of 50 requested
+search,,us,,workout for women,50,30,ok,2026-12-11T06:59:00.298Z,store returned 30 of 50 requested
+search,,us,,workout for men,50,30,ok,2026-12-11T06:59:00.709Z,store returned 30 of 50 requested
+search,,us,,strength training for women,50,30,ok,2026-12-11T06:59:01.104Z,store returned 30 of 50 requested
+search,,us,,gym for beginners,50,30,ok,2026-12-11T06:59:01.526Z,store returned 30 of 50 requested
+search,,us,,personal trainer,50,9,ok,2026-12-11T06:59:01.865Z,store returned 9 of 50 requested
+search,,us,,online personal trainer,50,14,ok,2026-12-11T06:59:02.254Z,store returned 14 of 50 requested
+search,,us,,fitness coach,50,20,ok,2026-12-11T06:59:02.659Z,store returned 20 of 50 requested
+search,,us,,ai workout,50,30,ok,2026-12-11T06:59:03.100Z,store returned 30 of 50 requested
+search,,us,,ai personal trainer,50,30,ok,2026-12-11T06:59:03.505Z,store returned 30 of 50 requested
+search,,us,,ai fitness coach,50,30,ok,2026-12-11T06:59:03.904Z,store returned 30 of 50 requested
+search,,us,,workout generator,50,30,ok,2026-12-11T06:59:04.297Z,store returned 30 of 50 requested
+search,,us,,fitness tracker,50,30,ok,2026-12-11T06:59:04.688Z,store returned 30 of 50 requested
+search,,us,,strong,50,20,ok,2026-12-11T06:59:05.054Z,store returned 20 of 50 requested
+search,,us,,hevy,50,20,ok,2026-12-11T06:59:05.519Z,store returned 20 of 50 requested
+search,,us,,fitbod,50,50,ok,2026-12-11T06:59:06.678Z,
+search,,us,,jefit,50,20,ok,2026-12-11T06:59:06.318Z,store returned 20 of 50 requested
+search,,us,,stronglifts,50,20,ok,2026-12-11T06:59:07.069Z,store returned 20 of 50 requested
+search,,us,,boostcamp,50,20,ok,2026-12-11T06:59:07.479Z,store returned 20 of 50 requested
+search,,us,,caliber,50,20,ok,2026-12-11T06:59:07.885Z,store returned 20 of 50 requested
+search,,us,,ladder,50,30,ok,2026-12-11T06:59:08.316Z,store returned 30 of 50 requested
+search,,gb,,gym workout,50,27,ok,2026-12-11T06:59:08.702Z,store returned 27 of 50 requested
+search,,gb,,gym,50,30,ok,2026-12-11T06:59:09.120Z,store returned 30 of 50 requested
+search,,gb,,workout,50,30,ok,2026-12-11T06:59:09.534Z,store returned 30 of 50 requested
+search,,gb,,fitness,50,30,ok,2026-12-11T06:59:09.930Z,store returned 30 of 50 requested
+search,,gb,,workout tracker,50,27,ok,2026-12-11T06:59:10.301Z,store returned 27 of 50 requested
+search,,gb,,gym tracker,50,14,ok,2026-12-11T06:59:10.696Z,store returned 14 of 50 requested
+search,,gb,,gym log,50,11,ok,2026-12-11T06:59:11.060Z,store returned 11 of 50 requested
+search,,gb,,workout log,50,8,ok,2026-12-11T06:59:11.482Z,store returned 8 of 50 requested
+search,,gb,,lift log,50,20,ok,2026-12-11T06:59:11.885Z,store returned 20 of 50 requested
+search,,gb,,training log,50,11,ok,2026-12-11T06:59:12.272Z,store returned 11 of 50 requested
+search,,gb,,gym diary,50,26,ok,2026-12-11T06:59:12.678Z,store returned 26 of 50 requested
+search,,gb,,workout journal,50,29,ok,2026-12-11T06:59:13.127Z,store returned 29 of 50 requested
+search,,gb,,weight lifting,50,30,ok,2026-12-11T06:59:13.633Z,store returned 30 of 50 requested
+search,,gb,,weightlifting tracker,50,30,ok,2026-12-11T06:59:13.912Z,store returned 30 of 50 requested
+search,,gb,,weight training,50,14,ok,2026-12-11T06:59:14.271Z,store returned 14 of 50 requested
+search,,gb,,strength training,50,12,ok,2026-12-11T06:59:14.689Z,store returned 12 of 50 requested
+search,,gb,,resistance training,50,30,ok,2026-12-11T06:59:15.141Z,store returned 30 of 50 requested
+search,,gb,,workout planner,50,14,ok,2026-12-11T06:59:15.469Z,store returned 14 of 50 requested
+search,,gb,,gym workout planner,50,22,ok,2026-12-11T06:59:15.915Z,store returned 22 of 50 requested
+search,,gb,,gym planner,50,30,ok,2026-12-11T06:59:16.354Z,store returned 30 of 50 requested
+search,,gb,,workout plan,50,14,ok,2026-12-11T06:59:16.673Z,store returned 14 of 50 requested
+search,,gb,,workout routine,50,25,ok,2026-12-11T06:59:17.134Z,store returned 25 of 50 requested
+search,,gb,,gym routine,50,30,ok,2026-12-11T06:59:17.490Z,store returned 30 of 50 requested
+search,,gb,,workout app,50,30,ok,2026-12-11T06:59:17.903Z,store returned 30 of 50 requested
+search,,gb,,gym app,50,30,ok,2026-12-11T06:59:18.319Z,store returned 30 of 50 requested
+search,,gb,,lifting app,50,17,ok,2026-12-11T06:59:18.672Z,store returned 17 of 50 requested
+search,,gb,,exercise tracker,50,28,ok,2026-12-11T06:59:19.113Z,store returned 28 of 50 requested
+search,,gb,,exercise library,50,27,ok,2026-12-11T06:59:19.511Z,store returned 27 of 50 requested
+search,,gb,,bodybuilding,50,18,ok,2026-12-11T06:59:19.869Z,store returned 18 of 50 requested
+search,,gb,,powerlifting,50,29,ok,2026-12-11T06:59:20.341Z,store returned 29 of 50 requested
+search,,gb,,muscle building,50,30,ok,2026-12-11T06:59:20.727Z,store returned 30 of 50 requested
+search,,gb,,hypertrophy,50,20,ok,2026-12-11T06:59:21.069Z,store returned 20 of 50 requested
+search,,gb,,progressive overload,50,30,ok,2026-12-11T06:59:21.484Z,store returned 30 of 50 requested
+search,,gb,,push pull legs,50,15,ok,2026-12-11T06:59:21.886Z,store returned 15 of 50 requested
+search,,gb,,5x5,50,29,ok,2026-12-11T06:59:22.348Z,store returned 29 of 50 requested
+search,,gb,,rep counter,50,30,ok,2026-12-11T06:59:22.704Z,store returned 30 of 50 requested
+search,,gb,,rest timer,50,29,ok,2026-12-11T06:59:23.112Z,store returned 29 of 50 requested
+search,,gb,,1rm calculator,50,30,ok,2026-12-11T06:59:23.506Z,store returned 30 of 50 requested
+search,,gb,,plate calculator,50,29,ok,2026-12-11T06:59:23.909Z,store returned 29 of 50 requested
+search,,gb,,barbell,50,30,ok,2026-12-11T06:59:24.297Z,store returned 30 of 50 requested
+search,,gb,,dumbbell workout,50,30,ok,2026-12-11T06:59:24.724Z,store returned 30 of 50 requested
+search,,gb,,kettlebell workout,50,30,ok,2026-12-11T06:59:25.103Z,store returned 30 of 50 requested
+search,,gb,,calisthenics,50,30,ok,2026-12-11T06:59:25.519Z,store returned 30 of 50 requested
+search,,gb,,crossfit,50,12,ok,2026-12-11T06:59:25.899Z,store returned 12 of 50 requested
+search,,gb,,hiit workout,50,30,ok,2026-12-11T06:59:26.330Z,store returned 30 of 50 requested
+search,,gb,,abs workout,50,13,ok,2026-12-11T06:59:26.696Z,store returned 13 of 50 requested
+search,,gb,,home workout,50,20,ok,2026-12-11T06:59:27.094Z,store returned 20 of 50 requested
+search,,gb,,workout for women,50,30,ok,2026-12-11T06:59:27.623Z,store returned 30 of 50 requested
+search,,gb,,workout for men,50,30,ok,2026-12-11T06:59:27.944Z,store returned 30 of 50 requested
+search,,gb,,strength training for women,50,30,ok,2026-12-11T06:59:28.319Z,store returned 30 of 50 requested
+search,,gb,,gym for beginners,50,30,ok,2026-12-11T06:59:28.726Z,store returned 30 of 50 requested
+search,,gb,,personal trainer,50,25,ok,2026-12-11T06:59:29.119Z,store returned 25 of 50 requested
+search,,gb,,online personal trainer,50,11,ok,2026-12-11T06:59:29.509Z,store returned 11 of 50 requested
+search,,gb,,fitness coach,50,20,ok,2026-12-11T06:59:29.907Z,store returned 20 of 50 requested
+search,,gb,,ai workout,50,30,ok,2026-12-11T06:59:30.327Z,store returned 30 of 50 requested
+search,,gb,,ai personal trainer,50,30,ok,2026-12-11T06:59:30.743Z,store returned 30 of 50 requested
+search,,gb,,ai fitness coach,50,30,ok,2026-12-11T06:59:31.150Z,store returned 30 of 50 requested
+search,,gb,,workout generator,50,30,ok,2026-12-11T06:59:31.524Z,store returned 30 of 50 requested
+search,,gb,,fitness tracker,50,30,ok,2026-12-11T06:59:31.964Z,store returned 30 of 50 requested
+search,,gb,,strong,50,20,ok,2026-12-11T06:59:32.284Z,store returned 20 of 50 requested
+search,,gb,,hevy,50,20,ok,2026-12-11T06:59:32.710Z,store returned 20 of 50 requested
+search,,gb,,fitbod,50,20,ok,2026-12-11T06:59:33.107Z,store returned 20 of 50 requested
+search,,gb,,jefit,50,20,ok,2026-12-11T06:59:33.479Z,store returned 20 of 50 requested
+search,,gb,,stronglifts,50,20,ok,2026-12-11T06:59:33.911Z,store returned 20 of 50 requested
+search,,gb,,boostcamp,50,20,ok,2026-12-11T06:59:34.308Z,store returned 20 of 50 requested
+search,,gb,,caliber,50,20,ok,2026-12-11T06:59:34.693Z,store returned 20 of 50 requested
+search,,gb,,ladder,50,29,ok,2026-12-11T06:59:35.146Z,store returned 29 of 50 requested
+search,,au,,gym workout,50,30,ok,2026-12-11T06:59:35.560Z,store returned 30 of 50 requested
+search,,au,,gym,50,30,ok,2026-12-11T06:59:35.913Z,store returned 30 of 50 requested
+search,,au,,workout,50,30,ok,2026-12-11T06:59:36.358Z,store returned 30 of 50 requested
+search,,au,,fitness,50,15,ok,2026-12-11T06:59:36.690Z,store returned 15 of 50 requested
+search,,au,,workout tracker,50,30,ok,2026-12-11T06:59:37.154Z,store returned 30 of 50 requested
+search,,au,,gym tracker,50,30,ok,2026-12-11T06:59:44.102Z,store returned 30 of 50 requested
+search,,au,,gym log,50,11,ok,2026-12-11T06:59:37.899Z,store returned 11 of 50 requested
+search,,au,,workout log,50,14,ok,2026-12-11T06:59:38.327Z,store returned 14 of 50 requested
+search,,au,,lift log,50,20,ok,2026-12-11T07:00:11.226Z,store returned 20 of 50 requested
+search,,au,,training log,50,14,ok,2026-12-11T06:59:44.433Z,store returned 14 of 50 requested
+search,,au,,gym diary,50,30,ok,2026-12-11T07:00:00.458Z,store returned 30 of 50 requested
+search,,au,,workout journal,50,29,ok,2026-12-11T07:00:00.872Z,store returned 29 of 50 requested
+search,,au,,weight lifting,50,30,ok,2026-12-11T07:00:01.276Z,store returned 30 of 50 requested
+search,,au,,weightlifting tracker,50,30,ok,2026-12-11T07:00:01.661Z,store returned 30 of 50 requested
+search,,au,,weight training,50,12,ok,2026-12-11T07:00:02.010Z,store returned 12 of 50 requested
+search,,au,,strength training,50,30,ok,2026-12-11T07:00:02.455Z,store returned 30 of 50 requested
+search,,au,,resistance training,50,30,ok,2026-12-11T07:00:03.063Z,store returned 30 of 50 requested
+search,,au,,workout planner,50,15,ok,2026-12-11T07:00:03.364Z,store returned 15 of 50 requested
+search,,au,,gym workout planner,50,11,ok,2026-12-11T07:00:03.693Z,store returned 11 of 50 requested
+search,,au,,gym planner,50,30,ok,2026-12-11T07:00:04.110Z,store returned 30 of 50 requested
+search,,au,,workout plan,50,16,ok,2026-12-11T07:00:05.387Z,store returned 16 of 50 requested
+search,,au,,workout routine,50,28,ok,2026-12-11T07:00:05.637Z,store returned 28 of 50 requested
+search,,au,,gym routine,50,15,ok,2026-12-11T07:00:06.027Z,store returned 15 of 50 requested
+search,,au,,workout app,50,14,ok,2026-12-11T07:00:06.412Z,store returned 14 of 50 requested
+search,,au,,gym app,50,16,ok,2026-12-11T07:00:06.865Z,store returned 16 of 50 requested
+search,,au,,lifting app,50,25,ok,2026-12-11T07:00:07.255Z,store returned 25 of 50 requested
+search,,au,,exercise tracker,50,27,ok,2026-12-11T07:00:07.646Z,store returned 27 of 50 requested
+search,,au,,exercise library,50,30,ok,2026-12-11T07:00:08.029Z,store returned 30 of 50 requested
+search,,au,,bodybuilding,50,14,ok,2026-12-11T07:00:08.448Z,store returned 14 of 50 requested
+search,,au,,powerlifting,50,29,ok,2026-12-11T07:00:08.812Z,store returned 29 of 50 requested
+search,,au,,muscle building,50,30,ok,2026-12-11T07:00:09.276Z,store returned 30 of 50 requested
+search,,au,,hypertrophy,50,20,ok,2026-12-11T07:00:09.600Z,store returned 20 of 50 requested
+search,,au,,progressive overload,50,30,ok,2026-12-11T07:00:10.045Z,store returned 30 of 50 requested
+search,,au,,push pull legs,50,15,ok,2026-12-11T07:00:10.396Z,store returned 15 of 50 requested
+search,,au,,5x5,50,29,ok,2026-12-11T07:00:10.824Z,store returned 29 of 50 requested
+search,,au,,rep counter,50,30,ok,2026-12-11T07:00:12.201Z,store returned 30 of 50 requested
+search,,au,,rest timer,50,29,ok,2026-12-11T07:00:12.055Z,store returned 29 of 50 requested
+search,,au,,1rm calculator,50,30,ok,2026-12-11T07:00:12.471Z,store returned 30 of 50 requested
+search,,au,,plate calculator,50,29,ok,2026-12-11T07:00:12.812Z,store returned 29 of 50 requested
+search,,au,,barbell,50,30,ok,2026-12-11T07:00:13.223Z,store returned 30 of 50 requested
+search,,au,,dumbbell workout,50,18,ok,2026-12-11T07:00:13.638Z,store returned 18 of 50 requested
+search,,au,,kettlebell workout,50,30,ok,2026-12-11T07:00:14.013Z,store returned 30 of 50 requested
+search,,au,,calisthenics,50,30,ok,2026-12-11T07:00:14.443Z,store returned 30 of 50 requested
+search,,au,,crossfit,50,14,ok,2026-12-11T07:00:14.792Z,store returned 14 of 50 requested
+search,,au,,hiit workout,50,30,ok,2026-12-11T07:00:15.325Z,store returned 30 of 50 requested
+search,,au,,abs workout,50,14,ok,2026-12-11T07:00:15.604Z,store returned 14 of 50 requested
+search,,au,,home workout,50,20,ok,2026-12-11T07:00:16.036Z,store returned 20 of 50 requested
+search,,au,,workout for women,50,30,ok,2026-12-11T07:00:16.448Z,store returned 30 of 50 requested
+search,,au,,workout for men,50,30,ok,2026-12-11T07:00:16.865Z,store returned 30 of 50 requested
+search,,au,,strength training for women,50,30,ok,2026-12-11T07:00:17.249Z,store returned 30 of 50 requested
+search,,au,,gym for beginners,50,29,ok,2026-12-11T07:00:17.629Z,store returned 29 of 50 requested
+search,,au,,personal trainer,50,9,ok,2026-12-11T07:00:17.996Z,store returned 9 of 50 requested
+search,,au,,online personal trainer,50,14,ok,2026-12-11T07:00:18.417Z,store returned 14 of 50 requested
+search,,au,,fitness coach,50,20,ok,2026-12-11T07:00:18.825Z,store returned 20 of 50 requested
+search,,au,,ai workout,50,30,ok,2026-12-11T07:00:19.246Z,store returned 30 of 50 requested
+search,,au,,ai personal trainer,50,30,ok,2026-12-11T07:00:19.666Z,store returned 30 of 50 requested
+search,,au,,ai fitness coach,50,30,ok,2026-12-11T07:00:20.073Z,store returned 30 of 50 requested
+search,,au,,workout generator,50,30,ok,2026-12-11T07:00:20.417Z,store returned 30 of 50 requested
+search,,au,,fitness tracker,50,30,ok,2026-12-11T07:00:20.860Z,store returned 30 of 50 requested
+search,,au,,strong,50,20,ok,2026-12-11T07:00:21.259Z,store returned 20 of 50 requested
+search,,au,,hevy,50,20,ok,2026-12-11T07:00:21.596Z,store returned 20 of 50 requested
+search,,au,,fitbod,50,20,ok,2026-12-11T07:00:21.998Z,store returned 20 of 50 requested
+search,,au,,jefit,50,20,ok,2026-12-11T07:00:22.455Z,store returned 20 of 50 requested
+search,,au,,stronglifts,50,20,ok,2026-12-11T07:00:22.818Z,store returned 20 of 50 requested
+search,,au,,boostcamp,50,20,ok,2026-12-11T07:00:23.241Z,store returned 20 of 50 requested
+search,,au,,caliber,50,20,ok,2026-12-11T07:00:23.626Z,store returned 20 of 50 requested
+search,,au,,ladder,50,29,ok,2026-12-11T07:00:24.016Z,store returned 29 of 50 requested
+search,,ca,,gym workout,50,27,ok,2026-12-11T07:00:24.449Z,store returned 27 of 50 requested
+search,,ca,,gym,50,30,ok,2026-12-11T07:00:24.866Z,store returned 30 of 50 requested
+search,,ca,,workout,50,23,ok,2026-12-11T07:00:25.208Z,store returned 23 of 50 requested
+search,,ca,,fitness,50,17,ok,2026-12-11T07:00:25.611Z,store returned 17 of 50 requested
+search,,ca,,workout tracker,50,27,ok,2026-12-11T07:00:26.060Z,store returned 27 of 50 requested
+search,,ca,,gym tracker,50,24,ok,2026-12-11T07:00:26.426Z,store returned 24 of 50 requested
+search,,ca,,gym log,50,11,ok,2026-12-11T07:00:26.818Z,store returned 11 of 50 requested
+search,,ca,,workout log,50,12,ok,2026-12-11T07:00:27.212Z,store returned 12 of 50 requested
+search,,ca,,lift log,50,20,ok,2026-12-11T07:00:27.644Z,store returned 20 of 50 requested
+search,,ca,,training log,50,26,ok,2026-12-11T07:00:28.041Z,store returned 26 of 50 requested
+search,,ca,,gym diary,50,30,ok,2026-12-11T07:00:28.449Z,store returned 30 of 50 requested
+search,,ca,,workout journal,50,29,ok,2026-12-11T07:00:28.844Z,store returned 29 of 50 requested
+search,,ca,,weight lifting,50,30,ok,2026-12-11T07:00:29.285Z,store returned 30 of 50 requested
+search,,ca,,weightlifting tracker,50,30,ok,2026-12-11T07:00:29.660Z,store returned 30 of 50 requested
+search,,ca,,weight training,50,15,ok,2026-12-11T07:00:30.055Z,store returned 15 of 50 requested
+search,,ca,,strength training,50,30,ok,2026-12-11T07:00:30.493Z,store returned 30 of 50 requested
+search,,ca,,resistance training,50,30,ok,2026-12-11T07:00:30.850Z,store returned 30 of 50 requested
+search,,ca,,workout planner,50,12,ok,2026-12-11T07:00:31.215Z,store returned 12 of 50 requested
+search,,ca,,gym workout planner,50,26,ok,2026-12-11T07:00:31.721Z,store returned 26 of 50 requested
+search,,ca,,gym planner,50,30,ok,2026-12-11T07:00:32.064Z,store returned 30 of 50 requested
+search,,ca,,workout plan,50,26,ok,2026-12-11T07:00:32.497Z,store returned 26 of 50 requested
+search,,ca,,workout routine,50,28,ok,2026-12-11T07:00:32.887Z,store returned 28 of 50 requested
+search,,ca,,gym routine,50,21,ok,2026-12-11T07:00:33.219Z,store returned 21 of 50 requested
+search,,ca,,workout app,50,15,ok,2026-12-11T07:00:33.635Z,store returned 15 of 50 requested
+search,,ca,,gym app,50,30,ok,2026-12-11T07:00:34.071Z,store returned 30 of 50 requested
+search,,ca,,lifting app,50,30,ok,2026-12-11T07:00:34.444Z,store returned 30 of 50 requested
+search,,ca,,exercise tracker,50,27,ok,2026-12-11T07:00:34.857Z,store returned 27 of 50 requested
+search,,ca,,exercise library,50,26,ok,2026-12-11T07:00:35.292Z,store returned 26 of 50 requested
+search,,ca,,bodybuilding,50,16,ok,2026-12-11T07:00:35.647Z,store returned 16 of 50 requested
+search,,ca,,powerlifting,50,29,ok,2026-12-11T07:00:36.038Z,store returned 29 of 50 requested
+search,,ca,,muscle building,50,30,ok,2026-12-11T07:00:36.455Z,store returned 30 of 50 requested
+search,,ca,,hypertrophy,50,20,ok,2026-12-11T07:00:36.801Z,store returned 20 of 50 requested
+search,,ca,,progressive overload,50,30,ok,2026-12-11T07:00:37.262Z,store returned 30 of 50 requested
+search,,ca,,push pull legs,50,15,ok,2026-12-11T07:00:37.605Z,store returned 15 of 50 requested
+search,,ca,,5x5,50,29,ok,2026-12-11T07:00:38.053Z,store returned 29 of 50 requested
+search,,ca,,rep counter,50,30,ok,2026-12-11T07:00:38.471Z,store returned 30 of 50 requested
+search,,ca,,rest timer,50,29,ok,2026-12-11T07:00:38.853Z,store returned 29 of 50 requested
+search,,ca,,1rm calculator,50,30,ok,2026-12-11T07:00:39.218Z,store returned 30 of 50 requested
+search,,ca,,plate calculator,50,30,ok,2026-12-11T07:00:39.660Z,store returned 30 of 50 requested
+search,,ca,,barbell,50,30,ok,2026-12-11T07:00:40.060Z,store returned 30 of 50 requested
+search,,ca,,dumbbell workout,50,19,ok,2026-12-11T07:00:40.434Z,store returned 19 of 50 requested
+search,,ca,,kettlebell workout,50,30,ok,2026-12-11T07:00:40.883Z,store returned 30 of 50 requested
+search,,ca,,calisthenics,50,30,ok,2026-12-11T07:00:41.264Z,store returned 30 of 50 requested
+search,,ca,,crossfit,50,12,ok,2026-12-11T07:00:41.590Z,store returned 12 of 50 requested
+search,,ca,,hiit workout,50,30,ok,2026-12-11T07:00:42.049Z,store returned 30 of 50 requested
+search,,ca,,abs workout,50,9,ok,2026-12-11T07:00:42.463Z,store returned 9 of 50 requested
+search,,ca,,home workout,50,20,ok,2026-12-11T07:00:42.847Z,store returned 20 of 50 requested
+search,,ca,,workout for women,50,30,ok,2026-12-11T07:00:43.283Z,store returned 30 of 50 requested
+search,,ca,,workout for men,50,30,ok,2026-12-11T07:00:43.707Z,store returned 30 of 50 requested
+search,,ca,,strength training for women,50,30,ok,2026-12-11T07:00:44.071Z,store returned 30 of 50 requested
+search,,ca,,gym for beginners,50,30,ok,2026-12-11T07:00:44.478Z,store returned 30 of 50 requested
+search,,ca,,personal trainer,50,10,ok,2026-12-11T07:00:44.831Z,store returned 10 of 50 requested
+search,,ca,,online personal trainer,50,30,ok,2026-12-11T07:00:45.256Z,store returned 30 of 50 requested
+search,,ca,,fitness coach,50,20,ok,2026-12-11T07:00:45.651Z,store returned 20 of 50 requested
+search,,ca,,ai workout,50,30,ok,2026-12-11T07:00:46.039Z,store returned 30 of 50 requested
+search,,ca,,ai personal trainer,50,30,ok,2026-12-11T07:00:46.444Z,store returned 30 of 50 requested
+search,,ca,,ai fitness coach,50,30,ok,2026-12-11T07:00:46.879Z,store returned 30 of 50 requested
+search,,ca,,workout generator,50,30,ok,2026-12-11T07:00:47.311Z,store returned 30 of 50 requested
+search,,ca,,fitness tracker,50,30,ok,2026-12-11T07:00:47.681Z,store returned 30 of 50 requested
+search,,ca,,strong,50,20,ok,2026-12-11T07:00:48.039Z,store returned 20 of 50 requested
+search,,ca,,hevy,50,20,ok,2026-12-11T07:00:48.454Z,store returned 20 of 50 requested
+search,,ca,,fitbod,50,20,ok,2026-12-11T07:00:48.820Z,store returned 20 of 50 requested
+search,,ca,,jefit,50,20,ok,2026-12-11T07:00:49.245Z,store returned 20 of 50 requested
+search,,ca,,stronglifts,50,20,ok,2026-12-11T07:00:49.622Z,store returned 20 of 50 requested
+search,,ca,,boostcamp,50,20,ok,2026-12-11T07:00:50.003Z,store returned 20 of 50 requested
+search,,ca,,caliber,50,20,ok,2026-12-11T07:00:50.470Z,store returned 20 of 50 requested
+search,,ca,,ladder,50,29,ok,2026-12-11T07:00:50.838Z,store returned 29 of 50 requested
+search,,de,,gym workout,50,26,ok,2026-12-11T07:00:51.257Z,store returned 26 of 50 requested
+search,,de,,gym,50,16,ok,2026-12-11T07:01:00.879Z,store returned 16 of 50 requested
+search,,de,,workout,50,30,ok,2026-12-11T07:00:52.103Z,store returned 30 of 50 requested
+search,,de,,fitness,50,12,ok,2026-12-11T07:00:52.427Z,store returned 12 of 50 requested
+search,,de,,workout tracker,50,29,ok,2026-12-11T07:00:53.166Z,store returned 29 of 50 requested
+search,,de,,gym tracker,50,30,ok,2026-12-11T07:00:53.433Z,store returned 30 of 50 requested
+search,,de,,gym log,50,12,ok,2026-12-11T07:00:53.782Z,store returned 12 of 50 requested
+search,,de,,workout log,50,12,ok,2026-12-11T07:00:54.243Z,store returned 12 of 50 requested
+search,,de,,lift log,50,20,ok,2026-12-11T07:00:54.579Z,store returned 20 of 50 requested
+search,,de,,training log,50,27,ok,2026-12-11T07:00:55.008Z,store returned 27 of 50 requested
+search,,de,,gym diary,50,30,ok,2026-12-11T07:00:55.433Z,store returned 30 of 50 requested
+search,,de,,workout journal,50,29,ok,2026-12-11T07:00:55.834Z,store returned 29 of 50 requested
+search,,de,,weight lifting,50,30,ok,2026-12-11T07:00:56.218Z,store returned 30 of 50 requested
+search,,de,,weightlifting tracker,50,30,ok,2026-12-11T07:00:56.655Z,store returned 30 of 50 requested
+search,,de,,weight training,50,15,ok,2026-12-11T07:00:57.039Z,store returned 15 of 50 requested
+search,,de,,strength training,50,30,ok,2026-12-11T07:00:57.451Z,store returned 30 of 50 requested
+search,,de,,resistance training,50,30,ok,2026-12-11T07:00:57.812Z,store returned 30 of 50 requested
+search,,de,,workout planner,50,26,ok,2026-12-11T07:00:58.212Z,store returned 26 of 50 requested
+search,,de,,gym workout planner,50,11,ok,2026-12-11T07:00:58.591Z,store returned 11 of 50 requested
+search,,de,,gym planner,50,30,ok,2026-12-11T07:00:59.024Z,store returned 30 of 50 requested
+search,,de,,workout plan,50,24,ok,2026-12-11T07:00:59.435Z,store returned 24 of 50 requested
+search,,de,,workout routine,50,24,ok,2026-12-11T07:00:59.782Z,store returned 24 of 50 requested
+search,,de,,gym routine,50,27,ok,2026-12-11T07:01:00.227Z,store returned 27 of 50 requested
+search,,de,,workout app,50,15,ok,2026-12-11T07:01:00.618Z,store returned 15 of 50 requested
+search,,de,,gym app,50,27,ok,2026-12-11T07:01:01.009Z,store returned 27 of 50 requested
+search,,de,,lifting app,50,14,ok,2026-12-11T07:01:01.437Z,store returned 14 of 50 requested
+search,,de,,exercise tracker,50,27,ok,2026-12-11T07:01:01.829Z,store returned 27 of 50 requested
+search,,de,,exercise library,50,25,ok,2026-12-11T07:01:02.182Z,store returned 25 of 50 requested
+search,,de,,bodybuilding,50,30,ok,2026-12-11T07:01:02.608Z,store returned 30 of 50 requested
+search,,de,,powerlifting,50,30,ok,2026-12-11T07:01:03.007Z,store returned 30 of 50 requested
+search,,de,,muscle building,50,30,ok,2026-12-11T07:01:03.429Z,store returned 30 of 50 requested
+search,,de,,hypertrophy,50,30,ok,2026-12-11T07:01:03.800Z,store returned 30 of 50 requested
+search,,de,,progressive overload,50,30,ok,2026-12-11T07:01:04.211Z,store returned 30 of 50 requested
+search,,de,,push pull legs,50,13,ok,2026-12-11T07:01:04.610Z,store returned 13 of 50 requested
+search,,de,,5x5,50,29,ok,2026-12-11T07:01:05.040Z,store returned 29 of 50 requested
+search,,de,,rep counter,50,30,ok,2026-12-11T07:01:05.422Z,store returned 30 of 50 requested
+search,,de,,rest timer,50,29,ok,2026-12-11T07:01:05.813Z,store returned 29 of 50 requested
+search,,de,,1rm calculator,50,30,ok,2026-12-11T07:01:06.215Z,store returned 30 of 50 requested
+search,,de,,plate calculator,50,30,ok,2026-12-11T07:01:06.766Z,store returned 30 of 50 requested
+search,,de,,barbell,50,30,ok,2026-12-11T07:01:07.015Z,store returned 30 of 50 requested
+search,,de,,dumbbell workout,50,19,ok,2026-12-11T07:01:07.465Z,store returned 19 of 50 requested
+search,,de,,kettlebell workout,50,30,ok,2026-12-11T07:01:07.876Z,store returned 30 of 50 requested
+search,,de,,calisthenics,50,30,ok,2026-12-11T07:01:08.325Z,store returned 30 of 50 requested
+search,,de,,crossfit,50,10,ok,2026-12-11T07:01:08.571Z,store returned 10 of 50 requested
+search,,de,,hiit workout,50,30,ok,2026-12-11T07:01:09.046Z,store returned 30 of 50 requested
+search,,de,,abs workout,50,14,ok,2026-12-11T07:01:09.401Z,store returned 14 of 50 requested
+search,,de,,home workout,50,20,ok,2026-12-11T07:01:09.808Z,store returned 20 of 50 requested
+search,,de,,workout for women,50,30,ok,2026-12-11T07:01:10.241Z,store returned 30 of 50 requested
+search,,de,,workout for men,50,30,ok,2026-12-11T07:01:10.635Z,store returned 30 of 50 requested
+search,,de,,strength training for women,50,30,ok,2026-12-11T07:01:11.014Z,store returned 30 of 50 requested
+search,,de,,gym for beginners,50,30,ok,2026-12-11T07:01:11.423Z,store returned 30 of 50 requested
+search,,de,,personal trainer,50,11,ok,2026-12-11T07:01:11.792Z,store returned 11 of 50 requested
+search,,de,,online personal trainer,50,30,ok,2026-12-11T07:01:12.263Z,store returned 30 of 50 requested
+search,,de,,fitness coach,50,20,ok,2026-12-11T07:01:12.622Z,store returned 20 of 50 requested
+search,,de,,ai workout,50,29,ok,2026-12-11T07:01:13.023Z,store returned 29 of 50 requested
+search,,de,,ai personal trainer,50,30,ok,2026-12-11T07:01:13.402Z,store returned 30 of 50 requested
+search,,de,,ai fitness coach,50,30,ok,2026-12-11T07:01:13.849Z,store returned 30 of 50 requested
+search,,de,,workout generator,50,30,ok,2026-12-11T07:01:14.252Z,store returned 30 of 50 requested
+search,,de,,fitness tracker,50,30,ok,2026-12-11T07:01:14.635Z,store returned 30 of 50 requested
+search,,de,,strong,50,20,ok,2026-12-11T07:01:15.031Z,store returned 20 of 50 requested
+search,,de,,hevy,50,20,ok,2026-12-11T07:01:15.426Z,store returned 20 of 50 requested
+search,,de,,fitbod,50,20,ok,2026-12-11T07:01:15.952Z,store returned 20 of 50 requested
+search,,de,,jefit,50,20,ok,2026-12-11T07:01:16.197Z,store returned 20 of 50 requested
+search,,de,,stronglifts,50,20,ok,2026-12-11T07:01:16.592Z,store returned 20 of 50 requested
+search,,de,,boostcamp,50,20,ok,2026-12-11T07:01:17.020Z,store returned 20 of 50 requested
+search,,de,,caliber,50,20,ok,2026-12-11T07:01:17.408Z,store returned 20 of 50 requested
+search,,de,,ladder,50,29,ok,2026-12-11T07:01:17.833Z,store returned 29 of 50 requested

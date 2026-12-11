@@ -1,0 +1,504 @@
+app_key,app,store,country,version,n_reviews,avg_rating,pct_low_1_2,diff_vs_app_sample_mean,first_review,last_review
+betterme,BetterMe,app_store,us,19.28.0,16,4.62,6.2,0.29,2026-09-22,2026-10-20
+betterme,BetterMe,app_store,us,20.0.0,51,4.41,11.8,0.08,2026-09-24,2026-10-02
+betterme,BetterMe,app_store,us,20.1.0,53,3.94,22.6,-0.39,2026-10-02,2026-10-08
+betterme,BetterMe,app_store,us,20.2.0,53,4.26,17.0,-0.07,2026-10-08,2026-10-16
+betterme,BetterMe,app_store,us,20.3.0,35,4.09,17.1,-0.25,2026-10-16,2026-10-23
+betterme,BetterMe,app_store,us,20.4.0,59,4.49,10.2,0.16,2026-10-22,2026-10-31
+betterme,BetterMe,app_store,us,20.5.0,37,4.46,10.8,0.13,2026-10-30,2026-11-06
+betterme,BetterMe,app_store,us,20.6.0,44,4.45,11.4,0.12,2026-11-05,2026-11-12
+betterme,BetterMe,app_store,us,20.7.0,32,4.41,9.4,0.07,2026-11-12,2026-11-21
+betterme,BetterMe,app_store,us,20.8.0,28,3.82,32.1,-0.51,2026-11-21,2026-11-26
+betterme,BetterMe,app_store,us,20.9.0,57,4.46,8.8,0.12,2026-11-26,2026-12-04
+betterme,BetterMe,app_store,us,20.10.0,35,4.6,2.9,0.27,2026-12-04,2026-12-09
+betterme,BetterMe,app_store,gb,19.17.0,14,4.57,7.1,0.55,2026-07-02,2026-07-09
+betterme,BetterMe,app_store,gb,19.18.0,16,4.31,12.5,0.29,2026-07-09,2026-07-17
+betterme,BetterMe,app_store,gb,19.19.0,15,4.6,6.7,0.58,2026-07-17,2026-07-22
+betterme,BetterMe,app_store,gb,19.20.0,14,4.57,7.1,0.55,2026-07-23,2026-08-02
+betterme,BetterMe,app_store,gb,19.22.0,18,4.17,16.7,0.15,2026-08-09,2026-08-14
+betterme,BetterMe,app_store,gb,19.24.0,11,3.73,27.3,-0.29,2026-08-21,2026-08-27
+betterme,BetterMe,app_store,gb,19.26.0,14,3.64,28.6,-0.38,2026-09-04,2026-09-14
+betterme,BetterMe,app_store,gb,20.1.0,10,4,20.0,-0.02,2026-10-02,2026-10-07
+betterme,BetterMe,app_store,au,19.9.0,12,2.92,50.0,-0.94,2026-03-26,2026-04-03
+betterme,BetterMe,app_store,au,19.12.0,27,3.7,29.6,-0.15,2026-04-21,2026-05-21
+betterme,BetterMe,app_store,au,19.14.0,12,2.42,58.3,-1.44,2026-05-29,2026-06-15
+betterme,BetterMe,app_store,au,19.15.1,10,4.2,20.0,0.35,2026-06-21,2026-06-29
+betterme,BetterMe,google_play,us,(none),101,3.23,43.6,-0.62,2026-06-23,2026-12-06
+betterme,BetterMe,google_play,us,11.21.1,13,4.15,15.4,0.3,2026-06-23,2026-07-25
+betterme,BetterMe,google_play,us,11.22.0,31,3.68,32.3,-0.17,2026-06-27,2026-07-12
+betterme,BetterMe,google_play,us,11.23.0,29,4.03,17.2,0.18,2026-07-03,2026-07-10
+betterme,BetterMe,google_play,us,11.24.0,30,4.03,23.3,0.18,2026-07-09,2026-07-17
+betterme,BetterMe,google_play,us,11.25.0,26,3.69,26.9,-0.16,2026-07-15,2026-07-22
+betterme,BetterMe,google_play,us,11.26.0,26,3.46,38.5,-0.39,2026-07-22,2026-09-15
+betterme,BetterMe,google_play,us,11.27.0,45,3.87,28.9,0.02,2026-07-29,2026-08-09
+betterme,BetterMe,google_play,us,11.28.0,22,4.32,13.6,0.47,2026-08-07,2026-08-21
+betterme,BetterMe,google_play,us,11.29.0,34,3.97,20.6,0.12,2026-08-12,2026-09-01
+betterme,BetterMe,google_play,us,11.30.0,20,4,20.0,0.15,2026-08-19,2026-08-30
+betterme,BetterMe,google_play,us,11.31.0,30,3.97,16.7,0.12,2026-08-26,2026-09-09
+betterme,BetterMe,google_play,us,11.32.0,41,3.85,24.4,0.0,2026-09-02,2026-09-11
+betterme,BetterMe,google_play,us,11.33.0,41,4,19.5,0.15,2026-09-10,2026-09-19
+betterme,BetterMe,google_play,us,11.34.0,27,3.74,25.9,-0.11,2026-09-17,2026-10-04
+betterme,BetterMe,google_play,us,12.0.0,31,3.97,22.6,0.12,2026-09-25,2026-10-04
+betterme,BetterMe,google_play,us,12.1.0,42,3.93,23.8,0.08,2026-10-01,2026-11-23
+betterme,BetterMe,google_play,us,12.2.1,25,4.2,16.0,0.35,2026-10-09,2026-10-15
+betterme,BetterMe,google_play,us,12.3.0,24,4.12,16.7,0.27,2026-10-15,2026-10-20
+betterme,BetterMe,google_play,us,12.4.0,24,3.38,37.5,-0.48,2026-10-21,2026-10-29
+betterme,BetterMe,google_play,us,12.5.0,30,4.2,16.7,0.35,2026-10-28,2026-11-05
+betterme,BetterMe,google_play,us,12.6.0,30,4.03,16.7,0.18,2026-11-04,2026-11-26
+betterme,BetterMe,google_play,us,12.7.0,78,4.53,6.4,0.67,2026-11-12,2026-11-21
+betterme,BetterMe,google_play,us,12.8.0,44,3.75,29.5,-0.1,2026-11-18,2026-12-01
+betterme,BetterMe,google_play,us,12.9.0,21,3.62,33.3,-0.23,2026-11-26,2026-12-06
+betterme,BetterMe,google_play,us,12.10.0,20,3.95,25.0,0.1,2026-12-03,2026-12-09
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.7,17,3.59,35.3,0.0,2025-10-26,2025-11-08
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.9,15,3.67,33.3,0.08,2025-11-13,2025-12-02
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.11,14,4.07,21.4,0.49,2025-11-28,2026-01-18
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.13,21,4.19,19.0,0.6,2025-12-17,2026-01-17
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.14,15,3.47,33.3,-0.12,2026-01-13,2026-01-22
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.15,26,3.58,34.6,-0.01,2026-01-20,2026-02-09
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.16,21,3.38,38.1,-0.21,2026-02-11,2026-03-24
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.17,15,3.53,33.3,-0.05,2026-03-06,2026-03-22
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.18,40,3.7,27.5,0.11,2026-03-19,2026-04-21
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.20,49,3.24,40.8,-0.34,2026-04-24,2026-06-01
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.21,17,3.24,35.3,-0.35,2026-06-03,2026-06-12
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.25,18,3.56,27.8,-0.03,2026-06-24,2026-07-08
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.26,13,3.15,38.5,-0.43,2026-07-07,2026-07-24
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.4.28,18,3.39,33.3,-0.2,2026-07-21,2026-08-03
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.5.0,27,4.11,18.5,0.53,2026-08-10,2026-08-21
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.5.1,34,4.32,11.8,0.74,2026-08-19,2026-09-06
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.5.2,33,3.27,39.4,-0.31,2026-09-06,2026-10-05
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.5.3,19,3.63,31.6,0.05,2026-09-30,2026-10-22
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.5.5,14,4.36,7.1,0.77,2026-10-17,2026-11-02
+workout_for_women,Workout for Women: Home & Gym,app_store,us,8.5.7,10,3,50.0,-0.59,2026-11-06,2026-11-17
+workout_for_women,Workout for Women: Home & Gym,app_store,gb,7.8.1,10,3.7,30.0,-0.3,2025-01-11,2025-01-27
+workout_for_women,Workout for Women: Home & Gym,app_store,gb,7.9.0,49,4.69,6.1,0.69,2025-01-22,2025-03-17
+workout_for_women,Workout for Women: Home & Gym,app_store,gb,8.0.2,11,5,0.0,1,2025-04-23,2025-05-01
+workout_for_women,Workout for Women: Home & Gym,app_store,au,7.4.0,13,5,0.0,0.83,2024-07-06,2024-08-05
+workout_for_women,Workout for Women: Home & Gym,app_store,au,7.6.1,21,4.33,14.3,0.16,2024-09-04,2024-11-05
+workout_for_women,Workout for Women: Home & Gym,app_store,au,7.7.0,14,4.36,14.3,0.18,2024-11-01,2024-11-25
+workout_for_women,Workout for Women: Home & Gym,app_store,au,7.8.0,12,4.5,8.3,0.33,2024-12-24,2025-01-10
+workout_for_women,Workout for Women: Home & Gym,app_store,au,7.9.0,25,4.48,12.0,0.31,2025-01-23,2025-03-15
+workout_for_women,Workout for Women: Home & Gym,google_play,us,4.2.2,338,4.53,6.2,0.19,2022-01-20,2024-02-19
+workout_for_women,Workout for Women: Home & Gym,google_play,us,4.2.4,36,4.75,2.8,0.42,2022-01-20,2023-04-29
+workout_for_women,Workout for Women: Home & Gym,google_play,us,(none),82,3.93,25.6,-0.41,2022-01-28,2026-10-26
+workout_for_women,Workout for Women: Home & Gym,google_play,us,4.3.0,106,3.94,21.7,-0.39,2022-11-10,2024-09-17
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.0.1,15,3.2,46.7,-1.13,2023-03-14,2024-01-26
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.1.0,11,4.73,0.0,0.4,2023-07-27,2023-09-06
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.1.1,12,4.58,0.0,0.25,2023-09-01,2024-06-02
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.3.0,14,4,21.4,-0.33,2023-09-26,2023-10-27
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.3.1,10,5,0.0,0.67,2023-10-24,2024-08-01
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.5.0,16,4.5,6.2,0.17,2023-12-19,2024-01-15
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.6.0,11,4.91,0.0,0.58,2024-01-14,2024-02-03
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.6.4,30,4.27,16.7,-0.07,2024-03-24,2024-08-19
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.8.1,11,5,0.0,0.67,2024-11-19,2024-12-17
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.9.2,22,4.55,13.6,0.21,2025-01-18,2025-04-08
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.9.5,16,4.25,12.5,-0.08,2025-05-09,2025-07-09
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.9.9,40,4.17,17.5,-0.16,2025-10-01,2026-03-23
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.9.10,33,4.3,15.2,-0.03,2026-03-24,2026-08-08
+workout_for_women,Workout for Women: Home & Gym,google_play,us,6.9.11,14,5,0.0,0.67,2026-08-20,2026-12-08
+justfit,JustFit,app_store,us,2.6.3,43,3.84,25.6,0.21,2025-01-15,2025-02-06
+justfit,JustFit,app_store,us,2.6.6,14,4.5,14.3,0.87,2025-02-15,2025-02-20
+justfit,JustFit,app_store,us,2.6.9,20,3.9,20.0,0.27,2025-03-04,2025-03-17
+justfit,JustFit,app_store,us,2.7.0,11,3.73,27.3,0.1,2025-03-18,2025-03-28
+justfit,JustFit,app_store,us,2.7.2,18,3.89,22.2,0.26,2025-04-02,2025-04-24
+justfit,JustFit,app_store,us,2.7.3,12,3.67,25.0,0.04,2025-04-26,2025-05-07
+justfit,JustFit,app_store,us,2.7.4,14,3.43,28.6,-0.2,2025-05-07,2025-05-21
+justfit,JustFit,app_store,us,2.7.7,13,3.31,38.5,-0.32,2025-05-26,2025-06-06
+justfit,JustFit,app_store,us,2.7.8,12,3,50.0,-0.63,2025-06-06,2025-06-13
+justfit,JustFit,app_store,us,2.8.0,19,3.89,21.1,0.27,2025-06-22,2025-07-21
+justfit,JustFit,app_store,us,2.8.1,17,3.47,35.3,-0.16,2025-07-24,2025-08-08
+justfit,JustFit,app_store,us,2.9.0,10,3.5,40.0,-0.13,2025-11-28,2025-12-18
+justfit,JustFit,app_store,us,2.9.3,11,3.45,27.3,-0.17,2025-12-29,2026-01-13
+justfit,JustFit,app_store,us,2.9.4,20,3.3,35.0,-0.33,2026-01-15,2026-02-10
+justfit,JustFit,app_store,us,2.9.5,24,3.67,25.0,0.04,2026-02-13,2026-03-15
+justfit,JustFit,app_store,us,2.9.7,11,3.55,27.3,-0.08,2026-03-24,2026-04-08
+justfit,JustFit,app_store,us,2.9.8,29,3.79,27.6,0.17,2026-04-10,2026-05-26
+justfit,JustFit,app_store,us,2.9.9,16,4.25,18.8,0.62,2026-05-26,2026-06-12
+justfit,JustFit,app_store,us,2.9.12,27,3.15,44.4,-0.48,2026-06-24,2026-07-21
+justfit,JustFit,app_store,us,3.0.1,15,3.67,33.3,0.04,2026-07-31,2026-08-13
+justfit,JustFit,app_store,us,3.0.2,10,2.1,70.0,-1.53,2026-08-14,2026-08-27
+justfit,JustFit,app_store,us,3.0.3,14,3.57,35.7,-0.05,2026-08-28,2026-09-12
+justfit,JustFit,app_store,us,3.0.5,19,2.95,47.4,-0.68,2026-09-16,2026-10-26
+justfit,JustFit,app_store,gb,2.4.3,14,2.93,50.0,-0.14,2024-07-20,2024-08-03
+justfit,JustFit,app_store,gb,2.4.6,11,3,36.4,-0.06,2024-08-08,2024-08-14
+justfit,JustFit,app_store,gb,2.4.7,12,1.83,75.0,-1.23,2024-08-15,2024-08-27
+justfit,JustFit,app_store,gb,2.5.8,13,3.62,23.1,0.55,2024-11-21,2024-12-04
+justfit,JustFit,app_store,gb,2.6.2,16,3.44,31.2,0.37,2024-12-31,2025-01-06
+justfit,JustFit,app_store,gb,2.6.3,19,2.74,57.9,-0.33,2025-01-07,2025-02-04
+justfit,JustFit,app_store,au,2.1.9,10,3.3,40.0,0.29,2024-01-17,2024-01-21
+justfit,JustFit,app_store,au,2.2.1,10,3.1,40.0,0.1,2024-01-26,2024-02-05
+justfit,JustFit,app_store,au,2.2.2,12,1.33,91.7,-1.67,2024-02-09,2024-02-23
+justfit,JustFit,app_store,au,2.2.3,14,2.43,64.3,-0.58,2024-02-24,2024-03-07
+justfit,JustFit,app_store,au,2.2.6,10,3.1,50.0,0.1,2024-03-28,2024-04-08
+justfit,JustFit,google_play,us,(none),125,2.72,55.2,-1.01,2026-01-07,2026-12-10
+justfit,JustFit,google_play,us,1.6.9,25,3.8,32.0,0.07,2026-01-07,2026-08-20
+justfit,JustFit,google_play,us,1.7.0,63,4.03,20.6,0.31,2026-01-14,2026-03-21
+justfit,JustFit,google_play,us,1.7.1,71,3.86,26.8,0.13,2026-02-11,2026-07-25
+justfit,JustFit,google_play,us,1.7.2,11,3.45,36.4,-0.27,2026-03-20,2026-05-30
+justfit,JustFit,google_play,us,1.7.3,21,4.1,23.8,0.37,2026-03-24,2026-05-28
+justfit,JustFit,google_play,us,1.7.4,73,3.79,26.0,0.07,2026-04-12,2026-07-18
+justfit,JustFit,google_play,us,1.7.5,28,3.57,28.6,-0.16,2026-05-28,2026-06-18
+justfit,JustFit,google_play,us,1.7.6,14,3.29,42.9,-0.44,2026-06-12,2026-06-19
+justfit,JustFit,google_play,us,1.7.7,15,3.33,40.0,-0.39,2026-06-21,2026-06-26
+justfit,JustFit,google_play,us,1.7.8,29,4.21,17.2,0.48,2026-06-24,2026-07-11
+justfit,JustFit,google_play,us,1.7.9,77,3.77,29.9,0.04,2026-07-10,2026-08-23
+justfit,JustFit,google_play,us,1.8.0,74,3.8,27.0,0.07,2026-07-24,2026-09-08
+justfit,JustFit,google_play,us,1.8.1,22,3.91,27.3,0.18,2026-08-21,2026-10-18
+justfit,JustFit,google_play,us,1.8.2,30,3.5,36.7,-0.23,2026-08-28,2026-11-14
+justfit,JustFit,google_play,us,1.8.3,13,3.62,30.8,-0.11,2026-09-13,2026-09-27
+justfit,JustFit,google_play,us,1.8.4,129,4.37,14.0,0.65,2026-09-16,2026-12-07
+justfit,JustFit,google_play,us,1.8.5,17,4.29,17.6,0.57,2026-10-30,2026-11-29
+justfit,JustFit,google_play,us,1.8.6,11,3.09,45.5,-0.64,2026-11-12,2026-11-16
+justfit,JustFit,google_play,us,1.8.7,13,3.54,38.5,-0.19,2026-11-18,2026-11-25
+justfit,JustFit,google_play,us,1.8.8,11,3.91,27.3,0.18,2026-11-26,2026-12-04
+justfit,JustFit,google_play,us,1.8.9,12,3.83,25.0,0.11,2026-12-03,2026-12-09
+gymverse,Gymverse,app_store,us,8.0000,15,4.33,13.3,0.43,2025-08-25,2025-09-03
+gymverse,Gymverse,app_store,us,8.0100,42,3.74,23.8,-0.17,2025-09-03,2025-10-03
+gymverse,Gymverse,app_store,us,8.1020,22,4.23,13.6,0.32,2025-10-10,2025-10-26
+gymverse,Gymverse,app_store,us,8.1100,21,4.52,4.8,0.62,2025-10-26,2025-11-03
+gymverse,Gymverse,app_store,us,8.1210,11,3.64,27.3,-0.27,2025-11-12,2025-11-20
+gymverse,Gymverse,app_store,us,8.2000,16,4,18.8,0.09,2025-12-03,2025-12-16
+gymverse,Gymverse,app_store,us,8.2200,10,4.5,0.0,0.59,2025-12-18,2025-12-26
+gymverse,Gymverse,app_store,us,8.3010,31,3.58,32.3,-0.33,2025-12-31,2026-01-18
+gymverse,Gymverse,app_store,us,8.4000,20,3.7,30.0,-0.21,2026-01-21,2026-02-04
+gymverse,Gymverse,app_store,us,8.5010,17,3.71,29.4,-0.2,2026-02-05,2026-02-11
+gymverse,Gymverse,app_store,us,8.5300,20,3.95,20.0,0.04,2026-02-25,2026-03-11
+gymverse,Gymverse,app_store,us,8.5600,17,2.76,47.1,-1.14,2026-03-29,2026-04-11
+gymverse,Gymverse,app_store,us,8.5900,10,3.5,30.0,-0.41,2026-04-29,2026-05-11
+gymverse,Gymverse,app_store,us,8.6100,22,4.14,18.2,0.23,2026-05-14,2026-06-02
+gymverse,Gymverse,app_store,us,8.6230,10,4.8,0.0,0.89,2026-06-08,2026-06-21
+gymverse,Gymverse,app_store,us,8.8110,10,4.5,10.0,0.59,2026-07-24,2026-08-05
+gymverse,Gymverse,app_store,us,8.8300,10,4,20.0,0.09,2026-08-11,2026-08-18
+gymverse,Gymverse,app_store,us,8.8800,27,3.96,18.5,0.05,2026-09-28,2026-10-15
+gymverse,Gymverse,app_store,gb,7.3010,27,1.74,74.1,-1.48,2024-08-01,2024-08-19
+gymverse,Gymverse,app_store,gb,7.4000,20,1.5,85.0,-1.72,2024-08-25,2024-09-14
+gymverse,Gymverse,app_store,au,6.4010,14,3.64,28.6,0.17,2023-10-01,2023-11-14
+gymverse,Gymverse,app_store,au,7.4000,11,1.09,100.0,-2.38,2024-08-23,2024-09-11
+gymverse,Gymverse,google_play,us,(none),100,3.44,38.0,-0.14,2023-02-06,2026-11-15
+gymverse,Gymverse,google_play,us,4.301,52,3.67,28.8,0.09,2023-02-07,2023-12-26
+gymverse,Gymverse,google_play,us,4.401,58,3.59,31.0,0.0,2023-04-25,2025-10-04
+gymverse,Gymverse,google_play,us,4.4020,220,3.75,26.4,0.16,2023-07-27,2025-05-08
+gymverse,Gymverse,google_play,us,5.1010,17,3.59,29.4,0.01,2024-04-24,2024-05-02
+gymverse,Gymverse,google_play,us,5.1020,161,3.74,30.4,0.16,2024-05-06,2025-08-28
+gymverse,Gymverse,google_play,us,5.1040,95,3.42,38.9,-0.16,2024-12-31,2025-10-29
+gymverse,Gymverse,google_play,us,5.1060,34,3.85,26.5,0.27,2025-08-23,2025-12-31
+gymverse,Gymverse,google_play,us,6.0020,11,1.64,81.8,-1.95,2025-12-30,2026-01-02
+gymverse,Gymverse,google_play,us,6.0040,15,3.07,40.0,-0.52,2026-01-02,2026-01-14
+gymverse,Gymverse,google_play,us,6.1000,13,3.54,30.8,-0.04,2026-01-17,2026-03-10
+gymverse,Gymverse,google_play,us,6.3000,12,4.17,16.7,0.58,2026-03-02,2026-03-31
+gymverse,Gymverse,google_play,us,6.3500,13,3.31,30.8,-0.27,2026-05-11,2026-05-31
+muscle_booster,Muscle Booster,app_store,us,3.75.0,23,3.48,34.8,-0.37,2026-05-20,2026-06-01
+muscle_booster,Muscle Booster,app_store,us,3.76.1,19,3.79,26.3,-0.06,2026-06-10,2026-06-22
+muscle_booster,Muscle Booster,app_store,us,3.77.0,22,2.73,54.5,-1.12,2026-06-23,2026-07-07
+muscle_booster,Muscle Booster,app_store,us,3.78.0,34,3.41,29.4,-0.44,2026-07-07,2026-07-27
+muscle_booster,Muscle Booster,app_store,us,3.79.0,30,3.23,36.7,-0.61,2026-07-27,2026-08-18
+muscle_booster,Muscle Booster,app_store,us,3.80.0,14,3.14,42.9,-0.71,2026-08-20,2026-08-28
+muscle_booster,Muscle Booster,app_store,us,3.81.0,36,3.53,30.6,-0.32,2026-08-28,2026-09-22
+muscle_booster,Muscle Booster,app_store,us,3.82.0,31,3.45,32.3,-0.4,2026-09-23,2026-10-09
+muscle_booster,Muscle Booster,app_store,us,3.84.0,12,3.25,33.3,-0.6,2026-10-13,2026-10-19
+muscle_booster,Muscle Booster,app_store,us,3.85.0,14,2.71,57.1,-1.13,2026-10-21,2026-10-29
+muscle_booster,Muscle Booster,app_store,us,3.86.0,139,4.21,14.4,0.36,2026-10-29,2026-11-23
+muscle_booster,Muscle Booster,app_store,us,3.87.0,110,4.54,9.1,0.69,2026-11-23,2026-12-09
+muscle_booster,Muscle Booster,app_store,gb,3.78.0,10,3.5,40.0,-0.02,2026-07-09,2026-07-27
+muscle_booster,Muscle Booster,app_store,gb,3.81.0,11,2.45,63.6,-1.07,2026-08-30,2026-09-21
+muscle_booster,Muscle Booster,app_store,gb,3.86.0,27,4.41,11.1,0.89,2026-10-31,2026-11-20
+muscle_booster,Muscle Booster,app_store,gb,3.87.0,25,4.48,4.0,0.96,2026-11-24,2026-12-09
+muscle_booster,Muscle Booster,app_store,au,3.86.0,10,5,0.0,2.15,2026-10-30,2026-11-22
+muscle_booster,Muscle Booster,google_play,us,3.64.1,26,3.46,34.6,-0.27,2026-01-09,2026-03-28
+muscle_booster,Muscle Booster,google_play,us,3.65.1,28,3.5,32.1,-0.23,2026-01-24,2026-02-09
+muscle_booster,Muscle Booster,google_play,us,(none),68,3.19,38.2,-0.54,2026-01-27,2026-12-08
+muscle_booster,Muscle Booster,google_play,us,3.66.0,24,3.92,20.8,0.19,2026-02-10,2026-03-12
+muscle_booster,Muscle Booster,google_play,us,3.67.0,43,3.35,32.6,-0.38,2026-02-22,2026-11-27
+muscle_booster,Muscle Booster,google_play,us,3.68.0,39,3.54,33.3,-0.19,2026-03-08,2026-04-22
+muscle_booster,Muscle Booster,google_play,us,3.69.0,30,4,16.7,0.27,2026-03-24,2026-04-05
+muscle_booster,Muscle Booster,google_play,us,3.70.0,66,2.94,47.0,-0.79,2026-04-04,2026-07-12
+muscle_booster,Muscle Booster,google_play,us,3.71.0,32,3.78,25.0,0.05,2026-04-21,2026-06-10
+muscle_booster,Muscle Booster,google_play,us,3.72.1,31,4.03,19.4,0.3,2026-05-05,2026-07-20
+muscle_booster,Muscle Booster,google_play,us,3.73.0,37,3.65,24.3,-0.08,2026-05-16,2026-07-28
+muscle_booster,Muscle Booster,google_play,us,3.74.0,39,3.62,28.2,-0.12,2026-05-30,2026-07-09
+muscle_booster,Muscle Booster,google_play,us,3.75.1,64,4.02,17.2,0.28,2026-06-11,2026-07-13
+muscle_booster,Muscle Booster,google_play,us,3.76.0,39,4.05,20.5,0.32,2026-06-26,2026-08-28
+muscle_booster,Muscle Booster,google_play,us,3.77.0,23,3.17,34.8,-0.56,2026-07-07,2026-08-21
+muscle_booster,Muscle Booster,google_play,us,3.78.0,56,3.93,23.2,0.2,2026-07-13,2026-09-27
+muscle_booster,Muscle Booster,google_play,us,3.79.0,30,4.57,3.3,0.84,2026-07-29,2026-09-30
+muscle_booster,Muscle Booster,google_play,us,3.80.0,31,4.13,19.4,0.4,2026-08-12,2026-08-30
+muscle_booster,Muscle Booster,google_play,us,3.81.2,20,4.3,15.0,0.57,2026-08-27,2026-10-26
+muscle_booster,Muscle Booster,google_play,us,3.82.0,30,4.57,6.7,0.84,2026-09-11,2026-11-08
+muscle_booster,Muscle Booster,google_play,us,3.83.0,34,4.18,17.6,0.45,2026-09-23,2026-10-12
+muscle_booster,Muscle Booster,google_play,us,3.86.0,16,3.25,37.5,-0.48,2026-10-21,2026-11-03
+muscle_booster,Muscle Booster,google_play,us,3.87.0,23,3.87,21.7,0.14,2026-10-31,2026-11-09
+muscle_booster,Muscle Booster,google_play,us,3.88.0,28,4.07,21.4,0.34,2026-11-08,2026-12-07
+muscle_booster,Muscle Booster,google_play,us,3.89.0,15,4.13,20.0,0.4,2026-11-20,2026-12-09
+home_workout,Home Workout - No Equipment,app_store,us,1.51.10,43,4.65,7.0,-0.06,2026-06-10,2026-06-23
+home_workout,Home Workout - No Equipment,app_store,us,1.52.0,106,4.73,4.7,0.01,2026-06-24,2026-07-24
+home_workout,Home Workout - No Equipment,app_store,us,1.53.0,236,4.68,5.9,-0.03,2026-07-24,2026-10-20
+home_workout,Home Workout - No Equipment,app_store,us,1.54.0,49,4.57,8.2,-0.14,2026-10-21,2026-11-14
+home_workout,Home Workout - No Equipment,app_store,us,1.55.0,66,4.95,1.5,0.24,2026-11-14,2026-12-10
+home_workout,Home Workout - No Equipment,google_play,us,1.8.3,507,4.88,1.4,0.0,2026-11-25,2026-12-10
+home_workout,Home Workout - No Equipment,google_play,us,1.8.2,92,4.85,3.3,-0.03,2026-11-25,2026-12-09
+home_workout,Home Workout - No Equipment,google_play,us,(none),202,4.92,1.0,0.04,2026-11-25,2026-12-10
+home_workout,Home Workout - No Equipment,google_play,us,1.8.4,77,4.83,3.9,-0.05,2026-12-03,2026-12-10
+seven,Seven,app_store,us,10.14.2,11,4.91,0.0,0.21,2024-12-31,2026-11-26
+seven,Seven,app_store,us,10.15.2,20,4.65,10.0,-0.05,2025-01-09,2025-01-28
+seven,Seven,app_store,us,10.15.4,12,4.75,8.3,0.05,2025-01-31,2025-02-15
+seven,Seven,app_store,us,10.15.5,16,4.25,18.8,-0.45,2025-02-11,2025-03-05
+seven,Seven,app_store,us,10.15.10,38,4.55,5.3,-0.14,2025-03-26,2025-05-05
+seven,Seven,app_store,us,10.15.12,19,4.84,0.0,0.15,2025-05-04,2025-08-09
+seven,Seven,app_store,us,10.15.14,15,5,0.0,0.3,2025-05-30,2025-06-22
+seven,Seven,app_store,us,10.15.16,23,4.57,4.3,-0.13,2025-06-18,2025-07-27
+seven,Seven,app_store,us,10.15.21,14,4.93,0.0,0.23,2025-08-28,2025-09-26
+seven,Seven,app_store,us,10.16.8,11,5,0.0,0.3,2025-10-14,2025-10-27
+seven,Seven,app_store,us,10.16.10,10,4.1,20.0,-0.6,2025-11-05,2025-12-04
+seven,Seven,app_store,us,10.17.1,13,5,0.0,0.3,2026-01-14,2026-02-03
+seven,Seven,app_store,us,10.17.2,10,5,0.0,0.3,2026-02-02,2026-02-16
+seven,Seven,app_store,us,10.17.3,16,4.88,0.0,0.18,2026-02-16,2026-03-06
+seven,Seven,app_store,us,10.18.14,13,4.69,7.7,-0.0,2026-05-29,2026-06-25
+seven,Seven,app_store,us,10.18.15,10,4.6,10.0,-0.1,2026-06-22,2026-07-07
+seven,Seven,app_store,us,10.18.16,11,4.82,0.0,0.12,2026-07-07,2026-07-17
+seven,Seven,app_store,us,10.18.17,23,4.87,0.0,0.17,2026-07-14,2026-08-14
+seven,Seven,app_store,us,10.19.1,13,4.77,0.0,0.07,2026-09-24,2026-10-19
+seven,Seven,google_play,us,9.18.19,21,4.62,4.8,0.21,2023-08-01,2023-09-05
+seven,Seven,google_play,us,(none),126,4.25,15.1,-0.16,2023-08-04,2026-11-12
+seven,Seven,google_play,us,9.19.02,12,4.33,8.3,-0.08,2023-09-06,2023-09-19
+seven,Seven,google_play,us,9.19.05,31,4.39,9.7,-0.03,2023-09-29,2024-01-03
+seven,Seven,google_play,us,9.19.06,11,4.27,0.0,-0.14,2023-11-06,2024-03-18
+seven,Seven,google_play,us,9.19.09,10,4.7,0.0,0.29,2023-11-19,2023-12-01
+seven,Seven,google_play,us,9.19.11,257,4.53,7.0,0.12,2023-11-28,2026-02-05
+seven,Seven,google_play,us,9.20.01,17,4.65,5.9,0.23,2024-10-11,2024-10-29
+seven,Seven,google_play,us,9.20.03,10,4.8,0.0,0.39,2024-10-30,2024-11-09
+seven,Seven,google_play,us,9.20.06,152,4.43,8.6,0.02,2024-11-13,2025-09-04
+seven,Seven,google_play,us,9.23.11,59,4.64,3.4,0.23,2025-06-26,2026-04-13
+seven,Seven,google_play,us,9.24.2-handheld,12,4.58,0.0,0.17,2025-11-03,2026-08-28
+seven,Seven,google_play,us,9.25.3-handheld,28,4.36,7.1,-0.06,2026-01-18,2026-05-06
+seven,Seven,google_play,us,9.25.5-handheld,13,4.31,7.7,-0.11,2026-03-29,2026-04-15
+seven,Seven,google_play,us,9.25.7-handheld,20,3.75,35.0,-0.66,2026-04-29,2026-09-28
+seven,Seven,google_play,us,9.25.8-handheld,20,4.65,0.0,0.24,2026-06-06,2026-07-24
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.8.0,15,4.4,13.3,0.7,2021-01-24,2021-02-02
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.11.0,11,3.91,27.3,0.21,2021-02-22,2021-03-03
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.12.0,15,3.6,33.3,-0.1,2021-03-01,2021-03-16
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.18.2,10,3.8,30.0,0.1,2021-06-10,2021-06-26
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.18.4,11,3.82,27.3,0.12,2021-07-11,2021-07-29
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.19.1,12,3,50.0,-0.7,2021-09-02,2021-09-14
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.19.3,13,2.08,69.2,-1.62,2021-09-17,2021-10-04
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.21.1,29,2.59,62.1,-1.11,2021-10-05,2022-01-08
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.22.0,14,3.21,35.7,-0.49,2022-01-03,2022-02-15
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.23.0,29,2.48,65.5,-1.22,2022-02-25,2022-04-15
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.24.0,13,3.62,30.8,-0.08,2022-04-12,2022-05-04
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.24.3,24,2.83,54.2,-0.87,2022-05-18,2022-06-29
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.26.1,11,3.91,27.3,0.21,2022-10-07,2022-12-23
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.28.5,12,4.67,8.3,0.97,2023-09-05,2023-11-14
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.29.1,17,4.88,0.0,1.18,2023-12-24,2024-01-20
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.29.2,20,4.45,15.0,0.75,2024-01-19,2024-03-31
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.29.6,21,4.38,14.3,0.68,2024-05-24,2025-01-10
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,us,6.29.24,16,4.38,12.5,0.67,2026-04-20,2026-12-08
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.0.15,27,4.85,0.0,0.59,2020-02-22,2020-03-18
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.0.18,42,4.62,7.1,0.35,2020-03-24,2020-04-24
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.0.21,35,4.83,2.9,0.56,2020-05-02,2020-06-03
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.0.22,28,4.75,3.6,0.48,2020-06-06,2020-07-08
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.1.0,17,4.47,11.8,0.2,2020-07-10,2020-08-02
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.4.0,10,4.2,20.0,-0.07,2020-09-18,2020-10-28
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.5.0,36,4.78,2.8,0.51,2020-12-03,2021-03-21
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.6.0,32,4.38,12.5,0.11,2021-04-10,2021-07-07
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.11.3,16,3.75,31.2,-0.52,2022-04-15,2022-06-26
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,us,2.13.3,10,3.4,30.0,-0.87,2022-10-18,2023-03-01
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,us,(none),127,4.53,10.2,-0.24,2025-02-03,2026-11-24
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,us,2.0.25,507,4.8,2.8,0.03,2025-02-05,2026-03-24
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,us,2.0.23,12,4.83,0.0,0.06,2025-02-05,2025-10-28
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,us,2.1.0,11,5,0.0,0.23,2025-11-22,2026-01-14
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,us,2.1.1,144,4.79,4.2,0.02,2026-02-01,2026-10-03
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,us,2.1.2,88,4.86,2.3,0.09,2026-06-26,2026-11-12
+fitcoach,FitCoach,app_store,us,5.3.1,33,2.03,69.7,0.17,2022-08-22,2022-09-14
+fitcoach,FitCoach,app_store,us,5.4.0,16,2.06,75.0,0.2,2022-09-15,2022-09-26
+fitcoach,FitCoach,app_store,us,5.5.0,17,1.94,76.5,0.08,2022-10-03,2022-10-16
+fitcoach,FitCoach,app_store,us,5.6.0,20,2.25,65.0,0.39,2022-10-17,2022-11-01
+fitcoach,FitCoach,app_store,us,5.7.1,29,2.21,62.1,0.34,2022-11-05,2022-11-21
+fitcoach,FitCoach,app_store,us,5.9.0,13,1.92,76.9,0.06,2022-11-28,2022-12-11
+fitcoach,FitCoach,app_store,us,6.0.0,10,1.1,100.0,-0.76,2022-12-13,2022-12-20
+fitcoach,FitCoach,app_store,us,6.2.0,33,2.18,60.6,0.32,2022-12-23,2023-01-12
+fitcoach,FitCoach,app_store,us,6.4.0,14,2.36,64.3,0.49,2023-01-16,2023-01-29
+fitcoach,FitCoach,app_store,us,6.6.0,18,1.5,83.3,-0.36,2023-02-02,2023-02-15
+fitcoach,FitCoach,app_store,us,6.9.0,15,1.8,80.0,-0.06,2023-02-28,2023-03-07
+fitcoach,FitCoach,app_store,us,7.1.0,14,1.79,78.6,-0.08,2023-03-22,2023-04-04
+fitcoach,FitCoach,app_store,us,7.2.0,12,1.58,83.3,-0.28,2023-04-08,2023-04-18
+fitcoach,FitCoach,app_store,us,7.3.0,13,1.77,69.2,-0.09,2023-04-20,2023-05-02
+fitcoach,FitCoach,app_store,us,7.5.0,11,2.45,63.6,0.59,2023-05-17,2023-05-24
+fitcoach,FitCoach,app_store,us,7.8.1,10,2.4,50.0,0.54,2023-06-17,2023-06-25
+fitcoach,FitCoach,app_store,us,8.0.0,12,1.67,83.3,-0.2,2023-07-11,2023-08-01
+fitcoach,FitCoach,app_store,us,9.7.1,10,1.5,90.0,-0.36,2024-02-23,2024-03-05
+fitcoach,FitCoach,app_store,us,10.1.0,24,1.46,87.5,-0.41,2024-05-02,2025-04-02
+fitcoach,FitCoach,google_play,us,6.8.0,35,3.11,42.9,0.49,2023-03-24,2023-06-01
+fitcoach,FitCoach,google_play,us,(none),151,1.6,83.4,-1.03,2023-03-27,2026-02-01
+fitcoach,FitCoach,google_play,us,6.9.2,45,3,48.9,0.37,2023-04-09,2023-11-06
+fitcoach,FitCoach,google_play,us,7.0.0,27,2.59,63.0,-0.04,2023-04-20,2023-05-02
+fitcoach,FitCoach,google_play,us,7.1.0,23,3.26,43.5,0.63,2023-04-26,2023-05-30
+fitcoach,FitCoach,google_play,us,7.2.0,36,3,50.0,0.37,2023-05-05,2023-05-28
+fitcoach,FitCoach,google_play,us,7.3.1,21,2.19,71.4,-0.44,2023-05-19,2023-11-13
+fitcoach,FitCoach,google_play,us,7.4.0,43,2.63,55.8,-0.0,2023-05-24,2023-09-16
+fitcoach,FitCoach,google_play,us,7.5.0,26,3,46.2,0.37,2023-06-07,2023-10-08
+fitcoach,FitCoach,google_play,us,7.6.0,32,2.72,53.1,0.09,2023-06-16,2023-09-13
+fitcoach,FitCoach,google_play,us,7.7.0,14,3.86,28.6,1.23,2023-06-28,2023-11-04
+fitcoach,FitCoach,google_play,us,7.8.0,31,2.71,54.8,0.08,2023-07-12,2024-06-22
+fitcoach,FitCoach,google_play,us,8.0.0,15,2.33,66.7,-0.3,2023-08-08,2023-10-24
+fitcoach,FitCoach,google_play,us,8.0.1,19,2.58,57.9,-0.05,2023-08-16,2023-09-09
+fitcoach,FitCoach,google_play,us,8.2.0,10,2.6,50.0,-0.03,2023-09-12,2023-09-19
+fitcoach,FitCoach,google_play,us,8.4.0,10,2,80.0,-0.63,2023-10-06,2024-04-07
+fitcoach,FitCoach,google_play,us,8.5.0,11,3.27,36.4,0.64,2023-10-20,2023-11-01
+fitcoach,FitCoach,google_play,us,8.6.0,12,3.17,41.7,0.54,2023-11-04,2023-11-21
+fitcoach,FitCoach,google_play,us,9.0.0,20,3.35,40.0,0.72,2023-12-02,2024-06-20
+fitcoach,FitCoach,google_play,us,9.1.2,36,3.17,38.9,0.54,2023-12-22,2024-01-17
+fitcoach,FitCoach,google_play,us,9.2.0,20,3.25,40.0,0.62,2024-01-11,2024-02-19
+fitcoach,FitCoach,google_play,us,9.3.1,12,3.08,41.7,0.45,2024-01-28,2025-02-05
+fitcoach,FitCoach,google_play,us,9.4.0,15,2.6,46.7,-0.03,2024-02-06,2024-04-20
+fitcoach,FitCoach,google_play,us,9.7.0,10,2.8,60.0,0.17,2024-03-24,2024-04-03
+fitcoach,FitCoach,google_play,us,9.8.0,17,2.82,47.1,0.19,2024-04-03,2024-05-02
+fitcoach,FitCoach,google_play,us,10.0.0,20,1.75,75.0,-0.88,2024-04-24,2024-07-08
+fitcoach,FitCoach,google_play,us,10.0.2,20,2.25,65.0,-0.38,2024-06-18,2024-08-24
+fitcoach,FitCoach,google_play,us,10.0.4,25,3,44.0,0.37,2024-08-30,2025-04-07
+fitcoach,FitCoach,google_play,us,10.0.5,10,2.7,60.0,0.07,2025-05-14,2025-10-06
+fitcoach,FitCoach,google_play,us,10.0.6,20,2.5,60.0,-0.13,2025-10-29,2026-08-10
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.2.9,30,1.97,73.3,-1.57,2020-12-05,2020-12-23
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.3.1,13,2.92,53.8,-0.61,2021-01-02,2021-01-08
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.3.2,12,2.83,50.0,-0.7,2021-01-10,2021-01-15
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.4.9,10,2.4,60.0,-1.13,2021-02-27,2021-03-09
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.6.6,16,4.12,12.5,0.59,2021-07-12,2021-07-27
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.7,13,3.46,30.8,-0.07,2021-07-31,2021-08-09
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.7.2,10,4.5,10.0,0.97,2021-08-17,2021-08-30
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.7.8,11,4.09,18.2,0.56,2021-10-21,2021-10-31
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.7.9,25,3.6,32.0,0.07,2021-11-01,2021-11-17
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.7.13,13,4.23,15.4,0.7,2021-12-08,2022-01-18
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.7.15,16,3.56,25.0,0.03,2022-01-22,2022-02-04
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.9.13,15,3.47,40.0,-0.07,2022-04-06,2022-05-01
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.10.2,19,2.79,47.4,-0.74,2022-05-16,2022-05-30
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.10.3,38,3.84,21.1,0.31,2022-06-01,2022-07-06
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.11.1,11,4,9.1,0.47,2022-07-23,2022-09-06
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.12.1,10,4.1,10.0,0.57,2022-10-04,2022-11-13
+fitness_coach_luni,Fitness Coach (Luni),app_store,us,2.12.8,20,3.4,30.0,-0.13,2023-04-03,2023-06-18
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.21,248,4.89,2.0,-0.0,2025-09-29,2026-06-29
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.22,24,5,0.0,0.11,2025-09-29,2026-04-15
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,(none),86,4.84,3.5,-0.05,2025-10-03,2026-12-09
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.24,90,4.84,2.2,-0.04,2026-02-07,2026-09-06
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.25,82,4.9,1.2,0.01,2026-03-15,2026-06-04
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.26,78,4.94,0.0,0.05,2026-04-24,2026-09-04
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.27,14,4.93,0.0,0.04,2026-06-06,2026-07-04
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.28,83,4.95,0.0,0.06,2026-06-30,2026-09-16
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.29,105,4.83,1.9,-0.06,2026-08-30,2026-11-13
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.31,61,4.93,0.0,0.05,2026-10-28,2026-12-10
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,us,1.1.33,12,4.83,0.0,-0.05,2026-11-23,2026-12-10
+lazyfit,LazyFit,app_store,us,1.8.9,12,4.75,0.0,0.05,2026-07-01,2026-07-07
+lazyfit,LazyFit,app_store,us,1.8.11,46,4.43,8.7,-0.27,2026-07-02,2026-07-24
+lazyfit,LazyFit,app_store,us,1.8.12,143,4.6,7.0,-0.1,2026-07-22,2026-09-08
+lazyfit,LazyFit,app_store,us,1.8.13,46,4.74,6.5,0.04,2026-09-04,2026-09-23
+lazyfit,LazyFit,app_store,us,1.8.14,40,4.67,5.0,-0.03,2026-09-19,2026-10-14
+lazyfit,LazyFit,app_store,us,1.8.15,59,4.64,5.1,-0.06,2026-09-30,2026-10-25
+lazyfit,LazyFit,app_store,us,1.8.16,64,4.84,3.1,0.14,2026-10-24,2026-11-16
+lazyfit,LazyFit,app_store,us,1.8.17,73,4.92,0.0,0.22,2026-11-15,2026-12-07
+lazyfit,LazyFit,app_store,us,1.9.0,11,4.91,0.0,0.21,2026-11-30,2026-12-09
+lazyfit,LazyFit,google_play,us,2.0.61,23,4.3,8.7,-0.1,2026-07-18,2026-08-16
+lazyfit,LazyFit,google_play,us,2.0.62,406,4.46,5.2,0.06,2026-07-18,2026-10-17
+lazyfit,LazyFit,google_play,us,(none),94,3.79,24.5,-0.62,2026-07-18,2026-12-05
+lazyfit,LazyFit,google_play,us,2.0.65,366,4.56,5.7,0.15,2026-08-28,2026-12-10
+madmuscles,MadMuscles,google_play,us,3.42.1,154,3.35,35.1,0.17,2026-05-26,2026-09-28
+madmuscles,MadMuscles,google_play,us,(none),90,2.19,68.9,-0.99,2026-05-26,2026-12-08
+madmuscles,MadMuscles,google_play,us,3.43.0,107,3.86,24.3,0.68,2026-06-01,2026-08-25
+madmuscles,MadMuscles,google_play,us,4.0.1,20,2.7,50.0,-0.48,2026-06-09,2026-06-13
+madmuscles,MadMuscles,google_play,us,4.0.2,23,2.78,52.2,-0.4,2026-06-11,2026-07-20
+madmuscles,MadMuscles,google_play,us,4.0.4,25,2.28,64.0,-0.9,2026-06-18,2026-10-10
+madmuscles,MadMuscles,google_play,us,4.0.5,31,3.06,45.2,-0.12,2026-06-23,2026-08-16
+madmuscles,MadMuscles,google_play,us,4.0.6,29,3.72,27.6,0.54,2026-06-30,2026-07-31
+madmuscles,MadMuscles,google_play,us,4.1.0,42,3.17,40.5,-0.01,2026-07-06,2026-09-11
+madmuscles,MadMuscles,google_play,us,4.2.0,33,2.67,57.6,-0.51,2026-07-15,2026-10-26
+madmuscles,MadMuscles,google_play,us,4.2.1,13,3.23,38.5,0.05,2026-07-24,2026-08-03
+madmuscles,MadMuscles,google_play,us,4.3.0,15,3.4,33.3,0.22,2026-07-28,2026-08-28
+madmuscles,MadMuscles,google_play,us,4.4.0,37,3.49,32.4,0.31,2026-08-03,2026-08-16
+madmuscles,MadMuscles,google_play,us,4.5.0,26,4.04,19.2,0.86,2026-08-14,2026-08-26
+madmuscles,MadMuscles,google_play,us,4.6.0,105,3.42,31.4,0.24,2026-08-19,2026-10-25
+madmuscles,MadMuscles,google_play,us,4.7.0,56,3.48,33.9,0.3,2026-09-16,2026-10-08
+madmuscles,MadMuscles,google_play,us,4.8.0,29,3.45,37.9,0.27,2026-10-09,2026-11-02
+madmuscles,MadMuscles,google_play,us,4.8.1,16,2.31,68.8,-0.87,2026-10-30,2026-11-29
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),app_store,us,1.1.2,14,4.29,7.1,0.33,2022-11-21,2023-07-07
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),app_store,us,1.3.4,11,4,27.3,0.04,2024-09-23,2025-04-01
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,us,1.6.3,327,4.79,3.7,-0.0,2026-08-17,2026-11-23
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,us,(none),100,4.61,9.0,-0.19,2026-08-17,2026-12-09
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,us,1.6.2,43,4.65,7.0,-0.14,2026-08-18,2026-11-20
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,us,1.6.4,49,4.76,6.1,-0.04,2026-09-08,2026-10-14
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,us,1.6.5,332,4.88,0.9,0.08,2026-09-20,2026-12-10
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,us,1.6.6,45,4.89,2.2,0.09,2026-11-22,2026-12-10
+fitify,Fitify,google_play,us,(none),141,3.65,31.9,-0.66,2026-08-01,2026-12-09
+fitify,Fitify,google_play,us,1.129.1,11,4.73,0.0,0.42,2026-08-01,2026-09-16
+fitify,Fitify,google_play,us,1.130.0,90,4.43,11.1,0.12,2026-08-02,2026-08-21
+fitify,Fitify,google_play,us,1.131.1,138,4.59,8.0,0.27,2026-08-13,2026-11-18
+fitify,Fitify,google_play,us,1.132.2,160,4.56,8.1,0.24,2026-09-01,2026-10-06
+fitify,Fitify,google_play,us,1.133.1,54,4.63,9.3,0.32,2026-09-18,2026-09-30
+fitify,Fitify,google_play,us,1.134.2,88,4.31,15.9,-0.01,2026-09-27,2026-10-12
+fitify,Fitify,google_play,us,1.135.0,73,4.29,16.4,-0.02,2026-10-09,2026-10-27
+fitify,Fitify,google_play,us,1.136.3,39,3.82,28.2,-0.49,2026-10-25,2026-11-08
+fitify,Fitify,google_play,us,1.137.0,34,4.24,14.7,-0.08,2026-11-04,2026-11-26
+fitify,Fitify,google_play,us,1.138.1,32,4.38,12.5,0.06,2026-11-19,2026-12-03
+fitify,Fitify,google_play,us,1.139.0,34,4.71,5.9,0.39,2026-12-02,2026-12-10
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.6.6,149,4.46,10.1,0.17,2024-07-27,2026-08-26
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,(none),73,3.52,37.0,-0.77,2024-07-28,2026-12-03
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.6.7,114,4.53,7.9,0.23,2024-10-15,2025-08-02
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.6.8,72,4.51,8.3,0.22,2025-01-08,2025-06-17
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.6.9,11,3.73,27.3,-0.56,2025-03-10,2025-12-26
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.7.0,128,4.37,11.7,0.07,2025-03-20,2026-09-16
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.7.1,148,4.64,5.4,0.34,2025-07-11,2026-08-16
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.7.2,14,3.21,42.9,-1.08,2025-12-21,2026-10-25
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,us,3.7.4,171,4.04,19.3,-0.26,2026-01-19,2026-12-09
+six_pack,Six Pack in 30 Days,app_store,us,1.12.1,21,4.57,9.5,0.36,2023-07-20,2023-09-03
+six_pack,Six Pack in 30 Days,app_store,us,1.13.1,10,3.8,20.0,-0.41,2023-09-22,2023-10-21
+six_pack,Six Pack in 30 Days,app_store,us,1.14.0,37,4.32,13.5,0.11,2023-11-18,2024-01-24
+six_pack,Six Pack in 30 Days,app_store,us,1.15.2,13,4.38,7.7,0.17,2024-02-06,2024-03-05
+six_pack,Six Pack in 30 Days,app_store,us,1.16.1,18,4.61,5.6,0.4,2024-03-18,2024-04-21
+six_pack,Six Pack in 30 Days,app_store,us,1.17.1,16,4.5,12.5,0.29,2024-04-30,2024-06-04
+six_pack,Six Pack in 30 Days,app_store,us,1.18.0,14,4.57,7.1,0.36,2024-06-05,2024-06-29
+six_pack,Six Pack in 30 Days,app_store,us,1.22.0,10,3.3,40.0,-0.91,2024-11-25,2024-12-10
+six_pack,Six Pack in 30 Days,app_store,us,1.28.0,11,3.64,27.3,-0.57,2025-04-22,2025-04-30
+six_pack,Six Pack in 30 Days,app_store,us,1.29.0,15,3.87,26.7,-0.34,2025-04-30,2025-05-20
+six_pack,Six Pack in 30 Days,app_store,us,1.45.0,11,4.36,18.2,0.15,2026-01-30,2026-02-11
+six_pack,Six Pack in 30 Days,app_store,us,1.46.0,10,4.5,10.0,0.29,2026-02-17,2026-03-09
+six_pack,Six Pack in 30 Days,app_store,us,1.47.0,13,4.62,7.7,0.41,2026-03-11,2026-03-25
+six_pack,Six Pack in 30 Days,app_store,us,1.48.0,14,3.93,28.6,-0.28,2026-03-26,2026-04-21
+six_pack,Six Pack in 30 Days,app_store,us,1.49.0,11,4.64,9.1,0.43,2026-04-23,2026-05-30
+six_pack,Six Pack in 30 Days,app_store,us,1.50.0,11,3.73,27.3,-0.48,2026-06-02,2026-06-18
+six_pack,Six Pack in 30 Days,app_store,us,1.51.1,13,4.69,7.7,0.48,2026-06-26,2026-07-16
+six_pack,Six Pack in 30 Days,app_store,us,1.52.1,12,3.92,25.0,-0.29,2026-07-29,2026-08-07
+six_pack,Six Pack in 30 Days,app_store,us,1.52.2,19,4.53,10.5,0.32,2026-08-15,2026-11-02
+six_pack,Six Pack in 30 Days,app_store,us,1.54.0,10,4.4,10.0,0.19,2026-11-21,2026-12-04
+six_pack,Six Pack in 30 Days,google_play,us,1.5.3,405,4.88,1.7,0.0,2026-11-09,2026-12-10
+six_pack,Six Pack in 30 Days,google_play,us,1.5.2,210,4.93,1.0,0.05,2026-11-09,2026-12-01
+six_pack,Six Pack in 30 Days,google_play,us,(none),133,4.88,2.3,-0.0,2026-11-09,2026-12-10
+six_pack,Six Pack in 30 Days,google_play,us,1.5.4,141,4.85,2.1,-0.03,2026-11-27,2026-12-09
+planet_fitness,Planet Fitness,app_store,us,9.12.5,156,4.15,17.9,1.39,2026-07-31,2026-09-17
+planet_fitness,Planet Fitness,app_store,us,10.0.0,100,2.86,49.0,0.1,2026-09-09,2026-09-21
+planet_fitness,Planet Fitness,app_store,us,10.0.1,43,2.16,65.1,-0.6,2026-09-21,2026-09-25
+planet_fitness,Planet Fitness,app_store,us,10.0.2,47,1.77,80.9,-0.99,2026-09-25,2026-10-05
+planet_fitness,Planet Fitness,app_store,us,10.0.3,37,1.84,70.3,-0.92,2026-10-05,2026-10-19
+planet_fitness,Planet Fitness,app_store,us,10.0.4,34,1.53,85.3,-1.23,2026-10-20,2026-11-01
+planet_fitness,Planet Fitness,app_store,us,10.0.5,51,1.76,78.4,-1.0,2026-11-02,2026-11-16
+planet_fitness,Planet Fitness,app_store,us,10.0.6,25,1.96,72.0,-0.8,2026-11-16,2026-11-30
+planet_fitness,Planet Fitness,google_play,us,9.12.1,84,3.21,40.5,0.5,2026-06-02,2026-10-01
+planet_fitness,Planet Fitness,google_play,us,(none),102,2,72.5,-0.72,2026-06-02,2026-12-01
+planet_fitness,Planet Fitness,google_play,us,9.12.2,46,2.91,50.0,0.2,2026-06-16,2026-09-18
+planet_fitness,Planet Fitness,google_play,us,9.12.3,49,3.53,34.7,0.81,2026-06-30,2026-11-22
+planet_fitness,Planet Fitness,google_play,us,9.12.4,65,3.58,35.4,0.87,2026-07-17,2026-10-20
+planet_fitness,Planet Fitness,google_play,us,9.12.5,172,3.68,29.1,0.96,2026-08-03,2026-11-18
+planet_fitness,Planet Fitness,google_play,us,10.0.0,91,1.77,79.1,-0.95,2026-09-10,2026-11-10
+planet_fitness,Planet Fitness,google_play,us,10.0.1,53,1.7,79.2,-1.02,2026-09-23,2026-10-06
+planet_fitness,Planet Fitness,google_play,us,10.0.2,40,1.98,75.0,-0.74,2026-09-26,2026-12-02
+planet_fitness,Planet Fitness,google_play,us,10.0.3,57,2.02,73.7,-0.7,2026-10-08,2026-11-01
+planet_fitness,Planet Fitness,google_play,us,10.0.4,23,2.52,52.2,-0.19,2026-10-22,2026-11-06
+planet_fitness,Planet Fitness,google_play,us,10.0.5,31,2.13,71.0,-0.59,2026-11-03,2026-11-24
+planet_fitness,Planet Fitness,google_play,us,10.0.6,22,2.45,59.1,-0.26,2026-11-18,2026-12-09
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.1.9,37,4.7,5.4,-0.05,2026-01-28,2026-04-21
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,(none),110,4.51,10.0,-0.24,2026-01-29,2026-12-09
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.2.4,143,4.73,4.9,-0.01,2026-02-01,2026-04-08
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.2.6,73,4.89,1.4,0.14,2026-03-17,2026-09-16
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.2.7,45,4.73,4.4,-0.01,2026-04-11,2026-09-25
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.2.9,81,4.91,1.2,0.17,2026-05-07,2026-08-31
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.1,53,4.79,1.9,0.04,2026-06-05,2026-08-12
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.2,58,4.71,5.2,-0.04,2026-06-18,2026-08-23
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.3,43,4.72,4.7,-0.03,2026-07-06,2026-11-17
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.4,12,4.42,8.3,-0.33,2026-07-28,2026-08-07
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.5,59,4.9,1.7,0.15,2026-08-06,2026-10-25
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.7,62,4.82,3.2,0.07,2026-08-24,2026-12-03
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.3.8,44,4.8,2.3,0.05,2026-10-01,2026-11-25
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,us,2.4.1,24,4.92,0.0,0.17,2026-11-08,2026-12-10

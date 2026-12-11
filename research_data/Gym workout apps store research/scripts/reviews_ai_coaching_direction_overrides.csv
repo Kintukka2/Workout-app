@@ -1,0 +1,141 @@
+app,store,date,rating,competitor,contains,direction,note
+Fitbod,app_store,2026-10-07,4,Strong,,not_a_mention,adjective in the title
+Fitbod,app_store,2025-11-02,2,Gravl,,to_competitor,moved on to Gravl
+Fitbod,app_store,2025-11-02,2,RP Hypertrophy,,to_competitor,considering RP Hypertrophy
+Fitbod,app_store,2025-09-12,4,Hevy,,prefers_other,watch-only logging was easier in Hevy / Strong
+Fitbod,app_store,2025-09-12,4,Strong,,prefers_other,watch-only logging was easier in Hevy / Strong
+Fitbod,app_store,2021-02-12,4,SmartGym,,from_competitor,used SmartGym before Fitbod
+Fitbod,app_store,2025-07-22,2,Gymshark,,prefers_other,something free like Gymshark might be the go
+Fitbod,app_store,2024-09-19,5,Freeletics,,from_competitor,8-year Freeletics subscriber switched to Fitbod
+Fitbod,app_store,2026-08-17,1,YouTube / free videos,,prefers_other,could have used YouTube for free
+Fitbod,app_store,2024-12-13,2,Hevy,,prefers_other,not as good as Hevy
+Fitbod,app_store,2026-04-29,5,Trainwell/CoPilot,,from_competitor,a year on Trainwell then back to Fitbod (cheaper and exercises can be swapped)
+Fitbod,google_play,2026-09-25,3,Gravl,,prefers_other,Gravl has more equipment selection
+Fitbod,google_play,2026-09-09,1,Alpha Progression,,prefers_other,does exercise replacement better and cheaper
+Fitbod,google_play,2026-03-13,5,BodBot,,prefers_this,tried BodBot etc.; Fitbod had the most options
+Fitbod,google_play,2026-03-13,5,Dr. Muscle,,prefers_this,tried Dr. Muscle etc.; Fitbod had the most options
+Fitbod,google_play,2026-06-23,2,Boostcamp,,prefers_other,would recommend Hevy or Boostcamp instead
+FitnessAI,app_store,2026-07-13,2,Fitbod,,prefers_other,not differentiated from paid tiers of Fitbod and Hevy
+FitnessAI,app_store,2026-07-13,2,Hevy,,prefers_other,not differentiated from paid tiers of Fitbod and Hevy
+FitnessAI,app_store,2026-07-08,1,Gravl,,prefers_other,choose Gravl
+FitnessAI,app_store,2025-09-27,1,Hevy,,to_competitor,switching to Ladder or Hevy
+FitnessAI,app_store,2025-08-01,2,Fitbod,,none,review is about another app (Zing) posted on this listing
+FitnessAI,app_store,2025-08-01,2,Zing,,none,review is about another app (Zing) posted on this listing
+FitnessAI,app_store,2025-01-13,4,Fitbod,,from_competitor+prefers_this,tried Fitbod before; finds FitnessAI customisation more precise
+FitnessAI,app_store,2024-07-26,3,Fitbod,,prefers_other,several major weaknesses compared with Fitbod
+FitnessAI,app_store,2024-07-02,5,Fitbod,,prefers_this,keeps coming back to FitnessAI
+FitnessAI,app_store,2022-12-31,5,Fitbod,,prefers_other,needs more exercises and a recovery section like Fitbod
+FitnessAI,app_store,2022-04-22,5,Fitbod,,from_competitor+prefers_this,Fitbod watch app was buggy
+FitnessAI,app_store,2022-02-08,1,Fitbod,,prefers_other,wanted to switch from Fitbod but too buggy
+FitnessAI,app_store,2022-01-29,5,Fitbod,,prefers_this,forget Fitbod and BodBot
+FitnessAI,app_store,2022-01-29,5,BodBot,,prefers_this,forget Fitbod and BodBot
+FitnessAI,app_store,2021-09-11,5,Fitbod,,to_competitor,moving on to Fitbod for the larger exercise database
+FitnessAI,app_store,2021-07-23,5,JEFIT,,from_competitor,used JEFIT for over 10 years
+FitnessAI,app_store,2021-01-19,1,Fitbod,,prefers_other,keeps Fitbod subscription
+FitnessAI,app_store,2024-09-22,3,Gravl,,to_competitor,trying Gravl and Planfit
+FitnessAI,app_store,2024-09-22,3,Planfit,,to_competitor,trying Gravl and Planfit
+FitnessAI,app_store,2022-09-19,1,Hevy,,prefers_other,lifetime unlocks in Strong and Hevy offer the same
+FitnessAI,app_store,2021-06-06,5,Fitbod,,prefers_this,Fitbod gives exercises the reviewer does not enjoy
+FitnessAI,app_store,2020-01-26,2,Fitbod,,from_competitor+prefers_other,used Fitbod for a year and might go back
+FitnessAI,app_store,2019-08-22,5,Strong,,from_competitor,stuck to Strong for a long time before FitnessAI
+SmartGym,app_store,2026-08-26,2,Strong,,prefers_other,Strong syncs with MyFitnessPal reliably
+SmartGym,app_store,2026-07-27,5,Fitbod,,from_competitor+prefers_this,Fitbod Apple Watch version lacking
+SmartGym,app_store,2025-06-02,5,Strong,,from_competitor,360 workouts logged in Strong before switching
+SmartGym,app_store,2025-02-27,3,Fitbod,,prefers_other,not nearly as advanced as Fitbod
+SmartGym,app_store,2024-09-08,3,Strong,,prefers_other,Strong allows unlimited custom exercises
+SmartGym,app_store,2018-10-09,3,Strong,,to_competitor,went back to the free Strong app
+SmartGym,app_store,2025-05-26,3,RP Hypertrophy,,prefers_this,chosen instead of RP Hypertrophy on price
+SmartGym,app_store,2024-01-22,4,Fitbod,,from_competitor+to_competitor,former Fitbod user considering going back (watch app)
+Zing AI,app_store,2026-09-22,1,Fitbod,,prefers_other,more equipment on Fitbod for $10 a month
+Zing AI,app_store,2024-09-22,4,Fitbod,,prefers_other,Fitbod has the edge on features
+Zing AI,app_store,2023-05-31,3,Fitbod,,prefers_other,otherwise an app like Fitbod will be the default
+Zing AI,app_store,2024-10-26,5,Muscle Monster,,from_competitor+prefers_this,felt tricked into Muscle Monster
+Zing AI,app_store,2024-04-18,3,Fitbod,,from_competitor,used Fitbod for months before
+Zing AI,app_store,2025-08-20,1,YouTube / free videos,,prefers_other,go to YouTube instead
+Zing AI,google_play,2025-10-16,1,Trainwell/CoPilot,,not_a_mention,Copilot here is the Microsoft assistant
+Zing AI,google_play,2024-07-27,1,JEFIT,,prefers_other,better off with Sweat or JEFIT
+Zing AI,google_play,2023-11-28,1,Fitbod,,prefers_other,Fitbod significantly better in use and flexibility
+Zing AI,google_play,2023-10-09,1,Hevy,,prefers_other,more affordable apps such as Hevy do this for $3 a month
+Zing AI,google_play,2024-03-25,1,Planet Fitness,,none,gym name not an app switch
+Freeletics,app_store,2023-06-07,1,Caliber,,to_competitor,trying Caliber now
+Freeletics,app_store,2022-10-31,2,Fitbod,,prefers_other,go look at Fitbod
+Freeletics,app_store,2020-10-28,5,Fitbod,,prefers_this,tried Fitbod and others; Freeletics most complete
+Freeletics,google_play,2024-11-17,2,Hevy,,prefers_other,for bodybuilding go with Progression Hevy or Strong
+Freeletics,google_play,2024-11-17,2,Strong,,prefers_other,for bodybuilding go with Progression Hevy or Strong
+GymStreak,google_play,2026-03-09,3,Fitbod,,prefers_other,Fitbod rests muscles automatically
+Gravl,app_store,2026-10-12,1,Fitbod,,from_competitor,moved away from Fitbod
+Gravl,app_store,2026-09-25,5,Fitbod,,from_competitor,Fitbod loyalist for years
+Gravl,app_store,2026-09-20,5,Fitbod,,from_competitor+prefers_this,had Fitbod for years; this is much better
+Gravl,app_store,2026-07-16,5,Fitbod,,from_competitor+prefers_this,after years on Fitbod; responded to Gravl's ads
+Gravl,app_store,2026-07-06,2,Fitbod,,prefers_other,wants cardio added like Fitbod
+Gravl,app_store,2026-06-21,5,Fitbod,,from_competitor,three years on Fitbod
+Gravl,app_store,2026-03-22,5,Fitbod,,from_competitor+prefers_this,Fitbod was not user-friendly
+Gravl,app_store,2026-01-21,4,Fitbod,,prefers_this,like Fitbod on steroids
+Gravl,app_store,2025-10-19,5,Fitbod,,from_competitor+prefers_this,loved Fitbod UI but algorithm lacked intensity
+Gravl,app_store,2025-10-19,5,Alpha Progression,,from_competitor+prefers_this,loved Alpha Progression algorithm but UI regressive
+Gravl,app_store,2025-09-07,5,Fitbod,,from_competitor,dedicated Fitbod user trying Gravl
+Gravl,app_store,2024-08-27,5,Fitbod,,prefers_this,a better Fitbod
+Gravl,app_store,2024-03-15,5,Fitbod,,from_competitor,has used Fitbod
+Gravl,app_store,2024-03-01,1,Fitbod,,prefers_other,Fitbod copycat with worse algorithm and design
+Gravl,app_store,2024-02-02,1,Fitbod,,prefers_other,cheap knock-off of Fitbod
+Gravl,app_store,2026-08-19,5,Fitbod,smear,from_competitor,cancelled Fitbod for Gravl (cheaper; progressive overload) but cannot finish profile
+Gravl,google_play,2026-10-28,5,BodBot,,prefers_this,like BodBot but better in every way
+Gravl,google_play,2026-09-04,1,Fitbod,,prefers_other,download Fitbod it is better
+Gravl,google_play,2026-07-29,5,Fitbod,,from_competitor+prefers_this,had Fitbod for a year
+Gravl,google_play,2026-07-14,1,Fitbod,,prefers_other,cannot customise as much as Fitbod
+Gravl,google_play,2026-06-16,5,Fitbod,,prefers_this,Fitbod is dead
+Gravl,google_play,2026-05-22,5,Liftoff,,prefers_other,wants community ranks like Liftoff
+Gravl,google_play,2026-01-26,1,Fitbod,,prefers_other,worse than Fitbod
+Gravl,google_play,2026-01-20,5,Fitbod,,prefers_this,tried Fitbod JEFIT BodBot; this one comes through
+Gravl,google_play,2026-01-20,5,JEFIT,,prefers_this,tried Fitbod JEFIT BodBot; this one comes through
+Gravl,google_play,2026-01-20,5,BodBot,,prefers_this,tried Fitbod JEFIT BodBot; this one comes through
+Gravl,google_play,2025-12-13,5,Fitbod,,from_competitor+prefers_this,used both; likes Gravl a lot better
+Gravl,google_play,2025-10-03,5,Hevy,,prefers_this,tested seven apps; Gravl stood out
+Gravl,google_play,2025-10-03,5,JEFIT,,prefers_this,tested seven apps; Gravl stood out
+Gravl,google_play,2025-10-03,5,Caliber,,prefers_this,tested seven apps; Gravl stood out
+Gravl,google_play,2025-10-03,5,Alpha Progression,,prefers_this,tested seven apps; Gravl stood out
+Gravl,google_play,2025-10-03,5,Dr. Muscle,,prefers_this,tested seven apps; Gravl stood out
+Gravl,google_play,2025-01-10,1,RP Hypertrophy,,prefers_other,RP Hypertrophy would be the go-to
+Gravl,google_play,2024-09-08,4,Fitbod,,from_competitor,went back and forth between Fitbod and Hevy
+Gravl,google_play,2024-09-08,4,Hevy,,from_competitor,went back and forth between Fitbod and Hevy
+Gravl,google_play,2024-06-16,5,Fitbod,,from_competitor+prefers_this,Fitbod's Android version not up to par
+Gravl,google_play,2024-01-02,5,Fitbod,,prefers_this,GUI clone of Fitbod without the bugs
+Planfit,google_play,2026-01-19,3,Fitbod,,to_competitor,chose Fitbod and Hevy for the Wear OS app
+Planfit,google_play,2026-01-19,3,Hevy,,to_competitor,chose Fitbod and Hevy for the Wear OS app
+Planfit,google_play,2026-01-04,1,JEFIT,,prefers_other,JEFIT is way better and has a watch app
+BodBot,app_store,2025-03-04,4,Fitbod,,from_competitor,used Fitbod for a year
+BodBot,app_store,2017-06-16,4,StrongLifts,,from_competitor,was using StrongLifts 5x5
+BodBot,google_play,2026-03-23,3,Hevy,,prefers_other,exercise search should learn from Hevy
+BodBot,google_play,2020-12-07,5,StrongLifts,,from_competitor,started with StrongLifts 5x5
+BodBot,google_play,2026-05-21,5,ChatGPT / LLM assistant,,none,general remark about AI
+MyFitCoach,google_play,2026-03-30,1,Hevy,,prefers_other,Hevy does the same for $2.99 a month
+MyFitCoach,google_play,2025-12-28,2,Fitbod,,from_competitor+prefers_other,Fitbod had much better workouts
+Dr. Muscle,app_store,2025-05-18,2,StrongLifts,,prefers_other,logging in StrongLifts is more intuitive
+Dr. Muscle,app_store,2022-12-14,1,Caliber,,to_competitor,found free Caliber and prefers it
+Dr. Muscle,app_store,2020-02-06,5,Fitbod,,from_competitor+prefers_this,AI challenges more than Fitbod ever did
+Dr. Muscle,app_store,2018-12-20,5,JEFIT,,from_competitor,started with BodySpace and JEFIT
+Dr. Muscle,app_store,2025-03-24,4,Fitbod,,prefers_other,free version of Fitbod at least shows workouts
+Dr. Muscle,google_play,2024-10-15,5,Freeletics,,from_competitor,used Freeletics for five years before
+Dr. Muscle,google_play,2020-04-10,5,Fitbod,,from_competitor,came from Fitbod on iPhone
+JuggernautAI,app_store,2023-09-16,2,Fitbod,,prefers_other,Fitbod is a much nicer setup
+Muscle Monster,app_store,2024-10-05,1,Fitbod,,to_competitor,went back to Fitbod
+Caliber,app_store,2025-09-25,5,Gravl,,prefers_this,tried Gravl and others; Caliber best because free
+Caliber,app_store,2024-11-11,3,Fitbod,,prefers_other,wants generated workouts like Fitbod
+Caliber,app_store,2023-10-31,2,Future,,prefers_other,do not expect it to be like Future
+Caliber,app_store,2023-05-07,5,Fitbod,,prefers_this,alternative to JEFIT Fitbod FitnessAI
+Caliber,app_store,2023-05-07,5,JEFIT,,prefers_this,alternative to JEFIT Fitbod FitnessAI
+Caliber,app_store,2023-05-07,5,FitnessAI,,prefers_this,alternative to JEFIT Fitbod FitnessAI
+Caliber,app_store,2023-03-07,5,Fitbod,,prefers_this,better functionality than Fitbod and free
+Caliber,google_play,2023-03-05,5,Hevy,,prefers_this,better than Alpha and Hevy
+Caliber,google_play,2022-12-28,3,Hevy,,to_competitor+prefers_other,sticking with Hevy because logging is easier
+Future,app_store,2025-09-03,5,Fitbod,,from_competitor+prefers_this,nothing compares to a real trainer
+Future,app_store,2023-04-27,5,Caliber,,prefers_this,tried Caliber and Strong; disappointed with all but Future
+Future,app_store,2023-04-10,5,Fitbod,,from_competitor,previously used Fitbod; felt under-challenged
+Future,app_store,2023-02-23,5,Freeletics,,from_competitor,used Apple Fitness+ and Freeletics before
+Trainwell,app_store,2024-02-08,5,Future,,from_competitor+prefers_this,worked with Future before; better value
+Arise,app_store,2026-06-24,1,YouTube / free videos,,prefers_other,go to YouTube for free workouts
+Arise,google_play,2026-11-26,3,ChatGPT / LLM assistant,,prefers_other,better off using ChatGPT
+Aaptiv,app_store,2025-02-14,5,Apple Fitness+,,prefers_other,would switch to Apple Fitness+ without the promotion
+Aaptiv,google_play,2023-01-17,2,YouTube / free videos,,none,looks up form on YouTube
+Aaptiv,google_play,2023-01-17,2,Freeletics,,to_competitor,heading back to Freeletics
+Aaptiv,google_play,2020-08-04,2,Fitbod,,to_competitor,going back to Fitbod plus Strava etc.

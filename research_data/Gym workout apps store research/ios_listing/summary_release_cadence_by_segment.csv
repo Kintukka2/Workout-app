@@ -1,0 +1,11 @@
+segment,apps,median_releases_last_365d_(capped_25),median_annualised_releases,p75_annualised,median_of_app_median_gap_days,share_24plus_per_year_pct,share_12plus_per_year_pct,share_no_release_6m_pct,share_no_release_12m_pct,share_truncated_pct
+strength_tracker,56,16.5,16.5,33.625,10.0,37.5,57.1,17.9,12.5,33.9
+ai_planner,27,23.0,23.0,42.2,8.9,48.1,81.5,11.1,0.0,48.1
+programs_coaching,92,13.0,13.0,24.325,14.8,25.0,53.3,17.4,10.9,25.0
+massmarket_home_workout,30,16.0,16.0,24.75,15.850000000000001,33.3,60.0,16.7,13.3,26.7
+gym_chain_member,12,14.5,14.5,39.275,18.5,41.7,66.7,8.3,0.0,33.3
+coaching_platform_b2b,10,7.0,7.0,13.0,24.0,0.0,40.0,20.0,20.0,0.0
+wearable_platform_equipment,12,25.0,29.450000000000003,47.974999999999994,12.3,75.0,83.3,0.0,0.0,66.7
+CORE3 tier 1,38,25.0,30.45,42.650000000000006,9.35,63.2,84.2,2.6,0.0,63.2
+CORE3 tier 2,137,12.0,12.0,23.0,13.9,24.1,51.8,20.4,12.4,22.6
+ALL,239,16.0,16.0,29.6,13.95,33.9,59.8,15.5,9.6,31.4

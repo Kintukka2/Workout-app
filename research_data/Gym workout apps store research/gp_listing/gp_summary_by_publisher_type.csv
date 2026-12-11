@@ -1,0 +1,9 @@
+publisher_type,apps,offers_iap_pct,ad_supported_pct,iap_max_median_usd,median_max_installs,median_score,median_days_since_update,median_data_types_collected,median_permission_labels
+single_app_specialist,47,91.5,21.3,99.99,936006.0,4.68,10.0,9.0,10.0
+small_portfolio_specialist,49,87.8,24.5,69.99,1860075.0,4.66,15.0,5.0,9.0
+brand_or_creator,11,90.9,9.1,145.0,930299.0,4.37,15.0,12.0,12.0
+fitness_portfolio_publisher,30,93.3,70.0,69.99,19196909.0,4.77,18.0,7.0,9.0
+generalist_app_publisher,11,81.8,63.6,99.99,7586038.0,4.72,44.0,1.0,8.0
+gym_operator_or_aggregator,15,6.7,6.7,39.99,4799154.0,4.36,7.0,17.0,17.0
+b2b_software_vendor,10,10.0,10.0,59.99,2605973.0,4.66,7.0,11.0,12.5
+ALL,173,78.0,30.6,79.99,2875845.0,4.65,15.0,7.0,10.0

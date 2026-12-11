@@ -1,0 +1,353 @@
+app	review_key	kind	topic	quote
+Fitbod	b05e72c908f2	praise	planning_removed	I never have to think about what exercises I should
+Fitbod	7b216292bccc	praise	planning_removed	If you hate planning, it does for you. You come to the gym and your plan is ready
+Fitbod	b351fe9cf90c	praise	equipment_travel	it's even amazing when traveling because I can tell it what is available
+Fitbod	3418c7ccab1b	praise	adaptive_progression	asks at the end of each set how many reps you would have been able to do more
+Fitbod	6e00ce5d8324	praise	replaces_trainer	There is no need for an expensive trainer.
+Fitbod	0993a113f8a4	praise	exercise_instructions	This app helps me visualize and read how to properly do these workout
+Fitbod	4b80324603ea	complaint	paywall_after_onboarding	App walks you through 5 minutes of questions and then hits you with the pay-to-play screen.
+Fitbod	2daf0fbbf17b	complaint	paywall_after_onboarding	I wish they could have given like a week of free workout without credit card info
+Fitbod	79b4f9b58c56	incident	free_tier_removed	But now I can't do anything without getting the popup about plans.
+Fitbod	d52c126e345c	complaint	price	they bait you in having you answer questions they drop the price on you $15 a month
+Fitbod	535666dcdaf0	complaint	price	For that price this should be a one time purchase.
+Fitbod	8b2e2b51f044	incident	price_increase	it's gone up from £54.99 to £71.99 yearly subscription
+Fitbod	d3581b0d395e	complaint	ai_quality	the “AI” just shuffles workouts with no rhyme or reason
+Fitbod	c1f57a5455d2	complaint	ignores_exclusions	the AI is everything but intelligent, it kept suggesting them
+Fitbod	e6e416d68b85	complaint	ignores_equipment	when you put the equipment you have it still suggests the other equipment you don't have
+Fitbod	6ea68b38cd9f	complaint	workout_quality	the second one was way too easy and the third had things I simply can't do
+Fitbod	26d266059a91	incident	ai_coach_beta	The coach beta is one of the dumbest AIs out there. It cannot adapt mid workout
+Fitbod	e2f402285130	incident	algorithm_update	they pushed an update that screwed up the algorithm (confirmed by support)
+Fitbod	21c3a24e57df	complaint	android_bugs	Broken since February 2025. Still broken 12/2026.
+Fitbod	59cb25e0e9a9	inorganic	rating_prompt	I will keep submitting 1-star ratings until that changes.
+Fitbod	ea2fa952df1b	complaint	ux_reliability	I hate that this is the best app currently for the money
+Fitbod	7524ae0d214c	request	move_workout_date	It would be immensely helpful if users could move workouts from one date to another.
+Fitbod	ff294a98b518	request	save_workout_android	the Android version is missing the ability to save a workout
+FitnessAI	f95260e83bd9	praise	tells_exactly_what_to_do	FitnessAI shows you exactly how much of each exercise to do, and how to do them properly
+FitnessAI	662c627ccbeb	praise	replaces_trainer	Like a personal trainer but you don’t need to make conversation with anyone
+FitnessAI	e84e37906337	praise	planning_removed	it’s does most of my planning when it comes to workout plans
+FitnessAI	4d2158162679	praise	adaptive_progression	gradually increases the difficulty of those workouts
+FitnessAI	0e784a3032c9	praise	adaptive_progression	builds my workout but learns from what I accomplish to better help me
+FitnessAI	3fc39b93b7ac	request	data_export	The only things It's missing is an API or an automated way to export your data.
+FitnessAI	b3dd5f8a38c8	incident	billing_dispute	FitnessAI charged me £79.99 after the trial ended—but not through Google Play.
+FitnessAI	83eb46ec4111	incident	billing_dispute	They ended up charging me $70 right away even if I ended up canceling and deleting the app.
+FitnessAI	2c8ef3068533	incident	billing_dispute	I’m still getting charged the $20 a month for it
+FitnessAI	a58519686cea	responsiveness	refund_after_review	somehow Fitness AI managed to charge me again for a year subscription
+FitnessAI	46e30d34ae06	complaint	stagnation	0 new exercises added in the 3 full years ive used this app
+FitnessAI	8b9690013d8e	complaint	stagnation	It's been months now with basically no substantial updates.
+FitnessAI	3c1e94a0280a	complaint	ai_distrust	First and foremost this is an algorithm not an AI.
+FitnessAI	edc2a8d2b93c	complaint	wrong_weights	The a.i went from 3 sets to 0 weights to 9 sets at 195lbs.
+FitnessAI	6d11ffffee31	complaint	progression_bug	constantly records that previous sessions were a failure and thus reduces the weights/reps
+FitnessAI	204a183fcc85	complaint	ai_distrust	Doesn’t feel like an ai app. Just feels like a standard exercise app.
+FitnessAI	f5dbe26e9b25	inorganic	rating_prompt	I’ve probably given the app 50 meaningless five-star reviews. It asks every time after I log a workout.
+FitnessAI	c666e931503c	complaint	android_bugs	stopped working after I paid for the lifetime membership
+FitnessAI	7be00a63557c	complaint	equipment_change	It’s nice until you change gyms
+FitnessAI	d0ee081e959d	switching	plain_tools	Your better off using notes on your phone.
+FitnessAI	a8c0b231a1a0	complaint	upsell	prompts payment and subscription on every click
+SmartGym	e5fcde318117	praise	apple_watch_sync	it always stays perfectly in sync
+SmartGym	502992467abc	praise	guided_like_trainer	as if you had a trainer telling you what exercises to do
+SmartGym	afca7a1c6595	praise	equipment_level_fit	I love that the app gives custom workouts based on level and equipment available.
+SmartGym	54bc502e4024	praise	replaces_notebook	carrying a notebook around to track my last reps. This app does it all for me
+SmartGym	6820f389fef6	praise	results	this app has helped me lose 42 pounds
+SmartGym	2c91d022c7bb	praise	one_time_purchase	I much prefer its one time payment approach
+SmartGym	810fe9da37b9	incident	data_loss	All workout data prior to February 2026 disappeared.
+SmartGym	80d513bad1a0	incident	data_loss	all of my routines were gone
+SmartGym	ad8d55b24670	complaint	watch_sync	It seems like lately syncing my workouts with my Apple Watch is not possible.
+SmartGym	ead4bb951fd4	complaint	watch_sync	The watch app has many bugs, not syncing properly
+SmartGym	e3880bcef486	incident	price_increase	I was paying $2.99 a month for the past 18 months. And now forced to pay more with recent updates.
+SmartGym	16170cd0827e	incident	free_tier_reduced	Since then the app functionality is lost, I can’t even update my weights.
+SmartGym	c7ae988f967d	complaint	ai_distrust	it really just seems to be a super simple algorithm that just randomly select workouts based on the body parts you choose
+SmartGym	935840e95b7a	complaint	ai_distrust	AI must mean advanced ignorance because intelligent isn’t the right term
+SmartGym	2d8018525444	complaint	ai_distrust	Major downhill with AI integration
+SmartGym	7f9ac324bf31	complaint	complexity	The app is way too complicated for me.
+SmartGym	54a1621774b4	complaint	cancellation	Intentionally difficult to cancel.
+SmartGym	1e0eefe9bdc5	request	lifetime_plan	Wish they had a forever version. Been a customer for 3+ years.
+SmartGym	f77f144561a3	request	rpe_rir	there is no option for rate of perceived exertion (RPE) or reps in reserve (RIR)
+SmartGym	b560753e9a9e	inorganic	rating_prompt	They make u rate it before u even get to like try to use it
+Zing AI	effd528ede88	praise	planning_removed	This app building a workout program for you is what makes it awesome.
+Zing AI	cbaa675b510d	praise	flexible_duration_target	I can easily adjust my workout to target a different set of muscles, and change the length of my workout if desired.
+Zing AI	c0b1b27bb61b	praise	muscle_recovery_view	it displays the percentages of muscle fatigue and programs workouts accordingly
+Zing AI	d95c24ca2bae	praise	swap_when_busy	It allows you to keep your flow going in the gym when a piece of equipment you need is occupied.
+Zing AI	d240791dd0be	praise	ai_chat	the AI trainer has been very helpful for troubleshooting my split and best exercises
+Zing AI	0b7d00eb8a08	praise	replaces_trainer	the next best thing to having a personal trainer
+Zing AI	e655322c5249	complaint	layered_paywall	I payed the 3 month plan just to realise I have to pay 23 euros more for the body scan??
+Zing AI	838a3b4f6570	complaint	discount_ladder	each time you turn down a deal, there is a new offer following that at a discounted price
+Zing AI	292dfe00d872	incident	web_checkout_pricing	I’m being charged more than TWICE as much as my wife
+Zing AI	4faee77664e8	incident	billing_dispute	charges a sneaky $67 auto-subscription every 3 months without sending a single email notification
+Zing AI	9781499f7657	complaint	ignores_injury	I said I have a shoulder injury but it jeeps adding extremely rigorous explosive shoulder exercises.
+Zing AI	1a1a75aeee7c	complaint	too_easy_ignores_level	very easy body weight workouts even though I said I was a intermediate level and have access to a full gym
+Zing AI	8abf1057a0c1	complaint	ai_distrust	The AI coach asked great question but nothing comes of it, just the same recommendations over and over.
+Zing AI	a675fbf5a8a2	complaint	advertised_feature_missing	Minimal motion tracking... bait and switch, tbh.
+Zing AI	4d66cb3bc4cc	switching	fitbod_cheaper	I have more on Fitbod for $10 a month.
+Zing AI	dc2f691a32f6	responsiveness	support_tickets	If you are not online when they respond they close the ticket and the problem remains unresolved.
+Zing AI	3ebd46e947b2	request	skip_and_return	Kinda annoying that you can't skip exercises and come back to them. Sometimes, gym equipment is busy being used by someone else.
+Zing AI	e60252bc4f4d	inorganic	rating_disbelief	how it has 4.6 stars is beyond me
+Zing AI	bee2c5e04115	request	custom_exercises	this could be a great app if you had more exercises to choose from,or were able to add exercises.
+Freeletics	a410c9f7d5aa	praise	planning_removed	it keeps me motivated and makes it easy to work out without having to think about it
+Freeletics	1ea05d725c79	praise	balanced_adaptive	balancing the muscle groups so even if one group is sore, I am still able to do the next workout
+Freeletics	1a8550e8c05f	praise	level_equipment_time_fit	easy to follow exercises based on my level, goals, equipment and time
+Freeletics	eaeb2c74ac2d	praise	value	probably the best 'automatic' workout app for the price
+Freeletics	3151e37b48cf	praise	videos	Great videos to do the movements to perfection.
+Freeletics	9b82c592dafe	complaint	repetitive_plateau	the sessions will be repetitive, causing a plateau effect
+Freeletics	3da25d7e4980	incident	renewal_no_refund	Freeletics just charged me $99.99 for a year-long subscription I didn't want!
+Freeletics	1ebcf8f1c25e	incident	renewal_vs_promo	my 1 year subscription was renewed for approximately 110€, whilst there is a black friday offer for 40€
+Freeletics	d9178ec176ff	incident	off_store_billing	Got snaked into a subscription that has been activated outside of the app store.
+Freeletics	ee00a012dcd7	complaint	paywall_name	it wanted me to pay. Kinda puzzled me, considering the name is Freeletics
+Freeletics	f5846c3b63fd	complaint	ai_coach_quality	The 'coach' oscillates between workouts that are far too easy or so hard they'll leave you unable to train for a week after
+Freeletics	7a3c16d0d7a7	complaint	ai_distrust	that’s all marketing BS. There is no AI or adjustments or changes.
+Freeletics	b9d3d81433eb	complaint	no_customization	the inability to manually customize makes it very frustrating to use
+Freeletics	874019e762ed	complaint	no_customization	You pick your goals and then do what computer man says.
+Freeletics	76a11f632224	complaint	too_hard_for_beginner	knee jumps on my second session!
+Freeletics	3eaacbe8714e	request	exclude_for_injury	I would like the option to exclude certain exercises because some keep showing even if I can’t do them due to injury
+Freeletics	0e07ce021abc	request	talk_to_coach	wish there was a way to talk to the coach and suggest alternative exercises with options
+Freeletics	db29fdc7abdb	complaint	watch_app	the watch app is just garbage
+Freeletics	05edf4961ec5	complaint	loyalty_pricing	If you want a better price, make sure you unsubscribe and then resubscribe each year!
+GymStreak	521569d6a6ab	praise	planning_removed	It takes the guesswork out of ‘what’ to do and ‘how’ (proper form).
+GymStreak	c0d93f7c586a	praise	swap_exercises	what I like best is that you can swap exercises you don’t like
+GymStreak	de85d92ed9a5	praise	exercise_instructions	Shows you exactly how to do workouts. Both by writing instructions & 3D view.
+GymStreak	8e57854cffd1	praise	tracking	it's pretty solid for tracking your progress
+GymStreak	c8ea769001e4	praise	beginner_friendly	very beginner friendly and just an over all great help
+GymStreak	14ba7e6108dd	complaint	countdown_paywall	They then flash a one time sale price at you with a 3 minute expiry time before you have even used the app!
+GymStreak	625400058c92	complaint	countdown_paywall	It’s gonna give you a super big discount on a two minute timer.
+GymStreak	eeadf01c1d77	incident	ads_then_paywall_2026	asks u questions for 20 minutes long and afterwards u need to pay before U see anything
+GymStreak	5b2c25c1cac0	incident	ads_then_paywall_2026	makes you spend several minutes picking everything you want before letting you know that the entire app is behind a pay wall
+GymStreak	999108629790	incident	ads_then_paywall_2026	The ads make it seem like it would be akin to those gamificagion apps with social elements
+GymStreak	6796c9c61583	complaint	login_lockout	being locked out of an account I paid for is extremely frustrating
+GymStreak	513255a6e8fe	responsiveness	no_refund_no_reply	there has been no meaningful response and no refund
+GymStreak	3a18dbc4c950	complaint	ignores_equipment	I set my goals and my equipment available and all I get are bodyweight and banded workouts?
+GymStreak	14492143819c	complaint	ai_distrust	when it works its mostly ai slop
+GymStreak	58557a0c2abe	complaint	ai_support	it’s all AI customer support which understands like half of the time what I’m looking for
+GymStreak	85254ea8c398	complaint	workout_quality	it gave me a variety of randomly ordered chest exercises totalling over 30 sets!
+GymStreak	c9c0a9d8d4e5	inorganic	rating_prompt	asks you to review it every time you click something
+GymStreak	e5ba7ba0b787	inorganic	rating_disbelief	These must be paid reviews or people who are beginners in the gym.
+Gravl	c1ddff34bfa7	praise	equipment_profiles	it builds my daily workout using only the equipment I have available at the time
+Gravl	e9bfcb57b945	praise	equipment_profiles	being able to tell it which plates my gym actually has makes the workouts feel tailored instead of generic
+Gravl	d2e08f4c80c2	praise	progressive_overload	suggests when to increase weight and reps to maximize performance
+Gravl	254c7f2644d3	praise	simplicity	it makes lifting very simple for someone who's tried a while to create and stick to routines, while getting overwhelmed by progression and choices
+Gravl	1e6f7b95aaeb	praise	ai_assistant_form_check	I like being able to ask questions and have my form checked. it really is like having your own personal trainer.
+Gravl	5d7277267371	praise	support_data_import	They also imported all my data from my previous app
+Gravl	206bd6c93f04	praise	value	price is $60/yr, that's $5 a month. I feel I already get that value from the app
+Gravl	58f9ed44c668	complaint	paywall_after_onboarding	after you go through the entire setup process, THEN they hit you with the sign up for the payment plan
+Gravl	29cb5fa1e3e7	complaint	paywall_after_onboarding	it did not ask for that until I had spent 10 minutes loading all information
+Gravl	9d46eca223d2	complaint	no_trial	cannot commit $60 to TRY an app
+Gravl	994ba4ba1e59	complaint	weights_too_heavy	It regularly attempts to push me into weights I can’t handle.
+Gravl	f7f4e3dc7bf7	complaint	weights_too_heavy	It wanted me to do a 110 lb plate-loaded chest press as a warm-up
+Gravl	089e0c2fc9d1	complaint	weights_too_heavy	the AI sometimes greatly overestimates strength capabilities when suggesting weight progression
+Gravl	409390547ae2	complaint	watch_sync	it constantly loses connectivity to my iPhone
+Gravl	d4c4bcdfa84a	complaint	ai_distrust	I had to customize around the AI’s suggestions so much
+Gravl	9d03da98dbdc	incident	comparative_ads	could you please stop publicly attacking other apps?
+Gravl	57ee99190e69	incident	promo_pricing	Seeing a ton of advertisements right now for $6 bucks for this app. I’m paying $15.
+Gravl	199b4dfab10c	request	injury_input	Wish it had a feature where you could ad an injury then that would adjust my weights and workouts accordingly
+Gravl	6e146c00d8a5	switching	from_fitbod	Stumbled upon Gravl, via Reddit. At first I figured it was just a Fitbod clone.
+Gravl	408b1db83d2e	switching	from_fitbod	It's literally the reason I moved away from Fitbod.
+Gravl	70564b90a124	inorganic	rating_disbelief	1 star due to fake reviews claiming it's free to use.
+Planfit	f3c26c1fb3fb	praise	free_tier	you can still get everything you need with the free plan and not have to pay like $120 for other apps
+Planfit	b7b5b110c543	praise	free_tier_ad_unlock	just watch one ad and you unlock that days workout
+Planfit	7d7963e0ef9e	praise	gym_equipment_lookup	you don't have to manually select which machines they do and do not have
+Planfit	a750e37f73a5	praise	beginner_guidance	Didn’t really know what to do in the gym. Started to see results fast when I started using this app
+Planfit	7533b0cc3bed	praise	adapts_to_condition	It's nice to be able to tell the app that "I'm not feeling 100% today" and have it changed the routine
+Planfit	953b3eefbc1b	incident	charged_during_trial	It said 7 day free trial and it charged me $86.89 the same day I started the free trial.
+Planfit	4c0952c06408	incident	charged_during_trial	two days into the free trial they charge me 40$
+Planfit	cf6a4b4aed91	complaint	paywall_after_onboarding	at the very end, it tried to get me to sign up for a paid subscription. It was around $104/year.
+Planfit	0df8a6154fc2	complaint	ignores_equipment	I told it Bodyweight exercises but it kept giving me dumbell and machine exercises
+Planfit	06d199128c40	complaint	ignores_injury	This seems like a good resource if you're not injured, but otherwise, stick to a real PT
+Planfit	193e1b46b179	complaint	ignores_goal	they have been giving me things like stair master and biking
+Planfit	f954859001c8	complaint	ignores_exclusions	you can exclude exercises that you do not want to do BUT the app will still stick them in the workout plan
+Planfit	334926499509	complaint	offline	Does not work offline
+Planfit	75f89cf3518e	complaint	watch_app	the Apple Watch app is VERY buggy
+Planfit	fcc388f0020b	inorganic	rating_prompt	stop asking me for reviews every20 seconds
+Planfit	d92eb13d6b10	request	free_exercise_replace	I wish being able to replace exercises was available for free. Sometimes machines aren’t available
+Planfit	2c9fceb0cd14	request	injury_input	an area where end user is asked for current body injuries so that the exercises are suggested factoring that
+Planfit	4442588ede58	incident	data_loss	App has reset all my data, I would like a refund.
+BodBot	5155850af110	praise	adapts_in_workout	It will change up your reps or weight on demand & in between sets too!
+BodBot	87631e16d4a1	praise	adapts_in_workout	It keeps me pushing myself by adjusting my workouts based on how difficult sets were.
+BodBot	56e23e611582	praise	injury_accommodation	none of them could take into account the injuries I have that can prevent me from doing certain exercises
+BodBot	56e23e611582	praise	better_than_trainers	has been better for me than most of the personal trainers I've worked with
+BodBot	b192c16d18b8	praise	equipment_fit	The ability to add or remove equipment has been great
+BodBot	e1168f5f3695	praise	long_tenure	BodBot has been my key training app for almost a decade and going strong.
+BodBot	438f1a9d65b6	complaint	paywall_after_onboarding	be upfront about it instead of making me waste 20 minutes putting in my information and preferences before telling me how much it costs
+BodBot	935a61bc01bf	complaint	complexity	The app requires a LOT of familiarization and setup before you can use it
+BodBot	40880785e43c	complaint	repetitive_bias	It positively LOVES hamstring and shoulder exercises and V-sit holds.
+BodBot	556692e99558	complaint	stale_weights	I no longer want to keep remaking everything daily.
+BodBot	89d7a77d7520	complaint	ai_distrust	AI non-existant, just algorithms.
+BodBot	a8e05bb0cfb6	request	conversational_editing	Needs a chatgpt or similar chatbot api to allow conversationally editing exercise preferences.
+BodBot	1cac74341cba	request	regressions	I wish I had a way to tell the app that a particular exercise is out of my ability and it offer alternative options
+BodBot	4344e3d1e52c	complaint	offline	There is no offline mode so you can't get your workout loaded before you go to the gym
+BodBot	c4eb59daf4b3	request	on_demand_workout	I wish it had on demand on click workout. I don't stick to a weekly schedule
+BodBot	3d157cbee066	request	menstrual_cycle	Could you pls account for periods?
+MyFitCoach	a2cb2adbd86a	praise	planning_removed	it takes the out the complicated decision making at commercial gyms
+MyFitCoach	1ee68c5ccc78	praise	machine_confidence	It helped me gain confidence in how to use many machines at the gym that I was afraid to use
+MyFitCoach	6ac84f1f4ac9	praise	adaptive_progression	I like that it adjusts my workout based on my previous set
+MyFitCoach	c54c9d7be55e	praise	adapts_to_breaks_injury	It adjusts quickly if I’ve had to take time off, it adjusts to certain workouts because of my back
+MyFitCoach	fc4589cd95f4	praise	swap_exercises	if you dont like your excerice you can easily replace it with something different that still targets your group
+MyFitCoach	326d81b01c64	incident	web_billing_cancellation	cancelled via subscriptions in IOS…well that doesn’t actually cancel the subscription! You have to cancel on their website.
+MyFitCoach	ebb391790232	incident	web_billing_cancellation	charged me again even after I cancelled and now the AI agent just keeps sending me the same information
+MyFitCoach	1ad136083ee0	incident	guarantee_conditions	Their money back guarantee isn't good unless you've done at least 8 60 minute sessions in a two week span
+MyFitCoach	b7568201420e	complaint	paywall_after_onboarding	you have to pay to see the results of the questionnaire
+MyFitCoach	b7568201420e	switching	llm_alternative	which I was able to get more for free through Gemini or any other AI
+MyFitCoach	ab37f1d1bcdc	complaint	paywall_after_onboarding	don't make the app free and then charge after the onboarding process
+MyFitCoach	14fc26023342	responsiveness	chatbot_support	Reaching out to customer service puts you in contact with a chat bot that can’t answer basic questions.
+MyFitCoach	d0ceb0128775	complaint	bugs	I've had multiple workouts that the app simply doesn't record
+MyFitCoach	3febad6333b1	complaint	limited_swaps	There are very limited choices when you need to swap and exercise for a different machine type
+MyFitCoach	d44a5a1aa8c0	complaint	ad_mismatch	The ad I saw for this app on instagram didn’t fit the way the app was built.
+MyFitCoach	b343bd33b53d	request	save_multiple_plans	you have to start a new workout and the old one and stats are lost forever
+Dr. Muscle	5f68e03a6406	praise	autopilot	all I have to do is show up and do what I'm told
+Dr. Muscle	4f2954e2a669	praise	progressive_overload	it makes it so much easier to advance in progressive overloading my lifts
+Dr. Muscle	653f3f42c041	praise	plateau_broken	have been progressively increasing strength in virtually every lift the entire time
+Dr. Muscle	411d2ed20927	praise	human_oversight	overseeing the AI and checking in with me every so often to help me stay on track
+Dr. Muscle	e96dd6913564	praise	replaces_trainer	I think this app probably would make a sensible alternative to a personal trainer for a lot of people.
+Dr. Muscle	cb1d434fe9f6	complaint	price	For >$500/year, Dr Muscle falls short.
+Dr. Muscle	4c6f18a58415	complaint	price	I just can't justify a price which is more than my gym membership
+Dr. Muscle	d8cc4c982218	incident	data_loss	All of the progress, work outs, accomplishments, PRs, weight history, all gone.
+Dr. Muscle	ac191e636771	responsiveness	ai_bot_support	There is ZERO customer support - just some AI bot.
+Dr. Muscle	868188e44750	complaint	repetitive	In 7 months the app changed exercises twice.
+Dr. Muscle	13ea39927659	complaint	repetitive	pretty much the same 7 exercises ad infinitum
+Dr. Muscle	ace26c900cb9	complaint	wrong_weights	it tried to increment my weighted crunch from 12 reps at 20 lbs to 8 reps at 75 lbs!
+Dr. Muscle	1878f0d600f6	switching	fitbod_price_anchor	I downloaded it looking for an alt for fitbod’s $69.99/yr.
+Dr. Muscle	f47d07a15c13	complaint	ai_distrust	gives you a cookie cutter response that has nothing to do with what you asked it
+Dr. Muscle	b8b6819c901f	complaint	ux	The app looks like it’s webpage after webpage on the phone
+JuggernautAI	1a2c57d1a5f1	praise	like_a_coach	It's hard to imagine how anything could be closer to having a real coach with you.
+JuggernautAI	f21d846d8d8b	praise	replaces_spreadsheets	I don’t need 1,000 spreadsheet anymore to build my plans.
+JuggernautAI	6e932481876b	praise	autoregulation	The system adjust to you and your fatigue level in real time.
+JuggernautAI	d56e6cad9531	praise	schedule_flexibility	Best app program I've ever seen for someone who wants to get stronger but also has a life outside the gym.
+JuggernautAI	a56be843049e	praise	results	have achieved new PRs even at 50
+JuggernautAI	4369eb44054b	complaint	paywall_after_onboarding	has you fill out a long questionnaire and then doesn't let you proceed unless you pay 35$/mo for premium
+JuggernautAI	9c27c28303f6	complaint	paywall_after_onboarding	put the $34.99 charge up front before we answer numerous questilons
+JuggernautAI	81e8f0572679	complaint	price	This is an app... a pre-programmed, already written algorithm.
+JuggernautAI	ce8aae24eedd	complaint	price	they need to drop the price down to like $15/mo
+JuggernautAI	d188466a8453	complaint	excess_volume	the powerbuilding app CRUSHES me with volume no matter what parameters I set up
+JuggernautAI	644fdda34a64	complaint	session_length	expects the workout to be around 1.5-2 hrs to complete
+JuggernautAI	c778b4cbf269	complaint	ai_distrust	AI in moniker only
+JuggernautAI	971f7d5239cb	complaint	ai_distrust	It does not adjust mid session or even mid week or month to suit strength or energy levels or injury.
+JuggernautAI	09f366c2ba73	switching	llm_alternative	Chatgpt prints better programming
+JuggernautAI	ac4434c5f297	complaint	ai_expectation_gap	I was under the impression that you could chat with the AI to set up your workouts based on what equipment you have but that's not the case.
+JuggernautAI	fee3db2136cb	complaint	injury_handling	Why does it ask you if you are rehabing an injury or if your muscle groups are fatigued if the app prescribes you to squat every session anyway?
+JuggernautAI	d57401adf33d	complaint	bugs	love the program but the app is unbelievably glitchy
+JuggernautAI	c4ae093a9243	request	rearrange_days	would be nice if you could rearrange training days
+Arise	c99fba11c6d6	praise	gamification	Tracking my stats (Strength, Agility, etc.) like an RPG makes real-life progress addictive.
+Arise	d1299aca068a	praise	routine_building	I appreciated this app helping me setup/stick to a routine.
+Arise	fae46c9a4fb5	praise	gamification	if you miss a Daily Quest, the penalty is a reduction in “XP”
+Arise	e714408ddaa7	praise	alternative_exercises	I love how ot provides other workouts that use the same muscles
+Arise	2ff79660e762	complaint	paywall_after_onboarding	only to reveal a hidden paywall at the final step. (but not before asking you to rate them 5 stars)
+Arise	b8a5f6074244	complaint	discount_ladder	predatory full price subscription is slapped in your face only to be immediately followed by a cheaper offer
+Arise	d1299aca068a	complaint	discount_ladder	Protip, don't select the first paid option, as it drops the price down if you decline.
+Arise	3a0c1023a25d	incident	ads_claim_free	I was told in a YouTube ad that this was a free app and that I wouldn’t have to pay.
+Arise	635eeb6df13b	inorganic	rating_prompt_before_use	Asks for a Google review before ever showing a price or asking for money.
+Arise	43ba38abd792	inorganic	rating_prompt_before_use	asking for a review before signing up is insane
+Arise	bad6e4d9fc39	inorganic	rating_prompt_before_use	I haven’t even started exercising but I have to rate the app
+Arise	a60f672de98b	complaint	login_bug	every time i open the app i have to enroll all over again
+Arise	0f6f6dc97163	complaint	subscription_not_recognised	it logged me out and now it won’t recognize my subscription
+Arise	35e841736cd6	complaint	ignores_level_equipment	what begginer can do clap push ups? and i said i have no equipments
+Arise	fe3f9d2bead6	complaint	ignores_equipment	I had clearly mentioned I don't have any gym equipment and preferred body weight exercises only.
+Arise	1f403706087e	incident	refund_dispute	Money back guarantee is a lie
+Arise	e43783dcbf27	incident	price_points	As of July 2026, $4.99/wk or $39.99/yr.
+Arise	8ff5bb5f0e44	switching	human_trainer	I will give 1000 monthly to my gym trainer, and he can actually push my limits.
+Arise	071c82cdced5	complaint	ai_distrust	fir a system supposedly backed by AI there is no actual conversation about goals, starting point, or ability
+Arise	cb79a790ac18	inorganic	rating_disbelief	Beware of bot reviews
+Arise	6d3d21aaa561	request	ranked_duels	ranked head to head duels too would be cool
+Muscle Monster	78abb129c8d8	praise	structured_beginner_plans	21-day plans are well structured and easy to stick to for beginners
+Muscle Monster	1bf7fe8ab380	praise	instructions	The instructions are clear, the diagrams are helpful and the voice encouraging.
+Muscle Monster	629a6b0bd44b	praise	cheaper_than_trainer	at a fraction of what a personal trainer would cost
+Muscle Monster	128a35f4d02d	praise	planning_removed	This app creates my workout and it is something that I can easily follow.
+Muscle Monster	2138a4bfe34b	inorganic	incentivised_review	this is compulsory to post 5 star in order to get premium service for 7 days free
+Muscle Monster	b925d1da85a2	inorganic	incentivised_review	this app gives you free redemption code for giving 5 star
+Muscle Monster	7cc1b840d641	inorganic	incentivised_review	Stupid app made me give a review for free trial
+Muscle Monster	530066b5ef1b	inorganic	incentivised_review	I am leaving this review to get free trail for few days then will decide
+Muscle Monster	651052bfc114	inorganic	rating_disbelief	if you're downloading this app only because of its high 5-star rating, I'd suggest looking a little deeper
+Muscle Monster	331c98bec24d	complaint	discount_ladder	Every time you cancel,they drop the price.
+Muscle Monster	343ab5196d40	incident	checkout_addon	I was charged an additional 34.95 for an ebook I did not purchase!
+Muscle Monster	0191fcc5edd6	incident	refund_conditions	you have to have used the product for 15 days and prove it but must cancel within 30 days
+Muscle Monster	d2eff563c03a	complaint	ignores_equipment	the ai generator constantly gives me gym equipment to use even though I have specified I only have dumbells
+Muscle Monster	fe037e86c3ba	switching	llm_alternative	You can get the same results if not better from An AI platform of your choice.
+Muscle Monster	fabf13184f4a	request	equipment_settings	I wish there was a way to put in what equipment you have or don’t have to update the workouts.
+Muscle Monster	31be8b985a83	complaint	ad_mismatch	there is no single exercise showed in this app that uses a gym equipment
+Muscle Monster	dc52fb1f5e07	complaint	aggressive_upsell	All AI and force you for subscription like Temu and Shein apps.
+Pro Gym Workout	3ff4c4689ce0	praise	exercise_demos	this one has the best examples of how to do the exercise properly
+Pro Gym Workout	45143f2dc80a	praise	gym_confidence	thanks to this app im getting more confident in my workouts in the gym
+Pro Gym Workout	399787d01125	praise	free_content	you can be fit without paying for it
+Pro Gym Workout	a5000c562590	incident	ai_subscription_shift_2026	it used to be very simple app.. but now everything is ads and ai thing
+Pro Gym Workout	b17792c689e4	incident	ai_subscription_shift_2026	Ai Update worst update I don't like this I like earlier app
+Pro Gym Workout	3f9f9432c235	incident	paid_content_relocked	where are all the workouts that I bought
+Pro Gym Workout	d347e40a4f2e	incident	free_plans_removed	the free programs were my go to
+Pro Gym Workout	1821c4316738	complaint	repetitive	The app has only one day of exercise, which is repeated every day for the whole plan.
+Pro Gym Workout	2ddb6c45b2d2	complaint	repetitive	It's redundant and you will hit a plateau.
+Pro Gym Workout	fb0271432e95	complaint	no_tracking	it doesn't track workouts completed
+Pro Gym Workout	8a2c83925fbd	complaint	paywall_after_onboarding	how about you charge first before wasting my time first!
+Caliber	426a23da77d0	praise	free_tier	The free version is so good it feels like a premium version.
+Caliber	d2238d1e87ea	praise	free_tier	All. For. Free. Havent spent a penny.
+Caliber	72a476c4c132	praise	beginner_guidance	fantastic for someone like me who's nervous and self conscious trying to figure out what to do
+Caliber	3bed39cdae67	praise	coach_accountability	Whenever I send him a message, he responds quickly
+Caliber	05b7ca06034f	praise	coach_accountability	Appreciate the accountability, tracking, and the work with my trainer
+Caliber	e7ea2239c968	praise	coach_adapts_to_equipment	With Cailber I've been able to make progress with a pair of 15 lbs dumbbells.
+Caliber	5f4e25efcebb	praise	progress_stats	motivates you to keep going
+Caliber	895498df78ce	incident	free_features_paywalled	Substitutions on workouts are not free. Creating a custom exercise is NOT free. These features used to be free.
+Caliber	6678845d4027	incident	free_features_paywalled	A lot of previously free features have been taken out of the basic version and put behind a paywall.
+Caliber	49b0ccfdc8d4	incident	free_features_paywalled	discovered tracking cardio is paywalled
+Caliber	d6c019ad7f52	complaint	upsell_popups	each time you open the app you have to close 3 popups!!!!
+Caliber	80b0dfaaba3f	complaint	coach_generic	The trainer, while nice, offered very generic messages 1-2x per week.
+Caliber	fc5a342ae98f	complaint	coaching_commitment_price	without first plunking down $600 for a three-month commitment
+Caliber	faa72ffbe97c	complaint	offline	it simply refuses to load without an internet connection
+Caliber	4bbb70d9e22d	request	auto_progression	Automatic weight progression is a basic function that most competitor apps have
+Caliber	9bf3e983171f	switching	to_strong	I now use the Strong App instead because I can write all my templates at once
+Future	b3893ebec33a	praise	accountability	I don’t want to let my trainer down!
+Future	303e601a972a	praise	accountability	My trainer is a constant call to action, with a human touch.
+Future	366bbcd61c2c	praise	human_over_ai	No ai could do for me what she does!
+Future	c3a62b569d41	praise	coach_adapts_schedule	my coach can switch up my weekly routines at any time to accommodate my changing schedule, travel, and workout plans with friends
+Future	1ea70326f8ef	praise	consistency	Helped keep me consistent which has been my #1 struggle.
+Future	a3ecd793a3bf	incident	price_increase_2023	This app was great until they raised the price.
+Future	15d4da9834af	complaint	price	At a monthly price tag of $200, the app is simply not worth it in my opinion.
+Future	540e3bec6e9f	incident	price_increase_2023	Service level is dropping off and price going up
+Future	31a964faa7a9	incident	coach_reassigned	my coach was reassigned and I was handed off like a ticket in a queue
+Future	75f3a68c163f	complaint	android_parity	I am paying the same amount as Apple users and I get less features
+Future	a58a836824ad	complaint	android_parity	Android app feels like an afterthought
+Future	c381fbb06ce4	complaint	android_parity	this version still lacks basics like exercise history and mid-session swaps
+Future	ea6a0b61fb01	complaint	coach_ignored_feedback	The personal trainer I had incorporated none of my feedback into my weekly workout routines.
+Future	4fb181aa8a4c	complaint	remote_coach_limits	the remote trainer was not able to provide the level of expertise, including modifications and alternatives, that a live, in-person trainer would be able to
+Future	076e9ffc4d80	complaint	watch_app	The amount of issues I’ve had with the watchOS not loading.
+Future	8eac466143aa	inorganic	planted_review_claim	Don’t trust the 5 star recent reviews
+Future	cc1be64021cd	complaint	affordability	wellness is gate-kept by the well-off
+Future	6515098d5e5a	request	offline_workouts	there should be a way to download workouts to use when you're somewhere without service
+Future	d1a6709027a8	complaint	app_vs_coach	The coach experience deserves 5 stars. Unfortunately, the app experience has been trending in the wrong direction.
+Trainwell	527bfea0ee54	praise	human_accountability	On the other end of this app, however, is an actual human being, who can work around my schedule and equipment
+Trainwell	43b0415542c8	praise	human_accountability	Having an actual human trainer to be accountable to plus wanting to maintain my streak have kept me in the game.
+Trainwell	daf58e94106d	praise	cheaper_than_in_person	having a coach helps me to stay accountable, without the pricetag of 1-on-1 personal trainer sessions
+Trainwell	6a8405ca3f4b	praise	flexibility	I have accountability, routine, and someone else to organize the actual workouts and progress for me.
+Trainwell	1e24b42222ca	praise	consistency	I've never been more consistent with exercise
+Trainwell	8b96307aa134	praise	delivers_personalisation	Trainwell is the only one that delivers consistently.
+Trainwell	0d025ad0409e	incident	coach_laid_off	suddenly out of nowhere my trainer was laid off without any notice to me
+Trainwell	3b0669e66064	complaint	automated_coach_messages	So you realize it was not your nice caring trainer all this time
+Trainwell	d166dc4a3dc5	complaint	price_opacity	they will charge you every 3 months $537
+Trainwell	1fce20b24081	incident	price_dispute_2023	At sign up cost is stated as $99/month or $279/3 months. At billing however it was $297
+Trainwell	5f2691505155	incident	price_points	only $179 USD/month (billed in 3-month increments)
+Trainwell	09af67735aed	complaint	wear_os_watch	I have a galaxy watch 5 pro and the watch app has been broken for months now
+Trainwell	a05ad0d2778e	complaint	wear_os_watch	The watch pairing is shockingly bad though.
+Trainwell	a05ad0d2778e	complaint	paused_account_access	they completely block access to your old workouts
+Trainwell	73d6575346dc	complaint	onboarding_call_barrier	why can't we get a text or something instead?
+Trainwell	e14a98e985f9	request	chest_strap	I wish this app were compatible with a chest strap for heart rate monitoring.
+Trainwell	a3207bb6d419	request	move_missed_workout	If I miss a day I should be able to go back and update that workout to be today.
+Aaptiv	a7c1fa183cb2	praise	audio_coach	I love that it's a coach in your ear rather than having to look at my phone.
+Aaptiv	0e9f8259d527	praise	audio_coach	Who can watch a screen while doing a burpee??
+Aaptiv	248135e45dcc	praise	planning_removed	I'm no longer wasting time trying to figure out what to do next at the gym or what song to play next on the phone.
+Aaptiv	3ab96484b761	praise	like_a_trainer	it’s like having a personal trainer on your phone
+Aaptiv	4417f737defe	praise	trainers	no trainers compare to the ones here
+Aaptiv	d5d8377b7ab2	incident	content_removed_2019	they pulled ALL my favorite classes and my two favorite trainers. They did not give notice.
+Aaptiv	6fd4734a6eec	incident	content_removed_2019	the app suddenly deleted a whole slew of content without any notice
+Aaptiv	c430643fc7fc	incident	music_change_2021	Aaptiv removed the ability to hear these workouts with the songs that they were designed to use.
+Aaptiv	de9368536544	incident	music_trainers_2026	they destroyed it with new music choices that are terrible and removed my favorite trainers
+Aaptiv	58011ecdbce1	incident	trial_billing	12 hours before the trial was up, my account was processed for a 1 year membership
+Aaptiv	6361ad975462	incident	gym_network_pivot_2026	now I have to try to get a refund with their AI bot
+Aaptiv	1eb17cdaeb3a	incident	price_increase_2026	Price jacked up $10 in 3 months
+Aaptiv	7fd6909f8750	complaint	cancellation	Must provide payment for 7 day trial, and then there is no where to cancel.
+Aaptiv	0e9f8259d527	complaint	not_for_beginners	If you're a beginner, maybe swerve on this app.
+Aaptiv	3f9e2a1fae74	request	tracking	the only thing I wish it had was more of a tracking system calorie tracker, weight tracker
+Aaptiv	cc02a02a568c	complaint	accessibility	updates have introduced significant accessibility issues to this app
+Fitbod	ce7f1edda1af	incident	free_tier_removed	The free version was perfect for me: daily workout plans and the ability to log workouts.
+Fitbod	f4d2f97c1e4a	incident	lapsed_subscriber_locked_out	can't access my records now after subscription is off
+Fitbod	2cffe29e4389	complaint	ignores_equipment	It recommends weights I've told it I do not have every single workout, and constantly suggests I work muscles at 0% recovery.
+Fitbod	05cabea20085	complaint	workout_quality	The Plan-based AI tends to either make exercises/workouts far too easy or hard
+FitnessAI	4132a69c752c	incident	paid_body_scan_addon	Scan your body and have to pay 10 DOLLARS to see results
+FitnessAI	6310f5106024	complaint	repetitive	its just the same 20 workouts
+Freeletics	fc8f8101cfda	incident	renewal_no_refund	Annual subscription auto-renewed with no reminder.
+MyFitCoach	b8ce2cf1b1b6	switching	llm_alternative	you can simply use AI to create better workouts for free
+Caliber	633f31355aa0	complaint	paywall_after_onboarding	after answering a bunch of questions they want you to pay a monthly or annual fee to see the programs they designed for you
+SmartGym	667cf82c9b7b	complaint	paywall_after_onboarding	Wasted my time setting it up and reading through it to not get any benefit from it.
+SmartGym	0658945efa34	complaint	wrong_weights	Even after months of use the weights it recommends are kind of all over the place.

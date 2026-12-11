@@ -1,0 +1,14 @@
+check,apps_meeting_condition,of_which_flagged,flagged_pct,note
+"location permission requested, no Location data declared",50,29,58.0,on-device use of location does not have to be declared
+"no location permission listed, Location data declared",123,11,8.9,location can be derived from IP address
+"camera permission requested, no Photos and videos declared",102,48,47.1,photos kept on the device do not have to be declared
+"body sensors permission requested, no Health and fitness data declared",25,5,20.0,
+"contacts permission requested, no Contacts declared",21,17,81.0,
+"microphone permission requested, no Audio declared",46,44,95.7,
+"Contains-ads flag, declares no data shared",53,32,60.4,transfers to service providers are exempt from the sharing declaration
+"Contains-ads flag, no Device or other IDs declared",53,8,15.1,
+"Contains-ads flag, declares no data collected",53,8,15.1,
+"offers in-app purchases, no Financial info declared",135,100,74.1,purchases handled by Google Play do not have to be declared by the developer
+"collects Health and fitness data, data not encrypted in transit",115,5,4.3,
+"collects Health and fitness data, no deletion request route",115,8,7.0,
+"collects any data, no deletion request route",151,16,10.6,

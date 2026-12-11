@@ -1,0 +1,102 @@
+app,seg,availability,best_grossing_any,ios_best_grossing,gp_best_grossing,ios_grossing_storefronts,gp_grossing_storefronts,best_free_any,ios_free_storefronts,gp_free_storefronts,ios_grossing_us,ios_grossing_gb,ios_grossing_au,ios_grossing_ca,ios_grossing_de,ios_free_us,ios_free_gb,ios_free_au,ios_free_ca,ios_free_de,ios_paid_us,ios_paid_gb,ios_paid_au,ios_paid_ca,ios_paid_de,gp_grossing_us,gp_grossing_gb,gp_grossing_au,gp_grossing_ca,gp_grossing_de,gp_grossing_in,gp_grossing_br,gp_free_us,gp_free_gb,gp_free_au,gp_free_ca,gp_free_de,gp_free_in,gp_free_br,ios_us_rating_count,gp_max_installs,price_model,registry_id
+Ladder,PC,ios_only,2,2,,5,0,7,3,0,2,12,6,2,76,7,,44,22,,,,,,,,,,,,,,,,,,,,,233436,,free + IAP (ads unknown: iOS only),XS007
+Befit,ST,both,3,,3,0,1,22,0,1,,,,,,,,,,,,,,,,,,,,,,3,,,,,,,22,3124,1886314,"free + IAP, no ads",XS060
+Muscle Monster,AI,both,3,,3,0,4,71,0,2,,,,,,,,,,,,,,,,129,79,,,,3,45,,,,159,,71,,11947,8083333,"free + IAP, no ads",XS026
+STNDRD,PC,both,5,5,117,4,1,37,2,0,12,89,5,5,,,,37,58,,,,,,,117,,,,,,,,,,,,,,5155,119123,"free + IAP, no ads",XS105
+MCI,AI,both,6,6,10,1,1,71,1,1,,,,,6,,,,,71,,,,,,,,,,10,,,,,,,135,,,8,192185,"free + IAP, no ads",XS156
+The Body Coach,PC,both,6,6,7,1,1,,0,0,,6,,,,,,,,,,,,,,,7,,,,,,,,,,,,,373,930299,"free + IAP, no ads",XS093
+Sweat,PC,both,7,7,8,5,4,181,0,1,28,25,7,14,35,,,,,,,,,,,50,28,8,29,,,,,,181,,,,,43405,10190078,"free + IAP, no ads",XS014
+Hevy,ST,both,9,17,9,5,7,3,5,7,34,17,18,23,34,25,6,9,3,15,,,,,,20,14,14,13,23,12,9,46,22,12,23,39,24,55,108325,9120035,"free + IAP, no ads",XS009
+Fitbod,AI,both,11,15,11,4,5,34,4,5,24,22,24,15,,34,79,73,39,,,,,,,11,33,23,11,,,28,43,168,117,87,,,88,292250,4972518,"free + IAP, no ads",XS005
+Gravl,AI,both,12,52,12,4,5,36,0,4,52,70,61,53,,,,,,,,,,,,12,24,13,21,,,49,76,101,36,62,,,,6928,1521572,"free + IAP, no ads",XS059
+Gym WP,ST,both,12,,12,0,1,62,0,1,,,,,,,,,,,,,,,,,,,,,,12,,,,,,,62,2349,10160592,free + ads + IAP,XS023
+Freeletics,PC,both,13,19,13,1,1,144,0,1,,,,,19,,,,,,,,,,,,,,,13,,,,,,,144,,,22302,38930465,free + ads + IAP,XS004
+Centr,PC,both,14,14,21,4,2,,0,0,54,46,14,75,,,,,,,,,,,,80,,21,,,,,,,,,,,,21475,2166961,"free + IAP, no ads",XS035
+Lyfta,ST,both,15,35,15,4,6,6,5,5,,84,46,35,55,44,35,25,7,29,,,,,,40,38,15,17,58,46,,31,31,8,6,38,,,7749,5269331,"free + IAP, no ads",XS029
+Arise,MM*,both,17,,17,0,6,76,0,7,,,,,,,,,,,,,,,,51,89,53,44,53,17,,99,163,85,76,83,126,154,20996,2286785,"free + IAP, no ads",XS034
+KIC Wellness,PC,both,17,17,29,1,1,,0,0,,,17,,,,,,,,,,,,,,,29,,,,,,,,,,,,667,97171,"free + IAP, no ads",XS160
+Gymondo,PC,both,19,48,19,1,1,150,0,1,,,,,48,,,,,,,,,,,,,,,19,,,,,,,150,,,901,2875845,"free + IAP, no ads",XS047
+BODi,PC,both,22,33,22,2,1,,0,0,51,,,33,,,,,,,,,,,,22,,,,,,,,,,,,,,299445,2412260,free + ads + IAP,XS006
+Queima Diária,PC,both,23,,23,0,1,,0,0,,,,,,,,,,,,,,,,,,,,,,23,,,,,,,,1073,2548150,"free + IAP, no ads",XS051
+Move With Us,PC,both,23,23,51,1,1,,0,0,,,23,,,,,,,,,,,,,,,51,,,,,,,,,,,,7319,85637,"free + IAP, no ads",XS094
+Fitness Online,PC,both,24,62,24,1,2,55,1,0,,,,,62,,,,,55,,,,,,,,,,87,,24,,,,,,,,37642,9646425,"free + IAP, no ads",XS018
+Alpha Progression,ST,both,24,80,24,1,3,63,0,3,,,,,80,,,,,,,,,,,78,86,,,24,,,,,157,174,63,,,2367,2095025,"free + IAP, no ads",XS058
+Strong,ST,both,31,31,48,5,5,,0,0,55,31,32,62,67,,,,,,,,,,,77,55,48,50,83,,,,,,,,,,108575,4376401,"free + IAP, no ads",XS011
+BodBot,AI,both,33,,33,0,1,129,0,1,,,,,,,,,,,,,,,,,,,,,33,,,,,,,129,,2913,12547144,"free + IAP, no ads",XS019
+Courtney Black Fitness,PC,both,33,33,42,1,1,,0,0,,33,,,,,,,,,,,,,,,42,,,,,,,,,,,,,35,120038,"free + IAP, no ads",XS170
+Liftoff,ST,both,34,36,34,5,3,28,4,5,36,44,36,51,81,33,29,35,34,,,,,,,45,66,,34,,,,28,114,74,86,182,,,107075,2251252,"free + IAP, no ads",XS016
+FitAI (Social Tech),AI,android_only,36,,36,0,7,78,0,5,,,,,,,,,,,,,,,,71,76,49,36,47,41,37,158,151,78,95,108,,,,9359438,"free + IAP, no ads",XS027
+Gymproluxe,PC,both,36,98,36,1,1,85,0,1,,98,,,,,,,,,,,,,,,36,,,,,,,85,,,,,,119,68241,"free + IAP, no ads",XS176
+Gymverse,MM*,both,37,37,144,4,1,192,0,1,37,72,49,66,,,,,,,,,,,,144,,,,,,,,,,192,,,,165800,3929957,free + ads + IAP,XS008
+CGX,PC,both,38,69,38,3,3,,0,0,100,,92,69,,,,,,,,,,,,88,45,,38,,,,,,,,,,,1019,145601,"free + IAP, no ads",XS144
+ShredFast,PC,both,38,38,,1,0,,0,0,,38,,,,,,,,,,,,,,,,,,,,,,,,,,,,100,9254,"free + IAP, no ads",XS190
+EvolveYou,PC,both,40,40,,2,0,,0,0,,40,98,,,,,,,,,,,,,,,,,,,,,,,,,,,19757,343434,"free + IAP, no ads",XS052
+MyFitCoach,AI,both,41,41,44,1,3,,0,0,,,,,41,,,,,,,,,,,184,82,,,44,,,,,,,,,,6909,936006,"free + IAP, no ads",XS070
+Studio Era,PC,both,41,41,,3,0,,0,0,93,,86,41,,,,,,,,,,,,,,,,,,,,,,,,,,649,51986,"free + IAP, no ads",XS168
+MARCHON TRAINING,PC,both,41,41,,1,0,,0,0,,41,,,,,,,,,,,,,,,,,,,,,,,,,,,,381,9271,"free + IAP, no ads",XS181
+fin fitnesstracker,ST,both,42,42,54,1,1,20,1,1,,,,,42,,,,,20,,,,,,,,,,54,,,,,,,96,,,0,14679,free + ads + IAP,XS195
+Alive (W. Simmons),PC,both,42,42,114,2,1,,0,0,42,,,65,,,,,,,,,,,,114,,,,,,,,,,,,,,45062,147582,"free + IAP, no ads",XS030
+Muscle Booster,MM*,both,43,74,43,3,4,160,0,2,74,,,78,99,,,,,,,,,,,43,70,,,63,,51,,,162,160,,,,140506,52654383,"free + IAP, no ads",XS001
+Gymtone,PC,both,50,,50,0,3,89,0,3,,,,,,,,,,,,,,,,163,,,,60,,50,,178,,107,89,,,1017,297053,"free + IAP, no ads",XS125
+JEFIT,ST,both,54,,54,0,2,,0,0,,,,,,,,,,,,,,,,54,81,,,,,,,,,,,,,47554,9889364,"free + IAP, no ads",XS013
+The Sculpt Society,PC,both,61,61,,1,0,,0,0,61,,,,,,,,,,,,,,,,,,,,,,,,,,,,,4078,56318,"free + IAP, no ads",XS114
+1st Phorm,PC,both,62,77,62,1,1,,0,0,77,,,,,,,,,,,,,,,62,,,,,,,,,,,,,,6028,392177,"free + IAP, no ads",XS090
+MacroFactor Workouts,ST,both,66,85,66,1,2,,0,0,,,,85,,,,,,,,,,,,66,84,,,,,,,,,,,,,5181,133511,"free + IAP, no ads",XS103
+The Movement Club App,PC,ios_only,66,66,,2,0,,0,0,66,,,89,,,,,,,,,,,,,,,,,,,,,,,,,,34,,free + IAP (ads unknown: iOS only),XS207
+Caliber,PC,both,68,,68,0,1,,0,0,,,,,,,,,,,,,,,,68,,,,,,,,,,,,,,7475,733943,"free + IAP, no ads",XS074
+Flex Aura,AI,both,68,,68,0,1,,0,0,,,,,,,,,,,,,,,,,,,,,68,,,,,,,,,5,301522,"free + IAP, no ads",XS139
+SHREDDY,PC,ios_only,68,68,,1,0,,0,0,,68,,,,,,,,,,,,,,,,,,,,,,,,,,,,1308,,free + IAP (ads unknown: iOS only),XS164
+FORM,PC,ios_only,72,72,,2,0,,0,0,72,,,76,,,,,,,,,,,,,,,,,,,,,,,,,,3924,,free + IAP (ads unknown: iOS only),XS123
+FitOn,PC,both,73,73,73,1,1,171,0,2,,,,73,,,,,,,,,,,,73,,,,,,,172,,,171,,,,282650,10499624,"free + IAP, no ads",XS003
+Transform by Fitaz,PC,ios_only,73,73,,1,0,,0,0,,,73,,,,,,,,,,,,,,,,,,,,,,,,,,,441,,free + IAP (ads unknown: iOS only),XS184
+MWH,PC,both,77,77,,2,0,,0,0,85,,,,77,,,,,,,,,,,,,,,,,,,,,,,,,5505,45170,"free + IAP, no ads",XS106
+Empowered Motherhood Program,PC,ios_only,77,77,,1,0,,0,0,,,77,,,,,,,,,,,,,,,,,,,,,,,,,,,9,,free + IAP (ads unknown: iOS only),XS210
+WeGLOW,PC,both,78,78,,1,0,,0,0,,78,,,,,,,,,,,,,,,,,,,,,,,,,,,,5402,103268,"free + IAP, no ads",XS102
+PAKAMA athletics,PC,android_only,80,,80,0,1,,0,0,,,,,,,,,,,,,,,,,,,,80,,,,,,,,,,,20243,"free + IAP, no ads",XS192
+Les Mills+,PC,both,89,89,,1,0,,0,0,,,89,,,,,,,,,,,,,,,,,,,,,,,,,,,9675,621619,"free + IAP, no ads",XS069
+StrongLifts 5x5,ST,both,90,,90,0,1,,0,0,,,,,,,,,,,,,,,,90,,,,,,,,,,,,,,77003,2381880,"free + IAP, no ads",XS021
+Evlo Fitness,PC,ios_only,90,90,,1,0,,0,0,90,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1587,,free + IAP (ads unknown: iOS only),XS158
+Pump Club,PC,both,91,,91,0,1,,0,0,,,,,,,,,,,,,,,,91,,,,,,,,,,,,,,3947,135713,"free + IAP, no ads",XS110
+GymRun,ST,android_only,93,,93,0,1,,0,0,,,,,,,,,,,,,,,,,,,,93,,,,,,,,,,,2184341,"free + IAP, no ads",XS061
+Logr,ST,both,94,94,,1,0,36,3,0,,,,,94,,53,,36,45,,,,,,,,,,,,,,,,,,,,28,456,"free + IAP, no ads",XS203
+performAll,PC,ios_only,97,97,,1,0,,0,0,,,,,97,,,,,,,,,,,,,,,,,,,,,,,,,10,,free + IAP (ads unknown: iOS only),XS208
+Symmetry,ST,both,99,99,148,1,1,72,1,4,99,,,,,72,,,,,,,,,,148,,,,,,,91,161,132,147,,,,7436,3041668,"free + IAP, no ads",XS042
+GAINSFIRE Workout Tracker,ST,both,104,,104,0,1,,0,0,,,,,,,,,,,,,,,,,,,,104,,,,,,,,,,11,288606,free + ads + IAP,XS140
+MadMuscles,MM*,android_only,105,,105,0,1,,0,0,,,,,,,,,,,,,,,,105,,,,,,,,,,,,,,,4913475,"free + IAP, no ads",XS032
+HASfit,PC,both,114,,114,0,2,,0,0,,,,,,,,,,,,,,,,162,114,,,,,,,,,,,,,7275,355509,free + ads + IAP,XS087
+Bodybuilding.com,PC,both,126,,126,0,1,,0,0,,,,,,,,,,,,,,,,126,,,,,,,,,,,,,,29169,771067,"free + IAP, no ads",XS039
+Boostcamp,PC,both,134,,134,0,1,138,0,2,,,,,,,,,,,,,,,,134,,,,,,,,,138,154,,,,11372,725516,"free + IAP, no ads",XS065
+JuggernautAI,AI,both,141,,141,0,1,,0,0,,,,,,,,,,,,,,,,141,,,,,,,,,,,,,,5653,103635,"free + IAP, no ads",XS101
+RP Hypertrophy,AI,both,160,,160,0,1,,0,0,,,,,,,,,,,,,,,,160,,,,,,,,,,,,,,358,44921,"free + IAP, no ads",XS174
+Planfit,AI,both,167,,167,0,1,,0,0,,,,,,,,,,,,,,,,167,,,,,,,,,,,,,,8656,1429723,free + ads + IAP,XS057
+Resilient,PC,both,168,,168,0,1,,0,0,,,,,,,,,,,,,,,,168,,,,,,,,,,,,,,701,31409,"free + IAP, no ads",XS171
+BUFF,ST,both,178,,178,0,1,,0,0,,,,,,,,,,,,,,,,178,,,,,,,,,,,,,,271,57740,"free + IAP, no ads",XS175
+MadFit,PC,both,193,,193,0,1,,0,0,,,,,,,,,,,,,,,,193,,,,,,,,,,,,,,6219,455563,"free + IAP, no ads",XS089
+BG.Studio Gym Tracker,ST,android_only,,,,0,0,16,0,6,,,,,,,,,,,,,,,,,,,,,,,127,153,149,113,,16,28,,11165817,free + ads + IAP,XS022
+Top Challenger Workout & Train,AI,ios_only,,,,0,0,47,4,0,,,,,,82,66,74,47,,,,,,,,,,,,,,,,,,,,,346,,free + IAP (ads unknown: iOS only),XS187
+ALO Wellness Club,PC,ios_only,,,,0,0,69,3,0,,,,,,96,87,69,,,,,,,,,,,,,,,,,,,,,,35375,,free + IAP (ads unknown: iOS only),XS040
+Nike Training Club,PC,both,,,,0,0,72,2,7,,,,,,,,98,72,,,,,,,,,,,,,,169,159,131,116,111,152,118,283760,29147851,"free, no IAP, no ads",XS002
+Gymnamic,PC,both,,,,0,0,86,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,86,9,681686,"free + IAP, no ads",XS107
+Kampp,ST,android_only,,,,0,0,103,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,103,,31608,"free, no IAP, no ads",XS189
+Gym Workout Planner (Leap),MM*,both,,,,0,0,104,0,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,104,107,1433,14108617,free + ads + IAP,XS017
+GymWorkout (TOMODEV),ST,android_only,,,,0,0,108,0,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,108,175,,19032,free + ads + IAP,XS196
+Gym Faction,PC,android_only,,,,0,0,122,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,122,,,247978,free + ads,XS149
+FITTR,PC,both,,,,0,0,169,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,169,,2422,3996228,"free + IAP, no ads",XS036
+Personal Virtual,PC,both,,,,0,0,172,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,172,49,3055105,"free, no IAP, no ads",XS044
+PuroFit,ST,android_only,,,,0,0,174,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,174,,39222,"free + IAP, no ads",XS188
+FitNotes,ST,android_only,,,,0,0,185,0,2,,,,,,,,,,,,,,,,,,,,,,,,,189,185,,,,,4225249,"free, no IAP, no ads",XS037
+Hardn,ST,both,,,,0,0,185,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,185,0,3221,"free + IAP, no ads",XS206
+Bodygram,PC,android_only,,,,0,0,192,0,1,,,,,,,,,,,,,,,,,,,,,,,,,,,192,,,,182483,"free, no IAP, no ads",XS159
+Fitness Buddy+ (paid),PC,ios_only,,,,0,0,,0,0,,,,,,,,,,,,92,78,70,,,,,,,,,,,,,,,,11727,,paid upfront + IAP,XS079
+Fitness Point Pro,ST,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,,83,34,,,,,,,,,,,,,,,1431,,paid upfront + IAP,XS161
+Stark Suspension,PC,ios_only,,,,0,0,,0,0,,,,,,,,,,,93,82,,,63,,,,,,,,,,,,,,,941,,paid upfront,XS173
+FitNotes Supporter,ST,android_only,,,,0,0,,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,55441,paid upfront,XS182
+Fitness Point Pro Female,PC,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,,,41,,,,,,,,,,,,,,,65,,paid upfront + IAP,XS199
+Stark ViPR,PC,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,,45,,,,,,,,,,,,,,,,37,,paid upfront,XS201
+HAUS BODY,PC,both,,,,0,0,,0,0,,,,,,,,,,,,,9,,,,,,,,,,,,,,,,,2,5,paid upfront,XS204
+Styrka,ST,ios_only,,,,0,0,,0,0,,,,,,,,,,,,53,33,,,,,,,,,,,,,,,,,9,,paid upfront,XS211
+Rückbildung nach der Geburt,PC,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,,,73,,,,,,,,,,,,,,,0,,paid upfront,XS217
+hlth. coach,AI,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,59,,,,,,,,,,,,,,,,,0,,paid upfront,XS218
+ForgeFox,ST,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,74,,,,,,,,,,,,,,,,,0,,paid upfront + IAP,XS219
+Skullset,ST,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,,,51,,,,,,,,,,,,,,,0,,paid upfront,XS221
+PowerLog,ST,ios_only,,,,0,0,,0,0,,,,,,,,,,,,,,,80,,,,,,,,,,,,,,,0,,paid upfront,XS222

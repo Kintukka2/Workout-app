@@ -147,3 +147,8 @@ given, and name the other figure where it matters.
 | Strava developer API | One source reports a paid tier, another that it is free for now. State both. |
 | Classification | Freeletics and Arise are profiled as AI planners in Part 3 but classed as programs or mass-market in the registry. iOS tracker count is 1,492 (note 18) or 1,468 (registry). |
 | Size of the catalogue | 4,985 gym / strength apps surfaced on the App Store and 489 on Google Play. Not comparable: search returns 200 results per query on one store and 30 on the other. |
+| Program-app prices | Median $19.99 a month / $119.99 a year across 29 program apps (note 20); the pricing matrix behind Figure 9 gives $18.49 / $109.99. Program apps charge four to five times what Hevy or Strong charge ($119.99 against $23.99-29.99 a year); do not write "four to six times". |
+| Mass-market share of gym search | 19.0% (App Store) and 24.3% (Google Play) of US top-10 slots on 41 gym keywords (note 21). Figure 3 counts 67 tracked keywords. Name the keyword set used. |
+| Leap Fitness installs | 2.18 billion across 46 Google Play apps (notes 13 and 21). Note 05's 1.39 billion is superseded. |
+| FTC case name | FTC v. GM UniverseApps and others (the Genesis Tech group), filed 2 June 2026; allegations unproven; BetterMe and Welltech are not named. |
+| Ladder | 400,000 members (company-stated, April 2026; not stated as paid). iOS only. A 2025 App Store Awards finalist. Revenue figures quoted in podcasts are not company-stated. |

@@ -66,9 +66,14 @@ WEAK = R(r"(\btrain(ing|er|ers|ed)?\b|\bcoach(ing|es)?\b|\bstrength\b|\bstrong(e
 N_GAME_LIKE = R(r"(simulator|tycoon|\bidle\b|clicker|\bpuzzle|match ?3|sudoku|solitaire|\bmerge\b|(?<!crossfit )(?<!hyrox )\bgames?\b)")
 N_MUSIC = R(r"(\bmusic\b|\bradio\b|playlist|\bbeats\b|\bbpm\b|podcast)")
 N_MEDICAL_HARD = R(r"(kegel|pelvic|physio|physical therapy|\brehab|vibrat|massag|erectile|incontinen)")
+N_HEALTH_UTIL = R(r"(health (export|data|sync|widget|auto export)|exporter|\bcsv\b|webhook|home assistant|shortcuts|fitness stats|workout (map|tail trim)|merge & trim workouts|fit card|fittocal|healthpatch|healthlog)")
+N_HEALTH_MISC = R(r"(sauna|cold plunge|ice bath|death clock|life expectancy|toothbrush|oral-b|pollen|essential oils|medicinal herbs)")
+N_VITALS = R(r"(heart ?rate|\bhrv\b|cardiogram|\bpuls(e|alarm)\b|cardio ?(monitor|pulse|byte)|\bbpm\b)")
+N_FITNESS_TEST = R(r"(beep test|bleep test|yo-?yo test|pacer test|cooper test|shuttle run)")
+GYMISH = R(r"(work-?out|\bgym|\blift|strength|exercis|muscle|bodybuild|barbell|dumbbell|kettlebell|\btraining|\breps?\b|\bsets?\b|hypertrophy|powerlift|calisthenic)")
 GYM_AND_HOME = R(r"((gym|studio)\s*(&|and|or|,|/|\+)\s*home|home\s*(&|and|or|,|/|\+)\s*(the )?gym)")
 WEIGHT_LOSS = R(r"(lose weight|weight ?loss|fat loss|abnehmen)")
-N_INSURER = R(r"\b(aetna|cigna|mycigna|humana|myhumana|kaiser permanente|bcbs\w*|blue ?cross|blue ?shield|unitedhealth\w*|\buhc\b|anthem|carefirst|\bvsp\b|delta dental|medbridge|limber health|teladoc|zocdoc|goodrx|\bcvs\b|walgreens|betterhelp|talkspace|headway|grow therapy|\brula\b|sydney health|healow|myquest|labcorp|optum|oscar health|molina|ambetter|wellcare|highmark|florida blue|premera|regence|\bnhs\b|\bbupa\b|medibank|doctolib|barmer|hinge health|sword health|mychart|medicare|medicaid|\bhims\b|noom med|henry meds|rally coach)")
+N_INSURER = R(r"\b(aetna|cigna|mycigna|humana|myhumana|kaiser permanente|bcbs\w*|blue ?cross|blue ?shield|unitedhealth\w*|\buhc\b|anthem|carefirst|\bvsp\b|delta dental|medbridge|limber health|teladoc|zocdoc|goodrx|\bcvs\b|walgreens|betterhelp|talkspace|headway|grow therapy|\brula\b|sydney health|healow|myquest|labcorp|optum|oscar health|molina|ambetter|wellcare|highmark|florida blue|premera|regence|\bnhs\b|\bbupa\b|medibank|doctolib|barmer|hinge health|sword health|mychart|medicare|medicaid|\bhims\b|\bhers\b|noom med|henry meds|rally coach|\baok\b|\btk-|\bdak\b|\bikk\b|\bhkk\b|\bbkk\b|\bkkh\b|debeka|\bdkv\b|mybupa|\bnib\b|\bhcf\b|\bhbf\b|\bahm\b|medicash|\baxa\b|teachers health|vitality uk|krankenkasse|health insurance|116117|dynacare|jean coutu)")
 N_MEDICAL = R(r"(blood ?pressure|blood sugar|glucose|diabet|heart ?rate monitor|heart rate:|\bpuls(e|ebit)\b|\becg\b|\bekg\b|spo2|oximeter|medication|pill reminder|glp-?1|peptide|ozempic|semaglutide|tirzepatide|mounjaro|wegovy|zepbound|\bpatient|pharmacy|telehealth|\bdoctor|\bclinic|hospital|health plan|insurance|\bdental|vision care|\bhearing|tinnitus|migraine|symptom|psychiatr|\brehab|physio|physical therapy|scoliosis|sciatica|back pain|knee pain|neck pain|\btmj\b|kegel|pelvic|incontinen|erectile|testosterone|hormone|blood test|lab results|biomarker|\bvitals\b|thermometer|\bmedical|health ?care|first aid|\bcpr\b|vaccin|allergy|asthma|cancer|dementia|parkinson|stroke|arthritis|chiropract|massag|vibrat|acupressure|reflexology|eye (exercise|training|care)|\bsnor|apnea|krankenkasse|gesundheitskarte|rezept)")
 N_WOMENS = R(r"(\bperiod\b|ovulation|fertil|pregnan|\bbaby\b|menopaus|breastfeed|contraction|cycle (tracker|&|and) |menstrua|\bivf\b|conceiv|zyklus|schwanger)")
 N_MIND = R(r"(meditat|\bsleep|\bcalm\b|mindful|\brelax|breath(e|ing|work|wrk)|hypnos|anxiety|\bmental|\bmood\b|affirmation|motivation|\bquotes\b|self-?care|white noise|binaural|brainwave|\badhd\b|\bstress|manifest|\balarm\b|wake up|\bdream|gratitude|\btherap|\bhabits?\b|\bstreaks\b|\bfocus\b|looksmax|glow ?up|skin ?care|skincare|face yoga|jawline|mewing|\bhair\b|\bquit\b|\bsober|sobriety|nofap|\bporn|\bsmok|\bvape|vaping|alcohol|\bbible|\bprayer?\b|astrolog|horoscope|tarot|bedtime|insomnia|lullab|\basmr\b|rain sounds|nature sounds|\bnoise\b|chakra|reiki|sound bath|solfeggio|subliminal|lucid|\bjournal|\bdiary|water (tracker|reminder|intake)|drink water|hydrat|screen ?time|dopamine|life coach|routine planner|to-?do|schlaf)")
@@ -135,15 +140,15 @@ D_PROG = ["programs designed by", "designed by", "expert trainers", "world-class
           "train with me", "my workouts", "my programs", "my training", "founder", "as seen on", "instagram", "youtube", "influencer",
           "transformation", "weeks program", "week program", "-week", "program library", "proven programs", "classes", "instructors",
           "coaching", "guided workouts", "audio", "trainer-led", "coach-led", "expert-led", "expert-designed", "science-based programs"]
-D_CLUB = ["book classes", "book a class", "book your class", "class booking", "class schedule", "class timetable", "timetable", "check in", "check-in",
-          "digital key", "membership card", "member card", "barcode", "qr code", "manage your membership", "your membership", "membership",
-          "club news", "club locations", "find a club", "find a gym", "opening hours", "guest pass", "refer a friend", "our gym", "our club",
-          "our studio", "our facilities", "your club", "your gym", "members", "locations", "front desk", "door access", "24/7 access",
-          "book a session", "book sessions", "bookings", "reservations", "reserve", "waitlist", "upcoming classes", "purchase passes", "class packs",
-          "pay your bill", "billing", "freeze your", "upgrade your membership", "club hours", "amenities", "tanning", "childcare", "kids club",
-          "sign up for classes", "register for classes", "view schedules", "view class", "view the schedule", "studio's", "gym's", "our box",
-          "our community", "our members", "our location", "appointments", "leaderboard", "our coaches", "class times", "push notifications",
-          "kurse buchen", "kursplan", "mitglied", "fitnessstudio"]
+D_CLUB = ["book classes", "book a class", "book your class", "book your classes", "class booking", "class bookings", "class schedule",
+          "class schedules", "class timetable", "timetable", "check in", "check-in", "digital key", "membership card", "member card",
+          "manage your membership", "manage your account", "club news", "club locations", "find a club", "find a gym", "opening hours",
+          "guest pass", "our gym", "our club", "our studio", "our facilities", "your club", "your gym", "your studio", "front desk",
+          "door access", "24/7 access", "book a session", "book sessions", "upcoming classes", "purchase passes", "class packs",
+          "pay your bill", "freeze your", "upgrade your membership", "club hours", "amenities", "tanning", "childcare", "kids club",
+          "sign up for classes", "register for classes", "view schedules", "view class", "view the schedule", "our box", "our location",
+          "class times", "waitlist", "kurse buchen", "kursplan", "fitnessstudio", "mitgliedschaft", "studio-check", "gym access",
+          "access the gym", "access to the gym", "access our", "scan in", "barcode", "qr code to enter", "reserve your spot", "book your spot"]
 D_COACHCLIENT = ["your coach", "your trainer", "your personal trainer", "provided by your", "assigned by your", "invite", "invitation", "clients",
                  "client", "coaching business", "white label", "white-label", "for personal trainers", "for fitness professionals", "for coaches",
                  "grow your business", "manage your clients", "your athletes", "deliver workouts", "deliver programs", "check-ins", "habit coaching",
@@ -228,21 +233,33 @@ def classify(app, overrides=None):
     fit_ctx = (strong or ((is_hf or is_sport) and (weak or s["wo"] >= 2 or otherfit_name)) or s["wo"] >= 6)
 
     # ---- name rules -------------------------------------------------------
+    if N_FITNESS_TEST.search(n):
+        return out("niche_discipline", "timer", "name_fitness_test")
     for sub, rxp in N_TOOL:
         if rxp.search(n) and not TOOL_EXCLUDE.search(n) and (TOOL_CONTEXT.search(n) or ((is_hf or is_sport) and s["wo"] >= 2)):
             if sub == "rep_counter" and N_TRACKER.search(n) and GYM_VOCAB.search(n):
                 break  # e.g. a gym log that also counts reps -> handled as tracker below
+            if re.search(r"\brun|\b5k\b|\b10k\b|runner|stair|step", n):
+                break  # running interval / step counters are not gym tools
             return out("niche_discipline", sub, "name_tool")
     if N_INSURER.search(n):
         return out("health_medical", "insurer_telehealth", "name_insurer")
     if N_MEDICAL_HARD.search(n):
         return out("health_medical", "", "name_medical")
+    if N_HEALTH_UTIL.search(n):
+        return out("wearable_platform_equipment", "apple_health_data_utility", "name_health_util")
+    if N_HEALTH_MISC.search(n):
+        return out("health_other", "", "name_health_misc")
     if N_GYM_CHAIN.search(n) and not N_TRACKER.search(n):
         return out("gym_chain_member", "", "name_chain")
     if N_B2B.search(n):
         return out("coaching_platform_b2b", "", "name_b2b")
     if N_WEARABLE.search(n):
         return out("wearable_platform_equipment", "", "name_wearable")
+    if N_VITALS.search(n):
+        if re.search(r"zone|training|work-?out", n):
+            return out("wearable_platform_equipment", "heart_rate_training", "name_vitals_training")
+        return out("health_medical", "vitals", "name_vitals")
     if N_MEDICAL.search(n) and not strong:
         return out("health_medical", "", "name_medical")
     if N_WOMENS.search(n) and not strong:
@@ -258,7 +275,7 @@ def classify(app, overrides=None):
     if COACH_VENDOR_DEVS.search(dev) and (is_hf or is_sport or strong or weak):
         return out("programs_coaching", "white_label_coach_app", "dev_coach_vendor")
     if not fit_ctx:
-        return out("non_fitness", "", "no_fitness_signal")
+        return out("health_other" if is_hf else "non_fitness", "", "no_fitness_signal")
     for sub, rxp in N_NICHE_DISC:
         if rxp.search(n):
             return out("niche_discipline", sub, "name_discipline")
@@ -270,15 +287,17 @@ def classify(app, overrides=None):
         return out("massmarket_home_workout", "", "name_weightloss")
     if MASSMARKET_PUBLISHERS.search(dev) and (strong or weak):
         return out("massmarket_home_workout", "curated_publisher", "publisher_massmarket")
-    if N_MASS.search(n_mass):
+    if N_MASS.search(n_mass) and (strong or weak or s["wo"] >= 4):
         if N_AI.search(n) and not re.search(r"home|lose weight|weight ?loss|belly|\babs\b|days?\b|challenge", n_mass):
             return out("ai_planner", "", "name_ai")
         return out("massmarket_home_workout", "", "name_massmarket")
-    if N_AI.search(n) and (strong or s["wo"] >= 3) and not re.search(r"health coach|life coach|wellness coach|calorie|nutrition|food|meal|diet", n):
+    workoutish = strong or (s["wo"] >= 6 and (s["str"] >= 3 or s["prog"] >= 3 or s["home"] >= 3 or s["log"] >= 3))
+    gymish = bool(GYMISH.search(n)) or (s["str"] >= 4 and s["wo"] >= 5)
+    if N_AI.search(n) and workoutish and not re.search(r"health coach|life coach|wellness coach|calorie|nutrition|food|meal|diet", n):
         return out("ai_planner", "", "name_ai")
-    if N_TRACKER.search(n) and not TRACKER_EXCLUDE.search(n) and (strong or weak or s["str"] >= 3):
+    if N_TRACKER.search(n) and not TRACKER_EXCLUDE.search(n) and (GYMISH.search(n) or (s["str"] >= 4 and s["log"] >= 3)):
         return out("strength_tracker", "", "name_tracker")
-    if N_PLANNER.search(n) and (strong or weak):
+    if N_PLANNER.search(n) and gymish:
         if s["ai"] >= 3 and s["ai"] > s["log"]:
             return out("ai_planner", "", "name_planner_desc_ai")
         if s["log"] >= 4 and s["log"] >= s["prog"]:
@@ -286,23 +305,21 @@ def classify(app, overrides=None):
         return out("programs_coaching", "", "name_planner")
 
     # ---- description rules -----------------------------------------------
-    if s["club"] >= 4 and s["club"] > s["log"] and s["club"] >= s["prog"]:
+    if s["club"] >= 3 and s["club"] > s["log"]:
         return out("gym_chain_member", "", "desc_club")
-    if s["dev"] >= 3 and s["dev"] > s["log"]:
+    if s["dev"] >= 3 and s["dev"] > s["log"] and s["dev"] >= s["prog"]:
         return out("wearable_platform_equipment", "", "desc_device")
     if s["nutr"] >= 5 and s["nutr"] > s["wo"]:
         return out("nutrition_adjacent", "", "desc_nutrition")
-    if s["cc"] >= 3 and s["log"] < 5:
-        return out("programs_coaching", "coach_client_app", "desc_coach_client")
-    if s["wo"] >= 2 or strong:
+    if workoutish:
+        if s["cc"] >= 3 and s["log"] < 5:
+            return out("programs_coaching", "coach_client_app", "desc_coach_client")
         if s["ai"] >= 3 and s["ai"] >= s["log"]:
             return out("ai_planner", "", "desc_ai")
-        if s["log"] >= 5 and s["log"] > s["prog"]:
+        if s["log"] >= 5 and s["log"] > s["prog"] and s["str"] >= 3:
             return out("strength_tracker", "", "desc_log")
         if s["home"] >= 4 and s["home"] > s["log"] and s["str"] < 4:
             return out("massmarket_home_workout", "", "desc_home")
-        if s["club"] >= 3 and s["club"] > s["log"]:
-            return out("gym_chain_member", "", "desc_club2")
         if otherfit_name and not GYM_VOCAB.search(n):
             return out("other_fitness", otherfit_name, "name_otherfit2")
         return out("programs_coaching", "", "fallback_workout")

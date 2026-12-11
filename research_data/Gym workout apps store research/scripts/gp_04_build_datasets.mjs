@@ -174,7 +174,7 @@ for (const a of [...apps.values()].sort((x, y) => x.app_id.localeCompare(y.app_i
     hist_3: d?.histogram?.['3'] ?? '',
     hist_4: d?.histogram?.['4'] ?? '',
     hist_5: d?.histogram?.['5'] ?? '',
-    free: d ? Boolean(d.free) : '',
+    free: d ? Boolean(d.free) || d.price === 0 : '', // a listing without a price block (pre-registration) is not a paid app
     price: d?.price ?? '',
     currency: d?.currency ?? '',
     offers_iap: d ? Boolean(d.offersIAP) : '',

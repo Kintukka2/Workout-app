@@ -104,7 +104,9 @@ me.inakitajes.calisteniapp,Calisteniapp: Workout Programs,"Calisteniapp, S.L.",S
 club.symmetry.application,Symmetry: AI Gym Workout Log,Symmetry Dev,United States,strength_tracker,1,"1,000,000+",3041668,405420,4.787,91,us,148,us,,91,148,2,2025-06-04,2026-12-08,tracker_with_ai,true,true,true,false
 com.pacto,Treino,PACTO SOLUÇÕES TECNOLÓGICAS LTDA,Brazil,coaching_platform_b2b,1,"1,000,000+",2990322,115209,4.66,53,br,,,,,,0,2015-04-24,2026-12-10,gym_software_member_app,false,true,false,true
 com.gymdone.gymworkouttrainer,Gym Workout & Personal Trainer,BALANCED,Armenia,programs_coaching,1,"1,000,000+",2966121,11221,4.565,,,,,,,,14,2018-04-27,2026-12-05,plans_programs,true,true,true,false
+de.gymondo.app.gymondo,Gymondo: Fitness & Nutrition,Gymondo GmbH,Germany,programs_coaching,1,"1,000,000+",2875845,25269,3.267,150,de,19,de,,,,0,2016-03-31,2026-12-08,classes_on_demand,true,true,true,false
 com.sistemasca.scaaluno,SCA Aluno,ProSistemas Tecnologia em Software,Brazil,coaching_platform_b2b,1,"1,000,000+",2770464,14232,5,29,br,,,,,,0,2023-07-03,2026-11-12,gym_software_member_app,false,true,false,false
+com.queimadiariaplay,Queima Diária,Queima Diária,Brazil,programs_coaching,1,"1,000,000+",2548150,90793,4.87,,,23,br,,,,0,2018-06-16,2026-10-27,classes_on_demand,true,true,true,false
 br.com.tecnofit.mobileapp,Tecnofit,Tecnofit Tecnologia e Sistemas,Brazil,coaching_platform_b2b,1,"1,000,000+",2441482,117589,4.91,64,br,,,,,,0,2016-06-03,2026-12-09,coach_or_gym_software,false,true,false,false
 com.beachbody.bod,"BODi Fitness, Workouts, & Gym","Beachbody, LLC",United States,programs_coaching,1,"1,000,000+",2412260,27911,4.543,,,22,us,,,22,0,2017-07-06,2026-12-01,classes_on_demand,true,true,true,true
 com.stronglifts.app,Stronglifts 5x5 Workout Plan,StrongLifts,Hong Kong,strength_tracker,1,"1,000,000+",2381880,101433,4.174,,,90,us,,,90,2,2013-12-23,2026-10-16,tracker,true,true,true,false
@@ -143,6 +145,8 @@ com.fitness.gym.homeworkout,Home Workout: Fitness App,TOMODEV JSC,Vietnam,massma
 com.carolinegirvan.mobile,CGX: Home of Strength Training,CGX,United Kingdom,programs_coaching,1,"100,000+",145601,1258,4.961,,,38,ca,,,88,0,2022-12-19,2026-12-10,plans_programs,true,true,true,false
 com.courtneyblack.courtneyblack,Courtney Black Fitness,Courtney Black App,United Kingdom,programs_coaching,1,"100,000+",120038,,,,,42,gb,,,,0,2020-03-17,2026-06-16,plans_programs,true,true,true,false
 home.workout.muscles.builder.gym.pro.plan,Muscle Builder,BLUEBASE,Philippines,massmarket_home_workout,1,"100,000+",108746,54,5,29,us,,,,29,,0,2026-08-20,2026-12-10,gym_variant,true,true,false,true
+com.gymproluxe,Gymproluxe,Gymproluxe,United Kingdom,programs_coaching,1,"50,000+",68241,365,3.037,85,gb,36,gb,,,,0,2023-12-27,2026-11-21,brand_or_influencer,true,true,true,false
+com.modus.fitness,TapFit: Workout & Diet Plan,APPSTER Tecnologia,Brazil,massmarket_home_workout,1,"50,000+",61337,,,99,br,21,in,,,,0,2026-11-20,2026-12-09,home_generic,true,true,true,false
 com.mysports.branded.pfaustralia,Planet Fitness Australia,Planet Fitness Australia,Australia,gym_chain_member,1,"10,000+",27582,,,2,au,,,,,,0,2026-06-05,2026-11-30,chain_or_club,false,true,false,false
 com.abad.thenics,Thenics: Calisthenics Coach,Innothenics GmbH,Germany,niche_discipline,2,"5,000,000+",8182706,38550,4.683,,,,,,,,1,2016-08-01,2026-11-08,calisthenics,true,true,true,false
 digifit.virtuagym.client.android,Virtuagym: Fitness & Workouts,Virtuagym,Netherlands,coaching_platform_b2b,2,"5,000,000+",7780434,81305,4.555,,,,,,,,0,2010-03-17,2026-12-08,coach_or_gym_software,false,true,true,false
@@ -483,7 +487,6 @@ com.mdikcinar.workoutplanner,Gym Log Workout Tracker - WLog,Blwapps,Türkiye,str
 com.zvavy.gymnotes,GymNotes: Gym Exercise Notes,Gym Notes,Ukraine,strength_tracker,3,"5,000+",7360,87,3.929,,,,,,,,0,2023-04-18,2026-09-14,tracker,true,true,true,false
 com.gains.gains,Gym Log Workout Tracker LEGEND,Viszen,South Africa,strength_tracker,3,"5,000+",7237,78,4.522,,,,,,,,0,2023-09-14,2026-09-17,tracker,true,true,true,false
 com.fitnotesx,Fitnotes X Gym Workout Tracker,Arkt Labs Inc,Canada,strength_tracker,3,"5,000+",7132,,,,,,,,,,0,2026-03-03,2026-12-08,tracker,true,true,true,false
-com.gotcha4life.mentalfitnessgym,The Mental Fitness Gym,Gotcha4Life,Australia,programs_coaching,3,"5,000+",6863,,,,,,,,,,0,2025-03-17,2026-11-20,plans_programs,true,true,false,false
 com.coreadvantage.metric,Metric Lift Strength Training,Core Advantage Athletic Development,Australia,niche_discipline,3,"5,000+",6600,,,,,,,,,,0,2026-05-25,2026-11-24,powerlifting_calculators,true,true,true,false
 com.adapt.app,Fitness Personal Trainer Adapt,Stackwize,Netherlands,strength_tracker,3,"5,000+",6598,,,,,,,,,,0,2023-11-07,2026-06-16,tracker,true,true,true,false
 com.vandersw.platecalculator,Barbell Calculator,Vandersoft,United States,niche_discipline,3,"5,000+",6583,78,4.364,,,,,,,,1,2015-03-24,2026-09-29,powerlifting_calculators,true,true,true,true
@@ -677,7 +680,7 @@ com.barbellhub.barbell_hub_mobile,BarbellHub,BarbellHub,Colombia,programs_coachi
 com.barbelltherapyandperformance.train.own,Barbell Therapy & Performance,Barbell Therapy,United States,programs_coaching,3,10+,49,,,,,,,,,,0,2025-09-16,2026-10-13,plans_programs,true,true,false,false
 com.lache.liftnote,Liftory: Workout Log & Tracker,devmlache,South Korea,strength_tracker,3,10+,49,,,,,,,,,,0,2026-11-15,2026-11-28,tracker,true,true,true,true
 com.mycompany.progessiveoverload,Progressive Overload,Cynetric Software Corporation,Canada,strength_tracker,3,10+,48,,,,,,,,,,1,2026-07-16,2026-11-23,tracker,true,true,false,false
-com.chairfit.app,Home Workout for Men & Women,AI Mobile App Labs,Ukraine,massmarket_home_workout,3,,46,,,,,,,,,,0,,2026-12-05,home_generic,true,false,false,true
+com.chairfit.app,Home Workout for Men & Women,AI Mobile App Labs,Ukraine,massmarket_home_workout,3,,46,,,,,,,,,,0,,2026-12-05,home_generic,true,true,false,true
 app.strongandfit,Strong & Fit,Digital Lama Studio,Romania,strength_tracker,3,10+,45,,,,,,,,,,1,2026-08-01,2026-11-12,tracker,true,true,true,false
 com.grindup.app,GrindUp: Powerlifting & Street,GrindUp,France,niche_discipline,3,10+,45,,,,,,,,,,0,,2026-12-06,powerlifting_calculators,true,true,false,false
 com.pushpress.brickandbarbell,Brick & Barbell,"PushPress, Inc.",United States,gym_chain_member,3,10+,45,,,,,,,,,,0,2026-03-27,2026-03-27,white_label_club_app,false,true,false,false

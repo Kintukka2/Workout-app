@@ -186,7 +186,7 @@ gb,top_grossing,32,calo.ai.calorie.counter.weight.loss.diet.nutrition.macro.trac
 gb,top_grossing,33,com.fitbod.fitbod,Fitbod: Workout & Gym Planner,Fitbod,United States,gym_strength,ai_planner,ai_planner,true,4972518,2020-05-22
 gb,top_grossing,34,com.medisafe.android.client,Medisafe Pill & Med Reminder,Medisafe®,United States,health_medical,out_of_scope,health_medical,false,6401008,2012-10-09
 gb,top_grossing,35,com.junochat.app,Juno: Chronic Illness Support,"SharedGenes, Inc.",United States,health_medical,out_of_scope,health_medical,false,127666,2026-03-18
-gb,top_grossing,36,com.gymproluxe,Gymproluxe,Gymproluxe,United Kingdom,yoga_pilates_other_exercise,other_fitness,general_fitness,false,68241,2023-12-27
+gb,top_grossing,36,com.gymproluxe,Gymproluxe,Gymproluxe,United Kingdom,gym_strength,programs_coaching,brand_or_influencer,true,68241,2023-12-27
 gb,top_grossing,37,com.bosch.ebike.onebikeapp,eBike Flow,Robert Bosch GmbH,Germany,health_medical,out_of_scope,health_other,false,3084551,2021-10-08
 gb,top_grossing,38,com.lyfta,Lyfta: Gym Log Workout Tracker,Lyfta Gym Workout Tracker,Norway,gym_strength,strength_tracker,tracker,true,5269331,2022-05-30
 gb,top_grossing,39,com.gen.workoutme,BetterMe Well-Being Coach,BetterMe Limited,Cyprus,home_workout,massmarket_home_workout,home_generic,true,46026710,2017-07-27
@@ -469,21 +469,21 @@ de,top_grossing,15,com.aumio.app,Aumio: Family Sleep Meditation,Aumio,Germany,mi
 de,top_grossing,16,com.getsomeheadspace.android,Headspace: Sleep & Meditation,"Headspace for Meditation, Mindfulness and Sleep",United States,mind_sleep,out_of_scope,meditation_sleep_mental,false,42603929,2012-01-06
 de,top_grossing,17,com.kinomap.training,Kinomap: Ride Run Row Indoor,Kinomap,France,wearable_platform_equipment,wearable_platform_equipment,brand_platform,false,2134179,2018-01-08
 de,top_grossing,18,de.sevenmind.android,7Mind: Meditation & Sleep,7Mind GmbH,Germany,mind_sleep,out_of_scope,meditation_sleep_mental,false,2390736,2015-04-07
-de,top_grossing,19,de.gymondo.app.gymondo,Gymondo: Fitness & Nutrition,Gymondo GmbH,Germany,nutrition_diet,nutrition_adjacent,calorie_macro,false,2875845,2016-03-31
+de,top_grossing,19,de.gymondo.app.gymondo,Gymondo: Fitness & Nutrition,Gymondo GmbH,Germany,gym_strength,programs_coaching,classes_on_demand,true,2875845,2016-03-31
 de,top_grossing,20,com.clue.android,Clue: Period & Cycle Tracker,Clue Period Tracker by BioWink,Germany,health_medical,out_of_scope,womens_health,false,71334674,2014-10-09
 de,top_grossing,21,com.runbuddy.prod,Runna: Running Plans & Coach,Strava Inc.,United States,running_walking_outdoor,other_fitness,running,false,4260944,2021-11-24
 de,top_grossing,22,com.finch.finch,Finch: Self-Care Pet,Finch Care Public Benefit Corporation,United States,mind_sleep,out_of_scope,meditation_sleep_mental,false,16981579,2021-05-11
 de,top_grossing,23,com.hevy,Hevy - Gym Log Workout Tracker,Hevy Gym Workout Tracker,Spain,gym_strength,strength_tracker,tracker,true,9120035,2019-06-29
 de,top_grossing,24,com.alphaprogression.alphaprogression,Alpha Progression Gym Tracker,Alpha Progression,Germany,gym_strength,strength_tracker,tracker,true,2095025,2019-12-16
 de,top_grossing,25,com.calm.android,"Calm - Sleep, Meditate, Relax","Calm.com, Inc.",United States,mind_sleep,out_of_scope,meditation_sleep_mental,false,70806704,2014-07-30
-de,top_grossing,26,com.sportstechbrands.sportstechlive,Sportstech Live,Sportstech Brands Holding GmbH,Germany,nutrition_diet,nutrition_adjacent,calorie_macro,false,112982,2023-05-11
+de,top_grossing,26,com.sportstechbrands.sportstechlive,Sportstech Live,Sportstech Brands Holding GmbH,Germany,wearable_platform_equipment,wearable_platform_equipment,connected_equipment,false,112982,2023-05-11
 de,top_grossing,27,com.withings.wiscale2,Withings,Withings,France,wearable_platform_equipment,wearable_platform_equipment,brand_platform,false,6239775,2012-09-25
 de,top_grossing,28,com.mejordailytracker.app,LazyFit: Chair Yoga & Pilates,Next Vision Limited,Hong Kong,yoga_pilates_other_exercise,other_fitness,yoga_pilates_stretch,false,7952363,2022-04-30
 de,top_grossing,29,com.weward,WeWard - Walk & Earn Rewards,WeWard,France,running_walking_outdoor,other_fitness,walking_steps,true,16874064,2022-09-22
 de,top_grossing,30,com.sbs.diet,MacroFactor - Macro Tracker,Stronger By Science Technologies LLC,United States,nutrition_diet,nutrition_adjacent,calorie_macro,false,1605144,2021-09-14
 de,top_grossing,31,com.sleepmonitor.aio,Sleep Monitor: Sleep Tracker,Fasting APP Group,Hong Kong,mind_sleep,out_of_scope,meditation_sleep_mental,false,17120763,2019-09-13
 de,top_grossing,32,de.fastic.app,Fastic Weight Loss & Fasting,Fastic GmbH,Germany,nutrition_diet,nutrition_adjacent,fasting,false,18056197,2019-04-23
-de,top_grossing,33,club.pushinglimits,Pushing Limits Club,Pushing Ideas GmbH,Germany,nutrition_diet,nutrition_adjacent,calorie_macro,false,9036,2025-11-29
+de,top_grossing,33,club.pushinglimits,Pushing Limits Club,Pushing Ideas GmbH,Germany,running_walking_outdoor,other_fitness,running,false,9036,2025-11-29
 de,top_grossing,34,com.pookies.food.ai,BitePal: AI Calorie Counter,RefaceLithuania,Lithuania,nutrition_diet,nutrition_adjacent,calorie_macro,false,5896566,2024-05-03
 de,top_grossing,35,com.bodycode.droid,The Body Code System,"Discover Healing, Inc.",United States,mind_sleep,out_of_scope,meditation_sleep_mental,false,61229,2020-03-08
 de,top_grossing,36,com.gen.workoutme,BetterMe Well-Being Coach,BetterMe Limited,Cyprus,home_workout,massmarket_home_workout,home_generic,true,46026710,2017-07-27
@@ -571,7 +571,7 @@ in,top_grossing,17,llc.sololeveling.Arise,Arise: Workout & Fitness RPG,Golden Ga
 in,top_grossing,18,com.digitallence.kegelmanapp,Kegel Men: Men's Pelvic Health,DGT YAZILIM,Türkiye,health_medical,out_of_scope,health_medical,false,3089073,2022-11-26
 in,top_grossing,19,in.sweatco.app,Sweatcoin・Walking Step Counter,Sweatco Ltd,United Kingdom,running_walking_outdoor,other_fitness,walking_steps,true,165191116,2017-04-09
 in,top_grossing,20,com.appediet.appediet,AI Calorie Counter - Appediet,Appediet Information PTE. LTD,Singapore,nutrition_diet,nutrition_adjacent,calorie_macro,false,2380649,2025-04-28
-in,top_grossing,21,com.modus.fitness,TapFit: Workout & Diet Plan,APPSTER Tecnologia,Brazil,nutrition_diet,nutrition_adjacent,diet_program,false,61337,2026-11-20
+in,top_grossing,21,com.modus.fitness,TapFit: Workout & Diet Plan,APPSTER Tecnologia,Brazil,home_workout,massmarket_home_workout,home_generic,true,61337,2026-11-20
 in,top_grossing,22,com.getsomeheadspace.android,Headspace: Sleep & Meditation,"Headspace for Meditation, Mindfulness and Sleep",United States,mind_sleep,out_of_scope,meditation_sleep_mental,false,42603929,2012-01-06
 in,top_grossing,23,gofasting.fastingtracker.fasting.intermittentfasting,GoFasting Intermittent Fasting,"Gulooloo Tech Co., Ltd.",Hong Kong,nutrition_diet,nutrition_adjacent,fasting,false,10504562,2022-01-18
 in,top_grossing,24,com.getaxivora.Daybreak,Daybreak: Morning Insights,AXIVORA INTELLIGENT TECH PTE. LTD.,,non_fitness,out_of_scope,non_fitness,false,,
@@ -681,7 +681,7 @@ br,top_grossing,19,com.myfitnesspal.android,MyFitnessPal: Calorie Counter,"MyFit
 br,top_grossing,20,pilatesworkouts.loseweight.dailyyoga,PILATES Workouts at Home,Nexoft - Fitness Apps,Türkiye,yoga_pilates_other_exercise,other_fitness,yoga_pilates_stretch,true,7955165,2020-08-14
 br,top_grossing,21,com.clue.android,Clue: Period & Cycle Tracker,Clue Period Tracker by BioWink,Germany,health_medical,out_of_scope,womens_health,false,71334674,2014-10-09
 br,top_grossing,22,com.gen.workoutme,BetterMe Well-Being Coach,BetterMe Limited,Cyprus,home_workout,massmarket_home_workout,home_generic,true,46026710,2017-07-27
-br,top_grossing,23,com.queimadiariaplay,Queima Diária,Queima Diária,Brazil,yoga_pilates_other_exercise,other_fitness,yoga_pilates_stretch,false,2548150,2018-06-16
+br,top_grossing,23,com.queimadiariaplay,Queima Diária,Queima Diária,Brazil,gym_strength,programs_coaching,classes_on_demand,true,2548150,2018-06-16
 br,top_grossing,24,fitness.online.app,Fitness App: Gym Workout Plan,FITNESS ONLINE LLC,Uzbekistan,gym_strength,programs_coaching,plans_programs,true,9646425,2018-01-26
 br,top_grossing,25,com.hasz.gymrats.app,GymRats · Fitness challenge,"Avocado Apps, LLC",United States,yoga_pilates_other_exercise,other_fitness,general_fitness,false,3483545,2020-07-31
 br,top_grossing,26,br.com.lojong,Lojong: Meditation & Sleep,"Lojong Meditation, Mindfulness and Sleep",Portugal,mind_sleep,out_of_scope,meditation_sleep_mental,false,4534322,2021-04-19
@@ -690,7 +690,7 @@ br,top_grossing,28,com.fitbod.fitbod,Fitbod: Workout & Gym Planner,Fitbod,United
 br,top_grossing,29,com.befitway.app,BeFitWay: Calorie Counter,MARKETING AFFILIATES,Brazil,nutrition_diet,nutrition_adjacent,calorie_macro,false,214534,2026-11-19
 br,top_grossing,30,homeworkout.homeworkouts.noequipment,Home Workout - No Equipment,Leap Fitness Group,Hong Kong,home_workout,massmarket_home_workout,home_generic,true,304898110,2017-11-08
 br,top_grossing,31,br.com.tecnofit.AppPersonal,Tecnofit para Personal Trainer,Tecnofit Tecnologia e Sistemas,Brazil,gym_chain_club,coaching_platform_b2b,coach_or_gym_software,true,424855,2019-03-27
-br,top_grossing,32,com.modus.fitness,TapFit: Workout & Diet Plan,APPSTER Tecnologia,Brazil,nutrition_diet,nutrition_adjacent,diet_program,false,61337,2026-11-20
+br,top_grossing,32,com.modus.fitness,TapFit: Workout & Diet Plan,APPSTER Tecnologia,Brazil,home_workout,massmarket_home_workout,home_generic,true,61337,2026-11-20
 br,top_grossing,33,gofasting.fastingtracker.fasting.intermittentfasting,GoFasting Intermittent Fasting,"Gulooloo Tech Co., Ltd.",Hong Kong,nutrition_diet,nutrition_adjacent,fasting,false,10504562,2022-01-18
 br,top_grossing,34,com.lealapps.alimentese,Nutrito - Calorie Counter,Leal Apps LTDA,Brazil,nutrition_diet,nutrition_adjacent,calorie_macro,false,6660503,2017-09-29
 br,top_grossing,35,com.downdogapp,Yoga | Down Dog,Yoga Buddhi Co.,United States,yoga_pilates_other_exercise,other_fitness,yoga_pilates_stretch,true,7896336,2016-02-29

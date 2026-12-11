@@ -249,7 +249,7 @@ md();
 
 // top 40 tables
 const segShort = (s) => s.replace('massmarket_home_workout', 'home').replace('strength_tracker', 'tracker').replace('programs_coaching', 'programs').replace('niche_discipline', 'niche').replace('ai_planner', 'ai');
-const topRow = (a, i) => [i + 1, short(a.title, 30), `${short(a.developer, 18)} (${a.developer_country_iso2 || '?'})`, segShort(a.segment) + (a.subsegment === 'gym_variant' ? '*' : ''), fmtN(num(a.max_installs)), fmtN(num(a.ratings)), num(a.score) ? num(a.score).toFixed(2) : '–', (a.released_date || '').slice(0, 4) || '–', a.keywords_top10, a.hf_free_us || '–', a.hf_grossing_us || '–', a.ad_supported ? 'ads' : '', a.iap_range ? `$${a.iap_min}–${a.iap_max}` : (a.free ? 'none' : `paid $${a.price}`)];
+const topRow = (a, i) => [i + 1, short(a.title, 30), `${short(a.developer, 18)} (${a.developer_country_iso2 || '?'})`, segShort(a.segment) + (['gym_variant', 'home_gym_generic'].includes(a.subsegment) ? '*' : ''), fmtN(num(a.max_installs)), fmtN(num(a.ratings)), num(a.score) ? num(a.score).toFixed(2) : '–', (a.released_date || '').slice(0, 4) || '–', a.keywords_top10, a.hf_free_us || '–', a.hf_grossing_us || '–', a.ad_supported ? 'ads' : '', a.iap_range ? `$${a.iap_min}–${a.iap_max}` : (a.free ? 'none' : `paid $${a.price}`)];
 const TOP_HEAD = ['#', 'app', 'developer (country)', 'segment', 'max installs', 'ratings', 'score', 'released', 'kw top10', 'US free', 'US gross', 'ads', 'IAP range'];
 const byInst = [...CORE].sort((a, b) => (num(b.max_installs) || 0) - (num(a.max_installs) || 0));
 const byRat = [...CORE].sort((a, b) => (num(b.ratings) || 0) - (num(a.ratings) || 0));
@@ -259,6 +259,18 @@ const sByInst = [...STRENGTH].sort((a, b) => (num(b.max_installs) || 0) - (num(a
 const sByRat = [...STRENGTH].sort((a, b) => (num(b.ratings) || 0) - (num(a.ratings) || 0));
 md('## Top 40 gym / strength apps (tracker + AI planner + programs + niche) by installs'); table(TOP_HEAD, sByInst.slice(0, 40).map(topRow));
 md('## Top 40 gym / strength apps by rating count'); table(TOP_HEAD, sByRat.slice(0, 40).map(topRow));
+const GYM = U.filter((a) => ['strength_tracker', 'ai_planner', 'programs_coaching', 'niche_discipline'].includes(a.segment) || (a.segment === 'massmarket_home_workout' && ['gym_variant', 'home_gym_generic'].includes(a.subsegment)));
+const gByInst = [...GYM].sort((a, b) => (num(b.max_installs) || 0) - (num(a.max_installs) || 0));
+const gByRat = [...GYM].sort((a, b) => (num(b.ratings) || 0) - (num(a.ratings) || 0));
+md('## Top 40 gym / strength apps incl. gym variants of mass-market publishers (*), by installs'); table(TOP_HEAD, gByInst.slice(0, 40).map(topRow));
+md('Top 40 by rating count (same set): ' + gByRat.slice(0, 40).map((a, i) => `${i + 1} ${short(a.title, 24)} ${fmtN(num(a.ratings))}`).join('; '));
+md('Top home-workout apps by installs: ' + U.filter((a) => a.segment === 'massmarket_home_workout' && !['gym_variant', 'home_gym_generic'].includes(a.subsegment)).sort((a, b) => (num(b.max_installs) || 0) - (num(a.max_installs) || 0)).slice(0, 12).map((a) => `${short(a.title, 26)} [${short(a.developer, 14)}] ${fmtN(num(a.max_installs))}`).join('; '));
+md();
+stats.top40_gym_incl_variants_by_installs = gByInst.slice(0, 40).map((a) => a.app_id);
+stats.top40_gym_incl_variants_by_ratings = gByRat.slice(0, 40).map((a) => a.app_id);
+stats.gym_incl_variants = describe(GYM);
+md('GYM incl. variants: ' + JSON.stringify({ apps: stats.gym_incl_variants.apps, installs: stats.gym_incl_variants.installs, ratings: stats.gym_incl_variants.ratings.buckets, score: stats.gym_incl_variants.score, hist: stats.gym_incl_variants.histogram_share_pct, monet: stats.gym_incl_variants.monetisation, iap: stats.gym_incl_variants.iap_usd, upd: stats.gym_incl_variants.update_recency }));
+md();
 md('Adjacent leaders by installs: ' + ['gym_chain_member', 'wearable_platform_equipment', 'coaching_platform_b2b', 'nutrition_adjacent', 'other_fitness'].map((s) => `${s}: ` + U.filter((a) => a.segment === s).sort((a, b) => (num(b.max_installs) || 0) - (num(a.max_installs) || 0)).slice(0, 6).map((a) => `${short(a.title, 22)} ${fmtN(num(a.max_installs))}`).join(', ')).join(' || '));
 md();
 stats.top40_core_by_installs = byInst.slice(0, 40).map((a) => a.app_id);
@@ -292,7 +304,7 @@ writeCsv(path.join(OUT_DIR, 'gp_newcomers.csv'), Object.keys(newRows[0]), newRow
 stats.newcomers = { definition: 'universe apps with store release date >= 2025-01-01 that are on any H&F chart (7 storefronts) or in the top 30 for any core keyword (5 storefronts)', count: newRows.length, by_segment: newRows.reduce((o, r) => { o[r.segment] = (o[r.segment] || 0) + 1; return o; }, {}), released_2026: newRows.filter((r) => r.released_date >= '2026-01-01').length, with_1m_plus_installs: newRows.filter((r) => num(r.max_installs) >= 1e6).length, universe_released_2025_plus: U.filter((a) => a.released_date >= '2025-01-01').length };
 md('## Newcomers (released ≥ 2025-01-01; on an H&F chart or top 30 for a core keyword)');
 md(JSON.stringify(stats.newcomers));
-table(['app', 'developer (country)', 'segment', 'released', 'max installs', 'ratings', 'score', 'best free rank', 'best gross rank', 'core kw top30 US', 'best core kw (US)', 'ads'], newRows.filter((r) => CORE_SEGMENTS.includes(r.segment)).slice(0, 45).map((r) => [short(r.title, 30), `${short(r.developer, 18)} (${byId.get(r.app_id).developer_country_iso2})`, segShort(r.segment), r.released_date, fmtN(num(r.max_installs)), fmtN(num(r.ratings)), r.score || '–', r.best_hf_free_rank ? `${r.best_hf_free_rank} ${r.best_hf_free_country}` : '–', r.best_hf_grossing_rank ? `${r.best_hf_grossing_rank} ${r.best_hf_grossing_country}` : '–', r.core_keywords_top30_us, r.best_core_keyword_us || '–', r.ad_supported ? 'ads' : '']));
+table(['app', 'developer (country)', 'segment', 'released', 'max installs', 'ratings', 'score', 'best free rank', 'best gross rank', 'core kw top30 (US / any storefront)', 'best core kw (US)', 'ads'], newRows.filter((r) => CORE_SEGMENTS.includes(r.segment)).slice(0, 45).map((r) => [short(r.title, 30), `${short(r.developer, 18)} (${byId.get(r.app_id).developer_country_iso2})`, segShort(r.segment), r.released_date, fmtN(num(r.max_installs)), fmtN(num(r.ratings)), r.score || '–', r.best_hf_free_rank ? `${r.best_hf_free_rank} ${r.best_hf_free_country}` : '–', r.best_hf_grossing_rank ? `${r.best_hf_grossing_rank} ${r.best_hf_grossing_country}` : '–', `${r.core_keywords_top30_us} / ${r.core_keywords_top30_any_storefront}`, r.best_core_keyword_us || '–', r.ad_supported ? 'ads' : '']));
 
 // ---- 6. country differences ------------------------------------------------------------------------------
 md('## Country differences');
@@ -373,18 +385,30 @@ if (fs.existsSync(iosFile)) {
       for (const it of iosToks) { const { c, j } = jac(ta, it.t); if (c >= 3 && j >= 0.6 && (!best || j > best.j)) best = { r: it.r, j }; }
       if (best) { m = best.r; how = `title_similarity(${best.j.toFixed(2)})`; }
     }
-    return { app_id: a.app_id, title: a.title, developer: a.developer, developer_country: a.developer_country, segment: a.segment, subsegment: a.subsegment, tier: a.tier, max_installs: a.max_installs, ratings: a.ratings, play_keywords_top10_us: a.keywords_top10, play_keywords_ranked_us: a.keywords_top50, play_best_hf_free_rank: a.best_hf_free_rank, play_best_hf_grossing_rank: a.best_hf_grossing_rank, ios_match: m ? 'yes' : 'no', match_basis: how, ios_app_id: m?.app_id ?? '', ios_name: m?.name ?? '', ios_developer: m?.developer ?? '', ios_kw_top10_us: m?.kw_top10_us ?? '', ios_kw_ranked_us: m?.kw_ranked_us ?? '', ios_best_hf_free_rank: m?.best_hf_free_rank ?? '', ios_best_hf_grossing_rank: m?.best_hf_grossing_rank ?? '', ios_segment: m?.segment ?? '' };
+    // confidence that the iOS row is the SAME publisher's app (title-only matches are usually look-alikes)
+    const devTok = (x) => new Set(normDev(x).split(' ').filter((w) => w.length > 3));
+    const sharedDev = m ? [...devTok(a.developer)].some((w) => devTok(`${m.developer} ${m.seller}`).has(w)) : false;
+    const conf = !m ? 'none' : (how === 'bundle_id' || how === 'developer+title') ? 'same_publisher' : sharedDev ? 'same_publisher' : how === 'brand_name' ? 'same_brand_name_other_legal_entity' : 'lookalike_title_other_publisher';
+    return { app_id: a.app_id, title: a.title, developer: a.developer, developer_country: a.developer_country, segment: a.segment, subsegment: a.subsegment, tier: a.tier, max_installs: a.max_installs, ratings: a.ratings, play_keywords_top10_us: a.keywords_top10, play_keywords_ranked_us: a.keywords_top50, play_best_hf_free_rank: a.best_hf_free_rank, play_best_hf_grossing_rank: a.best_hf_grossing_rank, ios_match: conf, match_basis: how, ios_app_id: m?.app_id ?? '', ios_name: m?.name ?? '', ios_developer: m?.developer ?? '', ios_kw_top10_us: m?.kw_top10_us ?? '', ios_kw_ranked_us: m?.kw_ranked_us ?? '', ios_best_hf_free_rank: m?.best_hf_free_rank ?? '', ios_best_hf_grossing_rank: m?.best_hf_grossing_rank ?? '', ios_segment: m?.segment ?? '' };
   });
   writeCsv(path.join(OUT_DIR, 'gp_android_vs_ios_match.csv'), Object.keys(rows[0]), rows);
-  stats.android_vs_ios = { ios_dataset: 'ios/ios_apps_master.csv', ios_dataset_modified_utc: iosStat.mtime.toISOString(), ios_apps: ios.length, android_candidates: rows.length, matched: rows.filter((r) => r.ios_match === 'yes').length, unmatched: rows.filter((r) => r.ios_match === 'no').length };
+  const iosKwFile = path.resolve(OUT_DIR, '..', 'ios', 'ios_keyword_rankings.csv');
+  if (fs.existsSync(iosKwFile)) {
+    const generic = new Set(KEYWORDS.filter((k) => !k.brand).map((k) => k.keyword));
+    const iosDev = new Map(ios.map((r) => [r.app_id, r.developer]));
+    const slots = {}; let total = 0; const kwSeen = new Set();
+    for (const r of readCsv(iosKwFile)) { if (r.country !== 'us' || !generic.has(r.keyword) || Number(r.rank) > 10) continue; total++; kwSeen.add(r.keyword); const d = iosDev.get(r.app_id) || r.developer; slots[d] = (slots[d] || 0) + 1; }
+    stats.ios_us_generic_top10_slots = { source: 'ios/ios_keyword_rankings.csv (sibling dataset)', keywords: kwSeen.size, total, by_developer_top25: Object.entries(slots).sort((a, b) => b[1] - a[1]).slice(0, 25) };
+    md('iOS (sibling dataset) US top-10 slots on the same generic keywords: ' + total + ' over ' + kwSeen.size + ' keywords — ' + stats.ios_us_generic_top10_slots.by_developer_top25.map(([k, v]) => `${k} ${v}`).join(', '));
+  }
+  const cnt = (v) => rows.filter((r) => r.ios_match === v).length;
+  stats.android_vs_ios = { ios_dataset: 'ios/ios_apps_master.csv', ios_dataset_modified_utc: iosStat.mtime.toISOString(), ios_apps: ios.length, android_candidates: rows.length, same_publisher: cnt('same_publisher'), same_brand_name_other_legal_entity: cnt('same_brand_name_other_legal_entity'), lookalike_title_other_publisher: cnt('lookalike_title_other_publisher'), none: cnt('none'), note: 'automatic name / developer / bundle-id matching against the project iOS dataset; "none" and "lookalike" mean no same-publisher iOS app was found in that dataset, not proof of absence from the App Store' };
   md('## Android vs iOS presence (project iOS dataset)');
   md(JSON.stringify(stats.android_vs_ios));
-  md('No iOS match (Android-only candidates), by installs:');
-  table(['app', 'developer (country)', 'segment', 'max installs', 'ratings', 'Play kw top10', 'Play best free', 'match note'], rows.filter((r) => r.ios_match === 'no').slice(0, 70).map((r) => [short(r.title, 30), `${short(r.developer, 18)} (${byId.get(r.app_id).developer_country_iso2})`, segShort(r.segment), fmtN(num(r.max_installs)), fmtN(num(r.ratings)), r.play_keywords_top10_us, r.play_best_hf_free_rank || '–', r.match_basis || 'no developer or brand match']));
-  md('Matched but far more visible on Play (Play kw top10 ≥ 5 and iOS kw top10 ≤ 1, or ≥5M installs with no iOS chart rank and iOS kw top10 = 0):');
-  table(['app', 'segment', 'max installs', 'Play kw top10', 'iOS kw top10', 'iOS kw ranked', 'iOS best free', 'iOS best gross', 'iOS name', 'basis'], rows.filter((r) => r.ios_match === 'yes' && ((r.play_keywords_top10_us >= 5 && Number(r.ios_kw_top10_us) <= 1) || (num(r.max_installs) >= 5e6 && Number(r.ios_kw_top10_us) === 0 && !r.ios_best_hf_free_rank && !r.ios_best_hf_grossing_rank))).slice(0, 40).map((r) => [short(r.title, 28), segShort(r.segment), fmtN(num(r.max_installs)), r.play_keywords_top10_us, r.ios_kw_top10_us, r.ios_kw_ranked_us, r.ios_best_hf_free_rank || '–', r.ios_best_hf_grossing_rank || '–', short(r.ios_name, 28), r.match_basis]));
-  md('All matches (review): ' + rows.filter((r) => r.ios_match === 'yes').map((r) => `${short(r.title, 24)} [${short(r.developer, 14)}] => ${short(r.ios_name, 24)} [${short(r.ios_developer, 14)}] (${r.match_basis}; Play ${r.play_keywords_top10_us}/${r.play_keywords_ranked_us}, iOS ${r.ios_kw_top10_us}/${r.ios_kw_ranked_us})`).join(' ;; '));
-  md('Matched and strong on both (for contrast): ' + rows.filter((r) => r.ios_match === 'yes' && Number(r.ios_kw_top10_us) >= 5).slice(0, 25).map((r) => `${short(r.title, 20)} (Play ${r.play_keywords_top10_us} / iOS ${r.ios_kw_top10_us})`).join('; '));
+  const gymish = (r) => ['strength_tracker', 'ai_planner', 'programs_coaching', 'niche_discipline'].includes(r.segment) || ['gym_variant', 'home_gym_generic'].includes(r.subsegment);
+  md('Gym / strength apps (incl. gym variants) — review table:');
+  table(['app', 'developer (cc)', 'seg', 'installs', 'Play kw10/ranked', 'iOS status', 'iOS name', 'iOS developer', 'iOS kw10/ranked', 'iOS best free/gross'], rows.filter(gymish).slice(0, 110).map((r) => [short(r.title, 28), `${short(r.developer, 16)} (${byId.get(r.app_id).developer_country_iso2})`, segShort(r.segment), fmtN(num(r.max_installs)), `${r.play_keywords_top10_us}/${r.play_keywords_ranked_us}`, r.ios_match.replace('same_brand_name_other_legal_entity', 'brand≈').replace('lookalike_title_other_publisher', 'lookalike').replace('same_publisher', 'same'), short(r.ios_name, 26), short(r.ios_developer, 18), r.ios_match === 'none' ? '' : `${r.ios_kw_top10_us}/${r.ios_kw_ranked_us}`, r.ios_match === 'none' ? '' : `${r.ios_best_hf_free_rank || '–'}/${r.ios_best_hf_grossing_rank || '–'}`]));
+  md('Home-workout apps without a same-publisher iOS match: ' + rows.filter((r) => !gymish(r) && !['same_publisher', 'same_brand_name_other_legal_entity'].includes(r.ios_match)).slice(0, 40).map((r) => `${short(r.title, 24)} [${short(r.developer, 14)}] ${fmtN(num(r.max_installs))}`).join('; '));
   md();
 }
 

@@ -311,31 +311,67 @@ TO_COMP = re.compile(
     r"|(?:free|for free|cheaper|better) (?:on|with|at|from|in)|not as good as|(?:can'?t|doesn'?t|cannot|does not) (?:compare|compete)|(?:worse|less \w+) than", re.I)
 
 
-def direction(text, s, e, rating):
-    before = text[max(0, s - 70):s]
-    after = text[e:e + 70]
-    ctx_b, ctx_a = before.lower(), after.lower()
-    to_app = bool(TO_APP.search(ctx_b))
-    to_comp = bool(TO_COMP.search(ctx_b)) or bool(re.match(r"\s*(?:app )?(?:is|was|are|has|does|did|offers?|gives?|lets?) (?:so much |much |way |far |a lot |actually |still )?(?:better|easier|cheaper|free|superior|more|it)", ctx_a))
+YT_AD = re.compile(r"ads? on you ?tube|you ?tube ads?|advert\w+ on you ?tube|commercial on you ?tube|you ?tube advert|you ?tube platform with|you ?tube did me|you ?tuber\b", re.I)
+YT_FEATURE = re.compile(r"you ?tube (?:links?|demo|tutorial|music|tv|vedi|videos? (?:for instruction|which show|that explain|to show|they hand))|link\w* (?:to )?(?:a )?you ?tube|redirects? you to you ?tube"
+                        r"|is a you ?tube link|(?:love|like|appreciate) the you ?tube|from you ?tube videos they|have you ?tube to watch|casts? (?:fine )?from you ?tube|listening to you ?tube"
+                        r"|on you ?tube while|sponsor on you ?tube|subscribe to \w+ on you ?tube|record a you ?tube|email, you ?tube|links to you ?tube", re.I)
+YT_TO_APP = re.compile(r"better than (?:those |any |the )?you ?tube|unlike you ?tube|instead of you ?tube|used to (?:watch|follow|use|do)\b.{0,40}you ?tube|tried\b.{0,40}you ?tube"
+                       r"|(?:drive|will|time|patience) to (?:find|search|look)\b.{0,40}you ?tube|trawling through you ?tube|trying to find the right you ?tube|looking at you ?tube"
+                       r"|done lots of you ?tube|don'?t want to watch \w+ on you ?tube|stuck using you ?tube", re.I)
+PT_TO_APP = re.compile(r"(?:like|as if|feels? like|felt like) (?:i |you |we )?(?:have|having|had|got|a|an|my|your|i'?m (?:with|working with))\b.{0,30}personal trainer"
+                       r"|(?:my|your|his|her) (?:own |very own |pocket |new |back ?up |virtual )*personal trainer|personal trainer (?:in|at|on|right|by|with you|there|24|for \$|for a fraction|at home|incorporated)"
+                       r"|(?:cheaper|better|easier|more effective|less expensive) th[ae]n (?:a |an |any |getting a |paying a |hiring a |my )?(?:gym or |gym membership or (?:actual )?)?personal trainer"
+                       r"|fraction of (?:the cost|the price|what)|(?:can'?t|cannot|couldn'?t|could not|can not) afford (?:a |an )?personal trainer|(?:don'?t|no|without|not) (?:need|needing|want)(?: for)? (?:a |an )?personal trainer"
+                       r"|(?:stopped paying|wasting money on|spend money on|enough money for|compared to (?:a |getting a |a gym membership or actual )?|transition from seeing|next best thing to having|mimics what|same to the one i had with|acts like|is like|virtual|free|best) (?:a |an |my )?personal trainer"
+                       r"|personal trainer (?:app|for my close)|had (?:a |few |a few )?personal trainers? (?:before|come|years ago|that)|worked with personal trainers|exercised with a personal trainer|paid lots of money for a personal trainer", re.I)
+PT_TO_COMP = re.compile(r"stick with my personal trainer|(?:needed|need) is a human personal trainer|would get a personal trainer|have a personal trainer for the same price|between a personal trainer|get a plan from an actual", re.I)
+PT_SELF = re.compile(r"(?:i'?m|i am|as|was|i as) (?:a |an )?(?:professional |retired |really fit |certified |former |licensed )*personal trainer", re.I)
+
+
+def direction(name, text, s, e, rating):
+    """Return (direction, mention_type).  direction in favours_this_app / favours_competitor / unclear."""
+    ctx = text[max(0, s - 120):e + 90]
+    if name == "YouTube":
+        if YT_AD.search(ctx):
+            return "unclear", "where_the_app_was_advertised"
+        if YT_FEATURE.search(ctx):
+            return "unclear", "in_app_youtube_links_or_other"
+        if YT_TO_APP.search(ctx):
+            return "favours_this_app", "replaced_youtube_workouts"
+        if rating <= 3:
+            return "favours_competitor", "free_on_youtube"
+        return "unclear", "other"
+    if name == "Personal trainer (human)":
+        if PT_SELF.search(ctx):
+            return "unclear", "reviewer_is_or_was_a_trainer"
+        if PT_TO_COMP.search(ctx):
+            return "favours_competitor", "would_rather_have_a_human_trainer"
+        if PT_TO_APP.search(ctx) and rating >= 3:
+            return "favours_this_app", "app_as_personal_trainer_substitute"
+        return "unclear", "other"
+    before = text[max(0, s - 70):s].lower()
+    after = text[e:e + 70].lower()
+    to_app = bool(TO_APP.search(before))
+    to_comp = bool(TO_COMP.search(before)) or bool(re.match(r"\s*(?:app )?(?:is|was|are|has|does|did|offers?|gives?|lets?) (?:so much |much |way |far |a lot |actually |still )?(?:better|easier|cheaper|free|superior|more|it)", after))
     if to_app and not to_comp:
-        return "favours_this_app"
+        return "favours_this_app", "heuristic"
     if to_comp and not to_app:
-        return "favours_competitor"
-    return "unclear"
+        return "favours_competitor", "heuristic"
+    return "unclear", "heuristic"
 
 
+# manual direction codes for mentions that were read one by one (keyed by the first 8 characters of rid)
 overrides = {}
 if os.path.exists(OVERRIDES):
     for r in csv.DictReader(open(OVERRIDES, encoding="utf-8")):
-        overrides[(r["rid"], r["competitor"])] = r["direction"]
+        overrides[(r["rid8"], r["competitor"])] = (r["direction"], r.get("note", ""))
 
 SELF = {"betterme": {"BetterMe"}, "justfit": {"JustFit"}, "muscle_booster": {"Muscle Booster"}, "madmuscles": {"MadMuscles"},
-        "lazyfit": {"LazyFit"}, "fitcoach": {"FitCoach", "Wall Pilates / other quiz apps"}, "gymverse": {"Gymverse"},
+        "lazyfit": {"LazyFit"}, "fitcoach": {"FitCoach"}, "gymverse": {"Gymverse"},
         "fitify": {"Fitify"}, "seven": {"Seven (app)"}, "planet_fitness": {"Planet Fitness"},
         "home_workout": {"Leap Fitness apps"}, "six_pack": {"Leap Fitness apps"}, "gym_workout_tracker_leap": {"Leap Fitness apps"},
-        "thirty_day_fitness_leap": {"Leap Fitness apps", "30 Day Fitness"}, "thirty_day_fitness_bs": {"30 Day Fitness"},
-        "fitness_coach_leap": {"Leap Fitness apps"}, "workout_for_women_leap": {"Leap Fitness apps"},
-        "fitness_coach_luni": set(), "workout_for_women": set(), "vgfit": set()}
+        "thirty_day_fitness_leap": {"Leap Fitness apps"}, "fitness_coach_leap": {"Leap Fitness apps"},
+        "workout_for_women_leap": {"Leap Fitness apps"}}
 snip_rows = []
 for r in recs:
     txt = r["_txt"]
@@ -346,15 +382,20 @@ for r in recs:
         if not m:
             continue
         s, e = m.start(), m.end()
-        d = overrides.get((r["rid"], name)) or direction(txt, s, e, r["rating"])
+        d, mtype = direction(name, txt, s, e, r["rating"])
+        src = "rule"
+        if (r["rid"][:8], name) in overrides:
+            d, note = overrides[(r["rid"][:8], name)]
+            mtype = note or mtype
+            src = "manual"
         snippet = re.sub(r"\s+", " ", txt[max(0, s - 110):e + 110]).strip()
         snip_rows.append({"app_key": r["app_key"], "app": r["app"], "store": r["store"], "country": r["country"],
                           "date": r["date"][:10], "rating": r["rating"], "competitor": name, "kind": kind,
-                          "direction": d, "direction_source": "manual" if (r["rid"], name) in overrides else "heuristic",
+                          "direction": d, "mention_type": mtype, "direction_source": src,
                           "snippet": snippet, "rid": r["rid"]})
 snip_rows.sort(key=lambda x: (order[x["app_key"]], x["store"], x["competitor"], x["date"]))
 write_csv("competitor_mention_snippets_massmarket.csv",
-          ["app_key", "app", "store", "country", "date", "rating", "competitor", "kind", "direction", "direction_source", "snippet", "rid"],
+          ["app_key", "app", "store", "country", "date", "rating", "competitor", "kind", "direction", "mention_type", "direction_source", "snippet", "rid"],
           [x for x in snip_rows if x["direction"] != "not_a_mention"])
 agg = collections.defaultdict(list)
 for x in snip_rows:

@@ -1,0 +1,61 @@
+rank_by_au_ratings,app,seller,segment,subsegment,au_ratings,us_ratings,rank_by_us_ratings_same_set,au_skew_index,australian_seller_pty_ltd,au_hf_free_rank,au_hf_grossing_rank,us_hf_free_rank,us_hf_grossing_rank,gb_ratings,ca_ratings,de_ratings,last_update,app_id,source,as_of
+1,Workout for Women: Home & Gym,Fast Builder Limited,massmarket_home_workout,curated_publisher,46297,532750,1,1.3,False,,,,,83138,59484,6234,2026-12-05,839285684,https://apps.apple.com/au/app/id839285684,2026-12-11
+2,Nike Training Club,"Nike, Inc",programs_coaching,,32448,283760,4,1.8,False,98,,,,55667,72670,40644,2026-05-19,301521403,https://apps.apple.com/au/app/id301521403,2026-12-11
+3,evvr. Program,Australian Life Tech Pty Ltd,programs_coaching,,29083,72,523,6185.8,True,,,,,90,22,8,2026-11-02,1343415654,https://apps.apple.com/au/app/id1343415654,2026-12-11
+4,Hevy - Workout Tracker Gym Log,Hevy Studios S.L.,strength_tracker,,20535,108325,9,2.9,False,9,18,25,34,33373,23649,14438,2026-12-09,1458862350,https://apps.apple.com/au/app/id1458862350,2026-12-11
+5,FitOn Workouts & Fitness Plans,FitOn Inc.,programs_coaching,,14287,282650,5,0.8,False,,,,,30095,43623,4305,2026-10-02,1442473191,https://apps.apple.com/au/app/id1442473191,2026-12-11
+6,Strong Workout Tracker Gym Log,Strong Fitness PTE Limited,strength_tracker,,13420,108575,8,1.9,False,,32,,55,23932,13032,10139,2026-12-08,464254577,https://apps.apple.com/au/app/id464254577,2026-12-11
+7,LADDER Strength Training Plans,"Ladder Technologies, Inc.",programs_coaching,,12121,233436,6,0.8,False,44,6,7,2,16743,27944,746,2026-12-04,1502936453,https://apps.apple.com/au/app/id1502936453,2026-12-11
+8,Centr: Strength & Fitness App,CH Digital Pty Ltd,programs_coaching,,12022,21475,28,8.6,True,,14,,54,5326,3964,1160,2026-11-16,1382530817,https://apps.apple.com/au/app/id1382530817,2026-12-11
+9,Move With Us,Global Fitness Pty Ltd,programs_coaching,,10921,7319,64,22.9,True,,23,,,544,1061,115,2026-12-09,1523442465,https://apps.apple.com/au/app/id1523442465,2026-12-11
+10,KIC Wellness,Kic App Pty Ltd,programs_coaching,,10913,667,232,250.6,True,,17,,,546,282,173,2026-12-08,1438803205,https://apps.apple.com/au/app/id1438803205,2026-12-11
+11,Gymverse: Gym Workout Planner,FITNESS22 LTD,massmarket_home_workout,curated_publisher,10874,165800,7,1.0,False,,49,,37,21145,11008,1034,2026-12-09,1048454034,https://apps.apple.com/au/app/id1048454034,2026-12-11
+12,Fitbod: Workout & Gym Planner,Fitbod Inc.,ai_planner,,9948,292250,3,0.5,False,73,24,34,24,16545,25392,1770,2026-12-10,1041517543,https://apps.apple.com/au/app/id1041517543,2026-12-11
+13,Sweat: Fitness App For Women,The Bikini Body Training Company Pty Ltd,programs_coaching,,9114,43405,18,3.2,True,,7,,28,5713,8500,2523,2026-12-03,1049234587,https://apps.apple.com/au/app/id1049234587,2026-12-11
+14,Transform by Fitaz,Fitaz Health Pty Ltd,programs_coaching,,8811,441,276,306.0,True,,73,,,118,110,20,2026-09-26,1438373600,https://apps.apple.com/au/app/id1438373600,2026-12-11
+15,Stronglifts 5x5 Workout Plan,Stronglifts Limited,strength_tracker,single_program,6751,77003,13,1.3,False,,,,,14512,8076,1208,2026-10-22,488580022,https://apps.apple.com/au/app/id488580022,2026-12-11
+16,Liftoff - Ranked Gym Workouts,Liftoff Labs Inc.,strength_tracker,,6309,107075,11,0.9,False,35,36,33,36,16496,12923,5403,2026-12-08,6448081563,https://apps.apple.com/au/app/id6448081563,2026-12-11
+17,SugarWOD,Daxko LLC,niche_discipline,crossfit_hyrox,6179,91191,12,1.0,False,,,,,5665,8074,1627,2026-12-09,665516348,https://apps.apple.com/au/app/id665516348,2026-12-11
+18,V Shred: Nutrition & Fitness,V Shred LLC,programs_coaching,,4964,107720,10,0.7,False,,,,,6601,7834,451,2026-12-11,1442111093,https://apps.apple.com/au/app/id1442111093,2026-12-11
+19,Keep - AI 运动教练,"Beijing Calorie Technology Co., Ltd.",programs_coaching,,4757,16542,34,4.4,False,,,,,2094,4617,992,2026-12-07,952694580,https://apps.apple.com/au/app/id952694580,2026-12-11
+20,JEFIT Workout Plan Gym Tracker,Jefit Inc.,strength_tracker,,4376,47554,16,1.4,False,,,,,6210,7059,1331,2026-12-05,449810000,https://apps.apple.com/au/app/id449810000,2026-12-11
+21,Tammy Fit,TH IP PTY LTD,programs_coaching,,4041,5634,79,11.0,True,,,,,1510,1339,303,2026-12-04,1333303155,https://apps.apple.com/au/app/id1333303155,2026-12-11
+22,ALO Wellness Club,"Alo, LLC",programs_coaching,,3791,35375,22,1.6,False,69,,96,,6104,7606,2538,2026-09-24,601617403,https://apps.apple.com/au/app/id601617403,2026-12-11
+23,Freeletics: Workouts & Fitness,Freeletics GmbH,ai_planner,,3675,22302,27,2.5,False,,,,,10651,5699,53163,2026-12-07,654810212,https://apps.apple.com/au/app/id654810212,2026-12-11
+24,LES MILLS+: home workout app,Les Mills Media Limited,programs_coaching,,3655,9675,52,5.8,False,,89,,,6403,1999,1013,2026-12-10,1483001711,https://apps.apple.com/au/app/id1483001711,2026-12-11
+25,Aaptiv: #1 Audio Fitness App,AAPTIV INC.,programs_coaching,,2109,57662,14,0.6,False,,,,,3030,3249,190,2026-11-03,869058995,https://apps.apple.com/au/app/id869058995,2026-12-11
+26,EvolveYou: Strength For Women,EvolveYou App Ltd,programs_coaching,,2046,19757,30,1.6,False,,98,,,10206,3444,992,2026-12-08,1446735127,https://apps.apple.com/au/app/id1446735127,2026-12-11
+27,Fitness App: Gym Workout Plan,FITNESS ONLINE MChJ,programs_coaching,,2010,37642,21,0.8,False,,,,,9173,6841,18610,2026-11-26,1114387800,https://apps.apple.com/au/app/id1114387800,2026-12-11
+28,RepCount - Gym Workout Tracker,Siper Apps AB,strength_tracker,,1921,13690,39,2.1,False,,,,,5283,2141,2292,2026-11-25,594982044,https://apps.apple.com/au/app/id594982044,2026-12-11
+29,Stronger - Gym Workout Planner,Atlas Smart Technologies LTD,strength_tracker,planner,1798,18234,32,1.5,False,,,,,6329,1489,723,2026-12-07,1621719397,https://apps.apple.com/au/app/id1621719397,2026-12-11
+30,Zing AI: Home & Gym Workouts,Zing Coach Inc.,ai_planner,,1718,30782,24,0.9,False,,,,,3496,2273,643,2026-12-08,1552207792,https://apps.apple.com/au/app/id1552207792,2026-12-11
+31,Fitness AI Gym Workout Planner,FitnessAI Inc.,ai_planner,,1711,56041,15,0.5,False,,,,,3253,1903,520,2026-12-02,1446224156,https://apps.apple.com/au/app/id1446224156,2026-12-11
+32,Fitness Buddy Home Gym Workout,"Kodeon, Inc.",massmarket_home_workout,,1698,22945,26,1.1,False,,,,,3055,2149,251,2026-10-29,514780106,https://apps.apple.com/au/app/id514780106,2026-12-11
+33,GymStreak: AI Personal Trainer,GymStreak Ltd,ai_planner,,1628,15903,35,1.6,False,,,,,5118,2193,1023,2026-08-27,1371187280,https://apps.apple.com/au/app/id1371187280,2026-12-11
+34,SHRED: Fitness & Gym Workouts,"Shred Labs, LLC",ai_planner,,1557,40512,19,0.6,False,,,,,1006,1587,70,2026-12-02,1439828095,https://apps.apple.com/au/app/id1439828095,2026-12-11
+35,Alive by Whitney Simmons,"Whitney Simmons App, LLC",programs_coaching,,1474,45062,17,0.5,False,,,,42,1661,5050,147,2026-12-10,1488020055,https://apps.apple.com/au/app/id1488020055,2026-12-11
+36,Fitness Buddy+ Workout Trainer,"Kodeon, Inc.",programs_coaching,,1451,11727,44,1.9,False,,,,,1538,920,193,2024-05-20,443646748,https://apps.apple.com/au/app/id443646748,2026-12-11
+37,Emily Skye FIT: Workout App,Emily Skye Fit Pty Ltd,programs_coaching,,1438,2121,139,10.4,True,,,,,822,604,42,2026-11-08,1373096209,https://apps.apple.com/au/app/id1373096209,2026-12-11
+38,SmartGym: Gym & Home Workouts,SmartGym Services LLC,ai_planner,,1283,35290,23,0.6,False,,,,,2440,2150,1564,2026-12-10,922744883,https://apps.apple.com/au/app/id922744883,2026-12-11
+39,AFLETE,Aflete Ltd,programs_coaching,,1281,12898,40,1.5,False,,,,,4524,1925,974,2023-04-02,1144968481,https://apps.apple.com/au/app/id1144968481,2026-12-11
+40,Bodybuilding.com - Fitness App,Dynamo Group LLC,programs_coaching,,1254,29169,25,0.7,False,,,,,1308,2339,134,2026-11-30,1389506691,https://apps.apple.com/au/app/id1389506691,2026-12-11
+41,Arrow: Workout & Macro Tracker,LevelUp App Studios LLC,strength_tracker,,1132,9827,51,1.8,False,,,,,1660,1613,449,2026-12-05,6451746641,https://apps.apple.com/au/app/id6451746641,2026-12-11
+42,Planfit - Gym Workout Planner,Planfit Inc.,ai_planner,,1120,8656,54,2.0,False,,,,,1556,1066,109,2026-12-09,1511876936,https://apps.apple.com/au/app/id1511876936,2026-12-11
+43,Keep Trainer: Gym Workout Log,Calorie Tech Ltd.,ai_planner,,1119,14038,38,1.2,False,,,,,1449,2738,826,2026-06-29,1287964023,https://apps.apple.com/au/app/id1287964023,2026-12-11
+44,Setgraph: Gym Workout Tracker,Setgraph LLC,strength_tracker,,1105,6285,71,2.7,False,,,,,1595,1338,417,2026-11-22,1209781676,https://apps.apple.com/au/app/id1209781676,2026-12-11
+45,Thenx: Calisthenics Training,Calisthenics Online LLC,niche_discipline,calisthenics,1105,12455,41,1.4,False,,,,,1920,1491,1506,2026-09-28,1192413645,https://apps.apple.com/au/app/id1192413645,2026-12-11
+46,MyFitCoach - Workout Planner,MyFitCoach GmbH,ai_planner,,1097,6909,67,2.4,False,,,,,2838,1123,5606,2026-12-04,1484612659,https://apps.apple.com/au/app/id1484612659,2026-12-11
+47,Lyfta: Gym & Workout Tracker,Lindberg Development AS,strength_tracker,,1067,7749,57,2.1,False,25,46,44,,1484,1800,1265,2026-12-09,6443740936,https://apps.apple.com/au/app/id6443740936,2026-12-11
+48,Playbook - Trainers & Workouts,Playbook Technologies Inc,programs_coaching,white_label_coach_app,1045,38037,20,0.4,False,,,,,1448,3190,327,2026-12-09,1107266414,https://apps.apple.com/au/app/id1107266414,2026-12-11
+49,HealthMeter,HealthMeter Tech Inc.,ai_planner,,1010,3885,102,4.0,False,,,,,1739,1128,407,2026-12-07,6747552746,https://apps.apple.com/au/app/id6747552746,2026-12-11
+50,ROXFIT: Hybrid Race Training,ROXFIT Limited,niche_discipline,crossfit_hyrox,1000,4959,87,3.1,False,1,55,46,,3347,718,906,2026-12-07,6476465403,https://apps.apple.com/au/app/id6476465403,2026-12-11
+51,Full Fitness : Workout Trainer,Fulminare Holdings LLC,programs_coaching,,987,10814,48,1.4,False,,,,,1666,2389,459,2024-07-13,536049508,https://apps.apple.com/au/app/id536049508,2026-12-11
+52,Muscle Monster Workout Planner,TechPioneers Limited,ai_planner,,974,11947,43,1.2,False,,,,,1969,2425,1141,2026-12-02,6471547318,https://apps.apple.com/au/app/id6471547318,2026-12-11
+53,uFit AI: Gym Workout Planner,uTech LLC,ai_planner,,961,4371,96,3.4,False,,,,,606,782,703,2026-12-09,6752967140,https://apps.apple.com/au/app/id6752967140,2026-12-11
+54,EMF,EMF FITNESS CENTRE HARBOUR TOWN PTY LTD,programs_coaching,,960,1,1020,14701.4,True,,,,,3,0,1,2026-11-03,1483576967,https://apps.apple.com/au/app/id1483576967,2026-12-11
+55,Pushscroll: Exercise To Scroll,Pushscroll GmbH,niche_discipline,calisthenics,888,18397,31,0.7,False,,,,,2030,1444,1311,2026-12-02,6741765734,https://apps.apple.com/au/app/id6741765734,2026-12-11
+56,Boostcamp: Workout Tracker,BPM Health Co.,strength_tracker,,806,11372,46,1.1,False,,,,,1308,1608,324,2026-12-09,1529354455,https://apps.apple.com/au/app/id1529354455,2026-12-11
+57,Gym Workout: Trainer & Tracker,Fitcraft Technologies Private Limited,strength_tracker,,709,4522,94,2.4,False,,,,,1012,618,198,2026-08-30,1356230320,https://apps.apple.com/au/app/id1356230320,2026-12-11
+58,Macrofit Fitness,MacroFit Inc,programs_coaching,,682,5770,75,1.8,False,,,,,1188,725,310,2026-11-04,1444767766,https://apps.apple.com/au/app/id1444767766,2026-12-11
+59,Muscle & Motion: Strength,Muscle & Motion LTD,programs_coaching,exercise_library,672,7806,56,1.3,False,,,,,1202,1057,576,2026-11-30,1302056349,https://apps.apple.com/au/app/id1302056349,2026-12-11
+60,The Body Coach Workout Planner,The Body Coach Online Nutrition Limited,programs_coaching,,645,373,300,26.5,False,,,,,39800,166,177,2026-12-09,1502129212,https://apps.apple.com/au/app/id1502129212,2026-12-11

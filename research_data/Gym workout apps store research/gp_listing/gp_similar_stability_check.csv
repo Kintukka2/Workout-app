@@ -1,0 +1,16 @@
+app_id,title,first_view_utc,second_view_utc,first_n,second_n,overlap_n,jaccard,top10_overlap_n,same_order_top10,rail_overlap_n
+homeworkout.homeworkouts.noequipment,Home Workout - No Equipment,2026-12-11T08:17:23.301Z,2026-12-11T08:26:46.478Z,50,50,50,1.0,10,False,6
+com.gen.workoutme,BetterMe Well-Being Coach,2026-12-11T08:17:42.512Z,2026-12-11T08:26:47.313Z,50,50,50,1.0,9,False,6
+fitnesscoach.workoutplanner.weightloss,Fitness Coach: Weight Loss,2026-12-11T08:18:01.788Z,2026-12-11T08:26:49.660Z,50,50,50,1.0,10,True,6
+com.asianmobile.gymworkout,Gym Workout Tracker & Fitness,2026-12-11T08:18:20.973Z,2026-12-11T08:26:50.421Z,50,50,50,1.0,10,True,6
+com.evgeniysharafan.tabatatimer,Tabata Timer: Interval Timer,2026-12-11T08:18:40.205Z,2026-12-11T08:26:52.906Z,48,48,48,1.0,10,True,6
+com.fitbod.fitbod,Fitbod: Workout & Gym Planner,2026-12-11T08:18:59.415Z,2026-12-11T08:26:53.642Z,50,50,50,1.0,9,False,6
+net.female.fitness.women.workout,Female Fitness - Women Workout,2026-12-11T08:19:18.642Z,2026-12-11T08:26:56.103Z,50,50,50,1.0,10,True,6
+com.btfit,BTFIT: Online Personal Trainer,2026-12-11T08:19:37.793Z,2026-12-11T08:26:56.783Z,11,11,11,1.0,10,True,6
+com.gymbros.app,Liftoff - Ranked Gym Workouts,2026-12-11T08:19:57.115Z,2026-12-11T08:26:59.314Z,50,50,50,1.0,9,False,6
+com.anytimefitness.userapp,AF App,2026-12-11T08:20:16.264Z,2026-12-11T08:27:00.084Z,35,35,35,1.0,10,False,6
+com.caliberfitness.app,Caliber Strength Training,2026-12-11T08:20:35.508Z,2026-12-11T08:27:02.453Z,50,50,50,1.0,10,True,6
+com.styrkelabbet.Styrkelabbet,StrengthLog – Workout Tracker,2026-12-11T08:20:54.767Z,2026-12-11T08:27:03.311Z,50,50,50,1.0,10,True,6
+com.the.pump,Pump Club: Fitness + Nutrition,2026-12-11T08:21:13.980Z,2026-12-11T08:27:05.720Z,50,42,1,0.011,0,False,6
+com.buffdudes.android,BUFF | Gym Workout Tracker,2026-12-11T08:21:31.600Z,2026-12-11T08:27:06.497Z,50,50,50,1.0,9,False,6
+de.gymmittim.trainingstracker,fin fitnesstracker,2026-12-11T08:21:46.756Z,2026-12-11T08:27:08.036Z,20,20,20,1.0,10,False,5

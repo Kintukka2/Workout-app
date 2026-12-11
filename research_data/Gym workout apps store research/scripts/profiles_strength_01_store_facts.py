@@ -73,6 +73,7 @@ APPS = [
     ("weightliftingapp", "Weightlifting App (Gabriel Asel)", "C", 1266077653, None),
     ("zen5x5", "5x5 Workout - Zen Labs", "C", 1359084503, None),
     ("fitnesspoint", "Fitness Point Pro", "C", 573916046, None),
+    ("fitnesspoint_free", "Fitness Point: Home & Gym", "C", 525094310, None),
     ("liftly", "Liftly", "C", 6762517196, None),
     ("strive", "Strive (Gym Tracker & Log)", "C", 6449553638, "com.koalasoft.gymnasium"),
     ("gymplan", "Gym Workout Planner - Gym Plan", "C", 1041998247, None),

@@ -109,9 +109,23 @@ def store_figures(cfg):
     return out
 
 
+def load_direction_overrides():
+    """Manual direction codes for mentions of named apps (analyst read every such snippet on 2026-12-11).
+    Key: app, store, date, rating, competitor (+ optional text fragment).  direction: labels joined by '+',
+    'none' (mention without a direction) or 'not_a_mention' (false positive of the name pattern)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reviews_ai_coaching_direction_overrides.csv")
+    out = collections.defaultdict(list)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                out[(r["app"], r["store"], r["date"], int(r["rating"]), r["competitor"])].append((r["contains"].lower(), r["direction"]))
+    return out
+
+
 def main():
     cfg = load_config()
     rows = load_corpus()
+    overrides = load_direction_overrides()
     prio = {a["app"]: a["priority"] for a in cfg["apps"]}
     group = {a["app"]: a["group"] for a in cfg["apps"]}
     figs = store_figures(cfg)
@@ -306,14 +320,18 @@ def main():
                 nh = sum(1 for r in high if t in r[tag_field])
                 nr = sum(1 for r in rec if t in r[tag_field])
                 sl, sh = pct(nl, len(low)), pct(nh, len(high))
+                sub = [r for r in rs if r["words"] >= 15]
+                ns = sum(1 for r in sub if t in r[tag_field])
                 out.append({
                     "app": app, "group": g, "store": store, label: t, "n_reviews": len(rs), "n_tagged": n, "share_all_pct": pct(n, len(rs)),
                     "n_recent_feed": len(rec), "share_recent_feed_pct": pct(nr, len(rec)),
+                    "n_15plus_words": len(sub), "share_15plus_words_pct": pct(ns, len(sub)),
                     "n_low_1_2": len(low), "n_tagged_low": nl, "share_low_pct": sl,
                     "n_high_4_5": len(high), "n_tagged_high": nh, "share_high_pct": sh,
                     "low_minus_high_pts": round(sl - sh, 1) if sl != "" and sh != "" else "",
                     "avg_rating_tagged": mean(r["rating"] for r in rs if t in r[tag_field])})
         write_csv(fname, ["app", "group", "store", label, "n_reviews", "n_tagged", "share_all_pct", "n_recent_feed", "share_recent_feed_pct",
+                          "n_15plus_words", "share_15plus_words_pct",
                           "n_low_1_2", "n_tagged_low", "share_low_pct", "n_high_4_5", "n_tagged_high", "share_high_pct",
                           "low_minus_high_pts", "avg_rating_tagged"], out)
 
@@ -337,11 +355,23 @@ def main():
                 labels |= lab
                 if not snippet:
                     snippet = re.sub(r"\s+", " ", text[max(0, s - 110):e + 90]).strip()
+            basis = "pattern"
+            for frag, direction in overrides.get((r["app"], r["store"], r["date"][:10], r["rating"], comp), []):
+                if frag and frag not in text.lower():
+                    continue
+                basis = "manual"
+                if direction == "not_a_mention":
+                    hit = False
+                elif direction == "none":
+                    labels = set()
+                else:
+                    labels = set(direction.split("+"))
             if hit:
-                agg[(r["app"], r["store"])][comp].append((r, labels, snippet))
+                agg[(r["app"], r["store"])][comp].append((r, labels, snippet, basis))
     comp_rows, snip_rows = [], []
 
     def comp_row(app, g, store, comp, items):
+        items = [(r, l, sn) for r, l, sn, _ in items]
         n = len(items)
         ex = sorted(items, key=lambda x: (not x[1], -x[0]["thumbs_up"], -len(x[0]["text"])))[0]
         return {
@@ -364,10 +394,11 @@ def main():
             comp_rows.append(comp_row(app, group[app], store, comp, items))
             total[comp] += items
             total[(comp, store)] += items
-            for r, labels, snippet in items:
+            for r, labels, snippet, basis in items:
                 if labels:
                     snip_rows.append({"app": app, "store": store, "date": r["date"][:10], "rating": r["rating"], "competitor": comp,
-                                      "direction": "+".join(sorted(labels)), "snippet": snippet})
+                                      "competitor_type": COMPETITORS[comp][0], "direction": "+".join(sorted(labels)),
+                                      "direction_basis": basis, "snippet": snippet})
     for comp in COMPETITORS:
         for store in ("app_store", "google_play"):
             if total.get((comp, store)):
@@ -379,7 +410,7 @@ def main():
                "from_app_to_competitor", "says_app_better", "says_competitor_better", "mentions_in_1_2_star", "mentions_in_4_5_star",
                "avg_rating_of_mentions", "example_snippet", "example_store_date_stars"], comp_rows)
     write_csv("competitor_direction_snippets_ai_coaching.csv",
-              ["app", "store", "date", "rating", "competitor", "direction", "snippet"], snip_rows)
+              ["app", "store", "date", "rating", "competitor", "competitor_type", "direction", "direction_basis", "snippet"], snip_rows)
 
     # ------------------------------------------------------------------ inorganic / prompted-review signals
     def norm(t):

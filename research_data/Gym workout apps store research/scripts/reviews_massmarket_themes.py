@@ -132,6 +132,19 @@ FLAGS = {
     "misleading_ad": rx(r"(?:not|nothing) (?:like|what|as) (?:the |was |it )?(?:ad|ads|advert|advertised|advertisement|shown|showed|promised)"
                         r"|false advertis|mislead|(?:the|your|an|their) ads? (?:show|said|say|claim|promis|is|are|was|were)|advertis(?:ed|es|ing) (?:as|that|a|it)"
                         r"|saw (?:an?|the|this|your) (?:ad|advert)|\bfacebook\b|\binstagram\b|\btik ?tok\b|\byoutube ad"),
+    "quiz_before_paywall": rx(r"\bquiz|\bquestionnaire|\bsurvey\b|(?:all|answer(?:ed|ing)?|fill(?:ed|ing)? (?:out|in)|ask(?:s|ed)?(?: you| me)?|through) (?:of )?(?:all )?(?:the|those|these|a bunch of|a lot of|so many|a million|\d+|your|my)? ?(?:personal )?(?:questions|info|information|details)"),
+    "not_free_as_expected": rx(r"(?:says|said|claims?|advertised as|listed as|supposed to be|thought (?:it|this) was) (?:it'?s |its |it is )?free|(?:not|isn'?t|nothing is|is not|ain'?t) (?:actually |really |even )?free"
+                               r"|free (?:app|version|workouts?) (?:is|are) (?:a lie|useless|not|limited)|have to pay (?:just )?(?:to|before|for)|pay (?:before|first|up ?front|to (?:use|see|start|get|access|do anything))"
+                               r"|can'?t (?:do|use|access|see) (?:anything|it|the app|any) (?:without|unless|until)|(?:everything|all|most|nothing)\b.{0,30}(?:locked|pay ?wall|premium|subscription|cost|pay)"
+                               r"|no free (?:trial|version|option|workouts?|content)"),
+    "used_to_be_free": rx(r"used to be free|was (?:once |completely |totally )?free|(?:now|suddenly) (?:you |i |we |it |they )?(?:have|has|had|need|needs|want|wants|make|makes|require|requires|ask|asks|charge|charges|cost|costs|is|are)\b.{0,25}(?:pay|subscri|premium|paywall|locked|money|charge|\$)"
+                          r"|started charging|(?:now|put|hid|hidden|moved) (?:\w+ ){0,3}behind (?:a |the )?pay ?wall|no longer free|(?:took|taken) away (?:the )?free|free (?:before|until|for years)"),
+    "free_praise": rx(r"(?:it'?s|its|it is|that it'?s|is|completely|totally|absolutely|100%|all|and|for) free\b|free (?:app|to use|version is)|(?:no|without|don'?t (?:need|have to)|didn'?t have to) (?:a )?(?:pay|subscri\w+|paying|cost|money)"),
+    "in_app_ads": rx(r"(?:too many|so many|too much|full of|lots? of|tons of|constant|non-?stop|endless|annoying|intrusive|excessive|all the|many|more|every time)\s+(?:\w+\s+)?ads?\b"
+                     r"|\bads? (?:after|between|every|before|during|in between|pop|popping|keep|play|show|are|is|were|all|constantly|everywhere|interrupt|in the middle|for every|to (?:start|unlock|continue|do|use|get))"
+                     r"|(?:watch|watching|sit through|see|seeing|remove|removing|skip|close|get rid of|pay to remove|without|less|fewer|bombard\w* (?:with|by)|interrupted by|forced to watch) (?:an? |the |all (?:the |these )?|so many |these |those |\d+ |any |more )?(?:\w+ )?ads?\b"
+                     r"|\badvert(?:s|isements?)? (?:after|between|every|before|during|pop|keep)|\bad after\b|\b\d+ ?(?:second|sec|s) ads?\b|ad breaks?"),
+    "no_ads_praise": rx(r"\b(?:no|without|zero|not (?:too )?many|few|hardly any|barely any|minimal|limited|doesn'?t have|don'?t have|aren'?t (?:many|any)|free of) (?:annoying |intrusive |any |a lot of |a ton of |too many )?ads?\b|ad[- ]free|ads? (?:are|is)(?:n'?t| not) (?:too |that |very )?(?:bad|annoying|intrusive|many|long)"),
     # --- context of use / audience ----------------------------------------
     "home_context": rx(r"\bat home\b|home workouts?|from home|living room|bedroom|no equipment|without (?:any )?equipment|no gym|(?:don'?t|do not) (?:have|need|go to) (?:a |the )?gym"
                        r"|can'?t (?:afford|get to|go to) (?:a |the )?gym|\bapartment\b|\bhotel\b|\btravel|in my (?:room|house|home|office)|own home|at work\b"),
@@ -172,79 +185,74 @@ FLAGS = {
                        r"|(?:looks?|seems?) (?:like )?(?:it'?s |it is |its )?(?:going to|gonna|will|to) be|excited to (?:start|try|begin|see)|looking forward|can'?t wait to|about to start|starting (?:today|tomorrow|now)"),
 }
 
-# Competitor / alternative names counted in review text.  Patterns are written so
-# that ordinary words ("strong", "seven", "simple", "ladder") only count when used
-# as an app name.  Each entry: canonical name -> (regex, kind).
+# Competitor / alternative names counted in review text.  Patterns are compiled WITHOUT
+# IGNORECASE; case-insensitive parts are wrapped in (?i:...).  Ordinary words that are also
+# app names ("Strong", "Seven", "Simple", "Sweat", "Better Me", "Just Fit", "Daily Burn",
+# "Lose It", "beach body") only count in their capitalised / app-like form.
+# Each entry: canonical name -> (regex, kind).
 COMPETITORS = {
     # dedicated gym / strength trackers and planners
-    "Hevy": (r"\bhevy\b", "tracker"),
-    "Strong (app)": (r"\bStrong (?:app|workout|tracker)\b|\bthe Strong app\b|\bstrong ?app\b", "tracker"),
-    "StrongLifts": (r"\bstrong ?lifts?\b|\b5x5 app\b", "tracker"),
-    "JEFIT": (r"\bjefit\b|\bje fit\b", "tracker"),
-    "Fitbod": (r"\bfitbod\b|\bfit bod\b", "ai_planner"),
-    "Boostcamp": (r"\bboost ?camp\b", "tracker"),
-    "Caliber": (r"\bcaliber\b", "coaching"),
-    "Ladder": (r"\bLadder (?:app|teams?)\b|\bladder app\b", "programs"),
-    "Lyfta": (r"\blyfta\b", "tracker"),
-    "Liftoff": (r"\bliftoff\b|\blift off app\b", "tracker"),
-    "Planfit": (r"\bplanfit\b", "ai_planner"),
-    "FitNotes": (r"\bfit ?notes\b", "tracker"),
-    "Alpha Progression": (r"\balpha progression\b", "tracker"),
-    "Gravl": (r"\bgravl\b", "ai_planner"),
-    "Zing": (r"\bzing (?:coach|app|ai)\b", "ai_planner"),
-    "Freeletics": (r"\bfreeletics\b", "programs"),
+    "Hevy": (r"(?i:\bhevy\b)", "tracker"),
+    "Strong (app)": (r"\bStrong (?:app|App|workout tracker|Workout Tracker)\b|\bSTRONG (?:has|app|is)\b", "tracker"),
+    "StrongLifts": (r"(?i:\bstrong ?lifts?\b)", "tracker"),
+    "JEFIT": (r"(?i:\bjefit\b|\bje fit\b)", "tracker"),
+    "Fitbod": (r"(?i:\bfitbod\b|\bfit bod\b)", "ai_planner"),
+    "Boostcamp": (r"(?i:\bboost ?camp\b)", "tracker"),
+    "Caliber": (r"\bCaliber\b(?! of)", "coaching"),
+    "Ladder": (r"\bLadder (?:app|App|teams?|Teams?)\b", "programs"),
+    "Lyfta": (r"(?i:\blyfta\b)", "tracker"),
+    "Liftoff": (r"(?i:\bliftoff\b)", "tracker"),
+    "Planfit": (r"(?i:\bplanfit\b)", "ai_planner"),
+    "FitNotes": (r"(?i:\bfit ?notes\b)", "tracker"),
+    "Alpha Progression": (r"(?i:\balpha progression\b)", "tracker"),
+    "Gravl": (r"(?i:\bgravl\b)", "ai_planner"),
+    "Zing": (r"\bZing\b", "ai_planner"),
+    "Freeletics": (r"(?i:\bfreeletics\b)", "programs"),
     # programs / content platforms
-    "Nike Training Club": (r"\bnike (?:training|train|app|club|ntc)\b|\bNTC\b|\bnike'?s? (?:training )?app\b", "programs"),
-    "Peloton": (r"\bpeloton\b", "programs"),
-    "Apple Fitness+": (r"\bapple fitness\b|\bfitness ?\+|\bfitness plus\b", "programs"),
-    "Beachbody / BODi": (r"\bbeach ?body\b|\bbodi\b|\bp90x\b|\binsanity\b", "programs"),
-    "Sweat": (r"\bSweat app\b|\bkayla\b", "programs"),
-    "Centr": (r"\bcentr\b", "programs"),
-    "FitOn": (r"\bfit ?on app\b|\bfiton\b", "programs"),
-    "Sworkit": (r"\bsworkit\b", "programs"),
-    "Daily Burn": (r"\bdaily ?burn\b", "programs"),
-    "Alo Moves": (r"\balo moves\b", "programs"),
-    "Obe / Les Mills / other studios": (r"\bles mills\b|\bobe fitness\b|\bbarre3\b", "programs"),
-    "YouTube": (r"\byou ?tube\b", "free_alternative"),
-    "Chloe Ting": (r"\bchloe ting\b", "free_alternative"),
-    "ChatGPT / AI chatbots": (r"\bchat ?gpt\b|\bgemini\b|\bclaude\b|\bcopilot\b", "free_alternative"),
-    "Personal trainer (human)": (r"personal trainer|\bPT sessions?\b", "human_alternative"),
+    "Nike Training Club": (r"(?i:\bnike (?:training|train|app|club|\(?ntc\)?)|\bnike'?s? (?:training )?app\b)|\bNTC\b|\bntc\b", "programs"),
+    "Peloton": (r"(?i:\bpeloton\b)", "programs"),
+    "Apple Fitness / Fitness+": (r"(?i:\bapple fitness\b|\bfitness ?\+)", "programs_or_platform"),
+    "Beachbody / BODi": (r"(?i:\bbeachbody\b|\bp90x\b)|\bBeach ?[Bb]ody\b|\bBODi\b|\bInsanity\b", "programs"),
+    "Sweat": (r"\bSweat app\b|\bSWEAT app\b", "programs"),
+    "Centr": (r"\bCentr\b", "programs"),
+    "FitOn": (r"(?i:\bfit ?on app\b|\bfiton\b)", "programs"),
+    "Sworkit": (r"(?i:\bsworkit\b)", "programs"),
+    "Daily Burn": (r"\bDaily ?Burn\b|(?i:\bdailyburn\b)", "programs"),
+    "Alo Moves": (r"(?i:\balo moves\b)", "programs"),
+    "Les Mills / other studio apps": (r"(?i:\bles mills\b|\bobe fitness\b|\bbarre3\b)", "programs"),
+    "YouTube": (r"(?i:\byou ?tube\b)", "free_alternative"),
+    "Chloe Ting": (r"(?i:\bchloe ting\b)", "free_alternative"),
+    "ChatGPT / AI chatbots": (r"(?i:\bchat ?gpt\b)|\bGemini\b|\bClaude\b|\bCopilot\b", "free_alternative"),
+    "Personal trainer (human)": (r"(?i:personal trainers?)", "human_alternative"),
     # diet / weight-loss apps
-    "MyFitnessPal": (r"my ?fitness ?pal\b|\bMFP\b", "nutrition"),
-    "Noom": (r"\bnoom\b", "nutrition"),
-    "Lose It!": (r"\blose ?it app\b|\bLose It\b", "nutrition"),
-    "WeightWatchers": (r"weight ?watchers|\bWW app\b", "nutrition"),
-    "Simple (fasting)": (r"\bSimple app\b|\bsimple fasting\b", "nutrition"),
-    "Lasta / Zero / fasting apps": (r"\blasta\b|\bzero app\b|\bfastic\b", "nutrition"),
-    # wearable platforms as alternatives
-    "Fitbit": (r"\bfitbit\b", "wearable"),
-    "Garmin": (r"\bgarmin\b", "wearable"),
-    "Samsung Health": (r"samsung health", "wearable"),
-    "Strava": (r"\bstrava\b", "wearable"),
+    "MyFitnessPal": (r"(?i:my ?fitness ?pal\b)|\bMFP\b", "nutrition"),
+    "Noom": (r"(?i:\bnoom\b)", "nutrition"),
+    "Lose It!": (r"(?i:\blose ?it app\b)|\bLose It!|\bLoseIt\b", "nutrition"),
+    "WeightWatchers": (r"(?i:weight ?watchers)", "nutrition"),
+    "Simple (fasting)": (r"\bSimple fasting\b|\bthe Simple app\b", "nutrition"),
+    # wearable platforms / health hubs (integration partners rather than rivals)
+    "Fitbit": (r"(?i:\bfitbit\b|\bfit bit\b)", "wearable_integration"),
+    "Garmin": (r"(?i:\bgarmin\b)", "wearable_integration"),
+    "Samsung Health": (r"(?i:samsung health)", "wearable_integration"),
+    "Strava": (r"(?i:\bstrava\b)", "wearable_integration"),
     # gym chains
-    "Planet Fitness": (r"planet fitness|\bPF app\b", "gym_chain"),
-    "Other gym chains": (r"\bLA fitness\b|\banytime fitness\b|\bgold'?s gym\b|\bcrunch fitness\b|\bymca\b|\b24 hour fitness\b|\bequinox\b|\bpure ?gym\b|\bthe gym group\b", "gym_chain"),
-    # apps in this set (cross-mentions)
-    "BetterMe": (r"\bbetter ?me\b", "massmarket"),
-    "JustFit": (r"\bjust ?fit\b", "massmarket"),
-    "Muscle Booster": (r"\bmuscle ?booster\b", "massmarket"),
-    "MadMuscles": (r"\bmad ?muscles?\b", "massmarket"),
-    "LazyFit": (r"\blazy ?fit\b", "massmarket"),
-    "FitCoach": (r"\bfit ?coach\b", "massmarket"),
-    "Gymverse": (r"\bgymverse\b|\bfitness ?22\b", "massmarket"),
-    "Fitify": (r"\bfitify\b", "massmarket"),
-    "Seven (app)": (r"\bSeven app\b|\b7 ?minute workout app\b|\bthe Seven\b", "massmarket"),
-    "Leap Fitness apps": (r"\bleap fitness\b|\bhome workout app\b", "massmarket"),
-    "30 Day Fitness": (r"\b30 day fitness\b", "massmarket"),
-    "Yoga-Go / WalkFit (Welltech)": (r"\byoga[- ]?go\b|\bwalk ?fit\b", "massmarket"),
-    "Wall Pilates / other quiz apps": (r"\breverse health\b|\bfitcoach\b|\bbend app\b|\bdancebit\b|\borganic fit\b", "massmarket"),
+    "Planet Fitness": (r"(?i:planet fitness)", "gym_chain"),
+    "Other gym chains": (r"(?i:\bLA fitness\b|\banytime fitness\b|\bgold'?s gym\b|\bcrunch fitness\b|\bymca\b|\b24 hour fitness\b|\bequinox\b|\bpure ?gym\b)", "gym_chain"),
+    # apps in this set and their siblings (cross-mentions)
+    "BetterMe": (r"(?i:\bbetterme\b)|\bBetter Me\b", "massmarket"),
+    "JustFit": (r"(?i:\bjustfit\b|\bjust ?fit app\b|\bjust fit is free\b)|\bJust ?Fit\b", "massmarket"),
+    "Muscle Booster": (r"(?i:\bmuscle ?booster\b)", "massmarket"),
+    "MadMuscles": (r"(?i:\bmad ?muscles?\b)", "massmarket"),
+    "LazyFit": (r"(?i:\blazyfit\b)|\bLazy ?Fit\b", "massmarket"),
+    "FitCoach": (r"(?i:\bfitcoach\b)|\bFit ?Coach\b", "massmarket"),
+    "Gymverse": (r"(?i:\bgymverse\b|\bfitness ?22\b)", "massmarket"),
+    "Fitify": (r"(?i:\bfitify\b)", "massmarket"),
+    "Seven (app)": (r"\bSeven app\b|(?i:\b7 ?minute workout app\b)", "massmarket"),
+    "Leap Fitness apps": (r"(?i:\bleap f[ui]tness\b)", "massmarket"),
+    "Yoga-Go / WalkFit (Welltech)": (r"(?i:\byoga[- ]?go\b)|\bWalkFit\b", "massmarket"),
+    "Reverse Health": (r"(?i:\breverse health\b)", "massmarket"),
 }
-COMPETITOR_RX = {k: (re.compile(p, I if not re.search(r"[A-Z]{2,}|\bStrong|\bLadder|\bSweat|\bSimple|\bSeven|\bLose It", p) else 0), kind)
-                 for k, (p, kind) in COMPETITORS.items()}
-# Case-sensitive entries (ambiguous words) are compiled without IGNORECASE; fix the mixed ones explicitly.
-for _k in ("Nike Training Club", "MyFitnessPal", "WeightWatchers", "Planet Fitness", "Other gym chains",
-           "Personal trainer (human)", "Obe / Les Mills / other studios", "Beachbody / BODi", "Apple Fitness+"):
-    COMPETITOR_RX[_k] = (re.compile(COMPETITORS[_k][0], I), COMPETITORS[_k][1])
+COMPETITOR_RX = {k: (re.compile(p), kind) for k, (p, kind) in COMPETITORS.items()}
 
 
 def full_text(r):

@@ -1,0 +1,97 @@
+app,item,tier,detail,source,as_of
+Strong,Workout logging and history,free,"""can save unlimited workouts""",https://apps.apple.com/us/app/id464254577,2026-12-11
+Strong,Routines (templates),free (capped),3 on free tier; unlimited with PRO,https://apps.apple.com/us/app/id464254577 ; https://help.strongapp.io/article/132-strong-pro,2026-12-11
+Strong,Custom exercises,free,Unlimited (competitor-stated),https://www.hevyapp.com/compare/strong/,2026-12-11
+Strong,"RPE, supersets, set tags, rest timer",free,"Competitor-stated ""free version""",https://www.hevyapp.com/compare/strong/,2026-12-11
+Strong,Charts,paid,"""Access to all Charts""",https://help.strongapp.io/article/132-strong-pro,2026-12-11
+Strong,Body-part measurements,paid,,https://help.strongapp.io/article/132-strong-pro,2026-12-11
+Strong,Plate calculator,paid,"""Plate Calculator is a Strong PRO feature""",https://help.strongapp.io/article/169-plate-calculator,2026-12-11
+Strong,Warm-up calculator,paid,,https://help.strongapp.io/article/132-strong-pro,2026-12-11
+Strong,Themes and custom icons,paid,,https://help.strongapp.io/article/132-strong-pro,2026-12-11
+Strong,CSV export,not stated,Help article does not say whether PRO is needed,https://help.strongapp.io/article/235-export-workout-data,2026-12-11
+Hevy,"Workout logging, no ads",free,Unlimited,https://www.hevyapp.com/compare/strong/,2026-12-11
+Hevy,Routines,free (capped),4 on free tier,https://www.hevyapp.com/hevy-pricing-comparison/,2026-12-11
+Hevy,Custom exercises,free (capped),7 on free tier,https://www.hevyapp.com/hevy-pricing-comparison/,2026-12-11
+Hevy,"Plate calculator, RPE, supersets, set types, rest timer",free,,https://www.hevyapp.com/compare/strong/,2026-12-11
+Hevy,Exercise graphs and muscle-distribution charts,free (capped),Last 3 months only; full history with Pro,https://www.hevyapp.com/compare/strong/,2026-12-11
+Hevy,"Calendar, leaderboards, monthly report, routine library",free,,https://www.hevyapp.com/compare/strong/,2026-12-11
+Hevy,Hevy Trainer (program generator with progression),paid,Hevy Pro,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,Public REST API,paid,Requires Hevy Pro (note 08),DATA/tech/ai_feature_table.csv,2026-12-11
+Hevy,ChatGPT app and Claude connector,free,"Stated to work with free accounts (note 08, search snippet)",DATA/tech/ai_feature_table.csv,2026-12-11
+Hevy,Hevy Coach (trainer platform),paid (separate product),Coach pays; 30-day trial,https://www.hevyapp.com/features/trainer-platform/,2026-12-11
+JEFIT,"Logging, supersets, rest timers, exercise library, calendar, recovery map, PRs, community",free,,https://www.jefit.com/elite,2026-12-11
+JEFIT,Custom exercises,free (capped),Up to 7,https://www.jefit.com/elite,2026-12-11
+JEFIT,Plans kept,free (capped),2,https://www.jefit.com/elite,2026-12-11
+JEFIT,Instant workouts,free (capped),10 lifetime,https://www.jefit.com/elite,2026-12-11
+JEFIT,Apple Watch workouts,free (capped),3 lifetime; watch heart rate and calories are Elite,https://www.jefit.com/elite,2026-12-11
+JEFIT,Progress stats history,free (capped),14 days; lifetime with Elite,https://www.jefit.com/elite,2026-12-11
+JEFIT,Advanced analytics,paid,,https://www.jefit.com/elite,2026-12-11
+JEFIT,"Adaptive Plan, progressive overload, periodization",paid,First four weeks of Adaptive Plan free (competitor-stated),https://www.jefit.com/elite,2026-12-11
+JEFIT,400+ pro-created plans,paid,,https://www.jefit.com/elite,2026-12-11
+Liftoff,"Core workout tracking, ranks on 500+ exercises",free,,https://liftoffrank.com/ ; https://apps.apple.com/us/app/id6448081563,2026-12-11
+Liftoff,"Deeper rank analytics, long-timeframe charts, AI food scanning",paid,Liftoff Pro,https://liftoffrank.com/,2026-12-11
+Lyfta,"Logging, unlimited routines, exercise library with videos, basic progress",free,No ads,https://play.google.com/store/apps/details?id=com.lyfta&hl=en_US&gl=US,2026-12-11
+Lyfta,"Advanced analysis, longer chart ranges, weekly and monthly recaps, muscle-group insights, strength comparisons, extra programs",paid,Lyfta Premium,https://play.google.com/store/apps/details?id=com.lyfta&hl=en_US&gl=US,2026-12-11
+RepCount,"Unlimited workouts, routines, custom exercises; notes; rest timer; sync; offline; Health sync",free,No account or card needed,https://www.repcountapp.com/pricing,2026-12-11
+RepCount,Charts and personal records,paid,,https://www.repcountapp.com/pricing,2026-12-11
+RepCount,Exercise history inside a workout,paid,,https://www.repcountapp.com/pricing,2026-12-11
+RepCount,Supersets and drop sets,paid,,https://www.repcountapp.com/pricing,2026-12-11
+RepCount,CSV export; duplicate routines; copy multiple sets,paid,,https://www.repcountapp.com/pricing,2026-12-11
+Setgraph,Core logging,free (capped),"Limits not itemised; Pro gives ""unlimited access""",DATA/pricing/pricing_matrix.csv,2026-12-11
+Boostcamp,"14,000+ programs, tracker, RPE, rest timers, PR boards, supersets, drop sets, weekly report, program builder",free,,https://www.boostcamp.app/pro,2026-12-11
+Boostcamp,Plate calculator,free (capped),10 uses,https://www.boostcamp.app/pro,2026-12-11
+Boostcamp,Warm-up set generator,free (capped),5 uses,https://www.boostcamp.app/best/workout-logging,2026-12-11
+Boostcamp,Strength Score,free (capped),"Score view free; level, max and balance views Pro",https://www.boostcamp.app/pro,2026-12-11
+Boostcamp,Auto Progression,paid,,https://www.boostcamp.app/pro,2026-12-11
+Boostcamp,Personalized (AI) programs,paid,,https://www.boostcamp.app/pro,2026-12-11
+Boostcamp,"Muscle Tracker, exercise analytics, records and charts",paid,,https://www.boostcamp.app/pro,2026-12-11
+Boostcamp,20+ exclusive coach programs; unlimited custom exercises,paid,,https://www.boostcamp.app/pro,2026-12-11
+StrongLifts 5x5,Entire app,all paid,"""requires a subscription to use""; 7-day trial on yearly plan",DATA/pricing/pricing_matrix.csv,2026-12-11
+FitNotes,Entire app,free,"No ads, no in-app purchases",https://play.google.com/store/apps/details?id=com.github.jamesgay.fitnotes&hl=en_US&gl=US,2026-12-11
+FitNotes,Additional exercise types,paid (separate product),"One-off ""FitNotes Supporter"" app",http://www.fitnotesapp.com/faq/,2026-12-11
+Symmetry,"Logging, social feed, ranks",free,"""Free and ad-free""",https://apps.apple.com/us/app/id6474446718,2026-12-11
+Symmetry,Per-set weight and rep suggestions (progressive overload),paid,Labelled Pro on site; other Pro items not itemised,https://www.symmetry.club/,2026-12-11
+Alpha Progression,"Unlimited logging, 795 exercise videos, manual plans, supersets, drop sets, notes, rest timer, records, measurements, CSV export",free,"No ads, no account",https://alphaprogression.com/en,2026-12-11
+Alpha Progression,"Plan and workout generator, muscle priorities",paid,,https://alphaprogression.com/en,2026-12-11
+Alpha Progression,"Weight and rep recommendations, RIR, periodization, deloads",paid,,https://alphaprogression.com/en,2026-12-11
+Alpha Progression,"Plate calculator, warm-up calculator",paid,,https://alphaprogression.com/en,2026-12-11
+Alpha Progression,"Progress charts, multiple gym profiles, exercise evaluations, custom exercise images",paid,,https://alphaprogression.com/en,2026-12-11
+StrengthLog,"Unlimited logging, custom exercises, PRs, Strength Levels, rest timer, plate calculator, 1RM, measurements, linear progression",free,No ads,https://apps.apple.com/us/app/id1434229662,2026-12-11
+StrengthLog,Programs and templates,free (capped),Five combined,https://www.strengthlog.com/app/,2026-12-11
+StrengthLog,Goals and streaks; friends; progress-photo bundles,free (capped),5 goals/streaks; 25 friends; 5 photo bundles,https://www.strengthlog.com/app/,2026-12-11
+StrengthLog,Full program library; double and triple progression; % of 1RM,paid,,https://apps.apple.com/us/app/id1434229662 ; https://www.strengthlog.com/app/,2026-12-11
+StrengthLog,"RPE / RIR logging, quick set stats",paid,,https://apps.apple.com/us/app/id1434229662,2026-12-11
+StrengthLog,"Advanced statistics, muscle heat maps, Muscles Worked, training reports",paid,,https://apps.apple.com/us/app/id1434229662 ; https://www.strengthlog.com/app/,2026-12-11
+StrengthLog,MCP integration for AI assistants,paid,,https://apps.apple.com/us/app/id1434229662,2026-12-11
+MacroFactor Workouts,Entire app,all paid,No free tier; 7-day trial; bundle with nutrition app $89.99/yr,https://apps.apple.com/us/app/id6737156524,2026-12-11
+Liftosaur,"Logging, about 60 built-in programs, program editor, cloud sync, Health sync, sharing, import and export, PRs",free,Open source,https://www.liftosaur.com/llms.txt,2026-12-11
+Liftosaur,"Graphs, muscle-group views, Week Insights",paid,,https://www.liftosaur.com/llms.txt,2026-12-11
+Liftosaur,Plates calculator,paid,,https://www.liftosaur.com/llms.txt,2026-12-11
+Liftosaur,"Apple Watch app, rest-timer notifications / Live Activity",paid,,https://www.liftosaur.com/llms.txt,2026-12-11
+Liftosaur,REST API keys and MCP account tools,paid,,https://www.liftosaur.com/llms.txt,2026-12-11
+Gym WP,Core app,free,Ads on Android; Premium items not itemised,https://play.google.com/store/apps/details?id=com.lealApps.pedro.gymWorkoutPlan&hl=en_US&gl=US ; https://www.hevyapp.com/hevy-pricing-comparison/,2026-12-11
+Fitbod,Entire app,all paid,"""3-workout free trial"" (competitor-stated)",https://www.boostcamp.app/best/workout-logging ; https://www.hevyapp.com/hevy-pricing-comparison/,2026-12-11
+FitnessAI,Entire app,all paid,"Hard paywall after onboarding (RevenueCat, via note 04)",DATA/pricing/pricing_matrix.csv,2026-12-11
+SmartGym,"Routines, workouts, measures",free (capped),"2 routines, 3 workouts, 2 measures",https://apps.apple.com/us/app/id922744883,2026-12-11
+SmartGym,All other features,paid,7-day trial,https://smartgymapp.com/,2026-12-11
+SmartGym,Student management (trainer mode),paid (separate product),10 / 20 / 50 students tiers,https://apps.apple.com/us/app/id922744883,2026-12-11
+GymStreak,"Plan preview, exercise library, body weight, measurements, progress photos",free,,https://www.gymstreak.com/,2026-12-11
+GymStreak,Logging workouts,paid,"""it is not a free workout logger""",https://www.gymstreak.com/,2026-12-11
+GymStreak,AI coach chat; food logging,paid,,https://www.gymstreak.com/,2026-12-11
+Gravl,Starting the app,free,"""Free to start""; Hevy's table lists no free tier",https://apps.apple.com/us/app/id6450921637,2026-12-11
+Gravl,"Full training plans, Apple Watch app, analytics",paid,Gravl Premium,https://apps.apple.com/us/app/id6450921637,2026-12-11
+Planfit,"Planner with reps and weights, equipment guide, workout log, community",free,"""Free features for a lifetime""; ads on Android",https://apps.apple.com/us/app/id1511876936,2026-12-11
+Planfit,"Real-time workout coach, muscle recovery, performance analysis, Apple Watch",paid,7-day trial,https://apps.apple.com/us/app/id1511876936,2026-12-11
+Dr. Muscle,Entire app,all paid,Free trial without payment info,https://apps.apple.com/us/app/id1073943857,2026-12-11
+JuggernautAI,Entire app,all paid,2-week trial for eligible new users,https://www.juggernautai.app/,2026-12-11
+Freeletics,"34 bodyweight HIIT workouts, 100+ exercises, community",free,,https://apps.apple.com/us/app/id654810212,2026-12-11
+Freeletics,"Coach: personalised plans, 700+ exercises, Training Journeys",paid,14-day money-back guarantee,https://apps.apple.com/us/app/id654810212,2026-12-11
+Ladder,Entire app,all paid,"7-day trial without card; PRO, ELITE and ""+"" tiers",https://www.joinladder.com/,2026-12-11
+Ladder,1-on-1 coach chat and form checks,paid,ELITE only,https://www.joinladder.com/,2026-12-11
+Ladder,"Offline downloads, all teams",paid,"""+"" upgrade ($15/mo)",https://www.joinladder.com/,2026-12-11
+Caliber,"Unlimited workouts, 800+ exercises, tutorials, Circles, Apple Health, AI connectors",free,,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Caliber,"120+ plans, Strength Score, Strength Balance, custom exercises, supersets, swaps, progress photos, nutrition targets",paid,Caliber Plus,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Caliber,1-on-1 coaching,paid (separate product),Premium coaching,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Future,Entire service,all paid,Human coaching membership,https://apps.apple.com/us/app/id1288178982,2026-12-11
+Peloton Strength+,Entire app,all paid,"Strength+ membership $9.99/mo, or included with All-Access, Guide, App+",https://apps.apple.com/us/app/id6476712925,2026-12-11
+Zing AI,Free allowance,not stated,Not found,DATA/pricing/pricing_matrix.csv,2026-12-11

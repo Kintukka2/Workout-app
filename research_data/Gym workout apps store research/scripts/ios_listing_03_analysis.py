@@ -93,6 +93,11 @@ prv = pd.read_csv(os.path.join(OUT_DIR, "ios_privacy_labels.csv"), dtype={"app_i
 prvd = pd.read_csv(os.path.join(OUT_DIR, "ios_privacy_labels_detail.csv"), dtype={"app_id": str})
 prom = pd.read_csv(os.path.join(OUT_DIR, "ios_promoted_iap.csv"), dtype={"app_id": str})
 appset = pd.read_csv(os.path.join(OUT_DIR, "ios_listing_app_set.csv"), dtype={"app_id": str})
+# all summary statistics describe the US storefront; the two apps that are not
+# sold in the US (GB fallback page) stay in the datasets but out of the statistics
+ver = ver[ver.source_country == "us"].copy()
+prv = prv[prv.source_country == "us"].copy()
+prvd = prvd[prvd.source_country == "us"].copy()
 
 ok = td[td.fetch_status == "ok"].copy()
 us = ok[ok.country == "us"].copy()
@@ -159,25 +164,27 @@ per_app["price_testing_signal"] = (
 save(seg_sorted(per_app).sort_values(["segment", "rating_count"], ascending=[True, False]),
      "summary_iap_per_app.csv")
 
-sku_seg = per_app.groupby("segment").agg(
-    apps=("app_id", "count"),
-    apps_with_iap_list=("n_skus", lambda s: int((s > 0).sum())),
+# SKU statistics are computed over apps that show an In-App Purchases list
+with_list = per_app[per_app.n_skus > 0]
+sku_seg = with_list.groupby("segment").agg(
+    apps_with_iap_list=("app_id", "count"),
     median_skus=("n_skus", "median"),
     share_at_10_cap_pct=("n_skus", lambda s: pct((s >= 10).mean())),
     median_distinct_prices=("n_distinct_prices", "median"),
     share_2plus_prices_same_period_pct=("price_testing_signal", lambda s: pct(s.mean())),
     share_promo_legacy_named_pct=("n_promo_or_legacy_named_skus", lambda s: pct((s > 0).mean())),
 ).reset_index()
+sku_seg.insert(1, "apps", sku_seg.segment.map(per_app.groupby("segment").size()))
 sku_seg = seg_sorted(sku_seg)
 tot = pd.DataFrame([{
-    "segment": "ALL", "apps": len(per_app), "apps_with_iap_list": int((per_app.n_skus > 0).sum()),
-    "median_skus": per_app.n_skus.median(), "share_at_10_cap_pct": pct((per_app.n_skus >= 10).mean()),
-    "median_distinct_prices": per_app.n_distinct_prices.median(),
-    "share_2plus_prices_same_period_pct": pct(per_app.price_testing_signal.mean()),
-    "share_promo_legacy_named_pct": pct((per_app.n_promo_or_legacy_named_skus > 0).mean())}])
+    "segment": "ALL", "apps": len(per_app), "apps_with_iap_list": len(with_list),
+    "median_skus": with_list.n_skus.median(), "share_at_10_cap_pct": pct((with_list.n_skus >= 10).mean()),
+    "median_distinct_prices": with_list.n_distinct_prices.median(),
+    "share_2plus_prices_same_period_pct": pct(with_list.price_testing_signal.mean()),
+    "share_promo_legacy_named_pct": pct((with_list.n_promo_or_legacy_named_skus > 0).mean())}])
 sku_seg = pd.concat([sku_seg, tot], ignore_index=True)
 save(sku_seg, "summary_iap_sku_count_by_segment.csv")
-out("\nSKUs per app by segment (US):\n" + md_table(sku_seg, floatfmt="%.1f"))
+out("\nSKUs per app by segment (US), apps WITH an IAP list:\n" + md_table(sku_seg, floatfmt="%.1f"))
 
 # price points by segment and period (deduplicated app x price)
 rows = []
@@ -300,6 +307,46 @@ locs = pd.DataFrame(rows)
 save(locs, "summary_iap_au_gb_vs_us.csv")
 out("FX used (ECB reference rates 10 Dec 2026): AUD per USD %.4f, GBP per USD %.4f" % (FX_AUD_PER_USD, FX_GBP_PER_USD))
 out(md_table(locs, floatfmt="%.3f"))
+# robustness check 1: lowest listed price per app and period
+pmin = head.pivot_table(index=["app_id", "inferred_period"], columns="country", values="min").reset_index()
+for c in ("us", "au", "gb"):
+    if c not in pmin:
+        pmin[c] = np.nan
+out("Check with the LOWEST listed price per app and period: median AU/US %.3f (n=%d), GB/US %.3f (n=%d)" % (
+    (pmin.au / pmin.us).median(), int((pmin.au / pmin.us).notna().sum()),
+    (pmin.gb / pmin.us).median(), int((pmin.gb / pmin.us).notna().sum())))
+# robustness check 2: SKUs matched by a name that is unique in both lists (period not needed)
+uniq_rows = []
+for aid, g in iap[iap.price > 0].groupby("app_id"):
+    lists = {c: gg for c, gg in g.groupby("country")}
+    if "us" not in lists:
+        continue
+    us_names = lists["us"].iap_name.value_counts()
+    for c in ("au", "gb"):
+        if c not in lists:
+            continue
+        loc_names = lists[c].iap_name.value_counts()
+        for nm in us_names.index:
+            if us_names[nm] == 1 and loc_names.get(nm, 0) == 1:
+                up = lists["us"][lists["us"].iap_name == nm].iloc[0]
+                lp = lists[c][lists[c].iap_name == nm].iloc[0]
+                uniq_rows.append({"app_id": aid, "app_title": up.app_title, "segment": up.segment,
+                                  "iap_name": nm, "inferred_period": up.inferred_period, "country": c.upper(),
+                                  "us_price": up.price, "local_price": lp.price,
+                                  "local_over_us": round(lp.price / up.price, 3)})
+uq = pd.DataFrame(uniq_rows)
+if len(uq):
+    save(uq, "summary_iap_au_gb_vs_us_unique_name_pairs.csv")
+    for c in ("AU", "GB"):
+        x = uq[uq.country == c]
+        fx = FX_AUD_PER_USD if c == "AU" else FX_GBP_PER_USD
+        out("Unique-name SKU pairs %s: n=%d (%d apps), median local/US numeral %.3f (p25 %.3f, p75 %.3f); "
+            "same numeral %.1f%%; ratio below FX parity (x<0.97 of %.3f) %.1f%%; above 1.03x parity %.1f%%" % (
+                c, len(x), x.app_id.nunique(), x.local_over_us.median(), x.local_over_us.quantile(.25),
+                x.local_over_us.quantile(.75), pct((x.local_over_us.round(3) == 1).mean()), fx,
+                pct((x.local_over_us / fx < 0.97).mean()), pct((x.local_over_us / fx > 1.03).mean())))
+        byseg = x.groupby("segment").local_over_us.agg(["count", "median"]).reset_index()
+        out(md_table(byseg, floatfmt="%.3f"))
 # most common numeral pairs monthly & annual
 for p in ("monthly", "annual"):
     s = pv[pv.inferred_period == p]

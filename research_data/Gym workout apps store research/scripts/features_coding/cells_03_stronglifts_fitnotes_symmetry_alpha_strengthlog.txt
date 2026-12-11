@@ -1,0 +1,229 @@
+# app|feature|value|source keys|detail   (see cells_01 for conventions)
+
+# ---------------------------------------------------------------- STRONGLIFTS 5x5
+stronglifts|ios|yes|iosm|id488580022
+stronglifts|android|yes|gpm|com.stronglifts.app
+stronglifts|web_app|no|site|Device FAQ lists iPhone, iPad, Apple Watch, Apple-silicon Mac, Android phones and tablets; no web app
+stronglifts|ipad|yes|site;iosm|
+stronglifts|mac|partial|site;iosm|iOS app installable "on Mac computers powered by an M1 or M2 processor"
+stronglifts|apple_watch|yes|site;iosn|"Log your entire workout from your Apple Watch"; rebuilt Oct 2026 (Digital Crown, complications, Smart Stack)
+stronglifts|widgets|yes|site|Widget counts workouts this week and month
+stronglifts|live_activities|partial|site|Sets can be logged from the rest-timer notification on a locked phone; Live Activity not named
+stronglifts|cloud_sync|yes|site|Sync between iOS and Android
+stronglifts|entry_model|One tap per set: tap the set circle to log planned reps, tap again to lower reps, tap-hold to change reps or weight|site|"Log sets with just one tap"
+stronglifts|previous_values_prefill|yes|site|Program prescribes weights, sets and reps for every workout from past results
+stronglifts|warmup_sets|yes|site|Warm-up calculator generates warm-up sets and weight jumps
+stronglifts|other_set_types|partial|iosn|Top / back-off and ramp sets in program templates (v4.0.19)
+stronglifts|auto_rest_timer|yes|site|Starts after each logged set; longer rest suggested after failed reps; per-exercise intervals
+stronglifts|plate_calculator|yes|site|Any bar and plate set; also on Apple Watch
+stronglifts|one_rm_estimate|yes|site|e1RM chart
+stronglifts|unilateral_assisted_bodyweight|partial|site|Body-weight and time-based custom exercises; per-side logging not found
+stronglifts|cardio_timed|partial|site|Time-based exercises such as planks; no cardio logging described
+stronglifts|library_size|100+|site|
+stronglifts|custom_exercises|yes|site|Unlimited
+stronglifts|video_animation|yes|site|100+ videos
+stronglifts|instructions|yes|site|
+stronglifts|routine_builder|yes|site|"You can also create your own training programs"
+stronglifts|program_library|about 9: StrongLifts 5x5 variants, SL5x5 Intermediate, Madcow 5x5|site|
+stronglifts|periodised_programs|partial|site|Madcow 5x5 alternates heavy, light and medium days; no block periodisation
+stronglifts|auto_progression|yes|site|Adds weight after successful workouts; increment and frequency configurable
+stronglifts|deload_handling|yes|site|Automatic deload after repeated failures (configurable) and after a break
+stronglifts|adaptive_scheduling|partial|site;iosn|Deload suggested after a break; date, workout and schedule editable from the home card (v4.4.0)
+stronglifts|exercise_charts|yes|site|Weight, e1RM, volume, reps
+stronglifts|pr_tracking|yes|site|Star on new personal record
+stronglifts|body_measurements|partial|iosn|Body weight logging added v4.4.3 (16 Oct 2026)
+stronglifts|calendar_streaks|yes|site|History marks every completed workout; consistency widget
+stronglifts|apple_health|yes|site|Workouts and calories; closes activity rings
+stronglifts|free_tier_limits|None: "requires a subscription to use" (7-day trial on yearly plan)|d_pricing;iosm|
+stronglifts|price|$11.99/mo; $59.99/yr; 5-year plan $199.99-239.99|iosm;d_pricing|
+stronglifts|lifetime_option|no|d_pricing|5-year plan instead of lifetime (note 04)
+
+# ---------------------------------------------------------------- FITNOTES (Android, James Gay)
+fitnotes|ios|no|fitnotes_h_faq;site|"FitNotes is only available for Android devices"; two unaffiliated iOS apps use the name
+fitnotes|android|yes|gpm|com.github.jamesgay.fitnotes; last updated 24 Oct 2025
+fitnotes|web_app|no|site|"only available on Android"
+fitnotes|ipad|no|site|Android only
+fitnotes|mac|no|site|Android only
+fitnotes|apple_watch|no|site|Android only
+fitnotes|live_activities|no|site|Android only
+fitnotes|siri_shortcuts|no|site|Android only
+fitnotes|offline_use|yes|n06;gp|Community-stated (note 06); data stored on device with manual backup
+fitnotes|cloud_sync|partial|gp;fitnotes_h_rel25|Manual backup to device, Dropbox or Google Drive; Android automatic backup (v25); no live sync
+fitnotes|account_required|no|n06|Community-stated: no account (note 06); listing mentions no sign-in
+fitnotes|entry_model|Per-exercise screen: weight and reps fields with +/- buttons; Save creates a set (one entry per set); fields pre-filled from the first set of the last workout|fitnotes_h_track|
+fitnotes|previous_values_prefill|yes|fitnotes_h_track|"automatically populated with the values of the first set from the last workout"; History tab one swipe away
+fitnotes|supersets_circuits|yes|fitnotes_h_track|Exercise groups: app jumps to the next exercise in the group after each set
+fitnotes|exercise_notes|yes|gp|Comments attached to sets
+fitnotes|auto_rest_timer|yes|fitnotes_h_tools|"Auto Start" each time a set is created; per-exercise duration; sound and vibrate
+fitnotes|plate_calculator|yes|fitnotes_h_tools|Available plates and bar weight configurable, per exercise
+fitnotes|one_rm_estimate|yes|fitnotes_h_tools|1RM calculator (also 2RM-15RM) and percentage set calculator
+fitnotes|cardio_timed|yes|gp|Cardio type records distance and time
+fitnotes|library_size|"small default list" (count not stated)|gp|
+fitnotes|custom_exercises|yes|gp|Custom categories and exercises
+fitnotes|routine_builder|yes|gp|Routines with named days; "Log All"
+fitnotes|exercise_charts|yes|fitnotes_h_prog|1RM, max weight, volume, reps, rep maxes, distance, time, pace; trend line
+fitnotes|pr_tracking|yes|fitnotes_h_prog|Actual and estimated records per rep count; trophy icon
+fitnotes|body_measurements|yes|site|"Body Tracker" help section
+fitnotes|calendar_streaks|partial|gp|Calendar with filters; no streaks
+fitnotes|sharing_cards|partial|fitnotes_h_prog|Graph "Share" option only
+fitnotes|apple_health|no|site|Android only
+fitnotes|csv_export|yes|gp|"Export your training logs in CSV format"
+fitnotes|ai_chat_coach|no|gp|No AI features described
+fitnotes|free_tier_limits|Entirely free, no ads, no in-app purchases; optional paid "FitNotes Supporter" app unlocks additional exercise types|gp;gpm;fitnotes_h_faq|
+fitnotes|price|Free|gpm;d_pricing|
+fitnotes|lifetime_option|partial|fitnotes_h_faq|Optional one-off "FitNotes Supporter" companion app on Google Play
+
+# ---------------------------------------------------------------- SYMMETRY
+symmetry|ios|yes|iosm|id6474446718
+symmetry|android|yes|gpm|club.symmetry.application
+symmetry|ipad|no|iosm|No iPad platform on listing
+symmetry|mac|no|iosm|Listing not flagged Mac-compatible
+symmetry|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+symmetry|widgets|yes|iosn|Streak widgets (v7.4.0, Jun 2026)
+symmetry|live_activities|yes|iosn|"The Live Activity moves to your next set on its own when rest ends"
+symmetry|offline_use|yes|iosn|"Train offline: finish your workouts with no internet" (v7.7.1, Jul 2026); routines offline (v7.11.0)
+symmetry|cloud_sync|yes|iosn|Workouts upload when back online
+symmetry|entry_model|Guided workout (one set at a time) or logbook; tap kg or reps to edit; RPE from the keyboard after reps|iosn|
+symmetry|previous_values_prefill|partial|symmetry_site|Pro: app suggests weight and reps for each set from the previous session
+symmetry|rpe_rir|yes|iosn|RPE, rolled out from v7.16.0 (15 Oct 2026)
+symmetry|supersets_circuits|yes|iosn|Added v7.10.1 (18 Aug 2026)
+symmetry|other_set_types|partial|iosn|Sets "taken to failure"; rep ranges (v7.16.0)
+symmetry|auto_rest_timer|yes|iosn|Rest timer with sound and volume settings; Live Activity advances when rest ends
+symmetry|one_rm_estimate|yes|iosn|1RM records; rank calculator
+symmetry|unilateral_assisted_bodyweight|partial|iosn|Assisted exercises handled in volume; per-side logging not found
+symmetry|cardio_timed|yes|iosn|Distance and time exercises (v7.14.0, v7.18.0)
+symmetry|library_size|300+ ranked exercises|ios|
+symmetry|custom_exercises|yes|iosn|
+symmetry|video_animation|yes|iosn|Technique videos from multiple angles, available offline
+symmetry|instructions|yes|ios|
+symmetry|equipment_filters|partial|symmetry_site|Programs organised by location (gym, small gym, home, bar)
+symmetry|routine_builder|yes|iosn|Routines and templates; import from template
+symmetry|program_library|predefined plans (count not stated)|iosn|
+symmetry|auto_progression|yes|ios;symmetry_site|"Automatic Progressive Overload"; labelled Pro on site
+symmetry|ai_plan_generation|yes|ios;symmetry_site|Routine built in under a minute from a questionnaire; AI body scan feeds the plan
+symmetry|adaptive_scheduling|partial|symmetry_site|Weekly planner; streak tolerates two rest days
+symmetry|exercise_charts|yes|ios|
+symmetry|pr_tracking|yes|iosn|New PRs shown after each workout (v7.20.0)
+symmetry|volume_per_muscle|yes|symmetry_site|"volumen por músculo"
+symmetry|muscle_heat_map|yes|ios|"body maps of your exercise ranks"
+symmetry|strength_score_standards|yes|ios;symmetry_site|Rank system: per muscle, exercise and global, nine tiers, sex- and bodyweight-adjusted
+symmetry|body_measurements|yes|iosn|Measurements section (v7.17.0, 26 Oct 2026)
+symmetry|progress_photos|yes|ios;iosn|Progress photos with comparison
+symmetry|calendar_streaks|yes|iosn|
+symmetry|yearly_recap|yes|iosn|"Your 2026 on Symmetry" (v8.1.0, 9 Dec 2026)
+symmetry|feed|yes|ios;symmetry_site|
+symmetry|follow|yes|iosn|
+symmetry|comments|yes|iosn|Comments, mentions, "respetos"
+symmetry|sharing_cards|yes|iosn|Story cards and stickers for Instagram (v7.20.0)
+symmetry|challenges|partial|iosn|Head-to-head comparisons with friends (v7.7.1); no group challenges found
+symmetry|apple_health|partial|iosn|Imports body weight from Apple Health; workout export not found
+symmetry|import_other_apps|yes|iosn|History from Hevy, Strong or Liftoff (v7.7.1, Jul 2026)
+symmetry|ai_chat_coach|yes|symmetry_site;iosn|"Symmetry Intelligence": ask anything, it knows your training
+symmetry|ai_log_analysis|yes|symmetry_site|Symmetry Intelligence gives feedback on workouts
+symmetry|ai_form_feedback|partial|ios|AI Body Scan analyses physique from a photo; no exercise-form analysis
+symmetry|free_tier_limits|Free and ad-free logging and social; Pro: per-set weight and rep suggestions and other features (not itemised)|ios;symmetry_site|
+symmetry|price|$14.99/mo; $49.99-59.99/yr (EUR 12.99 / 39.99 in Spain)|iosm;symmetry_site;d_pricing|
+symmetry|lifetime_option|no|d_pricing;hevy_cmp_price|None listed
+
+# ---------------------------------------------------------------- ALPHA PROGRESSION
+alphaprogression|ios|yes|iosm|id1462277793
+alphaprogression|android|yes|gpm|com.alphaprogression.alphaprogression
+alphaprogression|web_app|no|site|"a strength training app for iOS and Android"; site says "On desktop? Scan to download"
+alphaprogression|ipad|no|iosm|No iPad platform on listing
+alphaprogression|mac|no|iosm|Listing not flagged Mac-compatible
+alphaprogression|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+alphaprogression|live_activities|yes|site;iosn|iOS Live Activity (v6.7, 30 Apr 2026) and Android live notifications
+alphaprogression|offline_use|yes|ios;site|Logging and recommendations offline; plan generation needs a connection
+alphaprogression|cloud_sync|yes|ios;site|Optional account syncs devices
+alphaprogression|account_required|no|ios;site|"No account required"; guest data stays on device
+alphaprogression|entry_model|Weight, reps and RIR "in two taps" with last sets and notes in view; Pro shows a weight and rep recommendation before each set|ios|
+alphaprogression|previous_values_prefill|yes|ios|"your last sets in view"; Pro recommendations use previous workouts and today's sets
+alphaprogression|rpe_rir|yes|ios;site|RIR tracking (Pro)
+alphaprogression|supersets_circuits|yes|ios;site|
+alphaprogression|drop_sets|yes|ios;site|
+alphaprogression|warmup_sets|yes|ios;site|Warm-up calculator adds scaled warm-up sets (Pro)
+alphaprogression|exercise_notes|yes|site|
+alphaprogression|auto_rest_timer|partial|site;ios|"Rest timer with alarm" shown as Live Activity; automatic start not stated
+alphaprogression|plate_calculator|yes|site|Pro; picks the closest loadable weight
+alphaprogression|one_rm_estimate|yes|site|Estimated 1RM and 10RM
+alphaprogression|unilateral_assisted_bodyweight|partial|ios|Bodyweight, assisted and timed exercises; per-side logging not found
+alphaprogression|cardio_timed|partial|ios|Timed exercises; no cardio logging described
+alphaprogression|library_size|795|ios|
+alphaprogression|custom_exercises|yes|ios;site|Custom images are Pro
+alphaprogression|video_animation|yes|ios|Filmed videos for all 795 exercises
+alphaprogression|instructions|yes|ios|Setup, execution and cues
+alphaprogression|equipment_filters|yes|ios;site|Filter by muscle, equipment, compound vs isolation; multiple gym profiles (Pro)
+alphaprogression|routine_builder|yes|site|Manual plans free
+alphaprogression|periodised_programs|yes|ios;site|Periodization of sets and RIR week by week (Pro)
+alphaprogression|auto_progression|yes|ios;site|Weight and rep recommendation for every working set (Pro)
+alphaprogression|ai_plan_generation|yes|ios;site;d_ai|Plan generator and one-off workout generator (Pro); not labelled AI
+alphaprogression|deload_handling|yes|ios;site|Scheduled deloads (Pro)
+alphaprogression|coach_assigned_plans|partial|ios|"Share plans with friends or coaching clients"; no coach dashboard
+alphaprogression|exercise_charts|yes|site|Progress charts are Pro
+alphaprogression|pr_tracking|yes|ios;site|Records after every workout, free
+alphaprogression|volume_per_muscle|yes|ios|Chart of sets per muscle (Pro)
+alphaprogression|strength_score_standards|partial|site|"strength rating" chart; no population standards described
+alphaprogression|body_measurements|yes|site|Free
+alphaprogression|calendar_streaks|yes|ios;site|Streaks and achievements
+alphaprogression|yearly_recap|partial|site|"Training reports"; yearly recap not found
+alphaprogression|sharing_cards|partial|site|Plan and workout sharing; image cards not found
+alphaprogression|apple_health|yes|ios;site|
+alphaprogression|health_connect|yes|site|
+alphaprogression|csv_export|yes|ios;iosn|Free; email, direct download or clipboard (v7.7.1, Nov 2026)
+alphaprogression|ai_chat_coach|no|d_ai|No chat (note 08)
+alphaprogression|free_tier_limits|Unlimited logging, 795 videos, own plans, measurements, rest timer, records, CSV export, no ads, no account; Pro: generators, recommendations, charts, RIR, periodization, deloads, plate and warm-up calculators, multiple gyms|site;ios|
+alphaprogression|price|$12.99/mo; $79.99/yr (14-day trial on annual)|site;iosm|
+alphaprogression|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- STRENGTHLOG
+strengthlog|ios|yes|iosm|id1434229662
+strengthlog|android|yes|gpm|com.styrkelabbet.Styrkelabbet
+strengthlog|ipad|yes|iosm|iPad screenshots on listing
+strengthlog|mac|no|iosm|Listing not flagged Mac-compatible
+strengthlog|apple_watch|yes|strengthlog_app|Companion: start, follow and edit a planned workout on the watch; "review and save the workout in the phone app"
+strengthlog|wear_os|yes|gp;strengthlog_app|Tiles for goals, streaks and stats; rest-timer notifications
+strengthlog|offline_use|yes|strengthlog_app|Works offline; backup waits until online
+strengthlog|cloud_sync|yes|strengthlog_app|"Your account lets us sync and back up your training history"
+strengthlog|entry_model|Set rows with weight and reps; Premium adds RPE, RIR, % of 1RM and quick set stats|ios|Layout not documented on pages read
+strengthlog|previous_values_prefill|partial|strengthlog_app|"pull up your last workout with a few taps"; inline prefill not stated
+strengthlog|rpe_rir|yes|ios|RPE and Reps in Reserve (Premium)
+strengthlog|supersets_circuits|yes|iosn|
+strengthlog|drop_sets|yes|iosn|"Drop sets can now show PRs"
+strengthlog|warmup_sets|yes|ios|"suggested PR warm-ups"
+strengthlog|auto_rest_timer|partial|ios|Rest timer; automatic start not stated
+strengthlog|plate_calculator|yes|ios|Free
+strengthlog|one_rm_estimate|yes|ios|
+strengthlog|cardio_timed|yes|ios;strengthlog_app|Cardio and mobility exercises; cardio sent to Apple Health as separate workouts
+strengthlog|library_size|600+|ios|
+strengthlog|custom_exercises|yes|ios|Unlimited, free
+strengthlog|video_animation|yes|ios|
+strengthlog|muscle_maps|yes|strengthlog_app|"information about the muscles trained"
+strengthlog|instructions|yes|ios|
+strengthlog|routine_builder|yes|ios;strengthlog_app|Free: up to five programs and templates combined
+strengthlog|program_library|200+ programs and workouts (full library is Premium)|strengthlog_app;ios|
+strengthlog|periodised_programs|yes|strengthlog_app|"organize training into blocks"; % of 1RM programming (Premium)
+strengthlog|auto_progression|yes|ios|Linear progression free; double and triple progression Premium
+strengthlog|ai_plan_generation|partial|iosn;strengthlog_app|No generator; via MCP an external AI assistant can plan workouts in the calendar (v9.2.3, 28 Nov 2026; Premium)
+strengthlog|adaptive_scheduling|partial|ios|Calendar planning of workouts and programs; no automatic rescheduling described
+strengthlog|exercise_charts|yes|ios|Advanced statistics Premium
+strengthlog|pr_tracking|yes|ios|
+strengthlog|volume_per_muscle|yes|strengthlog_app|"Muscles Worked" with weekly set goals per muscle group (Premium)
+strengthlog|muscle_heat_map|yes|ios|Premium
+strengthlog|strength_score_standards|yes|ios;iosn|Strength Levels (v8.0, 17 Feb 2026), free
+strengthlog|body_measurements|yes|ios|
+strengthlog|progress_photos|yes|ios;strengthlog_app|Five photo bundles free, 150 on Premium
+strengthlog|calendar_streaks|yes|ios|Training calendar; goals and streaks (five free)
+strengthlog|yearly_recap|yes|strengthlog_app;gpn|Monthly and yearly Training Reports (Premium); "Your Gains in Review 2026"
+strengthlog|feed|yes|strengthlog_app;iosn|Friends feed (v9.1, Oct 2026)
+strengthlog|follow|yes|strengthlog_app|Friends: 25 on free tier
+strengthlog|comments|partial|strengthlog_app|"Fist bumps" only
+strengthlog|challenges|yes|ios|Monthly challenges; friend challenges
+strengthlog|apple_health|yes|ios|
+strengthlog|health_connect|yes|gp|
+strengthlog|strava|yes|strengthlog_app;iosn|Since v9.1 (Oct 2026)
+strengthlog|public_api|partial|ios;iosn|MCP integration for AI assistants (Premium): read access, plus calendar planning since v9.2.3; no REST API found
+strengthlog|ai_chat_coach|partial|ios|No in-app chat; external assistants via MCP (Premium)
+strengthlog|ai_log_analysis|partial|strengthlog_app|"connect AI assistants to analyze your training" via MCP (Premium)
+strengthlog|free_tier_limits|Unlimited logging, custom exercises, plate calculator, Strength Levels, no ads; caps: 5 programs/templates, 5 goals/streaks, 25 friends, 5 photo bundles|strengthlog_app;ios|Premium: full program library, double/triple progression, RPE/RIR, advanced stats, heat maps, reports, MCP
+strengthlog|price|$16.90/mo; $37.90/3 months; $109/yr (14-day trial)|iosm;strengthlog_app|
+strengthlog|lifetime_option|no|d_pricing|None listed

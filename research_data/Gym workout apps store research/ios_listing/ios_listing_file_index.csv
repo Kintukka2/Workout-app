@@ -1,0 +1,42 @@
+file,rows,kb,description
+ios_app_events.csv,62,16.4,"In-app event cards live on the page (title, kind, start, end)"
+ios_iap_prices.csv,2650,320.5,"One row per in-app purchase shown on a page: app, country, rank, IAP name, price, currency, inferred billing period and the basis of the inference"
+ios_listing_app_set.csv,242,45.2,"The 242 apps (selection rule, segment, tier, AU/GB flag) taken from ios/ios_universe.csv on 11 Dec 2026"
+ios_listing_teardown.csv,404,502.8,"One row per app and country (US 242, AU 80, GB 82): every fact parsed from the listing page - title, subtitle, seller, price, rating histogram, age rating, chart badge, size, languages, compatibility, media counts, description metrics, current version, privacy summary, events, shelves; rows with fetch_status=not_found are 404 pages"
+ios_listing_text_corpus.jsonl.gz,394,247.4,"Title, subtitle and full description per app and country (e-mail addresses and @handles redacted)"
+ios_privacy_labels.csv,1586,269.3,"App, privacy type, data category, purposes and data types (one row per app x type x category)"
+ios_privacy_labels_detail.csv,4021,477.8,"App, privacy type, purpose, data category, data type (most detailed level)"
+ios_promoted_iap.csv,122,26.4,"Promoted in-app purchases (Subscriptions / In-App Purchases shelves) with product identifier, price and Apple's own offer line (period and free-trial length)"
+ios_similar_apps.csv,3924,471.5,"'You Might Also Like' apps shown on each page (rank, app id, title, subtitle)"
+ios_version_history.csv,22987,2206.0,"Version history exposed on the page (at most 25 versions per app): version, release date and time (UTC), release-note text, generic-note flag, theme flags"
+summary_country_comparison.csv,76,7.9,"US / AU / GB rating count, average and chart badge for the 80-app subset"
+summary_coverage.csv,7,0.3,Pages with data by segment and country
+summary_description_by_segment.csv,8,1.2,Description length and structure by segment
+summary_developer_portfolios.csv,226,23.1,"Developer accounts, apps in the set, 'More by this developer' shelf size"
+summary_iap_au_gb_vs_us.csv,12,1.4,"AU and GB price numerals relative to US by period (highest listed price per app and period), with ECB exchange rates"
+summary_iap_au_gb_vs_us_pairs.csv,140,14.0,The app x period price pairs behind the previous table
+summary_iap_au_gb_vs_us_unique_name_pairs.csv,404,40.2,SKU pairs matched by a product name that is unique in both storefront lists
+summary_iap_core_segments_by_tier.csv,6,0.4,"Core segments split by tier: headline prices, lifetime and weekly counts"
+summary_iap_lifetime.csv,16,1.5,Apps listing a lifetime product and the multiple of the annual price
+summary_iap_monthly_vs_annual_by_segment.csv,7,0.4,Annual price versus 12 x monthly by segment
+summary_iap_per_app.csv,240,29.5,"Per app (US): SKUs listed, distinct prices, lowest / highest price per period, lifetime-to-annual multiple, annual discount, price-testing flag"
+summary_iap_periods_offered_by_segment.csv,8,0.5,Share of apps showing a weekly / monthly / quarterly / semiannual / annual / lifetime product
+summary_iap_price_points_by_segment.csv,41,4.3,"Price-point distribution by segment and period (US$, deduplicated app x price)"
+summary_iap_sku_count_by_segment.csv,8,0.5,"SKUs per app, share at the 10-item cap, share with several prices for one period"
+summary_media_by_segment.csv,9,1.1,"Screenshots, preview videos, events, promoted IAPs, accessibility labels, featuring by segment"
+summary_paid_download_apps.csv,14,0.8,Apps with an upfront price
+summary_privacy_by_segment.csv,10,2.5,"Privacy types, categories and purposes by segment"
+summary_privacy_per_app.csv,240,53.1,"Per app privacy flags: types, categories by type, purposes"
+summary_product_facts_by_segment.csv,9,1.8,"Size, languages, age rating, minimum iOS, device support, category, chart badge by segment"
+summary_ratings_by_count_bucket.csv,5,0.3,Average rating and 1-star share by rating-count bucket
+summary_ratings_by_count_bucket_core_segments.csv,15,0.6,"Same, for the three core segments"
+summary_ratings_by_segment.csv,8,0.8,"Rating count, average, histogram shares and count-average correlation by segment"
+summary_release_cadence_by_segment.csv,10,0.9,Release cadence by segment and tier
+summary_release_cadence_per_app.csv,240,30.2,"Per app: versions exposed, releases in the last 365 days, truncation flag, annualised rate, median gap, days since last release, share of generic notes"
+summary_release_note_themes_2026.csv,9,2.6,"Share of distinct 2026 release notes and of apps mentioning each theme, by segment"
+summary_release_stale_apps.csv,37,2.6,Apps with no release in the last 6 months
+summary_similar_apps_most_shown.csv,1013,44.0,Apps most often shown in 'You Might Also Like' across the set
+summary_subtitle_formulas.csv,6,0.5,Subtitle formula counts by segment
+summary_title_subtitle_by_segment.csv,8,0.8,Title / subtitle length and pattern statistics by segment
+summary_title_subtitle_per_app.csv,240,31.9,"Title, subtitle, lengths, separator, subtitle formula, AI flag per app"
+summary_title_subtitle_words.csv,581,20.5,Most frequent title and subtitle words by segment (apps using the word)

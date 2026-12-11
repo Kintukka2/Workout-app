@@ -19,7 +19,9 @@ One JSON object per review:
   developer_reply, reply_date   Google Play only (the App Store RSS feed does not carry developer responses)
   sample         recent | helpful | recent+helpful  (which feed(s) the review came from)
 
-No reviewer names, avatars, profile links or store review ids are written.
+No reviewer names, avatars, profile links or store review ids are written.  Text fields pass through
+reviews_programs_brand_scrub.py: first names in developer-reply greetings, e-mail addresses, @handles and
+name sign-offs are replaced by [name] / [email] / [handle].
 """
 import glob
 import gzip
@@ -27,7 +29,12 @@ import json
 import os
 import datetime as dt
 
+import sys
+
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from reviews_programs_brand_scrub import scrub_reply, scrub_review  # noqa: E402
+
 RAW = os.environ.get("REV_RAW_ROOT", "/tmp/claude-0/s/464126820108/scratchpad/raw/reviews_programs_brand")
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "reviews", "programs_brand"))
 OUT = os.path.join(OUT_DIR, "reviews_programs_brand.jsonl.gz")
@@ -124,15 +131,20 @@ def main():
             w.writerow(list(k) + [d["pages"], d["reviews"], int(exhausted), d["t0"], d["t1"]])
     rows = sorted(recs.values(), key=lambda r: (order[r["app"]], r["store"], r["country"], r["date"]), reverse=False)
     os.makedirs(OUT_DIR, exist_ok=True)
+    n_scrub = 0
     with gzip.open(OUT + ".tmp", "wt", encoding="utf-8", compresslevel=9) as f:
         for i, r in enumerate(rows, 1):
+            # privacy scrub of text fields (names in reply greetings, e-mail addresses, handles, sign-offs)
+            for k, fn in (("title", scrub_review), ("text", scrub_review), ("developer_reply", scrub_reply)):
+                r[k], n = fn(r[k])
+                n_scrub += n
             s = r.pop("_samples")
             r["sample"] = "recent+helpful" if len(s) == 2 else next(iter(s))
             out = {"rid": i}
             out.update(r)
             f.write(json.dumps(out, ensure_ascii=False) + "\n")
     os.replace(OUT + ".tmp", OUT)
-    print(f"{len(rows)} reviews -> {OUT} ({os.path.getsize(OUT)/1e6:.2f} MB)")
+    print(f"{len(rows)} reviews -> {OUT} ({os.path.getsize(OUT)/1e6:.2f} MB); {n_scrub} personal-data tokens scrubbed")
     from collections import Counter
     c = Counter((r["app"], r["store"], r["country"]) for r in rows)
     for a in apps:

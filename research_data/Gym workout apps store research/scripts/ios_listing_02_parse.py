@@ -54,8 +54,14 @@ BULLET_RE = re.compile(
     "[\U0001F300-\U0001FAFF\U00002600-\U000027BF])")
 
 
+HANDLE_RE = re.compile(r"(?<![\w@])@[A-Za-z0-9_][A-Za-z0-9_.]{1,}")
+
+
 def redact(text):
-    return EMAIL_RE.sub("[email]", text) if text else text
+    """Replace e-mail addresses and @handles (no contact details in the datasets)."""
+    if not text:
+        return text
+    return HANDLE_RE.sub("[handle]", EMAIL_RE.sub("[email]", text))
 
 
 def clean(text):
@@ -242,7 +248,7 @@ def period_from_offer_text(text):
     return table.get((unit, n), "other")
 
 
-DESC_PRICE_RE = re.compile(r"(?:US|USD)?\s?\$\s?(\d{1,4}(?:[.,]\d{2})?)")
+DESC_PRICE_RE = re.compile(r"(?:USD?[ ]?)?\$[ ]?(\d{1,4}(?:[.,]\d{2})?)")
 _PW = [
     ("lifetime", r"life[\s\-]?time|forever|one[\s\-]?time"),
     ("semiannual", r"(?:6|six)[\s\-]?months?|semi[\s\-]?annual(?:ly)?|half[\s\-]year(?:ly)?"),
@@ -257,8 +263,8 @@ DESC_AFTER = [(lab, re.compile(
     re.I)) for lab, pat in _PW]
 # "Annual: $59.99", "Monthly subscription - $9.99", "1 year for $49.99"
 DESC_BEFORE = [(lab, re.compile(
-    r"\b(?:" + pat + r")\b\)?\s*(?:auto[\s\-]?renew(?:ing|able)?\s*)?"
-    r"(?:subscription|plan|membership|access|pass|premium|pro|payment|purchase|fee)?\)?\s*"
+    r"\b(?:" + pat + r")\b\)?[ \t]*(?:auto[\s\-]?renew(?:ing|able)?[ \t]*)?"
+    r"(?:subscription|plan|membership|access|pass|premium|pro|payment|purchase|fee)?\)?[ \t]*"
     r"(?:[:\-–—=]|for|at|is|of|costs?|price)?[ \t]*(?:only|just)?[ \t]*\(?(?:us|usd)?[ \t]*$", re.I))
     for lab, pat in _PW]
 SUBLIKE_RE = re.compile(
@@ -281,7 +287,12 @@ def description_price_periods(desc):
         after = desc[m.end(): m.end() + 30]
         before = desc[max(0, m.start() - 45): m.start()]
         if "$" in before:
+            # drop an earlier price and the period attached to it ("$14.99/month\n$99.99/year")
             before = before[before.rindex("$") + 1:]
+            before = re.sub(r"^\d+(?:[.,]\d{2})?[ \t]*(?:usd)?[ \t]*(?:(?:/|per|a|each|every)[ \t]*[\w\-]+)?",
+                            " ", before, flags=re.I)
+        if "\n" in before:
+            before = before[before.rindex("\n") + 1:]
         label = None
         for lab, rx in DESC_BEFORE:      # "Annual: $59.99"
             if rx.search(before):
@@ -303,13 +314,14 @@ def description_price_periods(desc):
 THEMES = {
     "ai": re.compile(r"(?<![A-Za-z])A\.?I\.?(?![A-Za-z])|(?i:artificial intelligence|"
                      r"machine learning|chatgpt|\bgpt\b|\bllm\b|\bai[\s\-]powered)"),
-    "apple_watch": re.compile(r"apple\s*watch|watch\s?os|\bwatch app\b|\bcomplications?\b|\bwatch\b", re.I),
+    "apple_watch": re.compile(r"apple\s*watch|watch\s?os|\bwatch app\b|\bcomplications?\b|"
+                              r"\b(?:your|the) watch\b|\bwatch (?:connectivity|sync|face)\b|\bwrist\b", re.I),
     "widgets": re.compile(r"\bwidgets?\b", re.I),
     "live_activities": re.compile(r"live activit(?:y|ies)|dynamic island", re.I),
     "healthkit": re.compile(r"health\s?kit|apple health|\bhealth app\b|health connect", re.I),
-    "social": re.compile(r"\bsocial\b|\bfriends?\b|\bfollow(?:ers?|ing)?\b|\bfeed\b|"
+    "social": re.compile(r"\bsocial\b|\bfriends?\b|\bfollowers?\b|\bfollow friends\b|\bfeed\b|"
                          r"leaderboards?|\bcommunity\b|\bchallenges?\b|\bcomments?\b|"
-                         r"\bshar(?:e|ing)\b|\bgroups?\b", re.I),
+                         r"\bshar(?:e|ing)\b|\bgroup (?:chat|workouts?|challenges?)\b", re.I),
     "programs": re.compile(r"\bprograms?\b|\bprogrammes?\b|\broutines?\b|\bplans?\b|\btemplates?\b", re.I),
     "bug_fixes": re.compile(r"bug|\bfix(?:es|ed|ing)?\b|stability|performance|"
                             r"minor improvements?|\bcrash", re.I),
@@ -327,30 +339,44 @@ THEMES = {
     "ipad": re.compile(r"\bipad\b", re.I),
 }
 THEME_KEYS = list(THEMES.keys())
-GENERIC_NOTE_RE = re.compile(
-    r"^(?:[\s\-\*•–]*)(?:(?:minor |various |general |small |some |more )?"
-    r"(?:bug ?fix(?:es)?|fixes|improvements?|performance improvements?|stability improvements?|"
-    r"enhancements?|updates?|optimi[sz]ations?)"
-    r"(?:\s*(?:and|&|,|/)\s*(?:minor |general |performance |stability |other |small )?"
-    r"(?:bug ?fix(?:es)?|fixes|improvements?|enhancements?|optimi[sz]ations?|updates?))*)[\s.!]*$",
-    re.I)
+BOILER_SENT_RE = re.compile(
+    r"(?i)\b(thanks?|thank you|as always|if you|if something|please|feedback|let us know|contact|"
+    r"enjoy|we update|we regularly|always working|love|rate us|review|support|questions?|reach out|"
+    r"stay tuned|happy|download and try|email|write to us|get in touch|tell us|hear from you|"
+    r"keep (?:it|them) coming|team)\b")
+GENERIC_VOCAB = set("""
+bug bugs bugfix bugfixes fix fixes fixed fixing hotfix hotfixes improvement improvements improved improve
+improving performance stability reliability speed optimization optimizations optimisation optimisations
+optimized optimised enhancement enhancements enhanced update updates updated tweak tweaks polish polished
+refinement refinements minor small smaller little general various several some more other many few usual
+regular routine important critical overall under the hood behind scenes and to of for with a an in on this
+that we we've have has made make making squashed crushed include includes including contain contains
+release version app application user experience ux ui interface better faster smoother smooth stable
+changes change new changelog what's whats is are it your you our all also as well plus been be now even
+just maintenance housekeeping cleanup clean up issues issue errors error crash crashes crashing glitches
+glitch problems problem known reported resolved resolve addressed address stuff things thing lots lot
+again another round usual here there latest recent quick quality life feature features functionality
+usability adjustments adjustment
+""".split())
 
 
 def note_is_generic(text):
-    """True when the whole note is a boilerplate 'bug fixes and improvements'."""
+    """True when a release note says nothing beyond 'bug fixes and improvements'.
+
+    Greeting / contact sentences are dropped, then every remaining word must
+    belong to a fixed vocabulary of generic maintenance words. An empty note
+    counts as generic."""
     t = clean(text)
-    if len(t) > 220:
-        return False
-    core = re.sub(r"(?i)release notes for [\d.{}a-z]+", " ", t)
-    core = re.sub(r"(?i)as always.*$|thank(?:s| you).*$|we(?:'|’)?(?:ve| have)? (?:made|squashed|fixed).*$",
-                  lambda m: m.group(0) if not re.search(r"(?i)as always|thank", m.group(0)) else " ",
-                  core, flags=re.S)
-    core = re.sub(r"\s+", " ", core).strip(" -•*–.\n")
-    if not core:
+    t = re.sub(r"(?i)release notes for [\w.{}]+", " ", t)
+    t = re.sub(r"(?i)\b(?:version|v)\s?[\d.]+\b|\[email\]|\[handle\]|https?://\S+", " ", t)
+    parts = re.split(r"[\n.!?•*·:;]+|\s[-–—⁃]\s|^[-–—⁃]\s*", t)
+    content = [p for p in parts if p and p.strip() and not BOILER_SENT_RE.search(p)]
+    tokens = [w for p in content for w in re.findall(r"[a-z']+", p.lower().replace("’", "'"))]
+    if not tokens:
         return True
-    return bool(GENERIC_NOTE_RE.match(core)) or (
-        len(core) < 70 and bool(re.search(r"(?i)bug|fix|improvement|stability|performance", core))
-        and not re.search(r"(?i)\bnew\b|\badded\b|\bintroduc|\bnow\b|\bsupport", core))
+    if len(tokens) > 40:
+        return False
+    return all(w in GENERIC_VOCAB for w in tokens)
 
 
 # --------------------------------------------------------------------------
@@ -521,6 +547,13 @@ def main():
 
     for a in apps:
         ccs = ["us"] + (["au", "gb"] if a["au_gb_set"] == "1" else [])
+        if a.get("available_us_universe") == "0" and "gb" not in ccs:
+            ccs.append("gb")      # GB fallback page for apps not sold in the US
+        # version history and privacy labels are written once per app, from the
+        # US page, or from the GB page when the app has no US listing
+        primary_cc = "us"
+        if load_page(a["app_id"], "us")[0] is None and "gb" in ccs:
+            primary_cc = "gb"
         for cc in ccs:
             aid = a["app_id"]
             page, status = load_page(aid, cc)
@@ -545,11 +578,16 @@ def main():
             dev = page.get("developerAction") or {}
             row = dict(base)
             title = clean(page.get("title"))
-            subtitle = clean(lock.get("subtitle"))
+            # the developer's subtitle is "developerTagline"; when an app has none
+            # the page fills the lockup "subtitle" slot with the category name
+            tagline = lock.get("developerTagline")
+            subtitle = clean(tagline) if tagline is not None else ""
             row.update({
                 "canonical_url": page.get("canonicalURL") or "",
                 "title": title, "title_chars": len(title),
                 "subtitle": subtitle, "subtitle_chars": len(subtitle),
+                "subtitle_slot_shown_on_page": clean(lock.get("subtitle")),
+                "subtitle_is_category_fallback": int(tagline is None and bool(lock.get("subtitle"))),
                 "developer": clean(dev.get("title")),
                 "developer_id": (re.search(r"/id(\d+)", dev.get("pageUrl") or "") or [None, ""])[1],
                 "bundle_id": lock.get("bundleId") or "",
@@ -714,12 +752,13 @@ def main():
                     dates.append(d)
             row["n_versions_exposed"] = len(vh)
             row["oldest_version_exposed_date"] = min(dates).date().isoformat() if dates else ""
-            if cc == "us":
+            if cc == primary_cc:
                 for it in vh:
                     d = parse_date(it.get("secondarySubtitle"))
                     note = redact((it.get("text") or "").replace("\r", ""))
                     rec = {
                         "app_id": aid, "app_title": title, "segment": a["segment"], "tier": a["tier"],
+                        "source_country": cc,
                         "version": clean(it.get("primarySubtitle")),
                         "release_date": d.date().isoformat() if d else "",
                         "release_datetime_utc": d.strftime("%Y-%m-%dT%H:%M:%SZ") if d else "",
@@ -746,7 +785,7 @@ def main():
                 row["privacy_%s_n_categories" % short] = len(cats)
             row["privacy_not_collected"] = int(any(t[0] == "DATA_NOT_COLLECTED" for t in page_types))
             row["privacy_no_details"] = int(not page_types)
-            if cc == "us":
+            if cc == primary_cc:
                 agg = defaultdict(lambda: {"purposes": [], "data_types": [], "titles": None})
                 for tid, tt, pid, pt, cid, ct, dtp in detail:
                     key = (tid, cid)
@@ -757,6 +796,7 @@ def main():
                         agg[key]["data_types"].append(dtp)
                     privacy_detail.append({
                         "app_id": aid, "app_title": title, "segment": a["segment"], "tier": a["tier"],
+                        "source_country": cc,
                         "privacy_type": tid, "purpose": pid, "data_category": cid, "data_type": dtp})
                 if not detail and page_types:
                     for t in page_types:
@@ -769,6 +809,7 @@ def main():
                 for (tid, cid), v in agg.items():
                     privacy_rows.append({
                         "app_id": aid, "app_title": title, "segment": a["segment"], "tier": a["tier"],
+                        "source_country": cc,
                         "privacy_type": tid, "privacy_type_title": v["titles"][0],
                         "data_category": cid, "data_category_title": v["titles"][1],
                         "purposes": ";".join(v["purposes"]),
@@ -814,6 +855,11 @@ def main():
                     "event_title": clean(ev.get("title")), "event_subtitle": clean(ev.get("subtitle")),
                     "event_kind": clean(ev.get("kind")), "start": (ev.get("startDate") or "")[:10],
                     "end": (ev.get("endDate") or "")[:10], "detail": redact(clean(ev.get("detail")))[:300]})
+            for lk in shelf_items(sm, "notPurchasedLinks"):
+                if clean(lk.get("text") or lk.get("title")) == "Developer Website":
+                    row["developer_website_domain"] = url_domain(
+                        (lk.get("clickAction") or {}).get("url") or "")
+            row["has_editors_notes"] = int(bool(shelf_items(sm, "editorsChoiceProductReviews")))
             row["n_featured_in_stories"] = len(shelf_items(sm, "featuredIn"))
             row["featured_in_titles"] = " | ".join(
                 clean(x.get("title")) for x in shelf_items(sm, "featuredIn"))[:300]
@@ -827,7 +873,9 @@ def main():
                                 "app_title": title, "rank": rank,
                                 "similar_app_id": s.get("adamId") or "",
                                 "similar_title": clean(s.get("title")),
-                                "similar_subtitle": clean(s.get("subtitle"))})
+                                "similar_subtitle": clean(s.get("developerTagline")
+                                                          if s.get("developerTagline") is not None
+                                                          else "")})
             teardown.append(row)
 
     # ---- second pass on IAP periods: promoted offer text, description, same price
@@ -865,12 +913,14 @@ def main():
     # exactly one period in the US list
     us_name_period = defaultdict(set)
     for r in iaps:
-        if r["country"] == "us" and r["inferred_period"]:
+        if r["country"] == "us":
+            # "" (no period found) is kept in the set: a name is only inherited
+            # when EVERY US product of that name carries the same period
             us_name_period[(r["app_id"], r["iap_name"])].add(r["inferred_period"])
     for r in iaps:
         if r["country"] != "us" and not r["inferred_period"]:
             ps = us_name_period.get((r["app_id"], r["iap_name"]))
-            if ps and len(ps) == 1:
+            if ps and len(ps) == 1 and "" not in ps:
                 r["inferred_period"], r["period_basis"] = list(ps)[0], "us_same_name"
     # headline prices verified by the first-wave pricing job (exact price match only)
     matrix = load_pricing_matrix()

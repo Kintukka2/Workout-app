@@ -1,0 +1,34 @@
+store,scope,segment,metric,apps,total,top1_share_pct,top5_share_pct,top10_share_pct,top20_share_pct,top50_share_pct,apps_for_50pct,apps_for_80pct,apps_for_90pct,median,apps_with_zero,zero_share_pct,rank20_value,rank50_value,gini
+app_store,"ios_universe (US storefront, all tiers)",strength_tracker,US rating count,1468,628207,17.3,71.4,81.5,89.5,96.6,3,10,22,1.0,654,44.6,3390,586,0.987
+google_play,gp_universe (all tiers),strength_tracker,installs (worldwide),127,79265288,14.1,57.5,78.1,94.9,99.7,4,11,15,7237.0,0,0.0,591069,19032,0.898
+google_play,gp_universe (all tiers),strength_tracker,ratings (worldwide),127,1568675,25.8,67.4,86.3,96.1,100.0,3,8,13,0.0,70,55.1,10841,130,0.923
+app_store,"ios_universe (US storefront, all tiers)",ai_planner,US rating count,568,614856,47.5,74.0,87.2,96.2,99.4,2,7,13,2.0,224,39.4,2913,131,0.984
+google_play,gp_universe (all tiers),ai_planner,installs (worldwide),55,54285676,23.1,86.1,98.0,99.9,100.0,3,5,6,2966.0,0,0.0,17763,23,0.895
+google_play,gp_universe (all tiers),ai_planner,ratings (worldwide),55,1136406,42.9,90.7,99.2,100.0,100.0,2,4,5,0.0,35,63.6,47,0,0.926
+app_store,"ios_universe (US storefront, all tiers)",programs_coaching,US rating count,1601,2014392,14.9,59.9,70.9,81.0,92.4,4,19,41,2.0,666,41.6,12898,4432,0.98
+google_play,gp_universe (all tiers),programs_coaching,installs (worldwide),88,152398458,25.5,64.6,79.5,93.8,99.8,3,11,16,107589.5,0,0.0,936006,60065,0.864
+google_play,gp_universe (all tiers),programs_coaching,ratings (worldwide),88,1468762,25.4,63.4,80.9,93.6,99.9,3,10,16,769.0,29,33.0,11221,365,0.865
+app_store,"ios_universe (US storefront, all tiers)",massmarket_home_workout,US rating count,795,3609106,19.8,49.1,64.5,79.3,92.7,6,21,39,14.0,169,21.3,38811,7188,0.962
+google_play,gp_universe (all tiers),massmarket_home_workout,installs (worldwide),117,1864912089,16.3,49.5,72.9,90.1,99.2,6,13,20,631419.0,0,0.0,16548174,1254295,0.86
+google_play,gp_universe (all tiers),massmarket_home_workout,ratings (worldwide),117,20810447,19.5,58.7,75.1,91.3,99.7,4,12,19,2624.0,26,22.2,192960,8870,0.878
+app_store,"ios_universe (US storefront, all tiers)",niche_discipline,US rating count,1253,787378,11.6,46.8,60.8,75.5,91.3,6,26,45,2.0,482,38.5,7554,1749,0.971
+google_play,gp_universe (all tiers),niche_discipline,installs (worldwide),219,90228446,13.4,46.2,67.4,87.1,98.3,6,15,24,3100.0,1,0.5,908032,90308,0.911
+google_play,gp_universe (all tiers),niche_discipline,ratings (worldwide),219,1257337,21.6,58.0,73.0,89.0,99.1,4,14,22,0.0,125,57.1,10085,1203,0.928
+app_store,"ios_universe (US storefront, all tiers)",gym_core_3_segments,US rating count,3637,3257455,9.2,42.7,58.3,71.7,85.6,8,34,72,1.0,1544,42.5,35290,8656,0.984
+google_play,gp_universe (all tiers),gym_core_3_segments,installs (worldwide),270,285949422,13.6,36.2,53.8,75.5,95.2,9,25,37,13107.0,0,0.0,3929957,677424,0.892
+google_play,gp_universe (all tiers),gym_core_3_segments,ratings (worldwide),270,4173843,11.7,44.4,61.7,80.8,96.1,6,20,32,22.0,134,49.6,49739,10142,0.909
+app_store,"ios_universe (US storefront, all tiers)",gym_strength_4_segments,US rating count,4890,4044833,7.4,34.4,47.3,62.3,78.3,12,56,112,1.0,2026,41.4,43405,12630,0.982
+google_play,gp_universe (all tiers),gym_strength_4_segments,installs (worldwide),489,376177868,10.3,27.8,41.6,62.8,86.9,14,39,57,7489.0,1,0.2,5269331,2015316,0.905
+google_play,gp_universe (all tiers),gym_strength_4_segments,ratings (worldwide),489,5431180,9.0,34.1,52.8,69.7,89.6,9,31,52,0.0,259,53.0,75615,19542,0.922
+app_store,registry (canonical segment),strength_tracker,US rating count,68,582734,18.6,77.0,87.3,94.8,100.0,3,6,13,801.0,6,8.8,2754,60,0.856
+google_play,registry (canonical segment),strength_tracker,installs (worldwide),50,92477049,12.7,56.3,77.8,95.9,100.0,5,11,16,265513.5,0,0.0,591630,456,0.742
+google_play,registry (canonical segment),strength_tracker,ratings (worldwide),40,1647317,24.6,64.2,85.1,95.7,100.0,3,9,13,11192.5,0,0.0,11221,,0.743
+app_store,registry (canonical segment),ai_planner,US rating count,31,582990,50.1,78.0,89.6,98.6,100.0,1,6,11,4626.0,1,3.2,2913,,0.779
+google_play,registry (canonical segment),ai_planner,installs (worldwide),20,64145691,21.7,81.8,96.5,100.0,100.0,3,5,7,606947.0,0,0.0,15601,,0.68
+google_play,registry (canonical segment),ai_planner,ratings (worldwide),18,992188,49.1,88.0,97.8,100.0,100.0,2,4,6,9443.0,0,0.0,,,0.745
+app_store,registry (canonical segment),programs_coaching,US rating count,102,1971008,15.2,61.2,72.5,83.2,95.7,4,16,33,4351.5,1,1.0,14261,4802,0.796
+google_play,registry (canonical segment),programs_coaching,installs (worldwide),76,147378299,26.4,66.8,77.9,91.3,99.1,3,12,18,272515.5,0,0.0,916164,130677,0.823
+google_play,registry (canonical segment),programs_coaching,ratings (worldwide),73,1381853,27.0,65.5,78.4,89.8,99.1,3,11,21,3246.0,0,0.0,10868,1132,0.81
+app_store,registry (canonical segment),massmarket_home_workout,US rating count,54,3286604,21.8,53.9,70.8,87.1,100.0,5,15,23,22273.0,0,0.0,38811,919,0.698
+google_play,registry (canonical segment),massmarket_home_workout,installs (worldwide),54,1876317214,16.2,49.2,72.4,89.6,99.9,6,13,21,11236701.0,0,0.0,16548174,1624173,0.697
+google_play,registry (canonical segment),massmarket_home_workout,ratings (worldwide),53,21302658,19.1,57.3,73.4,89.6,99.9,4,13,21,121746.0,0,0.0,226626,10950,0.714

@@ -1,0 +1,81 @@
+store,rank,app,developer,store_segment,canonical_segment,keywords_top10_us_of_67,keywords_top10_us_generic_of_59,keywords_top3_us,keywords_rank1_us,keywords_rank1_us_generic,keywords_returned_us,keywords_top10_gb,keywords_top10_au,scale_metric,scale_metric_name,other_store_app_id,other_store_keywords_top10_us,other_store_status,app_id
+app_store,1,Fitbod,Fitbod Inc.,ai_planner,ai_planner,47,40,23,10,9,55,37,36,292250,iOS US rating count,com.fitbod.fitbod,16,matched,1041517543
+app_store,2,Strong,Strong Fitness PTE Limited,strength_tracker,strength_tracker,34,29,17,8,7,45,37,34,108575,iOS US rating count,io.strongapp.strong,18,matched,464254577
+app_store,3,Hevy,Hevy Studios S.L.,strength_tracker,strength_tracker,28,21,16,3,2,40,34,35,108325,iOS US rating count,com.hevy,36,matched,1458862350
+app_store,4,Gymverse,FITNESS22 LTD,massmarket_home_workout,massmarket_home_workout,27,23,6,2,2,49,28,25,165800,iOS US rating count,com.fitness22.workout,17,matched,1048454034
+app_store,5,Home Workout (Leap),Leap Health,massmarket_home_workout,massmarket_home_workout,19,18,9,4,4,32,16,16,131985,iOS US rating count,homeworkout.homeworkouts.noequipment,36,matched,1313192037
+app_store,6,Fitness Online,FITNESS ONLINE MChJ,programs_coaching,programs_coaching,17,13,4,0,0,34,16,14,37642,iOS US rating count,fitness.online.app,14,matched,1114387800
+app_store,7,Ladder,"Ladder Technologies, Inc.",programs_coaching,programs_coaching,15,14,8,3,2,31,9,11,233436,iOS US rating count,,,ios_only,1502936453
+app_store,8,Workout for Women (Fast Builder),Fast Builder Limited,massmarket_home_workout,massmarket_home_workout,15,12,7,1,1,25,16,17,532750,iOS US rating count,net.workoutinc.seven_7minutesfitness_forwomen,1,matched,839285684
+app_store,9,RepCount,Siper Apps AB,strength_tracker,strength_tracker,13,12,2,1,1,39,14,12,13690,iOS US rating count,sp.repcount,13,matched,594982044
+app_store,10,JEFIT,Jefit Inc.,strength_tracker,strength_tracker,13,8,1,1,0,50,10,13,47554,iOS US rating count,je.fit,12,matched,449810000
+app_store,11,Liftoff,Liftoff Labs Inc.,strength_tracker,strength_tracker,11,9,3,3,3,45,9,8,107075,iOS US rating count,com.gymbros.app,6,matched,6448081563
+app_store,12,FitnessAI,FitnessAI Inc.,ai_planner,ai_planner,10,10,3,1,1,47,7,5,56041,iOS US rating count,com.fitnessai.android,3,matched,1446224156
+app_store,13,SHRED,"Shred Labs, LLC",ai_planner,ai_planner,9,8,4,1,1,45,4,2,40512,iOS US rating count,app.shred.android,1,matched,1439828095
+app_store,14,SmartGym,SmartGym Services LLC,ai_planner,ai_planner,8,7,0,0,0,36,2,3,35290,iOS US rating count,,,ios_only,922744883
+app_store,15,Workout for Women (Leap),Leap Health,massmarket_home_workout,massmarket_home_workout,6,6,2,0,0,18,5,4,31097,iOS US rating count,women.workout.female.fitness,1,matched,1357527742
+app_store,16,Habit Tracker,InnerGrow,,,6,6,2,1,1,10,7,6,149675,iOS US rating count,,,not in registry,1438388363
+app_store,17,Stronger,Atlas Smart Technologies LTD,strength_tracker,strength_tracker,6,5,0,0,0,43,9,5,18234,iOS US rating count,com.atlassmarttech.stronger,1,matched,1621719397
+app_store,18,Nike Training Club,"Nike, Inc",programs_coaching,programs_coaching,6,3,0,0,0,24,9,9,283760,iOS US rating count,com.nike.ntc,16,matched,301521403
+app_store,19,StrongLifts 5x5,StrongLifts,strength_tracker,strength_tracker,5,4,2,2,1,28,7,10,77003,iOS US rating count,com.stronglifts.app,2,matched,488580022
+app_store,20,Gym Workout Planner Log (Gontech Ventures),Gontech Ventures,strength_tracker,strength_tracker,5,3,2,0,0,17,5,3,83,iOS US rating count,,,ios_only,6760785452
+app_store,21,Apple Fitness,Apple,wearable_platform_equipment,,5,5,2,2,2,5,4,4,11787,iOS US rating count,,,not in registry,1208224953
+app_store,22,GymBook,Appwise GmbH,strength_tracker,strength_tracker,5,5,1,0,0,35,3,3,2461,iOS US rating count,,,ios_only,650113307
+app_store,23,Six Pack in 30 Days (Leap),Leap Health,massmarket_home_workout,massmarket_home_workout,5,5,1,1,1,8,4,3,38811,iOS US rating count,sixpack.sixpackabs.absworkout,5,matched,1338655056
+app_store,24,Zing AI,Zing Coach Inc.,ai_planner,ai_planner,4,4,2,0,0,32,3,3,30782,iOS US rating count,coach.zing.fitness,2,matched,1552207792
+app_store,25,Fitness & Bodybuilding (VGFIT),VGFIT LLC,massmarket_home_workout,massmarket_home_workout,4,4,2,0,0,18,4,3,6455,iOS US rating count,softin.my.fast.fitness,5,matched,1362318909
+app_store,26,Planet Fitness,"Planet Fitness Holdings, LLC",gym_chain_member,,4,4,2,0,0,15,0,0,816719,iOS US rating count,,,not in registry,399857015
+app_store,27,Fitlist Workout Log & Planner,"Fitmobi, LLC",strength_tracker,strength_tracker,4,3,1,0,0,35,2,2,10525,iOS US rating count,com.fitmobi.fitlist.android,0,matched,696350076
+app_store,28,Gym Workout Planner (Leap),Leap Health,massmarket_home_workout,massmarket_home_workout,4,4,1,1,1,21,2,5,1433,iOS US rating count,gymworkout.gym.gymlog.gymtrainer,19,matched,1602190236
+app_store,29,ProFit (VGFIT),VGFIT LLC,massmarket_home_workout,massmarket_home_workout,4,4,1,0,0,20,5,5,43298,iOS US rating count,,,ios_only,907081984
+app_store,30,Bar Is Loaded - Gym Calculator,Danny Li,niche_discipline,,3,3,3,1,1,5,3,2,647,iOS US rating count,,,not in registry,1509374210
+app_store,31,MyFitnessPal: Calorie Counter,"MyFitnessPal, Inc.",nutrition_adjacent,,3,3,2,0,0,8,3,2,2403140,iOS US rating count,,,not in registry,341232718
+app_store,32,Muscle Booster,WELLTECH APPS LIMITED,massmarket_home_workout,massmarket_home_workout,3,2,1,1,1,40,3,3,140506,iOS US rating count,musclebooster.workout.home.gym.abs.loseweight,9,matched,1446447749
+app_store,33,Caliber,"Caliber Fitness, Inc",programs_coaching,programs_coaching,3,2,1,1,0,28,2,3,7475,iOS US rating count,com.caliberfitness.app,7,matched,1482405410
+app_store,34,Gym Workout Planner For Women,"Shred Apps, LLC",massmarket_home_workout,,3,3,1,0,0,16,1,2,4975,iOS US rating count,,,not in registry,1349471733
+app_store,35,Weightlifting App (G. Asel),Gabriel Asel,strength_tracker,strength_tracker,3,3,1,0,0,13,2,3,1737,iOS US rating count,,,ios_only,1266077653
+app_store,36,TrueCoach,"TrueCoach, Inc.",coaching_platform_b2b,,3,3,1,0,0,8,3,1,36218,iOS US rating count,,,not in registry,1439127794
+app_store,37,Lyfta,Lindberg Development AS,strength_tracker,strength_tracker,3,2,0,0,0,36,3,8,7749,iOS US rating count,com.lyfta,17,matched,6443740936
+app_store,38,Alive (W. Simmons),"Whitney Simmons App, LLC",programs_coaching,programs_coaching,3,3,0,0,0,15,2,2,45062,iOS US rating count,com.cc.alive,0,matched,1488020055
+app_store,39,Free Workout Planner (Zurabi Devidze),Zurabi Devidze,strength_tracker,strength_tracker,3,3,0,0,0,6,4,7,1,iOS US rating count,,,ios_only,6760329960
+app_store,40,Fitness Coach (Luni),Luni,massmarket_home_workout,massmarket_home_workout,2,2,2,1,1,23,3,4,73080,iOS US rating count,com.luni.android.fitnesscoach.app,0,matched,1472638797
+google_play,1,Hevy,Hevy Gym Workout Tracker,strength_tracker,strength_tracker,36,30,23,7,6,45,38,39,9120035,Google Play installs,1458862350,28,matched,com.hevy
+google_play,2,Home Workout (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,36,32,17,7,7,43,38,36,304898110,Google Play installs,1313192037,19,matched,homeworkout.homeworkouts.noequipment
+google_play,3,Gym Workout Planner (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,19,17,10,4,4,31,19,20,14108617,Google Play installs,1602190236,4,matched,gymworkout.gym.gymlog.gymtrainer
+google_play,4,Strong,Strong Fitness PTE. LTD.,strength_tracker,strength_tracker,18,15,4,1,0,31,19,18,4376401,Google Play installs,464254577,34,matched,io.strongapp.strong
+google_play,5,Gymverse,Fitness22,programs_coaching,massmarket_home_workout,17,14,5,0,0,32,19,19,3929957,Google Play installs,1048454034,27,matched,com.fitness22.workout
+google_play,6,Lyfta,Lyfta Gym Workout Tracker,strength_tracker,strength_tracker,17,14,5,1,1,31,19,20,5269331,Google Play installs,6443740936,3,matched,com.lyfta
+google_play,7,Nike Training Club,"Nike, Inc.",programs_coaching,programs_coaching,16,14,2,0,0,36,16,16,29147851,Google Play installs,301521403,6,matched,com.nike.ntc
+google_play,8,Fitbod,Fitbod,ai_planner,ai_planner,16,12,2,2,1,33,10,13,4972518,Google Play installs,1041517543,47,matched,com.fitbod.fitbod
+google_play,9,FitAI (Social Tech),Social Tech.,ai_planner,ai_planner,15,13,4,1,1,30,16,15,9359438,Google Play installs,,,android_only,homeworkout.fitness.app
+google_play,10,Fitness Online,FITNESS ONLINE LLC,programs_coaching,programs_coaching,14,14,5,4,4,19,14,14,9646425,Google Play installs,1114387800,17,matched,fitness.online.app
+google_play,11,GymDone,BALANCED,programs_coaching,strength_tracker,14,14,2,0,0,23,11,12,2966121,Google Play installs,1350534443,0,matched,com.gymdone.gymworkouttrainer
+google_play,12,RepCount,Siper Apps,strength_tracker,strength_tracker,13,13,3,1,1,22,12,15,591630,Google Play installs,594982044,13,matched,sp.repcount
+google_play,13,FitNotes,James Gay,strength_tracker,strength_tracker,12,12,7,4,4,16,13,9,4225249,Google Play installs,,,android_only,com.github.jamesgay.fitnotes
+google_play,14,JEFIT,Jefit Inc.,strength_tracker,strength_tracker,12,11,2,1,0,32,15,18,9889364,Google Play installs,449810000,13,matched,je.fit
+google_play,15,Muscle Monster,TechPionners Team,ai_planner,ai_planner,10,10,3,0,0,23,8,10,8083333,Google Play installs,6471547318,1,matched,musclemonster.fitness.workout.home.gym.planner
+google_play,16,Muscle Booster,WELLTECH APPS LIMITED,massmarket_home_workout,massmarket_home_workout,9,8,2,0,0,22,8,12,52654383,Google Play installs,1446447749,3,matched,musclebooster.workout.home.gym.abs.loseweight
+google_play,17,Dumbbell Workout (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,9,9,1,1,1,17,9,7,14628535,Google Play installs,,,android_only,dumbbellworkout.dumbbellapp.homeworkout
+google_play,18,BodBot,BodBot,ai_planner,ai_planner,8,7,3,3,3,14,9,10,12547144,Google Play installs,539362759,1,matched,com.bodbot.trainer
+google_play,19,Caliber,Caliber Fitness,programs_coaching,programs_coaching,7,6,5,2,1,18,7,6,733943,Google Play installs,1482405410,3,matched,com.caliberfitness.app
+google_play,20,Gravl,GAINS COACH PTY LTD,ai_planner,ai_planner,7,5,2,0,0,9,4,5,1521572,Google Play installs,6450921637,2,matched,com.liteup.getgains
+google_play,21,Google Health (Fitbit),Google LLC,wearable_platform_equipment,,7,3,0,0,0,10,7,7,323523313,Google Play installs,,,not in registry,com.fitbit.FitbitMobile
+google_play,22,Google Fit: Activity Tracking,Google LLC,wearable_platform_equipment,,6,5,3,3,3,12,5,4,376818162,Google Play installs,,,not in registry,com.google.android.apps.fitness
+google_play,23,Liftoff,Liftoff Labs Inc.,strength_tracker,strength_tracker,6,6,1,0,0,11,6,5,2251252,Google Play installs,6448081563,11,matched,com.gymbros.app
+google_play,24,StrengthLog,Styrkelabbet AB,strength_tracker,strength_tracker,6,5,0,0,0,15,7,6,449616,Google Play installs,1434229662,1,matched,com.styrkelabbet.Styrkelabbet
+google_play,25,Planfit,Planfit,ai_planner,ai_planner,6,6,0,0,0,10,6,6,1429723,Google Play installs,1511876936,0,matched,com.mih.planfit
+google_play,26,Six Pack in 30 Days (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,5,5,5,1,1,11,5,5,213300341,Google Play installs,1338655056,5,matched,sixpack.sixpackabs.absworkout
+google_play,27,Lose Weight for Women (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,5,5,3,0,0,7,5,5,134224275,Google Play installs,1502526521,1,matched,loseweightapp.loseweightappforwomen.womenworkoutathome
+google_play,28,Liftosaur,Liftosaur,strength_tracker,strength_tracker,5,4,2,1,1,7,5,4,109611,Google Play installs,1661880849,0,matched,com.liftosaur.www.twa
+google_play,29,Gym Tracker & Log (Artur Fijal),Artur Fijał KOALASOFT,strength_tracker,strength_tracker,5,5,1,0,0,11,3,2,102779,Google Play installs,6449553638,1,matched,com.koalasoft.gymnasium
+google_play,30,Fitness & Bodybuilding (VGFIT),VGFIT LLC,massmarket_home_workout,massmarket_home_workout,5,5,1,0,0,11,5,5,19720252,Google Play installs,1362318909,4,matched,softin.my.fast.fitness
+google_play,31,Lose Belly Fat (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,5,5,1,0,0,8,4,3,108761954,Google Play installs,1401094894,2,matched,losebellyfat.flatstomach.absworkout.fatburning
+google_play,32,Gym WP,Leal Apps LTDA,strength_tracker,strength_tracker,5,4,0,0,0,23,3,3,10160592,Google Play installs,1524374229,0,matched,com.lealApps.pedro.gymWorkoutPlan
+google_play,33,Alpha Progression,Alpha Progression,strength_tracker,strength_tracker,5,4,0,0,0,14,5,4,2095025,Google Play installs,1462277793,0,matched,com.alphaprogression.alphaprogression
+google_play,34,"Strava: Run, Bike, Walk",Strava Inc.,other_fitness,,5,4,0,0,0,7,7,7,140188087,Google Play installs,,,not in registry,com.strava
+google_play,35,Samsung Health,"Samsung Electronics Co., Ltd.",wearable_platform_equipment,,4,3,2,0,0,6,3,3,2299465564,Google Play installs,,,not in registry,com.sec.android.app.shealth
+google_play,36,Home Workout App (EZ Health),EZ Health,massmarket_home_workout,massmarket_home_workout,4,4,1,0,0,10,7,7,10569799,Google Play installs,,,android_only,homeworkoutapp.homeworkout.fitness.workout.loseweight
+google_play,37,Lose Weight for Men (Leap),Leap Fitness Group,massmarket_home_workout,massmarket_home_workout,4,4,1,0,0,7,3,4,133375692,Google Play installs,1460546771,2,matched,menloseweight.loseweightappformen.weightlossformen
+google_play,38,MyFitnessPal: Calorie Counter,"MyFitnessPal, Inc.",nutrition_adjacent,,4,2,0,0,0,7,4,4,137718462,Google Play installs,,,not in registry,com.myfitnesspal.android
+google_play,39,Gym Workout Tracker Log (Yuri Koshiishi),Yuri Koshiishi,strength_tracker,strength_tracker,4,4,0,0,0,6,2,1,33059,Google Play installs,1662348638,0,matched,com.yurikoshiishi.workoutwise
+google_play,40,Gym Exercises & Workouts (A. First),AF X Creations,programs_coaching,programs_coaching,3,3,1,0,0,13,3,6,2015316,Google Play installs,1329435607,1,matched,adam.exercisedictionary

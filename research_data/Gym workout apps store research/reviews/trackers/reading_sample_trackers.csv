@@ -1,0 +1,805 @@
+app,store,country,date,rating,stratum,rid,chars_in_review,read_truncated_at_400
+Strong,app_store,us,2017-10-03,1,critical_helpful,22676defb970,1099,True
+Strong,app_store,us,2019-07-01,2,critical_helpful,fe83aeeade11,1468,True
+Strong,app_store,us,2017-10-02,2,critical_helpful,47f517d651ae,1021,True
+Strong,app_store,us,2018-12-26,1,critical_helpful,17cb43edd972,1101,True
+Strong,app_store,us,2017-09-08,2,critical_helpful,9c42950b35be,917,True
+Strong,app_store,us,2020-09-15,2,critical_helpful,a966c2144852,1559,True
+Strong,app_store,us,2026-07-03,2,critical_longest,646471d1bd0c,2884,True
+Strong,app_store,us,2024-02-24,1,critical_longest,f23aa264a415,1297,True
+Strong,app_store,us,2024-08-26,1,critical_longest,2e64ae460a88,1292,True
+Strong,app_store,us,2020-03-14,1,critical_longest,d93e97efd9f0,1228,True
+Strong,app_store,us,2026-06-03,1,critical_longest,5cd353ab961f,1185,True
+Strong,app_store,us,2026-03-30,1,critical_longest,9914bcf899ab,1042,True
+Strong,app_store,us,2025-05-20,1,critical_longest,3a2e4c8fa48c,1010,True
+Strong,app_store,us,2019-09-23,5,positive_helpful,d38d1d892fa7,1370,True
+Strong,app_store,us,2020-11-19,5,positive_helpful,543547bb75d9,1430,True
+Strong,app_store,us,2021-07-24,5,positive_helpful,89b5e0072e01,1393,True
+Strong,app_store,us,2019-05-29,5,positive_helpful,41a719c00b2d,1347,True
+Strong,app_store,us,2019-03-24,5,positive_helpful,8797b8239f86,1166,True
+Strong,app_store,us,2018-07-26,5,positive_helpful,4dabcf00c278,946,True
+Strong,app_store,us,2026-12-09,2,newest,6f35e93382b4,292,False
+Strong,app_store,us,2026-12-09,1,newest,9d80ee0d25d5,96,False
+Strong,app_store,us,2026-12-08,5,newest,f1df5c4bf070,282,False
+Strong,app_store,us,2026-12-08,5,newest,539ac3ca77c3,698,True
+Strong,app_store,us,2026-12-06,5,newest,875f6f5a0d05,568,True
+Strong,app_store,us,2026-12-04,4,newest,f42a761b7760,212,False
+Strong,app_store,us,2026-12-02,4,newest,5293dd53354c,185,False
+Strong,app_store,us,2026-12-02,4,newest,33656995d19f,300,False
+Strong,app_store,us,2026-12-01,5,newest,919300d25534,923,True
+Strong,google_play,us,2022-02-17,1,critical_helpful,9342604c45ba,355,False
+Strong,google_play,us,2021-03-02,2,critical_helpful,115c6704ce4b,446,True
+Strong,google_play,us,2024-03-24,2,critical_helpful,b323dcbbfb55,83,False
+Strong,google_play,us,2019-01-06,2,critical_helpful,b600dff642ac,461,True
+Strong,google_play,us,2019-12-23,1,critical_helpful,8fba6ab7b49a,364,False
+Strong,google_play,us,2019-04-06,2,critical_helpful,67aa153edcce,414,True
+Strong,google_play,us,2018-10-08,2,critical_longest,1af5664d2b0c,858,True
+Strong,google_play,us,2020-01-07,2,critical_longest,9fd488326f38,528,True
+Strong,google_play,us,2024-04-24,2,critical_longest,86cba68195f6,498,True
+Strong,google_play,us,2025-03-06,1,critical_longest,0f1f654c0236,498,True
+Strong,google_play,us,2019-07-31,1,critical_longest,836358822bdc,492,True
+Strong,google_play,us,2024-02-21,1,critical_longest,b37597245ba5,490,True
+Strong,google_play,us,2022-12-01,2,critical_longest,51f862cda7e1,485,True
+Strong,google_play,us,2019-05-25,5,positive_helpful,11d310d5e09e,486,True
+Strong,google_play,us,2018-10-14,4,positive_helpful,c071b670c1ca,434,True
+Strong,google_play,us,2022-05-24,5,positive_helpful,f4f97c4063ad,453,True
+Strong,google_play,us,2018-10-31,5,positive_helpful,3803e56333e3,551,True
+Strong,google_play,us,2022-02-16,4,positive_helpful,14f7ee358b5d,406,True
+Strong,google_play,us,2024-01-09,5,positive_helpful,058ed6e8fb41,405,True
+Strong,google_play,us,2026-12-02,5,newest,3cbb8b846f52,240,False
+Strong,google_play,us,2026-11-29,5,newest,0f983447ff12,494,True
+Strong,google_play,us,2026-11-29,5,newest,7cd7f6781867,96,False
+Strong,google_play,us,2026-11-27,5,newest,7becc372ffb8,127,False
+Strong,google_play,us,2026-11-27,2,newest,8c04d669138d,397,False
+Strong,google_play,us,2026-11-22,1,newest,12c2db6595fe,208,False
+Strong,google_play,us,2026-11-18,5,newest,1a5ae0af1801,188,False
+Strong,google_play,us,2026-11-15,2,newest,8b2b2a8b673f,111,False
+Strong,google_play,us,2026-11-13,5,newest,bd4a39645caa,495,True
+Hevy,app_store,us,2026-07-15,3,critical_helpful,f28b49b2ebcf,1045,True
+Hevy,app_store,us,2026-12-02,1,critical_helpful,e0fe9b5d9902,431,True
+Hevy,app_store,us,2026-11-28,3,critical_helpful,3303bd3c7bc4,347,False
+Hevy,app_store,us,2026-12-05,1,critical_helpful,412c0a3e5c9c,344,False
+Hevy,app_store,us,2026-12-01,1,critical_helpful,4928675d7e5c,329,False
+Hevy,app_store,us,2026-12-04,1,critical_helpful,53c0b4805239,306,False
+Hevy,app_store,us,2026-11-27,3,critical_longest,16d3c8cf3b1b,211,False
+Hevy,app_store,us,2026-11-25,1,critical_longest,89a4f21f55bf,176,False
+Hevy,app_store,us,2026-12-08,1,critical_longest,54981b169953,70,False
+Hevy,app_store,us,2022-05-02,5,positive_helpful,4aa2cb5f35a9,1375,True
+Hevy,app_store,us,2023-11-09,5,positive_helpful,6e254c5abb1c,1279,True
+Hevy,app_store,us,2024-12-23,5,positive_helpful,482a4d837de6,1395,True
+Hevy,app_store,us,2023-09-09,4,positive_helpful,4c490b39d575,1385,True
+Hevy,app_store,us,2023-06-02,5,positive_helpful,d375235fe2bb,1217,True
+Hevy,app_store,us,2021-09-01,4,positive_helpful,d9c0b3462e3f,1186,True
+Hevy,app_store,us,2026-12-10,4,newest,839794fdb2dd,75,False
+Hevy,app_store,us,2026-12-10,5,newest,865cdd323e4d,191,False
+Hevy,app_store,us,2026-12-10,5,newest,fa3dfc6211c2,192,False
+Hevy,app_store,us,2026-12-10,5,newest,0cd4c982d012,360,False
+Hevy,app_store,us,2026-12-10,5,newest,7b77d81198df,234,False
+Hevy,app_store,us,2026-12-10,5,newest,88e047cefaad,138,False
+Hevy,app_store,us,2026-12-10,5,newest,4f6c16587d9b,172,False
+Hevy,app_store,us,2026-12-09,5,newest,bfdf36be3655,186,False
+Hevy,app_store,us,2026-12-09,5,newest,c230b8a3b513,213,False
+Hevy,google_play,us,2025-03-21,1,critical_helpful,9f4db728bf1e,398,False
+Hevy,google_play,us,2026-08-25,1,critical_helpful,6363206e57ce,486,True
+Hevy,google_play,us,2026-09-18,1,critical_helpful,0d9948544562,373,False
+Hevy,google_play,us,2025-12-08,1,critical_helpful,33ce534705a3,485,True
+Hevy,google_play,us,2026-03-01,1,critical_helpful,fd709a926e96,319,False
+Hevy,google_play,us,2026-07-28,1,critical_helpful,ba07c97c53e9,356,False
+Hevy,google_play,us,2026-04-22,1,critical_longest,67eef3eeb8f5,500,True
+Hevy,google_play,us,2026-08-08,2,critical_longest,ea750a562e3d,500,True
+Hevy,google_play,us,2026-01-19,2,critical_longest,3aceee2178a1,498,True
+Hevy,google_play,us,2026-05-30,1,critical_longest,13c9969904d5,496,True
+Hevy,google_play,us,2026-10-30,2,critical_longest,7b22d463a64a,495,True
+Hevy,google_play,us,2026-10-26,1,critical_longest,ccb46f743332,494,True
+Hevy,google_play,us,2026-07-02,2,critical_longest,abf561255466,493,True
+Hevy,google_play,us,2025-09-11,5,positive_helpful,23e382f785e5,367,False
+Hevy,google_play,us,2025-11-03,5,positive_helpful,b4a463351134,486,True
+Hevy,google_play,us,2026-09-17,5,positive_helpful,1b54571c0813,490,True
+Hevy,google_play,us,2026-02-21,5,positive_helpful,921aa2271a6e,485,True
+Hevy,google_play,us,2025-03-01,5,positive_helpful,a42de3a84294,495,True
+Hevy,google_play,us,2026-02-11,5,positive_helpful,fe626751335f,476,True
+Hevy,google_play,us,2026-12-10,4,newest,46add0115545,104,False
+Hevy,google_play,us,2026-12-10,5,newest,923e9700ac22,219,False
+Hevy,google_play,us,2026-12-10,5,newest,0646e2044849,211,False
+Hevy,google_play,us,2026-12-10,5,newest,fe33bafdabbd,137,False
+Hevy,google_play,us,2026-12-10,5,newest,5c9748b7c87e,83,False
+Hevy,google_play,us,2026-12-10,5,newest,2fc281e91240,186,False
+Hevy,google_play,us,2026-12-09,5,newest,761b3cb1febf,86,False
+Hevy,google_play,us,2026-12-09,5,newest,34790e5d5051,82,False
+Hevy,google_play,us,2026-12-09,5,newest,78b8593a3ae3,377,False
+JEFIT,app_store,us,2017-09-08,2,critical_helpful,896ecc2ed15e,1209,True
+JEFIT,app_store,us,2025-12-05,1,critical_helpful,59b73b712dc4,381,False
+JEFIT,app_store,us,2020-07-20,1,critical_helpful,552c70c09f91,1517,True
+JEFIT,app_store,us,2018-01-29,1,critical_helpful,63fb655b9741,1352,True
+JEFIT,app_store,us,2019-09-10,1,critical_helpful,a54ef85bb95a,1207,True
+JEFIT,app_store,us,2024-04-15,2,critical_helpful,3fd8357c6e0f,744,True
+JEFIT,app_store,us,2024-08-13,1,critical_longest,cd758fe3f57f,1857,True
+JEFIT,app_store,us,2024-05-13,1,critical_longest,afe3990a0901,1566,True
+JEFIT,app_store,us,2020-12-19,2,critical_longest,a69dbd69e06d,1513,True
+JEFIT,app_store,us,2026-07-25,2,critical_longest,28415a4ccf98,1346,True
+JEFIT,app_store,us,2026-04-01,1,critical_longest,8a404edcf3dd,1320,True
+JEFIT,app_store,us,2020-11-06,2,critical_longest,6df17cd8a452,1147,True
+JEFIT,app_store,us,2026-04-16,1,critical_longest,ca4c50eebd2a,1034,True
+JEFIT,app_store,us,2017-10-19,4,positive_helpful,ee1f4cc9b8c5,887,True
+JEFIT,app_store,us,2018-01-16,4,positive_helpful,ddfa126319c1,790,True
+JEFIT,app_store,us,2024-06-05,5,positive_helpful,3a454093d6a4,1252,True
+JEFIT,app_store,us,2022-10-29,4,positive_helpful,15f1a64b5f10,1128,True
+JEFIT,app_store,us,2019-07-01,4,positive_helpful,ba7fb7f76d9c,1032,True
+JEFIT,app_store,us,2024-03-28,5,positive_helpful,23f0b5871fdd,975,True
+JEFIT,app_store,us,2026-12-09,5,newest,1d7e26903b68,83,False
+JEFIT,app_store,us,2026-12-07,3,newest,28003ca0e388,511,True
+JEFIT,app_store,us,2026-12-07,1,newest,276489461296,253,False
+JEFIT,app_store,us,2026-12-06,1,newest,27b6bce1ff69,400,False
+JEFIT,app_store,us,2026-12-06,5,newest,b8dc8e6e0533,144,False
+JEFIT,app_store,us,2026-12-04,5,newest,629eec01a7b9,140,False
+JEFIT,app_store,us,2026-12-04,5,newest,17e4155bbbe8,424,True
+JEFIT,app_store,us,2026-12-01,5,newest,8b29d1a1d814,233,False
+JEFIT,app_store,us,2026-12-01,1,newest,a0bf307d9fdb,646,True
+JEFIT,google_play,us,2026-06-19,1,critical_helpful,0833585665fb,317,False
+JEFIT,google_play,us,2026-04-11,1,critical_helpful,b0d875f4f012,350,False
+JEFIT,google_play,us,2020-04-04,1,critical_helpful,50395ac8e2a3,486,True
+JEFIT,google_play,us,2025-11-14,1,critical_helpful,019ffe3a5c24,374,False
+JEFIT,google_play,us,2026-08-09,1,critical_helpful,387560a01900,235,False
+JEFIT,google_play,us,2022-09-05,1,critical_helpful,ad09b035eaa1,500,True
+JEFIT,google_play,us,2021-11-17,1,critical_longest,25d3aa4b3f79,634,True
+JEFIT,google_play,us,2019-06-17,2,critical_longest,e9850162d5ab,500,True
+JEFIT,google_play,us,2026-10-30,1,critical_longest,bee2b7f05111,500,True
+JEFIT,google_play,us,2019-08-22,1,critical_longest,6cfa1cca07a1,499,True
+JEFIT,google_play,us,2020-11-02,1,critical_longest,179b6dfa6457,498,True
+JEFIT,google_play,us,2019-06-24,1,critical_longest,70cce5652748,497,True
+JEFIT,google_play,us,2020-06-09,1,critical_longest,c5a06a20729c,497,True
+JEFIT,google_play,us,2026-04-23,5,positive_helpful,8d2d303b25cf,231,False
+JEFIT,google_play,us,2022-01-17,5,positive_helpful,b891d527a8bb,411,True
+JEFIT,google_play,us,2024-05-20,4,positive_helpful,5e18a8212cc9,191,False
+JEFIT,google_play,us,2026-06-03,5,positive_helpful,b026cf025fb2,47,False
+JEFIT,google_play,us,2025-03-12,4,positive_helpful,d2f0a33da702,394,False
+JEFIT,google_play,us,2026-02-23,5,positive_helpful,5cd05b1fd8d0,269,False
+JEFIT,google_play,us,2026-12-08,1,newest,7e5182e18d05,140,False
+JEFIT,google_play,us,2026-12-08,5,newest,bd6c64302714,110,False
+JEFIT,google_play,us,2026-12-08,1,newest,56b70a76f993,83,False
+JEFIT,google_play,us,2026-12-08,3,newest,5c1f01af133a,98,False
+JEFIT,google_play,us,2026-12-08,3,newest,0342b8d7b901,66,False
+JEFIT,google_play,us,2026-12-07,3,newest,cb12aae41ee6,310,False
+JEFIT,google_play,us,2026-12-07,3,newest,1a8d9e332b5d,152,False
+JEFIT,google_play,us,2026-12-04,4,newest,fcdd4615a46a,248,False
+JEFIT,google_play,us,2026-12-03,1,newest,e30757d397cd,91,False
+Liftoff,app_store,us,2026-08-04,1,critical_helpful,7e16aa468f21,283,False
+Liftoff,app_store,us,2026-10-09,1,critical_helpful,7ca649595c44,2229,True
+Liftoff,app_store,us,2025-10-21,1,critical_helpful,2bdeb11cc4ba,828,True
+Liftoff,app_store,us,2026-08-15,1,critical_helpful,54c2b601b3db,811,True
+Liftoff,app_store,us,2026-09-01,1,critical_helpful,8015cd02d3f3,750,True
+Liftoff,app_store,us,2026-08-13,1,critical_helpful,178c101da62c,544,True
+Liftoff,app_store,us,2026-06-17,2,critical_longest,ff7e01e517eb,1467,True
+Liftoff,app_store,us,2026-12-03,2,critical_longest,71632ce7a97b,968,True
+Liftoff,app_store,us,2026-11-26,1,critical_longest,8519e8b69267,926,True
+Liftoff,app_store,us,2026-04-27,1,critical_longest,d6ed7d3988f9,913,True
+Liftoff,app_store,us,2026-03-29,2,critical_longest,2dad6a42e456,773,True
+Liftoff,app_store,us,2025-04-25,2,critical_longest,226e79ffeed2,776,True
+Liftoff,app_store,us,2025-07-25,1,critical_longest,ffddaebd2874,749,True
+Liftoff,app_store,us,2025-01-11,4,positive_helpful,49afa79f4f38,732,True
+Liftoff,app_store,us,2025-06-02,5,positive_helpful,4850b0a58bf7,416,True
+Liftoff,app_store,us,2025-04-13,5,positive_helpful,bc2bd5f8d214,611,True
+Liftoff,app_store,us,2025-04-20,5,positive_helpful,4dc3d14d8767,487,True
+Liftoff,app_store,us,2025-09-17,5,positive_helpful,f521579c1cd6,464,True
+Liftoff,app_store,us,2025-12-10,5,positive_helpful,7cbdb6039495,466,True
+Liftoff,app_store,us,2026-12-10,5,newest,26d26e8c6d4e,94,False
+Liftoff,app_store,us,2026-12-09,1,newest,55d2c8710a0e,160,False
+Liftoff,app_store,us,2026-12-09,4,newest,27ac23162076,226,False
+Liftoff,app_store,us,2026-12-09,1,newest,8d45985f8396,124,False
+Liftoff,app_store,us,2026-12-09,4,newest,cbe97a685dc1,149,False
+Liftoff,app_store,us,2026-12-09,1,newest,9dddce0b0ce9,125,False
+Liftoff,app_store,us,2026-12-08,5,newest,fefa0bb8ec7c,130,False
+Liftoff,app_store,us,2026-12-08,5,newest,b4387703b0fd,90,False
+Liftoff,app_store,us,2026-12-07,5,newest,8a21ff1aafe3,82,False
+Liftoff,google_play,us,2026-05-27,1,critical_helpful,43deaa8c69b2,327,False
+Liftoff,google_play,us,2026-02-09,1,critical_helpful,12f54fed0d61,499,True
+Liftoff,google_play,us,2026-05-14,1,critical_helpful,c51837d7f351,445,True
+Liftoff,google_play,us,2026-08-25,1,critical_helpful,2b63614e0d36,429,True
+Liftoff,google_play,us,2025-01-25,1,critical_helpful,0b14edb82930,355,False
+Liftoff,google_play,us,2026-12-03,1,critical_helpful,41d366c6e652,382,False
+Liftoff,google_play,us,2026-02-16,2,critical_longest,93a00a8fbb04,500,True
+Liftoff,google_play,us,2026-05-07,2,critical_longest,4337a713afa5,500,True
+Liftoff,google_play,us,2026-02-13,1,critical_longest,264cf70389e1,498,True
+Liftoff,google_play,us,2026-08-12,1,critical_longest,5ca7e7c826c6,497,True
+Liftoff,google_play,us,2026-09-06,2,critical_longest,6ef7de7b9251,497,True
+Liftoff,google_play,us,2026-11-25,2,critical_longest,a9468b5542d3,497,True
+Liftoff,google_play,us,2025-03-20,2,critical_longest,40d485ac7a87,495,True
+Liftoff,google_play,us,2024-06-29,5,positive_helpful,aef9203050ea,466,True
+Liftoff,google_play,us,2024-12-14,4,positive_helpful,80dadb2db69f,411,True
+Liftoff,google_play,us,2024-09-11,5,positive_helpful,31243ec4d9bb,402,True
+Liftoff,google_play,us,2026-06-22,5,positive_helpful,6aeaa6ccdf80,491,True
+Liftoff,google_play,us,2024-10-01,5,positive_helpful,1e8043144a68,414,True
+Liftoff,google_play,us,2024-12-19,5,positive_helpful,cbd0f6170281,494,True
+Liftoff,google_play,us,2026-12-10,1,newest,9ff9f9ceb522,191,False
+Liftoff,google_play,us,2026-12-08,1,newest,e080cded512f,73,False
+Liftoff,google_play,us,2026-12-07,5,newest,e3b7f632bfa5,71,False
+Liftoff,google_play,us,2026-12-07,1,newest,c11b79979e6b,312,False
+Liftoff,google_play,us,2026-12-07,3,newest,185b999993e0,228,False
+Liftoff,google_play,us,2026-12-06,5,newest,f855a5e5389e,104,False
+Liftoff,google_play,us,2026-12-06,4,newest,a70e188c3596,120,False
+Liftoff,google_play,us,2026-12-06,1,newest,eb2292426496,98,False
+Liftoff,google_play,us,2026-12-05,3,newest,2820de3a3d70,160,False
+Lyfta,app_store,us,2024-08-31,2,critical_helpful,38889e4b3fa9,635,True
+Lyfta,app_store,us,2024-10-05,2,critical_helpful,2456e7d36d43,352,False
+Lyfta,app_store,us,2025-01-19,2,critical_helpful,19142205587a,343,False
+Lyfta,app_store,us,2024-12-22,1,critical_helpful,e843c8dcb681,329,False
+Lyfta,app_store,us,2026-07-12,1,critical_helpful,c33d5b96d1fd,289,False
+Lyfta,app_store,us,2026-09-18,1,critical_helpful,57bf06840cd7,276,False
+Lyfta,app_store,us,2026-09-21,1,critical_longest,4dd06b4993a2,276,False
+Lyfta,app_store,us,2024-05-25,1,critical_longest,a11058bcc33c,269,False
+Lyfta,app_store,us,2023-12-17,2,critical_longest,0f772161c898,282,False
+Lyfta,app_store,us,2026-05-24,2,critical_longest,fd606b9962fc,265,False
+Lyfta,app_store,us,2026-10-04,1,critical_longest,d831fb974c22,242,False
+Lyfta,app_store,us,2026-09-15,1,critical_longest,074541986ac0,237,False
+Lyfta,app_store,us,2026-11-18,1,critical_longest,de97fb434d06,158,False
+Lyfta,app_store,us,2026-08-12,5,positive_helpful,dfe2cc406f07,407,True
+Lyfta,app_store,us,2026-04-13,5,positive_helpful,52f858804ff8,638,True
+Lyfta,app_store,us,2026-06-18,5,positive_helpful,d3e16f588537,655,True
+Lyfta,app_store,us,2025-04-19,5,positive_helpful,fcafc67ea374,486,True
+Lyfta,app_store,us,2026-07-19,5,positive_helpful,4811c82ca840,374,False
+Lyfta,app_store,us,2025-04-22,4,positive_helpful,dc37f9c2d6f5,1036,True
+Lyfta,app_store,us,2026-12-03,5,newest,24544e01d477,485,True
+Lyfta,app_store,us,2026-11-29,3,newest,8a7be47fbab5,305,False
+Lyfta,app_store,us,2026-11-24,5,newest,6fd82ac549eb,251,False
+Lyfta,app_store,us,2026-11-21,5,newest,4e4d9f833fda,164,False
+Lyfta,app_store,us,2026-11-18,5,newest,f6d39089d09b,292,False
+Lyfta,app_store,us,2026-11-16,5,newest,e8bb36499c5b,243,False
+Lyfta,app_store,us,2026-11-13,5,newest,6c0464a0866d,87,False
+Lyfta,app_store,us,2026-11-11,3,newest,7b5e1406bf0d,135,False
+Lyfta,app_store,us,2026-11-04,1,newest,76a223f66e6d,183,False
+Lyfta,google_play,us,2026-02-13,1,critical_helpful,75d82b9e2a58,466,True
+Lyfta,google_play,us,2026-08-05,1,critical_helpful,5c7b3eda3b18,372,False
+Lyfta,google_play,us,2026-11-07,1,critical_helpful,77de3ee963f8,298,False
+Lyfta,google_play,us,2026-05-27,1,critical_helpful,75202fd4dc52,493,True
+Lyfta,google_play,us,2026-07-28,1,critical_helpful,b086c83c8a94,433,True
+Lyfta,google_play,us,2023-08-22,1,critical_helpful,cceafa8961e2,322,False
+Lyfta,google_play,us,2026-09-17,1,critical_longest,77f79da818da,500,True
+Lyfta,google_play,us,2024-12-31,2,critical_longest,eb8b90b9704d,496,True
+Lyfta,google_play,us,2026-09-21,1,critical_longest,00d9fc171805,496,True
+Lyfta,google_play,us,2026-08-24,1,critical_longest,c75d3af178c4,494,True
+Lyfta,google_play,us,2026-11-10,1,critical_longest,17f661eb3382,494,True
+Lyfta,google_play,us,2026-03-12,2,critical_longest,22a1ea0963c5,486,True
+Lyfta,google_play,us,2026-07-26,1,critical_longest,46d1c28f9b13,484,True
+Lyfta,google_play,us,2025-11-04,4,positive_helpful,323c327f608f,369,False
+Lyfta,google_play,us,2024-10-21,5,positive_helpful,c454d1f7963c,493,True
+Lyfta,google_play,us,2025-06-09,5,positive_helpful,af2adf31c262,434,True
+Lyfta,google_play,us,2026-05-09,5,positive_helpful,c4324b1fd1f4,434,True
+Lyfta,google_play,us,2024-09-15,5,positive_helpful,f486eeae0e26,484,True
+Lyfta,google_play,us,2026-11-24,5,positive_helpful,58049a042cc8,442,True
+Lyfta,google_play,us,2026-12-09,5,newest,77582216d5aa,378,False
+Lyfta,google_play,us,2026-12-08,4,newest,dadad72eb185,463,True
+Lyfta,google_play,us,2026-12-08,5,newest,58235bc1b8ae,494,True
+Lyfta,google_play,us,2026-12-05,5,newest,9db6355c0389,499,True
+Lyfta,google_play,us,2026-12-05,1,newest,839f5ab0fc82,229,False
+Lyfta,google_play,us,2026-12-05,1,newest,817234c66468,275,False
+Lyfta,google_play,us,2026-12-05,5,newest,ddd1ea7284f1,370,False
+Lyfta,google_play,us,2026-12-04,1,newest,8606f49572c2,204,False
+Lyfta,google_play,us,2026-12-04,4,newest,e579fb2c6c40,343,False
+RepCount,app_store,us,2024-10-05,2,critical_helpful,db6b5171652f,406,True
+RepCount,app_store,us,2025-03-02,1,critical_helpful,f52f989f61de,413,True
+RepCount,app_store,us,2025-01-14,1,critical_helpful,ab83e98275e6,329,False
+RepCount,app_store,us,2020-09-09,1,critical_helpful,5e363576f23b,313,False
+RepCount,app_store,us,2022-03-30,2,critical_helpful,a27b75e5d3b9,263,False
+RepCount,app_store,us,2023-01-17,2,critical_longest,b09f8e72db7a,273,False
+RepCount,app_store,us,2022-10-19,1,critical_longest,2948d4133049,237,False
+RepCount,app_store,us,2022-04-17,2,critical_longest,121ee383b354,242,False
+RepCount,app_store,us,2026-01-14,2,critical_longest,6ac6c32dddc2,207,False
+RepCount,app_store,us,2025-06-03,2,critical_longest,35deb38d6a34,164,False
+RepCount,app_store,us,2019-06-18,5,positive_helpful,c7f18aead3a9,885,True
+RepCount,app_store,us,2023-01-23,5,positive_helpful,4f05cfdad145,1047,True
+RepCount,app_store,us,2020-12-03,5,positive_helpful,48f2657d30b9,662,True
+RepCount,app_store,us,2022-07-05,5,positive_helpful,ed07afad845e,672,True
+RepCount,app_store,us,2022-04-03,5,positive_helpful,59ad2eb132fb,616,True
+RepCount,app_store,us,2026-12-04,5,newest,1445b520c030,348,False
+RepCount,app_store,us,2026-11-30,5,newest,53b250af5a36,171,False
+RepCount,app_store,us,2026-11-27,5,newest,603ad3895150,90,False
+RepCount,app_store,us,2026-11-10,4,newest,90c2b843e76d,263,False
+RepCount,app_store,us,2026-11-09,5,newest,9343dbb99c1c,225,False
+RepCount,app_store,us,2026-11-05,5,newest,3d48eb8d190b,179,False
+RepCount,app_store,us,2026-11-05,4,newest,fb907956cee7,109,False
+RepCount,google_play,us,2021-09-11,2,critical_helpful,45148a24c0ca,212,False
+RepCount,google_play,us,2019-12-07,1,critical_helpful,99f40719aa62,82,False
+RepCount,google_play,us,2023-05-26,1,critical_helpful,cbbd7f145a97,361,False
+RepCount,google_play,us,2025-07-21,1,critical_helpful,f59f6af022a2,494,True
+RepCount,google_play,us,2020-12-13,1,critical_helpful,d9d912a29bf9,70,False
+RepCount,google_play,us,2026-04-30,1,critical_longest,2107be7eec4e,335,False
+RepCount,google_play,us,2023-05-16,1,critical_longest,1c727d4c8b53,301,False
+RepCount,google_play,us,2021-06-24,2,critical_longest,73a21ba92949,296,False
+RepCount,google_play,us,2026-07-10,2,critical_longest,f9bdfcb1b825,263,False
+RepCount,google_play,us,2026-07-28,1,critical_longest,d0060598e04b,224,False
+RepCount,google_play,us,2021-04-14,5,positive_helpful,58e115603617,391,False
+RepCount,google_play,us,2022-05-17,5,positive_helpful,c80f473b5a28,360,False
+RepCount,google_play,us,2022-11-15,5,positive_helpful,0358ac64595a,323,False
+RepCount,google_play,us,2022-04-20,5,positive_helpful,0f9622941f1e,492,True
+RepCount,google_play,us,2022-04-19,5,positive_helpful,a5c29e3bb7d9,381,False
+RepCount,google_play,us,2026-12-03,2,newest,3b20c6a8c472,75,False
+RepCount,google_play,us,2026-12-02,3,newest,d8793ff05251,251,False
+RepCount,google_play,us,2026-11-21,4,newest,61d859df911e,252,False
+RepCount,google_play,us,2026-11-15,1,newest,39bcff529639,145,False
+RepCount,google_play,us,2026-11-14,5,newest,b642b8489e3a,145,False
+RepCount,google_play,us,2026-11-08,5,newest,aba08aaaea45,291,False
+RepCount,google_play,us,2026-11-08,4,newest,51d5316f9286,101,False
+Setgraph,app_store,us,2025-09-10,1,critical_helpful,8c605b4eacf2,123,False
+Setgraph,app_store,us,2025-09-30,1,critical_helpful,469b97740b74,121,False
+Setgraph,app_store,us,2022-06-20,1,critical_helpful,17cd34469b28,107,False
+Setgraph,app_store,us,2022-09-19,2,critical_helpful,e7a3dd72ffb2,867,True
+Setgraph,app_store,us,2021-10-31,1,critical_helpful,87991a1eda93,609,True
+Setgraph,app_store,us,2021-04-07,2,critical_longest,cc6601173c64,609,True
+Setgraph,app_store,us,2020-05-19,2,critical_longest,f7ddb7123112,554,True
+Setgraph,app_store,us,2023-06-04,2,critical_longest,304ac727de52,512,True
+Setgraph,app_store,us,2021-03-30,1,critical_longest,6a55bc325db4,496,True
+Setgraph,app_store,us,2022-09-27,1,critical_longest,be9c116197d9,429,True
+Setgraph,app_store,us,2019-02-19,5,positive_helpful,158ab4f47e8c,585,True
+Setgraph,app_store,us,2018-08-15,5,positive_helpful,683ac76f2a0c,260,False
+Setgraph,app_store,us,2024-02-24,5,positive_helpful,fea0a9ddc99b,1332,True
+Setgraph,app_store,us,2022-08-30,5,positive_helpful,240dfe7c60bf,1194,True
+Setgraph,app_store,us,2021-08-12,4,positive_helpful,264bf8dcefa6,881,True
+Setgraph,app_store,us,2026-11-30,4,newest,7a883a7942e3,491,True
+Setgraph,app_store,us,2026-10-26,5,newest,0457318640e4,245,False
+Setgraph,app_store,us,2026-10-20,4,newest,ff4abd9ae622,259,False
+Setgraph,app_store,us,2026-10-11,5,newest,b3674515c5c1,211,False
+Setgraph,app_store,us,2026-10-08,5,newest,e49f404b6387,257,False
+Setgraph,app_store,us,2026-10-05,5,newest,01124e4de716,211,False
+Setgraph,app_store,us,2026-09-24,5,newest,6f9aac89fef3,437,True
+Setgraph,google_play,us,2024-08-28,1,critical_helpful,a028302c0948,453,True
+Setgraph,google_play,us,2026-05-28,1,critical_helpful,dd028faec543,238,False
+Setgraph,google_play,us,2026-01-13,1,critical_helpful,deef832319d7,53,False
+Setgraph,google_play,us,2025-11-13,1,critical_helpful,b08af17f9c5e,110,False
+Setgraph,google_play,us,2025-09-06,1,critical_helpful,bb0b55b54f1c,260,False
+Setgraph,google_play,us,2025-05-31,1,critical_longest,714ad1065a5b,492,True
+Setgraph,google_play,us,2024-07-12,2,critical_longest,bba23afa5a48,288,False
+Setgraph,google_play,us,2026-02-12,1,critical_longest,005689f204d6,230,False
+Setgraph,google_play,us,2026-01-05,2,critical_longest,a00ba8dc5c8b,223,False
+Setgraph,google_play,us,2025-04-11,1,critical_longest,8cab2da73616,202,False
+Setgraph,google_play,us,2023-08-29,5,positive_helpful,c09282d3f76e,151,False
+Setgraph,google_play,us,2024-10-31,5,positive_helpful,38347e64cdd4,319,False
+Setgraph,google_play,us,2024-11-13,5,positive_helpful,2e8ff8d59801,296,False
+Setgraph,google_play,us,2023-10-02,4,positive_helpful,6fb2188a08fd,151,False
+Setgraph,google_play,us,2023-12-27,4,positive_helpful,e5f9344516e3,267,False
+Setgraph,google_play,us,2026-12-02,5,newest,9007ceb60d7c,92,False
+Setgraph,google_play,us,2026-10-24,5,newest,987a9d87f3d6,375,False
+Setgraph,google_play,us,2026-10-16,5,newest,5f15dca17db9,107,False
+Setgraph,google_play,us,2026-07-18,3,newest,bb762d163b0f,73,False
+Setgraph,google_play,us,2026-07-11,2,newest,9511419ce9ad,176,False
+Setgraph,google_play,us,2026-06-26,1,newest,b5e291374811,74,False
+Setgraph,google_play,us,2026-06-21,2,newest,920931db4951,89,False
+Boostcamp,app_store,us,2024-05-16,2,critical_helpful,735dd7189f5c,664,True
+Boostcamp,app_store,us,2022-12-19,1,critical_helpful,1b083d0806da,351,False
+Boostcamp,app_store,us,2025-05-25,1,critical_helpful,1b6267c26963,1158,True
+Boostcamp,app_store,us,2025-04-07,1,critical_helpful,970416720c9d,569,True
+Boostcamp,app_store,us,2022-12-13,1,critical_helpful,ea0887d00b85,409,True
+Boostcamp,app_store,us,2026-05-11,2,critical_longest,3b454dd6afce,2108,True
+Boostcamp,app_store,us,2026-06-08,2,critical_longest,dca1f4cb46c8,1180,True
+Boostcamp,app_store,us,2024-02-01,2,critical_longest,8bdd498bfb2d,951,True
+Boostcamp,app_store,us,2026-01-03,2,critical_longest,3ee02ccbdc22,795,True
+Boostcamp,app_store,us,2023-07-31,2,critical_longest,b7dfbdb31237,758,True
+Boostcamp,app_store,us,2022-11-09,5,positive_helpful,2251ec125936,731,True
+Boostcamp,app_store,us,2022-04-23,5,positive_helpful,fbbdefe52310,724,True
+Boostcamp,app_store,us,2020-10-24,5,positive_helpful,66841e1a3de4,700,True
+Boostcamp,app_store,us,2022-05-18,5,positive_helpful,95a2d42b7768,558,True
+Boostcamp,app_store,us,2022-10-21,5,positive_helpful,237f5735691f,76,False
+Boostcamp,app_store,us,2026-12-05,4,newest,5ca12c184f11,195,False
+Boostcamp,app_store,us,2026-12-05,1,newest,78b01a17e77e,164,False
+Boostcamp,app_store,us,2026-12-01,5,newest,f2546c8b5d9d,160,False
+Boostcamp,app_store,us,2026-11-15,5,newest,dfb85bd6b1c7,209,False
+Boostcamp,app_store,us,2026-11-14,1,newest,a1792efb5281,304,False
+Boostcamp,app_store,us,2026-11-13,5,newest,9397ca633aa4,212,False
+Boostcamp,app_store,us,2026-11-10,5,newest,132f311d1ec8,141,False
+Boostcamp,google_play,us,2022-12-26,2,critical_helpful,65757ad266c6,497,True
+Boostcamp,google_play,us,2024-02-09,2,critical_helpful,eaf258cb8f4f,403,True
+Boostcamp,google_play,us,2024-08-26,2,critical_helpful,6afa28350407,190,False
+Boostcamp,google_play,us,2023-10-30,1,critical_helpful,fc1f0cf2981c,433,True
+Boostcamp,google_play,us,2025-04-23,1,critical_helpful,0d01a7127ba9,457,True
+Boostcamp,google_play,us,2022-09-14,1,critical_longest,1ed905fee8c1,499,True
+Boostcamp,google_play,us,2025-08-17,1,critical_longest,33a56008639a,499,True
+Boostcamp,google_play,us,2024-07-18,1,critical_longest,331fda6f8533,498,True
+Boostcamp,google_play,us,2023-08-08,2,critical_longest,a56b41b56204,497,True
+Boostcamp,google_play,us,2026-09-09,1,critical_longest,5d97abfc0396,497,True
+Boostcamp,google_play,us,2024-05-08,4,positive_helpful,32cef74093ff,495,True
+Boostcamp,google_play,us,2023-12-02,5,positive_helpful,68a8b4684bb1,498,True
+Boostcamp,google_play,us,2024-03-17,5,positive_helpful,9c00be5b8b1e,491,True
+Boostcamp,google_play,us,2021-10-05,4,positive_helpful,7a3d896edb68,484,True
+Boostcamp,google_play,us,2025-04-19,4,positive_helpful,07c2cdf27923,475,True
+Boostcamp,google_play,us,2026-12-09,4,newest,7b2856629143,449,True
+Boostcamp,google_play,us,2026-12-04,3,newest,54cdec6d1d92,492,True
+Boostcamp,google_play,us,2026-12-03,3,newest,26ca8a09c653,221,False
+Boostcamp,google_play,us,2026-12-02,4,newest,38f207b46aea,132,False
+Boostcamp,google_play,us,2026-12-02,4,newest,6a7f0292cca5,126,False
+Boostcamp,google_play,us,2026-11-30,1,newest,15c5ced49e06,83,False
+Boostcamp,google_play,us,2026-11-29,2,newest,c3ec009b86e8,143,False
+StrongLifts 5x5,app_store,us,2026-03-31,1,critical_helpful,1fa95be40baf,964,True
+StrongLifts 5x5,app_store,us,2026-04-02,1,critical_helpful,75a0bd5b4f7b,347,False
+StrongLifts 5x5,app_store,us,2026-05-21,1,critical_helpful,e4ec620bdbe8,266,False
+StrongLifts 5x5,app_store,us,2026-03-31,1,critical_helpful,2a7d2f193597,256,False
+StrongLifts 5x5,app_store,us,2026-01-19,1,critical_helpful,c08283dc3a5c,870,True
+StrongLifts 5x5,app_store,us,2023-08-07,1,critical_longest,fd8d8f5f35fb,1818,True
+StrongLifts 5x5,app_store,us,2026-09-29,1,critical_longest,33866b60d28a,1732,True
+StrongLifts 5x5,app_store,us,2023-10-21,2,critical_longest,8f644063b713,1727,True
+StrongLifts 5x5,app_store,us,2021-01-13,2,critical_longest,60c6902b96f0,1585,True
+StrongLifts 5x5,app_store,us,2025-09-22,1,critical_longest,45ea849813e0,1416,True
+StrongLifts 5x5,app_store,us,2022-01-23,5,positive_helpful,28226efb43f1,1416,True
+StrongLifts 5x5,app_store,us,2018-03-29,5,positive_helpful,7acddc60b77e,1429,True
+StrongLifts 5x5,app_store,us,2019-07-11,5,positive_helpful,08059868088e,982,True
+StrongLifts 5x5,app_store,us,2018-01-07,5,positive_helpful,b4d13cd36fba,869,True
+StrongLifts 5x5,app_store,us,2019-09-15,5,positive_helpful,6958a3fbcca2,1044,True
+StrongLifts 5x5,app_store,us,2026-12-07,3,newest,e5648ad67c58,242,False
+StrongLifts 5x5,app_store,us,2026-12-05,5,newest,c9f61b5c1292,110,False
+StrongLifts 5x5,app_store,us,2026-11-30,2,newest,9ac64be83db9,600,True
+StrongLifts 5x5,app_store,us,2026-11-30,1,newest,ccb8132dea9e,301,False
+StrongLifts 5x5,app_store,us,2026-11-29,1,newest,9aa27a1e5d99,127,False
+StrongLifts 5x5,app_store,us,2026-11-24,5,newest,61cb816de74a,167,False
+StrongLifts 5x5,app_store,us,2026-11-23,1,newest,527d79b59cfd,205,False
+StrongLifts 5x5,google_play,us,2025-09-09,1,critical_helpful,0daf142c5f73,431,True
+StrongLifts 5x5,google_play,us,2025-08-18,1,critical_helpful,5cea773819eb,499,True
+StrongLifts 5x5,google_play,us,2025-11-17,1,critical_helpful,3260730a01f2,496,True
+StrongLifts 5x5,google_play,us,2025-08-18,1,critical_helpful,33684b78dfc9,495,True
+StrongLifts 5x5,google_play,us,2025-10-27,1,critical_helpful,d392fa62703a,497,True
+StrongLifts 5x5,google_play,us,2018-09-16,1,critical_longest,f3b18788822d,613,True
+StrongLifts 5x5,google_play,us,2025-09-03,1,critical_longest,ab94e2609712,500,True
+StrongLifts 5x5,google_play,us,2025-09-05,1,critical_longest,f86c73bae3fc,500,True
+StrongLifts 5x5,google_play,us,2026-01-13,1,critical_longest,02dae7e5bf04,500,True
+StrongLifts 5x5,google_play,us,2026-06-16,1,critical_longest,9108d801a203,500,True
+StrongLifts 5x5,google_play,us,2025-11-03,5,positive_helpful,089d27f44fe0,79,False
+StrongLifts 5x5,google_play,us,2018-09-26,5,positive_helpful,4ceb4edefbab,301,False
+StrongLifts 5x5,google_play,us,2025-10-20,5,positive_helpful,ba183b8e8fe8,481,True
+StrongLifts 5x5,google_play,us,2019-10-06,5,positive_helpful,767b92452a51,281,False
+StrongLifts 5x5,google_play,us,2026-02-16,5,positive_helpful,55958eee46c4,448,True
+StrongLifts 5x5,google_play,us,2026-12-08,1,newest,3d0431cc45f3,106,False
+StrongLifts 5x5,google_play,us,2026-12-08,1,newest,c2f68b240f6a,152,False
+StrongLifts 5x5,google_play,us,2026-12-03,1,newest,2b549278b4ff,219,False
+StrongLifts 5x5,google_play,us,2026-12-02,1,newest,c00c22a13300,491,True
+StrongLifts 5x5,google_play,us,2026-12-01,1,newest,dff625009763,498,True
+StrongLifts 5x5,google_play,us,2026-11-29,1,newest,67206782715f,191,False
+StrongLifts 5x5,google_play,us,2026-11-27,1,newest,0302c9382557,230,False
+FitNotes,google_play,us,2025-08-21,2,critical_helpful,8541135a961f,449,True
+FitNotes,google_play,us,2025-12-19,1,critical_helpful,800b9ca17b48,86,False
+FitNotes,google_play,us,2026-10-17,1,critical_helpful,65ef623b1401,74,False
+FitNotes,google_play,us,2025-11-13,1,critical_helpful,6f1ad141b92c,56,False
+FitNotes,google_play,us,2026-07-08,2,critical_helpful,1e0703f96e3c,276,False
+FitNotes,google_play,us,2025-06-15,2,critical_helpful,7fe3f40d7533,247,False
+FitNotes,google_play,us,2026-08-19,2,critical_helpful,832decb943f9,247,False
+FitNotes,google_play,us,2026-05-26,1,critical_helpful,086c4cde73ca,184,False
+FitNotes,google_play,us,2026-09-23,1,critical_helpful,f0057962eb99,167,False
+FitNotes,google_play,us,2026-06-08,1,critical_helpful,070b0d0e9926,161,False
+FitNotes,google_play,us,2026-02-24,1,critical_longest,bc2a6e369cd0,148,False
+FitNotes,google_play,us,2026-05-01,2,critical_longest,e74d21f39354,112,False
+FitNotes,google_play,us,2026-03-15,1,critical_longest,ec6dbcdc7915,111,False
+FitNotes,google_play,us,2026-04-05,1,critical_longest,32fef4dd3bfe,98,False
+FitNotes,google_play,us,2025-08-13,1,critical_longest,0a8b0bd8667f,96,False
+FitNotes,google_play,us,2026-08-03,2,critical_longest,95190caa1362,93,False
+FitNotes,google_play,us,2025-09-22,1,critical_longest,af279ece0c3d,89,False
+FitNotes,google_play,us,2026-12-03,1,critical_longest,fcc7a36f3903,66,False
+FitNotes,google_play,us,2025-07-13,2,critical_longest,2ef051042e24,58,False
+FitNotes,google_play,us,2025-11-18,2,critical_longest,9b6cb2331574,53,False
+FitNotes,google_play,us,2025-06-20,5,positive_helpful,1f2a9473f445,473,True
+FitNotes,google_play,us,2024-04-16,5,positive_helpful,79628c2268c8,350,False
+FitNotes,google_play,us,2021-01-13,4,positive_helpful,d3a2e4a27f33,413,True
+FitNotes,google_play,us,2022-08-28,5,positive_helpful,2c0d6c07b939,362,False
+FitNotes,google_play,us,2019-05-13,5,positive_helpful,47d8fd442bf4,240,False
+FitNotes,google_play,us,2023-08-18,5,positive_helpful,d6e3d649ee73,492,True
+FitNotes,google_play,us,2022-10-25,5,positive_helpful,3730a05def39,490,True
+FitNotes,google_play,us,2023-04-20,5,positive_helpful,4e9110cd2017,420,True
+FitNotes,google_play,us,2022-05-11,5,positive_helpful,44d840e94ef9,387,False
+FitNotes,google_play,us,2023-06-30,5,positive_helpful,6f98acf0eb38,383,False
+FitNotes,google_play,us,2026-12-09,5,newest,cfa0b2c58753,275,False
+FitNotes,google_play,us,2026-12-07,5,newest,a8e249c12882,88,False
+FitNotes,google_play,us,2026-12-06,5,newest,fbe98694cc04,273,False
+FitNotes,google_play,us,2026-12-04,5,newest,d725abd89e22,67,False
+FitNotes,google_play,us,2026-12-04,5,newest,b6c77e9ce968,64,False
+FitNotes,google_play,us,2026-12-03,5,newest,ddea2e8afe5f,158,False
+FitNotes,google_play,us,2026-12-03,5,newest,f89836460b7b,94,False
+FitNotes,google_play,us,2026-11-30,5,newest,08f852415782,366,False
+FitNotes,google_play,us,2026-11-30,5,newest,db0bea3858f4,186,False
+FitNotes,google_play,us,2026-11-30,5,newest,e26250c1e4bf,65,False
+FitNotes,google_play,us,2026-11-28,3,newest,3abbdda9415c,133,False
+FitNotes,google_play,us,2026-11-28,5,newest,5c9f39a4b7fd,490,True
+FitNotes,google_play,us,2026-11-27,5,newest,a0f79a1257b9,89,False
+FitNotes,google_play,us,2026-11-24,5,newest,a835ae61c490,381,False
+Symmetry,app_store,us,2026-10-14,1,critical_helpful,57c0330385eb,341,False
+Symmetry,app_store,us,2025-10-22,2,critical_helpful,96007a0aebc1,135,False
+Symmetry,app_store,us,2025-06-14,1,critical_helpful,65d6aab458ff,47,False
+Symmetry,app_store,us,2026-12-01,1,critical_helpful,9c4d253e2219,343,False
+Symmetry,app_store,us,2026-06-03,1,critical_helpful,6e93ca7a5873,268,False
+Symmetry,app_store,us,2026-08-19,1,critical_longest,9a1fd4fbee1f,256,False
+Symmetry,app_store,us,2026-10-08,1,critical_longest,96be4844c830,222,False
+Symmetry,app_store,us,2026-11-10,2,critical_longest,e47cd1415e11,222,False
+Symmetry,app_store,us,2026-12-01,1,critical_longest,2dc1e001db60,210,False
+Symmetry,app_store,us,2026-11-17,1,critical_longest,f2075c23486c,180,False
+Symmetry,app_store,us,2026-06-30,5,positive_helpful,19682d678fd9,394,False
+Symmetry,app_store,us,2026-06-14,5,positive_helpful,9345052738f6,1711,True
+Symmetry,app_store,us,2025-11-20,4,positive_helpful,31105391dc49,647,True
+Symmetry,app_store,us,2026-04-06,5,positive_helpful,b4b31a381fb8,402,True
+Symmetry,app_store,us,2026-10-02,5,positive_helpful,d5a1a1082a12,345,False
+Symmetry,app_store,us,2026-12-04,1,newest,aa5a93aceec7,114,False
+Symmetry,app_store,us,2026-12-03,5,newest,1bb3902c011a,191,False
+Symmetry,app_store,us,2026-12-03,1,newest,8212970b4a3e,93,False
+Symmetry,app_store,us,2026-12-01,1,newest,e56e929f3dbc,138,False
+Symmetry,app_store,us,2026-12-01,1,newest,7214810d591f,85,False
+Symmetry,app_store,us,2026-11-30,5,newest,3fa9d908a047,89,False
+Symmetry,app_store,us,2026-11-23,5,newest,b10cf50fb774,127,False
+Symmetry,google_play,us,2026-09-16,2,critical_helpful,0670080e6634,486,True
+Symmetry,google_play,us,2026-02-07,2,critical_helpful,f2d004b1257d,481,True
+Symmetry,google_play,us,2026-08-03,1,critical_helpful,64dd6752df7a,106,False
+Symmetry,google_play,us,2025-11-21,2,critical_helpful,b38d9a9d0d82,421,True
+Symmetry,google_play,us,2026-03-03,2,critical_helpful,9edeb75533dc,175,False
+Symmetry,google_play,us,2026-09-16,2,critical_longest,b9334e143233,499,True
+Symmetry,google_play,us,2026-10-08,1,critical_longest,174b5426e0a5,497,True
+Symmetry,google_play,us,2026-11-01,1,critical_longest,140cb0487c64,475,True
+Symmetry,google_play,us,2026-11-27,1,critical_longest,9749eeb1f317,434,True
+Symmetry,google_play,us,2026-09-18,2,critical_longest,4b896d9de336,432,True
+Symmetry,google_play,us,2026-06-02,5,positive_helpful,6868b6982006,303,False
+Symmetry,google_play,us,2026-01-30,5,positive_helpful,719f0efecd7f,254,False
+Symmetry,google_play,us,2026-05-17,5,positive_helpful,51d18c7d9c8d,186,False
+Symmetry,google_play,us,2025-06-07,5,positive_helpful,2522c1cf7d9d,29,False
+Symmetry,google_play,us,2025-11-16,5,positive_helpful,0eb7302ce5bd,61,False
+Symmetry,google_play,us,2026-12-09,1,newest,f3f85f89b987,74,False
+Symmetry,google_play,us,2026-12-08,5,newest,de9856d09be4,66,False
+Symmetry,google_play,us,2026-12-06,5,newest,92a0c6f088b3,126,False
+Symmetry,google_play,us,2026-12-06,5,newest,9431b8f79d44,79,False
+Symmetry,google_play,us,2026-12-06,5,newest,cc6cfaf8fbae,258,False
+Symmetry,google_play,us,2026-12-06,5,newest,fe0109202a66,76,False
+Symmetry,google_play,us,2026-12-04,5,newest,fe40b9405a66,62,False
+Alpha Progression,app_store,us,2025-07-09,1,critical_helpful,3e0935f7c3b2,498,True
+Alpha Progression,app_store,us,2026-10-16,1,critical_helpful,73d3f3db8bfd,312,False
+Alpha Progression,app_store,us,2024-02-29,1,critical_helpful,358152fd7c28,285,False
+Alpha Progression,app_store,us,2023-08-21,1,critical_helpful,cf399402e8f6,270,False
+Alpha Progression,app_store,us,2025-04-01,1,critical_helpful,6a5ed3cd2b87,257,False
+Alpha Progression,app_store,us,2024-10-22,1,critical_longest,fbf2529aa031,256,False
+Alpha Progression,app_store,us,2026-09-30,2,critical_longest,a75504c691bd,224,False
+Alpha Progression,app_store,us,2026-11-13,1,critical_longest,908492e6394f,210,False
+Alpha Progression,app_store,us,2024-05-14,1,critical_longest,372d7bacb23f,193,False
+Alpha Progression,app_store,us,2025-10-08,1,critical_longest,8451e7ddeb53,132,False
+Alpha Progression,app_store,us,2023-02-04,5,positive_helpful,8d61f4d9073d,1146,True
+Alpha Progression,app_store,us,2021-09-21,5,positive_helpful,6c3605954265,777,True
+Alpha Progression,app_store,us,2022-09-22,5,positive_helpful,3c5627483196,661,True
+Alpha Progression,app_store,us,2025-03-29,5,positive_helpful,3baf8c78d88f,421,True
+Alpha Progression,app_store,us,2026-01-14,5,positive_helpful,038230fd50ae,2462,True
+Alpha Progression,app_store,us,2026-12-09,5,newest,2ac9ddd32629,566,True
+Alpha Progression,app_store,us,2026-12-01,5,newest,7a8b862bddea,851,True
+Alpha Progression,app_store,us,2026-11-24,5,newest,78d38d69fa0b,122,False
+Alpha Progression,app_store,us,2026-11-18,5,newest,47e767674467,184,False
+Alpha Progression,app_store,us,2026-11-14,5,newest,4f276d01f4db,120,False
+Alpha Progression,app_store,us,2026-11-13,5,newest,23214ccbaa01,375,False
+Alpha Progression,app_store,us,2026-11-13,5,newest,447a0e961bcd,173,False
+Alpha Progression,google_play,us,2025-09-23,2,critical_helpful,ad43d0f1d645,484,True
+Alpha Progression,google_play,us,2023-03-10,2,critical_helpful,357067fe610d,498,True
+Alpha Progression,google_play,us,2026-09-26,1,critical_helpful,227f2b5ccdc9,497,True
+Alpha Progression,google_play,us,2025-11-17,1,critical_helpful,53a12cad2e14,497,True
+Alpha Progression,google_play,us,2026-03-04,1,critical_helpful,c30344a10fa8,241,False
+Alpha Progression,google_play,us,2025-08-23,2,critical_longest,ff7f612d34f3,500,True
+Alpha Progression,google_play,us,2026-02-13,2,critical_longest,bc4214ad2b32,498,True
+Alpha Progression,google_play,us,2025-12-31,1,critical_longest,3f2a4d9a9e0e,337,False
+Alpha Progression,google_play,us,2025-08-31,1,critical_longest,604bec4fd549,303,False
+Alpha Progression,google_play,us,2025-11-27,2,critical_longest,3df0420c2d94,246,False
+Alpha Progression,google_play,us,2023-03-14,5,positive_helpful,5ff5e47c6e16,487,True
+Alpha Progression,google_play,us,2025-02-10,5,positive_helpful,f4e81aa57dd7,489,True
+Alpha Progression,google_play,us,2022-11-18,5,positive_helpful,da18e2cc2bad,450,True
+Alpha Progression,google_play,us,2025-05-10,5,positive_helpful,016b904051b9,460,True
+Alpha Progression,google_play,us,2021-10-17,5,positive_helpful,02ea9d5e099d,434,True
+Alpha Progression,google_play,us,2026-12-08,5,newest,10effaf41e3e,183,False
+Alpha Progression,google_play,us,2026-12-07,1,newest,0052cce6e174,87,False
+Alpha Progression,google_play,us,2026-12-03,5,newest,42c2dfcb9251,177,False
+Alpha Progression,google_play,us,2026-12-02,5,newest,f80bfe152bf7,77,False
+Alpha Progression,google_play,us,2026-11-26,5,newest,19ff708ecc03,73,False
+Alpha Progression,google_play,us,2026-11-25,5,newest,cdbcddc28ec5,76,False
+Alpha Progression,google_play,us,2026-11-23,5,newest,1b96bf49942b,354,False
+StrengthLog,app_store,us,2021-06-13,2,critical_helpful,37e087695144,220,False
+StrengthLog,app_store,us,2023-12-02,1,critical_helpful,5b0a9ab5283c,918,True
+StrengthLog,app_store,us,2025-10-11,1,critical_helpful,b793c826b7e1,794,True
+StrengthLog,app_store,us,2026-10-16,2,critical_helpful,757cbbbb5c09,603,True
+StrengthLog,app_store,us,2026-09-18,2,critical_helpful,4aaa3ae8594b,398,False
+StrengthLog,app_store,us,2023-10-22,1,critical_longest,4f8c7d1867fc,365,False
+StrengthLog,app_store,us,2026-09-21,1,critical_longest,eccbb48a5cc2,233,False
+StrengthLog,app_store,us,2024-04-30,1,critical_longest,d3df8b0fceb2,219,False
+StrengthLog,app_store,us,2026-09-26,1,critical_longest,23b5fff109ab,201,False
+StrengthLog,app_store,us,2025-06-20,1,critical_longest,035f59fa48fa,185,False
+StrengthLog,app_store,us,2023-08-23,5,positive_helpful,df892e7dc2b7,996,True
+StrengthLog,app_store,us,2022-09-19,5,positive_helpful,e2a4c219f31e,936,True
+StrengthLog,app_store,us,2025-12-19,5,positive_helpful,5fc81b4882c8,402,True
+StrengthLog,app_store,us,2023-08-29,5,positive_helpful,670a78f3348a,2055,True
+StrengthLog,app_store,us,2024-11-28,5,positive_helpful,eaf87a8a9fb4,1703,True
+StrengthLog,app_store,us,2026-12-08,3,newest,93d86a659346,505,True
+StrengthLog,app_store,us,2026-11-28,4,newest,ef68d7ee0417,308,False
+StrengthLog,app_store,us,2026-11-25,5,newest,d612d9979103,161,False
+StrengthLog,app_store,us,2026-11-22,5,newest,8d6b86ed8db7,287,False
+StrengthLog,app_store,us,2026-11-21,5,newest,ecf74243a568,155,False
+StrengthLog,app_store,us,2026-11-14,5,newest,ca3ba93a618a,207,False
+StrengthLog,app_store,us,2026-10-25,5,newest,e18e35b6b7f7,508,True
+StrengthLog,google_play,us,2018-12-27,2,critical_helpful,0523a3d92dad,500,True
+StrengthLog,google_play,us,2022-05-03,1,critical_helpful,94d584e1bfce,415,True
+StrengthLog,google_play,us,2026-06-11,2,critical_helpful,43eca7386030,467,True
+StrengthLog,google_play,us,2022-04-25,1,critical_helpful,ef05fc78a2c2,266,False
+StrengthLog,google_play,us,2026-03-16,1,critical_helpful,1e684d37ad3c,475,True
+StrengthLog,google_play,us,2025-04-05,2,critical_longest,a336c057614e,500,True
+StrengthLog,google_play,us,2026-09-22,1,critical_longest,6e91c0965277,500,True
+StrengthLog,google_play,us,2023-02-07,1,critical_longest,eb03ca07d9d3,495,True
+StrengthLog,google_play,us,2025-08-07,2,critical_longest,464cb1756ab8,493,True
+StrengthLog,google_play,us,2026-12-01,2,critical_longest,f6cf0f378b69,488,True
+StrengthLog,google_play,us,2023-03-28,5,positive_helpful,6f0a3df2c32b,496,True
+StrengthLog,google_play,us,2024-07-20,5,positive_helpful,51b272a25225,498,True
+StrengthLog,google_play,us,2026-11-20,5,positive_helpful,d2659365322c,195,False
+StrengthLog,google_play,us,2026-11-07,5,positive_helpful,a7909dbefaeb,498,True
+StrengthLog,google_play,us,2025-10-25,5,positive_helpful,18c244dd1e56,405,True
+StrengthLog,google_play,us,2026-12-09,1,newest,bf11c845f37d,196,False
+StrengthLog,google_play,us,2026-12-08,5,newest,9c2d83c959df,288,False
+StrengthLog,google_play,us,2026-12-07,5,newest,3dfa5be71290,100,False
+StrengthLog,google_play,us,2026-12-06,1,newest,3122df345f7d,104,False
+StrengthLog,google_play,us,2026-12-05,4,newest,0a9df8ed236f,65,False
+StrengthLog,google_play,us,2026-12-02,5,newest,4fc4a85d6b9d,76,False
+StrengthLog,google_play,us,2026-12-01,5,newest,2bc736ac8653,127,False
+MacroFactor Workouts,app_store,us,2026-01-31,1,critical_helpful,63356a75201c,743,True
+MacroFactor Workouts,app_store,us,2026-06-12,2,critical_helpful,2487c6be2a25,1632,True
+MacroFactor Workouts,app_store,us,2026-03-21,2,critical_helpful,fb201d3adc70,1176,True
+MacroFactor Workouts,app_store,us,2026-01-31,1,critical_helpful,7c503877add3,967,True
+MacroFactor Workouts,app_store,us,2026-05-13,1,critical_helpful,17d3eb697fb0,550,True
+MacroFactor Workouts,app_store,us,2026-02-23,2,critical_longest,ce0b3d4d9713,2751,True
+MacroFactor Workouts,app_store,us,2026-08-31,2,critical_longest,c3bf5e2194bd,2661,True
+MacroFactor Workouts,app_store,us,2026-08-18,2,critical_longest,9f1c77a58fcd,2478,True
+MacroFactor Workouts,app_store,us,2026-02-12,2,critical_longest,60b037f50f74,2329,True
+MacroFactor Workouts,app_store,us,2026-08-07,1,critical_longest,c1d8914b4d61,2064,True
+MacroFactor Workouts,app_store,us,2026-02-25,4,positive_helpful,07766f02f396,538,True
+MacroFactor Workouts,app_store,us,2026-01-13,5,positive_helpful,5d7349a236a4,1183,True
+MacroFactor Workouts,app_store,us,2026-01-13,5,positive_helpful,9c5b1666c992,1087,True
+MacroFactor Workouts,app_store,us,2026-01-13,5,positive_helpful,f9f11935f76b,511,True
+MacroFactor Workouts,app_store,us,2026-02-10,4,positive_helpful,d97f79247489,129,False
+MacroFactor Workouts,app_store,us,2026-12-09,1,newest,09cf520978c2,205,False
+MacroFactor Workouts,app_store,us,2026-12-07,5,newest,b89eb36d6693,121,False
+MacroFactor Workouts,app_store,us,2026-12-03,1,newest,7ce35ca132b3,93,False
+MacroFactor Workouts,app_store,us,2026-11-25,4,newest,b9eca232ca5d,418,True
+MacroFactor Workouts,app_store,us,2026-11-25,5,newest,df89782856e6,233,False
+MacroFactor Workouts,app_store,us,2026-11-24,5,newest,55605247ee0a,1328,True
+MacroFactor Workouts,app_store,us,2026-11-23,5,newest,e6fdd852f58c,427,True
+MacroFactor Workouts,google_play,us,2026-01-17,2,critical_helpful,2ab777adc52a,411,True
+MacroFactor Workouts,google_play,us,2026-01-15,2,critical_helpful,945440a33394,499,True
+MacroFactor Workouts,google_play,us,2026-01-16,1,critical_helpful,f59e7c2b609c,434,True
+MacroFactor Workouts,google_play,us,2026-01-18,2,critical_helpful,c00ac91076d6,491,True
+MacroFactor Workouts,google_play,us,2026-01-13,1,critical_helpful,c56c10576bcd,473,True
+MacroFactor Workouts,google_play,us,2026-01-14,2,critical_longest,2147c19f0692,499,True
+MacroFactor Workouts,google_play,us,2026-02-03,2,critical_longest,5aae282516e1,499,True
+MacroFactor Workouts,google_play,us,2026-06-05,2,critical_longest,22f8c4db3f6f,499,True
+MacroFactor Workouts,google_play,us,2026-01-19,1,critical_longest,194d7d6a4b84,497,True
+MacroFactor Workouts,google_play,us,2026-01-20,2,critical_longest,1592457c6594,493,True
+MacroFactor Workouts,google_play,us,2026-01-14,5,positive_helpful,662278d35142,500,True
+MacroFactor Workouts,google_play,us,2026-01-15,5,positive_helpful,fd8771e0ef25,486,True
+MacroFactor Workouts,google_play,us,2026-03-17,4,positive_helpful,2cf92fa0a2a8,489,True
+MacroFactor Workouts,google_play,us,2026-01-26,5,positive_helpful,ee61e5c888c5,388,False
+MacroFactor Workouts,google_play,us,2026-01-13,5,positive_helpful,9bc369a9e44b,327,False
+MacroFactor Workouts,google_play,us,2026-12-10,5,newest,7c3060d98749,484,True
+MacroFactor Workouts,google_play,us,2026-12-07,3,newest,02e028577f94,427,True
+MacroFactor Workouts,google_play,us,2026-12-07,5,newest,aeb5d712e339,71,False
+MacroFactor Workouts,google_play,us,2026-12-04,5,newest,260b2c9af682,78,False
+MacroFactor Workouts,google_play,us,2026-12-04,3,newest,5d9fe6caa440,308,False
+MacroFactor Workouts,google_play,us,2026-12-03,3,newest,caf9c663e5cb,317,False
+MacroFactor Workouts,google_play,us,2026-12-01,5,newest,1d83bbbe667e,152,False
+Gym WP,app_store,us,2026-09-28,2,critical_helpful,2eaae284ba19,390,False
+Gym WP,app_store,us,2023-01-14,2,critical_helpful,348f533ebadc,314,False
+Gym WP,app_store,us,2025-07-16,1,critical_helpful,916d90ef30c0,238,False
+Gym WP,app_store,us,2025-10-05,1,critical_helpful,612f65d6f9a0,218,False
+Gym WP,app_store,us,2024-07-08,1,critical_helpful,939978a044d1,206,False
+Gym WP,app_store,us,2026-07-08,1,critical_longest,be47a936b7f0,203,False
+Gym WP,app_store,us,2026-07-26,1,critical_longest,4d5bf115509f,171,False
+Gym WP,app_store,us,2021-08-15,1,critical_longest,1a214ceb83f5,154,False
+Gym WP,app_store,us,2026-03-22,2,critical_longest,4ba24c70ed70,147,False
+Gym WP,app_store,us,2023-03-06,1,critical_longest,df1710044e04,131,False
+Gym WP,app_store,us,2021-11-03,5,positive_helpful,9d0f8601f5d2,208,False
+Gym WP,app_store,us,2025-12-27,4,positive_helpful,fafe7fff140d,1258,True
+Gym WP,app_store,us,2024-04-08,5,positive_helpful,2e75134a5e43,530,True
+Gym WP,app_store,us,2024-10-30,5,positive_helpful,c0e057bc3bd9,459,True
+Gym WP,app_store,us,2021-10-09,4,positive_helpful,79848627529c,268,False
+Gym WP,app_store,us,2026-09-29,5,newest,7ada1344ffd9,122,False
+Gym WP,app_store,us,2026-09-14,5,newest,d5b8d6e28cda,131,False
+Gym WP,app_store,us,2026-08-26,3,newest,3a590a3e75f1,121,False
+Gym WP,app_store,us,2026-06-30,1,newest,43f28945ec3f,124,False
+Gym WP,app_store,us,2026-06-03,3,newest,a9a9d39456ca,133,False
+Gym WP,app_store,us,2026-05-15,5,newest,693ede67ae31,110,False
+Gym WP,app_store,us,2026-04-26,3,newest,17b8a1ed5b0d,654,True
+Gym WP,google_play,us,2020-03-29,2,critical_helpful,c9cc96227724,393,False
+Gym WP,google_play,us,2023-06-06,1,critical_helpful,88a6a1a456cf,387,False
+Gym WP,google_play,us,2023-04-05,2,critical_helpful,73fe3a8b6a02,498,True
+Gym WP,google_play,us,2022-12-30,1,critical_helpful,5b4fd40ef0a4,499,True
+Gym WP,google_play,us,2023-11-02,2,critical_helpful,9d1377486542,454,True
+Gym WP,google_play,us,2024-04-18,2,critical_longest,e38451330616,500,True
+Gym WP,google_play,us,2025-08-01,1,critical_longest,0cdde92fb1f8,500,True
+Gym WP,google_play,us,2024-10-03,2,critical_longest,a507cb269a8b,499,True
+Gym WP,google_play,us,2021-10-28,2,critical_longest,c9f1d8983562,498,True
+Gym WP,google_play,us,2025-10-02,2,critical_longest,6ec4622dabc4,497,True
+Gym WP,google_play,us,2024-01-08,4,positive_helpful,bd3e6192347e,336,False
+Gym WP,google_play,us,2023-07-11,4,positive_helpful,7a098c5a233a,494,True
+Gym WP,google_play,us,2020-03-19,4,positive_helpful,5813b6676a38,380,False
+Gym WP,google_play,us,2022-05-07,4,positive_helpful,eee77dd05a6c,306,False
+Gym WP,google_play,us,2021-03-13,5,positive_helpful,48d3fdfd4daa,488,True
+Gym WP,google_play,us,2026-11-27,4,newest,70681c2eb491,184,False
+Gym WP,google_play,us,2026-11-04,3,newest,1020bc38eeb4,315,False
+Gym WP,google_play,us,2026-11-03,2,newest,9b88f96c68fd,387,False
+Gym WP,google_play,us,2026-09-21,1,newest,2590b2a83606,482,True
+Gym WP,google_play,us,2026-08-26,1,newest,4e6cacedba7a,180,False
+Gym WP,google_play,us,2026-08-25,5,newest,0a27773a4e99,360,False
+Gym WP,google_play,us,2026-08-19,1,newest,7d75b501196b,110,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-11-24,1,critical_helpful,febc007db51b,379,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-05-10,1,critical_helpful,85bcf5802b29,311,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-08-10,1,critical_helpful,d01d0951547c,119,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-13,1,critical_helpful,eb9b3a21fbdb,469,True
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-10-13,1,critical_helpful,0d4e59e5ba4e,220,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-01-30,1,critical_helpful,a6914dab3966,495,True
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-06-19,1,critical_helpful,837686e0b4d7,238,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-02-07,1,critical_helpful,49a40020acde,243,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-01-14,1,critical_helpful,2745d2e7095b,82,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-11-20,1,critical_helpful,241163f29aa9,146,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-30,1,critical_longest,92861da9e621,499,True
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-04-04,1,critical_longest,810f33e51adb,453,True
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-11-10,1,critical_longest,46e1c30190ae,394,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-03-22,1,critical_longest,889306729d44,377,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-05,1,critical_longest,1a87499c9053,319,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-19,1,critical_longest,fb3c16ec5cb7,281,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-02-03,1,critical_longest,fc31e1cf2707,267,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-12-03,1,critical_longest,5f73dcf1bd9d,258,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-21,1,critical_longest,750b624ff788,250,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-12-04,1,critical_longest,f2105c48cbf0,246,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2025-07-08,4,positive_helpful,a9305346c226,184,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-07-30,5,positive_helpful,9aed8a85e78f,133,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-11,5,positive_helpful,748c88545ed6,123,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-14,5,positive_helpful,03686f156493,66,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-06-13,4,positive_helpful,e206dfbb2cb3,500,True
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-05-23,5,positive_helpful,34a6b470be9a,76,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-26,5,positive_helpful,7b1379a2a7f7,120,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-08-16,4,positive_helpful,af599cb40cc1,138,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-10-22,5,positive_helpful,670ceed0bb4b,196,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-03-31,4,positive_helpful,3c558598a3e5,211,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-10,5,newest,fdba401ad0b6,84,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-08,1,newest,9190c82855c8,77,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-08,1,newest,96834750ac7b,79,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-08,1,newest,a18c19f8a222,69,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-07,1,newest,37cf1b574a2b,79,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-07,1,newest,c8518b9a10d9,68,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-07,5,newest,a65e4686f58b,70,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-06,1,newest,64f285b6e80c,85,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-06,1,newest,c811f4c9e3fc,80,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-03,1,newest,1010ce866dd0,81,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-12-02,1,newest,06e9f616225a,170,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-11-27,5,newest,efbd9122e7af,108,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-11-25,1,newest,a59d3b1ee3da,87,False
+Gym Workout Tracker & Fitness (BG.Studio),google_play,us,2026-11-23,1,newest,78ed845f4652,68,False
+Stronger,app_store,us,2025-10-24,1,critical_helpful,5c22f847ba61,442,True
+Stronger,app_store,us,2024-01-03,2,critical_helpful,85a9fc28288f,782,True
+Stronger,app_store,us,2026-06-29,1,critical_helpful,093280e466f0,208,False
+Stronger,app_store,us,2026-05-11,2,critical_helpful,e42445956e66,519,True
+Stronger,app_store,us,2023-09-12,2,critical_helpful,273f2d4aaa80,417,True
+Stronger,app_store,us,2026-12-08,2,critical_longest,4d3f5c941014,2684,True
+Stronger,app_store,us,2026-01-05,2,critical_longest,56605643a05a,1278,True
+Stronger,app_store,us,2025-10-06,2,critical_longest,d5489a8030af,868,True
+Stronger,app_store,us,2026-01-03,1,critical_longest,d932d99f3ebb,801,True
+Stronger,app_store,us,2026-09-21,2,critical_longest,2dcd132c75a7,671,True
+Stronger,app_store,us,2025-12-28,4,positive_helpful,24f587ada599,711,True
+Stronger,app_store,us,2026-01-09,4,positive_helpful,8f9d47cdf2c4,588,True
+Stronger,app_store,us,2022-11-08,5,positive_helpful,afa026fa0a87,464,True
+Stronger,app_store,us,2026-01-04,5,positive_helpful,597c9f39f4e3,441,True
+Stronger,app_store,us,2024-03-07,5,positive_helpful,0850bee0a801,94,False
+Stronger,app_store,us,2026-12-09,5,newest,0ce99732f5a0,164,False
+Stronger,app_store,us,2026-12-07,5,newest,0a48ff707998,147,False
+Stronger,app_store,us,2026-12-05,1,newest,54c923541956,382,False
+Stronger,app_store,us,2026-12-04,2,newest,7c30ac221d58,310,False
+Stronger,app_store,us,2026-12-03,2,newest,730607d8dde9,253,False
+Stronger,app_store,us,2026-12-01,2,newest,9bcfcda11d0d,302,False
+Stronger,app_store,us,2026-12-01,4,newest,63c2b75ce1b4,299,False
+Stronger,google_play,us,2024-07-29,1,critical_helpful,896fecf7c88f,164,False
+Stronger,google_play,us,2026-01-10,1,critical_helpful,a5ecbea2735d,343,False
+Stronger,google_play,us,2026-01-02,1,critical_helpful,a6351a1fbecd,295,False
+Stronger,google_play,us,2026-01-01,1,critical_helpful,f83373f3f598,255,False
+Stronger,google_play,us,2026-07-01,1,critical_helpful,b33c1752a585,468,True
+Stronger,google_play,us,2026-06-03,2,critical_longest,7d8d42c97eeb,500,True
+Stronger,google_play,us,2026-07-28,2,critical_longest,b0118a1744c2,499,True
+Stronger,google_play,us,2026-08-12,2,critical_longest,1168d116c82a,499,True
+Stronger,google_play,us,2026-02-16,1,critical_longest,1f91e686b351,497,True
+Stronger,google_play,us,2023-11-07,2,critical_longest,b018facb2543,495,True
+Stronger,google_play,us,2023-09-25,5,positive_helpful,1a339419f48c,444,True
+Stronger,google_play,us,2022-06-08,5,positive_helpful,a7a2c51fba13,393,False
+Stronger,google_play,us,2025-06-14,4,positive_helpful,59036bb262b6,200,False
+Stronger,google_play,us,2023-12-14,4,positive_helpful,eea2c9a40e01,448,True
+Stronger,google_play,us,2023-04-19,4,positive_helpful,5e17023764e9,205,False
+Stronger,google_play,us,2026-12-06,2,newest,a0eb97d32af0,132,False
+Stronger,google_play,us,2026-12-04,2,newest,65e49a435d53,161,False
+Stronger,google_play,us,2026-11-25,1,newest,c6aa8459f69a,303,False
+Stronger,google_play,us,2026-11-17,4,newest,e389afe03b74,373,False
+Stronger,google_play,us,2026-11-09,3,newest,ba89736e66b9,151,False
+Stronger,google_play,us,2026-11-06,5,newest,de2b204bef3c,91,False
+Stronger,google_play,us,2026-10-27,5,newest,979f116044a7,130,False

@@ -1,0 +1,25 @@
+store,scope,segment,apps,mean_rating,median_rating,ratings_weighted_mean,share_ge_4_5_pct,share_lt_4_0_pct
+app_store,"universe, >=50 US ratings",strength_tracker,139,4.709,4.78,4.828,87.8,1.4
+app_store,"universe, tier 1-2, >=50 US ratings",strength_tracker,44,4.772,4.8,4.836,95.5,0.0
+google_play,"universe, >=50 ratings",strength_tracker,56,4.57,4.65,4.674,75.0,5.4
+google_play,"universe, tier 1-2, >=50 ratings",strength_tracker,33,4.656,4.71,4.676,81.8,0.0
+app_store,"universe, >=50 US ratings",ai_planner,65,4.712,4.73,4.768,92.3,0.0
+app_store,"universe, tier 1-2, >=50 US ratings",ai_planner,25,4.738,4.74,4.771,100.0,0.0
+google_play,"universe, >=50 ratings",ai_planner,19,4.496,4.54,4.614,63.2,5.3
+google_play,"universe, tier 1-2, >=50 ratings",ai_planner,12,4.585,4.56,4.614,75.0,0.0
+app_store,"universe, >=50 US ratings",programs_coaching,308,4.632,4.75,4.825,80.8,5.2
+app_store,"universe, tier 1-2, >=50 US ratings",programs_coaching,85,4.762,4.8,4.831,96.5,0.0
+google_play,"universe, >=50 ratings",programs_coaching,57,4.348,4.5,4.367,52.6,15.8
+google_play,"universe, tier 1-2, >=50 ratings",programs_coaching,39,4.311,4.5,4.369,51.3,15.4
+app_store,"universe, >=50 US ratings",massmarket_home_workout,295,4.69,4.72,4.736,88.5,0.7
+app_store,"universe, tier 1-2, >=50 US ratings",massmarket_home_workout,100,4.722,4.74,4.737,93.0,1.0
+google_play,"universe, >=50 ratings",massmarket_home_workout,90,4.574,4.68,4.829,63.3,6.7
+google_play,"universe, tier 1-2, >=50 ratings",massmarket_home_workout,70,4.587,4.73,4.829,67.1,7.1
+app_store,"universe, >=50 US ratings",niche_discipline,217,4.695,4.75,4.811,87.6,1.8
+app_store,"universe, tier 1-2, >=50 US ratings",niche_discipline,63,4.752,4.8,4.817,90.5,1.6
+google_play,"universe, >=50 ratings",niche_discipline,87,4.533,4.66,4.712,70.1,6.9
+google_play,"universe, tier 1-2, >=50 ratings",niche_discipline,30,4.609,4.73,4.721,73.3,0.0
+app_store,"universe, >=50 US ratings",gym_core_3_segments,512,4.663,4.75,4.815,84.2,3.5
+app_store,"universe, tier 1-2, >=50 US ratings",gym_core_3_segments,154,4.761,4.78,4.82,96.8,0.0
+google_play,"universe, >=50 ratings",gym_core_3_segments,132,4.463,4.57,4.549,63.6,9.8
+google_play,"universe, tier 1-2, >=50 ratings",gym_core_3_segments,84,4.486,4.58,4.552,66.7,7.1

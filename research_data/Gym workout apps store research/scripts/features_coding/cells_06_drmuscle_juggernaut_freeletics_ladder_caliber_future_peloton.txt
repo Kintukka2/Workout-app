@@ -1,0 +1,217 @@
+# app|feature|value|source keys|detail   (see cells_01 for conventions)
+
+# ---------------------------------------------------------------- DR. MUSCLE
+drmuscle|ios|yes|iosm|id1073943857
+drmuscle|android|yes|gpm|com.drmaxmuscle.dr_max_muscle
+drmuscle|web_app|yes|site;ios|"Dr. Muscle X" web app with a workout experience (Oct 2026 post); "View your history online"
+drmuscle|ipad|yes|iosm|iPad screenshots on listing
+drmuscle|mac|partial|iosm|iPhone/iPad app flagged as runnable on Apple-silicon Mac; web app
+drmuscle|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+drmuscle|cloud_sync|yes|ios|"Backed up in the cloud"
+drmuscle|entry_model|Program prescribes sets, reps and weights; program recalculates after every completed set; effort captured as reps in reserve|ios|
+drmuscle|previous_values_prefill|yes|ios|Automatic weight and rep recommendations
+drmuscle|rpe_rir|yes|ios|"Reps in reserve (RIR-based RPE)"
+drmuscle|other_set_types|yes|ios;drmuscle_timeline|Rest-pause sets; back-off sets
+drmuscle|auto_rest_timer|partial|drmuscle_timeline|Rest-time recommendations and timer overlay; automatic start not stated
+drmuscle|unilateral_assisted_bodyweight|partial|ios;drmuscle_timeline|Bodyweight training; machine-assisted weight recommendations
+drmuscle|library_size|500+|ios|
+drmuscle|custom_exercises|yes|ios|"Add your own exercises and workouts"
+drmuscle|routine_builder|yes|ios|Custom programs; "Upload a custom program"
+drmuscle|program_library|34+ workouts|ios|
+drmuscle|periodised_programs|yes|ios|Daily undulating periodization
+drmuscle|auto_progression|yes|ios|
+drmuscle|ai_plan_generation|yes|ios|Custom program "in 5 minutes"
+drmuscle|deload_handling|yes|ios|Automatic deloads
+drmuscle|adaptive_scheduling|partial|drmuscle_timeline|Workout calendar and week streak; no rescheduling described
+drmuscle|coach_assigned_plans|partial|ios|Chat with "your human coach"; "Upload a custom program"
+drmuscle|exercise_charts|yes|ios|Charts for all exercises
+drmuscle|body_measurements|partial|drmuscle_timeline|Body weight in stats card
+drmuscle|calendar_streaks|yes|drmuscle_timeline|Workout calendar; week streak
+drmuscle|yearly_recap|partial|site|"progress reviews" previewed for Dr. Muscle X (Oct 2026)
+drmuscle|apple_health|yes|ios|Calories and workout time
+drmuscle|ai_chat_coach|yes|site;drmuscle_timeline|"AI Chat" ("Imagine ChatGPT, but for fitness")
+drmuscle|ai_log_analysis|yes|ios|Program updates after every workout; progress reviews
+drmuscle|free_tier_limits|None after the free trial (no card needed for trial)|ios|
+drmuscle|price|$48.99-49.99/mo; $399.99/yr; meal-plan add-on $18.99/mo|ios;iosm|
+drmuscle|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- JUGGERNAUTAI
+juggernautai|ios|yes|iosm|id1515756471
+juggernautai|android|yes|gpm;site|"Available on iOS and Android"
+juggernautai|ipad|yes|iosm|iPad screenshots on listing
+juggernautai|mac|no|iosm|Listing not flagged Mac-compatible
+juggernautai|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+juggernautai|live_activities|yes|iosn|Rest timer on Lock Screen via Live Activities (v3.0.0, 11 Aug 2026)
+juggernautai|entry_model|Daily readiness check-in, then program-prescribed sets with suggested weights; post-set feedback (RPE) recorded; "Last Set" shown|iosn;site|
+juggernautai|previous_values_prefill|yes|iosn;site|Suggested weights per set; "Last Set" reference
+juggernautai|rpe_rir|yes|iosn|RPE recorded per set
+juggernautai|warmup_sets|yes|iosn|Warm-up ramping
+juggernautai|auto_rest_timer|yes|iosn|"Auto timer" with separate times for main lifts and accessories (v3.0.3)
+juggernautai|one_rm_estimate|partial|iosn|Lifetime maxes and max history; estimation method not stated
+juggernautai|cardio_timed|partial|iosn|Timed holds such as planks; no cardio logging described
+juggernautai|program_library|Generated powerlifting and powerbuilding programs only|ios|
+juggernautai|periodised_programs|yes|ios|"Personalized Periodization Strategy" in phases and blocks
+juggernautai|auto_progression|yes|ios;site|Set-by-set to block-level adjustments
+juggernautai|ai_plan_generation|yes|ios|
+juggernautai|adaptive_scheduling|yes|site;iosn|Daily Readiness adjusts each session; training-day switching
+juggernautai|coach_assigned_plans|no|d_ai;site|No human coach; positioned against 1-on-1 coaching
+juggernautai|exercise_charts|yes|iosn|
+juggernautai|pr_tracking|yes|site|
+juggernautai|body_measurements|partial|iosn|Bodyweight and sleep trends
+juggernautai|calendar_streaks|yes|iosn|Habit Tracker (full-year view); Calendar View
+juggernautai|sharing_cards|yes|iosn|Workout summaries and share cards
+juggernautai|leaderboards|partial|site|Site footer links a "Leaderboard"; in-app scope not examined
+juggernautai|ai_chat_coach|no|d_ai|No chat (note 08)
+juggernautai|ai_log_analysis|yes|site|"We use every set you log to fine-tune your training"; Meet Day Advisor
+juggernautai|free_tier_limits|None (2-week free trial for eligible new users)|site;d_pricing|
+juggernautai|price|$34.99/mo; $349.99/yr on web ($29.17/mo billed annually)|site;iosm|
+juggernautai|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- FREELETICS
+freeletics|ios|yes|iosm|id654810212
+freeletics|android|yes|gpm|com.freeletics.lite; listing shows ads
+freeletics|ipad|yes|iosm|iPad screenshots on listing
+freeletics|mac|no|iosm|Listing not flagged Mac-compatible
+freeletics|apple_watch|yes|ios|"Control your workout from your Apple Watch"
+freeletics|entry_model|Guided, timed sessions inside a "Training Journey"; post-workout feedback adjusts the plan; per-set load logging not documented|ios|
+freeletics|cardio_timed|yes|ios|Running, cycling, rowing, HIIT
+freeletics|library_size|700+ (Coach); 100+ free|ios|
+freeletics|routine_builder|yes|ios|"a tool to create your own workout routines"
+freeletics|program_library|30 Training Journeys; 34 free HIIT workouts|ios|
+freeletics|auto_progression|partial|ios|Coach adjusts "in real time based on your feedback"; load rules not described
+freeletics|ai_plan_generation|yes|ios|
+freeletics|adaptive_scheduling|yes|ios;site|Choose workout days; coach adapts for travel, time and equipment
+freeletics|calendar_streaks|yes|ios|Badges and streaks
+freeletics|feed|partial|ios|"community of millions"; feed not described
+freeletics|challenges|yes|site|30-day challenges
+freeletics|apple_health|yes|ios|
+freeletics|ai_chat_coach|partial|d_ai|Coach+ conversational AI piloted from 2024; current scope not confirmed (note 08)
+freeletics|free_tier_limits|Free: 34 bodyweight HIIT workouts, 100+ exercises, community; Coach is paid (14-day money-back guarantee)|ios|
+freeletics|price|Training Coach $34.99-59.99 per term; about $74.99-79.99 for 12 months (inferred); bundle with nutrition higher|d_pricing;iosm|Terms not stated on listing
+freeletics|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- LADDER
+ladder|ios|yes|iosm|id1502936453
+ladder|android|no|site|"Ladder is not yet available on Android devices" (waitlist)
+ladder|web_app|no|site|"Ladder is an iOS app and today requires an Apple mobile device"
+ladder|ipad|yes|site;iosn|iPad layout added v4.15.0 (22 Oct 2026)
+ladder|mac|partial|iosm|iPhone/iPad app flagged as runnable on Apple-silicon Mac
+ladder|apple_watch|yes|site|Apple Watch integration "to give you a hand's free workout experience"
+ladder|wear_os|no|site|iOS only
+ladder|offline_use|partial|site|Needs WiFi unless on the "+" upgrade, which allows downloads
+ladder|account_required|yes|site|Membership service
+ladder|entry_model|Coach-led timed workout: video per movement with built-in timer and in-ear coaching; reps and weight recorded in the Ladder Journal|ios;site|
+ladder|previous_values_prefill|partial|ios;iosn|Journal and movement history show past reps and weight; inline prefill not stated
+ladder|auto_rest_timer|partial|site|"each movement has a timer built in"
+ladder|cardio_timed|yes|ios|HIIT, intervals, conditioning
+ladder|video_animation|yes|site|Video demonstration for every movement
+ladder|instructions|yes|site|Coaching cues
+ladder|routine_builder|partial|iosn|Edit a workout before it starts; save custom blocks (v4.16.2, Nov 2026)
+ladder|program_library|20 coach-led teams with new workouts every week|ios|
+ladder|periodised_programs|partial|ios|"Structured progressive overload programs created by expert coaches"
+ladder|auto_progression|partial|iosn|Plateau alerts per movement (v4.10.1, Jul 2026); no automatic load prescription
+ladder|ai_plan_generation|no|d_ai|Human coach-built weekly programs (note 08)
+ladder|adaptive_scheduling|yes|iosn;site|Weekly plan can be rearranged (v4.12.1, Aug 2026); workouts can be done in any order
+ladder|coach_assigned_plans|yes|site|Coach publishes the week's workouts; ELITE adds 1-on-1 coach chat and modifications
+ladder|exercise_charts|partial|ios|Journal visualises rep and weight progress
+ladder|body_measurements|partial|iosn|Weigh-ins
+ladder|calendar_streaks|partial|iosn|Nutrition streaks and badges (v4.17.0); workout streaks not found
+ladder|feed|partial|site|Team community chats rather than a feed
+ladder|coach_mode|partial|site|In-house coaches only
+ladder|apple_health|yes|iosn|Import outside workouts; write macros
+ladder|strava|yes|iosn|
+ladder|ai_chat_coach|no|d_ai|No AI chat (note 08); coach chat is human
+ladder|ai_log_analysis|partial|iosn|Plateau detection
+ladder|ai_form_feedback|partial|site|Human form checks by video: two per month on ELITE; not automated
+ladder|free_tier_limits|None after a 7-day trial (no card required)|ios;site|
+ladder|price|PRO $29.99/mo or $179.99/yr; ELITE $44.99/mo; "+" upgrade $15/mo|site;iosm|
+ladder|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- CALIBER
+caliber|ios|yes|iosm|id1482405410
+caliber|android|yes|gpm|com.caliberfitness.app
+caliber|ipad|no|iosm|No iPad platform on listing
+caliber|mac|partial|iosm|iPhone app flagged as runnable on Apple-silicon Mac
+caliber|apple_watch|no|iosm|No Apple Watch platform on App Store listing
+caliber|offline_use|yes|iosn|Offline Mode (v5.17.1, 26 Oct 2026)
+caliber|entry_model|Per-exercise "Exercise Track" screen; personal bests shown as soon as an exercise is completed|iosn|
+caliber|supersets_circuits|yes|ios|Plus
+caliber|exercise_notes|yes|iosn|Exercise Notes field (v5.11.0)
+caliber|plate_calculator|yes|iosn|"Plate Math Calculator"
+caliber|one_rm_estimate|yes|iosn|1 Rep Max chart dimension (v5.13.0)
+caliber|cardio_timed|yes|iosn|Cardio with distance, time, calories, pace
+caliber|library_size|800+|ios|
+caliber|custom_exercises|yes|ios|Plus
+caliber|video_animation|yes|ios|Step-by-step videos
+caliber|instructions|yes|ios|
+caliber|routine_builder|yes|ios|Unlimited workouts on free tier
+caliber|program_library|120+ coach-designed plans (Plus)|ios|
+caliber|ai_plan_generation|partial|iosn|"Workout Wizard" creates workout plans; method not described
+caliber|adaptive_scheduling|partial|iosn|Calendar scheduling and backdating of activities
+caliber|coach_assigned_plans|yes|ios|Premium coaching: coach designs training and nutrition plan
+caliber|exercise_charts|yes|iosn|Custom charts for exercises, cardio, nutrition, body stats, habits (v5.13.0)
+caliber|pr_tracking|yes|iosn|Realtime Personal Bests (v5.12.0)
+caliber|volume_per_muscle|partial|ios|"Strength Balance" across key muscle groups (Plus)
+caliber|strength_score_standards|yes|ios|Strength Score relative to age and gender (Plus)
+caliber|body_measurements|yes|ios|Body stats
+caliber|progress_photos|yes|ios;iosn|Plus; photo comparisons (v5.14.0)
+caliber|calendar_streaks|partial|iosn|Calendar; habit tracking; streaks not found
+caliber|feed|partial|ios;iosn|Circles and Communities: group chats where personal bests are shared
+caliber|comments|partial|iosn|Chat and mentions in Circles
+caliber|sharing_cards|yes|iosn|Shareable media cards for summaries, PRs, Strength Score (Dec 2025-Jan 2026)
+caliber|coach_mode|partial|ios|In-house coaches only
+caliber|apple_health|yes|ios|
+caliber|health_connect|yes|gp|
+caliber|strava|yes|iosn;n08|Automatic upload of strength workouts (v5.10.0, Dec 2025)
+caliber|public_api|partial|iosn|MCP server for ChatGPT and Claude (v5.15.1, 23 Jul 2026); no REST API found
+caliber|csv_export|partial|iosn|"Export your workout data" in Account Details (v5.7.0, Oct 2025); format not stated
+caliber|ai_chat_coach|partial|ios|Via external ChatGPT or Claude ("Connect to AI"); coach chat is human
+caliber|ai_log_analysis|partial|ios|"personalized insights and training analysis" through ChatGPT or Claude
+caliber|ai_form_feedback|partial|ios|Human video form reviews in Premium coaching; not automated
+caliber|free_tier_limits|Free: unlimited workouts, 800+ exercises, Circles, Apple Health, AI connectors; Plus: plans, Strength Score and Balance, custom exercises, supersets, swaps, progress photos, nutrition targets|ios|
+caliber|price|Plus $12/mo or $72/yr; Supporter $3/mo; coaching price not found|iosm;d_pricing|
+caliber|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- FUTURE
+future|ios|yes|iosm|id1288178982; now titled "Future: Health Coaching"
+future|ipad|no|iosm|No iPad platform on listing
+future|mac|no|iosm|Listing not flagged Mac-compatible
+future|apple_watch|yes|iosm|Apple Watch platform on listing; scope not described
+future|account_required|yes|ios|Paid coaching membership
+future|entry_model|Coach-built weekly workouts with video demos and form guidance; set-logging detail not documented|ios|
+future|video_animation|yes|ios|
+future|instructions|yes|ios|
+future|ai_plan_generation|no|d_ai|AI-built app scrapped (reported 19 Jun 2026); plans are coach-built
+future|adaptive_scheduling|yes|ios|Coach adjusts "your plan as your needs change"
+future|coach_assigned_plans|yes|ios|Dedicated coach builds the plan
+future|body_measurements|yes|ios|DEXA scan and bloodwork included
+future|coach_mode|partial|ios|In-house coaches only
+future|ai_chat_coach|no|d_ai|No member-facing AI (note 08)
+future|free_tier_limits|None|d_pricing|
+future|price|Core $179/mo ($99/mo on annual plan); Premium $379/mo|site;ios;d_pricing|
+future|lifetime_option|no|d_pricing|None listed
+
+# ---------------------------------------------------------------- PELOTON STRENGTH+
+pelotonstrength|ios|yes|iosm|id6476712925; launched 4 Dec 2024
+pelotonstrength|ipad|no|iosm|No iPad platform on listing
+pelotonstrength|mac|no|iosm|Listing not flagged Mac-compatible
+pelotonstrength|apple_watch|yes|ios|"easily log your weights and reps" from the watch; heart rate and calories
+pelotonstrength|live_activities|yes|iosn|Live Activity: pause, complete sets, switch-sides nudges (v1.10.0, May 2025)
+pelotonstrength|account_required|yes|iosm;iosn|Peloton membership ($9.99 Strength+ or All-Access, Guide, App+)
+pelotonstrength|entry_model|Generated or program workout; weights and reps typed on a keypad per set; sets can be completed from the Live Activity; in-ear coaching cues|ios;iosn|
+pelotonstrength|previous_values_prefill|partial|iosn|"tap in to see your history for past workouts on each exercise" (v1.10.0); weight recommendations (v1.11.0)
+pelotonstrength|exercise_notes|yes|iosn|Note on any movement (v1.8.0)
+pelotonstrength|auto_rest_timer|partial|iosn|Suggested and custom rest times (v1.5.0); automatic start not stated
+pelotonstrength|unilateral_assisted_bodyweight|partial|iosn|Switch-sides nudges
+pelotonstrength|video_animation|yes|ios|Demo video clips
+pelotonstrength|instructions|yes|ios|Form guidance via audio and video
+pelotonstrength|equipment_filters|yes|ios;iosn|Generator and program filters by equipment
+pelotonstrength|routine_builder|yes|iosn|Build custom workouts from scratch (v1.6.0, Mar 2025)
+pelotonstrength|program_library|Instructor-led multi-week programs (count not stated)|ios|
+pelotonstrength|auto_progression|partial|iosn|Weight recommendations "when you might be ready to level up" (v1.11.0, Jun 2025)
+pelotonstrength|ai_plan_generation|yes|ios|Workout Generator by muscle focus, length, equipment, level
+pelotonstrength|exercise_charts|partial|ios|"visualize your journey"; chart types not described
+pelotonstrength|sharing_cards|partial|iosn|Share a generated workout (v1.2.0)
+pelotonstrength|free_tier_limits|None: needs Strength+ membership or an eligible Peloton membership|iosm;iosn|
+pelotonstrength|price|$9.99/mo; included with All-Access, Guide and App+ memberships|iosm;iosn|
+pelotonstrength|lifetime_option|no|iosm|Single monthly membership product listed

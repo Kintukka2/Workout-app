@@ -123,15 +123,25 @@ def has_data(raw):
 def main():
     os.makedirs(PAGES_DIR, exist_ok=True)
     os.makedirs(OUT_DIR, exist_ok=True)
-    apps = build_app_set()
-    with open(os.path.join(OUT_DIR, "ios_listing_app_set.csv"), "w",
-              newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(apps[0].keys()))
-        w.writeheader()
-        w.writerows(apps)
+    set_path = os.path.join(OUT_DIR, "ios_listing_app_set.csv")
+    if os.path.exists(set_path) and os.environ.get("IOS_LISTING_REBUILD_SET") != "1":
+        # the universe file is rebuilt by other jobs during the day: keep the
+        # app set frozen once written (set IOS_LISTING_REBUILD_SET=1 to rebuild)
+        apps = list(csv.DictReader(open(set_path, encoding="utf-8")))
+    else:
+        apps = build_app_set()
+        with open(set_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(apps[0].keys()))
+            w.writeheader()
+            w.writerows(apps)
     todo = [(a["app_id"], "us") for a in apps]
     for cc in ("au", "gb"):
         todo += [(a["app_id"], cc) for a in apps if a["au_gb_set"] == "1"]
+    # apps that the universe marks as not sold on the US storefront: the US page
+    # is still requested (it documents the 404), and the GB page is fetched as a
+    # fallback so that the app has a listing row at all
+    todo += [(a["app_id"], "gb") for a in apps
+             if a["available_us_universe"] == "0" and a["au_gb_set"] != "1"]
     print("apps:", len(apps), "pages wanted:", len(todo), flush=True)
 
     n_cached = n_reused = n_fetched = n_bad = 0

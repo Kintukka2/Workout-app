@@ -1,0 +1,101 @@
+leaderboard,rank,canonical_name,developer,seg,availability,score,ios_us_rating_count,ios_us_rating,ios_best_free,ios_best_grossing,ios_keywords_top10_us,gp_max_installs,gp_ratings,gp_score,gp_best_free,gp_best_grossing,gp_keywords_top10_us,platform_skew,price_model,first_release_year,ios_app_id,gp_app_id,registry_id
+strength_tracker,1,Hevy,Hevy Studios S.L.,ST,both,2.694,108325,4.92,3 CA,17 GB,28,9120035,300387,4.882,12 AU,9 BR,36,balanced,"free + IAP, no ads",2019,1458862350,com.hevy,XS009
+strength_tracker,2,Strong,Strong Fitness PTE Limited,ST,both,2.108,108575,4.86,,31 GB,34,4376401,42823,4.284,,48 AU,18,balanced,"free + IAP, no ads",2011,464254577,io.strongapp.strong,XS011
+strength_tracker,3,JEFIT,Jefit Inc.,ST,both,1.915,47554,4.76,,,13,9889364,90383,4.503,,54 US,12,balanced,"free + IAP, no ads",2010,449810000,je.fit,XS013
+strength_tracker,4,Liftoff,Liftoff Labs Inc.,ST,both,1.822,107075,4.83,29 GB,36 US,11,2251252,107956,4.745,28 US,34 CA,6,balanced,"free + IAP, no ads",2023,6448081563,com.gymbros.app,XS016
+strength_tracker,5,Pro Gym Workout (FitCraft),FitCraft Technologies,ST,both,1.53,4522,4.76,,,0,11773198,80204,4.683,,,0,far stronger on Google Play,free + ads + IAP,2014,1356230320,com.workout.workout,XS020
+strength_tracker,6,StrongLifts 5x5,StrongLifts,ST,both,1.405,77003,4.85,,,5,2381880,101433,4.174,,90 US,2,balanced,"free + IAP, no ads",2011,488580022,com.stronglifts.app,XS021
+strength_tracker,7,Gym Workout Tracker (BG.Studio),BG.Studio,ST,android_only,1.389,,,,,,11165817,65831,4.422,16 IN,,0,,free + ads + IAP,2024,,com.asianmobile.gymworkout,XS022
+strength_tracker,8,Gym WP,Leal Apps,ST,both,1.298,2349,4.8,,,0,10160592,141756,4.532,62 BR,12 BR,5,far stronger on Google Play,free + ads + IAP,2016,1524374229,com.lealApps.pedro.gymWorkoutPlan,XS023
+strength_tracker,9,Lyfta,Lindberg Development AS,ST,both,0.767,7749,4.81,7 CA,35 CA,3,5269331,65902,4.732,6 CA,15 AU,17,far stronger on Google Play,"free + IAP, no ads",2022,6443740936,com.lyfta,XS029
+strength_tracker,10,FitNotes,James Gay,ST,android_only,0.526,,,,,,4225249,31738,4.812,185 CA,,12,,"free, no IAP, no ads",2013,,com.github.jamesgay.fitnotes,XS037
+strength_tracker,11,Symmetry,Symmetry Club LLC,ST,both,0.486,7436,4.8,72 US,99 US,0,3041668,405420,4.787,91 US,148 US,2,far stronger on Google Play,"free + IAP, no ads",2025,6474446718,club.symmetry.application,XS042
+strength_tracker,12,GymDone,Gor Aghavelyan,ST,both,0.375,386,4.78,,,0,2966121,11221,4.565,,,14,far stronger on Google Play,"free + IAP, no ads",2018,1350534443,com.gymdone.gymworkouttrainer,XS045
+strength_tracker,13,Stronger,Atlas Smart Technologies LTD,ST,both,0.343,18234,4.77,,,6,648577,11588,4.651,,,1,balanced,"free + IAP, no ads",2022,1621719397,com.atlassmarttech.stronger,XS050
+strength_tracker,14,Alpha Progression,Alpha Progression GmbH,ST,both,0.295,2367,4.92,,80 DE,0,2095025,21600,4.796,63 DE,24 DE,5,balanced,"free + IAP, no ads",2019,1462277793,com.alphaprogression.alphaprogression,XS058
+strength_tracker,15,Befit,3Apps Solutions,ST,both,0.28,3124,4.79,,,0,1886314,12500,4.41,22 BR,3 BR,1,far stronger on Google Play,"free + IAP, no ads",2025,6504535443,app.befit,XS060
+strength_tracker,16,GymRun,GymRun Team,ST,android_only,0.272,,,,,,2184341,17346,4.337,,93 DE,1,,"free + IAP, no ads",2015,,com.imperon.android.gymapp,XS061
+strength_tracker,17,RepCount,Siper Apps AB,ST,both,0.271,13690,4.85,,,13,591630,8618,4.84,,,13,balanced,"free + IAP, no ads",2013,594982044,sp.repcount,XS062
+strength_tracker,18,Gym Day (Anthony Ng),Anthony Ng,ST,both,0.261,1401,4.78,,,1,1935449,30219,4.769,,,0,far stronger on Google Play,"free + IAP, no ads",2017,1409190654,com.anthonyng.workoutapp,XS063
+strength_tracker,19,My Workout Plan (MyWorkoutPlan),MyWorkoutPlan LLC,ST,both,0.212,353,4.76,,,0,1666168,13599,4.746,,,0,far stronger on Google Play,free + ads + IAP,2016,1444899366,com.myworkoutplan.myworkoutplan,XS071
+strength_tracker,20,Fitlist Workout Log & Planner,"Fitmobi, LLC",ST,both,0.153,10525,4.73,,,4,8884,57,1.438,,,0,,free + ads + IAP,2013,696350076,com.fitmobi.fitlist.android,XS083
+strength_tracker,21,Arrow,LevelUp App Studios LLC,ST,both,0.149,9827,4.79,,,0,58445,1879,4.75,,,0,balanced,free + ads + IAP,2023,6451746641,levelup.workoutapp.bundle,XS086
+strength_tracker,22,GymUp,Andrey Filatov,ST,both,0.13,28,4.43,,,0,1045277,12576,4.576,,,0,,"free + IAP, no ads",2013,1560475376,com.adaptech.gymup,XS091
+strength_tracker,23,StrengthLog,Styrkelabbet AB,ST,both,0.111,3829,4.85,,,1,449616,12066,4.645,,,6,far stronger on Google Play,"free + IAP, no ads",2018,1434229662,com.styrkelabbet.Styrkelabbet,XS096
+strength_tracker,24,Setgraph,Setgraph LLC,ST,both,0.102,6285,4.72,,,0,93312,383,3.971,,,1,far stronger on iOS,"free + IAP, no ads",2017,1209781676,app.setgraph,XS098
+strength_tracker,25,MacroFactor Workouts,Stronger By Science Technologies LLC,ST,both,0.091,5181,4.84,,85 CA,1,133511,3763,4.751,,66 US,0,balanced,"free + IAP, no ads",2026,6737156524,com.sbs.train,XS103
+ai_planner,1,Fitbod,Fitbod Inc.,AI,both,4.826,292250,4.81,34 US,15 CA,47,4972518,32360,4.449,43 US,11 US,16,far stronger on iOS,"free + IAP, no ads",2015,1041517543,com.fitbod.fitbod,XS005
+ai_planner,2,Workout Trainer (Skimble),Skimble,AI,both,1.84,7676,4.75,,,2,13899767,98210,4.297,,,0,far stronger on Google Play,free + ads + IAP,2010,395686735,com.skimble.workouts,XS015
+ai_planner,3,BodBot,BodBot,AI,both,1.603,2913,4.76,,,1,12547144,75615,4.528,129 IN,33 IN,8,far stronger on Google Play,"free + IAP, no ads",2012,539362759,com.bodbot.trainer,XS019
+ai_planner,4,Keep Trainer,Calorie Tech Ltd.,AI,both,1.268,14038,4.77,,,0,8563042,109832,4.606,,,0,far stronger on Google Play,"free + IAP, no ads",2017,1287964023,com.gotokeep.keep.intl,XS024
+ai_planner,5,Muscle Monster,TechPioneers Limited,AI,both,1.178,11947,4.72,,,1,8083333,101675,4.534,71 IN,3 IN,10,far stronger on Google Play,"free + IAP, no ads",2023,6471547318,musclemonster.fitness.workout.home.gym.planner,XS026
+ai_planner,6,FitAI (Social Tech),Social Tech.,AI,android_only,1.165,,,,,,9359438,487538,4.661,78 AU,36 CA,15,,"free + IAP, no ads",2023,,homeworkout.fitness.app,XS027
+ai_planner,7,FitnessAI,FitnessAI Inc.,AI,both,0.819,56041,4.7,,,10,98836,1377,4.49,,,3,far stronger on iOS,"free + IAP, no ads",2018,1446224156,com.fitnessai.android,XS028
+ai_planner,8,SHRED,"Shred Labs, LLC",AI,both,0.599,40512,4.82,,,9,128420,2005,4.564,,,1,far stronger on iOS,"free + IAP, no ads",2018,1439828095,app.shred.android,XS033
+ai_planner,9,Zing AI,Zing Coach Inc.,AI,both,0.52,30782,4.77,,,4,619694,8635,4.704,,,2,balanced,"free + IAP, no ads",2021,1552207792,coach.zing.fitness,XS038
+ai_planner,10,SmartGym,SmartGym Services LLC,AI,ios_only,0.508,35290,4.7,,,8,,,,,,,,free + IAP (ads unknown: iOS only),2014,922744883,,XS041
+ai_planner,11,Volt,"Volt Athletics, Inc.",AI,both,0.312,16947,4.72,,,0,548977,2434,4.241,,,0,balanced,"free + IAP, no ads",2017,1189345596,com.voltathletics.NativeApplication,XS054
+ai_planner,12,GymStreak,GymStreak Ltd,AI,both,0.303,15903,4.7,,,1,594200,9568,4.285,,,2,balanced,"free + IAP, no ads",2018,1371187280,com.gymstreak.GymStreakAI,XS056
+ai_planner,13,Planfit,Planfit Inc.,AI,both,0.303,8656,4.76,,,0,1429723,27725,4.711,,167 US,6,far stronger on Google Play,free + ads + IAP,2020,1511876936,com.mih.planfit,XS057
+ai_planner,14,Gravl,GAINS AI,AI,both,0.289,6928,4.9,,52 US,2,1521572,18788,4.867,36 AU,12 US,7,far stronger on Google Play,"free + IAP, no ads",2023,6450921637,com.liteup.getgains,XS059
+ai_planner,15,MyFitCoach,MyFitCoach GmbH,AI,both,0.216,6909,4.62,,41 DE,1,936006,9318,4.571,,44 DE,1,balanced,"free + IAP, no ads",2017,1484612659,de.myfitcoach.tim.mfc,XS070
+ai_planner,16,Built With Science+,Built With Science Holdings Corp,AI,both,0.113,6283,4.84,,,0,185157,4248,4.892,,,0,balanced,"free + IAP, no ads",2024,6446000532,com.bws.appv2,XS095
+ai_planner,17,JuggernautAI,Juggernaut Apps,AI,both,0.094,5653,4.85,,,1,103635,2619,4.541,,141 US,0,balanced,"free + IAP, no ads",2020,1515756471,com.jtsstrength.juggernautai,XS101
+ai_planner,18,Thelo,One Labs LLC,AI,ios_only,0.067,4626,4.66,,,0,,,,,,,,free + IAP (ads unknown: iOS only),2025,6739682904,,XS112
+ai_planner,19,uFit AI,uTech LLC,AI,ios_only,0.063,4371,4.74,,,0,,,,,,,,free + IAP (ads unknown: iOS only),2025,6752967140,,XS119
+ai_planner,20,HealthMeter,HealthMeter Tech Inc.,AI,ios_only,0.056,3885,4.76,,,0,,,,,,,,free + IAP (ads unknown: iOS only),2025,6747552746,,XS124
+ai_planner,21,Motra AI Workout Fitness Coach,Train Fitness Inc.,AI,ios_only,0.044,3078,4.7,,,1,,,,,,,,free + IAP (ads unknown: iOS only),2021,1548577496,,XS132
+ai_planner,22,Flex Aura,Applotic Technologies Private Limited,AI,both,0.038,5,4.8,,,0,301522,,,,68 IN,0,,"free + IAP, no ads",2025,6753220467,com.applotictech.flexaura,XS139
+ai_planner,23,Flex AI Workout Trainer & Log,Flex Artificial Intelligence Inc.,AI,ios_only,0.035,2418,4.64,,,2,,,,,,,,free + IAP (ads unknown: iOS only),2021,1446354547,,XS143
+ai_planner,24,Coachify AI,Coachify.AI,AI,ios_only,0.029,2027,4.63,,,1,,,,,,,,free + IAP (ads unknown: iOS only),2023,6449539939,,XS150
+ai_planner,25,Fitness Planner Gym (Future Soft),FUTURE SOFT YAZILIM BILISIM DANISMANLIK HIZMETLERI TICARET ANONIM SIRKETI,AI,ios_only,0.029,2005,4.64,,,0,,,,,,,,free + IAP (ads unknown: iOS only),2023,1665617526,,XS151
+programs_coaching,1,Nike Training Club,"Nike, Inc",PC,both,7.712,283760,4.85,72 CA,,6,29147851,372467,4.299,111 DE,,16,balanced,"free, no IAP, no ads",2009,301521403,com.nike.ntc,XS002
+programs_coaching,2,FitOn,FitOn Inc.,PC,both,5.376,282650,4.87,,73 CA,1,10499624,97129,4.413,171 CA,73 US,0,balanced,"free + IAP, no ads",2018,1442473191,com.fiton.android,XS003
+programs_coaching,3,Freeletics,Freeletics GmbH,PC,both,5.165,22302,4.64,,19 DE,1,38930465,260917,4.128,144 DE,13 DE,1,far stronger on Google Play,free + ads + IAP,2013,654810212,com.freeletics.lite,XS004
+programs_coaching,4,BODi,"Beachbody, LLC",PC,both,4.611,299445,4.88,,33 CA,0,2412260,27911,4.543,,22 US,0,far stronger on iOS,free + ads + IAP,2015,1031660123,com.beachbody.bod,XS006
+programs_coaching,5,Ladder,"Ladder Technologies, Inc.",PC,ios_only,3.361,233436,4.95,7 US,2 US,15,,,,,,,,free + IAP (ads unknown: iOS only),2020,1502936453,,XS007
+programs_coaching,6,V Shred,V Shred LLC,PC,both,1.93,107720,4.73,,,0,3042874,10868,3.669,,,0,far stronger on iOS,"free + IAP, no ads",2018,1442111093,com.vshred,XS012
+programs_coaching,7,Sweat,The Bikini Body Training Company Pty Ltd,PC,both,1.893,43405,4.63,,7 AU,2,10190078,39360,4.373,181 AU,8 AU,2,balanced,"free + IAP, no ads",2015,1049234587,com.kaylaitsines.sweatwithkayla,XS014
+programs_coaching,8,Fitness Online,FITNESS ONLINE MChJ,PC,both,1.742,37642,4.73,55 DE,62 DE,17,9646425,83471,4.53,,24 BR,14,balanced,"free + IAP, no ads",2016,1114387800,fitness.online.app,XS018
+programs_coaching,9,Aaptiv,AAPTIV INC.,PC,both,1.187,57662,4.7,,,0,2863569,10944,3.629,,,0,balanced,"free + IAP, no ads",2014,869058995,com.aaptiv.android,XS025
+programs_coaching,10,Alive (W. Simmons),"Whitney Simmons App, LLC",PC,both,0.667,45062,4.9,,42 US,3,147582,959,3.45,,114 US,0,far stronger on iOS,"free + IAP, no ads",2020,1488020055,com.cc.alive,XS030
+programs_coaching,11,Playbook,Playbook Technologies Inc,PC,both,0.612,38037,4.92,,,0,519290,12193,4.832,,,1,balanced,free + ads + IAP,2016,1107266414,io.playbookapp.android,XS031
+programs_coaching,12,Centr,CH Digital Pty Ltd,PC,both,0.579,21475,4.76,,14 AU,1,2166961,17475,4.38,,21 AU,0,balanced,"free + IAP, no ads",2019,1382530817,com.centr.app,XS035
+programs_coaching,13,FITTR,SQUATS,PC,both,0.532,2422,4.59,,,0,3996228,21155,4.26,169 IN,,0,far stronger on Google Play,"free + IAP, no ads",2018,1332568703,com.squats.fittr,XS036
+programs_coaching,14,Bodybuilding.com,Bodybuilding.com,PC,both,0.516,29169,4.56,,,2,771067,8425,1.214,,126 US,1,balanced,"free + IAP, no ads",2018,1389506691,com.bodybuilding.rise,XS039
+programs_coaching,15,ALO Wellness Club,"Alo, LLC",PC,ios_only,0.509,35375,4.9,69 AU,,0,,,,,,,,free + IAP (ads unknown: iOS only),2013,601617403,,XS040
+programs_coaching,16,FitProSport,Dmitry Valeryevich,PC,both,0.408,50,4.64,,,0,3270808,36223,4.52,,,0,,"free + IAP, no ads",2014,1272040622,fitness.fitprosport,XS043
+programs_coaching,17,Personal Virtual,Personal Virtual Sistemas Ltda,PC,both,0.381,49,4.98,,,0,3055105,10142,4.455,172 BR,,0,,"free, no IAP, no ads",2016,1480959512,br.com.personalvirtual,XS044
+programs_coaching,18,BTFIT,BTFIT S/A,PC,both,0.374,308,4.81,,,1,2967473,13158,3.871,,,0,far stronger on Google Play,free + ads + IAP,2017,1034954940,com.btfit,XS046
+programs_coaching,19,Gymondo,Gymondo,PC,both,0.371,901,4.66,,48 DE,0,2875845,25269,3.267,150 DE,19 DE,0,balanced,"free + IAP, no ads",2016,1011796416,de.gymondo.app.gymondo,XS047
+programs_coaching,20,TRX,TRX,PC,both,0.368,20714,4.64,,,0,560189,5642,4.623,,,0,balanced,"free + IAP, no ads",2015,949905528,member.android.trxshop,XS048
+programs_coaching,21,Muscle & Motion,Muscle & Motion LTD,PC,both,0.344,7806,4.87,,,2,1860075,20042,4.674,,,2,balanced,"free + IAP, no ads",2017,1302056349,air.com.musclemotion.strength.mobile,XS049
+programs_coaching,22,Queima Diária,Queima Diária,PC,both,0.333,1073,4.9,,,0,2548150,90793,4.87,,23 BR,0,far stronger on Google Play,"free + IAP, no ads",2018,1399707918,com.queimadiariaplay,XS051
+programs_coaching,23,EvolveYou,EvolveYou App Ltd,PC,both,0.327,19757,4.84,,40 GB,2,343434,6391,3.722,,,1,balanced,"free + IAP, no ads",2019,1446735127,com.celassimplicity.toneandsculptapp,XS052
+programs_coaching,24,Fitplan,MVMNT Inc.,PC,both,0.314,11083,4.75,,,0,1240580,5783,3.721,,,0,balanced,"free + IAP, no ads",2016,1064119547,com.fitplanapp.fitplan,XS053
+programs_coaching,25,Gym Exercises & Workouts (A. First),Adam First,PC,both,0.306,3819,4.82,,,1,2015316,23867,4.809,,,3,far stronger on Google Play,free + ads + IAP,2017,1329435607,adam.exercisedictionary,XS055
+massmarket_home_workout,1,BetterMe,BetterMe Limited,MM,both,12.112,715525,4.67,56 GB,26 DE,1,46026710,667168,4.48,109 AU,22 AU,0,,"free + IAP, no ads",2017,1264546236,com.gen.workoutme,XS224
+massmarket_home_workout,2,Home Workout (Leap),Leap Health,MM,both,10.133,131985,4.88,71 US,59 DE,19,304898110,4067606,4.862,22 IN,30 BR,36,,free + ads + IAP,2017,1313192037,homeworkout.homeworkouts.noequipment,XS225
+massmarket_home_workout,3,Workout for Women (Fast Builder),Fast Builder Limited,MM,both,8.163,532750,4.85,,,15,2167661,34553,4.782,,,1,,free + ads + IAP,2014,839285684,net.workoutinc.seven_7minutesfitness_forwomen,XS226
+massmarket_home_workout,4,Six Pack in 30 Days (Leap),Leap Health,MM,both,6.274,38811,4.84,,,5,213300341,2870858,4.923,63 BR,,5,,free + ads + IAP,2018,1338655056,sixpack.sixpackabs.absworkout,XS227
+massmarket_home_workout,5,Lose Weight in 30 Days (Leap),ABISHKKING LIMITED.,MM,both,3.972,21601,4.83,,,0,136734330,1252973,4.89,119 BR,,0,,free + ads + IAP,2017,1266612768,loseweight.weightloss.workout.fitness,XS228
+massmarket_home_workout,6,JustFit,Enerjoy Pte. Ltd.,MM,both,3.621,215964,4.79,,82 CA,0,12570956,134695,4.628,110 CA,63 US,0,,"free + IAP, no ads",2021,1574460221,fitness.home.workout.weight.loss,XS229
+massmarket_home_workout,7,Lose Weight for Women (Leap),Leap Health,MM,both,3.613,2365,4.8,,,1,134224275,1235804,4.861,87 BR,,5,,free + ads + IAP,2019,1502526521,loseweightapp.loseweightappforwomen.womenworkoutathome,XS230
+massmarket_home_workout,8,Lose Weight for Men (Leap),Leap Health,MM,both,3.6,3005,4.71,,,2,133375692,2783520,4.932,98 IN,,4,,free + ads + IAP,2019,1460546771,menloseweight.loseweightappformen.weightlossformen,XS231
+massmarket_home_workout,9,Muscle Booster,WELLTECH APPS LIMITED,MM*,both,3.541,140506,4.54,,74 US,3,52654383,258840,4.367,160 CA,43 US,9,balanced,"free + IAP, no ads",2018,1446447749,musclebooster.workout.home.gym.abs.loseweight,XS001
+massmarket_home_workout,10,Workout for Women (Leap),Leap Health,MM,both,3.157,31097,4.84,,,6,100727449,843750,4.852,104 BR,200 US,1,,free + ads + IAP,2018,1357527742,women.workout.female.fitness,XS232
+massmarket_home_workout,11,Lose Belly Fat (Leap),Leap Health,MM,both,3.107,13740,4.9,,,2,108761954,518294,4.761,190 BR,,5,,free + ads + IAP,2018,1401094894,losebellyfat.flatstomach.absworkout.fatburning,XS233
+massmarket_home_workout,12,Height Increase Workout (Leap),Leap Health,MM,both,2.718,2302,4.78,,,0,100670707,787537,4.922,106 IN,,0,,free + ads + IAP,2019,1477793138,increaseheightworkout.heightincreaseexercise.tallerexercise,XS234
+massmarket_home_workout,13,Gymverse,FITNESS22 LTD,MM*,both,2.627,165800,4.85,,37 US,27,3929957,48313,4.242,192 CA,144 US,17,balanced,free + ads + IAP,2015,1048454034,com.fitness22.workout,XS008
+massmarket_home_workout,14,Seven,Perigee,MM,both,2.447,138204,4.77,,70 DE,1,12914232,121746,4.513,,,1,,"free + IAP, no ads",2013,650276551,se.perigee.android.seven,XS235
+massmarket_home_workout,15,Arm Workout (Leap),Leap Health,MM,both,1.995,2214,4.92,,,0,73604289,513456,4.927,183 BR,,1,,free + ads + IAP,2018,1357526464,armworkout.armworkoutformen.armexercises,XS236
+massmarket_home_workout,16,FitCoach (Welltech),WELLTECH APPS LIMITED,MM,both,1.975,65192,4.69,,,1,36910785,151362,4.262,,,1,,"free + IAP, no ads",2018,1438092960,net.workout.lose.weight.fitness.fit.coach,XS237
+massmarket_home_workout,17,7 Minute Workout (Fast Builder),Fast Builder Limited,MM,ios_only,1.885,123932,4.82,,,0,,,,,,,,free + IAP (ads unknown: iOS only),2014,806995720,,XS238
+massmarket_home_workout,18,30 Day Fitness (Leap),Leap Health,MM,both,1.749,28744,4.91,,,1,49213584,549775,4.789,,,0,,free + ads + IAP,2016,1167377348,com.popularapp.thirtydayfitnesschallenge,XS239
+massmarket_home_workout,19,LazyFit,Next Vision Limited,MM,both,1.472,82817,4.68,,37 DE,1,7952363,112311,4.589,163 DE,28 DE,0,,"free + IAP, no ads",2022,1669413773,com.mejordailytracker.app,XS240
+massmarket_home_workout,20,Weight Loss for Women (EZ Health),EZ Health,MM,android_only,1.373,,,,,,51528323,482034,4.77,58 BR,39 DE,1,,free + ads + IAP,2023,,weightloss.weightlossforwomen.workoutforwomen.womenworkout,XS241
+massmarket_home_workout,21,FitMe,EXTRAMILE LIMITED,MM,both,1.247,80862,4.79,,,0,631056,30759,4.385,,122 US,0,,"free + IAP, no ads",2023,6463793132,home.fitness.challenge,XS242
+massmarket_home_workout,22,Fitness Coach (Luni),Luni,MM,both,1.199,73080,4.48,,,2,3260478,23166,3.897,,,0,,"free + IAP, no ads",2019,1472638797,com.luni.android.fitnesscoach.app,XS243
+massmarket_home_workout,23,Fitify,Fitify,MM,both,1.05,12331,4.9,,,0,32377262,572029,4.669,103 IN,16 IN,2,,"free + IAP, no ads",2018,1463386686,com.fitifyworkouts.bodyweight.workoutapp,XS244
+massmarket_home_workout,24,Home Fitness for Weight Loss (Verv),MONTIBUS LTD,MM,both,0.967,58544,4.58,,,0,2854907,10536,3.981,,,0,,free + ads + IAP,2017,1215301573,com.grinasys.fwl,XS245
+massmarket_home_workout,25,Butt Workout (Fast Builder),Fast Builder Limited,MM,ios_only,0.941,61833,4.84,,,0,,,,,,,,free + IAP (ads unknown: iOS only),2014,869170275,,XS246

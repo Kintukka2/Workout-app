@@ -1,0 +1,24 @@
+app,stars,store,since,topic,matching_reviews,base_reviews,share,pattern
+FitOn,1-2,all,,casting / TV,90,584,0.154,\bcast|chromecast|air ?play|\btv\b|roku|fire ?(tv|stick)|screen ?mirror|stream to
+FitOn,1-2,all,2023-12-01,casting / TV,75,417,0.18,\bcast|chromecast|air ?play|\btv\b|roku|fire ?(tv|stick)|screen ?mirror|stream to
+FitOn,1-2,all,,"pop-ups, ads or forced workout rating",23,584,0.039,pop.?up|\bads?\b|rate (every|each|the)|forced? to (rate|review)|have to rate
+Nike Training Club,1-2,all,,"class / video format, old format, preview",124,651,0.19,video|class format|classes|whiteboard|old (format|version|app)|preview
+Nike Training Club,1-2,all,,downloads / offline,41,651,0.063,download|offline|internet
+Nike Training Club,1-2,all,,plans or programs,82,651,0.126,\bplans?\b|program
+Nike Training Club,1-2,all,,history / progress not saved,96,651,0.147,history|activity|not (saving|recording|saved|recorded)|progress|sync|doesn'?t (save|record)|complet
+Nike Training Club,1-2,googleplay,2025-10-01,history / progress not saved,23,164,0.14,history|activity|not (saving|recording|saved|recorded)|progress|sync|doesn'?t (save|record)|complet
+Peloton,1-2,all,,price or subscription,148,665,0.223,price|pricing|expensive|\$\s?\d|cost|increase|subscription
+Peloton,1-2,all,,watch / heart rate,152,665,0.229,watch|heart ?rate|wear ?os|\bhr\b|garmin
+Peloton,1-2,all,,crash / bug,89,665,0.134,crash|bug|glitch|freez|won'?t (open|load)|not working
+Sweat,1-2,all,,"trial, preview or subscription before use",72,249,0.289,trial|preview|before (paying|i pay|you pay)|without paying|pay (first|up ?front|before)|can'?t (even )?(see|try|look|access)|subscription|charged
+Alive by Whitney Simmons,1-2,googleplay,,"crash, glitch or lost workout",93,200,0.465,crash|glitch|restart|lost|freez|kick(s|ed)? (me )?out|force clos|bug
+EvolveYou,1-2,all,,refund / cancel / charged / renew / trial,167,469,0.356,refund|cancel|charged|renew|trial|scam
+EvolveYou,1-2,all,,glitch / crash / slow / logged out,171,469,0.365,glitch|crash|bug|freez|slow|log(s|ged)? (me )?out
+Centr,1-2,all,,refund / cancel / charged / renew / trial,97,294,0.33,refund|cancel|charged|renew|trial|scam
+BODi,1-2,all,,"renewal, refund, cancel or price",61,196,0.311,refund|cancel|charged|renew|trial|scam|price|increase
+Bodybuilding.com,1-2,all,,update / overhaul / old app,847,1333,0.635,update|new (version|app)|overhaul|redesign|old (app|version)|used to|bodyfit|bodyspace
+Bodybuilding.com,1-2,all,,"lost data, history or progress",379,1333,0.284,lost|erase|delet|gone|disappear|history|progress
+SHRED,1-2,all,,glitch / crash / not working,74,205,0.361,glitch|crash|bug|freez|restart|not working|doesn'?t work|won'?t
+SHRED,1-2,googleplay,,mentions Android,22,108,0.204,android
+Ladder,4-5,all,,team or coach,351,854,0.411,\bteam\b|coach
+Ladder,1-2,all,,"support, refund, cancel or trial",12,32,0.375,support|customer service|response|email|refund|cancel|trial

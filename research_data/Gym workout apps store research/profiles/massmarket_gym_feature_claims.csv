@@ -1,0 +1,51 @@
+app,publisher_key,role,store,listing_id,description_chars,gym_tool_score_0_8,logs_sets_reps_weight,custom_routines,custom_exercises,progress_charts_prs,rest_timer,supersets_warmup_dropsets,plate_calculator,progressive_overload_auto_weights,watch_app,health_sync,export_backup,social_community,ai_personalised_plan,home_bodyweight,weight_loss_or_meals,soft_modalities,offline,exercise_count_claim,workout_count_claim
+Hevy,baseline,dedicated tracker,app_store,1458862350,3552,7,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,1,,
+Hevy,baseline,dedicated tracker,google_play,com.hevy,3882,7,1,1,1,1,1,1,0,1,1,0,0,1,0,1,1,0,0,,
+Strong,baseline,dedicated tracker,app_store,464254577,3994,5,1,1,0,1,0,1,1,0,1,1,1,1,0,1,0,0,0,,
+Strong,baseline,dedicated tracker,google_play,io.strongapp.strong,2143,6,1,1,1,1,0,1,1,0,0,1,1,1,0,1,0,0,0,,
+Fitbod,baseline,dedicated AI planner,app_store,1041517543,3960,2,0,1,0,0,0,0,0,1,1,1,0,1,1,1,1,0,0,1000; 1000+,
+Fitbod,baseline,dedicated AI planner,google_play,com.fitbod.fitbod,2803,2,1,0,0,0,0,0,0,1,1,0,0,1,1,1,1,0,0,1000+,
+Leap Gym Workout Tracker: Gym Log / Gym Workout Planner & Gym Log,leap,gym variant,app_store,1602190236,3906,5,1,1,0,1,1,0,0,1,0,1,0,0,0,0,0,0,0,500+,
+Leap Gym Workout Tracker: Gym Log / Gym Workout Planner & Gym Log,leap,gym variant,google_play,gymworkout.gym.gymlog.gymtrainer,2782,5,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,500+,
+Leap Home Workout - No Equipment,leap,home flagship,app_store,1313192037,3940,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1,1,0,500; 500+,
+Leap Home Workout - No Equipment,leap,home flagship,google_play,homeworkout.homeworkouts.noequipment,3843,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,,
+Leap Dumbbell Workout at Home,leap,dumbbell variant,google_play,dumbbellworkout.dumbbellapp.homeworkout,3146,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,,
+Gymverse (Fitness22),fitness22,gym planner,app_store,1048454034,3988,4,1,0,0,1,1,0,0,1,1,1,0,1,1,1,1,0,0,500+,
+Gymverse (Fitness22),fitness22,gym planner,google_play,com.fitness22.workout,2866,4,1,0,0,1,1,0,0,1,0,0,0,1,1,1,1,0,0,500+,
+Muscle Booster (Welltech),welltech,gym + home planner,app_store,1446447749,3913,1,1,0,0,0,0,0,0,0,1,1,0,1,1,1,1,0,0,,
+Muscle Booster (Welltech),welltech,gym + home planner,google_play,musclebooster.workout.home.gym.abs.loseweight,3532,2,0,1,0,0,1,0,0,0,1,0,0,0,1,1,1,1,0,,"1,000+"
+FitCoach (Welltech),welltech,home planner,app_store,1438092960,2823,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,,
+FitCoach (Welltech),welltech,home planner,google_play,net.workout.lose.weight.fitness.fit.coach,2218,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,,
+BetterMe Well-Being Coach,betterme,multi-programme,app_store,1264546236,2085,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,,"4,000"
+BetterMe Well-Being Coach,betterme,multi-programme,google_play,com.gen.workoutme,2214,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,,"4,000+"
+MadMuscles (AMO),amo,gym + home planner,google_play,com.amomedia.madmuscles,2092,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,,
+JustFit (Enerjoy),enerjoy,home planner,app_store,1574460221,2439,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,1,0,,
+JustFit (Enerjoy),enerjoy,home planner,google_play,fitness.home.workout.weight.loss,2456,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,,
+LazyFit (Next Vision),nextvision,home planner,app_store,1669413773,3084,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,,
+LazyFit (Next Vision),nextvision,home planner,google_play,com.mejordailytracker.app,2714,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,,
+MuscleFit (Next Vision),nextvision,men's planner,app_store,6479605427,3136,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,,500
+Workout for Women: Home & Gym (Fast Builder),fastbuilder,home + gym planner,app_store,839285684,2668,1,0,1,0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,,
+Workout for Women: Home & Gym (Fast Builder),fastbuilder,home + gym planner,google_play,net.workoutinc.seven_7minutesfitness_forwomen,2779,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,,
+HerGym (Fast Builder),fastbuilder,gym variant,app_store,6756255956,3380,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,,
+Seven (Perigee),perigee,7-minute bodyweight,app_store,650276551,1949,1,0,1,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,200,
+Seven (Perigee),perigee,7-minute bodyweight,google_play,se.perigee.android.seven,1095,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,0,200,
+30 Day Fitness (Mosaic / Bending Spoons),bendingspoons,home challenges,app_store,1099771240,3935,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,0,,
+Fitify,fitify,home + equipment planner,app_store,1463386686,2893,2,1,1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,900,
+Fitify,fitify,home + equipment planner,google_play,com.fitifyworkouts.bodyweight.workoutapp,3360,1,0,1,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,900,
+Fitness & Bodybuilding (VGFIT),vgfit,gym library + journal,app_store,1362318909,3004,4,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,,
+Fitness & Bodybuilding (VGFIT),vgfit,gym library + journal,google_play,softin.my.fast.fitness,2983,4,1,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,,
+ProFit (VGFIT),vgfit,gym + home planner,app_store,907081984,3298,4,1,1,1,1,0,0,0,0,0,1,0,1,1,0,1,0,0,,
+ProFit (VGFIT),vgfit,gym + home planner,google_play,com.vgfit.gofitness,2505,4,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,,
+Simple,simple,weight-loss coach,app_store,1467720176,3676,2,1,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,,
+Simple,simple,weight-loss coach,google_play,life.simple,3925,2,1,0,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,,
+Muscle Monster (TechPioneers),musclemonster,gym + home planner,app_store,6471547318,3995,1,1,0,0,0,0,0,0,0,1,1,0,1,1,1,1,0,0,,500
+Muscle Monster (TechPioneers),musclemonster,gym + home planner,google_play,musclemonster.fitness.workout.home.gym.planner,3729,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,300+,200+
+BodBot,bodbot,AI planner,app_store,539362759,3100,1,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,,
+BodBot,bodbot,AI planner,google_play,com.bodbot.trainer,3892,3,1,1,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,,
+Pro Gym Workout - AI Trainer (FitCraft),fitcraft,gym plans,google_play,com.workout.workout,3405,3,1,1,0,0,1,0,0,0,0,0,0,0,1,1,1,0,1,120+,9
+Fitness Coach - Workout Plan (Luni),luni,gym + home planner,app_store,1472638797,3019,1,1,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0,,300+
+Gym Workout - Muscle Building (Takalogy),takalogy,gym variant,app_store,1499465356,2392,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,,
+Daily Workouts,dailyworkouts,home routines,app_store,469068059,2760,1,0,1,0,0,0,0,0,0,0,1,0,1,0,1,1,1,1,,100+
+Daily Workouts,dailyworkouts,home routines,google_play,com.tinymission.dailyworkoutsfree,2639,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,,100+
+Sworkit,sworkit,home routines,app_store,527219710,3275,1,0,1,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,,"1,200+"
+Sworkit,sworkit,home routines,google_play,sworkitapp.sworkit.com,3120,1,0,1,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,,"1,200+"

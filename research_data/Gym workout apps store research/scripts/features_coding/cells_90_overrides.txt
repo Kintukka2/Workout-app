@@ -1,0 +1,92 @@
+# Overrides and additions from vendor llms.txt files, changelogs and press found after the first pass.
+# Lines here replace any earlier cell for the same app and feature.
+jefit|health_connect|yes|jefit_llms|"Apple Health and Health Connect sync" included in every account
+jefit|strava|yes|jefit_llms;n08|"two-way Strava sync" in every account; named Strava strength partner
+jefit|public_api|yes|jefit_llms;iosn|"Open Training API" guide for building a client or MCP server (requires Elite); Claude (v17.4.0) and ChatGPT (v17.4.2) connectors
+jefit|csv_export|yes|jefit_llms;hevy_cmp_jefit|Vendor: CSV export included in every account; Hevy's page says export is on the web only
+jefit|feed|yes|jefit_llms|"Feed, groups, leaderboards and challenges - all opt-in"
+jefit|leaderboards|yes|jefit_llms;iosn|
+jefit|challenges|yes|jefit_llms;iosn|"Finish Strong 2026" (Nov 2026); monthly challenges
+jefit|strength_score_standards|partial|jefit_llms|North Star Progress Index: weekly score combining strength, stimulus volume and movement balance; not a population standard
+gravl|public_api|yes|gravl_llms|REST API (OAuth 2.0 apps or personal access tokens, read scopes) and hosted MCP server with read and write access
+gravl|ai_form_feedback|yes|gravl_llms;iosn|Vendor: "analyzes your technique with AI"; "redesigned form analysis" (v1.51, Aug 2026); no independent test found
+lyfta|web_app|yes|lyfta_llms;lyfta_new|Web platform at my.lyfta.app; scheduling synced with web (Sep 2025)
+lyfta|ipad|yes|lyfta_new;iosm|iPad support (31 Oct 2026)
+lyfta|widgets|yes|ios;lyfta_new|Home-screen calendar widget (Apr 2026)
+lyfta|live_activities|yes|lyfta_new|Lock Screen Live Activity to log sets, skip rest and jump exercises (31 Oct 2026)
+lyfta|offline_use|yes|lyfta_new|Offline workouts upload later (iOS 1.170, 25 Nov 2026)
+lyfta|previous_values_prefill|yes|ios;lyfta_new|Weight pre-filled from last session (Feb 2025); previous-session hints
+lyfta|warmup_sets|yes|ios;lyfta_new|Warm-up calculator rounds to your plates (Aug 2026)
+lyfta|plate_calculator|yes|lyfta_new|Plate calculator shipped in 2024 per the vendor changelog
+lyfta|unilateral_assisted_bodyweight|partial|lyfta_new|"Left and right sides count as one set" (Jan 2025)
+lyfta|auto_progression|partial|lyfta_new|Suggested weight while logging (Aug 2025); rules not described
+lyfta|ai_plan_generation|partial|lyfta_llms;site|"AI Workout Generator" is a free browser tool (goal, equipment, time); in-app generator not confirmed
+lyfta|adaptive_scheduling|partial|lyfta_new|Schedule workouts on future days (Sep 2025); training-day reminders (Apr 2026)
+lyfta|muscle_heat_map|partial|lyfta_new|Muscle recovery estimates and readiness on Overview (Apr-May 2026)
+lyfta|rpe_rir|yes|gp;lyfta_new|RPE and RIR per set; RPE rating on finish (May 2026)
+lyfta|progress_photos|yes|lyfta_new|Progress photos alongside training (Apr 2025)
+lyfta|yearly_recap|yes|lyfta_new;gp|2025 year in review (Nov 2025); monthly recap (Jul 2026); weekly report
+lyfta|comments|yes|lyfta_new|Threaded comment replies (Sep 2026); likes
+lyfta|leaderboards|yes|lyfta_new|Leaderboard tab (Jan 2025)
+lyfta|sharing_cards|yes|lyfta_new|Monthly stats and routine share cards (2025)
+lyfta|coach_mode|yes|lyfta_llms;lyfta_new|Lyfta Coach: separate platform for trainers (coach.lyfta.app), reachable from the app
+lyfta|health_connect|yes|lyfta_new|Health Connect replaced Google Fit (Jul 2025); Samsung Health sync
+lyfta|garmin|partial|lyfta_new|"Garmin connection" (Jan 2025); scope not described
+lyfta|csv_export|partial|lyfta_new;n06|"Workout export restored" (28 Feb 2026 changelog); a user still reported no access to their data in June 2026 (note 06); format not stated
+lyfta|import_other_apps|yes|gp;lyfta_llms|Hevy or Strong history
+liftoff|feed|yes|liftoff_faq|Posts visible to friends by default; "Discovery" makes a post public
+liftoff|plate_calculator|partial|liftoff_faq|"Plate Calculator" listed as a web tool on the site; in-app version not confirmed
+repcount|ipad|partial|repcount_llms;iosn|Vendor: no "dedicated iPad app"; wide layouts appear on iPad (v10.9.0)
+repcount|wear_os|no|repcount_llms|"RepCount currently has no Apple Watch or Wear OS app"
+repcount|apple_watch|no|repcount_llms;iosm|"RepCount currently has no Apple Watch or Wear OS app"
+repcount|widgets|no|repcount_llms|Vendor states there are no home-screen widgets
+repcount|rpe_rir|no|repcount_llms|No dedicated RPE field; "RPE can be recorded in per-set notes"
+repcount|plate_calculator|partial|repcount_llms|Web calculator on the vendor site; in-app calculator not confirmed
+boostcamp|web_app|partial|boostcamp_llms;boostcamp_best|"standalone desktop Web Program Creator"; no web logging
+boostcamp|progress_photos|yes|boostcamp_llms;iosn|"take progress photos and compare up to four side by side"
+boostcamp|comments|yes|boostcamp_llms|Community has "reactions, comments, visibility controls"
+boostcamp|health_connect|yes|boostcamp_llms|Workouts saved to Health Connect; bodyweight syncs both ways
+boostcamp|coach_mode|partial|boostcamp_llms|Program Creator Hub lets coaches publish programs; no client management described
+gymstreak|leaderboards|no|gymstreak_llms|"No friends or leaderboards"
+gymstreak|previous_values_prefill|yes|gymstreak_llms|AI coach "recommends a weight and rep target from your recent logged sessions"
+pelotonstrength|android|yes|peloton_blog;peloton_9to5g|"now available on both iOS and Android in the US and Canada"; Android release reported 20 Aug 2026
+pelotonstrength|program_library|6 expert-led programs ("more to come")|peloton_blog|
+pelotonstrength|exercise_charts|yes|peloton_blog|Tracking "charts your progress and marks milestones"
+liftosaur|apple_watch|yes|liftosaur_llms;iosm|Apple Watch app runs the workout (Premium); complications
+liftosaur|live_activities|yes|liftosaur_llms|Live Activity and Dynamic Island on iOS, "Live Update" on Android for the rest timer (Premium)
+liftosaur|offline_use|yes|liftosaur_llms|Works offline with data saved on the device
+liftosaur|account_required|no|liftosaur_llms|Sign-in optional; needed only for cloud sync
+liftosaur|cloud_sync|yes|liftosaur_llms|Free sync across iOS, Android and web after sign-in
+liftosaur|supersets_circuits|yes|liftosaur_llms;iosn|Supersets; EMOM and Tabata circuits with auto-advance (2026)
+liftosaur|unilateral_assisted_bodyweight|yes|liftosaur_llms;iosn|Unilateral sets with "reps per side"; left and right timers for timed holds
+liftosaur|cardio_timed|partial|liftosaur_llms|Timed sets (planks, carries) and interval circuits; no cardio logging
+liftosaur|plate_calculator|yes|liftosaur_llms|Premium; rounds to loadable weights per gym
+liftosaur|library_size|"hundreds" of built-in exercises|liftosaur_llms|
+liftosaur|custom_exercises|yes|liftosaur_llms|"AI can fill in the muscles"
+liftosaur|muscle_maps|yes|liftosaur_llms|Built-in exercises with muscle maps; muscles can be overridden
+liftosaur|equipment_filters|yes|liftosaur_llms|Five equipment types; each gym keeps its own equipment list
+liftosaur|program_library|about 60 built-in programs (GZCLP, 5/3/1, Starting Strength, nSuns, Texas Method)|liftosaur_llms|All free
+liftosaur|deload_handling|yes|liftosaur_llms|Deloads written as a rule, for example after repeated failures
+liftosaur|exercise_charts|yes|liftosaur_llms|Premium
+liftosaur|pr_tracking|yes|liftosaur_llms|Free
+liftosaur|volume_per_muscle|yes|liftosaur_llms|Weekly sets per muscle group against low / moderate / high targets (in-app view Premium)
+liftosaur|body_measurements|yes|liftosaur_llms|Free
+liftosaur|sharing_cards|yes|liftosaur_llms|Finished workouts shared as an image; program links and QR codes
+liftosaur|apple_health|yes|liftosaur_llms|Workouts out; bodyweight and body fat both ways; sleep and nutrition read
+liftosaur|health_connect|yes|liftosaur_llms|Android 14+
+liftosaur|public_api|yes|liftosaur_llms|REST API keys and MCP account tools (Premium); listed in the ChatGPT and Claude directories
+liftosaur|csv_export|yes|liftosaur_llms|Full JSON backup, history CSV, programs as text; free
+liftosaur|import_other_apps|yes|liftosaur_llms|Hevy CSV directly; other formats via conversion to its history CSV, with preview and undo
+liftosaur|ai_plan_generation|partial|liftosaur_llms|No built-in generator; ChatGPT or Claude can write and edit programs through MCP
+liftosaur|ai_chat_coach|partial|liftosaur_llms|External assistants only (ChatGPT plugin, Claude connector)
+liftosaur|ai_log_analysis|partial|liftosaur_llms|External assistant can read history with Premium
+liftosaur|free_tier_limits|Free: logging, about 60 programs, editor, cloud sync, Health sync, sharing, import and export. Premium: graphs, muscle-group views, plates calculator, Week Insights, rest-timer notifications, Apple Watch app, API keys, MCP account tools|liftosaur_llms|Open source (AGPL-3.0)
+liftosaur|price|$4.99/mo; $39.99/yr; $99.99 lifetime (14-day trial)|iosm;liftosaur_llms|
+planfit|library_size|1,100+ exercise videos (store); 600+ guides (site)|ios;planfit_llms|
+planfit|ai_form_feedback|partial|planfit_llms|Site intro says the app "coaches your form"; method not described
+planfit|plate_calculator|partial|planfit_llms|Web calculator on the vendor site; in-app not confirmed
+planfit|one_rm_estimate|partial|planfit_llms|Web 1RM calculator; in-app not confirmed
+boostcamp|auto_rest_timer|yes|boostcamp_wt;boostcamp_best|"The rest timer starts automatically" after a set is logged; per-exercise timer free
+boostcamp|entry_model|"Tap to log a set": weight, reps and RPE per set; last logged weight shown and next session's weight pre-set; finished exercises collapse|boostcamp_wt;iosn|
+boostcamp|previous_values_prefill|yes|boostcamp_wt;site|"your last logged weight" shown; "the next session's weight is already there"
+repcount|entry_model|Set rows pre-filled with last time's weight and reps; record the set and the rest timer runs (auto-start optional)|ios;repcount_features|"Use your previous weights and reps as a starting point for today's sets"

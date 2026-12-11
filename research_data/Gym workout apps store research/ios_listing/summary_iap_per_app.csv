@@ -87,7 +87,7 @@ app_id,n_skus,n_distinct_names,n_distinct_prices,title,segment,tier,rating_count
 869058995,10,2,6,Aaptiv: #1 Audio Fitness App,programs_coaching,1,57664.0,1.0,0,,,1,14.99,14.99,0,,,0,,,1,99.99,99.99,0,,,,44.4,2,9,0
 1488020055,2,2,2,Alive by Whitney Simmons,programs_coaching,1,45062.0,1.0,0,,,1,19.99,19.99,0,,,0,,,1,119.99,119.99,0,,,,50.0,2,0,0
 1049234587,10,4,5,Sweat: Fitness App For Women,programs_coaching,1,43405.0,1.0,0,,,3,24.99,13.99,1,54.99,54.99,0,,,1,134.99,134.99,0,,,,55.0,3,0,1
-1107266414,2,1,2,Playbook - Trainers & Workouts,programs_coaching,2,38037.0,1.0,0,,,2,99.99,14.99,0,,,0,,,0,,,0,,,,,1,0,1
+1107266414,2,1,2,Playbook - Trainers & Workouts,programs_coaching,2,38037.0,1.0,0,,,1,14.99,14.99,0,,,0,,,1,99.99,99.99,0,,,,44.4,2,0,0
 1114387800,2,2,2,Fitness App: Gym Workout Plan,programs_coaching,1,37642.0,1.0,0,,,1,6.99,6.99,0,,,0,,,1,59.99,59.99,0,,,,28.5,2,2,0
 601617403,10,10,4,ALO Wellness Club,programs_coaching,2,35377.0,1.0,0,,,0,,,0,,,0,,,0,,,0,,,,,0,0,0
 1389506691,10,2,5,Bodybuilding.com - Fitness App,programs_coaching,2,29169.0,1.0,0,,,1,9.99,9.99,0,,,0,,,1,59.99,59.99,0,,,,50.0,2,0,0

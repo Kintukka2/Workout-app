@@ -1,0 +1,793 @@
+app,store,signal,n_reviews_core,hits_core,share_core_pct,avg_rating_hits,pct_hits_1_2_star,pct_hits_4_5_star,n_reviews_all_incl_extension,hits_all_incl_extension,hits_last_12m
+Strong,app_store,subscription_mention,677,49,7.24,3.45,34.7,57.1,677,49,15
+Strong,app_store,anti_subscription,677,3,0.44,2.67,66.7,33.3,677,3,3
+Strong,app_store,no_subscription_praise,677,1,0.15,5.0,0.0,100.0,677,1,1
+Strong,app_store,lifetime_or_one_time_mention,677,25,3.69,4.16,16.0,80.0,677,25,13
+Strong,app_store,too_expensive,677,9,1.33,3.22,33.3,55.6,677,9,1
+Strong,app_store,worth_the_money,677,29,4.28,4.86,0.0,96.6,677,29,11
+Strong,app_store,free_tier_praise,677,50,7.39,4.22,14.0,78.0,677,50,24
+Strong,app_store,paywall_complaint,677,18,2.66,3.56,27.8,61.1,677,18,9
+Strong,app_store,price_increase,677,2,0.3,4.5,0.0,100.0,677,2,0
+Strong,app_store,billing_dispute,677,2,0.3,4.5,0.0,100.0,677,2,1
+Strong,app_store,ads_complaint,677,3,0.44,2.67,66.7,33.3,677,3,0
+Strong,app_store,data_loss_incident,677,7,1.03,2.43,57.1,28.6,677,7,3
+Strong,app_store,update_broke,677,16,2.36,2.56,56.2,25.0,677,16,3
+Strong,app_store,redesign_backlash,677,7,1.03,2.86,42.9,28.6,677,7,0
+Strong,app_store,apple_watch,677,128,18.91,3.51,26.6,56.2,677,128,46
+Strong,app_store,wear_os_family,677,3,0.44,4.67,0.0,100.0,677,3,0
+Strong,app_store,garmin,677,6,0.89,4.17,16.7,83.3,677,6,5
+Strong,app_store,fitbit_whoop_other_bands,677,1,0.15,4.0,0.0,100.0,677,1,0
+Strong,app_store,watch_generic,677,123,18.17,3.25,35.0,48.0,677,123,46
+Strong,app_store,watch_problem,677,110,16.25,3.12,38.2,44.5,677,110,46
+Strong,app_store,watch_praise,677,20,2.95,4.25,15.0,85.0,677,20,7
+Strong,app_store,incentive_or_prompt_mention,677,0,0.0,,,,677,0,0
+Strong,google_play,subscription_mention,1131,54,4.77,3.28,37.0,53.7,1131,54,8
+Strong,google_play,anti_subscription,1131,9,0.8,3.0,44.4,44.4,1131,9,0
+Strong,google_play,no_subscription_praise,1131,0,0.0,,,,1131,0,0
+Strong,google_play,lifetime_or_one_time_mention,1131,27,2.39,4.0,22.2,74.1,1131,27,4
+Strong,google_play,too_expensive,1131,19,1.68,2.84,47.4,42.1,1131,19,5
+Strong,google_play,worth_the_money,1131,33,2.92,4.27,15.2,81.8,1131,33,2
+Strong,google_play,free_tier_praise,1131,91,8.05,3.87,24.2,68.1,1131,91,13
+Strong,google_play,paywall_complaint,1131,35,3.09,2.71,57.1,28.6,1131,35,5
+Strong,google_play,price_increase,1131,0,0.0,,,,1131,0,0
+Strong,google_play,billing_dispute,1131,8,0.71,1.75,87.5,12.5,1131,8,0
+Strong,google_play,ads_complaint,1131,2,0.18,5.0,0.0,100.0,1131,2,0
+Strong,google_play,data_loss_incident,1131,30,2.65,2.37,60.0,23.3,1131,30,0
+Strong,google_play,update_broke,1131,11,0.97,2.18,54.5,9.1,1131,11,1
+Strong,google_play,redesign_backlash,1131,9,0.8,3.89,11.1,66.7,1131,9,0
+Strong,google_play,apple_watch,1131,2,0.18,4.0,0.0,50.0,1131,2,1
+Strong,google_play,wear_os_family,1131,29,2.56,4.14,3.4,79.3,1131,29,6
+Strong,google_play,garmin,1131,6,0.53,3.83,0.0,66.7,1131,6,2
+Strong,google_play,fitbit_whoop_other_bands,1131,0,0.0,,,,1131,0,0
+Strong,google_play,watch_generic,1131,22,1.95,4.09,4.5,72.7,1131,22,3
+Strong,google_play,watch_problem,1131,8,0.71,3.88,0.0,50.0,1131,8,2
+Strong,google_play,watch_praise,1131,0,0.0,,,,1131,0,0
+Strong,google_play,incentive_or_prompt_mention,1131,0,0.0,,,,1131,0,0
+Hevy,app_store,subscription_mention,695,43,6.19,4.91,0.0,100.0,695,43,25
+Hevy,app_store,anti_subscription,695,4,0.58,5.0,0.0,100.0,695,4,2
+Hevy,app_store,no_subscription_praise,695,0,0.0,,,,695,0,0
+Hevy,app_store,lifetime_or_one_time_mention,695,35,5.04,4.97,0.0,100.0,695,35,18
+Hevy,app_store,too_expensive,695,7,1.01,5.0,0.0,100.0,695,7,3
+Hevy,app_store,worth_the_money,695,54,7.77,4.89,0.0,100.0,695,54,34
+Hevy,app_store,free_tier_praise,695,115,16.55,4.93,0.0,100.0,695,115,77
+Hevy,app_store,paywall_complaint,695,21,3.02,4.57,4.8,95.2,695,21,15
+Hevy,app_store,price_increase,695,0,0.0,,,,695,0,0
+Hevy,app_store,billing_dispute,695,0,0.0,,,,695,0,0
+Hevy,app_store,ads_complaint,695,1,0.14,5.0,0.0,100.0,695,1,0
+Hevy,app_store,data_loss_incident,695,2,0.29,3.0,50.0,50.0,695,2,1
+Hevy,app_store,update_broke,695,0,0.0,,,,695,0,0
+Hevy,app_store,redesign_backlash,695,0,0.0,,,,695,0,0
+Hevy,app_store,apple_watch,695,45,6.47,4.62,4.4,93.3,695,45,26
+Hevy,app_store,wear_os_family,695,1,0.14,5.0,0.0,100.0,695,1,0
+Hevy,app_store,garmin,695,6,0.86,5.0,0.0,100.0,695,6,5
+Hevy,app_store,fitbit_whoop_other_bands,695,0,0.0,,,,695,0,0
+Hevy,app_store,watch_generic,695,34,4.89,4.65,2.9,94.1,695,34,17
+Hevy,app_store,watch_problem,695,16,2.3,4.44,6.2,93.8,695,16,8
+Hevy,app_store,watch_praise,695,9,1.29,4.67,0.0,100.0,695,9,3
+Hevy,app_store,incentive_or_prompt_mention,695,1,0.14,4.0,0.0,100.0,695,1,1
+Hevy,google_play,subscription_mention,1002,34,3.39,4.44,8.8,85.3,8105,217,195
+Hevy,google_play,anti_subscription,1002,4,0.4,4.75,0.0,100.0,8105,30,25
+Hevy,google_play,no_subscription_praise,1002,2,0.2,5.0,0.0,100.0,8105,6,5
+Hevy,google_play,lifetime_or_one_time_mention,1002,25,2.5,4.8,4.0,96.0,8105,130,121
+Hevy,google_play,too_expensive,1002,1,0.1,5.0,0.0,100.0,8105,20,19
+Hevy,google_play,worth_the_money,1002,26,2.59,4.85,3.8,96.2,8105,188,167
+Hevy,google_play,free_tier_praise,1002,108,10.78,4.87,0.9,99.1,8105,847,775
+Hevy,google_play,paywall_complaint,1002,11,1.1,4.55,0.0,90.9,8105,96,93
+Hevy,google_play,price_increase,1002,0,0.0,,,,8105,0,0
+Hevy,google_play,billing_dispute,1002,0,0.0,,,,8105,5,3
+Hevy,google_play,ads_complaint,1002,3,0.3,5.0,0.0,100.0,8105,12,12
+Hevy,google_play,data_loss_incident,1002,0,0.0,,,,8105,9,9
+Hevy,google_play,update_broke,1002,1,0.1,1.0,100.0,0.0,8105,6,6
+Hevy,google_play,redesign_backlash,1002,1,0.1,3.0,0.0,0.0,8105,14,11
+Hevy,google_play,apple_watch,1002,0,0.0,,,,8105,4,3
+Hevy,google_play,wear_os_family,1002,15,1.5,4.4,13.3,86.7,8105,103,94
+Hevy,google_play,garmin,1002,4,0.4,5.0,0.0,100.0,8105,31,26
+Hevy,google_play,fitbit_whoop_other_bands,1002,3,0.3,5.0,0.0,100.0,8105,22,21
+Hevy,google_play,watch_generic,1002,17,1.7,4.24,11.8,88.2,8105,105,98
+Hevy,google_play,watch_problem,1002,5,0.5,3.0,40.0,40.0,8105,36,34
+Hevy,google_play,watch_praise,1002,3,0.3,5.0,0.0,100.0,8105,18,15
+Hevy,google_play,incentive_or_prompt_mention,1002,1,0.1,5.0,0.0,100.0,8105,7,7
+JEFIT,app_store,subscription_mention,665,54,8.12,2.7,51.9,33.3,665,54,22
+JEFIT,app_store,anti_subscription,665,4,0.6,1.25,100.0,0.0,665,4,0
+JEFIT,app_store,no_subscription_praise,665,0,0.0,,,,665,0,0
+JEFIT,app_store,lifetime_or_one_time_mention,665,3,0.45,2.0,66.7,33.3,665,3,2
+JEFIT,app_store,too_expensive,665,13,1.95,1.31,84.6,0.0,665,13,6
+JEFIT,app_store,worth_the_money,665,15,2.26,4.2,13.3,80.0,665,15,8
+JEFIT,app_store,free_tier_praise,665,58,8.72,3.86,20.7,65.5,665,58,25
+JEFIT,app_store,paywall_complaint,665,24,3.61,2.88,37.5,41.7,665,24,10
+JEFIT,app_store,price_increase,665,0,0.0,,,,665,0,0
+JEFIT,app_store,billing_dispute,665,10,1.5,1.4,90.0,0.0,665,10,2
+JEFIT,app_store,ads_complaint,665,9,1.35,1.67,77.8,0.0,665,9,4
+JEFIT,app_store,data_loss_incident,665,13,1.95,1.46,92.3,7.7,665,13,6
+JEFIT,app_store,update_broke,665,13,1.95,2.23,69.2,23.1,665,13,0
+JEFIT,app_store,redesign_backlash,665,16,2.41,2.62,62.5,25.0,665,16,2
+JEFIT,app_store,apple_watch,665,35,5.26,3.6,17.1,60.0,665,35,9
+JEFIT,app_store,wear_os_family,665,2,0.3,1.0,100.0,0.0,665,2,2
+JEFIT,app_store,garmin,665,4,0.6,4.0,0.0,75.0,665,4,2
+JEFIT,app_store,fitbit_whoop_other_bands,665,2,0.3,3.0,50.0,50.0,665,2,1
+JEFIT,app_store,watch_generic,665,38,5.71,3.55,21.1,60.5,665,38,9
+JEFIT,app_store,watch_problem,665,33,4.96,3.36,27.3,57.6,665,33,9
+JEFIT,app_store,watch_praise,665,1,0.15,3.0,0.0,0.0,665,1,0
+JEFIT,app_store,incentive_or_prompt_mention,665,0,0.0,,,,665,0,0
+JEFIT,google_play,subscription_mention,1040,53,5.1,2.64,52.8,30.2,1040,53,35
+JEFIT,google_play,anti_subscription,1040,3,0.29,1.67,100.0,0.0,1040,3,3
+JEFIT,google_play,no_subscription_praise,1040,0,0.0,,,,1040,0,0
+JEFIT,google_play,lifetime_or_one_time_mention,1040,3,0.29,4.0,0.0,66.7,1040,3,1
+JEFIT,google_play,too_expensive,1040,9,0.87,3.22,33.3,44.4,1040,9,5
+JEFIT,google_play,worth_the_money,1040,17,1.63,4.53,5.9,82.4,1040,17,11
+JEFIT,google_play,free_tier_praise,1040,78,7.5,4.24,15.4,78.2,1040,78,53
+JEFIT,google_play,paywall_complaint,1040,39,3.75,2.62,59.0,33.3,1040,39,26
+JEFIT,google_play,price_increase,1040,1,0.1,3.0,0.0,0.0,1040,1,0
+JEFIT,google_play,billing_dispute,1040,12,1.15,1.25,91.7,0.0,1040,12,9
+JEFIT,google_play,ads_complaint,1040,16,1.54,2.31,62.5,25.0,1040,16,9
+JEFIT,google_play,data_loss_incident,1040,4,0.38,2.25,75.0,25.0,1040,4,2
+JEFIT,google_play,update_broke,1040,9,0.87,1.67,77.8,0.0,1040,9,5
+JEFIT,google_play,redesign_backlash,1040,12,1.15,2.42,41.7,8.3,1040,12,5
+JEFIT,google_play,apple_watch,1040,0,0.0,,,,1040,0,0
+JEFIT,google_play,wear_os_family,1040,7,0.67,3.57,28.6,57.1,1040,7,4
+JEFIT,google_play,garmin,1040,3,0.29,5.0,0.0,100.0,1040,3,1
+JEFIT,google_play,fitbit_whoop_other_bands,1040,5,0.48,3.6,20.0,60.0,1040,5,2
+JEFIT,google_play,watch_generic,1040,19,1.83,2.89,42.1,26.3,1040,19,11
+JEFIT,google_play,watch_problem,1040,14,1.35,2.71,35.7,14.3,1040,14,7
+JEFIT,google_play,watch_praise,1040,0,0.0,,,,1040,0,0
+JEFIT,google_play,incentive_or_prompt_mention,1040,0,0.0,,,,1040,0,0
+Liftoff,app_store,subscription_mention,645,50,7.75,2.34,62.0,32.0,645,50,40
+Liftoff,app_store,anti_subscription,645,6,0.93,2.83,50.0,50.0,645,6,4
+Liftoff,app_store,no_subscription_praise,645,0,0.0,,,,645,0,0
+Liftoff,app_store,lifetime_or_one_time_mention,645,1,0.16,4.0,0.0,100.0,645,1,0
+Liftoff,app_store,too_expensive,645,14,2.17,2.5,57.1,35.7,645,14,10
+Liftoff,app_store,worth_the_money,645,18,2.79,3.89,16.7,66.7,645,18,12
+Liftoff,app_store,free_tier_praise,645,39,6.05,4.18,12.8,84.6,645,39,30
+Liftoff,app_store,paywall_complaint,645,42,6.51,2.81,45.2,42.9,645,42,34
+Liftoff,app_store,price_increase,645,0,0.0,,,,645,0,0
+Liftoff,app_store,billing_dispute,645,35,5.43,1.34,91.4,5.7,645,35,34
+Liftoff,app_store,ads_complaint,645,1,0.16,5.0,0.0,100.0,645,1,0
+Liftoff,app_store,data_loss_incident,645,3,0.47,2.33,66.7,33.3,645,3,2
+Liftoff,app_store,update_broke,645,3,0.47,2.0,66.7,33.3,645,3,3
+Liftoff,app_store,redesign_backlash,645,1,0.16,1.0,100.0,0.0,645,1,1
+Liftoff,app_store,apple_watch,645,6,0.93,4.17,0.0,83.3,645,6,6
+Liftoff,app_store,wear_os_family,645,0,0.0,,,,645,0,0
+Liftoff,app_store,garmin,645,0,0.0,,,,645,0,0
+Liftoff,app_store,fitbit_whoop_other_bands,645,0,0.0,,,,645,0,0
+Liftoff,app_store,watch_generic,645,5,0.78,4.2,0.0,80.0,645,5,4
+Liftoff,app_store,watch_problem,645,3,0.47,4.0,0.0,66.7,645,3,3
+Liftoff,app_store,watch_praise,645,0,0.0,,,,645,0,0
+Liftoff,app_store,incentive_or_prompt_mention,645,1,0.16,1.0,100.0,0.0,645,1,1
+Liftoff,google_play,subscription_mention,1033,22,2.13,2.27,68.2,27.3,3912,59,45
+Liftoff,google_play,anti_subscription,1033,3,0.29,1.33,100.0,0.0,3912,8,7
+Liftoff,google_play,no_subscription_praise,1033,2,0.19,3.0,50.0,50.0,3912,3,3
+Liftoff,google_play,lifetime_or_one_time_mention,1033,0,0.0,,,,3912,0,0
+Liftoff,google_play,too_expensive,1033,6,0.58,3.0,33.3,33.3,3912,18,9
+Liftoff,google_play,worth_the_money,1033,5,0.48,4.4,20.0,80.0,3912,18,8
+Liftoff,google_play,free_tier_praise,1033,31,3.0,4.1,19.4,77.4,3912,84,55
+Liftoff,google_play,paywall_complaint,1033,16,1.55,2.69,56.2,37.5,3912,71,52
+Liftoff,google_play,price_increase,1033,0,0.0,,,,3912,1,0
+Liftoff,google_play,billing_dispute,1033,13,1.26,1.38,92.3,7.7,3912,47,32
+Liftoff,google_play,ads_complaint,1033,2,0.19,2.0,50.0,0.0,3912,3,3
+Liftoff,google_play,data_loss_incident,1033,1,0.1,1.0,100.0,0.0,3912,1,1
+Liftoff,google_play,update_broke,1033,2,0.19,2.0,50.0,0.0,3912,3,2
+Liftoff,google_play,redesign_backlash,1033,3,0.29,2.33,33.3,0.0,3912,11,6
+Liftoff,google_play,apple_watch,1033,0,0.0,,,,3912,0,0
+Liftoff,google_play,wear_os_family,1033,1,0.1,4.0,0.0,100.0,3912,2,1
+Liftoff,google_play,garmin,1033,0,0.0,,,,3912,0,0
+Liftoff,google_play,fitbit_whoop_other_bands,1033,0,0.0,,,,3912,1,0
+Liftoff,google_play,watch_generic,1033,0,0.0,,,,3912,2,0
+Liftoff,google_play,watch_problem,1033,0,0.0,,,,3912,1,0
+Liftoff,google_play,watch_praise,1033,0,0.0,,,,3912,0,0
+Liftoff,google_play,incentive_or_prompt_mention,1033,2,0.19,1.5,100.0,0.0,3912,9,6
+Lyfta,app_store,subscription_mention,340,13,3.82,4.0,23.1,76.9,340,13,6
+Lyfta,app_store,anti_subscription,340,3,0.88,5.0,0.0,100.0,340,3,1
+Lyfta,app_store,no_subscription_praise,340,2,0.59,5.0,0.0,100.0,340,2,1
+Lyfta,app_store,lifetime_or_one_time_mention,340,0,0.0,,,,340,0,0
+Lyfta,app_store,too_expensive,340,3,0.88,4.67,0.0,100.0,340,3,2
+Lyfta,app_store,worth_the_money,340,4,1.18,5.0,0.0,100.0,340,4,0
+Lyfta,app_store,free_tier_praise,340,39,11.47,4.69,2.6,94.9,340,39,12
+Lyfta,app_store,paywall_complaint,340,7,2.06,3.29,42.9,57.1,340,7,3
+Lyfta,app_store,price_increase,340,0,0.0,,,,340,0,0
+Lyfta,app_store,billing_dispute,340,4,1.18,2.0,75.0,25.0,340,4,3
+Lyfta,app_store,ads_complaint,340,0,0.0,,,,340,0,0
+Lyfta,app_store,data_loss_incident,340,1,0.29,1.0,100.0,0.0,340,1,0
+Lyfta,app_store,update_broke,340,0,0.0,,,,340,0,0
+Lyfta,app_store,redesign_backlash,340,1,0.29,5.0,0.0,100.0,340,1,0
+Lyfta,app_store,apple_watch,340,6,1.76,4.33,16.7,83.3,340,6,1
+Lyfta,app_store,wear_os_family,340,0,0.0,,,,340,0,0
+Lyfta,app_store,garmin,340,0,0.0,,,,340,0,0
+Lyfta,app_store,fitbit_whoop_other_bands,340,1,0.29,4.0,0.0,100.0,340,1,0
+Lyfta,app_store,watch_generic,340,3,0.88,3.67,33.3,66.7,340,3,0
+Lyfta,app_store,watch_problem,340,2,0.59,3.0,50.0,50.0,340,2,0
+Lyfta,app_store,watch_praise,340,0,0.0,,,,340,0,0
+Lyfta,app_store,incentive_or_prompt_mention,340,0,0.0,,,,340,0,0
+Lyfta,google_play,subscription_mention,975,57,5.85,2.67,56.1,40.4,1266,62,57
+Lyfta,google_play,anti_subscription,975,7,0.72,2.86,57.1,42.9,1266,7,6
+Lyfta,google_play,no_subscription_praise,975,5,0.51,5.0,0.0,100.0,1266,5,5
+Lyfta,google_play,lifetime_or_one_time_mention,975,2,0.21,2.5,50.0,50.0,1266,2,2
+Lyfta,google_play,too_expensive,975,8,0.82,2.0,75.0,25.0,1266,10,8
+Lyfta,google_play,worth_the_money,975,23,2.36,4.48,13.0,87.0,1266,26,19
+Lyfta,google_play,free_tier_praise,975,68,6.97,4.21,17.6,82.4,1266,76,62
+Lyfta,google_play,paywall_complaint,975,19,1.95,2.37,63.2,31.6,1266,22,20
+Lyfta,google_play,price_increase,975,1,0.1,5.0,0.0,100.0,1266,1,1
+Lyfta,google_play,billing_dispute,975,27,2.77,1.33,92.6,7.4,1266,34,31
+Lyfta,google_play,ads_complaint,975,1,0.1,4.0,0.0,100.0,1266,1,0
+Lyfta,google_play,data_loss_incident,975,0,0.0,,,,1266,0,0
+Lyfta,google_play,update_broke,975,2,0.21,2.5,50.0,50.0,1266,2,2
+Lyfta,google_play,redesign_backlash,975,1,0.1,1.0,100.0,0.0,1266,3,1
+Lyfta,google_play,apple_watch,975,1,0.1,5.0,0.0,100.0,1266,1,1
+Lyfta,google_play,wear_os_family,975,1,0.1,4.0,0.0,100.0,1266,4,2
+Lyfta,google_play,garmin,975,1,0.1,5.0,0.0,100.0,1266,2,2
+Lyfta,google_play,fitbit_whoop_other_bands,975,0,0.0,,,,1266,0,0
+Lyfta,google_play,watch_generic,975,7,0.72,3.43,28.6,42.9,1266,7,4
+Lyfta,google_play,watch_problem,975,3,0.31,2.67,66.7,33.3,1266,5,1
+Lyfta,google_play,watch_praise,975,0,0.0,,,,1266,0,0
+Lyfta,google_play,incentive_or_prompt_mention,975,0,0.0,,,,1266,0,0
+RepCount,app_store,subscription_mention,500,14,2.8,4.0,14.3,71.4,500,14,5
+RepCount,app_store,anti_subscription,500,1,0.2,1.0,100.0,0.0,500,1,0
+RepCount,app_store,no_subscription_praise,500,2,0.4,5.0,0.0,100.0,500,2,2
+RepCount,app_store,lifetime_or_one_time_mention,500,4,0.8,3.75,25.0,75.0,500,4,1
+RepCount,app_store,too_expensive,500,2,0.4,5.0,0.0,100.0,500,2,1
+RepCount,app_store,worth_the_money,500,23,4.6,4.91,0.0,100.0,500,23,4
+RepCount,app_store,free_tier_praise,500,48,9.6,4.92,0.0,97.9,500,48,15
+RepCount,app_store,paywall_complaint,500,21,4.2,3.81,19.0,61.9,500,21,3
+RepCount,app_store,price_increase,500,0,0.0,,,,500,0,0
+RepCount,app_store,billing_dispute,500,1,0.2,4.0,0.0,100.0,500,1,0
+RepCount,app_store,ads_complaint,500,1,0.2,5.0,0.0,100.0,500,1,1
+RepCount,app_store,data_loss_incident,500,1,0.2,4.0,0.0,100.0,500,1,0
+RepCount,app_store,update_broke,500,0,0.0,,,,500,0,0
+RepCount,app_store,redesign_backlash,500,0,0.0,,,,500,0,0
+RepCount,app_store,apple_watch,500,14,2.8,4.5,0.0,92.9,500,14,4
+RepCount,app_store,wear_os_family,500,1,0.2,4.0,0.0,100.0,500,1,1
+RepCount,app_store,garmin,500,1,0.2,5.0,0.0,100.0,500,1,1
+RepCount,app_store,fitbit_whoop_other_bands,500,0,0.0,,,,500,0,0
+RepCount,app_store,watch_generic,500,8,1.6,4.62,0.0,87.5,500,8,3
+RepCount,app_store,watch_problem,500,6,1.2,4.33,0.0,83.3,500,6,2
+RepCount,app_store,watch_praise,500,1,0.2,5.0,0.0,100.0,500,1,0
+RepCount,app_store,incentive_or_prompt_mention,500,0,0.0,,,,500,0,0
+RepCount,google_play,subscription_mention,532,21,3.95,3.38,38.1,47.6,532,21,2
+RepCount,google_play,anti_subscription,532,5,0.94,3.4,40.0,40.0,532,5,0
+RepCount,google_play,no_subscription_praise,532,1,0.19,2.0,100.0,0.0,532,1,0
+RepCount,google_play,lifetime_or_one_time_mention,532,8,1.5,3.75,37.5,62.5,532,8,1
+RepCount,google_play,too_expensive,532,2,0.38,3.0,50.0,50.0,532,2,0
+RepCount,google_play,worth_the_money,532,18,3.38,4.78,5.6,94.4,532,18,0
+RepCount,google_play,free_tier_praise,532,53,9.96,4.32,13.2,84.9,532,53,9
+RepCount,google_play,paywall_complaint,532,9,1.69,2.67,55.6,44.4,532,9,0
+RepCount,google_play,price_increase,532,0,0.0,,,,532,0,0
+RepCount,google_play,billing_dispute,532,2,0.38,1.5,100.0,0.0,532,2,1
+RepCount,google_play,ads_complaint,532,0,0.0,,,,532,0,0
+RepCount,google_play,data_loss_incident,532,2,0.38,4.0,0.0,50.0,532,2,1
+RepCount,google_play,update_broke,532,2,0.38,1.5,100.0,0.0,532,2,2
+RepCount,google_play,redesign_backlash,532,1,0.19,4.0,0.0,100.0,532,1,1
+RepCount,google_play,apple_watch,532,0,0.0,,,,532,0,0
+RepCount,google_play,wear_os_family,532,1,0.19,4.0,0.0,100.0,532,1,0
+RepCount,google_play,garmin,532,0,0.0,,,,532,0,0
+RepCount,google_play,fitbit_whoop_other_bands,532,0,0.0,,,,532,0,0
+RepCount,google_play,watch_generic,532,1,0.19,4.0,0.0,100.0,532,1,0
+RepCount,google_play,watch_problem,532,0,0.0,,,,532,0,0
+RepCount,google_play,watch_praise,532,0,0.0,,,,532,0,0
+RepCount,google_play,incentive_or_prompt_mention,532,0,0.0,,,,532,0,0
+Setgraph,app_store,subscription_mention,339,18,5.31,3.06,38.9,38.9,339,18,0
+Setgraph,app_store,anti_subscription,339,3,0.88,3.67,33.3,66.7,339,3,0
+Setgraph,app_store,no_subscription_praise,339,0,0.0,,,,339,0,0
+Setgraph,app_store,lifetime_or_one_time_mention,339,4,1.18,3.75,25.0,75.0,339,4,0
+Setgraph,app_store,too_expensive,339,9,2.65,2.89,55.6,44.4,339,9,0
+Setgraph,app_store,worth_the_money,339,17,5.01,4.29,17.6,82.4,339,17,4
+Setgraph,app_store,free_tier_praise,339,15,4.42,3.67,33.3,60.0,339,15,1
+Setgraph,app_store,paywall_complaint,339,25,7.37,1.96,68.0,16.0,339,25,1
+Setgraph,app_store,price_increase,339,0,0.0,,,,339,0,0
+Setgraph,app_store,billing_dispute,339,8,2.36,2.25,62.5,25.0,339,8,2
+Setgraph,app_store,ads_complaint,339,1,0.29,1.0,100.0,0.0,339,1,0
+Setgraph,app_store,data_loss_incident,339,5,1.47,3.0,40.0,40.0,339,5,1
+Setgraph,app_store,update_broke,339,6,1.77,2.33,66.7,33.3,339,6,1
+Setgraph,app_store,redesign_backlash,339,5,1.47,3.2,40.0,60.0,339,5,1
+Setgraph,app_store,apple_watch,339,14,4.13,4.29,7.1,78.6,339,14,1
+Setgraph,app_store,wear_os_family,339,0,0.0,,,,339,0,0
+Setgraph,app_store,garmin,339,1,0.29,3.0,0.0,0.0,339,1,0
+Setgraph,app_store,fitbit_whoop_other_bands,339,0,0.0,,,,339,0,0
+Setgraph,app_store,watch_generic,339,15,4.42,4.0,13.3,80.0,339,15,0
+Setgraph,app_store,watch_problem,339,5,1.47,4.2,20.0,80.0,339,5,0
+Setgraph,app_store,watch_praise,339,2,0.59,4.5,0.0,100.0,339,2,0
+Setgraph,app_store,incentive_or_prompt_mention,339,3,0.88,2.67,33.3,33.3,339,3,0
+Setgraph,google_play,subscription_mention,94,6,6.38,2.33,66.7,33.3,94,6,4
+Setgraph,google_play,anti_subscription,94,0,0.0,,,,94,0,0
+Setgraph,google_play,no_subscription_praise,94,0,0.0,,,,94,0,0
+Setgraph,google_play,lifetime_or_one_time_mention,94,0,0.0,,,,94,0,0
+Setgraph,google_play,too_expensive,94,0,0.0,,,,94,0,0
+Setgraph,google_play,worth_the_money,94,1,1.06,4.0,0.0,100.0,94,1,1
+Setgraph,google_play,free_tier_praise,94,0,0.0,,,,94,0,0
+Setgraph,google_play,paywall_complaint,94,3,3.19,1.0,100.0,0.0,94,3,1
+Setgraph,google_play,price_increase,94,0,0.0,,,,94,0,0
+Setgraph,google_play,billing_dispute,94,0,0.0,,,,94,0,0
+Setgraph,google_play,ads_complaint,94,2,2.13,2.0,50.0,0.0,94,2,1
+Setgraph,google_play,data_loss_incident,94,2,2.13,2.0,50.0,0.0,94,2,0
+Setgraph,google_play,update_broke,94,0,0.0,,,,94,0,0
+Setgraph,google_play,redesign_backlash,94,0,0.0,,,,94,0,0
+Setgraph,google_play,apple_watch,94,0,0.0,,,,94,0,0
+Setgraph,google_play,wear_os_family,94,0,0.0,,,,94,0,0
+Setgraph,google_play,garmin,94,0,0.0,,,,94,0,0
+Setgraph,google_play,fitbit_whoop_other_bands,94,0,0.0,,,,94,0,0
+Setgraph,google_play,watch_generic,94,0,0.0,,,,94,0,0
+Setgraph,google_play,watch_problem,94,0,0.0,,,,94,0,0
+Setgraph,google_play,watch_praise,94,0,0.0,,,,94,0,0
+Setgraph,google_play,incentive_or_prompt_mention,94,0,0.0,,,,94,0,0
+Boostcamp,app_store,subscription_mention,386,36,9.33,2.83,52.8,38.9,386,36,5
+Boostcamp,app_store,anti_subscription,386,4,1.04,2.0,75.0,0.0,386,4,1
+Boostcamp,app_store,no_subscription_praise,386,0,0.0,,,,386,0,0
+Boostcamp,app_store,lifetime_or_one_time_mention,386,10,2.59,3.1,40.0,50.0,386,10,1
+Boostcamp,app_store,too_expensive,386,12,3.11,2.17,66.7,25.0,386,12,2
+Boostcamp,app_store,worth_the_money,386,15,3.89,3.6,33.3,60.0,386,15,3
+Boostcamp,app_store,free_tier_praise,386,41,10.62,3.59,31.7,61.0,386,41,10
+Boostcamp,app_store,paywall_complaint,386,27,6.99,2.44,55.6,22.2,386,27,2
+Boostcamp,app_store,price_increase,386,0,0.0,,,,386,0,0
+Boostcamp,app_store,billing_dispute,386,6,1.55,1.67,83.3,16.7,386,6,1
+Boostcamp,app_store,ads_complaint,386,3,0.78,4.67,0.0,100.0,386,3,0
+Boostcamp,app_store,data_loss_incident,386,9,2.33,1.67,88.9,11.1,386,9,3
+Boostcamp,app_store,update_broke,386,6,1.55,1.33,83.3,0.0,386,6,4
+Boostcamp,app_store,redesign_backlash,386,4,1.04,2.5,50.0,25.0,386,4,3
+Boostcamp,app_store,apple_watch,386,3,0.78,3.33,33.3,66.7,386,3,0
+Boostcamp,app_store,wear_os_family,386,0,0.0,,,,386,0,0
+Boostcamp,app_store,garmin,386,0,0.0,,,,386,0,0
+Boostcamp,app_store,fitbit_whoop_other_bands,386,0,0.0,,,,386,0,0
+Boostcamp,app_store,watch_generic,386,3,0.78,3.33,33.3,66.7,386,3,0
+Boostcamp,app_store,watch_problem,386,3,0.78,3.0,33.3,33.3,386,3,0
+Boostcamp,app_store,watch_praise,386,0,0.0,,,,386,0,0
+Boostcamp,app_store,incentive_or_prompt_mention,386,1,0.26,4.0,0.0,100.0,386,1,0
+Boostcamp,google_play,subscription_mention,992,52,5.24,2.71,50.0,28.8,992,52,10
+Boostcamp,google_play,anti_subscription,992,7,0.71,3.43,14.3,42.9,992,7,0
+Boostcamp,google_play,no_subscription_praise,992,1,0.1,3.0,0.0,0.0,992,1,0
+Boostcamp,google_play,lifetime_or_one_time_mention,992,5,0.5,3.4,20.0,60.0,992,5,0
+Boostcamp,google_play,too_expensive,992,15,1.51,2.6,40.0,13.3,992,15,1
+Boostcamp,google_play,worth_the_money,992,15,1.51,3.6,20.0,53.3,992,15,1
+Boostcamp,google_play,free_tier_praise,992,105,10.58,3.81,23.8,63.8,992,105,23
+Boostcamp,google_play,paywall_complaint,992,52,5.24,2.37,53.8,19.2,992,52,7
+Boostcamp,google_play,price_increase,992,0,0.0,,,,992,0,0
+Boostcamp,google_play,billing_dispute,992,13,1.31,1.69,76.9,7.7,992,13,6
+Boostcamp,google_play,ads_complaint,992,1,0.1,5.0,0.0,100.0,992,1,0
+Boostcamp,google_play,data_loss_incident,992,11,1.11,2.27,54.5,9.1,992,11,2
+Boostcamp,google_play,update_broke,992,10,1.01,2.6,60.0,30.0,992,10,4
+Boostcamp,google_play,redesign_backlash,992,11,1.11,1.82,72.7,18.2,992,11,5
+Boostcamp,google_play,apple_watch,992,0,0.0,,,,992,0,0
+Boostcamp,google_play,wear_os_family,992,2,0.2,3.5,0.0,50.0,992,2,1
+Boostcamp,google_play,garmin,992,0,0.0,,,,992,0,0
+Boostcamp,google_play,fitbit_whoop_other_bands,992,1,0.1,2.0,100.0,0.0,992,1,0
+Boostcamp,google_play,watch_generic,992,4,0.4,3.5,25.0,50.0,992,4,0
+Boostcamp,google_play,watch_problem,992,3,0.3,3.0,33.3,33.3,992,3,2
+Boostcamp,google_play,watch_praise,992,0,0.0,,,,992,0,0
+Boostcamp,google_play,incentive_or_prompt_mention,992,0,0.0,,,,992,0,0
+StrongLifts 5x5,app_store,subscription_mention,682,216,31.67,1.68,83.3,14.4,682,216,177
+StrongLifts 5x5,app_store,anti_subscription,682,61,8.94,1.15,98.4,1.6,682,61,55
+StrongLifts 5x5,app_store,no_subscription_praise,682,2,0.29,1.5,100.0,0.0,682,2,2
+StrongLifts 5x5,app_store,lifetime_or_one_time_mention,682,124,18.18,1.71,83.1,14.5,682,124,100
+StrongLifts 5x5,app_store,too_expensive,682,59,8.65,1.19,96.6,0.0,682,59,53
+StrongLifts 5x5,app_store,worth_the_money,682,33,4.84,3.39,39.4,57.6,682,33,20
+StrongLifts 5x5,app_store,free_tier_praise,682,84,12.32,1.81,79.8,17.9,682,84,68
+StrongLifts 5x5,app_store,paywall_complaint,682,86,12.61,1.33,90.7,5.8,682,86,76
+StrongLifts 5x5,app_store,price_increase,682,4,0.59,2.5,75.0,25.0,682,4,4
+StrongLifts 5x5,app_store,billing_dispute,682,42,6.16,1.26,95.2,4.8,682,42,36
+StrongLifts 5x5,app_store,ads_complaint,682,4,0.59,1.5,100.0,0.0,682,4,3
+StrongLifts 5x5,app_store,data_loss_incident,682,6,0.88,1.0,100.0,0.0,682,6,6
+StrongLifts 5x5,app_store,update_broke,682,9,1.32,1.44,88.9,11.1,682,9,8
+StrongLifts 5x5,app_store,redesign_backlash,682,12,1.76,2.83,41.7,25.0,682,12,8
+StrongLifts 5x5,app_store,apple_watch,682,46,6.74,3.91,23.9,67.4,682,46,13
+StrongLifts 5x5,app_store,wear_os_family,682,0,0.0,,,,682,0,0
+StrongLifts 5x5,app_store,garmin,682,0,0.0,,,,682,0,0
+StrongLifts 5x5,app_store,fitbit_whoop_other_bands,682,1,0.15,5.0,0.0,100.0,682,1,0
+StrongLifts 5x5,app_store,watch_generic,682,52,7.62,3.56,30.8,55.8,682,52,21
+StrongLifts 5x5,app_store,watch_problem,682,28,4.11,3.25,39.3,46.4,682,28,14
+StrongLifts 5x5,app_store,watch_praise,682,12,1.76,4.75,8.3,91.7,682,12,3
+StrongLifts 5x5,app_store,incentive_or_prompt_mention,682,4,0.59,3.0,50.0,50.0,682,4,2
+StrongLifts 5x5,google_play,subscription_mention,1000,453,45.3,1.2,94.0,2.4,1000,453,286
+StrongLifts 5x5,google_play,anti_subscription,1000,194,19.4,1.14,95.9,1.0,1000,194,124
+StrongLifts 5x5,google_play,no_subscription_praise,1000,6,0.6,1.33,83.3,0.0,1000,6,2
+StrongLifts 5x5,google_play,lifetime_or_one_time_mention,1000,290,29.0,1.19,95.2,3.1,1000,290,189
+StrongLifts 5x5,google_play,too_expensive,1000,83,8.3,1.07,98.8,1.2,1000,83,55
+StrongLifts 5x5,google_play,worth_the_money,1000,30,3.0,2.93,46.7,40.0,1000,30,16
+StrongLifts 5x5,google_play,free_tier_praise,1000,104,10.4,1.31,92.3,4.8,1000,104,54
+StrongLifts 5x5,google_play,paywall_complaint,1000,213,21.3,1.18,94.8,2.8,1000,213,131
+StrongLifts 5x5,google_play,price_increase,1000,12,1.2,1.0,100.0,0.0,1000,12,9
+StrongLifts 5x5,google_play,billing_dispute,1000,66,6.6,1.03,100.0,0.0,1000,66,44
+StrongLifts 5x5,google_play,ads_complaint,1000,3,0.3,1.33,100.0,0.0,1000,3,3
+StrongLifts 5x5,google_play,data_loss_incident,1000,11,1.1,1.91,72.7,18.2,1000,11,5
+StrongLifts 5x5,google_play,update_broke,1000,6,0.6,1.83,83.3,16.7,1000,6,4
+StrongLifts 5x5,google_play,redesign_backlash,1000,8,0.8,1.38,100.0,0.0,1000,8,3
+StrongLifts 5x5,google_play,apple_watch,1000,0,0.0,,,,1000,0,0
+StrongLifts 5x5,google_play,wear_os_family,1000,1,0.1,5.0,0.0,100.0,1000,1,0
+StrongLifts 5x5,google_play,garmin,1000,2,0.2,2.0,50.0,0.0,1000,2,2
+StrongLifts 5x5,google_play,fitbit_whoop_other_bands,1000,0,0.0,,,,1000,0,0
+StrongLifts 5x5,google_play,watch_generic,1000,4,0.4,2.25,75.0,25.0,1000,4,3
+StrongLifts 5x5,google_play,watch_problem,1000,2,0.2,1.5,100.0,0.0,1000,2,2
+StrongLifts 5x5,google_play,watch_praise,1000,0,0.0,,,,1000,0,0
+StrongLifts 5x5,google_play,incentive_or_prompt_mention,1000,2,0.2,1.0,100.0,0.0,1000,2,1
+FitNotes,google_play,subscription_mention,1115,31,2.78,4.97,0.0,100.0,1115,31,17
+FitNotes,google_play,anti_subscription,1115,1,0.09,5.0,0.0,100.0,1115,1,1
+FitNotes,google_play,no_subscription_praise,1115,9,0.81,5.0,0.0,100.0,1115,9,3
+FitNotes,google_play,lifetime_or_one_time_mention,1115,2,0.18,5.0,0.0,100.0,1115,2,2
+FitNotes,google_play,too_expensive,1115,11,0.99,5.0,0.0,100.0,1115,11,5
+FitNotes,google_play,worth_the_money,1115,22,1.97,5.0,0.0,100.0,1115,22,11
+FitNotes,google_play,free_tier_praise,1115,91,8.16,4.88,2.2,97.8,1115,91,32
+FitNotes,google_play,paywall_complaint,1115,17,1.52,4.24,17.6,82.4,1115,17,8
+FitNotes,google_play,price_increase,1115,0,0.0,,,,1115,0,0
+FitNotes,google_play,billing_dispute,1115,2,0.18,3.0,50.0,50.0,1115,2,2
+FitNotes,google_play,ads_complaint,1115,1,0.09,5.0,0.0,100.0,1115,1,0
+FitNotes,google_play,data_loss_incident,1115,1,0.09,5.0,0.0,100.0,1115,1,0
+FitNotes,google_play,update_broke,1115,0,0.0,,,,1115,0,0
+FitNotes,google_play,redesign_backlash,1115,1,0.09,2.0,100.0,0.0,1115,1,1
+FitNotes,google_play,apple_watch,1115,1,0.09,5.0,0.0,100.0,1115,1,0
+FitNotes,google_play,wear_os_family,1115,3,0.27,5.0,0.0,100.0,1115,3,2
+FitNotes,google_play,garmin,1115,1,0.09,5.0,0.0,100.0,1115,1,1
+FitNotes,google_play,fitbit_whoop_other_bands,1115,3,0.27,5.0,0.0,100.0,1115,3,0
+FitNotes,google_play,watch_generic,1115,2,0.18,5.0,0.0,100.0,1115,2,1
+FitNotes,google_play,watch_problem,1115,4,0.36,5.0,0.0,100.0,1115,4,1
+FitNotes,google_play,watch_praise,1115,0,0.0,,,,1115,0,0
+FitNotes,google_play,incentive_or_prompt_mention,1115,1,0.09,5.0,0.0,100.0,1115,1,0
+Symmetry,app_store,subscription_mention,135,4,2.96,3.0,50.0,50.0,135,4,4
+Symmetry,app_store,anti_subscription,135,3,2.22,3.67,33.3,66.7,135,3,3
+Symmetry,app_store,no_subscription_praise,135,0,0.0,,,,135,0,0
+Symmetry,app_store,lifetime_or_one_time_mention,135,0,0.0,,,,135,0,0
+Symmetry,app_store,too_expensive,135,0,0.0,,,,135,0,0
+Symmetry,app_store,worth_the_money,135,0,0.0,,,,135,0,0
+Symmetry,app_store,free_tier_praise,135,4,2.96,3.0,50.0,50.0,135,4,4
+Symmetry,app_store,paywall_complaint,135,2,1.48,3.5,50.0,50.0,135,2,2
+Symmetry,app_store,price_increase,135,0,0.0,,,,135,0,0
+Symmetry,app_store,billing_dispute,135,2,1.48,1.0,100.0,0.0,135,2,2
+Symmetry,app_store,ads_complaint,135,0,0.0,,,,135,0,0
+Symmetry,app_store,data_loss_incident,135,0,0.0,,,,135,0,0
+Symmetry,app_store,update_broke,135,0,0.0,,,,135,0,0
+Symmetry,app_store,redesign_backlash,135,0,0.0,,,,135,0,0
+Symmetry,app_store,apple_watch,135,2,1.48,4.0,0.0,50.0,135,2,2
+Symmetry,app_store,wear_os_family,135,0,0.0,,,,135,0,0
+Symmetry,app_store,garmin,135,0,0.0,,,,135,0,0
+Symmetry,app_store,fitbit_whoop_other_bands,135,0,0.0,,,,135,0,0
+Symmetry,app_store,watch_generic,135,1,0.74,5.0,0.0,100.0,135,1,1
+Symmetry,app_store,watch_problem,135,1,0.74,5.0,0.0,100.0,135,1,1
+Symmetry,app_store,watch_praise,135,0,0.0,,,,135,0,0
+Symmetry,app_store,incentive_or_prompt_mention,135,0,0.0,,,,135,0,0
+Symmetry,google_play,subscription_mention,928,6,0.65,1.17,100.0,0.0,1487,6,6
+Symmetry,google_play,anti_subscription,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,no_subscription_praise,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,lifetime_or_one_time_mention,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,too_expensive,928,3,0.32,3.67,33.3,66.7,1487,4,3
+Symmetry,google_play,worth_the_money,928,2,0.22,5.0,0.0,100.0,1487,2,2
+Symmetry,google_play,free_tier_praise,928,17,1.83,3.88,23.5,70.6,1487,17,17
+Symmetry,google_play,paywall_complaint,928,4,0.43,1.75,75.0,0.0,1487,4,3
+Symmetry,google_play,price_increase,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,billing_dispute,928,2,0.22,1.0,100.0,0.0,1487,2,2
+Symmetry,google_play,ads_complaint,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,data_loss_incident,928,2,0.22,2.0,100.0,0.0,1487,2,2
+Symmetry,google_play,update_broke,928,2,0.22,1.5,100.0,0.0,1487,2,2
+Symmetry,google_play,redesign_backlash,928,2,0.22,3.0,50.0,50.0,1487,2,2
+Symmetry,google_play,apple_watch,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,wear_os_family,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,garmin,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,fitbit_whoop_other_bands,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,watch_generic,928,1,0.11,3.0,0.0,0.0,1487,1,1
+Symmetry,google_play,watch_problem,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,watch_praise,928,0,0.0,,,,1487,0,0
+Symmetry,google_play,incentive_or_prompt_mention,928,1,0.11,2.0,100.0,0.0,1487,1,1
+Alpha Progression,app_store,subscription_mention,263,21,7.98,4.0,23.8,71.4,263,21,7
+Alpha Progression,app_store,anti_subscription,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,no_subscription_praise,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,lifetime_or_one_time_mention,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,too_expensive,263,4,1.52,3.5,25.0,50.0,263,4,1
+Alpha Progression,app_store,worth_the_money,263,21,7.98,4.52,9.5,85.7,263,21,5
+Alpha Progression,app_store,free_tier_praise,263,11,4.18,4.18,18.2,81.8,263,11,5
+Alpha Progression,app_store,paywall_complaint,263,4,1.52,3.5,25.0,50.0,263,4,0
+Alpha Progression,app_store,price_increase,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,billing_dispute,263,5,1.9,1.8,80.0,20.0,263,5,2
+Alpha Progression,app_store,ads_complaint,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,data_loss_incident,263,1,0.38,1.0,100.0,0.0,263,1,1
+Alpha Progression,app_store,update_broke,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,redesign_backlash,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,apple_watch,263,9,3.42,4.44,0.0,88.9,263,9,2
+Alpha Progression,app_store,wear_os_family,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,garmin,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,fitbit_whoop_other_bands,263,1,0.38,4.0,0.0,100.0,263,1,0
+Alpha Progression,app_store,watch_generic,263,7,2.66,4.43,0.0,85.7,263,7,2
+Alpha Progression,app_store,watch_problem,263,5,1.9,4.2,0.0,80.0,263,5,1
+Alpha Progression,app_store,watch_praise,263,0,0.0,,,,263,0,0
+Alpha Progression,app_store,incentive_or_prompt_mention,263,0,0.0,,,,263,0,0
+Alpha Progression,google_play,subscription_mention,1052,48,4.56,3.92,25.0,75.0,1052,48,14
+Alpha Progression,google_play,anti_subscription,1052,5,0.48,2.4,60.0,40.0,1052,5,1
+Alpha Progression,google_play,no_subscription_praise,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,lifetime_or_one_time_mention,1052,4,0.38,4.0,25.0,75.0,1052,4,3
+Alpha Progression,google_play,too_expensive,1052,12,1.14,4.08,16.7,75.0,1052,12,5
+Alpha Progression,google_play,worth_the_money,1052,49,4.66,4.9,2.0,98.0,1052,49,18
+Alpha Progression,google_play,free_tier_praise,1052,86,8.17,4.55,10.5,89.5,1052,86,35
+Alpha Progression,google_play,paywall_complaint,1052,29,2.76,3.21,41.4,58.6,1052,29,9
+Alpha Progression,google_play,price_increase,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,billing_dispute,1052,6,0.57,2.83,50.0,50.0,1052,6,3
+Alpha Progression,google_play,ads_complaint,1052,1,0.1,5.0,0.0,100.0,1052,1,0
+Alpha Progression,google_play,data_loss_incident,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,update_broke,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,redesign_backlash,1052,1,0.1,3.0,0.0,0.0,1052,1,1
+Alpha Progression,google_play,apple_watch,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,wear_os_family,1052,5,0.48,5.0,0.0,100.0,1052,5,3
+Alpha Progression,google_play,garmin,1052,6,0.57,4.83,0.0,100.0,1052,6,3
+Alpha Progression,google_play,fitbit_whoop_other_bands,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,watch_generic,1052,4,0.38,5.0,0.0,100.0,1052,4,0
+Alpha Progression,google_play,watch_problem,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,watch_praise,1052,0,0.0,,,,1052,0,0
+Alpha Progression,google_play,incentive_or_prompt_mention,1052,0,0.0,,,,1052,0,0
+StrengthLog,app_store,subscription_mention,251,13,5.18,4.15,15.4,69.2,251,13,2
+StrengthLog,app_store,anti_subscription,251,1,0.4,5.0,0.0,100.0,251,1,0
+StrengthLog,app_store,no_subscription_praise,251,0,0.0,,,,251,0,0
+StrengthLog,app_store,lifetime_or_one_time_mention,251,1,0.4,5.0,0.0,100.0,251,1,0
+StrengthLog,app_store,too_expensive,251,4,1.59,4.25,0.0,75.0,251,4,2
+StrengthLog,app_store,worth_the_money,251,12,4.78,4.83,0.0,91.7,251,12,4
+StrengthLog,app_store,free_tier_praise,251,64,25.5,4.73,3.1,92.2,251,64,18
+StrengthLog,app_store,paywall_complaint,251,12,4.78,4.5,0.0,75.0,251,12,4
+StrengthLog,app_store,price_increase,251,2,0.8,3.5,0.0,50.0,251,2,0
+StrengthLog,app_store,billing_dispute,251,2,0.8,3.0,50.0,50.0,251,2,0
+StrengthLog,app_store,ads_complaint,251,1,0.4,5.0,0.0,100.0,251,1,1
+StrengthLog,app_store,data_loss_incident,251,1,0.4,3.0,0.0,0.0,251,1,1
+StrengthLog,app_store,update_broke,251,3,1.2,2.0,66.7,33.3,251,3,2
+StrengthLog,app_store,redesign_backlash,251,0,0.0,,,,251,0,0
+StrengthLog,app_store,apple_watch,251,14,5.58,3.57,28.6,64.3,251,14,2
+StrengthLog,app_store,wear_os_family,251,0,0.0,,,,251,0,0
+StrengthLog,app_store,garmin,251,0,0.0,,,,251,0,0
+StrengthLog,app_store,fitbit_whoop_other_bands,251,1,0.4,4.0,0.0,100.0,251,1,1
+StrengthLog,app_store,watch_generic,251,9,3.59,3.89,22.2,77.8,251,9,1
+StrengthLog,app_store,watch_problem,251,5,1.99,2.8,60.0,40.0,251,5,0
+StrengthLog,app_store,watch_praise,251,1,0.4,5.0,0.0,100.0,251,1,0
+StrengthLog,app_store,incentive_or_prompt_mention,251,0,0.0,,,,251,0,0
+StrengthLog,google_play,subscription_mention,794,35,4.41,4.11,14.3,77.1,794,35,10
+StrengthLog,google_play,anti_subscription,794,4,0.5,4.0,0.0,75.0,794,4,0
+StrengthLog,google_play,no_subscription_praise,794,0,0.0,,,,794,0,0
+StrengthLog,google_play,lifetime_or_one_time_mention,794,6,0.76,4.33,0.0,66.7,794,6,4
+StrengthLog,google_play,too_expensive,794,13,1.64,3.38,38.5,53.8,794,13,3
+StrengthLog,google_play,worth_the_money,794,17,2.14,4.53,11.8,88.2,794,17,4
+StrengthLog,google_play,free_tier_praise,794,104,13.1,4.71,3.8,90.4,794,104,19
+StrengthLog,google_play,paywall_complaint,794,17,2.14,3.29,35.3,52.9,794,17,3
+StrengthLog,google_play,price_increase,794,0,0.0,,,,794,0,0
+StrengthLog,google_play,billing_dispute,794,0,0.0,,,,794,0,0
+StrengthLog,google_play,ads_complaint,794,0,0.0,,,,794,0,0
+StrengthLog,google_play,data_loss_incident,794,3,0.38,1.33,100.0,0.0,794,3,2
+StrengthLog,google_play,update_broke,794,5,0.63,1.6,80.0,0.0,794,5,3
+StrengthLog,google_play,redesign_backlash,794,2,0.25,3.0,50.0,50.0,794,2,2
+StrengthLog,google_play,apple_watch,794,1,0.13,4.0,0.0,100.0,794,1,0
+StrengthLog,google_play,wear_os_family,794,1,0.13,4.0,0.0,100.0,794,1,0
+StrengthLog,google_play,garmin,794,1,0.13,4.0,0.0,100.0,794,1,0
+StrengthLog,google_play,fitbit_whoop_other_bands,794,1,0.13,5.0,0.0,100.0,794,1,0
+StrengthLog,google_play,watch_generic,794,3,0.38,4.0,0.0,100.0,794,3,0
+StrengthLog,google_play,watch_problem,794,2,0.25,4.0,0.0,100.0,794,2,0
+StrengthLog,google_play,watch_praise,794,0,0.0,,,,794,0,0
+StrengthLog,google_play,incentive_or_prompt_mention,794,0,0.0,,,,794,0,0
+MacroFactor Workouts,app_store,subscription_mention,308,14,4.55,3.86,14.3,57.1,308,14,14
+MacroFactor Workouts,app_store,anti_subscription,308,1,0.32,5.0,0.0,100.0,308,1,1
+MacroFactor Workouts,app_store,no_subscription_praise,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,lifetime_or_one_time_mention,308,1,0.32,1.0,100.0,0.0,308,1,1
+MacroFactor Workouts,app_store,too_expensive,308,5,1.62,3.2,40.0,40.0,308,5,5
+MacroFactor Workouts,app_store,worth_the_money,308,14,4.55,4.29,21.4,78.6,308,14,14
+MacroFactor Workouts,app_store,free_tier_praise,308,2,0.65,3.5,0.0,50.0,308,2,2
+MacroFactor Workouts,app_store,paywall_complaint,308,2,0.65,4.0,0.0,50.0,308,2,2
+MacroFactor Workouts,app_store,price_increase,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,billing_dispute,308,1,0.32,1.0,100.0,0.0,308,1,1
+MacroFactor Workouts,app_store,ads_complaint,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,data_loss_incident,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,update_broke,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,redesign_backlash,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,apple_watch,308,17,5.52,3.35,35.3,47.1,308,17,17
+MacroFactor Workouts,app_store,wear_os_family,308,2,0.65,4.0,0.0,100.0,308,2,2
+MacroFactor Workouts,app_store,garmin,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,fitbit_whoop_other_bands,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,watch_generic,308,19,6.17,3.79,15.8,68.4,308,19,19
+MacroFactor Workouts,app_store,watch_problem,308,13,4.22,3.46,23.1,53.8,308,13,13
+MacroFactor Workouts,app_store,watch_praise,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,app_store,incentive_or_prompt_mention,308,0,0.0,,,,308,0,0
+MacroFactor Workouts,google_play,subscription_mention,466,16,3.43,2.94,50.0,43.8,466,16,16
+MacroFactor Workouts,google_play,anti_subscription,466,0,0.0,,,,466,0,0
+MacroFactor Workouts,google_play,no_subscription_praise,466,0,0.0,,,,466,0,0
+MacroFactor Workouts,google_play,lifetime_or_one_time_mention,466,0,0.0,,,,466,0,0
+MacroFactor Workouts,google_play,too_expensive,466,7,1.5,3.71,28.6,57.1,466,7,7
+MacroFactor Workouts,google_play,worth_the_money,466,11,2.36,4.73,0.0,90.9,466,11,11
+MacroFactor Workouts,google_play,free_tier_praise,466,5,1.07,2.4,60.0,20.0,466,5,5
+MacroFactor Workouts,google_play,paywall_complaint,466,5,1.07,2.8,60.0,40.0,466,5,5
+MacroFactor Workouts,google_play,price_increase,466,1,0.21,5.0,0.0,100.0,466,1,1
+MacroFactor Workouts,google_play,billing_dispute,466,2,0.43,2.5,50.0,50.0,466,2,2
+MacroFactor Workouts,google_play,ads_complaint,466,1,0.21,5.0,0.0,100.0,466,1,1
+MacroFactor Workouts,google_play,data_loss_incident,466,1,0.21,5.0,0.0,100.0,466,1,1
+MacroFactor Workouts,google_play,update_broke,466,1,0.21,2.0,100.0,0.0,466,1,1
+MacroFactor Workouts,google_play,redesign_backlash,466,0,0.0,,,,466,0,0
+MacroFactor Workouts,google_play,apple_watch,466,0,0.0,,,,466,0,0
+MacroFactor Workouts,google_play,wear_os_family,466,9,1.93,4.11,0.0,77.8,466,9,9
+MacroFactor Workouts,google_play,garmin,466,1,0.21,4.0,0.0,100.0,466,1,1
+MacroFactor Workouts,google_play,fitbit_whoop_other_bands,466,2,0.43,4.5,0.0,100.0,466,2,2
+MacroFactor Workouts,google_play,watch_generic,466,8,1.72,3.62,0.0,37.5,466,8,8
+MacroFactor Workouts,google_play,watch_problem,466,5,1.07,4.0,0.0,60.0,466,5,5
+MacroFactor Workouts,google_play,watch_praise,466,0,0.0,,,,466,0,0
+MacroFactor Workouts,google_play,incentive_or_prompt_mention,466,0,0.0,,,,466,0,0
+Gym WP,app_store,subscription_mention,89,0,0.0,,,,89,0,0
+Gym WP,app_store,anti_subscription,89,0,0.0,,,,89,0,0
+Gym WP,app_store,no_subscription_praise,89,0,0.0,,,,89,0,0
+Gym WP,app_store,lifetime_or_one_time_mention,89,0,0.0,,,,89,0,0
+Gym WP,app_store,too_expensive,89,0,0.0,,,,89,0,0
+Gym WP,app_store,worth_the_money,89,1,1.12,5.0,0.0,100.0,89,1,1
+Gym WP,app_store,free_tier_praise,89,2,2.25,2.5,50.0,50.0,89,2,1
+Gym WP,app_store,paywall_complaint,89,2,2.25,3.0,50.0,50.0,89,2,1
+Gym WP,app_store,price_increase,89,0,0.0,,,,89,0,0
+Gym WP,app_store,billing_dispute,89,0,0.0,,,,89,0,0
+Gym WP,app_store,ads_complaint,89,0,0.0,,,,89,0,0
+Gym WP,app_store,data_loss_incident,89,1,1.12,1.0,100.0,0.0,89,1,1
+Gym WP,app_store,update_broke,89,1,1.12,1.0,100.0,0.0,89,1,0
+Gym WP,app_store,redesign_backlash,89,0,0.0,,,,89,0,0
+Gym WP,app_store,apple_watch,89,1,1.12,4.0,0.0,100.0,89,1,0
+Gym WP,app_store,wear_os_family,89,0,0.0,,,,89,0,0
+Gym WP,app_store,garmin,89,0,0.0,,,,89,0,0
+Gym WP,app_store,fitbit_whoop_other_bands,89,0,0.0,,,,89,0,0
+Gym WP,app_store,watch_generic,89,1,1.12,5.0,0.0,100.0,89,1,0
+Gym WP,app_store,watch_problem,89,1,1.12,5.0,0.0,100.0,89,1,0
+Gym WP,app_store,watch_praise,89,0,0.0,,,,89,0,0
+Gym WP,app_store,incentive_or_prompt_mention,89,0,0.0,,,,89,0,0
+Gym WP,google_play,subscription_mention,1003,32,3.19,2.22,62.5,18.8,1003,32,3
+Gym WP,google_play,anti_subscription,1003,3,0.3,2.33,66.7,33.3,1003,3,0
+Gym WP,google_play,no_subscription_praise,1003,0,0.0,,,,1003,0,0
+Gym WP,google_play,lifetime_or_one_time_mention,1003,2,0.2,2.0,50.0,0.0,1003,2,0
+Gym WP,google_play,too_expensive,1003,13,1.3,2.0,69.2,15.4,1003,13,1
+Gym WP,google_play,worth_the_money,1003,20,1.99,4.15,20.0,75.0,1003,20,7
+Gym WP,google_play,free_tier_praise,1003,44,4.39,2.98,47.7,45.5,1003,44,2
+Gym WP,google_play,paywall_complaint,1003,30,2.99,1.63,80.0,10.0,1003,30,2
+Gym WP,google_play,price_increase,1003,0,0.0,,,,1003,0,0
+Gym WP,google_play,billing_dispute,1003,11,1.1,1.18,90.9,0.0,1003,11,2
+Gym WP,google_play,ads_complaint,1003,10,1.0,1.8,80.0,20.0,1003,10,1
+Gym WP,google_play,data_loss_incident,1003,2,0.2,3.5,50.0,50.0,1003,2,1
+Gym WP,google_play,update_broke,1003,6,0.6,2.33,66.7,33.3,1003,6,0
+Gym WP,google_play,redesign_backlash,1003,1,0.1,1.0,100.0,0.0,1003,1,0
+Gym WP,google_play,apple_watch,1003,0,0.0,,,,1003,0,0
+Gym WP,google_play,wear_os_family,1003,5,0.5,3.6,20.0,60.0,1003,5,0
+Gym WP,google_play,garmin,1003,1,0.1,4.0,0.0,100.0,1003,1,0
+Gym WP,google_play,fitbit_whoop_other_bands,1003,2,0.2,4.0,0.0,50.0,1003,2,0
+Gym WP,google_play,watch_generic,1003,6,0.6,3.5,33.3,66.7,1003,6,1
+Gym WP,google_play,watch_problem,1003,4,0.4,4.5,0.0,100.0,1003,4,1
+Gym WP,google_play,watch_praise,1003,0,0.0,,,,1003,0,0
+Gym WP,google_play,incentive_or_prompt_mention,1003,5,0.5,1.8,60.0,0.0,1003,5,2
+Gym Workout Tracker & Fitness (BG.Studio),google_play,subscription_mention,1088,8,0.74,1.0,100.0,0.0,2178,9,4
+Gym Workout Tracker & Fitness (BG.Studio),google_play,anti_subscription,1088,1,0.09,1.0,100.0,0.0,2178,2,1
+Gym Workout Tracker & Fitness (BG.Studio),google_play,no_subscription_praise,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,lifetime_or_one_time_mention,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,too_expensive,1088,2,0.18,1.0,100.0,0.0,2178,2,1
+Gym Workout Tracker & Fitness (BG.Studio),google_play,worth_the_money,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,free_tier_praise,1088,1,0.09,4.0,0.0,100.0,2178,2,1
+Gym Workout Tracker & Fitness (BG.Studio),google_play,paywall_complaint,1088,3,0.28,1.0,100.0,0.0,2178,4,3
+Gym Workout Tracker & Fitness (BG.Studio),google_play,price_increase,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,billing_dispute,1088,7,0.64,1.0,100.0,0.0,2178,9,8
+Gym Workout Tracker & Fitness (BG.Studio),google_play,ads_complaint,1088,97,8.92,1.09,97.9,2.1,2178,117,98
+Gym Workout Tracker & Fitness (BG.Studio),google_play,data_loss_incident,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,update_broke,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,redesign_backlash,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,apple_watch,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,wear_os_family,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,garmin,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,fitbit_whoop_other_bands,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,watch_generic,1088,5,0.46,1.0,100.0,0.0,2178,6,4
+Gym Workout Tracker & Fitness (BG.Studio),google_play,watch_problem,1088,1,0.09,1.0,100.0,0.0,2178,1,1
+Gym Workout Tracker & Fitness (BG.Studio),google_play,watch_praise,1088,0,0.0,,,,2178,0,0
+Gym Workout Tracker & Fitness (BG.Studio),google_play,incentive_or_prompt_mention,1088,0,0.0,,,,2178,0,0
+Stronger,app_store,subscription_mention,389,42,10.8,1.93,69.0,14.3,389,42,27
+Stronger,app_store,anti_subscription,389,6,1.54,2.0,66.7,33.3,389,6,1
+Stronger,app_store,no_subscription_praise,389,0,0.0,,,,389,0,0
+Stronger,app_store,lifetime_or_one_time_mention,389,1,0.26,2.0,100.0,0.0,389,1,1
+Stronger,app_store,too_expensive,389,14,3.6,1.43,92.9,0.0,389,14,9
+Stronger,app_store,worth_the_money,389,11,2.83,3.0,54.5,45.5,389,11,6
+Stronger,app_store,free_tier_praise,389,26,6.68,2.42,57.7,30.8,389,26,9
+Stronger,app_store,paywall_complaint,389,37,9.51,2.11,73.0,27.0,389,37,16
+Stronger,app_store,price_increase,389,0,0.0,,,,389,0,0
+Stronger,app_store,billing_dispute,389,13,3.34,1.15,100.0,0.0,389,13,10
+Stronger,app_store,ads_complaint,389,2,0.51,2.0,50.0,0.0,389,2,0
+Stronger,app_store,data_loss_incident,389,1,0.26,2.0,100.0,0.0,389,1,1
+Stronger,app_store,update_broke,389,7,1.8,2.57,71.4,28.6,389,7,7
+Stronger,app_store,redesign_backlash,389,6,1.54,3.5,16.7,50.0,389,6,6
+Stronger,app_store,apple_watch,389,3,0.77,4.33,0.0,100.0,389,3,2
+Stronger,app_store,wear_os_family,389,0,0.0,,,,389,0,0
+Stronger,app_store,garmin,389,0,0.0,,,,389,0,0
+Stronger,app_store,fitbit_whoop_other_bands,389,0,0.0,,,,389,0,0
+Stronger,app_store,watch_generic,389,1,0.26,3.0,0.0,0.0,389,1,1
+Stronger,app_store,watch_problem,389,1,0.26,3.0,0.0,0.0,389,1,1
+Stronger,app_store,watch_praise,389,0,0.0,,,,389,0,0
+Stronger,app_store,incentive_or_prompt_mention,389,1,0.26,1.0,100.0,0.0,389,1,1
+Stronger,google_play,subscription_mention,746,30,4.02,2.0,70.0,20.0,746,30,15
+Stronger,google_play,anti_subscription,746,6,0.8,2.17,66.7,16.7,746,6,3
+Stronger,google_play,no_subscription_praise,746,0,0.0,,,,746,0,0
+Stronger,google_play,lifetime_or_one_time_mention,746,0,0.0,,,,746,0,0
+Stronger,google_play,too_expensive,746,10,1.34,1.4,90.0,10.0,746,10,3
+Stronger,google_play,worth_the_money,746,9,1.21,3.89,22.2,66.7,746,9,2
+Stronger,google_play,free_tier_praise,746,31,4.16,2.13,71.0,25.8,746,31,13
+Stronger,google_play,paywall_complaint,746,64,8.58,1.62,82.8,14.1,746,64,23
+Stronger,google_play,price_increase,746,0,0.0,,,,746,0,0
+Stronger,google_play,billing_dispute,746,9,1.21,1.22,100.0,0.0,746,9,5
+Stronger,google_play,ads_complaint,746,2,0.27,2.5,50.0,50.0,746,2,1
+Stronger,google_play,data_loss_incident,746,2,0.27,2.0,50.0,0.0,746,2,1
+Stronger,google_play,update_broke,746,2,0.27,1.5,100.0,0.0,746,2,2
+Stronger,google_play,redesign_backlash,746,3,0.4,2.33,66.7,33.3,746,3,1
+Stronger,google_play,apple_watch,746,0,0.0,,,,746,0,0
+Stronger,google_play,wear_os_family,746,0,0.0,,,,746,0,0
+Stronger,google_play,garmin,746,0,0.0,,,,746,0,0
+Stronger,google_play,fitbit_whoop_other_bands,746,0,0.0,,,,746,0,0
+Stronger,google_play,watch_generic,746,2,0.27,2.0,50.0,0.0,746,2,1
+Stronger,google_play,watch_problem,746,0,0.0,,,,746,0,0
+Stronger,google_play,watch_praise,746,0,0.0,,,,746,0,0
+Stronger,google_play,incentive_or_prompt_mention,746,3,0.4,1.33,100.0,0.0,746,3,1
+ALL APPS,app_store,subscription_mention,6364,587,9.22,2.65,55.7,37.0,6364,587,349
+ALL APPS,app_store,anti_subscription,6364,100,1.57,1.88,79.0,20.0,6364,100,71
+ALL APPS,app_store,no_subscription_praise,6364,7,0.11,4.0,28.6,71.4,6364,7,6
+ALL APPS,app_store,lifetime_or_one_time_mention,6364,209,3.28,2.72,56.0,41.6,6364,209,137
+ALL APPS,app_store,too_expensive,6364,155,2.44,2.12,69.7,23.2,6364,155,95
+ALL APPS,app_store,worth_the_money,6364,267,4.2,4.35,13.9,82.8,6364,267,126
+ALL APPS,app_store,free_tier_praise,6364,598,9.4,3.97,22.1,73.2,6364,598,301
+ALL APPS,app_store,paywall_complaint,6364,330,5.19,2.56,54.8,34.8,6364,330,178
+ALL APPS,app_store,price_increase,6364,8,0.13,3.25,37.5,50.0,6364,8,4
+ALL APPS,app_store,billing_dispute,6364,131,2.06,1.5,87.8,9.9,6364,131,94
+ALL APPS,app_store,ads_complaint,6364,26,0.41,2.62,57.7,30.8,6364,26,9
+ALL APPS,app_store,data_loss_incident,6364,51,0.8,1.9,76.5,17.6,6364,51,26
+ALL APPS,app_store,update_broke,6364,64,1.01,2.12,70.3,21.9,6364,64,28
+ALL APPS,app_store,redesign_backlash,6364,52,0.82,2.87,46.2,32.7,6364,52,21
+ALL APPS,app_store,apple_watch,6364,343,5.39,3.85,19.2,67.6,6364,343,131
+ALL APPS,app_store,wear_os_family,6364,9,0.14,3.67,22.2,77.8,6364,9,5
+ALL APPS,app_store,garmin,6364,18,0.28,4.39,5.6,83.3,6364,18,13
+ALL APPS,app_store,fitbit_whoop_other_bands,6364,7,0.11,3.86,14.3,85.7,6364,7,2
+ALL APPS,app_store,watch_generic,6364,319,5.01,3.66,24.1,62.1,6364,319,124
+ALL APPS,app_store,watch_problem,6364,232,3.65,3.38,31.0,53.4,6364,232,98
+ALL APPS,app_store,watch_praise,6364,46,0.72,4.48,8.7,89.1,6364,46,13
+ALL APPS,app_store,incentive_or_prompt_mention,6364,11,0.17,2.73,45.5,45.5,6364,11,5
+APPS IN BOTH STORES,app_store,subscription_mention,6364,587,9.22,2.65,55.7,37.0,6364,587,349
+APPS IN BOTH STORES,app_store,anti_subscription,6364,100,1.57,1.88,79.0,20.0,6364,100,71
+APPS IN BOTH STORES,app_store,no_subscription_praise,6364,7,0.11,4.0,28.6,71.4,6364,7,6
+APPS IN BOTH STORES,app_store,lifetime_or_one_time_mention,6364,209,3.28,2.72,56.0,41.6,6364,209,137
+APPS IN BOTH STORES,app_store,too_expensive,6364,155,2.44,2.12,69.7,23.2,6364,155,95
+APPS IN BOTH STORES,app_store,worth_the_money,6364,267,4.2,4.35,13.9,82.8,6364,267,126
+APPS IN BOTH STORES,app_store,free_tier_praise,6364,598,9.4,3.97,22.1,73.2,6364,598,301
+APPS IN BOTH STORES,app_store,paywall_complaint,6364,330,5.19,2.56,54.8,34.8,6364,330,178
+APPS IN BOTH STORES,app_store,price_increase,6364,8,0.13,3.25,37.5,50.0,6364,8,4
+APPS IN BOTH STORES,app_store,billing_dispute,6364,131,2.06,1.5,87.8,9.9,6364,131,94
+APPS IN BOTH STORES,app_store,ads_complaint,6364,26,0.41,2.62,57.7,30.8,6364,26,9
+APPS IN BOTH STORES,app_store,data_loss_incident,6364,51,0.8,1.9,76.5,17.6,6364,51,26
+APPS IN BOTH STORES,app_store,update_broke,6364,64,1.01,2.12,70.3,21.9,6364,64,28
+APPS IN BOTH STORES,app_store,redesign_backlash,6364,52,0.82,2.87,46.2,32.7,6364,52,21
+APPS IN BOTH STORES,app_store,apple_watch,6364,343,5.39,3.85,19.2,67.6,6364,343,131
+APPS IN BOTH STORES,app_store,wear_os_family,6364,9,0.14,3.67,22.2,77.8,6364,9,5
+APPS IN BOTH STORES,app_store,garmin,6364,18,0.28,4.39,5.6,83.3,6364,18,13
+APPS IN BOTH STORES,app_store,fitbit_whoop_other_bands,6364,7,0.11,3.86,14.3,85.7,6364,7,2
+APPS IN BOTH STORES,app_store,watch_generic,6364,319,5.01,3.66,24.1,62.1,6364,319,124
+APPS IN BOTH STORES,app_store,watch_problem,6364,232,3.65,3.38,31.0,53.4,6364,232,98
+APPS IN BOTH STORES,app_store,watch_praise,6364,46,0.72,4.48,8.7,89.1,6364,46,13
+APPS IN BOTH STORES,app_store,incentive_or_prompt_mention,6364,11,0.17,2.73,45.5,45.5,6364,11,5
+ALL APPS,google_play,subscription_mention,14991,958,6.39,2.21,67.0,26.5,26913,1184,727
+ALL APPS,google_play,anti_subscription,14991,252,1.68,1.55,84.5,10.3,26913,284,171
+ALL APPS,google_play,no_subscription_praise,14991,26,0.17,3.81,26.9,65.4,26913,31,18
+ALL APPS,google_play,lifetime_or_one_time_mention,14991,374,2.49,1.86,77.5,19.5,26913,479,327
+ALL APPS,google_play,too_expensive,14991,214,1.43,2.26,65.0,26.6,26913,248,130
+ALL APPS,google_play,worth_the_money,14991,298,1.99,4.39,12.8,82.6,26913,476,280
+ALL APPS,google_play,free_tier_praise,14991,1017,6.78,3.92,24.2,71.7,26913,1818,1168
+ALL APPS,google_play,paywall_complaint,14991,566,3.78,2.0,72.3,21.0,26913,710,391
+ALL APPS,google_play,price_increase,14991,15,0.1,1.67,80.0,13.3,26913,16,11
+ALL APPS,google_play,billing_dispute,14991,180,1.2,1.32,92.2,5.6,26913,228,150
+ALL APPS,google_play,ads_complaint,14991,142,0.95,1.6,83.8,13.4,26913,172,129
+ALL APPS,google_play,data_loss_incident,14991,72,0.48,2.33,61.1,20.8,26913,81,27
+ALL APPS,google_play,update_broke,14991,59,0.39,2.02,71.2,13.6,26913,65,34
+ALL APPS,google_play,redesign_backlash,14991,56,0.37,2.41,53.6,23.2,26913,79,39
+ALL APPS,google_play,apple_watch,14991,5,0.03,4.4,0.0,80.0,26913,9,5
+ALL APPS,google_play,wear_os_family,14991,80,0.53,4.17,7.5,80.0,26913,172,122
+ALL APPS,google_play,garmin,14991,26,0.17,4.35,3.8,84.6,26913,54,38
+ALL APPS,google_play,fitbit_whoop_other_bands,14991,17,0.11,4.24,11.8,76.5,26913,37,25
+ALL APPS,google_play,watch_generic,14991,105,0.7,3.54,23.8,56.2,26913,196,135
+ALL APPS,google_play,watch_problem,14991,51,0.34,3.35,25.5,45.1,26913,85,56
+ALL APPS,google_play,watch_praise,14991,3,0.02,5.0,0.0,100.0,26913,18,15
+ALL APPS,google_play,incentive_or_prompt_mention,14991,15,0.1,2.0,73.3,13.3,26913,28,18
+APPS IN BOTH STORES,google_play,subscription_mention,12788,919,7.19,2.13,69.0,24.3,23620,1144,706
+APPS IN BOTH STORES,google_play,anti_subscription,12788,250,1.95,1.54,84.8,10.0,23620,281,169
+APPS IN BOTH STORES,google_play,no_subscription_praise,12788,17,0.13,3.18,41.2,47.1,23620,22,15
+APPS IN BOTH STORES,google_play,lifetime_or_one_time_mention,12788,372,2.91,1.84,78.0,19.1,23620,477,325
+APPS IN BOTH STORES,google_play,too_expensive,12788,201,1.57,2.12,68.2,22.9,23620,235,124
+APPS IN BOTH STORES,google_play,worth_the_money,12788,276,2.16,4.34,13.8,81.2,23620,454,269
+APPS IN BOTH STORES,google_play,free_tier_praise,12788,925,7.23,3.83,26.4,69.1,23620,1725,1135
+APPS IN BOTH STORES,google_play,paywall_complaint,12788,546,4.27,1.94,73.8,19.2,23620,689,380
+APPS IN BOTH STORES,google_play,price_increase,12788,15,0.12,1.67,80.0,13.3,23620,16,11
+APPS IN BOTH STORES,google_play,billing_dispute,12788,171,1.34,1.31,92.4,5.3,23620,217,140
+APPS IN BOTH STORES,google_play,ads_complaint,12788,44,0.34,2.64,54.5,36.4,23620,54,31
+APPS IN BOTH STORES,google_play,data_loss_incident,12788,71,0.56,2.3,62.0,19.7,23620,80,27
+APPS IN BOTH STORES,google_play,update_broke,12788,59,0.46,2.02,71.2,13.6,23620,65,34
+APPS IN BOTH STORES,google_play,redesign_backlash,12788,55,0.43,2.42,52.7,23.6,23620,78,38
+APPS IN BOTH STORES,google_play,apple_watch,12788,4,0.03,4.25,0.0,75.0,23620,8,5
+APPS IN BOTH STORES,google_play,wear_os_family,12788,77,0.6,4.14,7.8,79.2,23620,169,120
+APPS IN BOTH STORES,google_play,garmin,12788,25,0.2,4.32,4.0,84.0,23620,53,37
+APPS IN BOTH STORES,google_play,fitbit_whoop_other_bands,12788,14,0.11,4.07,14.3,71.4,23620,34,25
+APPS IN BOTH STORES,google_play,watch_generic,12788,98,0.77,3.64,20.4,58.2,23620,188,130
+APPS IN BOTH STORES,google_play,watch_problem,12788,46,0.36,3.26,26.1,41.3,23620,80,54
+APPS IN BOTH STORES,google_play,watch_praise,12788,3,0.02,5.0,0.0,100.0,23620,18,15
+APPS IN BOTH STORES,google_play,incentive_or_prompt_mention,12788,14,0.11,1.79,78.6,7.1,23620,27,18

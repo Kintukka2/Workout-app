@@ -1,136 +1,136 @@
 app_id,title,developer,segment,publisher_type,max_installs,iap_range,iap_min,iap_max,ad_supported,score
 com.beachbody.bod,"BODi Fitness, Workouts, & Gym","Beachbody, LLC",programs_coaching,single_app_specialist,2412260,$1.00 - $800.00 per item,1.0,800.0,True,4.543
-air.com.musclemotion.strength.mobile,Muscle & Motion: Strength,Muscle & Motion,programs_coaching,single_app_specialist,1860075,$14.99 - $499.99 per item,14.99,499.99,False,4.674
-com.fitifyworkouts.bodyweight.workoutapp,"Fitify: Fitness, Home Workout",Fitify Workouts s.r.o.,massmarket_home_workout,high_volume_studio,32377262,$1.99 - $359.99 per item,1.99,359.99,False,4.669
+air.com.musclemotion.strength.mobile,Muscle & Motion: Strength,Muscle & Motion,programs_coaching,small_portfolio_specialist,1860075,$14.99 - $499.99 per item,14.99,499.99,False,4.674
+com.fitifyworkouts.bodyweight.workoutapp,"Fitify: Fitness, Home Workout",Fitify Workouts s.r.o.,massmarket_home_workout,fitness_portfolio_publisher,32377262,$1.99 - $359.99 per item,1.99,359.99,False,4.669
 je.fit,JEFIT-Gym Workout Tracker,Jefit Inc.,strength_tracker,single_app_specialist,9889364,$0.99 - $359.99 per item,0.99,359.99,False,4.503
 de.myfitcoach.tim.mfc,MyFitCoach - Workout Planner,MyFitCoach,programs_coaching,single_app_specialist,936006,$9.99 - $334.99 per item,9.99,334.99,False,4.571
 com.stronglifts.app,Stronglifts 5x5 Workout Plan,StrongLifts,strength_tracker,single_app_specialist,2381880,$1.99 - $299.99 per item,1.99,299.99,False,4.174
 nz.co.madfit,"MadFit: Workout At Home, Gym",Madfit App,programs_coaching,brand_or_creator,455563,$19.99 - $299.99 per item,19.99,299.99,False,3.08
-com.rp.hypertrophy,RP Hypertrophy,"RP Strength, LLC",programs_coaching,single_app_specialist,44921,$24.99 - $299.99 per item,24.99,299.99,False,4.287
+com.rp.hypertrophy,RP Hypertrophy,"RP Strength, LLC",programs_coaching,small_portfolio_specialist,44921,$24.99 - $299.99 per item,24.99,299.99,False,4.287
 com.gymproluxe,Gymproluxe,Gymproluxe,programs_coaching,brand_or_creator,68241,$4.99 - $279.99 per item,4.99,279.99,False,3.037
-com.bodbot.trainer,BodBot AI Workout Planner,BodBot,ai_planner,single_app_specialist,12547144,$9.99 - $249.99 per item,9.99,249.99,False,4.528
-pro.godok.gymwork,Gymwork: Workout Tracker Log,짐워크,strength_tracker,single_app_specialist,466302,$7.49 - $229.99 per item,7.49,229.99,False,4.718
+com.bodbot.trainer,BodBot AI Workout Planner,BodBot,ai_planner,small_portfolio_specialist,12547144,$9.99 - $249.99 per item,9.99,249.99,False,4.528
+pro.godok.gymwork,Gymwork: Workout Tracker Log,짐워크,strength_tracker,generalist_app_publisher,466302,$7.49 - $229.99 per item,7.49,229.99,False,4.718
 com.freeletics.lite,Freeletics: Fitness Workouts,Freeletics,programs_coaching,brand_or_creator,38930465,$0.99 - $210.00 per item,0.99,210.0,True,4.128
-com.fitness22.workout,Gymverse: Gym Workout Planner,Fitness22,programs_coaching,single_app_specialist,3929957,$0.99 - $199.99 per item,0.99,199.99,True,4.242
-com.bpmhealth.boostcamp,Boostcamp: Workout Programs,BPM Health Co.,programs_coaching,single_app_specialist,725516,$0.49 - $199.99 per item,0.49,199.99,False,4.756
-com.lealApps.pedro.gymWorkoutPlan,Gym WP - Workout Tracker & Log,Leal Apps LTDA,strength_tracker,single_app_specialist,10160592,$0.99 - $194.99 per item,0.99,194.99,True,4.532
+com.fitness22.workout,Gymverse: Gym Workout Planner,Fitness22,programs_coaching,small_portfolio_specialist,3929957,$0.99 - $199.99 per item,0.99,199.99,True,4.242
+com.bpmhealth.boostcamp,Boostcamp: Workout Programs,BPM Health Co.,programs_coaching,small_portfolio_specialist,725516,$0.49 - $199.99 per item,0.49,199.99,False,4.756
+com.lealApps.pedro.gymWorkoutPlan,Gym WP - Workout Tracker & Log,Leal Apps LTDA,strength_tracker,small_portfolio_specialist,10160592,$0.99 - $194.99 per item,0.99,194.99,True,4.532
 com.appetiser.bbr.bodiesbyrachel,Move With Us,Move With Us,programs_coaching,single_app_specialist,85637,$10.99 - $189.99 per item,10.99,189.99,False,4.58
-com.gen.workoutme,BetterMe Well-Being Coach,BetterMe Limited,massmarket_home_workout,high_volume_studio,46026710,$0.99 - $179.99 per item,0.99,179.99,False,4.48
+com.gen.workoutme,BetterMe Well-Being Coach,BetterMe Limited,massmarket_home_workout,fitness_portfolio_publisher,46026710,$0.99 - $179.99 per item,0.99,179.99,False,4.48
 com.fitbod.fitbod,Fitbod: Workout & Gym Planner,Fitbod,ai_planner,single_app_specialist,4972518,$9.99 - $179.99 per item,9.99,179.99,False,4.449
 com.centr.app,Centr: Personal Fitness App,Centr,programs_coaching,brand_or_creator,2166961,$19.99 - $179.99 per item,19.99,179.99,False,4.38
-homeworkout.fitness.app,Workout Planner Gym Log・Fit AI,Social Tech.,ai_planner,single_app_specialist,9359438,$5.99 - $179.00 per item,5.99,179.0,False,4.661
+homeworkout.fitness.app,Workout Planner Gym Log・Fit AI,Social Tech.,ai_planner,small_portfolio_specialist,9359438,$5.99 - $179.00 per item,5.99,179.0,False,4.661
 com.caliberfitness.app,Caliber Strength Training,Caliber Fitness,programs_coaching,single_app_specialist,733943,$3.00 - $169.00 per item,3.0,169.0,False,4.86
 fit.staytrue.android.app,PuroFit,PuroFit,strength_tracker,single_app_specialist,39222,$0.09 - $164.99 per item,0.09,164.99,False,
-com.amomedia.madmuscles,MadMuscles: Workouts & Diet,AMO Apps,massmarket_home_workout,high_volume_studio,4913475,$4.49 - $159.99 per item,4.49,159.99,False,4.4
-com.gymdone.gymworkouttrainer,Gym Workout & Personal Trainer,BALANCED,programs_coaching,single_app_specialist,2966121,$0.99 - $159.99 per item,0.99,159.99,False,4.565
+com.amomedia.madmuscles,MadMuscles: Workouts & Diet,AMO Apps,massmarket_home_workout,fitness_portfolio_publisher,4913475,$4.49 - $159.99 per item,4.49,159.99,False,4.4
+com.gymdone.gymworkouttrainer,Gym Workout & Personal Trainer,BALANCED,programs_coaching,small_portfolio_specialist,2966121,$0.99 - $159.99 per item,0.99,159.99,False,4.565
 com.mih.planfit,Planfit - Gym Workout Planner,Planfit,ai_planner,single_app_specialist,1429723,$5.00 - $159.99 per item,5.0,159.99,True,4.711
-com.queimadiariaplay,Queima Diária,Queima Diária,programs_coaching,single_app_specialist,2548150,$0.99 - $154.99 per item,0.99,154.99,False,4.87
+com.queimadiariaplay,Queima Diária,Queima Diária,programs_coaching,small_portfolio_specialist,2548150,$0.99 - $154.99 per item,0.99,154.99,False,4.87
 com.the.pump,Pump Club: Fitness + Nutrition,The Pump,programs_coaching,brand_or_creator,135713,$12.99 - $150.00 per item,12.99,150.0,False,4.911
-com.liteup.getgains,Gravl: AI Personal Trainer,GAINS COACH PTY LTD,ai_planner,single_app_specialist,1521572,$7.99 - $149.99 per item,7.99,149.99,False,4.867
+com.liteup.getgains,Gravl: AI Personal Trainer,GAINS COACH PTY LTD,ai_planner,small_portfolio_specialist,1521572,$7.99 - $149.99 per item,7.99,149.99,False,4.867
 com.courtneyblack.courtneyblack,Courtney Black Fitness,Courtney Black App,programs_coaching,single_app_specialist,120038,$19.99 - $144.99 per item,19.99,144.99,False,
 uni.cbum,STNDRD Workout & Fitness Plans,"Set The Standard, LLC",programs_coaching,brand_or_creator,119123,$12.99 - $139.99 per item,12.99,139.99,False,4.48
-com.koalasoft.gymnasium,Gym Log & Tracker - Strive,Artur Fijał KOALASOFT,strength_tracker,single_app_specialist,102779,$5.49 - $139.99 per item,5.49,139.99,False,4.822
-net.workout.lose.weight.fitness.fit.coach,Home Fitness Coach: FitCoach,WELLTECH APPS LIMITED,massmarket_home_workout,high_volume_studio,36910785,$0.99 - $134.99 per item,0.99,134.99,False,4.262
+com.koalasoft.gymnasium,Gym Log & Tracker - Strive,Artur Fijał KOALASOFT,strength_tracker,small_portfolio_specialist,102779,$5.49 - $139.99 per item,5.49,139.99,False,4.822
+net.workout.lose.weight.fitness.fit.coach,Home Fitness Coach: FitCoach,WELLTECH APPS LIMITED,massmarket_home_workout,fitness_portfolio_publisher,36910785,$0.99 - $134.99 per item,0.99,134.99,False,4.262
 com.kaylaitsines.sweatwithkayla,Sweat: Fitness App For Women,Sweat,programs_coaching,brand_or_creator,10190078,$0.99 - $134.99 per item,0.99,134.99,False,4.373
 com.mci.mciApp,MCI - Personal Training AI,MCI Solutions GmbH,ai_planner,single_app_specialist,192185,$29.99 - $134.99 per item,29.99,134.99,False,
-musclebooster.workout.home.gym.abs.loseweight,Muscle Booster Workout Planner,WELLTECH APPS LIMITED,massmarket_home_workout,high_volume_studio,52654383,$2.99 - $129.99 per item,2.99,129.99,False,4.367
-musclemonster.fitness.workout.home.gym.planner,Muscle Monster Workout Planner,TechPionners Team,ai_planner,single_app_specialist,8083333,$5.99 - $129.99 per item,5.99,129.99,False,4.534
+musclebooster.workout.home.gym.abs.loseweight,Muscle Booster Workout Planner,WELLTECH APPS LIMITED,massmarket_home_workout,fitness_portfolio_publisher,52654383,$2.99 - $129.99 per item,2.99,129.99,False,4.367
+musclemonster.fitness.workout.home.gym.planner,Muscle Monster Workout Planner,TechPionners Team,ai_planner,small_portfolio_specialist,8083333,$5.99 - $129.99 per item,5.99,129.99,False,4.534
 com.fiton.android,FitOn Workouts & Fitness Plans,FitOn,programs_coaching,single_app_specialist,10499624,$14.99 - $119.99 per item,14.99,119.99,False,4.413
 com.sysops.thenx,Thenx: Calisthenics Training,Thenx,niche_discipline,single_app_specialist,3594378,$0.99 - $119.99 per item,0.99,119.99,False,4.0
 com.thebodycoach,The Body Coach: Workout Plans,The Body Coach,programs_coaching,brand_or_creator,930299,$9.99 - $119.99 per item,9.99,119.99,False,4.47
-gymtone.ai.android,Gymtone - Gym Workout Planner,T-SHAPED APPS LTD,programs_coaching,single_app_specialist,297053,$2.99 - $119.99 per item,2.99,119.99,False,4.802
+gymtone.ai.android,Gymtone - Gym Workout Planner,T-SHAPED APPS LTD,programs_coaching,small_portfolio_specialist,297053,$2.99 - $119.99 per item,2.99,119.99,False,4.802
 com.cc.alive,Alive by Whitney Simmons,Alive by Whitney Simmons,programs_coaching,brand_or_creator,147582,$19.99 - $119.99 per item,19.99,119.99,False,3.45
 de.gymmittim.trainingstracker,fin fitnesstracker,Gymmittim,strength_tracker,single_app_specialist,14679,$0.89 - $119.99 per item,0.89,119.99,True,
-com.abad.thenics,Thenics: Calisthenics Coach,Innothenics GmbH,niche_discipline,single_app_specialist,8182706,$4.99 - $109.99 per item,4.99,109.99,False,4.683
-com.tv.lifebuddy,Dumbbell Home Workout,"LifeBuddy, Workout & Fitness",massmarket_home_workout,single_app_specialist,2404918,$2.99 - $109.99 per item,2.99,109.99,True,4.714
+com.abad.thenics,Thenics: Calisthenics Coach,Innothenics GmbH,niche_discipline,small_portfolio_specialist,8182706,$4.99 - $109.99 per item,4.99,109.99,False,4.683
+com.tv.lifebuddy,Dumbbell Home Workout,"LifeBuddy, Workout & Fitness",massmarket_home_workout,small_portfolio_specialist,2404918,$2.99 - $109.99 per item,2.99,109.99,True,4.714
 com.FitCraftStudios.FitCraft,AI Fitness Coach: FitCraft,FitCraft Studios Inc,ai_planner,single_app_specialist,15601,$4.99 - $109.99 per item,4.99,109.99,False,4.074
 com.styrkelabbet.Styrkelabbet,StrengthLog – Workout Tracker,Styrkelabbet AB,strength_tracker,single_app_specialist,449616,$12.99 - $109.00 per item,12.99,109.0,False,4.645
-se.perigee.android.seven,Seven - 7 Minute Workout,Perigee AB,massmarket_home_workout,high_volume_studio,12914232,$0.99 - $99.99 per item,0.99,99.99,False,4.513
-com.home.workouts.professional,Home Workout - Daily Workout,TarrySoft,massmarket_home_workout,small_portfolio_specialist,12723566,$0.99 - $99.99 per item,0.99,99.99,True,4.793
-com.pixsterstudio.exercise_app,Home Workout・Full Body Workout,Cards,massmarket_home_workout,single_app_specialist,11903603,$0.99 - $99.99 per item,0.99,99.99,True,4.778
-fityfor.me.buttlegs,Buttocks & Legs Workout Home,TarrySoft,massmarket_home_workout,small_portfolio_specialist,7470160,$0.99 - $99.99 per item,0.99,99.99,True,4.665
+se.perigee.android.seven,Seven - 7 Minute Workout,Perigee AB,massmarket_home_workout,fitness_portfolio_publisher,12914232,$0.99 - $99.99 per item,0.99,99.99,False,4.513
+com.home.workouts.professional,Home Workout - Daily Workout,TarrySoft,massmarket_home_workout,generalist_app_publisher,12723566,$0.99 - $99.99 per item,0.99,99.99,True,4.793
+com.pixsterstudio.exercise_app,Home Workout・Full Body Workout,Cards,massmarket_home_workout,generalist_app_publisher,11903603,$0.99 - $99.99 per item,0.99,99.99,True,4.778
+fityfor.me.buttlegs,Buttocks & Legs Workout Home,TarrySoft,massmarket_home_workout,generalist_app_publisher,7470160,$0.99 - $99.99 per item,0.99,99.99,True,4.665
 io.strongapp.strong,Strong Workout Tracker Gym Log,Strong Fitness PTE. LTD.,strength_tracker,single_app_specialist,4376401,$0.99 - $99.99 per item,0.99,99.99,False,4.284
-fitness.workouts.home.workoutspro,Home Workout - Fit in 28 Days,GeniusTools Labs,massmarket_home_workout,single_app_specialist,2740294,$0.99 - $99.99 per item,0.99,99.99,False,4.713
-com.gymbros.app,Liftoff - Ranked Gym Workouts,Liftoff Labs Inc.,strength_tracker,single_app_specialist,2251252,$0.99 - $99.99 per item,0.99,99.99,False,4.745
+fitness.workouts.home.workoutspro,Home Workout - Fit in 28 Days,GeniusTools Labs,massmarket_home_workout,generalist_app_publisher,2740294,$0.99 - $99.99 per item,0.99,99.99,False,4.713
+com.gymbros.app,Liftoff - Ranked Gym Workouts,Liftoff Labs Inc.,strength_tracker,small_portfolio_specialist,2251252,$0.99 - $99.99 per item,0.99,99.99,False,4.745
 coach.zing.fitness,Zing AI: Home & Gym Workouts,Zing AI Coach: Home & Gym Workouts,ai_planner,single_app_specialist,619694,$18.99 - $99.99 per item,18.99,99.99,False,4.704
-com.gymstreak.GymStreakAI,GymStreak: AI Personal Trainer,GymStreak Ltd,ai_planner,single_app_specialist,594200,$6.49 - $99.99 per item,6.49,99.99,False,4.285
+com.gymstreak.GymStreakAI,GymStreak: AI Personal Trainer,GymStreak Ltd,ai_planner,fitness_portfolio_publisher,594200,$6.49 - $99.99 per item,6.49,99.99,False,4.285
 io.playbookapp.android,"Playbook: Workout, Fitness App",Playbook Technologies Inc,programs_coaching,single_app_specialist,519290,$14.99 - $99.99 per item,14.99,99.99,True,4.832
 com.carolinegirvan.mobile,CGX: Home of Strength Training,CGX,programs_coaching,single_app_specialist,145601,$12.99 - $99.99 per item,12.99,99.99,False,4.961
 com.liftosaur.www.twa,Liftosaur: Scriptable Workouts,Liftosaur,strength_tracker,single_app_specialist,109611,$4.99 - $99.99 per item,4.99,99.99,False,4.92
 com.buffdudes.android,BUFF | Gym Workout Tracker,B.U.F.F. Dudes,strength_tracker,single_app_specialist,57740,$12.99 - $99.99 per item,12.99,99.99,False,4.7
-app.resilient.diet.fitness,Resilient: strength workouts,"activerse.app: Fitness, Nutrition, Home Workouts",programs_coaching,single_app_specialist,31409,$4.99 - $99.99 per item,4.99,99.99,False,4.39
+app.resilient.diet.fitness,Resilient: strength workouts,"activerse.app: Fitness, Nutrition, Home Workouts",programs_coaching,small_portfolio_specialist,31409,$4.99 - $99.99 per item,4.99,99.99,False,4.39
 com.gymnamic.app,Gymnamic - Treinos de academia,Gymnamic,programs_coaching,single_app_specialist,681686,$11.99 - $94.99 per item,11.99,94.99,False,4.75
 com.alphaprogression.alphaprogression,Alpha Progression Gym Tracker,Alpha Progression,strength_tracker,single_app_specialist,2095025,$9.99 - $89.99 per item,9.99,89.99,False,4.796
-com.sbs.train,MacroFactor Workouts - Tracker,Stronger By Science Technologies LLC,strength_tracker,single_app_specialist,133511,$11.99 - $89.99 per item,11.99,89.99,False,4.751
-com.fitnessai.android,FitnessAI: Gym Workout Planner,appexgroup,ai_planner,single_app_specialist,98836,$9.99 - $89.99 per item,9.99,89.99,False,4.49
-com.yurikoshiishi.workoutwise,Gym Workout Tracker & Log,Yuri Koshiishi,strength_tracker,single_app_specialist,33059,$3.99 - $89.99 per item,3.99,89.99,False,4.706
+com.sbs.train,MacroFactor Workouts - Tracker,Stronger By Science Technologies LLC,strength_tracker,small_portfolio_specialist,133511,$11.99 - $89.99 per item,11.99,89.99,False,4.751
+com.fitnessai.android,FitnessAI: Gym Workout Planner,appexgroup,ai_planner,small_portfolio_specialist,98836,$9.99 - $89.99 per item,9.99,89.99,False,4.49
+com.yurikoshiishi.workoutwise,Gym Workout Tracker & Log,Yuri Koshiishi,strength_tracker,small_portfolio_specialist,33059,$3.99 - $89.99 per item,3.99,89.99,False,4.706
 de.gymondo.app.gymondo,Gymondo: Fitness & Nutrition,Gymondo GmbH,programs_coaching,single_app_specialist,2875845,$9.99 - $83.99 per item,9.99,83.99,False,3.267
-sixpack.sixpackabs.absworkout,Six Pack in 30 Days,Leap Fitness Group,massmarket_home_workout,high_volume_studio,213300341,$4.99 - $79.99 per item,4.99,79.99,True,4.923
-menloseweight.loseweightappformen.weightlossformen,Lose Weight App for Men,Leap Fitness Group,massmarket_home_workout,high_volume_studio,133375692,$4.99 - $79.99 per item,4.99,79.99,True,4.932
-weightloss.weightlossforwomen.workoutforwomen.womenworkout,Weight Loss for Women: Workout,EZ Health,massmarket_home_workout,high_volume_studio,51528323,$8.33 - $79.99 per item,8.33,79.99,True,4.77
-com.popularapp.thirtydayfitnesschallenge,30 Day Fitness Challenge,Leap Fitness Group,massmarket_home_workout,high_volume_studio,49213584,$9.99 - $79.99 per item,9.99,79.99,True,4.789
-fitness.home.workout.weight.loss,JustFit - Lazy Workout,ENERJOY PTE. LTD.,massmarket_home_workout,high_volume_studio,12570956,$9.99 - $79.99 per item,9.99,79.99,False,4.628
-com.asianmobile.gymworkout,Gym Workout Tracker & Fitness,BG.Studio,strength_tracker,single_app_specialist,11165817,$3.99 - $79.99 per item,3.99,79.99,True,4.422
+sixpack.sixpackabs.absworkout,Six Pack in 30 Days,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,213300341,$4.99 - $79.99 per item,4.99,79.99,True,4.923
+menloseweight.loseweightappformen.weightlossformen,Lose Weight App for Men,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,133375692,$4.99 - $79.99 per item,4.99,79.99,True,4.932
+weightloss.weightlossforwomen.workoutforwomen.womenworkout,Weight Loss for Women: Workout,EZ Health,massmarket_home_workout,fitness_portfolio_publisher,51528323,$8.33 - $79.99 per item,8.33,79.99,True,4.77
+com.popularapp.thirtydayfitnesschallenge,30 Day Fitness Challenge,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,49213584,$9.99 - $79.99 per item,9.99,79.99,True,4.789
+fitness.home.workout.weight.loss,JustFit - Lazy Workout,ENERJOY PTE. LTD.,massmarket_home_workout,fitness_portfolio_publisher,12570956,$9.99 - $79.99 per item,9.99,79.99,False,4.628
+com.asianmobile.gymworkout,Gym Workout Tracker & Fitness,BG.Studio,strength_tracker,generalist_app_publisher,11165817,$3.99 - $79.99 per item,3.99,79.99,True,4.422
 com.lyfta,Lyfta: Gym Log Workout Tracker,Lyfta Gym Workout Tracker,strength_tracker,single_app_specialist,5269331,$4.99 - $79.99 per item,4.99,79.99,False,4.732
-com.hevy,Hevy - Gym Log Workout Tracker,Hevy Gym Workout Tracker,strength_tracker,single_app_specialist,9120035,$2.99 - $74.99 per item,2.99,74.99,False,4.882
+com.hevy,Hevy - Gym Log Workout Tracker,Hevy Gym Workout Tracker,strength_tracker,small_portfolio_specialist,9120035,$2.99 - $74.99 per item,2.99,74.99,False,4.882
 com.fitnesslogbook.app,Fitness Logbook - Workout Log,Fitness Logbook OÜ,strength_tracker,single_app_specialist,16695,$2.99 - $74.99 per item,2.99,74.99,False,4.481
-homeworkout.homeworkouts.noequipment,Home Workout - No Equipment,Leap Fitness Group,massmarket_home_workout,high_volume_studio,304898110,$2.99 - $69.99 per item,2.99,69.99,True,4.862
-loseweightapp.loseweightappforwomen.womenworkoutathome,Lose Weight App for Women,Leap Fitness Group,massmarket_home_workout,high_volume_studio,134224275,$4.99 - $69.99 per item,4.99,69.99,True,4.861
-women.workout.female.fitness,Workout for Women: Fitness App,Leap Fitness Group,massmarket_home_workout,high_volume_studio,100727449,$2.99 - $69.99 per item,2.99,69.99,True,4.852
-fitnesscoach.workoutplanner.weightloss,Fitness Coach: Weight Loss,Leap Fitness Group,massmarket_home_workout,high_volume_studio,16548174,$19.99 - $69.99 per item,19.99,69.99,True,4.919
-homeworkoutapp.homeworkout.fitness.workout.loseweight,Home Workout App: Fitness,EZ Health,massmarket_home_workout,high_volume_studio,10569799,$8.33 - $69.99 per item,8.33,69.99,True,4.809
+homeworkout.homeworkouts.noequipment,Home Workout - No Equipment,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,304898110,$2.99 - $69.99 per item,2.99,69.99,True,4.862
+loseweightapp.loseweightappforwomen.womenworkoutathome,Lose Weight App for Women,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,134224275,$4.99 - $69.99 per item,4.99,69.99,True,4.861
+women.workout.female.fitness,Workout for Women: Fitness App,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,100727449,$2.99 - $69.99 per item,2.99,69.99,True,4.852
+fitnesscoach.workoutplanner.weightloss,Fitness Coach: Weight Loss,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,16548174,$19.99 - $69.99 per item,19.99,69.99,True,4.919
+homeworkoutapp.homeworkout.fitness.workout.loseweight,Home Workout App: Fitness,EZ Health,massmarket_home_workout,fitness_portfolio_publisher,10569799,$8.33 - $69.99 per item,8.33,69.99,True,4.809
 com.gotokeep.keep.intl,Keep Trainer - Workout Log,Calorie Technology HK Company Limited,programs_coaching,brand_or_creator,8563042,$0.99 - $69.99 per item,0.99,69.99,False,4.606
 com.exercicioemcasa,Exercício em Casa,Exercício em Casa,massmarket_home_workout,single_app_specialist,3725559,$9.49 - $69.99 per item,9.49,69.99,False,
 me.inakitajes.calisteniapp,Calisteniapp: Workout Programs,"Calisteniapp, S.L.",niche_discipline,single_app_specialist,3302941,$0.99 - $69.99 per item,0.99,69.99,False,4.728
-com.bodybuilding.rise,Bodybuilding.com - Fitness App,Bodybuilding.com,programs_coaching,single_app_specialist,771067,$8.99 - $69.99 per item,8.99,69.99,False,1.214
+com.bodybuilding.rise,Bodybuilding.com - Fitness App,Bodybuilding.com,programs_coaching,small_portfolio_specialist,771067,$8.99 - $69.99 per item,8.99,69.99,False,1.214
 com.atlassmarttech.stronger,Stronger - Workout Gym Tracker,Atlas Smart Technologies,strength_tracker,single_app_specialist,648577,$12.99 - $69.99 per item,12.99,69.99,False,4.651
-com.bunnit.haja.android,BurnFit: Gym & Workout Tracker,Bunnit_official,strength_tracker,single_app_specialist,591069,$9.99 - $69.99 per item,9.99,69.99,True,4.65
+com.bunnit.haja.android,BurnFit: Gym & Workout Tracker,Bunnit_official,strength_tracker,small_portfolio_specialist,591069,$9.99 - $69.99 per item,9.99,69.99,True,4.65
 com.sweatmates.app,Sweatmates: Couples Fitness,KnightCollar Inc.,strength_tracker,single_app_specialist,29446,$4.99 - $69.99 per item,4.99,69.99,False,4.792
-app.befit,Befit: Gym & Home Workout Plan,3APPS SOLUTIONS,strength_tracker,single_app_specialist,1886314,$12.99 - $64.99 per item,12.99,64.99,False,4.41
-softin.my.fast.fitness,Fitness & Bodybuilding,VGFIT LLC,massmarket_home_workout,high_volume_studio,19720252,$0.99 - $59.99 per item,0.99,59.99,False,4.432
+app.befit,Befit: Gym & Home Workout Plan,3APPS SOLUTIONS,strength_tracker,small_portfolio_specialist,1886314,$12.99 - $64.99 per item,12.99,64.99,False,4.41
+softin.my.fast.fitness,Fitness & Bodybuilding,VGFIT LLC,massmarket_home_workout,fitness_portfolio_publisher,19720252,$0.99 - $59.99 per item,0.99,59.99,False,4.432
 fitness.online.app,Fitness App: Gym Workout Plan,FITNESS ONLINE LLC,programs_coaching,single_app_specialist,9646425,$6.99 - $59.99 per item,6.99,59.99,False,4.53
 digifit.virtuagym.client.android,Virtuagym: Fitness & Workouts,Virtuagym,coaching_platform_b2b,b2b_software_vendor,7780434,$6.99 - $59.99 per item,6.99,59.99,False,4.555
-com.taka.homeworkout,Home Workout - Fitness Coach,KFitness Studio,massmarket_home_workout,small_portfolio_specialist,5351109,$3.99 - $59.99 per item,3.99,59.99,True,4.46
-net.female.fitness.women.workout,Female Fitness - Women Workout,Captain Show LLC,massmarket_home_workout,single_app_specialist,3672149,$0.99 - $59.99 per item,0.99,59.99,True,4.42
+com.taka.homeworkout,Home Workout - Fitness Coach,KFitness Studio,massmarket_home_workout,fitness_portfolio_publisher,5351109,$3.99 - $59.99 per item,3.99,59.99,True,4.46
+net.female.fitness.women.workout,Female Fitness - Women Workout,Captain Show LLC,massmarket_home_workout,small_portfolio_specialist,3672149,$0.99 - $59.99 per item,0.99,59.99,True,4.42
 com.btfit,BTFIT: Online Personal Trainer,BTFIT,programs_coaching,single_app_specialist,2967473,$0.99 - $59.99 per item,0.99,59.99,True,3.871
-llc.sololeveling.Arise,Arise: Workout & Fitness RPG,Golden Gate Media,ai_planner,single_app_specialist,2286785,$4.99 - $59.99 per item,4.99,59.99,False,4.569
-homeworkout.forwomenexercises.femalefitness,"Home Workouts for Women, UpFit",Nexoft - Fitness Apps,massmarket_home_workout,high_volume_studio,2251136,$1.49 - $59.99 per item,1.49,59.99,True,4.82
-com.taka.fitness,Gym Workout - Build Muscle,KFitness Studio,programs_coaching,small_portfolio_specialist,198755,$5.99 - $59.99 per item,5.99,59.99,True,4.632
-com.fnp.fithero,FitHero - Gym Workout Tracker,"FitHero, LLC",strength_tracker,single_app_specialist,115894,$1.99 - $59.99 per item,1.99,59.99,False,4.643
-com.krsmanovic.vigor,Weightlifting Tracker – Vigor,Dev-Krsmanovic,strength_tracker,single_app_specialist,1775,$3.49 - $59.99 per item,3.49,59.99,False,
+llc.sololeveling.Arise,Arise: Workout & Fitness RPG,Golden Gate Media,ai_planner,small_portfolio_specialist,2286785,$4.99 - $59.99 per item,4.99,59.99,False,4.569
+homeworkout.forwomenexercises.femalefitness,"Home Workouts for Women, UpFit",Nexoft - Fitness Apps,massmarket_home_workout,fitness_portfolio_publisher,2251136,$1.49 - $59.99 per item,1.49,59.99,True,4.82
+com.taka.fitness,Gym Workout - Build Muscle,KFitness Studio,programs_coaching,fitness_portfolio_publisher,198755,$5.99 - $59.99 per item,5.99,59.99,True,4.632
+com.fnp.fithero,FitHero - Gym Workout Tracker,"FitHero, LLC",strength_tracker,small_portfolio_specialist,115894,$1.99 - $59.99 per item,1.99,59.99,False,4.643
+com.krsmanovic.vigor,Weightlifting Tracker – Vigor,Dev-Krsmanovic,strength_tracker,small_portfolio_specialist,1775,$3.49 - $59.99 per item,3.49,59.99,False,
 club.symmetry.application,Symmetry: AI Gym Workout Log,Symmetry Dev,strength_tracker,single_app_specialist,3041668,$0.99 - $49.99 per item,0.99,49.99,False,4.787
 com.anthonyng.workoutapp,Gym Day: Workout Planner & Log,Daily Strength,strength_tracker,single_app_specialist,1935449,$3.99 - $49.99 per item,3.99,49.99,False,4.769
-com.applotictech.flexaura,Flex Aura - AI Fitness App,APPLOTIC TECHNOLOGIES PRIVATE LIMITED,ai_planner,single_app_specialist,301522,$1.99 - $49.99 per item,1.99,49.99,False,
-loseweight.weightloss.workout.fitness,Lose Weight - Weight Loss App,Simple Design Ltd.,massmarket_home_workout,high_volume_studio,136734330,$0.58 - $47.99 per item,0.58,47.99,True,4.89
-com.workout.workout,Pro Gym Workout - AI Trainer,FitCraft Technologies,ai_planner,single_app_specialist,11773198,$0.99 - $45.99 per item,0.99,45.99,True,4.683
-mint.woman.female.workout,Women Workout: Lose Belly Fat,Min Fitness,massmarket_home_workout,single_app_specialist,3293660,$5.99 - $44.99 per item,5.99,44.99,True,4.69
-armworkout.armworkoutformen.armexercises,Arm Workout - Biceps Exercise,Leap Fitness Group,massmarket_home_workout,high_volume_studio,73604289,$39.99 per item,39.99,39.99,True,4.927
-absworkout.bellyfatworkout.waistworkout.abdominalworkout,Abs Workout - Burn Belly Fat,Easy Fitness App,massmarket_home_workout,single_app_specialist,25268572,$9.99 - $39.99 per item,9.99,39.99,True,4.838
-com.visionwizard.workout,Home Workout for Women: SheFit,Codeway Technologies,massmarket_home_workout,single_app_specialist,5322226,$4.99 - $39.99 per item,4.99,39.99,False,4.122
+com.applotictech.flexaura,Flex Aura - AI Fitness App,APPLOTIC TECHNOLOGIES PRIVATE LIMITED,ai_planner,small_portfolio_specialist,301522,$1.99 - $49.99 per item,1.99,49.99,False,
+loseweight.weightloss.workout.fitness,Lose Weight - Weight Loss App,Simple Design Ltd.,massmarket_home_workout,generalist_app_publisher,136734330,$0.58 - $47.99 per item,0.58,47.99,True,4.89
+com.workout.workout,Pro Gym Workout - AI Trainer,FitCraft Technologies,ai_planner,small_portfolio_specialist,11773198,$0.99 - $45.99 per item,0.99,45.99,True,4.683
+mint.woman.female.workout,Women Workout: Lose Belly Fat,Min Fitness,massmarket_home_workout,small_portfolio_specialist,3293660,$5.99 - $44.99 per item,5.99,44.99,True,4.69
+armworkout.armworkoutformen.armexercises,Arm Workout - Biceps Exercise,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,73604289,$39.99 per item,39.99,39.99,True,4.927
+absworkout.bellyfatworkout.waistworkout.abdominalworkout,Abs Workout - Burn Belly Fat,Easy Fitness App,massmarket_home_workout,small_portfolio_specialist,25268572,$9.99 - $39.99 per item,9.99,39.99,True,4.838
+com.visionwizard.workout,Home Workout for Women: SheFit,Codeway Technologies,massmarket_home_workout,generalist_app_publisher,5322226,$4.99 - $39.99 per item,4.99,39.99,False,4.122
 io.a24go.android.dev,24GO by 24 Hour Fitness,Muuv Solutions LLC,gym_chain_member,gym_operator_or_aggregator,1524958,$3.99 - $39.99 per item,3.99,39.99,False,3.868
 sp.repcount,RepCount: Gym Workout Tracker,Siper Apps,strength_tracker,single_app_specialist,591630,$0.99 - $39.99 per item,0.99,39.99,False,4.84
-com.kg.app.sportdiary,Workout Tracker - GymKeeper,GDev,strength_tracker,single_app_specialist,552453,$0.99 - $39.99 per item,0.99,39.99,False,4.7
-com.maxworkoutcoach.workouttrainer.workouttrainer,Personal Training Coach,MaxTrainingTech,programs_coaching,single_app_specialist,242421,$0.99 - $34.99 per item,0.99,34.99,False,4.5
-com.jtsstrength.juggernautai,JuggernautAI,Juggernaut Apps,ai_planner,single_app_specialist,103635,$29.99 - $34.99 per item,29.99,34.99,False,4.541
-gymworkout.gym.gymlog.gymtrainer,Gym Workout Tracker: Gym Log,Leap Fitness Group,massmarket_home_workout,high_volume_studio,14108617,$4.99 - $29.99 per item,4.99,29.99,True,4.825
-app.pumped.workout.log.tracker.strong.gym.exercise,Pumped Workout Tracker Gym Log,Tip Tap Apps,strength_tracker,single_app_specialist,197494,$3.99 - $29.99 per item,3.99,29.99,False,4.62
-com.fitzeee.menworkout,Home Workout App: No Equipment,Sharpster,massmarket_home_workout,single_app_specialist,14217910,$4.99 - $24.99 per item,4.99,24.99,True,4.838
+com.kg.app.sportdiary,Workout Tracker - GymKeeper,GDev,strength_tracker,small_portfolio_specialist,552453,$0.99 - $39.99 per item,0.99,39.99,False,4.7
+com.maxworkoutcoach.workouttrainer.workouttrainer,Personal Training Coach,MaxTrainingTech,programs_coaching,small_portfolio_specialist,242421,$0.99 - $34.99 per item,0.99,34.99,False,4.5
+com.jtsstrength.juggernautai,JuggernautAI,Juggernaut Apps,ai_planner,small_portfolio_specialist,103635,$29.99 - $34.99 per item,29.99,34.99,False,4.541
+gymworkout.gym.gymlog.gymtrainer,Gym Workout Tracker: Gym Log,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,14108617,$4.99 - $29.99 per item,4.99,29.99,True,4.825
+app.pumped.workout.log.tracker.strong.gym.exercise,Pumped Workout Tracker Gym Log,Tip Tap Apps,strength_tracker,small_portfolio_specialist,197494,$3.99 - $29.99 per item,3.99,29.99,False,4.62
+com.fitzeee.menworkout,Home Workout App: No Equipment,Sharpster,massmarket_home_workout,small_portfolio_specialist,14217910,$4.99 - $24.99 per item,4.99,24.99,True,4.838
 com.imperon.android.gymapp,Workout Tracker & Gym Plan Log,GymRun Team,strength_tracker,single_app_specialist,2184341,$2.49 - $23.99 per item,2.49,23.99,False,4.337
-com.adaptech.gymup,GymUp - workout notebook,Iron Lab,strength_tracker,single_app_specialist,1045277,$0.99 - $21.99 per item,0.99,21.99,False,4.576
+com.adaptech.gymup,GymUp - workout notebook,Iron Lab,strength_tracker,small_portfolio_specialist,1045277,$0.99 - $21.99 per item,0.99,21.99,False,4.576
 com.myworkoutplan.myworkoutplan,My Workout Plan - Gym Tracker,MyWorkoutPlan LLC,strength_tracker,single_app_specialist,1666168,$2.99 - $19.99 per item,2.99,19.99,True,4.746
-com.gymworkout.workouttracker.gymlogapp,GymWorkout - Gym Log Tracker,TOMODEV JSC,strength_tracker,single_app_specialist,19032,$2.99 - $19.99 per item,2.99,19.99,True,
+com.gymworkout.workouttracker.gymlogapp,GymWorkout - Gym Log Tracker,TOMODEV JSC,strength_tracker,generalist_app_publisher,19032,$2.99 - $19.99 per item,2.99,19.99,True,
 fit.hardn,Hardn - Acompanhe seu Treino,Hardn Gym App,strength_tracker,single_app_specialist,3221,$7.99 - $18.99 per item,7.99,18.99,False,
 one.mygym.app,Workout tracker GAINSFIRE,GAINSFIRE,strength_tracker,single_app_specialist,288606,$1.49 - $13.99 per item,1.49,13.99,True,
-com.brucemax.boxintervals,Boxing Interval Timer,Brucemax,niche_discipline,single_app_specialist,2539530,$10.99 per item,10.99,10.99,True,4.844
-com.pakama,PAKAMA athletics,PAKAMA athletics,programs_coaching,single_app_specialist,20243,$10.99 per item,10.99,10.99,False,
+com.brucemax.boxintervals,Boxing Interval Timer,Brucemax,niche_discipline,small_portfolio_specialist,2539530,$10.99 per item,10.99,10.99,True,4.844
+com.pakama,PAKAMA athletics,PAKAMA athletics,programs_coaching,small_portfolio_specialist,20243,$10.99 per item,10.99,10.99,False,
 com.evgeniysharafan.tabatatimer,Tabata Timer: Interval Timer,Eugene Sharafan,niche_discipline,single_app_specialist,8177914,$1.49 - $9.99 per item,1.49,9.99,True,4.897
 com.vgfit.timerplus,Timer Plus - Workouts Timer,Interval Timer Plus,niche_discipline,single_app_specialist,4992530,$2.99 - $9.99 per item,2.99,9.99,False,4.102
-com.sarasoft.es.fivebyfive,5x5 Workout Logger,SaraSoft,strength_tracker,single_app_specialist,73253,$9.99 per item,9.99,9.99,False,4.713
-fitness.fitprosport,Fitness Trainer FitProSport,Lakhno Dmitrii,programs_coaching,single_app_specialist,3270808,$0.99 - $6.49 per item,0.99,6.49,False,4.52
-dumbbellworkout.dumbbellapp.homeworkout,Dumbbell Workout at Home,Leap Fitness Group,massmarket_home_workout,high_volume_studio,14628535,$5.99 per item,5.99,5.99,True,4.852
-com.fitifyapps.bwcardio,HIIT & Cardio Workout,Fitify Apps,massmarket_home_workout,high_volume_studio,4108573,$1.99 - $5.49 per item,1.99,5.49,True,4.743
-increaseheightworkout.heightincreaseexercise.tallerexercise,Height Increase Workout,Leap Fitness Group,massmarket_home_workout,high_volume_studio,100670707,$4.99 per item,4.99,4.99,True,4.922
-com.shvagerfm.Pushups,100 Pushups: Push Up Workout,BeStronger,niche_discipline,high_volume_studio,4626975,$0.99 - $3.99 per item,0.99,3.99,True,4.34
-com.r1.personaltrainer.app,Personal Trainer - Gym Log,mobile-squad,strength_tracker,single_app_specialist,809,$3.49 per item,3.49,3.49,False,
-losebellyfat.flatstomach.absworkout.fatburning,Lose Belly Fat - Abs Workout,Leap Fitness Group,massmarket_home_workout,high_volume_studio,108761954,$2.99 per item,2.99,2.99,True,4.761
+com.sarasoft.es.fivebyfive,5x5 Workout Logger,SaraSoft,strength_tracker,small_portfolio_specialist,73253,$9.99 per item,9.99,9.99,False,4.713
+fitness.fitprosport,Fitness Trainer FitProSport,Lakhno Dmitrii,programs_coaching,small_portfolio_specialist,3270808,$0.99 - $6.49 per item,0.99,6.49,False,4.52
+dumbbellworkout.dumbbellapp.homeworkout,Dumbbell Workout at Home,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,14628535,$5.99 per item,5.99,5.99,True,4.852
+com.fitifyapps.bwcardio,HIIT & Cardio Workout,Fitify Apps,massmarket_home_workout,fitness_portfolio_publisher,4108573,$1.99 - $5.49 per item,1.99,5.49,True,4.743
+increaseheightworkout.heightincreaseexercise.tallerexercise,Height Increase Workout,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,100670707,$4.99 per item,4.99,4.99,True,4.922
+com.shvagerfm.Pushups,100 Pushups: Push Up Workout,BeStronger,niche_discipline,fitness_portfolio_publisher,4626975,$0.99 - $3.99 per item,0.99,3.99,True,4.34
+com.r1.personaltrainer.app,Personal Trainer - Gym Log,mobile-squad,strength_tracker,small_portfolio_specialist,809,$3.49 per item,3.49,3.49,False,
+losebellyfat.flatstomach.absworkout.fatburning,Lose Belly Fat - Abs Workout,Leap Fitness Group,massmarket_home_workout,fitness_portfolio_publisher,108761954,$2.99 per item,2.99,2.99,True,4.761
 cc.dreamspark.intervaltimer,Interval Timer,dreamspark,niche_discipline,single_app_specialist,12133278,$0.99 - $2.99 per item,0.99,2.99,True,4.942

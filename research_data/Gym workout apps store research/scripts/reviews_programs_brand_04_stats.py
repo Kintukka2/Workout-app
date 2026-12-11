@@ -7,6 +7,7 @@ Output (same folder):
   review_stats_programs_brand.csv        one row per app x store x storefront
   monthly_ratings_programs_brand.csv     reviews and mean rating per calendar month ("recent" feed only)
   version_ratings_programs_brand.csv     rating by app version, with a backlash flag
+  review_bursts_programs_brand.csv       days with an abnormal number of five-star reviews
   theme_matrix_programs_brand.csv        theme share overall / within 1-2 star / within 4-5 star
   competitor_mentions_programs_brand.csv competitor names in reviews, with direction
   competitor_snippets (scratch only)     short context windows for validating the direction rules
@@ -112,7 +113,7 @@ def main():
     keys = sorted(groups, key=lambda k: (app_order.index(k[0]), k[1], 0 if k[2] == "us" else 1, k[2]))
 
     # ------------------------------------------------------------------ per app x store x country
-    stats, monthly, versions = [], [], []
+    stats, monthly, versions, bursts = [], [], [], []
     for key in keys:
         app, store, cc = key
         g = groups[key]
@@ -159,6 +160,20 @@ def main():
         med_day = statistics.median(byday.values()) if byday else 0
         burst_day, burst_n = (byday5s.most_common(1)[0] if byday5s else ("", 0))
         incent = [r for r in g if T.INCENTIVE.search(r["_text"])]
+        nag = [r for r in g if T.PROMPT_NAG.search(r["_text"])]
+        # bursts: days with >= 8 reviews, >= 6x the average daily volume of the recent sample and >= 85 % five-star
+        base = len(rec) / max(span_days, 1)
+        day_rows = defaultdict(list)
+        for r in rec:
+            day_rows[r["date"][:10]].append(r)
+        app_bursts = []
+        for d, rs_ in sorted(day_rows.items()):
+            n5 = sum(1 for r in rs_ if r["rating"] == 5)
+            if len(rs_) >= 8 and len(rs_) >= 6 * base and n5 / len(rs_) >= 0.85:
+                app_bursts.append({"app": app, "store": store, "country": cc, "date": d, "reviews": len(rs_), "five_star": n5,
+                                   "five_star_share": round(n5 / len(rs_), 3), "median_words": statistics.median(r["_words"] for r in rs_),
+                                   "avg_reviews_per_day_recent_sample": round(base, 2), "ratio_to_average_day": round(len(rs_) / base, 1) if base else ""})
+        bursts.extend(app_bursts)
         lens = [len(r["_text"]) for r in rec]
         stats.append({
             "app": app, "store": store, "country": cc, "app_id": r_app_id,
@@ -188,7 +203,10 @@ def main():
             "short_5star_share": share(len(short5), len(rec)),
             "short_5star_share_of_5star": share(len(short5), dist.get(5, 0)),
             "max_short_5star_per_day": burst_n, "max_short_5star_day": burst_day, "median_reviews_per_day": med_day,
-            "incentive_or_prompt_mentions": len(incent),
+            "five_star_burst_days": len(app_bursts),
+            "largest_five_star_burst": (lambda b: f"{b['date']}: {b['reviews']} reviews, {b['five_star']} five-star")(max(app_bursts, key=lambda b: b["reviews"])) if app_bursts else "",
+            "forced_rating_or_review_prompt_complaints": len(nag),
+            "incentive_mentions": len(incent),
         })
         # rating by version (recent sample; versions with >= 8 reviews)
         byv = defaultdict(list)
@@ -209,6 +227,7 @@ def main():
     wcsv("review_stats_programs_brand.csv", list(stats[0].keys()), stats)
     wcsv("monthly_ratings_programs_brand.csv", list(monthly[0].keys()), monthly)
     wcsv("version_ratings_programs_brand.csv", list(versions[0].keys()), versions)
+    wcsv("review_bursts_programs_brand.csv", list(bursts[0].keys()), bursts)
 
     # ------------------------------------------------------------------ theme matrix
     themes = list(T.THEMES) + list(T.SEG_TAGS)

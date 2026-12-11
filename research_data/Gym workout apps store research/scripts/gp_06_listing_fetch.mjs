@@ -13,7 +13,16 @@
 //   developer    gplay.developer({devId, num: 250})    1 request + pagination per developer
 //   developer2   second pass: name-addressed developer page for numeric developer ids (the id page returns at
 //                most 10 apps) and home-storefront retry for developers without a US developer page
-//   devapps      gplay.app({appId}) for portfolio apps that are not in the first-wave listing cache
+//   devapps      gplay.app({appId}) for portfolio apps that are not in the first-wave listing cache (the first
+//                100 apps of each developer page; the store's own list stops at 100)
+//   simcheck     second view of the similar cluster for every 12th app (stability check)
+//   simapps      gplay.app({appId}) for similar-apps targets listed by 3+ set apps and absent from the first wave
+//
+// Run on 11 Dec 2026, 08:12-08:45 UTC, as:
+//   node gp_06_listing_fetch.mjs --steps=datasafety,permissions,similar,developer
+//   node gp_06_listing_fetch.mjs --steps=developer2
+//   node gp_06_listing_fetch.mjs --steps=simcheck,devapps
+//   node gp_06_listing_fetch.mjs --steps=simapps
 //
 // NOTE on `similar`: the scraper's similar() takes the FIRST cluster on the listing page whatever its title,
 // which for many apps is "More by <developer>", and it drops the caller's request options on its second
@@ -22,11 +31,13 @@
 // found on the page and keeps both the apps shown inline on the listing and the first page (up to 50) of the
 // cluster page, in the order returned.
 //
-// Usage: node gp_06_listing_fetch.mjs [--steps=datasafety,permissions,similar,developer,developer2,devapps,simcheck]
+// Usage: node gp_06_listing_fetch.mjs [--steps=datasafety,permissions,similar,developer,developer2,devapps,simcheck,simapps]
 //                                     [--limit=N] [--similar-top=N] [--devapps-cap=N] [--simcheck-every=N]
-//                                     [--refresh-errors]
+//                                     [--simapps-min=N] [--refresh-errors]
 //   simcheck (not in the default steps) takes a second view of the similar-apps cluster for every Nth app,
 //   cached under similar_recheck/, to measure how stable the lists are between two requests.
+//   simapps (not in the default steps; --simapps-min=N, default 3) fetches the listing of every similar-apps
+//   target that at least N set apps list and that the first wave did not fetch.
 //
 // Raw responses are cached OUTSIDE the repo (GP_LISTING_RAW_DIR); a rerun never refetches a cached "ok",
 // "not_found" or "no_similar_cluster" record. Developer contact fields are reduced to a country before any
@@ -54,7 +65,7 @@ const BASE = 'https://play.google.com';
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
 const STEPS = new Set(String(args.steps || 'datasafety,permissions,similar,developer,developer2,devapps').split(','));
 const SIMILAR_TOP = args['similar-top'] ? Number(args['similar-top']) : Infinity;
-const DEVAPPS_CAP = args['devapps-cap'] ? Number(args['devapps-cap']) : 60; // listing fetches per developer portfolio
+const DEVAPPS_CAP = args['devapps-cap'] ? Number(args['devapps-cap']) : 100; // listing fetches per developer portfolio
 
 // ---- scraper + its request / parsing modules ---------------------------------------------------------------
 const gplay = await loadGplay();
@@ -443,5 +454,20 @@ if (STEPS.has('devapps') && !stop) {
   log(`devapps: ${seen.size} portfolio apps within cap ${DEVAPPS_CAP}; ${want.length} need a listing fetch`);
   await runPool(want, 2, ([id, countries]) => guarded('devapps', id, () => fetchApp(id, countries)));
   log(`devapps done — ${JSON.stringify(counters)} http ${http.requests}`);
+}
+if (STEPS.has('simapps') && !stop) {
+  // listings of the apps that several set apps list as similar but that the first wave never fetched
+  const minIn = Number(args['simapps-min'] || 3);
+  const indeg = new Map();
+  for (const r of set) {
+    const rec = readJson(path.join(RAW, 'similar', `${r.app_id}.json`));
+    if (!rec || rec.status !== 'ok') continue;
+    for (const id of new Set((rec.cluster || []).map((x) => x.appId))) if (id !== r.app_id) indeg.set(id, (indeg.get(id) || 0) + 1);
+  }
+  const want = [...indeg.entries()].filter(([id, n]) => n >= minIn).sort((a, b) => b[1] - a[1]).map(([id]) => id)
+    .filter((id) => { const first = readJson(path.join(FIRST_WAVE_APPS, `${id}.json`)); return !(first && first.status === 'ok'); });
+  log(`simapps: ${indeg.size} similar targets, ${want.length} with in-degree >= ${minIn} need a listing fetch`);
+  await runPool(want, 2, (id) => guarded('simapps', id, () => fetchApp(id, ['us'])));
+  log(`simapps done — ${JSON.stringify(counters)} http ${http.requests}`);
 }
 log(`finished${stop ? ' (STOPPED EARLY)' : ''} in ${Math.round((Date.now() - t0) / 1000)} s — http requests through the gate ${http.requests} — ${JSON.stringify(counters)}`);

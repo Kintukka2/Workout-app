@@ -1,0 +1,47 @@
+action,ios_app_id,gp_app_id,confidence,evidence
+reject,1477793138,workoutforwomen.femalefitness.womenworkout.loseweight,,Same publisher (Leap) but a different product: the iOS bundle id is com.leapfitness.HeightIncrease
+reject,1442191346,increaseheightworkout.heightincreaseexercise.tallerexercise,,Same publisher (Leap) but a different product (plank workouts vs height increase)
+reject,459097411,se.virtualtrainer.dumbbell,,Same publisher (Postra) but different products (Suspension vs Dumbbell)
+reject,565080629,se.virtualtrainer.barbell,,Same publisher (Postra) but different products (ViPR vs Barbell)
+reject,565080629,se.virtualtrainer.dumbbell,,Same publisher (Postra) but different products (ViPR vs Dumbbell)
+reject,459097411,se.virtualtrainer.barbell,,Same publisher (Postra) but different products (Suspension vs Barbell)
+reject,459097411,se.virtualtrainer.kettlebell,,Same publisher (Postra) but different products (Suspension vs Kettlebell)
+reject,565080629,se.virtualtrainer.kettlebell,,Same publisher (Postra) but different products (ViPR vs Kettlebell)
+reject,1323917721,com.popularapp.sevenmins,,Same corporate family (ABISHKKING) but different products
+reject,1475466470,dumbbellworkout.dumbbellapp.homeworkout,,Same publisher (Leap) but different products
+reject,869170275,net.workoutinc.hiit_high_intensity_workouts,,Same publisher (Fast Builder / 7M) but different products; the Play app corresponds to iOS id891535485
+reject,6476712925,com.onepeloton.callisto,,Peloton Strength+ is a separate app from the main Peloton app; its own Play listing is com.peloton.draper
+accept,1477793138,increaseheightworkout.heightincreaseexercise.tallerexercise,probable,iOS bundle id com.leapfitness.HeightIncrease; same legal entity on both stores (Leap Health Fitness Limited); the iOS title has since changed to Teen Workout & Meal Plan
+accept,1475466470,workoutforwomen.femalefitness.womenworkout.loseweight,probable,Same legal entity on both stores (Leap Health Fitness Limited); the Play package tokens (women workout + lose weight) match the iOS title; releases 85 days apart; pairing within a multi-app publisher
+accept,1266612768,loseweight.weightloss.workout.fitness,verified,Same legal entity name on both listings (ABISHKKING LIMITED; Play developer name Simple Design Ltd.); first releases 10 days apart (2017-07-31 Play / 2017-08-10 iOS); same 30-day weight-loss concept
+accept,527219710,sworkitapp.sworkit.com,verified,Same developer (Nexercise) and website domain; brand Sworkit in both titles
+accept,949905528,member.android.trxshop,verified,Same website domain (trxtraining.com); iOS bundle com.fisikal.member.trxshop and Play package member.android.trxshop share the trxshop stem; found through Play search 'trx training'
+accept,1288178982,co.future.future,probable,Same developer name (Future Research Inc) and website (future.co); the Play title is Future Pro: Personal Training so it may be a variant of the iOS app Future: Health Coaching
+accept,1510332907,com.fitzeee.menworkout,verified,Play package com.fitzeee.menworkout and iOS bundle com.fitzeee.MenWorkoutsFitzeee; Play legal-entity name equals the iOS developer
+accept,1403698523,com.veevapps.absworkout,verified,Play package com.veevapps.absworkout and iOS bundle com.veevapps.abs-workout; same website domain (veevapps.ru)
+accept,1350534443,com.gymdone.gymworkouttrainer,verified,Play package com.gymdone.gymworkouttrainer and iOS bundle com.gymdone.gymworkoutios; same website domain (gymdone.com); the Play title does not carry the GymDone brand
+accept,1362318909,softin.my.fast.fitness,probable,Same developer and website (VGFIT LLC; vgfit.com) and near-identical title; VGFIT has a second free iOS app (ProFit: Workout Planner id907081984; 43298 US ratings; released 2014) that could be the original counterpart
+accept,6479605427,musclefit.chair.workout.weight.loss.men.calisthenics,probable,Same developer (Next Vision Limited) and MuscleFit brand; store titles differ (Workout Planner MuscleFit vs MuscleFit: Chair Workout); found through Play search
+accept,1453964909,verv.health.fitness.workout.weight.loss,probable,Same developer (Verv Inc) and Verv brand; store titles differ; found through Play search 'verv home fitness'
+accept,1215301573,com.grinasys.fwl,probable,iOS bundle com.grinasys.fitnessnew and Play package com.grinasys.fwl; same website domain (verv.com); titles Home Fitness for Weight Loss vs Weight Loss Fitness by Verv
+accept,1472638797,com.luni.android.fitnesscoach.app,verified,iOS developer Luni; Play developer AndroidLuni with website luni.app and package com.luni.android.fitnesscoach.app; same title Fitness Coach; found through Play search
+accept,1446224156,com.fitnessai.android,verified,Play developer website is fitnessai.com and the App Store page of id1446224156 links fitnessai.com (listing page fetched 11 Dec 2026); near-identical titles; first Play result for 'fitnessai'; the Play developer name is appexgroup
+accept,6762401109,com.krsmanovic.vigor,verified,Same developer surname in both ids (dev.krsmanovic.vigor / com.krsmanovic.vigor) and in both developer names; same Vigor brand
+note,1502936453,,,Not on Google Play: the harvester's Play searches for ladder / ladder strength training / ladder workout app returned no Ladder Technologies listing (note 02); package guess com.ladder.bootcamp returns 404
+note,922744883,,,Not found on Google Play: Play search 'smartgym' (harvester spot check) returned only unrelated publishers; package guess returns 404
+note,601617403,,,Not found on Google Play: searches 'alo moves' and 'alo wellness club' returned no Alo LLC listing; package guesses return 404
+note,536049508,,,Not found on Google Play: search 'full fitness workout trainer' returned no Fulminare listing; package guess returns 404
+note,1608405896,,,Not found on Google Play: search 'top challenger' returned no matching listing; package guess returns 404
+note,1099771240,,,Not found on Google Play: search '30 day fitness bending spoons' returned no listing from the same publisher; package guess returns 404
+note,443646748,,,Paid iOS edition; the publisher's free Android listing (com.skyhealth.fitnessbuddyandroidfree) is matched to the free iOS edition id514780106
+note,952694580,,,China-market app; not searched on Google Play; package guess returns 404
+note,1665617526,,,Unverified possible sibling of the Android app FitAI (homeworkout.fitness.app): both publishers are Turkish joint-stock companies with the same legal-form wording and the ids differ by one token (workout.fitness.app / homeworkout.fitness.app) and first releases are 10 days apart; but the publisher names (Future Soft / Social Tech) and websites (futuresoftcompany.com / fitaiapp.com) differ; not merged
+note,,homeworkout.fitness.app,,No App Store listing found: not in the iOS dataset; bundle-id lookup empty; fitaiapp.com shows no store links; an unverified look-alike from another Turkish publisher exists (id1665617526; not merged)
+note,,com.github.jamesgay.fitnotes,,Android only: the official site links only to Google Play (pricing_matrix.csv / note 04); the App Store apps named FitNotes belong to other developers (id1059245195; id1538896016)
+note,,com.amomedia.madmuscles,,No live App Store listing: the id linked from madmuscles.com (id1526814298) returns HTTP 404 in the US / GB / AU storefronts (pricing_matrix.csv) and the lookup API returns nothing for the US
+note,,com.asianmobile.gymworkout,,No App Store listing found: no same-publisher app in the iOS dataset; bundle-id lookup empty (inconclusive)
+note,,com.imperon.android.gymapp,,No App Store listing found: no same-publisher app in the iOS dataset; bundle-id lookup empty; gymrun.app returned an empty page (inconclusive)
+note,,com.kg.app.sportdiary,,No verified App Store listing: an iOS app named GymKeeper (id6770195631; released May 2026; 0 ratings) comes from a different developer name; bundle-id lookup empty
+note,,com.fitnotesapp.fitnotessupporter,,Donation companion of FitNotes; Android only by design
+note,,com.popularapp.sevenmins,,No same-publisher 7-minute app in the iOS dataset; bundle-id lookup empty (inconclusive)
+note,,dumbbellworkout.dumbbellapp.homeworkout,,No Leap dumbbell app in the iOS dataset (inconclusive)

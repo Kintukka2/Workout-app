@@ -1,0 +1,101 @@
+app,date,version,feature_shipped,source,as_of
+Strong,2025-09-08,6.2.0,Measurement CSV export; exercise details on Apple Watch,https://apps.apple.com/us/app/id464254577,2026-12-11
+Strong,2026-03-19,6.3.0,Template search,https://apps.apple.com/us/app/id464254577,2026-12-11
+Strong,2026-05-28,6.4.0,Calendar and Activity home-screen widgets,https://apps.apple.com/us/app/id464254577,2026-12-11
+Strong,2026-08-12,6.5.0,Live Activity and Dynamic Island for rest timers,https://apps.apple.com/us/app/id464254577,2026-12-11
+Strong,2026-11-19,6.6.0,Faster iPhone-Watch Live Sync; formatted notes,https://apps.apple.com/us/app/id464254577,2026-12-11
+Strong,2026-12-04,Android 6.3,Wear OS app; exercise photos and videos; CSV import; calories to Health Connect,https://play.google.com/store/apps/details?id=io.strongapp.strong&hl=en_US&gl=US,2026-12-11
+Hevy,2026-02,n/a,"Hevy Trainer (algorithmic program generator, Pro); month per secondary review cited in note 08",DATA/tech/ai_feature_table.csv,2026-12-11
+Hevy,2026-08-14,3.1.9,Trainer: program variety and injury management,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-08-20,3.1.10,Redesigned set row with RPE colour scale; progressive overload for reps-only exercises,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-08-28,3.1.11,Gym tagging; choice of split; female templates,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-10-02,3.1.16,Send workouts to ChatGPT and Claude from the finish screen; five more languages,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-10,n/a,Hevy app inside ChatGPT; custom workout keyboard (October community update),https://www.hevyapp.com/community-updates/october-26/,2026-12-11
+Hevy,2026-10-23,3.2.3,Notes rebuilt with pinned exercise notes; Snapchat sharing,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-10-28,3.2.4,Gym Profiles with gym feed and per-exercise leaderboards,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-11-20,3.2.8,Claude connector in Settings; usage-analytics opt-out,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-11-28,3.3.0,Yearly PR badges,https://apps.apple.com/us/app/id1458862350,2026-12-11
+Hevy,2026-12-09,3.4.2,Redesigned Apple Watch and Wear OS apps; integrations hub; 120 Hz scrolling,https://apps.apple.com/us/app/id1458862350 ; https://play.google.com/store/apps/details?id=com.hevy&hl=en_US&gl=US,2026-12-11
+JEFIT,2026-08-18,17.1.0,Mesocycle periodization for self-built plans,https://apps.apple.com/us/app/id449810000,2026-12-11
+JEFIT,2026-09-25,17.2.4,Periodization fully live (Elite); assisted-exercise load logic,https://apps.apple.com/us/app/id449810000,2026-12-11
+JEFIT,2026-10-05,17.2.6,Interval timer auto-logs sets and starts rest,https://apps.apple.com/us/app/id449810000,2026-12-11
+JEFIT,2026-11-10,17.3.4,Automatic sync across web and devices,https://apps.apple.com/us/app/id449810000,2026-12-11
+JEFIT,2026-11-26,17.4.0,Claude connector (ChatGPT followed in 17.4.2 on 3 Dec),https://apps.apple.com/us/app/id449810000,2026-12-11
+JEFIT,2026-12-05,17.4.3,Year in Review 2026,https://apps.apple.com/us/app/id449810000,2026-12-11
+Liftoff,2026-09-03,2.15.6,Ranks on 500+ exercises made free,https://apps.apple.com/us/app/id6448081563,2026-12-11
+Liftoff,2026-10-11,2.17.1,Apple Watch app,https://apps.apple.com/us/app/id6448081563,2026-12-11
+Liftoff,2026-12-08,2.18.7,Plan generator with weekly schedule,https://apps.apple.com/us/app/id6448081563,2026-12-11
+Lyfta,2025-01-31,n/a,Garmin connection; Leaderboard tab; left and right sides count as one set,https://www.lyfta.app/whats-new,2026-12-11
+Lyfta,2025-11-30,n/a,2025 year in review; monthly stats share cards,https://www.lyfta.app/whats-new,2026-12-11
+Lyfta,2026-02-28,n/a,Workout export restored,https://www.lyfta.app/whats-new,2026-12-11
+Lyfta,2026-05-31,n/a,RPE rating on finish; strength ranking; muscle recovery estimates,https://www.lyfta.app/whats-new,2026-12-11
+Lyfta,2026-10-31,n/a,Lock Screen Live Activity that logs sets; iPad support; private profiles,https://www.lyfta.app/whats-new,2026-12-11
+RepCount,2026-07-07,10.4.0,Carry exercise types; export through Shortcuts,https://apps.apple.com/us/app/id594982044,2026-12-11
+RepCount,2026-07-18,10.5.0,Rest timer can start automatically when a set is completed,https://apps.apple.com/us/app/id594982044,2026-12-11
+RepCount,2026-08-12,10.6.0,Timed exercise types (max reps in a set time; reps for time),https://apps.apple.com/us/app/id594982044,2026-12-11
+RepCount,2026-10-23,10.11.0,Calendar in the log; foldable-iPhone layouts,https://apps.apple.com/us/app/id594982044,2026-12-11
+Setgraph,2025-12-09,26.2.0,"Set labels (warm-up, PR, custom); programs on Apple Watch",https://apps.apple.com/us/app/id1209781676,2026-12-11
+Setgraph,2026-03-29,26.4.0,Muscle recovery body overview; muscle-group summaries,https://apps.apple.com/us/app/id1209781676,2026-12-11
+Setgraph,2026-05-20,26.5.0,Streaks with earned rest days,https://apps.apple.com/us/app/id1209781676,2026-12-11
+Setgraph,2026-06-23,26.6.0,"Multisets: supersets, drop sets, circuits",https://apps.apple.com/us/app/id1209781676,2026-12-11
+Setgraph,2026-08-18,26.8.0,Records tab per exercise; share cards,https://apps.apple.com/us/app/id1209781676,2026-12-11
+Setgraph,2026-10-08,27.0.0,Apple Watch sessions with heart rate zones; complication,https://apps.apple.com/us/app/id1209781676,2026-12-11
+Boostcamp,2026-03-14,252,Create programs with AI,https://apps.apple.com/us/app/id1529354455,2026-12-11
+Boostcamp,2026-07-25,263,Community social feed,https://apps.apple.com/us/app/id1529354455,2026-12-11
+Boostcamp,2026-10-02,266,Auto Progression (Pro); similar-exercise swaps,https://apps.apple.com/us/app/id1529354455,2026-12-11
+Boostcamp,2026-11-06,268,History calendar; compare lifts with friends,https://apps.apple.com/us/app/id1529354455,2026-12-11
+Boostcamp,2026-12-02,270,Apple Watch app; Smart Workouts,https://apps.apple.com/us/app/id1529354455,2026-12-11
+StrongLifts 5x5,2026-10-05,4.4.0,"Rebuilt Apple Watch app (Digital Crown, complications, Smart Stack); new home screen",https://apps.apple.com/us/app/id488580022,2026-12-11
+StrongLifts 5x5,2026-10-16,4.4.3,Body weight logging,https://apps.apple.com/us/app/id488580022,2026-12-11
+Symmetry,2026-07-01,7.7.1,"Offline workouts; import from Hevy, Strong, Liftoff; friend challenges",https://apps.apple.com/us/app/id6474446718,2026-12-11
+Symmetry,2026-08-18,7.10.1,Supersets,https://apps.apple.com/us/app/id6474446718,2026-12-11
+Symmetry,2026-10-15,7.16.0,Rep ranges; RPE,https://apps.apple.com/us/app/id6474446718,2026-12-11
+Symmetry,2026-10-26,7.17.0,Measurements and progress photos,https://apps.apple.com/us/app/id6474446718,2026-12-11
+Symmetry,2026-12-09,8.1.0,Year recap,https://apps.apple.com/us/app/id6474446718,2026-12-11
+Alpha Progression,2026-04-30,6.7,Workout Live Activity,https://apps.apple.com/us/app/id1462277793,2026-12-11
+Alpha Progression,2026-06-13 to 2026-09-02,7.0-7.5,Twelve additional languages,https://apps.apple.com/us/app/id1462277793,2026-12-11
+Alpha Progression,2026-11-14,7.7.1,Direct CSV download and copy to clipboard,https://apps.apple.com/us/app/id1462277793,2026-12-11
+StrengthLog,2026-02-17,8.0,Strength Levels,https://apps.apple.com/us/app/id1434229662,2026-12-11
+StrengthLog,2026-10-27,9.1,"Friends feed, MCP integration for AI assistants, Strava",https://apps.apple.com/us/app/id1434229662,2026-12-11
+StrengthLog,2026-11-28,9.2.3,AI assistants can plan workouts in the calendar through MCP,https://apps.apple.com/us/app/id1434229662,2026-12-11
+MacroFactor Workouts,2026-01-12,1.0.1,Launch,https://apps.apple.com/us/app/id6737156524,2026-12-11
+MacroFactor Workouts,2026-01-31,1.1.1,Basic cardio support,https://apps.apple.com/us/app/id6737156524,2026-12-11
+MacroFactor Workouts,2026-05-12,1.2.0,Live Activity; review of workout changes at the end,https://apps.apple.com/us/app/id6737156524,2026-12-11
+MacroFactor Workouts,2026-10-03,1.4.1,"New split options; static, linear, reverse-linear and undulating rep schemes",https://apps.apple.com/us/app/id6737156524,2026-12-11
+MacroFactor Workouts,2026-12-09,1.5.1,500 more exercise videos; advanced generation options,https://apps.apple.com/us/app/id6737156524,2026-12-11
+Liftosaur,2026-07-01,7.6,Timed exercises; Tabata and EMOM circuits,https://apps.apple.com/us/app/id1661880849,2026-12-11
+Liftosaur,2026-09-22,121,Redesigned workout screen with expanding current set; live program updates through API and MCP,https://apps.apple.com/us/app/id1661880849,2026-12-11
+Liftosaur,2026-09-29,122,Heart rate from Apple Watch or AirPods on the workout screen,https://apps.apple.com/us/app/id1661880849,2026-12-11
+Liftosaur,2026-11-16,126,Friends; friends or a coach can edit programs,https://apps.apple.com/us/app/id1661880849,2026-12-11
+Gym WP,2026-07-11,2.3.51,Muscle-fatigue home-screen widgets (Smart Suggestions followed on 18 Jul),https://apps.apple.com/us/app/id1524374229,2026-12-11
+FitnessAI,2026-10-09,25.0,Live Activities for logging sets and rest; light mode,https://apps.apple.com/us/app/id1446224156,2026-12-11
+FitnessAI,2026-11-28,26.0,Time-based exercises,https://apps.apple.com/us/app/id1446224156,2026-12-11
+SmartGym,2026-02-16,7.8.2,Strava connection; workouts from other apps shown,https://apps.apple.com/us/app/id922744883,2026-12-11
+SmartGym,2026-07-23,7.11.2,One-set-at-a-time logging screen; workout keyboard; Smart Action Button,https://apps.apple.com/us/app/id922744883,2026-12-11
+SmartGym,2026-09-16,8.0.3,Natural-language workout creation on phone and watch; Siri AI integration,https://apps.apple.com/us/app/id922744883,2026-12-11
+SmartGym,2026-12-10,8.2,Year In Review in 18 chapters,https://apps.apple.com/us/app/id922744883,2026-12-11
+Zing AI,2025-08-25,1.113.1,Four AI coach personalities in chat,https://apps.apple.com/us/app/id1552207792,2026-12-11
+Zing AI,2026-03-16,1.121.0,"Les Mills library (19 programs, 200+ workouts)",https://apps.apple.com/us/app/id1552207792,2026-12-11
+GymStreak,2026-01-20,6.2.4,Gym ranking system,https://apps.apple.com/us/app/id1371187280,2026-12-11
+GymStreak,2026-04-13,6.3.6,Workout editing by chatting with the AI coach,https://apps.apple.com/us/app/id1371187280,2026-12-11
+Gravl,2026-06-12,1.47,Share editor; progress photos; AI workout summaries,https://apps.apple.com/us/app/id6450921637,2026-12-11
+Gravl,2026-07-11,1.48,Garmin watch app with real-time sync; levels and XP,https://apps.apple.com/us/app/id6450921637,2026-12-11
+Gravl,2026-08-24,1.52,Injury-aware workouts; monthly review stories,https://apps.apple.com/us/app/id6450921637,2026-12-11
+Gravl,2026-09-26,1.53,Workout Focus (blocks distracting apps); rebuilt Apple Watch app; creator plans,https://apps.apple.com/us/app/id6450921637,2026-12-11
+Gravl,2026-11-08,1.54,Readiness score; friend groups with challenges,https://apps.apple.com/us/app/id6450921637,2026-12-11
+JuggernautAI,2026-08-11,3.0.0,"Ground-up rebuild: 0-100 readiness score, habit tracker, Live Activities rest timer",https://apps.apple.com/us/app/id1515756471,2026-12-11
+Ladder,2026-07-08,4.10.1,Plateau alerts per movement,https://apps.apple.com/us/app/id1502936453,2026-12-11
+Ladder,2026-08-30,4.12.1,Flexible weekly plan,https://apps.apple.com/us/app/id1502936453,2026-12-11
+Ladder,2026-10-22,4.15.0,iPad layout,https://apps.apple.com/us/app/id1502936453,2026-12-11
+Ladder,2026-11-04,4.16.2,Edit workout and reusable custom blocks,https://apps.apple.com/us/app/id1502936453,2026-12-11
+Caliber,2025-12-22,5.10.0,Automatic Strava upload; shareable media cards,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Caliber,2026-02-09,5.12.0,Realtime personal bests,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Caliber,2026-07-23,5.15.1,MCP server for ChatGPT and Claude,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Caliber,2026-10-26,5.17.1,Offline Mode; exercise favourites,https://apps.apple.com/us/app/id1482405410,2026-12-11
+Peloton Strength+,2025-03-19,1.6.0,Build custom workouts from scratch,https://apps.apple.com/us/app/id6476712925,2026-12-11
+Peloton Strength+,2025-05-14,1.10.0,Per-exercise history; Live Activity,https://apps.apple.com/us/app/id6476712925,2026-12-11
+Peloton Strength+,2025-06-23,1.11.0,Personalised weight recommendations,https://apps.apple.com/us/app/id6476712925,2026-12-11
+Peloton Strength+,2026-08-20,Android,Android release (US and Canada),https://9to5google.com/2026/08/20/peloton-strength-plus-android-app-release/ ; https://www.onepeloton.com/blog/peloton-strength-plus-app,2026-12-11
+Dr. Muscle,2026-10-10,n/a,"""Dr. Muscle X"" web app workout experience and progress reviews (vendor post)",https://dr-muscle.com/,2026-12-11
+Fitbod,2026,n/a,"Focus Exercises, Exercise Percentiles, Injury Mode, Plate Calculator, Live Heart Rate (founder interview relayed in note 08; store notes say only ""bug fixes"")",DATA/tech/ai_feature_table.csv,2026-12-11
+Future,2026-06-19,n/a,AI-built free app scrapped; service repositioned as health coaching with labs and DEXA,DATA/tech/ai_feature_table.csv ; https://apps.apple.com/us/app/id1288178982,2026-12-11

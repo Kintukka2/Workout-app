@@ -58,6 +58,82 @@ def scrub(s):
     return s or None
 
 
+# --- developer replies: people's names -------------------------------------------------------
+# The fetch script already removes the reviewer's CURRENT display name from the reply.  Replies
+# written to a reviewer whose display name has since changed (or was anonymised by the store to
+# "A Google user") can still open with the old first name ("Hi Greg - ..."), so every capitalised
+# name directly after a greeting is redacted here as well.  Support-staff first names in sign-offs
+# ("Best, <name>", "//<name>", "<name> from the X team") are replaced by "[staff]": they are
+# people's names with no analytic value.
+_L = r"[^\W\d_]"
+_NAME = rf"[A-Z\u00C0-\u00DE]{_L}*(?:['’.-]{_L}+)*"
+GREETING = re.compile(
+    r"^(\s*(?i:hi|hello|hey|hiya|heya|dear|hola|greetings|good (?:morning|afternoon|evening|day)|thanks|thank you|thank u|thx|many thanks|"
+    r"sorry|apologies|oh no|yikes|wow|awesome|great|cheers|welcome|much appreciated|appreciate it)"
+    r"(?i:\s+(?:so much|very much|a lot|again|a ton|kindly))?[,\s]*)"   # only a comma / blank may separate greeting and name
+    rf"({_NAME}(?:\s+{_NAME}){{0,2}})(?=[\s,!.:;)-]|$)")
+GREETING_STOP = {
+    "there", "and", "again", "all", "everyone", "everybody", "friend", "friends", "mate", "buddy", "team", "sir", "madam", "lifter", "user",
+    "thanks", "thank", "sorry", "we", "i", "it", "our", "the", "this", "that", "yes", "no", "unfortunately", "glad", "great", "happy", "please",
+    "you", "your", "for", "so", "very", "much", "a", "as", "if", "in", "on", "to", "hevy", "strong", "jefit", "liftoff", "lyfta", "repcount",
+    "setgraph", "boostcamp", "stronglifts", "fitnotes", "symmetry", "alpha", "strengthlog", "macrofactor", "gym", "stronger", "google",
+    "android", "apple", "ios", "premium", "pro", "could", "can", "what", "which", "when", "how", "have", "has", "is", "are", "was", "did", "do",
+    "just", "its", "it's", "that's", "there's", "i'm", "we're", "we've", "i've", "would", "will", "currently", "at", "by", "from", "with",
+    "not", "sounds", "love", "loved", "appreciate", "wow", "awesome", "well", "ok", "okay", "oh", "hmm", "hm", "sure", "absolutely",
+    "definitely", "also", "any", "some", "good", "nice", "cool", "perfect", "amazing", "fantastic", "here", "now", "today", "hello", "hi",
+    "hey", "five", "star", "stars", "while", "since", "after", "before", "once", "if", "but", "an", "of", "my", "let", "lets", "let's",
+    "understood", "noted", "got", "being", "hearing", "hear", "happy", "wish", "may", "might", "most", "many", "more", "each", "every",
+    "wear", "health", "play", "store", "workout", "workouts", "reviews", "review", "feedback", "really", "truly", "honestly", "actually",
+    "indeed", "certainly", "totally", "hopefully", "luckily", "sadly", "although", "though", "however", "regarding", "about", "per",
+    "agradecemos", "muchas", "gracias", "le", "nos", "lamentamos", "hola", "estimado", "estimada", "obrigado", "obrigada", "danke", "merci",
+}
+BRANDS = r"(?:Lyfta|Hevy|Strong|JEFIT|Jefit|Liftoff|Boostcamp|Setgraph|RepCount|StrengthLog|Symmetry|Stronger|Gym WP|Alpha Progression|MacroFactor|StrongLifts|Stronglifts)"
+SIGNOFF_WORDS = (r"(?i:best regards|kind regards|warm regards|best wishes|all the best|best|regards|br|cheers|sincerely|thanks|thank you|mvh|"
+                 r"vänliga hälsningar|med vänlig hälsning|hälsningar|un saludo|saludos|atentamente|cordialement|viele grüße|grüße|lg)")
+FINAL_WORD_STOP = {"thanks", "cheers", "regards", "best", "enjoy", "team", "support", "pro", "premium", "discord", "inbox", "english",
+                   "lyfta", "hevy", "strong", "jefit", "liftoff", "boostcamp", "setgraph", "repcount", "strengthlog", "symmetry", "stronger",
+                   "macrofactor", "stronglifts", "android", "ios", "google", "apple", "settings", "feedback", "gracias", "saludos"}
+SIGNOFFS = [
+    (re.compile(rf"(//\s*){_NAME}(\s*)$"), r"\1[staff]\2"),
+    (re.compile(rf"\b{_NAME}(,?\s+(?:(?:from|at|with|of|de|van|von|fra|från)\s+)?(?:the\s+)?{BRANDS}(?:\s+(?:[Tt]eam|[Ss]upport(?: [Tt]eam)?|app))?\s*[.!]?\s*)$"), r"[staff]\1"),
+    (re.compile(rf"([–—-]\s*){_NAME}(,? (?i:co-?founder|founder|ceo|cto|developer|support)\b[^.!?]*)$"), r"\1[staff]\2"),
+    (re.compile(rf"(\b{SIGNOFF_WORDS}[,!.]?\s+){_NAME}(?: {_NAME})?(\s*[.!]?\s*)$"), r"\1[staff]\2"),
+    (re.compile(rf"(\s[-–—~]\s?){_NAME}(\s*)$"), r"\1[staff]\2"),
+]
+FINAL_WORD = re.compile(rf"([.!?)]\s+)({_NAME})(\s*[.!]?\s*)$")   # "... experiencing. Jason"
+LOOSE_SIGNOFF = re.compile(rf"(\b(?:Best regards|Kind regards?|Best|BR|Cheers|Regards|Mvh)\s*[,/]?\s*)({_NAME})\b")
+ROLE_AFTER_NAME = re.compile(rf"\b({_NAME})(\s*(?:,|—|–|-)\s*(?:(?i:co-?founder|founder|ceo)\b|{BRANDS} [Tt]eam\b))")
+SLASH_NAME = re.compile(rf"(//\s*){_NAME}\b")
+
+
+def scrub_reply(s):
+    s = scrub(s)
+    if not s:
+        return s
+    m = GREETING.match(s)
+    if m:
+        first = re.split(r"\s+", m.group(2))[0].lower().strip(".,")
+        if first not in GREETING_STOP and "[" not in m.group(2):
+            s = s[:m.start(2)] + "[name]" + s[m.end(2):]
+    done = False
+    for rx, rep in SIGNOFFS:
+        s2 = rx.sub(rep, s)
+        if s2 != s:
+            s, done = s2, True
+            break
+    if not done:
+        m = FINAL_WORD.search(s)
+        if m and m.group(2).lower() not in FINAL_WORD_STOP and m.group(2).lower() not in GREETING_STOP:
+            s = s[:m.start(2)] + "[staff]" + s[m.end(2):]
+    # odd formats anywhere in the reply: "Best ,<name>", "BR/<name>", "<name>, Co-founder", "<name> — X team", "//<name> //"
+    def _staff(m):
+        return m.group(0) if m.group(2).lower() in (GREETING_STOP | FINAL_WORD_STOP) else m.group(1) + "[staff]"
+    s = LOOSE_SIGNOFF.sub(_staff, s)
+    s = ROLE_AFTER_NAME.sub(lambda m: "[staff]" + m.group(2), s)
+    s = SLASH_NAME.sub(r"\1[staff]", s)
+    return s
+
+
 def to_utc(s):
     """ISO timestamp with offset -> 'YYYY-MM-DDTHH:MM:SSZ' (UTC)."""
     if not s:
@@ -145,7 +221,7 @@ def load_gp():
                 "title": None,
                 "text": scrub(e.get("text")),
                 "thumbs_up": to_int(e.get("thumbs_up")),
-                "developer_reply": scrub(e.get("reply_text")),
+                "developer_reply": scrub_reply(e.get("reply_text")),
                 "reply_date": to_utc(e.get("reply_date")),
                 "vote_count": None,
                 "_tags": {tag},
@@ -153,6 +229,58 @@ def load_gp():
             merged[key] = rec
             order.append(key)
     return [merged[k] for k in order]
+
+
+def write_store_ratings():
+    """store_ratings_trackers.csv: the store-reported rating average and count per app / store /
+    storefront, used as the all-time benchmark by the statistics script.
+    App Store: iTunes lookup API (RAW/ios/lookup_{cc}.json.gz, fetched 11 Dec 2026).
+    Google Play: android/gp_apps_master.json (listing fetched 11 Dec 2026): `score` is the average
+    shown in the US storefront, hist_1..5 the ratings histogram; hist_mean is the plain mean of that
+    histogram (own calculation)."""
+    import csv
+    rows = []
+    for cc in ("us", "gb", "au"):
+        path = os.path.join(RAW, "ios", f"lookup_{cc}.json.gz")
+        if not os.path.exists(path):
+            continue
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            c = json.load(f)
+        by = {x["app_id"]: x for x in c["body"]}
+        for a in CFG["apps"]:
+            x = by.get(a["ios_id"] or "")
+            if not x:
+                continue
+            if cc != "us" and cc not in a.get("ios_extra_countries", []):
+                continue
+            rows.append({"app": a["app"], "store": "app_store", "country": cc, "app_id": a["ios_id"],
+                         "store_avg_rating": round(x["avg_rating"], 3) if x.get("avg_rating") is not None else "",
+                         "store_rating_count": x.get("rating_count", ""), "store_written_reviews": "",
+                         "hist_1": "", "hist_2": "", "hist_3": "", "hist_4": "", "hist_5": "", "hist_mean": "",
+                         "current_version": x.get("version", ""), "current_version_released": (x.get("current_version_release_date") or "")[:10],
+                         "source": f"itunes.apple.com/lookup?country={cc} (store-reported)", "as_of": c["_meta"]["fetched_at"][:10]})
+    gp_master = os.path.normpath(os.path.join(HERE, "..", "android", "gp_apps_master.json"))
+    if os.path.exists(gp_master):
+        M = {x["app_id"]: x for x in json.load(open(gp_master, encoding="utf-8"))}
+        for a in CFG["apps"]:
+            x = M.get(a["gp_id"] or "")
+            if not x:
+                continue
+            h = [x.get(f"hist_{i}") or 0 for i in range(1, 6)]
+            hm = round(sum((i + 1) * v for i, v in enumerate(h)) / sum(h), 3) if sum(h) else ""
+            rows.append({"app": a["app"], "store": "google_play", "country": "us", "app_id": a["gp_id"],
+                         "store_avg_rating": x.get("score", ""), "store_rating_count": x.get("ratings", ""), "store_written_reviews": x.get("reviews", ""),
+                         "hist_1": h[0], "hist_2": h[1], "hist_3": h[2], "hist_4": h[3], "hist_5": h[4], "hist_mean": hm,
+                         "current_version": x.get("version", ""), "current_version_released": x.get("updated_date", ""),
+                         "source": "android/gp_apps_master.json (store-reported listing, US storefront)", "as_of": (x.get("detail_fetched_at_utc") or "")[:10]})
+    order = {a["app"]: a["order"] for a in CFG["apps"]}
+    rows.sort(key=lambda r: (order[r["app"]], r["store"], r["country"] != "us", r["country"]))
+    out = os.path.join(OUT_DIR, "store_ratings_trackers.csv")
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"wrote {len(rows)} rows -> {out}")
 
 
 def main():
@@ -173,6 +301,7 @@ def main():
             counts[k] = counts.get(k, 0) + 1
     size = os.path.getsize(OUT)
     print(f"wrote {n} reviews -> {OUT} ({size/1e6:.2f} MB)")
+    write_store_ratings()
     for k in sorted(counts, key=lambda k: (order[k[0]], k[1], k[2])):
         print(f"  {k[0]:45s} {k[1]:12s} {k[2]}  {counts[k]}")
 

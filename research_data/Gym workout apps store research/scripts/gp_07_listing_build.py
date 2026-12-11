@@ -228,8 +228,9 @@ RC_COMPILED = {k: re.compile(v, re.I) for k, v in RC_THEMES.items()}
 def recent_change_features(txt):
     t = html.unescape(re.sub(r'<br\s*/?>', '\n', txt or '')).strip()
     f = {'rc_len': len(t), 'rc_empty': len(t) == 0}
+    body = re.sub(r"what(’|')?s new[^\n:.!]*[:.!]?", ' ', t, flags=re.I)  # the "What's new" header is not a theme
     for k, rx in RC_COMPILED.items():
-        f[k] = bool(rx.search(t)) if t else False
+        f[k] = bool(rx.search(body)) if t else False
     specific = [k for k in RC_THEMES if k not in ('rc_bug_fixes', 'rc_performance', 'rc_improvements_generic') and f[k]]
     # boilerplate = a short note that only speaks of fixes / performance / improvements
     f['rc_generic_only'] = bool(t) and not specific and len(t) <= 200 and (f['rc_bug_fixes'] or f['rc_performance'] or f['rc_improvements_generic'])
@@ -390,7 +391,11 @@ def permissions(app_id):
 # 5. Per-app table
 # ------------------------------------------------------------------------------------------------------------
 def shot_classes(dims):
-    out = {'screenshots_phone_like': 0, 'screenshots_tablet_like': 0, 'screenshots_square_watch': 0, 'screenshots_unknown_size': 0}
+    """dims: [height, width] of every screenshot on the listing (all device types merged, phone set first).
+    Play allows at most 8 screenshots per device type, so a count above 8 in one shape class means that several
+    device sets share that shape; screenshots_phone_set_estimate caps the phone-shaped count at 8."""
+    out = {'screenshots_phone_like': 0, 'screenshots_tablet_like': 0, 'screenshots_square_watch': 0, 'screenshots_landscape': 0,
+           'screenshots_unknown_size': 0}
     groups = set()
     for d in dims or []:
         if not d or len(d) < 2 or not d[0] or not d[1]:
@@ -398,6 +403,8 @@ def shot_classes(dims):
             continue
         groups.add(tuple(d))
         r = max(d) / min(d)
+        if d[1] > d[0] * 1.1:
+            out['screenshots_landscape'] += 1
         if r < 1.1:
             out['screenshots_square_watch'] += 1
         elif r < 1.65:
@@ -405,6 +412,7 @@ def shot_classes(dims):
         else:
             out['screenshots_phone_like'] += 1
     out['screenshot_size_groups'] = len(groups)
+    out['screenshots_phone_set_estimate'] = min(8, out['screenshots_phone_like'])
     return out
 
 
@@ -500,8 +508,9 @@ for _, s in aset.iterrows():
     r['description_words'] = len(desc.split())
     r['screenshots_total'] = len(raw.get('screenshots') or []) if raw else None
     r.update(shot_classes(snap.get('screenshots')) if snap else {'screenshots_phone_like': None, 'screenshots_tablet_like': None,
-                                                                 'screenshots_square_watch': None, 'screenshots_unknown_size': None,
-                                                                 'screenshot_size_groups': None})
+                                                                 'screenshots_square_watch': None, 'screenshots_landscape': None,
+                                                                 'screenshots_unknown_size': None, 'screenshot_size_groups': None,
+                                                                 'screenshots_phone_set_estimate': None})
     r['has_video'] = bool(raw.get('video')) or bool(snap.get('video'))
     r['has_header_image'] = bool(raw.get('headerImage'))
     r['has_developer_website'] = bool(raw.get('developerWebsite'))
@@ -606,7 +615,7 @@ for dev_id, grp in aset.groupby('developer_id', sort=False):
         'high_volume_publisher': name in hv_pubs,
         'developer_page_status': rec.get('status', 'not_fetched'), 'developer_page_storefront': page_country,
         'apps_in_set': len(set_ids), 'set_segments': '; '.join(f'{k} {v}' for k, v in seg_counts.most_common()),
-        'apps_on_developer_page': len(page_ids), 'developer_page_capped_at_250': bool(rec.get('capped_at_250')),
+        'apps_on_developer_page': len(page_ids), 'developer_page_list_capped': len(page_ids) >= 100,
         'set_apps_missing_from_page': sum(1 for a in set_ids if a not in page_ids),
         'portfolio_apps': len(all_ids), 'portfolio_apps_with_listing': det_n,
         'combined_max_installs': inst_sum, 'combined_ratings': rat_sum,
@@ -614,6 +623,7 @@ for dev_id, grp in aset.groupby('developer_id', sort=False):
         'top_app_id': top[0], 'top_app_title': top[2], 'top_app_max_installs': top[1] if top[1] >= 0 else None,
         'top_app_share_of_installs': round(top[1] / inst_sum, 3) if inst_sum else None,
         'health_fitness_apps': hf_n, 'other_genre_apps': det_n - hf_n,
+        'health_fitness_share_of_apps': round(hf_n / det_n, 2) if det_n else None,
         'genres': '; '.join(f'{k} {v}' for k, v in genres.most_common(6)),
         'paid_apps': paid_n, 'ad_supported_apps': ads_n, 'iap_apps': iap_n,
         'first_release_year': min(rel_years) if rel_years else None, 'latest_release_year': max(rel_years) if rel_years else None,
@@ -624,24 +634,30 @@ DA = pd.DataFrame(dev_app_rows)
 
 # publisher type (analyst rule; see data dictionary)
 port_n = dict(zip(D['developer_id'], D['portfolio_apps']))
+port_hf = dict(zip(D['developer_id'], D['health_fitness_share_of_apps']))
 
 
 def publisher_type(row, dev_id):
-    if row['high_volume_publisher']:
-        return 'high_volume_studio'
+    """Ordered rules. Segment and first-wave flags come first, then the size and genre mix of the developer page."""
+    n = port_n.get(dev_id, 0)
+    hf = port_hf.get(dev_id)
     if row['segment'] == 'gym_chain_member':
         return 'gym_operator_or_aggregator'
     if row['segment'] == 'coaching_platform_b2b':
         return 'b2b_software_vendor'
+    if n >= 10 and hf is not None and hf < 0.5:
+        return 'generalist_app_publisher'      # 10+ apps, most of them outside Health & Fitness
+    if row['high_volume_publisher'] or n >= 10:
+        return 'fitness_portfolio_publisher'         # first-wave high-volume home-workout publishers, or 10+ mostly-fitness apps
     if row['subsegment'] == 'brand_or_influencer':
         return 'brand_or_creator'
-    n = port_n.get(dev_id, 0)
-    return 'single_app_specialist' if n <= 1 else 'small_portfolio_specialist' if n <= 5 else 'multi_app_publisher'
+    return 'single_app_specialist' if n <= 1 else 'small_portfolio_specialist'  # 2-9 apps
 
 
 dev_id_of = dict(zip(aset['app_id'], aset['developer_id']))
 T['publisher_type'] = [publisher_type(r, dev_id_of[r['app_id']]) for _, r in T.iterrows()]
 T['dev_portfolio_apps'] = [port_n.get(dev_id_of[a]) for a in T['app_id']]
+T['dev_portfolio_hf_share'] = [port_hf.get(dev_id_of[a]) for a in T['app_id']]
 dcomb = dict(zip(D['developer_id'], D['combined_max_installs']))
 T['dev_combined_max_installs'] = [dcomb.get(dev_id_of[a]) for a in T['app_id']]
 T['app_share_of_dev_installs'] = [round(mi / dcomb[dev_id_of[a]], 3) if dcomb.get(dev_id_of[a]) else None for a, mi in zip(T['app_id'], T['max_installs'])]
@@ -705,18 +721,42 @@ E = pd.DataFrame(edges)
 seg_of = dict(zip(T['app_id'], T['segment']))
 title_of = dict(zip(T['app_id'], T['title']))
 dev_name_of = dict(zip(T['app_id'], T['developer']))
+
+
+def node_segment(a):
+    return seg_of.get(a) or (master[a]['segment'] if a in master and master[a].get('segment') else 'not_in_first_wave_dataset')
+
+
+_node_cache = {}
+
+
+def node_listing(a):
+    """Listing facts for any graph node: first-wave master, else a cached listing fetched by this job."""
+    if a not in _node_cache:
+        d, src, _ = listing_details(a)
+        if d:
+            rd = parse_released(d.get('released'))
+            _node_cache[a] = {'genre_id': d.get('genreId'), 'max_installs': d.get('maxInstalls'), 'ratings': d.get('ratings'),
+                              'score': round(d['score'], 2) if d.get('score') else None, 'released_date': str(rd) if rd else '',
+                              'listing_source': src}
+        else:
+            _node_cache[a] = {'genre_id': None, 'max_installs': None, 'ratings': None, 'score': None, 'released_date': '', 'listing_source': src}
+    return _node_cache[a]
+
+
 if len(E):
     E['source_title'] = E['source_app_id'].map(title_of)
     E['source_segment'] = E['source_app_id'].map(seg_of)
     E['source_in_top80'] = E['source_app_id'].isin(TOP80)
     E['target_in_set'] = E['target_app_id'].isin(SET)
-    E['target_segment'] = [seg_of.get(t) or (master[t]['segment'] if t in master and master[t].get('segment') else 'not_in_first_wave_dataset') for t in E['target_app_id']]
-    E['target_max_installs'] = [master[t]['max_installs'] if t in master and master[t].get('max_installs') != '' else None for t in E['target_app_id']]
+    E['target_segment'] = [node_segment(t) for t in E['target_app_id']]
+    E['target_genre_id'] = [node_listing(t)['genre_id'] for t in E['target_app_id']]
+    E['target_max_installs'] = [node_listing(t)['max_installs'] for t in E['target_app_id']]
     E['same_developer'] = [dev_name_of[s] == d for s, d in zip(E['source_app_id'], E['target_developer'])]
     E['target_title_class'] = [title_class(t) for t in E['target_title']]
 T['similar_status'] = T['app_id'].map(sim_status)
 
-# ---- Louvain community detection (deterministic; undirected, unweighted union of similar links) ----------------
+# ---- Louvain community detection (deterministic) ----------------------------------------------------------------
 
 
 def louvain(adj):
@@ -768,7 +808,6 @@ def louvain(adj):
     for i, (c, ms) in enumerate(sorted(members.items(), key=lambda kv: (-len(kv[1]), str(kv[0])))):
         for x in ms:
             part[x] = i + 1
-    # modularity on the original graph
     k = {u: sum(nb.values()) for u, nb in adj.items()}
     m2 = sum(k.values())
     q = 0.0
@@ -784,17 +823,79 @@ def louvain(adj):
     return part, q
 
 
-community = {}
-if len(E):
+def build_adj(df, weighted):
+    """Undirected graph of similar links. Weighted: each link counts 1/sqrt(position), so the apps Google lists first
+    weigh most; a reciprocated link adds both weights."""
     adj = collections.defaultdict(dict)
-    for s_, t_ in zip(E['source_app_id'], E['target_app_id']):
-        adj[s_][t_] = 1.0
-        adj[t_][s_] = 1.0
-    community, modularity = louvain(adj)
-    E['source_community'] = E['source_app_id'].map(community)
-    E['target_community'] = E['target_app_id'].map(community)
-    STATS['similar_modularity'] = round(modularity, 3)
-T['similar_community'] = T['app_id'].map(community)
+    for s_, t_, r_, rr_ in zip(df['source_app_id'], df['target_app_id'], df['rank'], df['rail_rank']):
+        pos = r_ if not pd.isna(r_) else rr_
+        w = 1.0 / math.sqrt(pos) if weighted else 1.0
+        adj[s_][t_] = adj[s_].get(t_, 0.0) + w
+        adj[t_][s_] = adj[t_].get(s_, 0.0) + w
+    return adj
+
+
+def adjusted_rand(p1, p2, keys):
+    def c2(n):
+        return n * (n - 1) / 2.0
+    n = len(keys)
+    cont = collections.Counter((p1[k], p2[k]) for k in keys)
+    a = collections.Counter(p1[k] for k in keys)
+    b = collections.Counter(p2[k] for k in keys)
+    s_ab = sum(c2(v) for v in cont.values())
+    s_a = sum(c2(v) for v in a.values())
+    s_b = sum(c2(v) for v in b.values())
+    exp = s_a * s_b / c2(n) if n > 1 else 0
+    mx = (s_a + s_b) / 2.0
+    return (s_ab - exp) / (mx - exp) if mx != exp else 1.0
+
+
+# community labels are attached through anchor apps (analyst naming; the grouping itself is the algorithm's)
+ANCHORS = [
+    ('com.hevy', 'gym_strength_core'),
+    ('loseweightapp.loseweightappforwomen.womenworkoutathome', 'womens_weight_loss_home_workout'),
+    ('homeworkout.homeworkouts.noequipment', 'mens_muscle_home_workout'),
+    ('com.planetfitness', 'us_gym_chains_and_local_services'),
+    ('cc.dreamspark.intervaltimer', 'timers_and_utilities'),
+    ('com.classpass.classpass', 'booking_aggregators_and_gym_software'),
+    ('com.fiton.android', 'wellness_classes_and_mindfulness'),
+    ('club.symmetry.application', 'nutrition_and_body_composition_adjacent'),
+    ('com.cc.alive', 'lifestyle_miscellany'),
+]
+community, community_unw, core_sub = {}, {}, {}
+comm_label = {}
+if len(E):
+    community, modularity = louvain(build_adj(E, True))
+    community_unw, modularity_unw = louvain(build_adj(E, False))
+    used = set()
+    for anchor, label in ANCHORS:
+        c = community.get(anchor)
+        if c is not None and c not in used:
+            comm_label[c] = label
+            used.add(c)
+    for c in set(community.values()):
+        comm_label.setdefault(c, f'other_{c}')
+    E['source_community'] = E['source_app_id'].map(community).map(comm_label)
+    E['target_community'] = E['target_app_id'].map(community).map(comm_label)
+    set_nodes = [a for a in SET_IDS if a in community]
+    STATS['similar_graph'] = {
+        'nodes': len(community), 'links': int(len(E)), 'sources_with_similar_cluster': int(E['source_app_id'].nunique()),
+        'communities_weighted': len(set(community.values())), 'modularity_weighted': round(modularity, 3),
+        'communities_unweighted': len(set(community_unw.values())), 'modularity_unweighted': round(modularity_unw, 3),
+        'adjusted_rand_weighted_vs_unweighted_set_apps': round(adjusted_rand(community, community_unw, set_nodes), 3),
+    }
+    # second level inside the gym / strength core
+    core_c = community.get('com.hevy')
+    core_nodes = {n for n, c in community.items() if c == core_c}
+    sub_e = E[E['source_app_id'].isin(core_nodes) & E['target_app_id'].isin(core_nodes)]
+    if len(sub_e):
+        core_sub, q_sub = louvain(build_adj(sub_e, True))
+        STATS['similar_graph']['core_nodes'] = len(core_nodes)
+        STATS['similar_graph']['core_subcommunities'] = len(set(core_sub.values()))
+        STATS['similar_graph']['core_modularity'] = round(q_sub, 3)
+T['similar_community'] = T['app_id'].map(community).map(comm_label)
+T['similar_community_unweighted_id'] = T['app_id'].map(community_unw)
+T['similar_core_subgroup'] = T['app_id'].map(core_sub)
 
 # in-degree tables
 if len(E):
@@ -804,28 +905,58 @@ if len(E):
         'in_degree_all_sources': g_all['source_app_id'].nunique(),
         'in_degree_top80_sources': Ec[Ec['source_in_top80']].groupby('target_app_id')['source_app_id'].nunique(),
         'in_degree_other_developers': Ec[~Ec['same_developer']].groupby('target_app_id')['source_app_id'].nunique(),
+        'in_degree_top10_positions': Ec[Ec['rank'] <= 10].groupby('target_app_id')['source_app_id'].nunique(),
         'rail_in_degree': E[E['on_listing_rail']].groupby('target_app_id')['source_app_id'].nunique(),
         'mean_rank': g_all['rank'].mean().round(1),
         'source_segments': g_all['source_segment'].agg(lambda x: '; '.join(f'{SEG_SHORT[k]} {v}' for k, v in collections.Counter(x).most_common())),
-    }).fillna({'in_degree_top80_sources': 0, 'in_degree_other_developers': 0, 'rail_in_degree': 0}).reset_index()
-    for c in ('in_degree_top80_sources', 'in_degree_other_developers', 'rail_in_degree'):
-        indeg[c] = indeg[c].astype(int)
+    }).reset_index()
+    for c in ('in_degree_top80_sources', 'in_degree_other_developers', 'in_degree_top10_positions', 'rail_in_degree'):
+        indeg[c] = indeg[c].fillna(0).astype(int)
     indeg['title'] = [title_of.get(a) or node_title.get(a) for a in indeg['target_app_id']]
     indeg['developer'] = [dev_name_of.get(a) or node_dev.get(a) for a in indeg['target_app_id']]
     indeg['in_app_set'] = indeg['target_app_id'].isin(SET)
-    indeg['segment'] = [seg_of.get(t) or (master[t]['segment'] if t in master and master[t].get('segment') else 'not_in_first_wave_dataset') for t in indeg['target_app_id']]
-    indeg['max_installs'] = [master[t]['max_installs'] if t in master and master[t].get('max_installs') != '' else None for t in indeg['target_app_id']]
-    indeg['community'] = indeg['target_app_id'].map(community)
+    indeg['in_first_wave_universe'] = indeg['target_app_id'].isin(universe)
+    indeg['in_first_wave_master'] = indeg['target_app_id'].isin(master)
+    indeg['segment'] = [node_segment(t) for t in indeg['target_app_id']]
+    for col in ('genre_id', 'max_installs', 'ratings', 'score', 'released_date', 'listing_source'):
+        indeg[col] = [node_listing(t)[col] for t in indeg['target_app_id']]
+    indeg['title_class'] = [title_class(t) for t in indeg['title']]
+    indeg['community'] = indeg['target_app_id'].map(community).map(comm_label)
     indeg = indeg.sort_values(['in_degree_all_sources', 'in_degree_top80_sources', 'rail_in_degree'], ascending=False).reset_index(drop=True)
-    T = T.merge(indeg[['target_app_id', 'in_degree_all_sources', 'in_degree_top80_sources', 'in_degree_other_developers', 'rail_in_degree']]
+    T = T.merge(indeg[['target_app_id', 'in_degree_all_sources', 'in_degree_top80_sources', 'in_degree_other_developers', 'in_degree_top10_positions', 'rail_in_degree']]
                 .rename(columns={'target_app_id': 'app_id', 'in_degree_all_sources': 'similar_in_degree_all', 'in_degree_top80_sources': 'similar_in_degree_top80',
-                                 'in_degree_other_developers': 'similar_in_degree_other_devs', 'rail_in_degree': 'similar_rail_in_degree'}), on='app_id', how='left')
-    for c in ('similar_in_degree_all', 'similar_in_degree_top80', 'similar_in_degree_other_devs', 'similar_rail_in_degree'):
+                                 'in_degree_other_developers': 'similar_in_degree_other_devs', 'in_degree_top10_positions': 'similar_in_degree_top10_positions',
+                                 'rail_in_degree': 'similar_rail_in_degree'}), on='app_id', how='left')
+    for c in ('similar_in_degree_all', 'similar_in_degree_top80', 'similar_in_degree_other_devs', 'similar_in_degree_top10_positions', 'similar_rail_in_degree'):
         T[c] = T[c].fillna(0).astype(int)
     out_n = Ec.groupby('source_app_id')['target_app_id'].nunique()
     T['similar_out_n'] = T['app_id'].map(out_n).fillna(0).astype(int)
     T['similar_out_in_set_n'] = T['app_id'].map(Ec[Ec['target_in_set']].groupby('source_app_id')['target_app_id'].nunique()).fillna(0).astype(int)
     T['similar_out_same_dev_n'] = T['app_id'].map(Ec[Ec['same_developer']].groupby('source_app_id')['target_app_id'].nunique()).fillna(0).astype(int)
+    T['similar_out_hf_genre_pct'] = T['app_id'].map(
+        Ec[Ec['target_genre_id'].notna()].groupby('source_app_id')['target_genre_id'].agg(lambda x: round(100 * (x == 'HEALTH_AND_FITNESS').mean(), 1)))
+
+    # stability of the lists: second view of every Nth app (similar_recheck cache)
+    stab = []
+    for aid in SET_IDS:
+        r1 = jload(RAW / 'similar' / f'{aid}.json')
+        r2 = jload(RAW / 'similar_recheck' / f'{aid}.json')
+        if not r1 or not r2 or r1.get('status') != 'ok' or r2.get('status') != 'ok':
+            continue
+        l1 = [x['appId'] for x in r1['cluster']]
+        l2 = [x['appId'] for x in r2['cluster']]
+        s1, s2 = set(l1), set(l2)
+        stab.append({'app_id': aid, 'title': title_of[aid], 'first_view_utc': r1['fetched_at'], 'second_view_utc': r2['fetched_at'],
+                     'first_n': len(l1), 'second_n': len(l2), 'overlap_n': len(s1 & s2),
+                     'jaccard': round(len(s1 & s2) / len(s1 | s2), 3) if s1 | s2 else None,
+                     'top10_overlap_n': len(set(l1[:10]) & set(l2[:10])), 'same_order_top10': l1[:10] == l2[:10],
+                     'rail_overlap_n': len({x['appId'] for x in r1['inline']} & {x['appId'] for x in r2['inline']})})
+    if stab:
+        write_csv('gp_similar_stability_check.csv', stab)
+        STATS['similar_stability'] = {'apps_rechecked': len(stab), 'median_jaccard': med([x['jaccard'] for x in stab], 3),
+                                      'min_jaccard': min(x['jaccard'] for x in stab),
+                                      'median_top10_overlap': med([x['top10_overlap_n'] for x in stab], 1),
+                                      'median_rail_overlap_of_6': med([x['rail_overlap_n'] for x in stab], 1)}
 
 # ------------------------------------------------------------------------------------------------------------
 # 8. Write the main datasets
@@ -843,10 +974,16 @@ write_csv('gp_permissions.csv', PM, ['app_id', 'title', 'segment', 'publisher_ty
 if len(E):
     write_csv('gp_similar_edges.csv', E.sort_values(['source_app_id', 'rank', 'rail_rank']),
               ['source_app_id', 'source_title', 'source_segment', 'source_in_top80', 'rank', 'on_listing_rail', 'rail_rank', 'target_app_id',
-               'target_title', 'target_developer', 'target_segment', 'target_in_set', 'same_developer', 'target_title_class', 'target_max_installs',
-               'target_score', 'source_community', 'target_community'])
-    write_csv('gp_similar_indegree.csv', indeg, ['target_app_id', 'title', 'developer', 'segment', 'in_app_set', 'max_installs', 'in_degree_all_sources',
-                                                 'in_degree_top80_sources', 'in_degree_other_developers', 'rail_in_degree', 'mean_rank', 'source_segments', 'community'])
+               'target_title', 'target_developer', 'target_segment', 'target_in_set', 'same_developer', 'target_title_class', 'target_genre_id',
+               'target_max_installs', 'target_score', 'source_community', 'target_community'])
+    write_csv('gp_similar_indegree.csv', indeg, ['target_app_id', 'title', 'developer', 'segment', 'in_app_set', 'in_first_wave_universe', 'in_first_wave_master',
+                                                 'genre_id', 'max_installs', 'ratings', 'score', 'released_date', 'listing_source', 'in_degree_all_sources',
+                                                 'in_degree_top80_sources', 'in_degree_other_developers', 'in_degree_top10_positions', 'rail_in_degree', 'mean_rank',
+                                                 'source_segments', 'title_class', 'community'])
+    hubs = indeg[(~indeg['in_first_wave_universe']) & (indeg['in_degree_all_sources'] >= 10)]
+    write_csv('gp_similar_hubs_outside_universe.csv', hubs, ['target_app_id', 'title', 'developer', 'in_first_wave_master', 'segment', 'genre_id', 'max_installs', 'ratings',
+                                                              'score', 'released_date', 'in_degree_all_sources', 'in_degree_top80_sources', 'in_degree_top10_positions',
+                                                              'rail_in_degree', 'mean_rank', 'source_segments', 'community'])
 write_csv('gp_developer_portfolios.csv', D)
 write_csv('gp_developer_portfolio_apps.csv', DA, ['developer', 'developer_id', 'app_id', 'title', 'on_developer_page', 'page_rank', 'in_app_set', 'listing_source',
                                                   'detail_storefront', 'genre_id', 'max_installs', 'installs_bucket', 'ratings', 'score', 'free', 'offers_iap', 'ad_supported',
@@ -856,7 +993,7 @@ write_csv('gp_developer_portfolio_apps.csv', DA, ['developer', 'developer_id', '
 # 9. Summary tables
 # ------------------------------------------------------------------------------------------------------------
 GROUPS = [(s, T[T['segment'] == s]) for s in SEGS] + [('ALL', T)]
-PT_ORDER = ['single_app_specialist', 'small_portfolio_specialist', 'multi_app_publisher', 'brand_or_creator', 'high_volume_studio',
+PT_ORDER = ['single_app_specialist', 'small_portfolio_specialist', 'brand_or_creator', 'fitness_portfolio_publisher', 'generalist_app_publisher',
             'gym_operator_or_aggregator', 'b2b_software_vendor']
 PGROUPS = [(p, T[T['publisher_type'] == p]) for p in PT_ORDER] + [('ALL', T)]
 
@@ -1063,9 +1200,11 @@ for name, df in GROUPS:
         'summary_len_median': med(list(df['summary_len']), 0), 'summary_near_limit_pct': share(df, 'sum_near_limit'), 'summary_short_pct': share(df, 'sum_short'),
         'description_words_median': med(list(df['description_words']), 0),
         'screenshots_total_median': med(list(df['screenshots_total']), 0),
-        'screenshots_phone_like_median': med(list(df['screenshots_phone_like']), 0),
-        'phone_like_8_pct': pct(int((df['screenshots_phone_like'] >= 8).sum()), int(df['screenshots_phone_like'].notna().sum())),
-        'phone_like_le_4_pct': pct(int((df['screenshots_phone_like'] <= 4).sum()), int(df['screenshots_phone_like'].notna().sum())),
+        'screenshots_gt_8_pct': pct(int((df['screenshots_total'] > 8).sum()), len(df)),
+        'phone_set_estimate_median': med(list(df['screenshots_phone_set_estimate']), 0),
+        'phone_set_8_pct': pct(int((df['screenshots_phone_set_estimate'] >= 8).sum()), int(df['screenshots_phone_set_estimate'].notna().sum())),
+        'phone_set_le_4_pct': pct(int((df['screenshots_phone_set_estimate'] <= 4).sum()), int(df['screenshots_phone_set_estimate'].notna().sum())),
+        'has_landscape_pct': pct(int((df['screenshots_landscape'] > 0).sum()), int(df['screenshots_landscape'].notna().sum())),
         'has_tablet_like_pct': pct(int((df['screenshots_tablet_like'] > 0).sum()), int(df['screenshots_tablet_like'].notna().sum())),
         'has_square_watch_pct': pct(int((df['screenshots_square_watch'] > 0).sum()), int(df['screenshots_square_watch'].notna().sum())),
         'has_video_pct': share(df, 'has_video'),
@@ -1096,49 +1235,131 @@ if len(E):
     Ec = E[E['rank'].notna()]
     seg_cols = SEGS + ['wearable_platform_equipment', 'nutrition_adjacent', 'other_fitness', 'out_of_scope', 'not_in_first_wave_dataset']
     mat = []
-    for label, sub in (('all 173 sources', Ec), ('80 largest sources', Ec[Ec['source_in_top80']])):
-        for s in SEGS:
-            d = sub[sub['source_segment'] == s]
+    for label, sub in (('all sources', Ec), ('80 largest sources', Ec[Ec['source_in_top80']]), ('all sources, positions 1-10', Ec[Ec['rank'] <= 10])):
+        for s in SEGS + ['ALL']:
+            d = sub if s == 'ALL' else sub[sub['source_segment'] == s]
             row = {'sources': label, 'source_segment': s, 'source_apps': d['source_app_id'].nunique(), 'links': len(d)}
             for c in seg_cols:
                 row[f'to_{c}_pct'] = pct(int((d['target_segment'] == c).sum()), len(d))
-            row['to_same_segment_pct'] = pct(int((d['target_segment'] == s).sum()), len(d))
+            row['to_same_segment_pct'] = pct(int((d['target_segment'] == s).sum()), len(d)) if s != 'ALL' else None
             row['to_app_set_pct'] = pct(int(d['target_in_set'].sum()), len(d))
             row['same_developer_pct'] = pct(int(d['same_developer'].sum()), len(d))
+            g = d[d['target_genre_id'].notna()]
+            row['links_with_known_genre_pct'] = pct(len(g), len(d))
+            row['to_health_fitness_genre_pct_of_known'] = pct(int((g['target_genre_id'] == 'HEALTH_AND_FITNESS').sum()), len(g))
             mat.append(row)
     write_csv('gp_similar_segment_matrix.csv', mat)
     comm_rows = []
-    nodes = pd.DataFrame({'app_id': list(community), 'community': list(community.values())})
+    nodes = pd.DataFrame({'app_id': list(community), 'community_id': list(community.values())})
+    nodes['community'] = nodes['community_id'].map(comm_label)
+    nodes['community_unweighted_id'] = nodes['app_id'].map(community_unw)
+    nodes['core_subgroup'] = nodes['app_id'].map(core_sub)
     nodes['in_set'] = nodes['app_id'].isin(SET)
-    nodes['segment'] = [seg_of.get(a) or (master[a]['segment'] if a in master and master[a].get('segment') else 'not_in_first_wave_dataset') for a in nodes['app_id']]
+    nodes['segment'] = [node_segment(a) for a in nodes['app_id']]
     nodes['title'] = [title_of.get(a) or node_title.get(a) for a in nodes['app_id']]
+    nodes['developer'] = [dev_name_of.get(a) or node_dev.get(a) for a in nodes['app_id']]
     nodes['title_class'] = [title_class(t) for t in nodes['title']]
+    nodes['genre_id'] = [node_listing(a)['genre_id'] for a in nodes['app_id']]
     indeg_map = dict(zip(indeg['target_app_id'], indeg['in_degree_all_sources']))
     nodes['in_degree'] = nodes['app_id'].map(indeg_map).fillna(0).astype(int)
-    for c, grp in nodes.groupby('community'):
+
+    def describe(grp, key_cols):
         setg = grp[grp['in_set']]
         topn = grp.sort_values('in_degree', ascending=False).head(12)
-        comm_rows.append({
-            'community': c, 'nodes': len(grp), 'set_apps': len(setg),
-            'set_segment_mix': '; '.join(f'{SEG_SHORT[k]} {v}' for k, v in collections.Counter(setg['segment']).most_common()),
-            'all_node_segment_mix': '; '.join(f'{k} {v}' for k, v in collections.Counter(grp['segment']).most_common(6)),
-            'title_class_mix': '; '.join(f'{k} {v}' for k, v in collections.Counter(grp['title_class']).most_common(6)),
-            'women_focus_titles_pct': pct(int((grp['title_class'] == 'women_focus').sum()), len(grp)),
-            'top_nodes_by_in_degree': '; '.join(f"{t} ({d})" for t, d in zip(topn['title'], topn['in_degree'])),
-            'set_apps_list': '; '.join(setg.sort_values('in_degree', ascending=False)['title'].head(40)),
-        })
-    write_csv('gp_similar_communities.csv', pd.DataFrame(comm_rows).sort_values('nodes', ascending=False))
-    write_csv('gp_similar_nodes.csv', nodes.sort_values(['community', 'in_degree'], ascending=[True, False]),
-              ['app_id', 'title', 'community', 'in_set', 'segment', 'title_class', 'in_degree'])
+        known = grp[grp['genre_id'].notna()]
+        return {**key_cols, 'nodes': len(grp), 'set_apps': len(setg),
+                'set_segment_mix': '; '.join(f'{SEG_SHORT[k]} {v}' for k, v in collections.Counter(setg['segment']).most_common()),
+                'all_node_segment_mix': '; '.join(f'{k} {v}' for k, v in collections.Counter(grp['segment']).most_common(6)),
+                'title_class_mix': '; '.join(f'{k} {v}' for k, v in collections.Counter(grp['title_class']).most_common(6)),
+                'women_focus_titles_pct': pct(int((grp['title_class'] == 'women_focus').sum()), len(grp)),
+                'nodes_with_known_genre': len(known),
+                'health_fitness_genre_pct_of_known': pct(int((known['genre_id'] == 'HEALTH_AND_FITNESS').sum()), len(known)),
+                'top_nodes_by_in_degree': '; '.join(f"{t} ({d})" for t, d in zip(topn['title'], topn['in_degree'])),
+                'set_apps_list': '; '.join(setg.sort_values('in_degree', ascending=False)['title'].head(60))}
+    for (cid, lab), grp in nodes.groupby(['community_id', 'community']):
+        comm_rows.append(describe(grp, {'level': 'community', 'community': lab, 'subgroup': ''}))
+    for sg, grp in nodes[nodes['core_subgroup'].notna()].groupby('core_subgroup'):
+        comm_rows.append(describe(grp, {'level': 'core_subgroup', 'community': 'gym_strength_core', 'subgroup': int(sg)}))
+    write_csv('gp_similar_communities.csv', pd.DataFrame(comm_rows).sort_values(['level', 'nodes'], ascending=[True, False]))
+    write_csv('gp_similar_nodes.csv', nodes.sort_values(['community_id', 'in_degree'], ascending=[True, False]),
+              ['app_id', 'title', 'developer', 'community', 'core_subgroup', 'community_unweighted_id', 'in_set', 'segment', 'title_class', 'genre_id', 'in_degree'])
+    # segment x community cross-tab for set apps
+    ct = (T[T['similar_community'].notna()].groupby(['similar_community', 'segment']).size().unstack(fill_value=0).reindex(columns=SEGS, fill_value=0))
+    ct['ALL'] = ct.sum(axis=1)
+    write_csv('gp_similar_community_by_segment.csv', ct.sort_values('ALL', ascending=False).reset_index())
+    in_set_pairs = set(zip(Ec[Ec['target_in_set']]['source_app_id'], Ec[Ec['target_in_set']]['target_app_id']))
+    g_known = Ec[Ec['target_genre_id'].notna()]
+    STATS['similar_graph'].update({
+        'cluster_page_links': int(len(Ec)), 'unique_targets': int(Ec['target_app_id'].nunique()),
+        'targets_in_app_set': int(Ec[Ec['target_in_set']]['target_app_id'].nunique()),
+        'targets_in_first_wave_master': int(Ec[Ec['target_app_id'].isin(master)]['target_app_id'].nunique()),
+        'targets_in_first_wave_universe': int(Ec[Ec['target_app_id'].isin(universe)]['target_app_id'].nunique()),
+        'links_to_app_set_pct': pct(int(Ec['target_in_set'].sum()), len(Ec)),
+        'links_to_first_wave_universe_pct': pct(int(Ec['target_app_id'].isin(universe).sum()), len(Ec)),
+        'same_developer_links_pct': pct(int(Ec['same_developer'].sum()), len(Ec)),
+        'in_set_links': len(in_set_pairs), 'in_set_links_reciprocated_pct': pct(sum(1 for a_, b_ in in_set_pairs if (b_, a_) in in_set_pairs), len(in_set_pairs)),
+        'links_with_known_genre_pct': pct(len(g_known), len(Ec)),
+        'health_fitness_genre_pct_of_known_links': pct(int((g_known['target_genre_id'] == 'HEALTH_AND_FITNESS').sum()), len(g_known)),
+        'cluster_size_counts': {str(k): int(v) for k, v in collections.Counter(T['similar_out_n']).most_common(6)},
+        'median_cluster_size': med(list(T.loc[T['similar_status'] == 'ok', 'similar_out_n']), 0),
+        'hubs_outside_universe_in_degree_ge_10': int(len(hubs)),
+    })
+    first_titles = collections.Counter()
+    for aid in SET_IDS:
+        rec_ = jload(RAW / 'similar' / f'{aid}.json') or {}
+        ft = rec_.get('first_cluster_title')
+        first_titles['Similar apps' if ft == 'Similar apps' else 'More by <developer>' if ft and ft.startswith('More by') else 'no cluster on page' if not ft else 'other'] += 1
+    STATS['similar_graph']['first_cluster_on_listing_page'] = dict(first_titles)
+
+# --- declared data (data safety) against requested permissions and listing flags
+both = T[(T['ds_status'] == 'ok') & (T['perm_status'] == 'ok')]
+chk = []
+
+
+def add_check(name, cond_a, cond_b, note):
+    a_ = both[cond_a]
+    chk.append({'check': name, 'apps_meeting_condition': len(a_), 'of_which_flagged': int(cond_b[cond_a].sum()),
+                'flagged_pct': pct(int(cond_b[cond_a].sum()), len(a_)), 'note': note})
+
+
+loc_decl = both['ds_col_location'] | both['ds_shr_location']
+add_check('location permission requested, no Location data declared', both['perm_location_any'], ~loc_decl,
+          'on-device use of location does not have to be declared')
+add_check('no location permission listed, Location data declared', ~both['perm_location_any'], loc_decl,
+          'location can be derived from IP address')
+add_check('camera permission requested, no Photos and videos declared', both['perm_camera'], ~(both['ds_col_photos_and_videos'] | both['ds_shr_photos_and_videos']),
+          'photos kept on the device do not have to be declared')
+add_check('body sensors permission requested, no Health and fitness data declared', both['perm_body_sensors'],
+          ~(both['ds_col_health_and_fitness'] | both['ds_shr_health_and_fitness']), '')
+add_check('contacts permission requested, no Contacts declared', both['perm_contacts'], ~(both['ds_col_contacts'] | both['ds_shr_contacts']), '')
+add_check('microphone permission requested, no Audio declared', both['perm_microphone'], ~(both['ds_col_audio'] | both['ds_shr_audio']), '')
+add_check('Contains-ads flag, declares no data shared', both['ad_supported'], both['ds_declares_no_sharing'],
+          'transfers to service providers are exempt from the sharing declaration')
+add_check('Contains-ads flag, no Device or other IDs declared', both['ad_supported'], ~(both['ds_col_device_or_other_ids'] | both['ds_shr_device_or_other_ids']), '')
+add_check('Contains-ads flag, declares no data collected', both['ad_supported'], both['ds_declares_no_collection'], '')
+add_check('offers in-app purchases, no Financial info declared', both['offers_iap'], ~(both['ds_col_financial_info'] | both['ds_shr_financial_info']),
+          'purchases handled by Google Play do not have to be declared by the developer')
+add_check('collects Health and fitness data, data not encrypted in transit', both['ds_col_health_and_fitness'], ~both['ds_encrypted_in_transit'], '')
+add_check('collects Health and fitness data, no deletion request route', both['ds_col_health_and_fitness'], ~both['ds_deletion_request'], '')
+add_check('collects any data, no deletion request route', both['ds_col_any'], ~both['ds_deletion_request'], '')
+write_csv('gp_declared_vs_requested.csv', chk)
 
 # --- developer countries
 cty = []
-for c, grp in T.groupby('developer_country'):
+port_by_country = D.groupby(D['developer_country'].fillna(''))[['combined_max_installs', 'portfolio_apps']].sum()
+for c, grp in T.groupby(T['developer_country'].fillna('')):
     devs = grp['developer'].nunique()
     cty.append({'developer_country': c or 'not shown', 'apps_in_set': len(grp), 'developers': devs, 'set_apps_max_installs': int(grp['max_installs'].sum()),
                 'share_of_set_installs_pct': pct(int(grp['max_installs'].sum()), int(T['max_installs'].sum())),
-                'segments': '; '.join(f'{SEG_SHORT[k]} {v}' for k, v in collections.Counter(grp['segment']).most_common())})
+                'portfolio_apps_all_genres': int(port_by_country.loc[c, 'portfolio_apps']) if c in port_by_country.index else None,
+                'portfolio_combined_max_installs': int(port_by_country.loc[c, 'combined_max_installs']) if c in port_by_country.index else None,
+                'segments': '; '.join(f'{SEG_SHORT[k]} {v}' for k, v in collections.Counter(grp['segment']).most_common()),
+                'top_developers': '; '.join(grp.groupby('developer')['max_installs'].sum().sort_values(ascending=False).head(4).index)})
 write_csv('gp_developer_countries.csv', pd.DataFrame(cty).sort_values('set_apps_max_installs', ascending=False))
+cseg = (T.assign(developer_country=T['developer_country'].fillna('not shown')).groupby(['developer_country', 'segment']).size().unstack(fill_value=0)
+        .reindex(columns=SEGS, fill_value=0))
+cseg['ALL'] = cseg.sum(axis=1)
+write_csv('gp_developer_countries_by_segment.csv', cseg.sort_values('ALL', ascending=False).reset_index())
 
 # --- collection log
 log_rows = []
@@ -1152,6 +1373,45 @@ if lf.exists():
         log_rows.append({'utc_time': x.get('t'), 'call': x.get('kind'), 'id': x.get('id'), 'status': x.get('status'), 'http_status': x.get('http_status'),
                          'items': x.get('n', x.get('cluster', x.get('collected')))})
 write_csv('gp_listing_collection_log.csv', log_rows)
+
+# --- data dictionary
+DD = [
+    ('gp_listing_app_set.csv', '*', 'app set: tier-1 and tier-2 apps of strength_tracker, ai_planner and programs_coaching plus the top 40 / 15 / 10 / 10 apps by max_installs of massmarket_home_workout, gym_chain_member, coaching_platform_b2b and niche_discipline (gp_universe.csv); in_top80 = 80 largest by max_installs'),
+    ('gp_listing_teardown.csv', 'app_id … store_url', 'identity; segment, subsegment and tier are first-wave analyst labels; publisher_type is an analyst rule (see publisher_type)'),
+    ('gp_listing_teardown.csv', 'publisher_type', 'ordered analyst rule: gym_operator_or_aggregator (segment gym_chain_member); b2b_software_vendor (segment coaching_platform_b2b); generalist_app_publisher (developer page lists 10+ apps and under half of those with a fetched listing are Health & Fitness); fitness_portfolio_publisher (first-wave high-volume home-workout publisher, or 10+ apps of which at least half are Health & Fitness); brand_or_creator (first-wave subsegment brand_or_influencer); single_app_specialist (1 app on the developer page); small_portfolio_specialist (2-9 apps)'),
+    ('gp_listing_teardown.csv', 'installs_bucket, max_installs, ratings, reviews, score, hist_1 … hist_5', 'store-reported, US storefront listing fetched 11 Dec 2026 07:02-07:14 UTC (first wave); histogram is the US distribution scaled to the rating count'),
+    ('gp_listing_teardown.csv', 'share_1star … share_5star, share_1_2star, share_extremes_1_or_5, rating_sd, one_star_share_of_non5', 'derived from the histogram; one_star_share_of_non5 = 1-star ratings / all ratings below 5 stars'),
+    ('gp_listing_teardown.csv', 'ratings_per_100_installs, reviews_per_100_ratings', 'ratings / max_installs x 100; written reviews / ratings x 100'),
+    ('gp_listing_teardown.csv', 'free, price, currency, offers_iap, iap_range, iap_min, iap_max, ad_supported, play_pass', 'store-reported listing fields (USD, "per item" range of in-app products; ad_supported = "Contains ads" flag)'),
+    ('gp_listing_teardown.csv', 'monetization_model', 'derived: paid_upfront | free_iap_and_ads | free_iap_no_ads | free_ads_no_iap | free_no_iap_no_ads'),
+    ('gp_listing_teardown.csv', 'released_date, release_year, age_years, updated_date, days_since_update, updated_within_30d/90d/365d, version, min_android', 'store-reported dates; ages and day counts are measured to 2026-12-11; min_android = "Requires Android" (VARY = varies with device)'),
+    ('gp_listing_teardown.csv', 'rc_*', 'release-note ("What\'s new") text features: rc_len characters, rc_empty no text, rc_generic_only short note that only mentions fixes / performance / improvements, rc_names_a_change at least one specific theme, rc_<theme> keyword rule matched (English, Portuguese, Spanish, German keywords)'),
+    ('gp_listing_teardown.csv', 'title_len, title_words, title_separator, title_generic_only, title_brand_tokens, title_kw_*', 'title text features; title_generic_only = every word is in the generic fitness-keyword list (no brand word); Play limits titles to 30 characters'),
+    ('gp_listing_teardown.csv', 'summary, summary_len, summary_words, sum_*, summary_formula', 'short description (80-character limit) and rule-based features; summary_formula is one of question_hook, imperative_benefit, superlative_claim, companion_promise, brand_statement, keyword_stack, descriptor_statement (ordered rules, analyst classification)'),
+    ('gp_listing_teardown.csv', 'description_chars, description_words', 'length of the full description'),
+    ('gp_listing_teardown.csv', 'screenshots_total, screenshots_phone_like, screenshots_tablet_like, screenshots_square_watch, screenshots_landscape, screenshot_size_groups, screenshots_phone_set_estimate', 'screenshots on the listing (all device types merged by the store, at most 8 per device type); shape classes from pixel sizes read on a fresh listing view: long side / short side >= 1.65 phone-like, 1.1-1.65 tablet-like, < 1.1 square (Wear OS or foldable inner screen); landscape = wider than tall; screenshots_phone_set_estimate = min(8, phone-like count), because tablet sets uploaded in a phone shape cannot be told apart from the phone set'),
+    ('gp_listing_teardown.csv', 'has_video, has_header_image, has_developer_website', 'listing carries a promo video / feature graphic / developer website link'),
+    ('gp_listing_teardown.csv', 'snapshot2_max_installs, snapshot2_ratings', 'same counters on the second listing view taken 08:17-08:22 UTC with the similar-apps request'),
+    ('gp_listing_teardown.csv', 'ds_status, ds_section_present, ds_shared_header, ds_collected_header, ds_declares_no_collection, ds_declares_no_sharing', 'data safety page fetch status and the section headers shown ("No data collected", "No data shared with third parties")'),
+    ('gp_listing_teardown.csv', 'ds_col_* / ds_shr_*', 'developer-declared data collected / shared: _any, _types_n (data types), _categories_n, _required_types_n (not marked optional), one flag per Play data category, _purpose_<purpose> flags, _t_<data type> flags for selected data types'),
+    ('gp_listing_teardown.csv', 'ds_encrypted_in_transit, ds_not_encrypted, ds_deletion_request, ds_cannot_delete, ds_independent_review, ds_families_policy, ds_security_section, ds_privacy_policy_link', 'security practices declared on the data safety page; ds_privacy_policy_link = a privacy policy URL is linked (the URL itself is not stored)'),
+    ('gp_listing_teardown.csv', 'perm_status, perm_labels_n, perm_<class>, perm_location_any, perm_sensitive_classes_n', 'permission list returned by Play; classes are regular-expression groups over the permission labels; perm_sensitive_classes_n counts location precise / approximate, camera, microphone, body sensors, activity recognition, Bluetooth, contacts, storage, phone state, calendar. The list returned no label at all for notifications, billing, advertising ID, activity recognition, nearby devices, foreground service or Health Connect, so those columns are always false and mean "not exposed", not "not requested"'),
+    ('gp_listing_teardown.csv', 'dev_portfolio_apps, dev_portfolio_hf_share, dev_combined_max_installs, app_share_of_dev_installs', 'developer page: apps listed (store list stops at 100), share in Health & Fitness, summed max_installs of the listed apps with a fetched listing, this app\'s share'),
+    ('gp_listing_teardown.csv', 'similar_status, similar_community, similar_core_subgroup, similar_in_degree_*, similar_rail_in_degree, similar_out_*', 'similar-apps graph: status of the "Similar apps" cluster for this app; Louvain community (analyst label attached through anchor apps) and second-level subgroup inside the gym / strength core; number of set apps that list this app (all 164 sources, the 80 largest, other developers only, in positions 1-10, on the 6-app rail of the listing page); size of this app\'s own list, how many of them are in the app set or by the same developer, and share in the Health & Fitness genre'),
+    ('gp_data_safety.csv', 'record_type, category, data_type, optional, purposes', 'one row per declared item: record_type collected | shared (Play category, data type, optional flag, purposes), security_practice (practice text) or section_header (header text shown for the shared / collected section)'),
+    ('gp_permissions.csv', 'play_group, permission, sensitive_class', 'permission group and label exactly as returned by Play; sensitive_class is the analyst class used for the perm_* flags'),
+    ('gp_similar_edges.csv', '*', 'one row per (source app, app in its "Similar apps" cluster): rank = position on the first cluster page (1-50; blank if the app is only on the listing-page rail), on_listing_rail / rail_rank = shown among the 6 apps on the listing page, target_segment from the first-wave master (not_in_first_wave_dataset otherwise), target_genre_id / target_max_installs from a cached listing where one exists, same_developer by developer name, target_title_class = keyword class of the title (analyst), communities as in the teardown'),
+    ('gp_similar_indegree.csv', '*', 'one row per similar-app target: in-degree counts (all sources, 80 largest, other developers, positions 1-10, rail), mean rank, source segments, listing facts where cached, community'),
+    ('gp_similar_hubs_outside_universe.csv', '*', 'targets listed by 10 or more set apps that are not in gp_universe.csv'),
+    ('gp_similar_communities.csv', '*', 'Louvain communities of the undirected similar graph (link weight 1/sqrt(position)); level core_subgroup = second-level split of the gym / strength core; labels are analyst names attached through anchor apps'),
+    ('gp_similar_stability_check.csv', '*', 'second view of the similar cluster for every 12th app of the set: overlap with the first view'),
+    ('gp_developer_portfolios.csv', '*', 'one row per developer of a set app: developer page status and storefront, apps listed (developer_page_list_capped = the store list stopped at 100), apps with a fetched listing, combined max_installs and ratings of those, top app and its share, genre mix, paid / ad-supported / IAP app counts, release years'),
+    ('gp_developer_portfolio_apps.csv', '*', 'one row per app on the developer pages: listing source (first_wave_cache | fresh_app_call | not_found | not_fetched), storefront, genre, installs, ratings, score, flags, dates'),
+    ('gp_*_by_segment.csv, gp_*_by_publisher_type.csv', '*', 'shares in percent of the apps in the column group unless the row or column name says median / mean / n'),
+    ('gp_declared_vs_requested.csv', '*', 'cross-checks between the data safety declaration, the permission list and listing flags; a flagged app is not necessarily non-compliant (see note column)'),
+    ('gp_listing_collection_log.csv', '*', 'one row per scraper call: UTC time, call, id, status, HTTP status, items returned'),
+]
+write_csv('gp_listing_data_dictionary.csv', pd.DataFrame(DD, columns=['file', 'columns', 'description']))
 
 # ------------------------------------------------------------------------------------------------------------
 # 10. Stats JSON (aggregates quoted in the notes)

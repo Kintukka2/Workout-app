@@ -34,7 +34,7 @@ app,betterme,BetterMe,BetterMe,app_store,gb,export_import,200,41,154,0,0.0,0,0.0
 app,betterme,BetterMe,BetterMe,app_store,gb,logging_ux_speed,200,41,154,27,13.5,4,9.8,23,14.9
 app,betterme,BetterMe,BetterMe,app_store,gb,exercise_library,200,41,154,11,5.5,4,9.8,7,4.5
 app,betterme,BetterMe,BetterMe,app_store,gb,programs_plans,200,41,154,27,13.5,10,24.4,16,10.4
-app,betterme,BetterMe,BetterMe,app_store,gb,progress_analytics,200,41,154,6,3.0,0,0.0,6,3.9
+app,betterme,BetterMe,BetterMe,app_store,gb,progress_analytics,200,41,154,5,2.5,0,0.0,5,3.2
 app,betterme,BetterMe,BetterMe,app_store,gb,ai_recommendations,200,41,154,6,3.0,2,4.9,4,2.6
 app,betterme,BetterMe,BetterMe,app_store,gb,wearables,200,41,154,1,0.5,0,0.0,1,0.6
 app,betterme,BetterMe,BetterMe,app_store,gb,integrations_health,200,41,154,0,0.0,0,0.0,0,0.0
@@ -217,7 +217,7 @@ app,justfit,JustFit,Enerjoy,app_store,us,logging_ux_speed,500,152,309,22,4.4,5,3
 app,justfit,JustFit,Enerjoy,app_store,us,exercise_library,500,152,309,28,5.6,13,8.6,12,3.9
 app,justfit,JustFit,Enerjoy,app_store,us,programs_plans,500,152,309,79,15.8,42,27.6,27,8.7
 app,justfit,JustFit,Enerjoy,app_store,us,progress_analytics,500,152,309,18,3.6,3,2.0,11,3.6
-app,justfit,JustFit,Enerjoy,app_store,us,ai_recommendations,500,152,309,29,5.8,15,9.9,9,2.9
+app,justfit,JustFit,Enerjoy,app_store,us,ai_recommendations,500,152,309,28,5.6,14,9.2,9,2.9
 app,justfit,JustFit,Enerjoy,app_store,us,wearables,500,152,309,7,1.4,3,2.0,3,1.0
 app,justfit,JustFit,Enerjoy,app_store,us,integrations_health,500,152,309,1,0.2,0,0.0,1,0.3
 app,justfit,JustFit,Enerjoy,app_store,us,social_community,500,152,309,6,1.2,4,2.6,2,0.6
@@ -261,7 +261,7 @@ app,justfit,JustFit,Enerjoy,app_store,gb,nutrition,200,86,97,3,1.5,2,2.3,1,1.0
 app,justfit,JustFit,Enerjoy,app_store,gb,beginners,200,86,97,10,5.0,1,1.2,9,9.3
 app,justfit,JustFit,Enerjoy,app_store,au,pricing_paywall,200,95,93,86,43.0,69,72.6,11,11.8
 app,justfit,JustFit,Enerjoy,app_store,au,billing_cancel_refund,200,95,93,52,26.0,49,51.6,1,1.1
-app,justfit,JustFit,Enerjoy,app_store,au,ads,200,95,93,23,11.5,20,21.1,1,1.1
+app,justfit,JustFit,Enerjoy,app_store,au,ads,200,95,93,22,11.0,19,20.0,1,1.1
 app,justfit,JustFit,Enerjoy,app_store,au,bugs_crashes,200,95,93,9,4.5,6,6.3,2,2.2
 app,justfit,JustFit,Enerjoy,app_store,au,data_loss_sync,200,95,93,2,1.0,2,2.1,0,0.0
 app,justfit,JustFit,Enerjoy,app_store,au,export_import,200,95,93,0,0.0,0,0.0,0,0.0
@@ -571,7 +571,7 @@ app,home_workout,Home Workout - No Equipment,Leap Fitness,google_play,us,offline
 app,home_workout,Home Workout - No Equipment,Leap Fitness,google_play,us,timers_tools,900,16,878,3,0.3,1,6.2,1,0.1
 app,home_workout,Home Workout - No Equipment,Leap Fitness,google_play,us,nutrition,900,16,878,1,0.1,0,0.0,1,0.1
 app,home_workout,Home Workout - No Equipment,Leap Fitness,google_play,us,beginners,900,16,878,13,1.4,0,0.0,13,1.5
-app,seven,Seven,Perigee,app_store,us,pricing_paywall,500,24,459,70,14.0,14,58.3,49,10.7
+app,seven,Seven,Perigee,app_store,us,pricing_paywall,500,24,459,69,13.8,14,58.3,48,10.5
 app,seven,Seven,Perigee,app_store,us,billing_cancel_refund,500,24,459,9,1.8,2,8.3,6,1.3
 app,seven,Seven,Perigee,app_store,us,ads,500,24,459,7,1.4,1,4.2,6,1.3
 app,seven,Seven,Perigee,app_store,us,bugs_crashes,500,24,459,8,1.6,2,8.3,5,1.1
@@ -581,14 +581,14 @@ app,seven,Seven,Perigee,app_store,us,logging_ux_speed,500,24,459,80,16.0,0,0.0,7
 app,seven,Seven,Perigee,app_store,us,exercise_library,500,24,459,21,4.2,1,4.2,20,4.4
 app,seven,Seven,Perigee,app_store,us,programs_plans,500,24,459,86,17.2,5,20.8,78,17.0
 app,seven,Seven,Perigee,app_store,us,progress_analytics,500,24,459,31,6.2,2,8.3,29,6.3
-app,seven,Seven,Perigee,app_store,us,ai_recommendations,500,24,459,12,2.4,0,0.0,10,2.2
+app,seven,Seven,Perigee,app_store,us,ai_recommendations,500,24,459,11,2.2,0,0.0,9,2.0
 app,seven,Seven,Perigee,app_store,us,wearables,500,24,459,5,1.0,0,0.0,5,1.1
 app,seven,Seven,Perigee,app_store,us,integrations_health,500,24,459,3,0.6,0,0.0,3,0.7
 app,seven,Seven,Perigee,app_store,us,social_community,500,24,459,19,3.8,0,0.0,19,4.1
 app,seven,Seven,Perigee,app_store,us,coaching_human,500,24,459,16,3.2,0,0.0,16,3.5
 app,seven,Seven,Perigee,app_store,us,motivation_results,500,24,459,122,24.4,1,4.2,117,25.5
 app,seven,Seven,Perigee,app_store,us,content_quality,500,24,459,44,8.8,1,4.2,40,8.7
-app,seven,Seven,Perigee,app_store,us,customer_support,500,24,459,9,1.8,5,20.8,4,0.9
+app,seven,Seven,Perigee,app_store,us,customer_support,500,24,459,8,1.6,4,16.7,4,0.9
 app,seven,Seven,Perigee,app_store,us,account_login,500,24,459,6,1.2,1,4.2,4,0.9
 app,seven,Seven,Perigee,app_store,us,performance_battery,500,24,459,4,0.8,0,0.0,3,0.7
 app,seven,Seven,Perigee,app_store,us,feature_requests,500,24,459,48,9.6,4,16.7,38,8.3
@@ -623,7 +623,7 @@ app,seven,Seven,Perigee,google_play,us,offline,900,86,774,2,0.2,1,1.2,1,0.1
 app,seven,Seven,Perigee,google_play,us,timers_tools,900,86,774,12,1.3,3,3.5,9,1.2
 app,seven,Seven,Perigee,google_play,us,nutrition,900,86,774,3,0.3,0,0.0,3,0.4
 app,seven,Seven,Perigee,google_play,us,beginners,900,86,774,27,3.0,3,3.5,21,2.7
-app,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),Bending Spoons,app_store,us,pricing_paywall,500,149,336,143,28.6,101,67.8,39,11.6
+app,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),Bending Spoons,app_store,us,pricing_paywall,500,149,336,142,28.4,100,67.1,39,11.6
 app,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),Bending Spoons,app_store,us,billing_cancel_refund,500,149,336,101,20.2,89,59.7,12,3.6
 app,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),Bending Spoons,app_store,us,ads,500,149,336,5,1.0,2,1.3,3,0.9
 app,thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),Bending Spoons,app_store,us,bugs_crashes,500,149,336,20,4.0,11,7.4,7,2.1
@@ -657,7 +657,7 @@ app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_sto
 app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,export_import,500,79,399,0,0.0,0,0.0,0,0.0
 app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,logging_ux_speed,500,79,399,32,6.4,2,2.5,28,7.0
 app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,exercise_library,500,79,399,16,3.2,3,3.8,10,2.5
-app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,programs_plans,500,79,399,98,19.6,21,26.6,70,17.5
+app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,programs_plans,500,79,399,97,19.4,21,26.6,69,17.3
 app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,progress_analytics,500,79,399,18,3.6,4,5.1,11,2.8
 app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,ai_recommendations,500,79,399,11,2.2,4,5.1,6,1.5
 app,thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),Leap Fitness,app_store,us,wearables,500,79,399,1,0.2,0,0.0,1,0.3
@@ -830,7 +830,7 @@ app,lazyfit,LazyFit,Next Vision,app_store,us,updates_redesign,500,24,466,8,1.6,1
 app,lazyfit,LazyFit,Next Vision,app_store,us,offline,500,24,466,0,0.0,0,0.0,0,0.0
 app,lazyfit,LazyFit,Next Vision,app_store,us,timers_tools,500,24,466,8,1.6,0,0.0,7,1.5
 app,lazyfit,LazyFit,Next Vision,app_store,us,nutrition,500,24,466,7,1.4,1,4.2,6,1.3
-app,lazyfit,LazyFit,Next Vision,app_store,us,beginners,500,24,466,27,5.4,2,8.3,25,5.4
+app,lazyfit,LazyFit,Next Vision,app_store,us,beginners,500,24,466,26,5.2,2,8.3,24,5.2
 app,lazyfit,LazyFit,Next Vision,google_play,us,pricing_paywall,900,74,756,53,5.9,33,44.6,16,2.1
 app,lazyfit,LazyFit,Next Vision,google_play,us,billing_cancel_refund,900,74,756,30,3.3,28,37.8,1,0.1
 app,lazyfit,LazyFit,Next Vision,google_play,us,ads,900,74,756,4,0.4,4,5.4,0,0.0
@@ -1111,7 +1111,7 @@ app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,content_quality,50
 app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,customer_support,500,262,194,24,4.8,19,7.3,4,2.1
 app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,account_login,500,262,194,67,13.4,56,21.4,4,2.1
 app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,performance_battery,500,262,194,17,3.4,15,5.7,2,1.0
-app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,feature_requests,500,262,194,75,15.0,36,13.7,28,14.4
+app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,feature_requests,500,262,194,74,14.8,35,13.4,28,14.4
 app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,updates_redesign,500,262,194,127,25.4,97,37.0,15,7.7
 app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,offline,500,262,194,4,0.8,3,1.1,0,0.0
 app,planet_fitness,Planet Fitness,Planet Fitness,app_store,us,timers_tools,500,262,194,0,0.0,0,0.0,0,0.0
@@ -1169,7 +1169,7 @@ app,workout_for_women_leap,Workout for Women: Fitness App (Leap),Leap Fitness,go
 app,workout_for_women_leap,Workout for Women: Fitness App (Leap),Leap Fitness,google_play,us,timers_tools,900,39,848,4,0.4,0,0.0,4,0.5
 app,workout_for_women_leap,Workout for Women: Fitness App (Leap),Leap Fitness,google_play,us,nutrition,900,39,848,9,1.0,0,0.0,9,1.1
 app,workout_for_women_leap,Workout for Women: Fitness App (Leap),Leap Fitness,google_play,us,beginners,900,39,848,28,3.1,1,2.6,27,3.2
-segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,pricing_paywall,5821,1390,4150,1411,24.2,906,65.2,407,9.8
+segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,pricing_paywall,5821,1390,4150,1409,24.2,905,65.1,406,9.8
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,billing_cancel_refund,5821,1390,4150,745,12.8,634,45.6,82,2.0
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,ads,5821,1390,4150,200,3.4,137,9.9,48,1.2
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,bugs_crashes,5821,1390,4150,164,2.8,91,6.5,55,1.3
@@ -1179,14 +1179,14 @@ segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_stor
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,exercise_library,5821,1390,4150,282,4.8,75,5.4,191,4.6
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,programs_plans,5821,1390,4150,969,16.6,264,19.0,640,15.4
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,progress_analytics,5821,1390,4150,340,5.8,64,4.6,254,6.1
-segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,ai_recommendations,5821,1390,4150,243,4.2,93,6.7,130,3.1
+segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,ai_recommendations,5821,1390,4150,241,4.1,92,6.6,129,3.1
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,wearables,5821,1390,4150,51,0.9,12,0.9,34,0.8
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,integrations_health,5821,1390,4150,16,0.3,3,0.2,12,0.3
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,social_community,5821,1390,4150,89,1.5,16,1.2,67,1.6
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,coaching_human,5821,1390,4150,140,2.4,30,2.2,107,2.6
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,motivation_results,5821,1390,4150,1030,17.7,98,7.1,889,21.4
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,content_quality,5821,1390,4150,288,4.9,66,4.7,192,4.6
-segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,customer_support,5821,1390,4150,355,6.1,258,18.6,81,2.0
+segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,customer_support,5821,1390,4150,354,6.1,257,18.5,81,2.0
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,account_login,5821,1390,4150,235,4.0,182,13.1,39,0.9
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,performance_battery,5821,1390,4150,31,0.5,9,0.6,19,0.5
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,feature_requests,5821,1390,4150,489,8.4,122,8.8,309,7.4
@@ -1194,8 +1194,8 @@ segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_stor
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,offline,5821,1390,4150,5,0.1,1,0.1,3,0.1
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,timers_tools,5821,1390,4150,114,2.0,19,1.4,81,2.0
 segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,nutrition,5821,1390,4150,179,3.1,59,4.2,104,2.5
-segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,beginners,5821,1390,4150,304,5.2,31,2.2,255,6.1
-segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,pricing_paywall,6821,1619,4846,1714,25.1,1057,65.3,516,10.6
+segment,_core15,"ALL mass-market core apps (15, excl. Planet Fitness)",,app_store,us,beginners,5821,1390,4150,303,5.2,31,2.2,254,6.1
+segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,pricing_paywall,6821,1619,4846,1712,25.1,1056,65.2,515,10.6
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,billing_cancel_refund,6821,1619,4846,834,12.2,700,43.2,100,2.1
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,ads,6821,1619,4846,228,3.3,155,9.6,55,1.1
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,bugs_crashes,6821,1619,4846,212,3.1,111,6.9,72,1.5
@@ -1203,16 +1203,16 @@ segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,export_import,6821,1619,4846,9,0.1,2,0.1,6,0.1
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,logging_ux_speed,6821,1619,4846,563,8.3,72,4.4,460,9.5
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,exercise_library,6821,1619,4846,316,4.6,86,5.3,210,4.3
-segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,programs_plans,6821,1619,4846,1116,16.4,301,18.6,736,15.2
+segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,programs_plans,6821,1619,4846,1115,16.3,301,18.6,735,15.2
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,progress_analytics,6821,1619,4846,382,5.6,74,4.6,280,5.8
-segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,ai_recommendations,6821,1619,4846,262,3.8,99,6.1,140,2.9
+segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,ai_recommendations,6821,1619,4846,260,3.8,98,6.1,139,2.9
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,wearables,6821,1619,4846,55,0.8,12,0.7,38,0.8
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,integrations_health,6821,1619,4846,19,0.3,3,0.2,15,0.3
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,social_community,6821,1619,4846,102,1.5,18,1.1,76,1.6
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,coaching_human,6821,1619,4846,175,2.6,35,2.2,130,2.7
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,motivation_results,6821,1619,4846,1222,17.9,118,7.3,1047,21.6
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,content_quality,6821,1619,4846,317,4.6,78,4.8,204,4.2
-segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,customer_support,6821,1619,4846,371,5.4,271,16.7,84,1.7
+segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,customer_support,6821,1619,4846,370,5.4,270,16.7,84,1.7
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,account_login,6821,1619,4846,252,3.7,194,12.0,43,0.9
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,performance_battery,6821,1619,4846,38,0.6,10,0.6,24,0.5
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,feature_requests,6821,1619,4846,570,8.4,144,8.9,357,7.4
@@ -1220,7 +1220,7 @@ segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,offline,6821,1619,4846,7,0.1,2,0.1,4,0.1
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,timers_tools,6821,1619,4846,118,1.7,19,1.2,85,1.8
 segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,nutrition,6821,1619,4846,233,3.4,71,4.4,143,3.0
-segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,beginners,6821,1619,4846,335,4.9,33,2.0,280,5.8
+segment,_mass_all,ALL mass-market apps incl. extras (excl. Planet Fitness),,app_store,us,beginners,6821,1619,4846,334,4.9,33,2.0,279,5.8
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,pricing_paywall,3000,885,1930,837,27.9,591,66.8,178,9.2
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,billing_cancel_refund,3000,885,1930,555,18.5,474,53.6,57,3.0
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,ads,3000,885,1930,93,3.1,70,7.9,18,0.9
@@ -1231,7 +1231,7 @@ segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, F
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,exercise_library,3000,885,1930,146,4.9,64,7.2,71,3.7
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,programs_plans,3000,885,1930,529,17.6,174,19.7,314,16.3
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,progress_analytics,3000,885,1930,140,4.7,38,4.3,88,4.6
-segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,ai_recommendations,3000,885,1930,118,3.9,52,5.9,53,2.7
+segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,ai_recommendations,3000,885,1930,117,3.9,51,5.8,53,2.7
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,wearables,3000,885,1930,20,0.7,6,0.7,13,0.7
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,integrations_health,3000,885,1930,6,0.2,0,0.0,6,0.3
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,social_community,3000,885,1930,34,1.1,10,1.1,21,1.1
@@ -1246,7 +1246,7 @@ segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, F
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,offline,3000,885,1930,4,0.1,2,0.2,2,0.1
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,timers_tools,3000,885,1930,37,1.2,8,0.9,24,1.2
 segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,nutrition,3000,885,1930,144,4.8,58,6.6,73,3.8
-segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,beginners,3000,885,1930,158,5.3,23,2.6,123,6.4
+segment,_quiz_funnel,"Quiz-funnel subscription apps (BetterMe, Muscle Booster, FitCoach, MadMuscles, JustFit, LazyFit, Fitness Coach Luni)",,app_store,us,beginners,3000,885,1930,157,5.2,23,2.6,122,6.3
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,pricing_paywall,1567,207,1309,261,16.7,114,55.1,121,9.2
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,billing_cancel_refund,1567,207,1309,74,4.7,56,27.1,13,1.0
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,ads,1567,207,1309,52,3.3,29,14.0,16,1.2
@@ -1255,7 +1255,7 @@ segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,u
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,export_import,1567,207,1309,0,0.0,0,0.0,0,0.0
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,logging_ux_speed,1567,207,1309,69,4.4,6,2.9,60,4.6
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,exercise_library,1567,207,1309,36,2.3,7,3.4,26,2.0
-segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,programs_plans,1567,207,1309,211,13.5,47,22.7,151,11.5
+segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,programs_plans,1567,207,1309,210,13.4,47,22.7,150,11.5
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,progress_analytics,1567,207,1309,54,3.4,7,3.4,43,3.3
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,ai_recommendations,1567,207,1309,28,1.8,7,3.4,20,1.5
 segment,_leap,Leap Fitness apps (ad-supported freemium),Leap Fitness,app_store,us,wearables,1567,207,1309,5,0.3,1,0.5,3,0.2
@@ -1281,7 +1281,7 @@ publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,data_loss_syn
 publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,export_import,1567,207,1309,0,0.0,0,0.0,0,0.0
 publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,logging_ux_speed,1567,207,1309,69,4.4,6,2.9,60,4.6
 publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,exercise_library,1567,207,1309,36,2.3,7,3.4,26,2.0
-publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,programs_plans,1567,207,1309,211,13.5,47,22.7,151,11.5
+publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,programs_plans,1567,207,1309,210,13.4,47,22.7,150,11.5
 publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,progress_analytics,1567,207,1309,54,3.4,7,3.4,43,3.3
 publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,ai_recommendations,1567,207,1309,28,1.8,7,3.4,20,1.5
 publisher,_pub_leap_fitness,Leap Fitness,Leap Fitness,app_store,us,wearables,1567,207,1309,5,0.3,1,0.5,3,0.2

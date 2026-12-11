@@ -1,64 +1,77 @@
-app_id,chart_position_au,chart_position_us,rating_avg_au,rating_avg_us,rating_count_au,rating_count_us,title,segment,rating_count_gb,rating_avg_gb,chart_position_gb,au_share_of_us_ratings,gb_share_of_us_ratings
-1031660123,,,5.0,4.9,81.0,299448.0,BODi Fitness: Home Workouts,programs_coaching,,,,0.0,
-1041517543,73.0,34.0,4.7,4.8,9948.0,292250.0,Fitbod: Workout & Gym Planner,ai_planner,,,,0.034,
-301521403,98.0,123.0,4.8,4.8,32448.0,283760.0,Nike Training Club,programs_coaching,,,,0.114,
-1442473191,,,4.8,4.9,14287.0,282650.0,FitOn Workouts & Fitness Plans,programs_coaching,,,,0.051,
-1502936453,44.0,7.0,4.9,5.0,12121.0,233436.0,LADDER Strength Training Plans,programs_coaching,,,,0.052,
-464254577,121.0,,4.8,4.9,13420.0,108575.0,Strong Workout Tracker Gym Log,strength_tracker,,,,0.124,
-1458862350,9.0,25.0,4.9,4.9,20535.0,108325.0,Hevy - Workout Tracker Gym Log,strength_tracker,,,,0.19,
-1442111093,,,4.7,4.7,4964.0,107724.0,V Shred: Nutrition & Fitness,programs_coaching,,,,0.046,
-6448081563,35.0,33.0,4.8,4.8,6307.0,107075.0,Liftoff - Ranked Gym Workouts,strength_tracker,,,,0.059,
-488580022,,,4.8,4.9,6751.0,77003.0,Stronglifts 5x5 Workout Plan,strength_tracker,,,,0.088,
-869058995,,,4.6,4.7,2109.0,57664.0,Aaptiv: #1 Audio Fitness App,programs_coaching,,,,0.037,
-1446224156,,,4.6,4.7,1711.0,56041.0,Fitness AI Gym Workout Planner,ai_planner,,,,0.031,
-449810000,,,4.7,4.8,4376.0,47554.0,JEFIT Workout Plan Gym Tracker,strength_tracker,,,,0.092,
-1488020055,,,4.8,4.9,1474.0,45062.0,Alive by Whitney Simmons,programs_coaching,,,,0.033,
-1049234587,114.0,,4.5,4.6,9114.0,43405.0,Sweat: Fitness App For Women,programs_coaching,,,,0.21,
-1439828095,,,4.7,4.8,1557.0,40512.0,SHRED: Fitness & Gym Workouts,ai_planner,,,,0.038,
-1107266414,,,4.9,4.9,1045.0,38037.0,Playbook - Trainers & Workouts,programs_coaching,,,,0.027,
-1114387800,,,4.7,4.7,2010.0,37642.0,Fitness App: Gym Workout Plan,programs_coaching,,,,0.053,
-601617403,72.0,88.0,4.9,4.9,3791.0,35377.0,ALO Wellness Club,programs_coaching,,,,0.107,
-922744883,,,4.6,4.7,1283.0,35290.0,SmartGym: Gym & Home Workouts,ai_planner,,,,0.036,
-1552207792,,,4.6,4.8,1718.0,30782.0,Zing AI: Home & Gym Workouts,ai_planner,,,,0.056,
-1389506691,,,4.5,4.6,1254.0,29169.0,Bodybuilding.com - Fitness App,programs_coaching,,,,0.043,
-654810212,,,4.5,4.6,3675.0,22302.0,Freeletics: Workouts & Fitness,ai_planner,,,,0.165,
-1382530817,,,4.8,4.8,12022.0,21475.0,Centr: Strength & Fitness App,programs_coaching,,,,0.56,
-949905528,,,4.6,4.6,620.0,20714.0,TRX: Strength & Home Workouts,programs_coaching,,,,0.03,
-1446735127,,,4.8,4.8,2046.0,19757.0,EvolveYou: Strength For Women,programs_coaching,,,,0.104,
-1621719397,,,4.7,4.8,1799.0,18234.0,Stronger - Gym Workout Planner,strength_tracker,,,,0.099,
-1189345596,,,4.6,4.7,599.0,16948.0,Volt: Strength Training Plans,ai_planner,,,,0.035,
-952694580,,,4.8,4.8,4757.0,16542.0,Keep - AI 运动教练,programs_coaching,,,,0.288,
-1371187280,,,4.6,4.7,1628.0,15903.0,GymStreak: AI Personal Trainer,ai_planner,,,,0.102,
-1252077383,,,4.7,4.8,181.0,14432.0,Tone It Up: Workout For Women,programs_coaching,,,,0.013,
-472322122,,,4.5,4.8,169.0,14261.0,Daily Burn: Home Workouts,programs_coaching,,,,0.012,
-1287964023,,,4.8,4.8,1119.0,14038.0,Keep Trainer: Gym Workout Log,ai_planner,,,,0.08,
-594982044,,,4.8,4.9,1921.0,13690.0,RepCount - Gym Workout Tracker,strength_tracker,,,,0.14,
-1144968481,,,4.7,4.8,1282.0,12897.0,AFLETE,programs_coaching,,,,0.099,
-1436884946,,,4.7,4.8,392.0,12057.0,Good Fitness,programs_coaching,,,,0.033,
-6471547318,,,4.5,4.7,974.0,11953.0,Muscle Monster Workout Planner,ai_planner,,,,0.081,
-443646748,83.0,,4.8,4.8,1451.0,11727.0,Fitness Buddy+ Workout Trainer,programs_coaching,,,,0.124,
-1529354455,166.0,,4.8,4.9,806.0,11372.0,Boostcamp: Workout Tracker,strength_tracker,,,,0.071,
-1064119547,,,4.7,4.8,625.0,11083.0,Fitplan®: Gym & Home Workouts,programs_coaching,,,,0.056,
-536049508,,,4.2,4.4,987.0,10814.0,Full Fitness : Workout Trainer,programs_coaching,,,,0.091,
-696350076,,,4.7,4.7,407.0,10525.0,Fitlist Workout Log & Planner,strength_tracker,,,,0.039,
-1429328712,,,4.8,4.9,157.0,10198.0,Pvolve Streaming,programs_coaching,,,,0.015,
-6451746641,,,4.7,4.8,1132.0,9831.0,Arrow: Workout & Macro Tracker,strength_tracker,,,,0.115,
-1483001711,,,4.9,4.9,3656.0,9675.0,LES MILLS+: home workout app,programs_coaching,,,,0.378,
-1511876936,,,4.6,4.8,1120.0,8656.0,Planfit - Gym Workout Planner,ai_planner,,,,0.129,
-1360949647,,,4.4,4.6,11.0,8319.0,Stealth Fitness,programs_coaching,,,,0.001,
-1302056349,,,4.8,4.9,672.0,7806.0,Muscle & Motion: Strength,programs_coaching,,,,0.086,
-6443740936,25.0,44.0,4.8,4.8,1065.0,7749.0,Lyfta: Gym & Workout Tracker,strength_tracker,,,,0.137,
-395686735,,,4.7,4.7,528.0,7676.0,Workout Trainer AI,ai_planner,,,,0.069,
-1482405410,,,4.8,4.8,486.0,7475.0,Caliber: Strength Training,programs_coaching,,,,0.065,
-6479605427,,,4.4,4.6,598.0,7467.0,Workout Planner MuscleFit,programs_coaching,,,,0.08,
-6474446718,166.0,70.0,4.8,4.8,210.0,7436.0,Symmetry: Gym Workout Tracker,strength_tracker,,,,0.028,
-1523442465,,,4.9,4.9,10921.0,7319.0,Move With Us,programs_coaching,,,,1.492,
-839432729,,,4.9,4.9,394.0,7274.0,HASfit: Home Workout Programs,programs_coaching,,,,0.054,
-6450921637,,,4.9,4.9,448.0,6928.0,Gravl: AI Personal Trainer,ai_planner,,,,0.065,
-1484612659,,,4.5,4.6,1097.0,6908.0,MyFitCoach - Workout Planner,ai_planner,,,,0.159,
-6446000532,,,4.9,4.8,458.0,6299.0,Built With Science+,ai_planner,,,,0.073,
-1209781676,,,4.7,4.7,1105.0,6285.0,Setgraph: Gym Workout Tracker,strength_tracker,,,,0.176,
-6737156524,,,4.9,4.8,340.0,5181.0,MacroFactor Workouts: Tracker,strength_tracker,,,,0.066,
-1573298047,48.0,129.0,4.8,4.7,328.0,5175.0,STNDRD Workout & Fitness Plans,programs_coaching,,,,0.063,
-6739682904,,,4.5,4.7,270.0,4635.0,Thelo: AI Workout Planner,ai_planner,,,,0.058,
-1356230320,,,4.7,4.8,709.0,4523.0,Gym Workout: Trainer & Tracker,strength_tracker,,,,0.157,
+app_id,chart_position_au,chart_position_gb,chart_position_us,rating_avg_au,rating_avg_gb,rating_avg_us,rating_count_au,rating_count_gb,rating_count_us,title,segment,au_share_of_us_ratings,gb_share_of_us_ratings
+1031660123,,,,5.0,4.8,4.9,81.0,8310.0,299448.0,BODi Fitness: Home Workouts,programs_coaching,0.0,0.028
+1041517543,73.0,79.0,34.0,4.7,4.7,4.8,9948.0,16545.0,292250.0,Fitbod: Workout & Gym Planner,ai_planner,0.034,0.057
+301521403,98.0,143.0,123.0,4.8,4.8,4.8,32448.0,55666.0,283760.0,Nike Training Club,programs_coaching,0.114,0.196
+1442473191,,,,4.8,4.8,4.9,14287.0,30096.0,282650.0,FitOn Workouts & Fitness Plans,programs_coaching,0.051,0.106
+1502936453,44.0,163.0,7.0,4.9,4.9,5.0,12121.0,16739.0,233436.0,LADDER Strength Training Plans,programs_coaching,0.052,0.072
+464254577,121.0,153.0,,4.8,4.9,4.9,13420.0,23932.0,108575.0,Strong Workout Tracker Gym Log,strength_tracker,0.124,0.22
+1458862350,9.0,6.0,25.0,4.9,4.9,4.9,20535.0,33351.0,108325.0,Hevy - Workout Tracker Gym Log,strength_tracker,0.19,0.308
+1442111093,,,,4.7,4.7,4.7,4964.0,6601.0,107724.0,V Shred: Nutrition & Fitness,programs_coaching,0.046,0.061
+6448081563,35.0,29.0,33.0,4.8,4.8,4.8,6307.0,16489.0,107075.0,Liftoff - Ranked Gym Workouts,strength_tracker,0.059,0.154
+488580022,,,,4.8,4.8,4.9,6751.0,14512.0,77003.0,Stronglifts 5x5 Workout Plan,strength_tracker,0.088,0.188
+869058995,,,,4.6,4.6,4.7,2109.0,3030.0,57664.0,Aaptiv: #1 Audio Fitness App,programs_coaching,0.037,0.053
+1446224156,,,,4.6,4.6,4.7,1711.0,3253.0,56041.0,Fitness AI Gym Workout Planner,ai_planner,0.031,0.058
+449810000,,,,4.7,4.7,4.8,4376.0,6210.0,47554.0,JEFIT Workout Plan Gym Tracker,strength_tracker,0.092,0.131
+1488020055,,,,4.8,4.9,4.9,1474.0,1661.0,45062.0,Alive by Whitney Simmons,programs_coaching,0.033,0.037
+1049234587,114.0,,,4.5,4.5,4.6,9114.0,5713.0,43405.0,Sweat: Fitness App For Women,programs_coaching,0.21,0.132
+1439828095,,,,4.7,4.6,4.8,1557.0,1006.0,40512.0,SHRED: Fitness & Gym Workouts,ai_planner,0.038,0.025
+1107266414,,,,4.9,4.9,4.9,1045.0,1447.0,38037.0,Playbook - Trainers & Workouts,programs_coaching,0.027,0.038
+1114387800,,,,4.7,4.7,4.7,2010.0,9175.0,37642.0,Fitness App: Gym Workout Plan,programs_coaching,0.053,0.244
+601617403,72.0,88.0,88.0,4.9,4.9,4.9,3791.0,6104.0,35377.0,ALO Wellness Club,programs_coaching,0.107,0.173
+922744883,,,,4.6,4.6,4.7,1283.0,2440.0,35290.0,SmartGym: Gym & Home Workouts,ai_planner,0.036,0.069
+1552207792,,,,4.6,4.6,4.8,1718.0,3496.0,30782.0,Zing AI: Home & Gym Workouts,ai_planner,0.056,0.114
+1389506691,,,,4.5,4.5,4.6,1254.0,1308.0,29169.0,Bodybuilding.com - Fitness App,programs_coaching,0.043,0.045
+654810212,,,,4.5,4.6,4.6,3675.0,10651.0,22302.0,Freeletics: Workouts & Fitness,ai_planner,0.165,0.478
+1382530817,,,,4.8,4.7,4.8,12022.0,5326.0,21475.0,Centr: Strength & Fitness App,programs_coaching,0.56,0.248
+949905528,,,,4.6,4.5,4.6,620.0,2119.0,20714.0,TRX: Strength & Home Workouts,programs_coaching,0.03,0.102
+1446735127,,,,4.8,4.8,4.8,2046.0,10207.0,19757.0,EvolveYou: Strength For Women,programs_coaching,0.104,0.517
+1621719397,,195.0,,4.7,4.7,4.8,1799.0,6325.0,18234.0,Stronger - Gym Workout Planner,strength_tracker,0.099,0.347
+1189345596,,,,4.6,4.7,4.7,599.0,570.0,16948.0,Volt: Strength Training Plans,ai_planner,0.035,0.034
+952694580,,,,4.8,4.8,4.8,4757.0,2094.0,16542.0,Keep - AI 运动教练,programs_coaching,0.288,0.127
+1371187280,,,,4.6,4.6,4.7,1628.0,5118.0,15903.0,GymStreak: AI Personal Trainer,ai_planner,0.102,0.322
+1252077383,,,,4.7,4.8,4.8,181.0,293.0,14432.0,Tone It Up: Workout For Women,programs_coaching,0.013,0.02
+472322122,,,,4.5,4.4,4.8,169.0,236.0,14261.0,Daily Burn: Home Workouts,programs_coaching,0.012,0.017
+1287964023,,,,4.8,4.8,4.8,1119.0,1449.0,14038.0,Keep Trainer: Gym Workout Log,ai_planner,0.08,0.103
+594982044,,,,4.8,4.9,4.9,1921.0,5283.0,13690.0,RepCount - Gym Workout Tracker,strength_tracker,0.14,0.386
+1144968481,,,,4.7,4.7,4.8,1282.0,4524.0,12897.0,AFLETE,programs_coaching,0.099,0.351
+1436884946,,,,4.7,4.6,4.8,392.0,688.0,12057.0,Good Fitness,programs_coaching,0.033,0.057
+6471547318,,,,4.5,4.6,4.7,974.0,1969.0,11953.0,Muscle Monster Workout Planner,ai_planner,0.081,0.165
+443646748,83.0,97.0,,4.8,4.8,4.8,1451.0,1538.0,11727.0,Fitness Buddy+ Workout Trainer,programs_coaching,0.124,0.131
+1529354455,166.0,,,4.8,4.8,4.9,806.0,1307.0,11372.0,Boostcamp: Workout Tracker,strength_tracker,0.071,0.115
+1064119547,,,,4.7,4.6,4.8,625.0,694.0,11083.0,Fitplan®: Gym & Home Workouts,programs_coaching,0.056,0.063
+536049508,,,,4.2,4.1,4.4,987.0,1666.0,10814.0,Full Fitness : Workout Trainer,programs_coaching,0.091,0.154
+696350076,,,,4.7,4.7,4.7,407.0,997.0,10525.0,Fitlist Workout Log & Planner,strength_tracker,0.039,0.095
+1429328712,,,,4.8,4.8,4.9,157.0,394.0,10198.0,Pvolve Streaming,programs_coaching,0.015,0.039
+6451746641,,,,4.7,4.7,4.8,1132.0,1660.0,9831.0,Arrow: Workout & Macro Tracker,strength_tracker,0.115,0.169
+1483001711,,,,4.9,4.9,4.9,3656.0,6403.0,9675.0,LES MILLS+: home workout app,programs_coaching,0.378,0.662
+1511876936,,,,4.6,4.7,4.8,1120.0,1556.0,8656.0,Planfit - Gym Workout Planner,ai_planner,0.129,0.18
+1360949647,,,,4.4,4.2,4.6,11.0,25.0,8319.0,Stealth Fitness,programs_coaching,0.001,0.003
+1302056349,,,,4.8,4.8,4.9,672.0,1202.0,7806.0,Muscle & Motion: Strength,programs_coaching,0.086,0.154
+6443740936,25.0,35.0,44.0,4.8,4.8,4.8,1065.0,1483.0,7749.0,Lyfta: Gym & Workout Tracker,strength_tracker,0.137,0.191
+395686735,,,,4.7,4.6,4.7,528.0,674.0,7676.0,Workout Trainer AI,ai_planner,0.069,0.088
+1482405410,,,,4.8,4.8,4.8,486.0,672.0,7475.0,Caliber: Strength Training,programs_coaching,0.065,0.09
+6479605427,,,,4.4,4.5,4.6,598.0,1129.0,7467.0,Workout Planner MuscleFit,programs_coaching,0.08,0.151
+6474446718,166.0,146.0,70.0,4.8,4.8,4.8,210.0,468.0,7436.0,Symmetry: Gym Workout Tracker,strength_tracker,0.028,0.063
+1523442465,,,,4.9,4.9,4.9,10921.0,544.0,7319.0,Move With Us,programs_coaching,1.492,0.074
+839432729,,,,4.9,4.9,4.9,394.0,980.0,7274.0,HASfit: Home Workout Programs,programs_coaching,0.054,0.135
+6450921637,,,,4.9,4.9,4.9,448.0,404.0,6928.0,Gravl: AI Personal Trainer,ai_planner,0.065,0.058
+1484612659,,,,4.5,4.6,4.6,1097.0,2838.0,6908.0,MyFitCoach - Workout Planner,ai_planner,0.159,0.411
+1563460661,,,,4.7,4.8,4.8,594.0,2666.0,6740.0,LEAN with Lilly,programs_coaching,0.088,0.396
+6446000532,,,,4.9,4.7,4.8,458.0,452.0,6299.0,Built With Science+,ai_planner,0.073,0.072
+1524686854,,,,4.3,4.5,4.5,132.0,175.0,6290.0,Strength by Mari,programs_coaching,0.021,0.028
+1209781676,,,,4.7,4.7,4.7,1105.0,1595.0,6285.0,Setgraph: Gym Workout Tracker,strength_tracker,0.176,0.254
+1577283718,,,,4.6,4.6,4.7,443.0,699.0,6220.0,MadFit: Home Fitness Workouts,programs_coaching,0.071,0.112
+1445819600,,,,4.3,3.9,4.7,12.0,11.0,6029.0,1st Phorm,programs_coaching,0.002,0.002
+1444767766,,,,4.4,4.3,4.5,682.0,1188.0,5770.0,Macrofit Fitness,programs_coaching,0.118,0.206
+399978602,,,,4.6,4.7,4.8,83.0,89.0,5705.0,JIM Stoppani,programs_coaching,0.015,0.016
+1466445684,,,,4.9,4.8,4.9,64.0,211.0,5679.0,Trainwell: Personal Training,programs_coaching,0.011,0.037
+1333303155,,,,4.7,4.6,4.8,4041.0,1510.0,5635.0,Tammy Fit,programs_coaching,0.717,0.268
+1190148494,,,,4.7,4.7,4.7,280.0,729.0,5624.0,Jillian Michaels | Fitness App,programs_coaching,0.05,0.13
+1488181674,,,,4.9,4.8,4.9,137.0,328.0,5505.0,MWH: Pilates Sculpt Strength,programs_coaching,0.025,0.06
+1537610947,,,,4.8,4.7,4.8,478.0,1982.0,5403.0,WeGLOW: Home Workout for Women,programs_coaching,0.088,0.367
+6737156524,,,,4.9,4.7,4.8,340.0,449.0,5181.0,MacroFactor Workouts: Tracker,strength_tracker,0.066,0.087
+1573298047,48.0,,129.0,4.8,4.6,4.7,328.0,177.0,5175.0,STNDRD Workout & Fitness Plans,programs_coaching,0.063,0.034
+1434522565,,,,4.2,4.3,4.6,121.0,342.0,4848.0,Flat Tummy App for Women,programs_coaching,0.025,0.071
+1520242025,,,,4.8,4.7,4.7,246.0,424.0,4802.0,Body by Blogilates,programs_coaching,0.051,0.088
+6739682904,,,,4.5,4.4,4.7,270.0,700.0,4635.0,Thelo: AI Workout Planner,ai_planner,0.058,0.151
+1356230320,,,,4.7,4.7,4.8,709.0,1012.0,4523.0,Gym Workout: Trainer & Tracker,strength_tracker,0.157,0.224

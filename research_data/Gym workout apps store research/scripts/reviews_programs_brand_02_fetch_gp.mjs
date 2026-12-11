@@ -8,7 +8,8 @@
 //
 // Politeness: every HTTP request goes through the global gate of gp_common.mjs (run with GP_MIN_GAP_MS=1000 =>
 // 1 request per second, one connection), retries with exponential backoff, each page cached outside the repo.
-// Privacy: userName, userImage and the review URL are removed BEFORE a page is written to the cache.
+// Privacy: userName, userImage and the review URL are removed BEFORE a page is written to the cache; reviewer
+// first names in developer-reply greetings and e-mail addresses are masked as well.
 //
 // Run from a scratch folder:  GP_MIN_GAP_MS=1000 node <repo>/scripts/reviews_programs_brand_02_fetch_gp.mjs
 import fs from 'node:fs';
@@ -26,6 +27,16 @@ ensureDir(RAW);
 const apps = JSON.parse(fs.readFileSync(path.join(here, 'reviews_programs_brand_apps.json'), 'utf8')).apps.filter((a) => a.gp_id);
 const gplay = await loadGplay();
 const SORTS = [['newest', gplay.sort.NEWEST], ['helpful', gplay.sort.HELPFULNESS]];
+// Developer replies greet reviewers by first name and carry support e-mail addresses: remove both before caching
+// (the Python corpus builder applies the full scrub again).
+const NOT_NAME = new Set('Thank Thanks We Could Please Sorry Your This Our It If You Unfortunately Apologies Glad So That The There I As Team Everyone All Friend Member User Customer Welcome Congrats Hello Hi Hey Dear Valued'.split(' '));
+function scrubReply(t) {
+  if (!t) return t;
+  t = t.replace(/[\w.+-]+@[\w-]+\.[\w.-]*\w/g, '[email]');
+  t = t.replace(/^(\s*(?:Hi|Hello|Hey|Hiya|Dear|Hallo|Hola)[ ,!-]*\s+)([A-Z][\w'’-]+)((?:\s[A-Z][\w'’-]+)?)(?=\W|$)/, (m, a, b, c) => (NOT_NAME.has(b) ? m : a + '[name]' + (NOT_NAME.has(c.trim()) ? c : '')));
+  t = t.replace(/^(\s*)([A-Z][a-z'’-]{2,})(?=,\s)/, (m, a, b) => (NOT_NAME.has(b) ? m : a + '[name]'));
+  return t;
+}
 const pageFile = (id, sortName, n) => path.join(RAW, `${id}__${sortName}__p${String(n).padStart(2, '0')}.json`);
 
 let fetched = 0; let cached = 0;
@@ -42,7 +53,7 @@ for (const a of apps) {
           appId: a.gp_id, sort, num: PAGE, country: 'us', lang: 'en', paginate: true, nextPaginationToken: token, requestOptions: requestOptions()
         }), { retries: 4 });
         const data = (res.data || []).map((r) => ({
-          id: r.id, date: r.date, score: r.score, text: r.text, replyDate: r.replyDate, replyText: r.replyText,
+          id: r.id, date: r.date, score: r.score, text: r.text, replyDate: r.replyDate, replyText: scrubReply(r.replyText),
           version: r.version, thumbsUp: r.thumbsUp
         })); // userName, userImage, url deliberately not kept
         page = { _meta: { app: a.app, app_id: a.gp_id, sort: sortName, page: n, country: 'us', lang: 'en', fetched_at: nowIso() }, data, nextToken: res.nextPaginationToken || null };

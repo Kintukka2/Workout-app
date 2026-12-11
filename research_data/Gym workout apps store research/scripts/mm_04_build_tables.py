@@ -107,7 +107,8 @@ for f in sorted(glob.glob(os.path.join(RAW_DIR, "gp_dev", "*.json"))):
         m = gp_master.get(a["appId"], {})
         u = gp_uni.get(a["appId"], {})
         upd = d.get("updated")
-        upd_date = dt.datetime.utcfromtimestamp(upd / 1000).date().isoformat() if isinstance(upd, (int, float)) else ""
+        upd_date = (dt.datetime.fromtimestamp(upd / 1000, dt.timezone.utc).date().isoformat()
+                    if isinstance(upd, (int, float)) else "")
         country = (d.get("developerCountry") or {}).get("name", "")
         rows.append(dict(
             publisher_key=key, developer=name, developer_country=country or m.get("developer_country", ""),
@@ -247,6 +248,8 @@ for (aid, cc), r in sorted(parsed.items()):
                                               ("bug", "performance", "improvement", "minor", "stability")))
     priv = r.get("privacy") or {}
     iaps = r.get("iap") or []
+    if not r.get("languages") and r.get("languages_summary"):
+        r["languages"] = [r["languages_summary"]]  # single-language listing (summary only)
     prices = []
     for name, price in iaps:
         try:

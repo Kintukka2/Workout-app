@@ -162,7 +162,8 @@ def parse_page(path):
                 raw = a["items"][0]["linkableText"]["styledText"]["rawText"]
                 res["languages"] = [x.strip() for x in raw.split(",")]
             except Exception:  # noqa
-                res["languages"] = []
+                # single-language listings carry only the summary (e.g. "English")
+                res["languages"] = [a.get("summary")] if a.get("summary") else []
         elif t == "Age Rating":
             res["age_rating"] = a.get("summary")
         elif t == "In-App Purchases":

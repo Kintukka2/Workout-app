@@ -10,7 +10,8 @@ Corpus fields (brief): store, country, app, app_id, rating, date, version, title
 text, thumbs_up, developer_reply, reply_date.
 Extra fields: app_key, publisher, role (core|extra), sample (newest|helpful|both),
 vote_count (App Store only: number of helpfulness votes cast), rid (hash used to
-de-duplicate and to trace quotes).
+de-duplicate and to trace quotes), helpful_rank (position in the store's
+"most helpful" feed, 1 = top; null if the review came only from the newest feed).
 
 No reviewer names, avatars, profile links or e-mail addresses are present: they were
 removed at fetch time and e-mail addresses are blanked again here.
@@ -37,12 +38,80 @@ COLLECTION_LOG = os.path.join(OUT_DIR, "collection_log_massmarket.csv")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 
 
-def clean(s):
+# A reviewer who signs the review with a full name ("... - First Last", "Thanks, First L.") is blanked too.
+SIGNOFF_RE = re.compile(
+    r"(?P<lead>(?:^|[\s.!?,;)])(?:[-\u2013\u2014~]{1,2}\s*|(?:[Tt]hanks|[Tt]hank you|[Rr]egards|[Ss]incerely|[Cc]heers|[Bb]est|"
+    r"[Rr]espectfully|[Ss]igned|[Yy]ours(?: truly)?)[,!.]?\s+))"
+    r"(?P<name>[A-Z][a-z'\u2019-]+(?:\s+[A-Z]\.?|\s+[A-Z][a-z'\u2019-]+){1,2})\s*[.!]?\s*$")
+NOT_NAME = set("""great app love this the best good very nice workout workouts fitness planet thank thanks you ever team amazing
+awesome highly recommend recommended it so much home gym muscle booster better me just fit seven coach exercise day days health pro
+premium free happy new year user customer member god bless stars star five one two three four a an and for my your not no yes ok
+okay all apps work out works well done job guys keep up please fix update time money waste do buy scam total beware excellent
+perfect easy simple fantastic wonderful to use life changer changing game results body mad muscles lazy leap women men girl boy
+mom dad lady man woman senior old young weight loss lose lost pounds lbs abs six pack challenge plan plans program yoga pilates
+chair wall tai chi walking steps diet meal meals review reviews rating support service subscription trial refund cancel today
+tomorrow now soon always never again still more less big small strong fit healthy lifestyle journey goals goal progress""".split())
+
+
+def blank_signoff(s):
+    m = SIGNOFF_RE.search(s)
+    if not m:
+        return s, 0
+    toks = [t.strip(".").lower() for t in m.group("name").split()]
+    if any(t in NOT_NAME for t in toks):
+        return s, 0
+    return s[:m.start("name")] + "[name]" + s[m.end("name"):], 1
+
+
+N_SIGNOFF = [0]
+
+
+def clean(s, review_text=False):
     if s is None:
         return None
     s = str(s).replace("\r\n", "\n").replace("\r", "\n").strip()
     s = EMAIL_RE.sub("[email]", s)
+    if review_text:
+        s, n = blank_signoff(s)
+        N_SIGNOFF[0] += n
     return s or None
+
+
+# Last safety net for developer replies: a capitalised word straight after a greeting word that the fetch-time
+# scrubbing did not catch ("Hi <Name> thank you ...", nickname differing from the display name).
+REPLY_GREETING_RE = re.compile(r"^(\s*(?:Hi|Hello|Hey|Dear|Hiya)[ ,]+)([A-Z][\w'\u2019-]+)")
+REPLY_NOT_NAME = set("""thank thanks it we there team friend user sir madam customer valued all everyone guest member folks buddy
+mate dear again and sorry fitify fitness planet betterme justfit seven our your this that the so glad happy great good""".split())
+
+
+def clean_reply(s):
+    s = clean(s)
+    if not s:
+        return s
+    m = REPLY_GREETING_RE.match(s)
+    if m and m.group(2).lower() not in REPLY_NOT_NAME:
+        s = m.group(1) + "[name]" + s[m.end():]
+    return s
+
+
+def sanitize_gp_cache():
+    """Apply clean_reply() to the cached Google Play pages (idempotent)."""
+    n = 0
+    for p in glob.glob(os.path.join(RAW_DIR, "gp", "*", "*.json")):
+        d = json.load(open(p, encoding="utf-8"))
+        changed = False
+        for r in d["reviews"]:
+            if r.get("replyText"):
+                new = clean_reply(r["replyText"])
+                if new != r["replyText"]:
+                    r["replyText"] = new
+                    changed = True
+        if changed:
+            with open(p + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(d, fh)
+            os.replace(p + ".tmp", p)
+            n += 1
+    print("sanitize_gp_cache: rewrote", n, "cached pages")
 
 
 def iso_utc(s):
@@ -97,21 +166,25 @@ def main():
                         key = ("app_store", cc, a["ios_id"], rid)
                         sample = "newest" if sort == "mostrecent" else "helpful"
                         n_rev += 1
+                        rank = n_rev if sort == "mosthelpful" else None
                         if key in records:
                             if records[key]["sample"] != sample:
                                 records[key]["sample"] = "both"
+                            if rank and not records[key]["helpful_rank"]:
+                                records[key]["helpful_rank"] = rank
                             continue
                         records[key] = {
                             "store": "app_store", "country": cc, "app": a["app"], "app_id": a["ios_id"],
                             "rating": to_int(label(e, "im:rating")),
                             "date": iso_utc(label(e, "updated")),
                             "version": clean(label(e, "im:version")),
-                            "title": clean(label(e, "title")),
-                            "text": clean(label(e, "content")),
+                            "title": clean(label(e, "title"), True),
+                            "text": clean(label(e, "content"), True),
                             "thumbs_up": to_int(label(e, "im:voteSum")),
                             "developer_reply": None, "reply_date": None,
                             "app_key": a["key"], "publisher": a["publisher"], "role": a["role"],
                             "sample": sample, "vote_count": to_int(label(e, "im:voteCount")), "rid": rid,
+                            "helpful_rank": rank,
                         }
                 if pages:
                     log_rows.append({"store": "app_store", "country": cc, "app_key": a["key"], "app": a["app"],
@@ -136,27 +209,53 @@ def main():
                 for r in d["reviews"]:
                     key = ("google_play", "us", a["gp_id"], r["rid"])
                     n_rev += 1
+                    rank = n_rev if sort == "helpful" else None
                     if key in records:
                         if records[key]["sample"] != sort:
                             records[key]["sample"] = "both"
+                        if rank and not records[key]["helpful_rank"]:
+                            records[key]["helpful_rank"] = rank
                         continue
                     records[key] = {
                         "store": "google_play", "country": "us", "app": a["app"], "app_id": a["gp_id"],
                         "rating": to_int(r.get("score")),
                         "date": iso_utc(r.get("date")),
                         "version": clean(r.get("version")),
-                        "title": clean(r.get("title")),
-                        "text": clean(r.get("text")),
+                        "title": clean(r.get("title"), True),
+                        "text": clean(r.get("text"), True),
                         "thumbs_up": to_int(r.get("thumbsUp")),
-                        "developer_reply": clean(r.get("replyText")),
+                        "developer_reply": clean_reply(r.get("replyText")),
                         "reply_date": iso_utc(r.get("replyDate")),
                         "app_key": a["key"], "publisher": a["publisher"], "role": a["role"],
                         "sample": sort, "vote_count": None, "rid": r["rid"],
+                        "helpful_rank": rank,
                     }
             if pages:
                 log_rows.append({"store": "google_play", "country": "us", "app_key": a["key"], "app": a["app"],
                                  "app_id": a["gp_id"], "sort": sort, "pages_with_reviews": n_pages,
                                  "reviews_returned": n_rev, "fetched_utc_first": t_first, "fetched_utc_last": t_last})
+
+    # ---------------- titles that are the reviewer's own name ----------------
+    # App Store reviewers sometimes type their name or handle into the title field ("Mr First Last", a first
+    # name, a user handle).  A short title is blanked when it starts with an honorific or contains a word that
+    # (almost) never occurs in the review bodies of the whole corpus, i.e. is not ordinary review vocabulary.
+    vocab = {}
+    for r in records.values():
+        for w in re.findall(r"[^\W\d_]+", (r["text"] or "").lower()):
+            vocab[w] = vocab.get(w, 0) + 1
+    honorific = re.compile(r"^\s*(?:Mr|Mrs|Ms|Miss|Dr|Sir)\b\.?\s+[A-Z]")
+    n_title = 0
+    for r in records.values():
+        t = r["title"]
+        if not t or t == "[name]":
+            continue
+        toks = re.findall(r"[^\W\d_]+", t)
+        rare = [w for w in toks if vocab.get(w.lower(), 0) < 3]
+        handle = bool(re.fullmatch(r"\s*[A-Za-z]+\d+[A-Za-z0-9]*\s*", t))        # e.g. a user handle with digits
+        if honorific.match(t) or handle or (len(toks) <= 3 and len(t) <= 30 and rare and not re.search(r"[!?.,:;]", t)):
+            r["title"] = "[name]"
+            n_title += 1
+    print("titles blanked as probable names / handles:", n_title)
 
     order = {a["key"]: i for i, a in enumerate(roster)}
     recs = sorted(records.values(), key=lambda r: (order[r["app_key"]], r["store"], r["country"], r["date"] or ""),
@@ -184,7 +283,12 @@ def main():
     leftovers = sum(1 for r in recs for f in ("title", "text", "developer_reply")
                     if r[f] and EMAIL_RE.search(r[f]))
     print("e-mail addresses left in text fields:", leftovers)
+    print("full-name sign-offs blanked in review texts:", N_SIGNOFF[0])
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--sanitize-gp-cache"]:
+        sanitize_gp_cache()
+    else:
+        main()

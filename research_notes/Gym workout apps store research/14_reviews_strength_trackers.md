@@ -1,6 +1,6 @@
 # 14 · Store reviews of strength-training trackers (App Store + Google Play, collected 11 Dec 2026)
 
-Corpus: 35,224 unique reviews of 17 logging-first gym apps (no reviewer names): `"/home/user/Workout-app/research_data/Gym workout apps store research/reviews/trackers/reviews_trackers.jsonl.gz"`. Tables in the same folder, cited by tag: [RS] stats · [RM] by month · [RV] by version · [TM] themes · [CM] competitor mentions · [SF] switching flows · [FR] feature requests · [SG] price and incident signals · [IC] incident checks · [WS] watches · [PP] price points · [PM] prompt mentions · [SC] other checks · [Q] 334 verified quotes · [D] per-app dossiers. Scripts: `DATA/scripts/reviews_trackers_*`. Labels: **[S]** store-reported · **[C]** counted by script · **[R]** read in the stratified sample · **[I]** inference. All figures as of 11 Dec 2026.
+Corpus: 35,224 unique reviews of 17 logging-first gym apps (reviewer names, reply greetings and self-signatures removed, best effort): `"/home/user/Workout-app/research_data/Gym workout apps store research/reviews/trackers/reviews_trackers.jsonl.gz"`. Tables in the same folder, cited by tag: [RS] stats · [RM] by month · [RV] by version · [TM] themes · [CM] competitor mentions · [SF] switching flows · [FR] feature requests · [SG] price and incident signals · [IC] incident checks · [WS] watches · [PP] price points · [PM] prompt mentions · [SC] other checks · [Q] 337 verified quotes · [D] per-app dossiers. Scripts: `DATA/scripts/reviews_trackers_*`. Labels: **[S]** store-reported · **[C]** counted by script · **[R]** read in the stratified sample · **[I]** inference. All figures as of 11 Dec 2026.
 
 ## Key findings
 
@@ -10,10 +10,10 @@ Corpus: 35,224 unique reviews of 17 logging-first gym apps (no reviewer names): 
 4. **Free-tier design matters more than price level** [C][R]. Outside StrongLifts, free-tier praise appears in 7.3% of reviews (4.26★), paywall complaints in 3.0% (2.71★); the anger is about capped logging, not paid analytics [SG].
 5. **Lifetime plans are liked where sold and requested where absent**: 169 mentions at 4.17★ outside StrongLifts (Hevy 60 at 4.9★); reviewers of five other apps ask to pay once [SG][Q].
 6. **Trial-to-annual conversion produces the billing disputes** [C]: Liftoff 48 core reviews ("$80" named 17 times), Lyfta 31, Stronger 22, JEFIT 22; they average 1.5★ [SG][PP].
-7. **Redesigns cost about a star for months** [C]: Strong v6 (Google Play, March 2025: 131 reviews at 3.15), JEFIT (App Store, May–July 2025: 2.26–2.71), StrengthLog v9 (September 2026: 3.46 and 3.62) [RM][RV].
+7. **Redesigns cost half a star to a star for months** [C]: Strong v6 (Google Play, March 2025: 131 reviews at 3.15), JEFIT (App Store, May–July 2025: 2.26–2.71), StrengthLog v9 (September 2026: 3.46 and 3.62) [RM][RV].
 8. **Apple Watch is the iOS pain point** [C]: 27% of Strong's App Store reviews mention a watch and 16% describe a watch problem; sync appears in 44% of App Store watch-problem reviews. Wear OS shows up mostly as a request [WS].
 9. **The same gaps recur in 14–15 of 17 apps** [C]: equipment and per-side variants, custom exercises, exercise videos, cardio, finer rest timers, charts, folders [FR].
-10. **AI is welcome as an analyst, resented as a pushy coach** [C][R]: Hevy's ChatGPT / Claude connection is named in 49 US reviews in November–December 2026 (average 4.7★); JEFIT, Stronger and Symmetry draw complaints about AI pop-ups, AI-broken updates or "AI slop" [IC][SC][Q].
+10. **AI is welcome as an analyst, resented as a pushy coach** [C][R]: Hevy's ChatGPT / Claude connection is named in 49 US reviews in November–December 2026 (the 86 Hevy reviews naming an assistant average 4.7★); JEFIT, Stronger and Symmetry draw complaints about AI pop-ups, AI-broken updates or "AI slop" [IC][SC][Q].
 11. **iOS and Android reviewers rate alike but write differently** [C]: app-weighted averages 3.99 vs 3.95; median 32 vs 14 words; 5★ reviews of three words or fewer 4.7% vs 17.5% [RS].
 12. **Prompting is visible, incentives are not** [C][R]: 39 reviews mention rating prompts or fake reviews, none a reward. Three-word-or-shorter 5★ reviews are 49% of BG.Studio's, 47% of Symmetry's and 39% of Liftoff's Google Play reviews [PM][RS].
 13. **Developer replies range from 0.2% to 100% of Google Play reviews and do not track ratings** [C]: Alpha Progression 100%, Setgraph 97%, StrengthLog 93%; Hevy 3%, Liftoff 2%, FitNotes 0.2% [RS].
@@ -56,7 +56,7 @@ Each app is represented by its newest and its most helpful reviews: a recent win
 - Review averages sit 0.1–3 stars below store ratings because star-only ratings never reach the feeds; read trends review-against-review.
 
 ### Gaps
-- The App Store RSS carries no developer replies and at most 500 recent reviews; Hevy's and Liftoff's iOS reviews before mid-2026 are not covered.
+- The App Store RSS carries no developer replies and at most 500 recent reviews; Hevy's and Liftoff's iOS reviews before mid-2026 are not covered. Its JSON flavour returned empty pages for three series that the XML flavour served (handled in `reviews_trackers_01_fetch_ios.py`).
 
 ## 1. Per app: praise, complaints, requests, incidents
 
@@ -78,7 +78,7 @@ Percentages are theme shares within 4–5★ (praise) or 1–2★ (complaints) c
 | Boostcamp | Free coach-written programs 37% | Free features moved to Pro 46%; slow, buggy 39% | Reorder 14; lifetime licence | Rest timer paywalled Dec 2022, free again Nov 2026 |
 | StrongLifts 5x5 | The 5x5 plan 49%; simple 45% | Lifetime "Power Pack" voided 92%; history locked | Legacy access; export | Android v4.0 Aug 2025; iOS Jan 2026; Sep 2026: 1.31 (n=52) |
 | FitNotes | Simple, fast 56%; graphs 27%; no ads 18% | Supporter app needed for some entry types (26 low reviews) | Charts 18; folders 17; backup 14 | None; flat at 4.8 |
-| Symmetry | Muscle ranks, motivation 8% (41% of iOS reviews Spanish or Portuguese [SC]) | Trial screen with no exit 36%; "ad said free" | Supersets; reminders | App Store Dec 2026: 2.83 (n=12) |
+| Symmetry | Muscle ranks, motivation 8% (41% of iOS reviews Spanish or Portuguese [SC]) | Trial screen with no exit 36%; ads that promised a free app | Supersets; reminders | App Store Dec 2026: 2.83 (n=12) |
 | Alpha Progression | Progression advice 29%; equipment-aware plans 27% | Subscription only, trial billing 69% (83 low reviews) | Equipment 23; cardio 16; export | None |
 | StrengthLog | Generous free version 33%; programs 23% | v9 redesign 28%; $16–17 a month | One-time payment | v9, Sep 2026: 3.46 / 3.62; 5-template cap Oct 2026 |
 | MacroFactor Workouts | Auto-progression; equipment profiles | Over-engineered UX 50%; rigid generator 38% | Equipment 26; videos 23; watch 18 | Launch Jan 2026: 385 reviews at 4.3; App Store 3.3–3.9 since April |
@@ -230,7 +230,7 @@ Prompts at milestones or during onboarding are common and openly discussed; no r
 - One BG.Studio review begins "Here's a polished feedback you can use for a fitness app:" (Google Play, 2026-06-13, 4★) [Q].
 
 ### Inferences
-- Milestone prompts explain much of Hevy's volume and are tolerated; onboarding prompts are penalised in the text.
+- Milestone prompts probably feed Hevy's volume and are tolerated; onboarding prompts are penalised in the text.
 
 ### Gaps
 - Feeds cannot show whether short reviews are solicited or bought; "inorganic" is not proven for any app.

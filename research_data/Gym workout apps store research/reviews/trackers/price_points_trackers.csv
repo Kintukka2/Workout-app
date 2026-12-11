@@ -8,170 +8,170 @@ Strong,10,4,3.25,1808
 Strong,7,3,3.0,1808
 Strong,1,2,3.0,1808
 Strong,6,2,2.0,1808
-Strong,50,2,3.5,1808
 Strong,40,2,3.0,1808
-Strong,199,1,1.0,1808
-Strong,20,1,4.0,1808
+Strong,50,2,3.5,1808
+Strong,3,1,2.0,1808
+Strong,9,1,3.0,1808
 Hevy,ANY,21,4.86,1697
 Hevy,3,7,4.86,1697
 Hevy,25,3,4.67,1697
-Hevy,80,2,4.5,1697
 Hevy,70,2,5.0,1697
 Hevy,75,2,5.0,1697
-Hevy,35,1,4.0,1697
-Hevy,12,1,5.0,1697
-Hevy,200,1,5.0,1697
-Hevy,300,1,5.0,1697
+Hevy,80,2,4.5,1697
 Hevy,2,1,5.0,1697
+Hevy,12,1,5.0,1697
 Hevy,20,1,5.0,1697
+Hevy,24,1,5.0,1697
+Hevy,35,1,4.0,1697
 Hevy,100,1,5.0,1697
+Hevy,200,1,5.0,1697
 JEFIT,ANY,19,1.84,1705
 JEFIT,40,3,2.33,1705
 JEFIT,70,3,1.33,1705
-JEFIT,13,2,1.5,1705
 JEFIT,12,2,1.0,1705
-JEFIT,6,1,4.0,1705
-JEFIT,120,1,1.0,1705
-JEFIT,30,1,2.0,1705
-JEFIT,15,1,3.0,1705
-JEFIT,66,1,1.0,1705
+JEFIT,13,2,1.5,1705
 JEFIT,1,1,2.0,1705
+JEFIT,6,1,4.0,1705
+JEFIT,15,1,3.0,1705
+JEFIT,30,1,2.0,1705
+JEFIT,35,1,3.0,1705
 JEFIT,60,1,3.0,1705
-JEFIT,90,1,1.0,1705
+JEFIT,64,1,1.0,1705
+JEFIT,66,1,1.0,1705
 Liftoff,ANY,38,2.08,1678
 Liftoff,80,17,1.94,1678
-Liftoff,85,4,1.5,1678
 Liftoff,3,4,2.75,1678
+Liftoff,85,4,1.5,1678
 Liftoff,7,2,4.5,1678
 Liftoff,90,2,1.5,1678
 Liftoff,2,1,4.0,1678
 Liftoff,6,1,2.0,1678
-Liftoff,100,1,1.0,1678
+Liftoff,6.66,1,2.0,1678
 Liftoff,8,1,5.0,1678
 Liftoff,10,1,5.0,1678
+Liftoff,20,1,1.0,1678
 Liftoff,30,1,2.0,1678
-Liftoff,43,1,1.0,1678
 Lyfta,ANY,17,1.41,1315
 Lyfta,60,5,1.0,1315
 Lyfta,80,3,1.0,1315
-Lyfta,50,2,1.0,1315
 Lyfta,45,2,1.0,1315
+Lyfta,50,2,1.0,1315
+Lyfta,2.92,1,1.0,1315
+Lyfta,5,1,1.0,1315
 Lyfta,18,1,5.0,1315
+Lyfta,25,1,1.0,1315
 Lyfta,48,1,2.0,1315
 Lyfta,94,1,3.0,1315
 Lyfta,192,1,1.0,1315
-Lyfta,25,1,1.0,1315
-Lyfta,2.92,1,1.0,1315
-Lyfta,5,1,1.0,1315
 RepCount,ANY,16,3.44,1032
 RepCount,30,6,3.33,1032
 RepCount,5,2,1.5,1032
-RepCount,4,1,3.0,1032
-RepCount,11,1,5.0,1032
-RepCount,8,1,5.0,1032
-RepCount,27,1,5.0,1032
-RepCount,2.50,1,5.0,1032
-RepCount,10,1,3.0,1032
-RepCount,23,1,4.0,1032
 RepCount,2,1,2.0,1032
+RepCount,2.50,1,5.0,1032
+RepCount,4,1,3.0,1032
+RepCount,8,1,5.0,1032
+RepCount,10,1,3.0,1032
+RepCount,11,1,5.0,1032
+RepCount,23,1,4.0,1032
+RepCount,27,1,5.0,1032
 Setgraph,ANY,11,2.36,433
 Setgraph,30,7,3.0,433
 Setgraph,5,2,2.0,433
-Setgraph,10,1,2.0,433
-Setgraph,100,1,1.0,433
-Setgraph,60,1,1.0,433
-Setgraph,20,1,1.0,433
 Setgraph,2,1,1.0,433
+Setgraph,10,1,2.0,433
+Setgraph,20,1,1.0,433
+Setgraph,60,1,1.0,433
+Setgraph,100,1,1.0,433
 Boostcamp,ANY,30,2.4,1378
 Boostcamp,60,6,2.0,1378
 Boostcamp,20,5,2.4,1378
 Boostcamp,15,4,2.75,1378
 Boostcamp,12,3,1.33,1378
 Boostcamp,50,3,3.33,1378
+Boostcamp,44,2,3.0,1378
 Boostcamp,70,2,2.0,1378
 Boostcamp,80,2,4.0,1378
-Boostcamp,44,2,3.0,1378
-Boostcamp,144,1,1.0,1378
+Boostcamp,3,1,2.0,1378
+Boostcamp,5,1,3.0,1378
 Boostcamp,10,1,3.0,1378
-Boostcamp,140,1,1.0,1378
-Boostcamp,40,1,4.0,1378
+Boostcamp,11,1,3.0,1378
 StrongLifts 5x5,ANY,93,1.42,1682
 StrongLifts 5x5,10,30,1.4,1682
 StrongLifts 5x5,60,23,1.26,1682
 StrongLifts 5x5,5,12,1.08,1682
-StrongLifts 5x5,100,6,1.83,1682
 StrongLifts 5x5,12,6,1.67,1682
-StrongLifts 5x5,30,4,3.0,1682
+StrongLifts 5x5,100,6,1.83,1682
 StrongLifts 5x5,20,4,1.0,1682
-StrongLifts 5x5,99,3,1.0,1682
+StrongLifts 5x5,30,4,3.0,1682
 StrongLifts 5x5,11,3,1.0,1682
+StrongLifts 5x5,99,3,1.0,1682
 StrongLifts 5x5,2,2,5.0,1682
+StrongLifts 5x5,8,2,1.0,1682
 StrongLifts 5x5,15,2,1.0,1682
-StrongLifts 5x5,180,2,1.0,1682
 FitNotes,ANY,6,3.67,1115
 FitNotes,5,2,5.0,1115
 FitNotes,7,2,1.0,1115
 FitNotes,6,1,5.0,1115
 FitNotes,12,1,5.0,1115
 Symmetry,ANY,2,1.0,1063
+Symmetry,2,1,1.0,1063
 Symmetry,35,1,1.0,1063
 Symmetry,50,1,1.0,1063
-Symmetry,2,1,1.0,1063
 Alpha Progression,ANY,17,3.41,1315
 Alpha Progression,80,5,4.2,1315
-Alpha Progression,90,2,4.0,1315
-Alpha Progression,13,2,3.5,1315
 Alpha Progression,2,2,4.5,1315
+Alpha Progression,13,2,3.5,1315
 Alpha Progression,70,2,3.5,1315
+Alpha Progression,90,2,4.0,1315
+Alpha Progression,5,1,1.0,1315
 Alpha Progression,6.67,1,5.0,1315
-Alpha Progression,86,1,1.0,1315
+Alpha Progression,11,1,2.0,1315
 Alpha Progression,12,1,2.0,1315
 Alpha Progression,20,1,5.0,1315
-Alpha Progression,5,1,1.0,1315
-Alpha Progression,69,1,1.0,1315
 Alpha Progression,40,1,2.0,1315
+Alpha Progression,69,1,1.0,1315
 StrengthLog,ANY,10,2.7,1045
 StrengthLog,100,3,2.67,1045
 StrengthLog,16,2,1.0,1045
-StrengthLog,150,1,3.0,1045
 StrengthLog,3,1,1.0,1045
 StrengthLog,4,1,4.0,1045
 StrengthLog,10,1,4.0,1045
-StrengthLog,71,1,4.0,1045
-StrengthLog,30,1,4.0,1045
 StrengthLog,15,1,5.0,1045
-StrengthLog,160,1,1.0,1045
+StrengthLog,30,1,4.0,1045
 StrengthLog,37,1,3.0,1045
+StrengthLog,71,1,4.0,1045
+StrengthLog,150,1,3.0,1045
+StrengthLog,160,1,1.0,1045
 MacroFactor Workouts,ANY,8,3.25,774
 MacroFactor Workouts,120,2,4.5,774
 MacroFactor Workouts,12,1,3.0,774
 MacroFactor Workouts,40,1,2.0,774
-MacroFactor Workouts,75,1,1.0,774
 MacroFactor Workouts,70,1,1.0,774
-MacroFactor Workouts,100,1,5.0,774
 MacroFactor Workouts,71,1,5.0,774
+MacroFactor Workouts,75,1,1.0,774
+MacroFactor Workouts,100,1,5.0,774
 MacroFactor Workouts,250,1,5.0,774
 Gym WP,ANY,13,2.31,1092
 Gym WP,10,3,2.67,1092
 Gym WP,40,3,3.0,1092
-Gym WP,60,2,1.0,1092
 Gym WP,5,2,3.0,1092
 Gym WP,30,2,1.0,1092
-Gym WP,59,1,1.0,1092
-Gym WP,50,1,1.0,1092
-Gym WP,80,1,3.0,1092
+Gym WP,60,2,1.0,1092
 Gym WP,3,1,1.0,1092
+Gym WP,50,1,1.0,1092
+Gym WP,59,1,1.0,1092
+Gym WP,80,1,3.0,1092
 Gym Workout Tracker & Fitness (BG.Studio),ANY,0,,1088
 Stronger,ANY,16,2.19,1135
 Stronger,20,6,1.83,1135
 Stronger,40,4,2.25,1135
 Stronger,13,2,2.0,1135
 Stronger,70,2,2.5,1135
-Stronger,14,1,1.0,1135
-Stronger,90,1,1.0,1135
-Stronger,3.33,1,1.0,1135
-Stronger,50,1,1.0,1135
-Stronger,10,1,5.0,1135
 Stronger,3,1,4.0,1135
+Stronger,3.33,1,1.0,1135
 Stronger,4,1,1.0,1135
 Stronger,6,1,2.0,1135
+Stronger,10,1,5.0,1135
+Stronger,14,1,1.0,1135
+Stronger,43,1,1.0,1135
+Stronger,50,1,1.0,1135

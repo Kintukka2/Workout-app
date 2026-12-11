@@ -3,11 +3,13 @@ app_store,massmarket_core15,_n_reviews,5821,1390,4150,14
 app_store,massmarket_core15,_avg_rating_written_reviews,3.91,,,
 app_store,massmarket_core15,_pct_1_2_star,23.9,,,
 app_store,massmarket_core15,_pct_5_star,63.1,,,
+app_store,massmarket_core15,_pct_of_5_star_reviews_with_le2_words_median_of_apps,8.1,,,12
 app_store,massmarket_core15,_median_words,21,37.0,17.0,
 app_store,dedicated_trackers,_n_reviews,5500,1225,3919,15
 app_store,dedicated_trackers,_avg_rating_written_reviews,3.93,,,
 app_store,dedicated_trackers,_pct_1_2_star,22.3,,,
 app_store,dedicated_trackers,_pct_5_star,61.2,,,
+app_store,dedicated_trackers,_pct_of_5_star_reviews_with_le2_words_median_of_apps,4.1,,,14
 app_store,dedicated_trackers,_median_words,32.0,38,29,
 app_store,massmarket_core15,pricing_paywall,24.2,65.1,9.8,24.2
 app_store,dedicated_trackers,pricing_paywall,27.5,53.7,19.1,25.7
@@ -127,11 +129,13 @@ google_play,massmarket_core15,_n_reviews,12600,2503,9612,14
 google_play,massmarket_core15,_avg_rating_written_reviews,4.07,,,
 google_play,massmarket_core15,_pct_1_2_star,19.9,,,
 google_play,massmarket_core15,_pct_5_star,67.4,,,
+google_play,massmarket_core15,_pct_of_5_star_reviews_with_le2_words_median_of_apps,24.0,,,14
 google_play,massmarket_core15,_median_words,7.0,23,5.0,
 google_play,dedicated_trackers,_n_reviews,13432,2714,10020,17
 google_play,dedicated_trackers,_avg_rating_written_reviews,4.03,,,
 google_play,dedicated_trackers,_pct_1_2_star,20.2,,,
 google_play,dedicated_trackers,_pct_5_star,64.8,,,
+google_play,dedicated_trackers,_pct_of_5_star_reviews_with_le2_words_median_of_apps,12.5,,,16
 google_play,dedicated_trackers,_median_words,12.0,23.0,10.0,
 google_play,massmarket_core15,pricing_paywall,13.4,49.5,3.8,13.4
 google_play,dedicated_trackers,pricing_paywall,19.8,50.0,11.4,19.6

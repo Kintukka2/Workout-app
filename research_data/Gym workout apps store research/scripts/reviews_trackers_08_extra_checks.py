@@ -142,7 +142,7 @@ def main():
             if found:
                 named.append(r["rating"])
         out.append({"app": a, "amount": "ANY", "n_reviews_naming_it": len(named), "avg_rating": mean(named), "n_reviews_core": len(g)})
-        for v, n in cnt.most_common(12):
+        for v, n in sorted(cnt.items(), key=lambda kv: (-kv[1], float(kv[0])))[:12]:   # deterministic order for ties
             out.append({"app": a, "amount": v, "n_reviews_naming_it": n, "avg_rating": mean(rat[v]), "n_reviews_core": len(g)})
     write("price_points_trackers.csv", out)
 

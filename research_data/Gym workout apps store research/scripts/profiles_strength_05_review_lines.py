@@ -304,12 +304,12 @@ def paragraph(app):
     """Markdown block (heading line plus bullets) for one deep-profile app."""
     ios, gp = STATS.get((app, "app_store")), STATS.get((app, "google_play"))
     parts = []
-    for s, label, tail in ((ios, "US App Store", "against a store average of "), (gp, "Google Play US", "against ")):
+    for s, label in ((ios, "US App Store"), (gp, "Google Play US")):
         if s:
             txt, short = twelve_months(s)
             if short:  # the collected sample is younger than 12 months (App Store feed: at most 500 reviews)
                 txt = txt.replace(")", "; the collected sample does not reach back further)")
-            parts.append(f'{label} {txt} {tail}{savg(s)}')
+            parts.append(f'{label} {txt} against {"" if parts else "a store average of "}{savg(s)}')
     out = ["**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].", "",
            "- Average, last 12 months: " + "; ".join(parts) + "."]
     th = []
@@ -540,6 +540,15 @@ def notes_sentences(k):
     return n
 
 
+TABLES_READ = ["review_stats_trackers.csv", "theme_matrix_trackers.csv", "switching_flows_trackers.csv", "segment_signals_trackers.csv",
+               "competitor_mentions_trackers.csv", "feature_requests_trackers.csv", "reviews_by_month_trackers.csv"]
+
+
+def tables_stamp():
+    """Latest modification time of the review tables this script reads."""
+    return max(os.path.getmtime(os.path.join(REV, f)) for f in TABLES_READ)
+
+
 def check_incidents():
     """Report whether the phrases behind the hand-condensed incident texts are still in the review job's write-up."""
     note14 = os.path.normpath(os.path.join(HERE, "..", "..", "..", "research_notes", "Gym workout apps store research", "14_reviews_strength_trackers.md"))
@@ -570,14 +579,12 @@ def main():
              stronglifts_ios_store=store_avg("StrongLifts 5x5", "app_store"), boostcamp_ios_12m=a12("Boostcamp", "app_store"),
              hevy_ios_span_days=STATS[("Hevy", "app_store")]["recent_span_days"],
              written_at_or_below_store=all(float(s["avg_last_12m"]) <= float(savg(s)) + 1e-9 for s in STATS.values()),
-             tables_modified_utc=dt.datetime.fromtimestamp(max(os.path.getmtime(os.path.join(REV, f)) for f in os.listdir(REV) if f.endswith(".csv")),
-                                                           dt.timezone.utc).strftime("%H:%M"))
+             tables_modified_utc=dt.datetime.fromtimestamp(tables_stamp(), dt.timezone.utc).strftime("%H:%M"))
     json.dump(k, open(os.path.join(out_dir, "review_keys.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(out_dir, "review_table.md"), "w", encoding="utf-8").write(table())
     open(os.path.join(out_dir, "review_crossapp.md"), "w", encoding="utf-8").write(cross)
     open(os.path.join(out_dir, "review_checks.txt"), "w", encoding="utf-8").write("\n".join(checks) + "\n")
-    stamp = max(os.path.getmtime(os.path.join(REV, f)) for f in os.listdir(REV) if f.endswith(".csv"))
-    print("review tables last modified (UTC):", dt.datetime.fromtimestamp(stamp, dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"))
+    print("review tables read here were last modified (UTC):", dt.datetime.fromtimestamp(tables_stamp(), dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"))
     print("incident phrases missing from the review job's write-up:", missing)
     for c in checks:
         if c.startswith("MISSING"):

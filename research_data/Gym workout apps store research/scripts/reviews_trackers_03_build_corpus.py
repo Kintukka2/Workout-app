@@ -28,7 +28,9 @@ plus three helper fields
               store's review id.
 
 No reviewer names, avatars, profile links or store review ids are written.
-E-mail addresses inside review or reply text are replaced by "[email]".
+E-mail addresses inside review or reply text are replaced by "[email]"; names in
+reply greetings and sign-offs and reviewers' own signatures by "[name]" /
+"[staff]" (see scrub_reply and scrub_signature).
 The App Store reviews RSS does not expose developer responses, so
 developer_reply / reply_date are always null for store == "app_store".
 """
@@ -131,6 +133,37 @@ def scrub_reply(s):
     s = LOOSE_SIGNOFF.sub(_staff, s)
     s = ROLE_AFTER_NAME.sub(lambda m: "[staff]" + m.group(2), s)
     s = SLASH_NAME.sub(r"\1[staff]", s)
+    return s
+
+
+# --- review text: self-signatures -----------------------------------------------------------
+# A handful of reviewers sign their review ("... -Alex", "Best regards, Lena", "My name is ...").
+# These are reviewer names, so they are replaced by "[name]".  Conservative patterns only: an explicit
+# sign-off word or a dash / tilde signature at the very end, or an explicit self-introduction.
+SIG_STOP = {"kudos", "thanks", "thank", "edit", "update", "updated", "cheers", "enjoy", "peace", "recommended", "recommend", "love", "great", "awesome",
+            "amazing", "perfect", "excellent", "best", "good", "nice", "done", "period", "end", "fin", "later", "bye", "yes", "nope", "nah", "lol", "team",
+            "app", "ever", "guys", "everyone", "all", "you", "hevy", "strong", "jefit", "liftoff", "lyfta", "repcount", "setgraph", "boostcamp", "stronglifts",
+            "fitnotes", "symmetry", "strengthlog", "macrofactor", "stronger", "android", "iphone", "apple", "google", "samsung", "pro", "premium", "free",
+            "please", "fix", "bro", "dude", "man", "sir", "god", "wow", "nuff", "said", "simple", "easy", "legit", "facts", "truth", "win", "winner"}
+_SIGN_WORD = r"\b(?:[Bb]est regards|[Kk]ind regards|[Ww]arm regards|[Rr]egards|[Rr]espectfully|[Ss]incerely|[Yy]ours truly|[Ss]igned)"
+SIG_SIGNOFF = re.compile(rf"({_SIGN_WORD}[,!.]?\s+)({_NAME}(?:\s+{_NAME})?)(?=\s*[.!]?\s*(?:$|\d{{1,2}}/\d{{1,2}}/\d{{2,4}}))")
+SIG_DASH = re.compile(rf"((?:^|\s)[-–—~]\s?)({_NAME}(?:\s+[A-Z]\.?)?|[A-Z]{{2,4}})(\s*[.!]?\s*)$")
+SIG_INTRO = re.compile(rf"(\b(?:[Mm]y name is|[Mm]y name'?s|[Mm]i nombre es|[Mm]e llamo|[Mm]eu nome é)\s+)({_NAME}(?:\s+{_NAME})?)")
+
+
+def scrub_signature(s, common=frozenset(), dash_rule=True):
+    """common: lower-case words that are frequent in the corpus (never treated as a name);
+    dash_rule: also treat a trailing "-Word" / "~ABC" as a signature (review bodies only, not titles)."""
+    if not s:
+        return s
+    s = SIG_SIGNOFF.sub(lambda m: m.group(1) + "[name]", s)
+    s = SIG_INTRO.sub(lambda m: m.group(1) + "[name]", s)
+    if dash_rule:
+        m = SIG_DASH.search(s)
+        if m:
+            tok = m.group(2).split()[0].lower().strip(".")
+            if tok not in SIG_STOP and tok not in common:
+                s = s[:m.start(2)] + "[name]" + s[m.end(2):]
     return s
 
 
@@ -286,6 +319,12 @@ def write_store_ratings():
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     recs = load_ios() + load_gp()
+    # words that occur at least 15 times in lower case anywhere in the corpus are ordinary words, not names
+    low = {}
+    for r in recs:
+        for w in re.findall(r"[a-z]{3,}", r["text"] or ""):
+            low[w] = low.get(w, 0) + 1
+    common = frozenset(w for w, c in low.items() if c >= 15)
     order = {a["app"]: a["order"] for a in CFG["apps"]}
     n = 0
     counts = {}
@@ -295,6 +334,9 @@ def main():
             rec_tag = "recent" if "recent" in tags else ("recent_ext" if "recent_ext" in tags else None)
             r["sample"] = "+".join(t for t in (rec_tag, "helpful" if "helpful" in tags else None) if t)
             r["rid"] = content_rid(r["store"], r["app_id"], r["country"], r["date"], r["text"])
+            # self-signatures are removed after the id is computed, so ids do not depend on this scrub
+            r["text"] = scrub_signature(r["text"], common)
+            r["title"] = scrub_signature(r["title"], common, dash_rule=False)
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
             n += 1
             k = (r["app"], r["store"], r["country"])

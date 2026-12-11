@@ -791,7 +791,7 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
 
-- Average, last 12 months: Google Play US 4.81 (n=523) against 4.81.
+- Average, last 12 months: Google Play US 4.81 (n=523) against a store average of 4.81.
 - Most-mentioned themes in 1-2-star reviews: Google Play, feature requests 38%, price or paywall 31%, logging experience 23%, progress charts 15% (n=26).
 - Low points: no version or month in 2025-2026 is flagged.
 - Switching statements (number of reviews, all stores): towards it from a notes app or paper (3), Hevy (2).
@@ -1342,7 +1342,7 @@ Sources: iOS and Play datasets for ratings and installs; App Store pages (US and
 | 14 to 30 | MacroFactor Workouts (14.4), MuscleWiki (15.7), Boostcamp (16.9), Gravitus (18.4), Gymaholic (18.7), FitHero (19.6), Strong (21.2), StrongLifts (22.8), Setgraph (25.5) |
 | Over 30 or dormant | Bolt (61), GAINSFIRE (67), GymUp (76), Keep Trainer (115), My Workout Plan (118), HeavySet (132); Iron and Stacked have no developer release since 2022 |
 
-**Recent written reviews, 17 trackers** [S, computed by the review-mining job from store reviews collected on 11 Dec 2026; tables in `DATA/reviews/trackers/` as last modified at 09:19 UTC, reformatted by `DATA/scripts/profiles_strength_05_review_lines.py`]. That job's own write-up is note 14 (`14_reviews_strength_trackers.md`), with a per-app file at `DATA/reviews/trackers/app_dossiers_trackers.md`. Both were completed while this file was being finished and take precedence where figures differ. I used its tables and its write-up; I did not read the review texts.
+**Recent written reviews, 17 trackers** [S, computed by the review-mining job from store reviews collected on 11 Dec 2026; tables in `DATA/reviews/trackers/` as last modified at 09:14 UTC, reformatted by `DATA/scripts/profiles_strength_05_review_lines.py`]. That job's own write-up is note 14 (`14_reviews_strength_trackers.md`), with a per-app file at `DATA/reviews/trackers/app_dossiers_trackers.md`. Both were completed while this file was being finished and take precedence where figures differ. I used its tables and its write-up; I did not read the review texts.
 
 How to read these figures:
 
@@ -1398,7 +1398,7 @@ What the review tables add to the profiles [I, from the table above and the file
 - **Release notes can be empty:** Lyfta and most Liftoff and StrongLifts notes are boilerplate, so their feature history is understated.
 - **Company-stated user counts are marketing copy** and often inconsistent across surfaces (Strong 1.2M, 3M and 5M; Boostcamp 120M and 300M workouts; Lyfta 5M and 8M users). None is audited.
 - **Third-party revenue estimates** are banded, usually App Store only, and conflict by up to fivefold (StrongLifts, Setgraph). Use them for rank order.
-- **User voice** rests on notes 06 and 07, on the eight reviews Apple features per storefront page and, for 17 apps, on the review-mining job's tables and write-up (`DATA/reviews/trackers/`, note 14). I did not read the review texts. That job was still revising its tables while this file was written; the figures here come from the tables as last modified at 09:19 UTC on 11 Dec 2026. Rerun `profiles_strength_05_review_lines.py` to refresh them, and treat note 14 as the reference.
+- **User voice** rests on notes 06 and 07, on the eight reviews Apple features per storefront page and, for 17 apps, on the review-mining job's tables and write-up (`DATA/reviews/trackers/`, note 14). I did not read the review texts. That job was still revising its tables while this file was written; the figures here come from the tables as last modified at 09:14 UTC on 11 Dec 2026. `profiles_strength_05_review_lines.py <out_dir>` regenerates the passages from the current tables (they were then placed in this file by hand); treat note 14 as the reference.
 - **Google Play presence** for Gymaholic, GymBook, Arrow, HeavySet, Bolt, Iron and Stacked was checked with one Play search each on 11 Dec 2026; absence from those results is not proof that no Android app exists.
 - **Tiers and segments** are the harvesters' classification. Keep Trainer and Volt are classed outside this segment in the universes and were profiled because the brief names them.
 - **Possible conflicts of interest in sources:** price and feature comparisons published by Hevy, Symmetry, SensAI, JEFIT, Boostcamp and Alpha Progression are vendor pages; they are labelled [T] or attributed where used.
@@ -1409,4 +1409,4 @@ What the review tables add to the profiles [I, from the table above and the file
 - `DATA/scripts/profiles_strength_02_appstore_pages.py`: parses cached App Store pages (fetches only missing ones; 15 US pages were fetched for this job at one request per six seconds, the rest came from the pricing job's cache).
 - `DATA/scripts/profiles_strength_03_export_tables.py`: writes `strength_trackers_version_history.csv` and `strength_trackers_appstore_pages.csv` (e-mail addresses and @handles removed).
 - `DATA/scripts/profiles_strength_04_build_comparison.py`: writes `strength_trackers_comparison.csv`; its `CURATED` block holds the researcher-entered fields with sources, and five written-review columns are copied from the review job's tables.
-- `DATA/scripts/profiles_strength_05_review_lines.py`: reformats the review-mining job's tables into the "Recent written reviews" passages of this file and of notes 18. It fetches nothing and reads no review text.
+- `DATA/scripts/profiles_strength_05_review_lines.py`: reformats the review-mining job's tables into the "Recent written reviews" passages of this file and of notes 18, and checks that the phrases they rely on are still in that job's write-up. It fetches nothing and reads no review text.

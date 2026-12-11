@@ -2,20 +2,25 @@ developer_id,developer,apps_in_set,segments,total_us_ratings,titles,sellers,max_
 596300475,Fast Builder Limited,4,massmarket_home_workout,749439.0,Workout for Women: Home & Gym | 7 Minute Workout: Exercise App | Butt Workout: Fitness at Home | Six Pack in 30 Days:Get Muscle,Fast Builder Limited,15.0
 1687598595,Leap Health,4,massmarket_home_workout,230651.0,"Home Workout - No Equipments | Six Pack in 30 Days: Core, Abs | Workout for Women: Fit at Home | 30 Day Fitness at Home",Leap Health Fitness Limited,15.0
 467595016,ZERO ONE GmbH,3,programs_coaching; strength_tracker,2659.0,Fitness Point Pro: Home & Gym | Fitness Point: Home & Gym | Fitness Point Pro Female,ZERO ONE GmbH,4.0
+792750951,"Peloton Interactive, Inc.",2,programs_coaching; wearable_platform_equipment,837962.0,Peloton Strength+ | Peloton: Fitness & Workouts,"Peloton Interactive, Inc.",2.0
 1450265454,WELLTECH APPS LIMITED,2,massmarket_home_workout,205699.0,Muscle Booster Workout Tracker | Home Fitness Coach: FitCoach,WELLTECH APPS LIMITED,9.0
 1532006906,Next Vision Limited,2,massmarket_home_workout; programs_coaching,90284.0,Workout Planner MuscleFit | LazyFit: Workout For Beginners,Next Vision Limited,15.0
 1748846686,"Kodeon, Inc.",2,massmarket_home_workout; programs_coaching,34674.0,Fitness Buddy+ Workout Trainer | Fitness Buddy Home Gym Workout,"Kodeon, Inc.",15.0
 937972060,Aflete Ltd,2,programs_coaching,15643.0,AFLETE | WeRise App,Aflete Ltd,1.0
 1807937957,Postra AB,2,programs_coaching,978.0,Stark Suspension | Stark ViPR,Postra AB,13.0
 1462794443,"Planet Fitness Holdings, LLC",1,gym_chain_member,816719.0,Planet Fitness,"Planet Fitness Holdings, LLC",0.0
+281956209,Google,1,wearable_platform_equipment,718486.0,Google Health (Fitbit),Google LLC,15.0
 1438422149,BetterMe Limited,1,massmarket_home_workout,715525.0,BetterMe Well-Being Coach,BetterMe Limited,3.0
 1312925984,Orangetheory Fitness,1,gym_chain_member,502059.0,Orangetheory Fitness,Ultimate Fitness Group Limited Liability Company,0.0
+298933045,Withings,1,wearable_platform_equipment,372851.0,Withings,Withings,1.0
+1043837947,Oura Health Oy,1,wearable_platform_equipment,334321.0,Oura,Oura Health Oy,0.0
 423659103,"Beachbody, LLC",1,programs_coaching,299448.0,BODi Fitness: Home Workouts,"Beachbody, LLC",1.0
 980399690,Fitbod Inc.,1,ai_planner,292250.0,Fitbod: Workout & Gym Planner,Fitbod Inc.,0.0
 301521406,"Nike, Inc",1,programs_coaching,283760.0,Nike Training Club,"Nike, Inc",3.0
 1442473190,FitOn Inc.,1,programs_coaching,282650.0,FitOn Workouts & Fitness Plans,FitOn Inc.,0.0
 348158349,MINDBODY Inc.,1,gym_chain_member,276115.0,Mindbody: Fitness & Wellness,MINDBODY Inc.,8.0
 1208138697,"Ladder Technologies, Inc.",1,programs_coaching,233436.0,LADDER Strength Training Plans,"Ladder Technologies, Inc.",0.0
+1593135244,MO YOUNG LIMITED,1,wearable_platform_equipment,232971.0,Da Fit,MO YOUNG LIMITED,12.0
 1693552461,Enerjoy Pte. Ltd.,1,massmarket_home_workout,215964.0,JustFit: Lazy Workout & Fit,ENERJOY PTE. LTD.,7.0
 912947247,"ClassPass, LLC",1,gym_chain_member,200504.0,ClassPass: Fitness & Wellness,"ClassPass, LLC",0.0
 419408606,"Life Time, Inc.",1,gym_chain_member,177282.0,Life Time Digital,"Life Time, Inc.",4.0
@@ -25,11 +30,17 @@ developer_id,developer,apps_in_set,segments,total_us_ratings,titles,sellers,max_
 1458862349,Hevy Studios S.L.,1,strength_tracker,108325.0,Hevy - Workout Tracker Gym Log,Hevy Studios S.L.,1.0
 1442111092,V Shred LLC,1,programs_coaching,107724.0,V Shred: Nutrition & Fitness,V Shred LLC,2.0
 1676159856,Liftoff Labs Inc.,1,strength_tracker,107075.0,Liftoff - Ranked Gym Workouts,Liftoff Labs Inc.,1.0
+933944388,WHOOP,1,wearable_platform_equipment,101996.0,WHOOP,Whoop Incorporated,0.0
 966733746,"SoulCycle, Inc.",1,gym_chain_member,89649.0,SoulCycle: Indoor Cycling,"SoulCycle, Inc.",0.0
+938688460,Zepp Inc.,1,wearable_platform_equipment,84544.0,Zepp,Zepp Inc.,6.0
 1698355411,EXTRAMILE LIMITED,1,massmarket_home_workout,80864.0,FitMe - Easy Workout at Home,Extramile Limited,9.0
+1456694709,FitTrack Inc,1,wearable_platform_equipment,79799.0,Hume Health,FitTrack Inc,1.0
 916468093,StrongLifts,1,strength_tracker,77003.0,Stronglifts 5x5 Workout Plan,Stronglifts Limited,0.0
+348781698,"ICON Health & Fitness, Inc.",1,wearable_platform_equipment,75190.0,iFIT Workouts,"ICON Health & Fitness, Inc.",2.0
 1274051421,Luni,1,massmarket_home_workout,73080.0,Fitness Coach - Workout Plan,Luni,14.0
 516851505,Trainerize.com,1,coaching_platform_b2b,70258.0,Fitness App (ABC Trainerize),TSR Gym Technik Ltd.,0.0
+861650887,Tantsissa,1,wearable_platform_equipment,62004.0,AutoSleep: Watch Sleep Tracker,TANTSISSA HOLDINGS PTY LTD,3.0
+411046952,Garmin,1,wearable_platform_equipment,60519.0,Garmin Connect™,Garmin International,15.0
 570748343,Mosaic S.r.l.,1,massmarket_home_workout,58580.0,30 Day Fitness - Home Workout,Mosaic S.r.l.,15.0
 1569375573,MONTIBUS LTD,1,massmarket_home_workout,58542.0,Home Fitness for Weight Loss,MONTIBUS LTD,3.0
 869058998,AAPTIV INC.,1,programs_coaching,57664.0,Aaptiv: #1 Audio Fitness App,AAPTIV INC.,0.0
@@ -39,6 +50,7 @@ developer_id,developer,apps_in_set,segments,total_us_ratings,titles,sellers,max_
 449810003,Jefit Inc.,1,strength_tracker,47554.0,JEFIT Workout Plan Gym Tracker,Jefit Inc.,0.0
 1488020054,"Whitney Simmons App, LLC",1,programs_coaching,45062.0,Alive by Whitney Simmons,"Whitney Simmons App, LLC",0.0
 329427288,"Daily Workout Apps, LLC",1,massmarket_home_workout,44173.0,Daily Workouts - Home Fitness,"Daily Workout Apps, LLC",6.0
+359225354,Wahoo Fitness,1,wearable_platform_equipment,43489.0,Wahoo,Wahoo Fitness L.L.C.,2.0
 1049234586,The Bikini Body Training Company Pty Ltd,1,programs_coaching,43405.0,Sweat: Fitness App For Women,The Bikini Body Training Company Pty Ltd,0.0
 1165327311,VGFIT LLC,1,massmarket_home_workout,43298.0,ProFit: Workout Planner,VGFIT LLC,6.0
 583901247,Verv Inc.,1,massmarket_home_workout,42960.0,Fitness Verv: Daily Exercise,Verv Inc.,2.0
@@ -67,7 +79,6 @@ developer_id,developer,apps_in_set,segments,total_us_ratings,titles,sellers,max_
 1446735126,EvolveYou App Ltd,1,programs_coaching,19757.0,EvolveYou: Strength For Women,EvolveYou App Ltd,0.0
 825856737,Appyfurious,1,massmarket_home_workout,18605.0,Home Fitness Workout by GetFit,TEBEPAKET INC.,11.0
 1621719399,Atlas Smart Technologies LTD,1,strength_tracker,18234.0,Stronger - Gym Workout Planner,Atlas Smart Technologies LTD,1.0
-792750951,"Peloton Interactive, Inc.",1,programs_coaching,17412.0,Peloton Strength+,"Peloton Interactive, Inc.",2.0
 1224382403,Wodify,1,coaching_platform_b2b,17072.0,Wodify,Wodify Technologies LLC,3.0
 1017059827,"Volt Athletics, Inc.",1,ai_planner,16948.0,Volt: Strength Training Plans,"Volt Athletics, Inc.",2.0
 952694579,Keep,1,programs_coaching,16542.0,Keep - AI 运动教练,"Beijing Calorie Technology Co., Ltd.",0.0

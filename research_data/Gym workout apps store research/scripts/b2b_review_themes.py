@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """b2b_review_themes.py - theme-tag the cached App Store review samples of gym-chain / coaching-platform apps.
 
-Input : <scratchpad>/raw/b2b/ios_reviews/rev_<app_id>_<cc>_p<n>.json  (written by b2b_ios_fetch.py; no author
-        names are stored)
-Output: DATA/b2b/gym_app_review_sample.csv  - one row per app x storefront with sample size, date range, mean
+Input : <scratchpad>/raw/b2b/ios_reviews/rev_<app_id>_<cc>_p<n>.json  (App Store RSS, b2b_ios_fetch.py)
+        <scratchpad>/raw/b2b/gp_reviews/<appId>__<cc>_<lang>.json     (Google Play, b2b_gp_fetch.mjs)
+        Both caches hold rating, text, date and version only; no author names are stored.
+Output: DATA/b2b/gym_app_review_sample.csv  - one row per store x app x storefront with sample size, date range, mean
         rating, share of 1-2 star reviews, and the share of reviews carrying each theme. Aggregates only: no
         review text and no reviewer identifiers are written.
 
@@ -67,6 +68,13 @@ NAMES = {
     "1474760146": "Club Lime", "1217794588": "cult.fit", "1308265270": "Smart Fit App", "1499842546": "Fitness First Germany",
     "1206433997": "MySports", "516851502": "ABC Trainerize", "1439127794": "TrueCoach", "955074569": "TrainHeroic",
     "1438926364": "Everfit",
+    "com.planetfitness": "Planet Fitness", "com.eokoe.smartfitcoach": "Smart Fit", "fit.cure.android": "cult.fit",
+    "com.basicfit.trainingApp": "Basic-Fit", "com.puregym": "PureGym", "com.netpulse.mobile.thegymgroup": "The Gym Group",
+    "com.gympass": "Wellhub (Gympass)", "io.noexcuse.android": "MySports", "com.netpulse.mobile.netpulsefitness": "EGYM Fitness",
+    "com.anytimefitness.userapp": "AF App", "io.a24go.android.dev": "24GO by 24 Hour Fitness",
+    "com.trainerize.Trainerize": "ABC Trainerize", "com.hevycoach.app": "Hevy Coach", "co.truecoach.client": "TrueCoach",
+    "com.TrainHeroic.TrainHeroic": "TrainHeroic", "com.everfit": "Everfit", "br.com.fitastic.appaluno": "Next Fit",
+    "com.technogym.tgapp": "Technogym",
 }
 
 
@@ -74,11 +82,14 @@ def main():
     groups = {}
     for f in sorted(glob.glob(os.path.join(RAW, "ios_reviews", "rev_*_p*.json"))):
         d = json.load(open(f, encoding="utf-8"))
-        groups.setdefault((d["app_id"], d["country"]), []).extend(d["reviews"])
-    cols = ["app_id", "app", "storefront", "n_reviews", "first_date", "last_date", "mean_rating", "share_1_2_star",
+        groups.setdefault(("ios", d["app_id"], d["country"]), []).extend(d["reviews"])
+    for f in sorted(glob.glob(os.path.join(RAW, "gp_reviews", "*.json"))):
+        d = json.load(open(f, encoding="utf-8"))
+        groups.setdefault(("play", d["app_id"], d["country"]), []).extend(d["reviews"])
+    cols = ["store", "app_id", "app", "storefront", "n_reviews", "first_date", "last_date", "mean_rating", "share_1_2_star",
             "share_5_star", "mean_rating_x_workout_tracking", "mean_rating_x_access_checkin"] + list(THEMES)
     rows = []
-    for (aid, cc), revs in sorted(groups.items(), key=lambda kv: (NAMES.get(kv[0][0], kv[0][0]), kv[0][1])):
+    for (store, aid, cc), revs in sorted(groups.items(), key=lambda kv: (NAMES.get(kv[0][1], kv[0][1]), kv[0][0], kv[0][2])):
         n = len(revs)
         if not n:
             continue
@@ -92,7 +103,7 @@ def main():
         def mean_for(theme):
             xs = [r["rating"] for r, t in zip(revs, tagged) if t[theme]]
             return round(statistics.mean(xs), 2) if len(xs) >= 5 else ""
-        row = {"app_id": aid, "app": NAMES.get(aid, aid), "storefront": cc, "n_reviews": n,
+        row = {"store": store, "app_id": aid, "app": NAMES.get(aid, aid), "storefront": cc, "n_reviews": n,
                "first_date": dates[0] if dates else "", "last_date": dates[-1] if dates else "",
                "mean_rating": round(statistics.mean(ratings), 2),
                "share_1_2_star": round(sum(1 for x in ratings if x <= 2) / n, 3),
@@ -110,8 +121,8 @@ def main():
     print("wrote", os.path.normpath(OUT), len(rows), "rows")
     if "--print" in sys.argv:
         for r in rows:
-            print("%-26s %s n=%3d %s..%s mean=%.2f low=%.0f%% | track=%.0f%% (mean %s) access=%.0f%% (mean %s) booking=%.0f%% bugs=%.0f%% login=%.0f%% billing=%.0f%% member=%.0f%% crowd=%.0f%%" % (
-                r["app"][:26], r["storefront"], r["n_reviews"], r["first_date"], r["last_date"], r["mean_rating"],
+            print("%-4s %-26s %s n=%3d %s..%s mean=%.2f low=%.0f%% | track=%.0f%% (mean %s) access=%.0f%% (mean %s) booking=%.0f%% bugs=%.0f%% login=%.0f%% billing=%.0f%% member=%.0f%% crowd=%.0f%%" % (
+                r["store"], r["app"][:26], r["storefront"], r["n_reviews"], r["first_date"], r["last_date"], r["mean_rating"],
                 100 * r["share_1_2_star"], 100 * r["x_workout_tracking"], r["mean_rating_x_workout_tracking"],
                 100 * r["x_access_checkin"], r["mean_rating_x_access_checkin"], 100 * r["x_class_booking"],
                 100 * r["bugs_crashes"], 100 * r["account_login"], 100 * r["billing_cancel_refund"],

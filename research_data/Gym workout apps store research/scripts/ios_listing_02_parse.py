@@ -464,6 +464,40 @@ def parse_privacy(sm):
     return page_types, detail, policy
 
 
+def load_pricing_matrix():
+    """Headline monthly / annual / lifetime prices that the first-wave pricing
+    job (notes 04, ../pricing/pricing_matrix.csv) verified from the store list
+    or the company's own pricing page. Used only to label an in-app purchase
+    whose own name carries no period, and only on an exact price match."""
+    mpath = os.path.join(DATA_DIR, "pricing", "pricing_matrix.csv")
+    rpath = os.path.join(DATA_DIR, "pricing", "appstore_iap_raw.csv")
+    out = {}
+    if not (os.path.exists(mpath) and os.path.exists(rpath)):
+        return out
+    ids = {}
+    for r in csv.DictReader(open(rpath, encoding="utf-8")):
+        ids[r["app"]] = r["apple_id"]
+    ccmap = {"USD": "us", "AUD": "au", "GBP": "gb"}
+    bad = re.compile(r"inferred|not determinable|not found|not sold|web|compiled|per adapty|per hevy", re.I)
+    for r in csv.DictReader(open(mpath, encoding="utf-8")):
+        aid = ids.get(r["app"])
+        cc = ccmap.get((r.get("currency_country") or "")[:3])
+        basis = (r.get("price_basis") or "").lower()
+        if not aid or not cc or not (basis.startswith("store-reported") or basis.startswith("company-stated")):
+            continue
+        entry = {}
+        for per in ("monthly", "annual", "lifetime"):
+            cell = r.get(per) or ""
+            if bad.search(cell):
+                continue
+            m = re.search(r"\d{1,4}\.\d{2}", cell)
+            if m and float(m.group(0)) > 0:
+                entry[per] = float(m.group(0))
+        if entry:
+            out[(aid, cc)] = entry
+    return out
+
+
 def url_domain(u):
     m = re.match(r"https?://([^/]+)", u or "")
     return m.group(1).lower() if m else ""
@@ -838,6 +872,15 @@ def main():
             ps = us_name_period.get((r["app_id"], r["iap_name"]))
             if ps and len(ps) == 1:
                 r["inferred_period"], r["period_basis"] = list(ps)[0], "us_same_name"
+    # headline prices verified by the first-wave pricing job (exact price match only)
+    matrix = load_pricing_matrix()
+    for r in iaps:
+        if not r["inferred_period"] and r["price"] is not None:
+            entry = matrix.get((r["app_id"], r["country"])) or {}
+            hits = [per for per, price in entry.items() if abs(price - r["price"]) < 0.005]
+            if len(hits) == 1 and (SUBLIKE_RE.search(r["iap_name"]) or
+                                   brand_of(r["app_title"]).lower()[:5] in r["iap_name"].lower()):
+                r["inferred_period"], r["period_basis"] = hits[0], "pricing_matrix_note04"
     for r in iaps:
         if not r["inferred_period"]:
             r["inferred_period"], r["period_basis"] = "unknown", "not_inferable"

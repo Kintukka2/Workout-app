@@ -887,7 +887,11 @@ out("Apps with zero ratings on US page: %d; with <100: %d" % (
 cc = ok.pivot_table(index="app_id", columns="country", values=["rating_count", "rating_avg", "chart_position"])
 cc.columns = ["%s_%s" % (a, b) for a, b in cc.columns]
 cc = cc.reset_index().merge(us[["app_id", "title", "segment"]], on="app_id")
-if "rating_count_au" in cc:
+for col in ("rating_count_au", "rating_count_gb", "rating_avg_au", "rating_avg_gb",
+            "chart_position_us", "chart_position_au", "chart_position_gb"):
+    if col not in cc:
+        cc[col] = np.nan
+if cc.rating_count_au.notna().any() or cc.rating_count_gb.notna().any():
     c3 = cc.dropna(subset=["rating_count_au", "rating_count_gb"], how="all").copy()
     c3["au_share_of_us_ratings"] = (c3.rating_count_au / c3.rating_count_us).round(3)
     c3["gb_share_of_us_ratings"] = (c3.rating_count_gb / c3.rating_count_us).round(3)
@@ -928,6 +932,51 @@ ms_seg = us.groupby("segment").agg(apps=("app_id", "count"),
                                   with_other_apps_pct=("n_more_by_developer_shown", lambda s: pct((s > 0).mean())),
                                   with_5plus_other_apps_pct=("n_more_by_developer_shown", lambda s: pct((s >= 5).mean()))).reset_index()
 out("\n" + md_table(seg_sorted(ms_seg), floatfmt="%.1f"))
+
+# --------------------------------------------------------------------------
+# 8. Extras: "You Might Also Like" graph, in-app events, tier split of prices
+# --------------------------------------------------------------------------
+out("\n## 8. Extras\n")
+sim = pd.read_csv(os.path.join(OUT_DIR, "ios_similar_apps.csv"), dtype={"app_id": str, "similar_app_id": str})
+su = sim[sim.country == "us"]
+in_set = set(us.app_id)
+seg_of = dict(zip(us.app_id, us.segment))
+top_sim = (su.groupby(["similar_app_id", "similar_title"]).agg(
+    shown_on_pages=("app_id", "nunique"),
+    shown_on_core3_pages=("segment", lambda x: int(x.isin(SEG_ORDER[:3]).sum()))).reset_index()
+    .sort_values("shown_on_pages", ascending=False))
+top_sim["in_app_set"] = top_sim.similar_app_id.isin(in_set).astype(int)
+top_sim["segment_if_in_set"] = top_sim.similar_app_id.map(seg_of).fillna("")
+save(top_sim, "summary_similar_apps_most_shown.csv")
+out("'You Might Also Like' shelf: %d edges on %d US pages (max %d per page); %.1f%% of edges point to an app in the set" % (
+    len(su), su.app_id.nunique(), int(su.groupby("app_id").size().max()),
+    100 * su.similar_app_id.isin(in_set).mean()))
+out(md_table(top_sim.head(25), floatfmt="%.0f"))
+for seg in SEG_ORDER[:3]:
+    ss = su[su.segment == seg]
+    t = ss.groupby("similar_title").app_id.nunique().sort_values(ascending=False).head(12)
+    out("Most shown on %s pages: %s" % (seg, "; ".join("%s (%d)" % (k[:30], v) for k, v in t.items())))
+    same = ss.similar_app_id.map(seg_of)
+    out("  edges from %s pages by target segment: %s" % (seg, dict(same.fillna("outside set").value_counts())))
+
+evs = pd.read_csv(os.path.join(OUT_DIR, "ios_app_events.csv"), dtype={"app_id": str})
+eu = evs[evs.country == "us"] if len(evs) else evs
+if len(eu):
+    out("\nIn-app events live on US pages (%d events, %d apps); kinds: %s" % (
+        len(eu), eu.app_id.nunique(), dict(eu.event_kind.value_counts())))
+    out(md_table(eu[["app_title", "segment", "event_kind", "event_title", "start", "end"]].fillna("")))
+
+tier = per_app[per_app.segment.isin(SEG_ORDER[:3])].groupby(["segment", "tier"]).agg(
+    apps=("app_id", "count"), with_iap_list=("n_skus", lambda x: int((x > 0).sum())),
+    median_monthly_max=("monthly_max", "median"), median_annual_max=("annual_max", "median"),
+    lifetime_apps=("n_lifetime_prices", lambda x: int((x > 0).sum())),
+    weekly_apps=("n_weekly_prices", lambda x: int((x > 0).sum())),
+    median_skus=("n_skus", "median")).reset_index()
+save(tier, "summary_iap_core_segments_by_tier.csv")
+out("\nCore segments by tier (highest listed monthly / annual price per app):\n" + md_table(tier))
+paid = us[us.is_free == 0][["title", "segment", "tier", "offer_button", "rating_count", "has_iap_flag"]]
+save(paid, "summary_paid_download_apps.csv")
+out("\nPaid-download apps (%d):\n" % len(paid) + md_table(paid, floatfmt="%.0f"))
 
 os.makedirs(os.path.dirname(DIGEST), exist_ok=True)
 with open(DIGEST, "w", encoding="utf-8") as f:

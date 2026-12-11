@@ -1,0 +1,7 @@
+segment,tier,apps,with_iap_list,median_monthly_max,median_annual_max,lifetime_apps,weekly_apps,median_skus
+ai_planner,1,8,8,19.99,95.99,0,2,10.0
+ai_planner,2,20,18,19.99,89.99,2,4,10.0
+programs_coaching,1,21,19,19.99,129.99,0,0,9.0
+programs_coaching,2,71,64,19.99,119.99,1,1,4.0
+strength_tracker,1,9,9,11.99,39.99,2,2,10.0
+strength_tracker,2,47,34,9.99,59.99,8,2,6.0

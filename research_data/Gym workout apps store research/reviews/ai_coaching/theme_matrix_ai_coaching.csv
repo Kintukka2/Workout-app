@@ -1,0 +1,1275 @@
+app,group,store,theme,n_reviews,n_tagged,share_all_pct,n_recent_feed,share_recent_feed_pct,n_low_1_2,n_tagged_low,share_low_pct,n_high_4_5,n_tagged_high,share_high_pct,low_minus_high_pts,avg_rating_tagged
+Fitbod,ai_planner,app_store,pricing_paywall,1090,352,32.3,900,26.8,238,144,60.5,740,181,24.5,36.0,3.2
+Fitbod,ai_planner,app_store,billing_cancel_refund,1090,114,10.5,900,10.1,238,69,29.0,740,34,4.6,24.4,2.4
+Fitbod,ai_planner,app_store,ads,1090,16,1.5,900,1.2,238,6,2.5,740,9,1.2,1.3,3.25
+Fitbod,ai_planner,app_store,bugs_crashes,1090,97,8.9,900,6.3,238,30,12.6,740,47,6.4,6.2,3.27
+Fitbod,ai_planner,app_store,data_loss_sync,1090,63,5.8,900,4.0,238,23,9.7,740,24,3.2,6.5,3.14
+Fitbod,ai_planner,app_store,export_import,1090,1,0.1,900,0.1,238,0,0.0,740,1,0.1,-0.1,4.0
+Fitbod,ai_planner,app_store,logging_ux_speed,1090,180,16.5,900,11.7,238,18,7.6,740,146,19.7,-12.1,4.33
+Fitbod,ai_planner,app_store,exercise_library,1090,179,16.4,900,9.6,238,20,8.4,740,144,19.5,-11.1,4.24
+Fitbod,ai_planner,app_store,programs_plans,1090,227,20.8,900,15.3,238,29,12.2,740,177,23.9,-11.7,4.16
+Fitbod,ai_planner,app_store,progress_analytics,1090,148,13.6,900,10.0,238,13,5.5,740,118,15.9,-10.4,4.21
+Fitbod,ai_planner,app_store,ai_recommendations,1090,279,25.6,900,18.7,238,57,23.9,740,186,25.1,-1.2,3.83
+Fitbod,ai_planner,app_store,wearables,1090,80,7.3,900,5.6,238,18,7.6,740,47,6.4,1.2,3.56
+Fitbod,ai_planner,app_store,integrations_health,1090,46,4.2,900,3.1,238,11,4.6,740,30,4.1,0.5,3.65
+Fitbod,ai_planner,app_store,social_community,1090,56,5.1,900,3.2,238,9,3.8,740,43,5.8,-2.0,4.18
+Fitbod,ai_planner,app_store,coaching_human,1090,119,10.9,900,9.2,238,11,4.6,740,103,13.9,-9.3,4.55
+Fitbod,ai_planner,app_store,motivation_results,1090,221,20.3,900,15.8,238,14,5.9,740,189,25.5,-19.6,4.5
+Fitbod,ai_planner,app_store,content_quality,1090,69,6.3,900,4.9,238,11,4.6,740,55,7.4,-2.8,4.16
+Fitbod,ai_planner,app_store,customer_support,1090,72,6.6,900,5.2,238,35,14.7,740,31,4.2,10.5,2.92
+Fitbod,ai_planner,app_store,account_login,1090,58,5.3,900,4.7,238,33,13.9,740,21,2.8,11.1,2.55
+Fitbod,ai_planner,app_store,performance_battery,1090,36,3.3,900,2.9,238,6,2.5,740,27,3.6,-1.1,3.94
+Fitbod,ai_planner,app_store,feature_requests,1090,284,26.1,900,19.3,238,33,13.9,740,209,28.2,-14.3,3.99
+Fitbod,ai_planner,app_store,updates_redesign,1090,198,18.2,900,13.6,238,44,18.5,740,119,16.1,2.4,3.7
+Fitbod,ai_planner,app_store,offline,1090,5,0.5,900,0.4,238,0,0.0,740,3,0.4,-0.4,4.0
+Fitbod,ai_planner,app_store,timers_tools,1090,96,8.8,900,5.1,238,16,6.7,740,68,9.2,-2.5,3.94
+Fitbod,ai_planner,app_store,nutrition,1090,27,2.5,900,1.6,238,3,1.3,740,19,2.6,-1.3,4.07
+Fitbod,ai_planner,app_store,beginners,1090,108,9.9,900,6.2,238,17,7.1,740,84,11.4,-4.3,4.15
+Fitbod,ai_planner,google_play,pricing_paywall,1043,460,44.1,900,43.9,430,327,76.0,524,92,17.6,58.4,2.0
+Fitbod,ai_planner,google_play,billing_cancel_refund,1043,130,12.5,900,12.2,430,105,24.4,524,15,2.9,21.5,1.68
+Fitbod,ai_planner,google_play,ads,1043,23,2.2,900,2.2,430,18,4.2,524,1,0.2,4.0,1.57
+Fitbod,ai_planner,google_play,bugs_crashes,1043,62,5.9,900,4.8,430,38,8.8,524,14,2.7,6.1,2.23
+Fitbod,ai_planner,google_play,data_loss_sync,1043,25,2.4,900,1.9,430,11,2.6,524,9,1.7,0.9,2.64
+Fitbod,ai_planner,google_play,export_import,1043,7,0.7,900,0.4,430,0,0.0,524,4,0.8,-0.8,3.86
+Fitbod,ai_planner,google_play,logging_ux_speed,1043,110,10.5,900,8.6,430,17,4.0,524,81,15.5,-11.5,4.03
+Fitbod,ai_planner,google_play,exercise_library,1043,76,7.3,900,4.9,430,13,3.0,524,53,10.1,-7.1,3.84
+Fitbod,ai_planner,google_play,programs_plans,1043,117,11.2,900,9.7,430,34,7.9,524,68,13.0,-5.1,3.48
+Fitbod,ai_planner,google_play,progress_analytics,1043,79,7.6,900,6.0,430,23,5.3,524,44,8.4,-3.1,3.46
+Fitbod,ai_planner,google_play,ai_recommendations,1043,165,15.8,900,13.6,430,53,12.3,524,94,17.9,-5.6,3.38
+Fitbod,ai_planner,google_play,wearables,1043,22,2.1,900,1.7,430,7,1.6,524,11,2.1,-0.5,3.09
+Fitbod,ai_planner,google_play,integrations_health,1043,25,2.4,900,1.6,430,8,1.9,524,12,2.3,-0.4,3.0
+Fitbod,ai_planner,google_play,social_community,1043,15,1.4,900,1.0,430,5,1.2,524,5,1.0,0.2,3.0
+Fitbod,ai_planner,google_play,coaching_human,1043,22,2.1,900,2.0,430,1,0.2,524,21,4.0,-3.8,4.77
+Fitbod,ai_planner,google_play,motivation_results,1043,72,6.9,900,6.1,430,7,1.6,524,61,11.6,-10.0,4.36
+Fitbod,ai_planner,google_play,content_quality,1043,34,3.3,900,2.0,430,9,2.1,524,23,4.4,-2.3,3.53
+Fitbod,ai_planner,google_play,customer_support,1043,50,4.8,900,4.2,430,34,7.9,524,12,2.3,5.6,2.16
+Fitbod,ai_planner,google_play,account_login,1043,82,7.9,900,8.1,430,64,14.9,524,9,1.7,13.2,1.65
+Fitbod,ai_planner,google_play,performance_battery,1043,11,1.1,900,0.9,430,6,1.4,524,2,0.4,1.0,2.36
+Fitbod,ai_planner,google_play,feature_requests,1043,200,19.2,900,14.0,430,50,11.6,524,124,23.7,-12.1,3.46
+Fitbod,ai_planner,google_play,updates_redesign,1043,95,9.1,900,7.8,430,44,10.2,524,39,7.4,2.8,2.93
+Fitbod,ai_planner,google_play,offline,1043,1,0.1,900,0.1,430,0,0.0,524,1,0.2,-0.2,4.0
+Fitbod,ai_planner,google_play,timers_tools,1043,75,7.2,900,4.9,430,16,3.7,524,47,9.0,-5.3,3.53
+Fitbod,ai_planner,google_play,nutrition,1043,17,1.6,900,1.2,430,3,0.7,524,10,1.9,-1.2,3.53
+Fitbod,ai_planner,google_play,beginners,1043,46,4.4,900,3.4,430,4,0.9,524,42,8.0,-7.1,4.46
+FitnessAI,ai_planner,app_store,pricing_paywall,932,343,36.8,776,36.5,312,211,67.6,548,111,20.3,47.3,2.47
+FitnessAI,ai_planner,app_store,billing_cancel_refund,932,179,19.2,776,20.9,312,150,48.1,548,21,3.8,44.3,1.64
+FitnessAI,ai_planner,app_store,ads,932,22,2.4,776,2.1,312,12,3.8,548,7,1.3,2.5,2.59
+FitnessAI,ai_planner,app_store,bugs_crashes,932,111,11.9,776,12.4,312,61,19.6,548,34,6.2,13.4,2.61
+FitnessAI,ai_planner,app_store,data_loss_sync,932,41,4.4,776,4.1,312,24,7.7,548,16,2.9,4.8,2.46
+FitnessAI,ai_planner,app_store,export_import,932,2,0.2,776,0.3,312,0,0.0,548,2,0.4,-0.4,4.0
+FitnessAI,ai_planner,app_store,logging_ux_speed,932,191,20.5,776,17.7,312,45,14.4,548,127,23.2,-8.8,3.8
+FitnessAI,ai_planner,app_store,exercise_library,932,129,13.8,776,10.2,312,28,9.0,548,81,14.8,-5.8,3.73
+FitnessAI,ai_planner,app_store,programs_plans,932,202,21.7,776,16.6,312,47,15.1,548,138,25.2,-10.1,3.8
+FitnessAI,ai_planner,app_store,progress_analytics,932,110,11.8,776,9.0,312,18,5.8,548,82,15.0,-9.2,4.07
+FitnessAI,ai_planner,app_store,ai_recommendations,932,253,27.1,776,23.1,312,76,24.4,548,162,29.6,-5.2,3.62
+FitnessAI,ai_planner,app_store,wearables,932,55,5.9,776,4.6,312,19,6.1,548,29,5.3,0.8,3.29
+FitnessAI,ai_planner,app_store,integrations_health,932,26,2.8,776,2.2,312,6,1.9,548,17,3.1,-1.2,3.65
+FitnessAI,ai_planner,app_store,social_community,932,23,2.5,776,1.0,312,3,1.0,548,19,3.5,-2.5,4.22
+FitnessAI,ai_planner,app_store,coaching_human,932,86,9.2,776,6.2,312,5,1.6,548,77,14.1,-12.5,4.62
+FitnessAI,ai_planner,app_store,motivation_results,932,151,16.2,776,11.7,312,24,7.7,548,122,22.3,-14.6,4.26
+FitnessAI,ai_planner,app_store,content_quality,932,46,4.9,776,3.7,312,15,4.8,548,30,5.5,-0.7,3.57
+FitnessAI,ai_planner,app_store,customer_support,932,118,12.7,776,11.7,312,68,21.8,548,45,8.2,13.6,2.64
+FitnessAI,ai_planner,app_store,account_login,932,75,8.0,776,8.1,312,54,17.3,548,18,3.3,14.0,2.11
+FitnessAI,ai_planner,app_store,performance_battery,932,31,3.3,776,3.7,312,22,7.1,548,8,1.5,5.6,2.32
+FitnessAI,ai_planner,app_store,feature_requests,932,249,26.7,776,23.7,312,74,23.7,548,143,26.1,-2.4,3.38
+FitnessAI,ai_planner,app_store,updates_redesign,932,129,13.8,776,10.7,312,45,14.4,548,71,13.0,1.4,3.32
+FitnessAI,ai_planner,app_store,offline,932,4,0.4,776,0.5,312,1,0.3,548,2,0.4,-0.1,3.0
+FitnessAI,ai_planner,app_store,timers_tools,932,70,7.5,776,5.7,312,14,4.5,548,46,8.4,-3.9,3.69
+FitnessAI,ai_planner,app_store,nutrition,932,36,3.9,776,2.7,312,10,3.2,548,23,4.2,-1.0,3.69
+FitnessAI,ai_planner,app_store,beginners,932,88,9.4,776,6.7,312,20,6.4,548,62,11.3,-4.9,3.86
+FitnessAI,ai_planner,google_play,pricing_paywall,96,18,18.8,96,18.8,42,14,33.3,50,2,4.0,29.3,1.83
+FitnessAI,ai_planner,google_play,billing_cancel_refund,96,6,6.2,96,6.2,42,5,11.9,50,0,0.0,11.9,1.5
+FitnessAI,ai_planner,google_play,ads,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,2.0
+FitnessAI,ai_planner,google_play,bugs_crashes,96,20,20.8,96,20.8,42,18,42.9,50,0,0.0,42.9,1.3
+FitnessAI,ai_planner,google_play,data_loss_sync,96,2,2.1,96,2.1,42,2,4.8,50,0,0.0,4.8,1.0
+FitnessAI,ai_planner,google_play,export_import,96,0,0.0,96,0.0,42,0,0.0,50,0,0.0,0.0,
+FitnessAI,ai_planner,google_play,logging_ux_speed,96,5,5.2,96,5.2,42,4,9.5,50,1,2.0,7.5,2.2
+FitnessAI,ai_planner,google_play,exercise_library,96,0,0.0,96,0.0,42,0,0.0,50,0,0.0,0.0,
+FitnessAI,ai_planner,google_play,programs_plans,96,9,9.4,96,9.4,42,7,16.7,50,2,4.0,12.7,1.89
+FitnessAI,ai_planner,google_play,progress_analytics,96,3,3.1,96,3.1,42,3,7.1,50,0,0.0,7.1,1.0
+FitnessAI,ai_planner,google_play,ai_recommendations,96,5,5.2,96,5.2,42,4,9.5,50,0,0.0,9.5,1.6
+FitnessAI,ai_planner,google_play,wearables,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,1.0
+FitnessAI,ai_planner,google_play,integrations_health,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,1.0
+FitnessAI,ai_planner,google_play,social_community,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,2.0
+FitnessAI,ai_planner,google_play,coaching_human,96,0,0.0,96,0.0,42,0,0.0,50,0,0.0,0.0,
+FitnessAI,ai_planner,google_play,motivation_results,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,1.0
+FitnessAI,ai_planner,google_play,content_quality,96,1,1.0,96,1.0,42,0,0.0,50,0,0.0,0.0,3.0
+FitnessAI,ai_planner,google_play,customer_support,96,5,5.2,96,5.2,42,4,9.5,50,0,0.0,9.5,1.6
+FitnessAI,ai_planner,google_play,account_login,96,5,5.2,96,5.2,42,4,9.5,50,0,0.0,9.5,1.8
+FitnessAI,ai_planner,google_play,performance_battery,96,0,0.0,96,0.0,42,0,0.0,50,0,0.0,0.0,
+FitnessAI,ai_planner,google_play,feature_requests,96,6,6.2,96,6.2,42,4,9.5,50,2,4.0,5.5,2.17
+FitnessAI,ai_planner,google_play,updates_redesign,96,4,4.2,96,4.2,42,2,4.8,50,2,4.0,0.8,3.25
+FitnessAI,ai_planner,google_play,offline,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,1.0
+FitnessAI,ai_planner,google_play,timers_tools,96,2,2.1,96,2.1,42,1,2.4,50,1,2.0,0.4,3.0
+FitnessAI,ai_planner,google_play,nutrition,96,1,1.0,96,1.0,42,1,2.4,50,0,0.0,2.4,1.0
+FitnessAI,ai_planner,google_play,beginners,96,3,3.1,96,3.1,42,1,2.4,50,2,4.0,-1.6,3.67
+SmartGym,ai_planner,app_store,pricing_paywall,918,256,27.9,778,25.1,182,105,57.7,660,125,18.9,38.8,3.19
+SmartGym,ai_planner,app_store,billing_cancel_refund,918,73,8.0,778,6.7,182,44,24.2,660,22,3.3,20.9,2.45
+SmartGym,ai_planner,app_store,ads,918,7,0.8,778,0.5,182,4,2.2,660,3,0.5,1.7,2.71
+SmartGym,ai_planner,app_store,bugs_crashes,918,82,8.9,778,7.2,182,33,18.1,660,36,5.5,12.6,3.09
+SmartGym,ai_planner,app_store,data_loss_sync,918,79,8.6,778,6.8,182,21,11.5,660,45,6.8,4.7,3.56
+SmartGym,ai_planner,app_store,export_import,918,13,1.4,778,1.4,182,2,1.1,660,8,1.2,-0.1,3.85
+SmartGym,ai_planner,app_store,logging_ux_speed,918,214,23.3,778,20.2,182,32,17.6,660,153,23.2,-5.6,4.07
+SmartGym,ai_planner,app_store,exercise_library,918,100,10.9,778,8.4,182,15,8.2,660,76,11.5,-3.3,4.02
+SmartGym,ai_planner,app_store,programs_plans,918,255,27.8,778,23.0,182,45,24.7,660,181,27.4,-2.7,3.95
+SmartGym,ai_planner,app_store,progress_analytics,918,121,13.2,778,10.4,182,14,7.7,660,81,12.3,-4.6,3.99
+SmartGym,ai_planner,app_store,ai_recommendations,918,182,19.8,778,17.2,182,30,16.5,660,130,19.7,-3.2,3.98
+SmartGym,ai_planner,app_store,wearables,918,219,23.9,778,21.0,182,25,13.7,660,164,24.8,-11.1,4.17
+SmartGym,ai_planner,app_store,integrations_health,918,63,6.9,778,5.9,182,8,4.4,660,47,7.1,-2.7,4.14
+SmartGym,ai_planner,app_store,social_community,918,38,4.1,778,2.8,182,6,3.3,660,28,4.2,-0.9,4.13
+SmartGym,ai_planner,app_store,coaching_human,918,70,7.6,778,6.3,182,8,4.4,660,55,8.3,-3.9,4.26
+SmartGym,ai_planner,app_store,motivation_results,918,86,9.4,778,7.1,182,6,3.3,660,73,11.1,-7.8,4.44
+SmartGym,ai_planner,app_store,content_quality,918,37,4.0,778,3.3,182,7,3.8,660,30,4.5,-0.7,4.19
+SmartGym,ai_planner,app_store,customer_support,918,72,7.8,778,6.6,182,21,11.5,660,42,6.4,5.1,3.6
+SmartGym,ai_planner,app_store,account_login,918,34,3.7,778,2.8,182,15,8.2,660,15,2.3,5.9,2.94
+SmartGym,ai_planner,app_store,performance_battery,918,10,1.1,778,0.8,182,1,0.5,660,7,1.1,-0.6,4.0
+SmartGym,ai_planner,app_store,feature_requests,918,221,24.1,778,19.8,182,38,20.9,660,147,22.3,-1.4,3.77
+SmartGym,ai_planner,app_store,updates_redesign,918,135,14.7,778,11.7,182,32,17.6,660,83,12.6,5.0,3.7
+SmartGym,ai_planner,app_store,offline,918,4,0.4,778,0.0,182,2,1.1,660,1,0.2,0.9,2.5
+SmartGym,ai_planner,app_store,timers_tools,918,72,7.8,778,6.3,182,15,8.2,660,45,6.8,1.4,3.76
+SmartGym,ai_planner,app_store,nutrition,918,26,2.8,778,2.4,182,2,1.1,660,18,2.7,-1.6,4.19
+SmartGym,ai_planner,app_store,beginners,918,70,7.6,778,5.8,182,11,6.0,660,52,7.9,-1.9,4.14
+Zing AI,ai_planner,app_store,pricing_paywall,1035,268,25.9,872,22.4,228,160,70.2,733,88,12.0,58.2,2.51
+Zing AI,ai_planner,app_store,billing_cancel_refund,1035,145,14.0,872,13.2,228,128,56.1,733,11,1.5,54.6,1.48
+Zing AI,ai_planner,app_store,ads,1035,15,1.4,872,0.9,228,10,4.4,733,4,0.5,3.9,2.47
+Zing AI,ai_planner,app_store,bugs_crashes,1035,73,7.1,872,5.5,228,38,16.7,733,26,3.5,13.2,2.77
+Zing AI,ai_planner,app_store,data_loss_sync,1035,33,3.2,872,2.3,228,13,5.7,733,13,1.8,3.9,3.09
+Zing AI,ai_planner,app_store,export_import,1035,1,0.1,872,0.0,228,0,0.0,733,0,0.0,0.0,3.0
+Zing AI,ai_planner,app_store,logging_ux_speed,1035,137,13.2,872,12.5,228,17,7.5,733,108,14.7,-7.2,4.27
+Zing AI,ai_planner,app_store,exercise_library,1035,152,14.7,872,11.8,228,33,14.5,733,105,14.3,0.2,3.92
+Zing AI,ai_planner,app_store,programs_plans,1035,177,17.1,872,12.3,228,33,14.5,733,118,16.1,-1.6,3.86
+Zing AI,ai_planner,app_store,progress_analytics,1035,67,6.5,872,4.4,228,11,4.8,733,48,6.5,-1.7,3.93
+Zing AI,ai_planner,app_store,ai_recommendations,1035,266,25.7,872,21.9,228,50,21.9,733,183,25.0,-3.1,3.91
+Zing AI,ai_planner,app_store,wearables,1035,46,4.4,872,3.1,228,10,4.4,733,27,3.7,0.7,3.59
+Zing AI,ai_planner,app_store,integrations_health,1035,21,2.0,872,1.1,228,2,0.9,733,15,2.0,-1.1,3.95
+Zing AI,ai_planner,app_store,social_community,1035,22,2.1,872,1.9,228,0,0.0,733,21,2.9,-2.9,4.73
+Zing AI,ai_planner,app_store,coaching_human,1035,231,22.3,872,21.2,228,31,13.6,733,184,25.1,-11.5,4.31
+Zing AI,ai_planner,app_store,motivation_results,1035,186,18.0,872,15.7,228,19,8.3,733,151,20.6,-12.3,4.38
+Zing AI,ai_planner,app_store,content_quality,1035,75,7.2,872,5.7,228,12,5.3,733,49,6.7,-1.4,3.96
+Zing AI,ai_planner,app_store,customer_support,1035,82,7.9,872,6.7,228,59,25.9,733,14,1.9,24.0,2.0
+Zing AI,ai_planner,app_store,account_login,1035,67,6.5,872,5.5,228,54,23.7,733,13,1.8,21.9,1.93
+Zing AI,ai_planner,app_store,performance_battery,1035,13,1.3,872,1.1,228,4,1.8,733,8,1.1,0.7,3.62
+Zing AI,ai_planner,app_store,feature_requests,1035,185,17.9,872,11.7,228,48,21.1,733,97,13.2,7.9,3.35
+Zing AI,ai_planner,app_store,updates_redesign,1035,81,7.8,872,5.3,228,23,10.1,733,45,6.1,4.0,3.53
+Zing AI,ai_planner,app_store,offline,1035,0,0.0,872,0.0,228,0,0.0,733,0,0.0,0.0,
+Zing AI,ai_planner,app_store,timers_tools,1035,56,5.4,872,3.3,228,13,5.7,733,30,4.1,1.6,3.36
+Zing AI,ai_planner,app_store,nutrition,1035,46,4.4,872,3.0,228,5,2.2,733,36,4.9,-2.7,4.26
+Zing AI,ai_planner,app_store,beginners,1035,74,7.1,872,5.2,228,12,5.3,733,53,7.2,-1.9,4.07
+Zing AI,ai_planner,google_play,pricing_paywall,982,282,28.7,900,26.3,354,212,59.9,557,50,9.0,50.9,1.95
+Zing AI,ai_planner,google_play,billing_cancel_refund,982,171,17.4,900,16.3,354,152,42.9,557,12,2.2,40.7,1.47
+Zing AI,ai_planner,google_play,ads,982,29,3.0,900,2.0,354,26,7.3,557,2,0.4,6.9,1.45
+Zing AI,ai_planner,google_play,bugs_crashes,982,66,6.7,900,5.6,354,48,13.6,557,8,1.4,12.2,1.97
+Zing AI,ai_planner,google_play,data_loss_sync,982,19,1.9,900,1.4,354,7,2.0,557,5,0.9,1.1,2.79
+Zing AI,ai_planner,google_play,export_import,982,1,0.1,900,0.1,354,0,0.0,557,1,0.2,-0.2,4.0
+Zing AI,ai_planner,google_play,logging_ux_speed,982,83,8.5,900,7.9,354,23,6.5,557,53,9.5,-3.0,3.65
+Zing AI,ai_planner,google_play,exercise_library,982,87,8.9,900,7.9,354,32,9.0,557,45,8.1,0.9,3.31
+Zing AI,ai_planner,google_play,programs_plans,982,135,13.7,900,12.8,354,65,18.4,557,56,10.1,8.3,2.9
+Zing AI,ai_planner,google_play,progress_analytics,982,53,5.4,900,4.1,354,25,7.1,557,19,3.4,3.7,2.79
+Zing AI,ai_planner,google_play,ai_recommendations,982,156,15.9,900,14.6,354,82,23.2,557,65,11.7,11.5,2.87
+Zing AI,ai_planner,google_play,wearables,982,18,1.8,900,1.8,354,9,2.5,557,7,1.3,1.2,2.78
+Zing AI,ai_planner,google_play,integrations_health,982,22,2.2,900,2.2,354,8,2.3,557,7,1.3,1.0,2.91
+Zing AI,ai_planner,google_play,social_community,982,12,1.2,900,1.0,354,7,2.0,557,4,0.7,1.3,2.42
+Zing AI,ai_planner,google_play,coaching_human,982,80,8.1,900,8.2,354,13,3.7,557,64,11.5,-7.8,4.2
+Zing AI,ai_planner,google_play,motivation_results,982,93,9.5,900,9.8,354,19,5.4,557,69,12.4,-7.0,4.09
+Zing AI,ai_planner,google_play,content_quality,982,29,3.0,900,2.6,354,9,2.5,557,15,2.7,-0.2,3.34
+Zing AI,ai_planner,google_play,customer_support,982,75,7.6,900,6.2,354,56,15.8,557,16,2.9,12.9,2.01
+Zing AI,ai_planner,google_play,account_login,982,55,5.6,900,4.9,354,49,13.8,557,3,0.5,13.3,1.49
+Zing AI,ai_planner,google_play,performance_battery,982,14,1.4,900,1.1,354,7,2.0,557,3,0.5,1.5,2.5
+Zing AI,ai_planner,google_play,feature_requests,982,147,15.0,900,13.1,354,59,16.7,557,67,12.0,4.7,2.99
+Zing AI,ai_planner,google_play,updates_redesign,982,60,6.1,900,5.7,354,29,8.2,557,26,4.7,3.5,2.87
+Zing AI,ai_planner,google_play,offline,982,4,0.4,900,0.3,354,3,0.8,557,0,0.0,0.8,1.75
+Zing AI,ai_planner,google_play,timers_tools,982,49,5.0,900,4.1,354,13,3.7,557,28,5.0,-1.3,3.53
+Zing AI,ai_planner,google_play,nutrition,982,21,2.1,900,2.1,354,12,3.4,557,9,1.6,1.8,2.62
+Zing AI,ai_planner,google_play,beginners,982,66,6.7,900,6.7,354,11,3.1,557,50,9.0,-5.9,4.09
+Freeletics,ai_planner,app_store,pricing_paywall,961,434,45.2,900,45.3,441,315,71.4,424,89,21.0,50.4,2.0
+Freeletics,ai_planner,app_store,billing_cancel_refund,961,239,24.9,900,25.9,441,213,48.3,424,15,3.5,44.8,1.38
+Freeletics,ai_planner,app_store,ads,961,23,2.4,900,2.6,441,17,3.9,424,4,0.9,3.0,1.91
+Freeletics,ai_planner,app_store,bugs_crashes,961,95,9.9,900,9.0,441,50,11.3,424,27,6.4,4.9,2.56
+Freeletics,ai_planner,app_store,data_loss_sync,961,31,3.2,900,3.1,441,20,4.5,424,6,1.4,3.1,2.23
+Freeletics,ai_planner,app_store,export_import,961,2,0.2,900,0.2,441,0,0.0,424,2,0.5,-0.5,4.5
+Freeletics,ai_planner,app_store,logging_ux_speed,961,126,13.1,900,12.4,441,45,10.2,424,65,15.3,-5.1,3.28
+Freeletics,ai_planner,app_store,exercise_library,961,91,9.5,900,9.1,441,29,6.6,424,45,10.6,-4.0,3.32
+Freeletics,ai_planner,app_store,programs_plans,961,185,19.3,900,18.0,441,68,15.4,424,99,23.3,-7.9,3.25
+Freeletics,ai_planner,app_store,progress_analytics,961,67,7.0,900,6.3,441,20,4.5,424,30,7.1,-2.6,3.36
+Freeletics,ai_planner,app_store,ai_recommendations,961,169,17.6,900,16.7,441,81,18.4,424,67,15.8,2.6,2.8
+Freeletics,ai_planner,app_store,wearables,961,68,7.1,900,6.6,441,20,4.5,424,36,8.5,-4.0,3.34
+Freeletics,ai_planner,app_store,integrations_health,961,25,2.6,900,2.2,441,6,1.4,424,15,3.5,-2.1,3.56
+Freeletics,ai_planner,app_store,social_community,961,48,5.0,900,4.4,441,17,3.9,424,22,5.2,-1.3,3.17
+Freeletics,ai_planner,app_store,coaching_human,961,153,15.9,900,14.6,441,44,10.0,424,89,21.0,-11.0,3.56
+Freeletics,ai_planner,app_store,motivation_results,961,141,14.7,900,13.4,441,21,4.8,424,110,25.9,-21.1,4.18
+Freeletics,ai_planner,app_store,content_quality,961,70,7.3,900,7.0,441,22,5.0,424,38,9.0,-4.0,3.46
+Freeletics,ai_planner,app_store,customer_support,961,155,16.1,900,16.1,441,128,29.0,424,14,3.3,25.7,1.58
+Freeletics,ai_planner,app_store,account_login,961,95,9.9,900,10.0,441,79,17.9,424,14,3.3,14.6,1.65
+Freeletics,ai_planner,app_store,performance_battery,961,26,2.7,900,2.4,441,14,3.2,424,5,1.2,2.0,2.38
+Freeletics,ai_planner,app_store,feature_requests,961,202,21.0,900,20.1,441,59,13.4,424,111,26.2,-12.8,3.34
+Freeletics,ai_planner,app_store,updates_redesign,961,142,14.8,900,14.6,441,64,14.5,424,61,14.4,0.1,2.9
+Freeletics,ai_planner,app_store,offline,961,16,1.7,900,1.6,441,9,2.0,424,2,0.5,1.5,2.19
+Freeletics,ai_planner,app_store,timers_tools,961,75,7.8,900,7.1,441,23,5.2,424,42,9.9,-4.7,3.36
+Freeletics,ai_planner,app_store,nutrition,961,41,4.3,900,3.8,441,10,2.3,424,26,6.1,-3.8,3.63
+Freeletics,ai_planner,app_store,beginners,961,51,5.3,900,5.1,441,21,4.8,424,21,5.0,-0.2,3.0
+Freeletics,ai_planner,google_play,pricing_paywall,1124,316,28.1,900,25.7,371,219,59.0,660,67,10.2,48.8,2.08
+Freeletics,ai_planner,google_play,billing_cancel_refund,1124,130,11.6,900,10.9,371,111,29.9,660,11,1.7,28.2,1.48
+Freeletics,ai_planner,google_play,ads,1124,24,2.1,900,2.0,371,22,5.9,660,2,0.3,5.6,1.58
+Freeletics,ai_planner,google_play,bugs_crashes,1124,50,4.4,900,4.0,371,30,8.1,660,17,2.6,5.5,2.48
+Freeletics,ai_planner,google_play,data_loss_sync,1124,18,1.6,900,1.7,371,11,3.0,660,7,1.1,1.9,2.22
+Freeletics,ai_planner,google_play,export_import,1124,1,0.1,900,0.1,371,1,0.3,660,0,0.0,0.3,2.0
+Freeletics,ai_planner,google_play,logging_ux_speed,1124,116,10.3,900,8.2,371,33,8.9,660,69,10.5,-1.6,3.54
+Freeletics,ai_planner,google_play,exercise_library,1124,94,8.4,900,6.7,371,22,5.9,660,62,9.4,-3.5,3.7
+Freeletics,ai_planner,google_play,programs_plans,1124,147,13.1,900,11.1,371,55,14.8,660,78,11.8,3.0,3.33
+Freeletics,ai_planner,google_play,progress_analytics,1124,46,4.1,900,2.9,371,12,3.2,660,27,4.1,-0.9,3.63
+Freeletics,ai_planner,google_play,ai_recommendations,1124,145,12.9,900,11.8,371,54,14.6,660,79,12.0,2.6,3.29
+Freeletics,ai_planner,google_play,wearables,1124,16,1.4,900,1.6,371,4,1.1,660,10,1.5,-0.4,3.5
+Freeletics,ai_planner,google_play,integrations_health,1124,13,1.2,900,0.8,371,3,0.8,660,10,1.5,-0.7,3.77
+Freeletics,ai_planner,google_play,social_community,1124,30,2.7,900,1.3,371,7,1.9,660,20,3.0,-1.1,3.7
+Freeletics,ai_planner,google_play,coaching_human,1124,129,11.5,900,7.4,371,29,7.8,660,88,13.3,-5.5,3.81
+Freeletics,ai_planner,google_play,motivation_results,1124,125,11.1,900,9.6,371,13,3.5,660,103,15.6,-12.1,4.37
+Freeletics,ai_planner,google_play,content_quality,1124,44,3.9,900,3.7,371,7,1.9,660,34,5.2,-3.3,3.95
+Freeletics,ai_planner,google_play,customer_support,1124,66,5.9,900,4.8,371,56,15.1,660,8,1.2,13.9,1.58
+Freeletics,ai_planner,google_play,account_login,1124,34,3.0,900,2.8,371,28,7.5,660,3,0.5,7.0,1.62
+Freeletics,ai_planner,google_play,performance_battery,1124,17,1.5,900,1.1,371,5,1.3,660,9,1.4,-0.1,3.24
+Freeletics,ai_planner,google_play,feature_requests,1124,181,16.1,900,12.1,371,55,14.8,660,99,15.0,-0.2,3.28
+Freeletics,ai_planner,google_play,updates_redesign,1124,101,9.0,900,6.1,371,38,10.2,660,50,7.6,2.6,3.13
+Freeletics,ai_planner,google_play,offline,1124,15,1.3,900,0.9,371,6,1.6,660,6,0.9,0.7,2.8
+Freeletics,ai_planner,google_play,timers_tools,1124,64,5.7,900,4.6,371,26,7.0,660,25,3.8,3.2,3.02
+Freeletics,ai_planner,google_play,nutrition,1124,19,1.7,900,1.2,371,6,1.6,660,12,1.8,-0.2,3.53
+Freeletics,ai_planner,google_play,beginners,1124,26,2.3,900,1.3,371,6,1.6,660,17,2.6,-1.0,3.85
+GymStreak,ai_planner,app_store,pricing_paywall,584,97,16.6,500,12.4,99,34,34.3,436,54,12.4,21.9,3.36
+GymStreak,ai_planner,app_store,billing_cancel_refund,584,32,5.5,500,4.0,99,21,21.2,436,4,0.9,20.3,2.0
+GymStreak,ai_planner,app_store,ads,584,7,1.2,500,0.8,99,2,2.0,436,4,0.9,1.1,3.43
+GymStreak,ai_planner,app_store,bugs_crashes,584,36,6.2,500,5.6,99,23,23.2,436,10,2.3,20.9,2.36
+GymStreak,ai_planner,app_store,data_loss_sync,584,15,2.6,500,1.8,99,11,11.1,436,3,0.7,10.4,2.07
+GymStreak,ai_planner,app_store,export_import,584,0,0.0,500,0.0,99,0,0.0,436,0,0.0,0.0,
+GymStreak,ai_planner,app_store,logging_ux_speed,584,52,8.9,500,6.6,99,6,6.1,436,42,9.6,-3.5,4.27
+GymStreak,ai_planner,app_store,exercise_library,584,44,7.5,500,4.4,99,6,6.1,436,35,8.0,-1.9,4.2
+GymStreak,ai_planner,app_store,programs_plans,584,43,7.4,500,5.6,99,4,4.0,436,34,7.8,-3.8,4.3
+GymStreak,ai_planner,app_store,progress_analytics,584,21,3.6,500,1.8,99,3,3.0,436,15,3.4,-0.4,3.9
+GymStreak,ai_planner,app_store,ai_recommendations,584,29,5.0,500,3.6,99,7,7.1,436,19,4.4,2.7,3.76
+GymStreak,ai_planner,app_store,wearables,584,3,0.5,500,0.6,99,0,0.0,436,2,0.5,-0.5,4.0
+GymStreak,ai_planner,app_store,integrations_health,584,4,0.7,500,0.6,99,3,3.0,436,1,0.2,2.8,2.25
+GymStreak,ai_planner,app_store,social_community,584,9,1.5,500,0.6,99,0,0.0,436,8,1.8,-1.8,4.78
+GymStreak,ai_planner,app_store,coaching_human,584,15,2.6,500,1.8,99,1,1.0,436,11,2.5,-1.5,4.4
+GymStreak,ai_planner,app_store,motivation_results,584,27,4.6,500,4.2,99,2,2.0,436,24,5.5,-3.5,4.59
+GymStreak,ai_planner,app_store,content_quality,584,12,2.1,500,1.6,99,2,2.0,436,10,2.3,-0.3,4.17
+GymStreak,ai_planner,app_store,customer_support,584,30,5.1,500,3.4,99,16,16.2,436,12,2.8,13.4,2.8
+GymStreak,ai_planner,app_store,account_login,584,17,2.9,500,1.8,99,13,13.1,436,3,0.7,12.4,1.94
+GymStreak,ai_planner,app_store,performance_battery,584,8,1.4,500,1.2,99,3,3.0,436,3,0.7,2.3,2.88
+GymStreak,ai_planner,app_store,feature_requests,584,55,9.4,500,6.6,99,16,16.2,436,32,7.3,8.9,3.4
+GymStreak,ai_planner,app_store,updates_redesign,584,38,6.5,500,3.4,99,10,10.1,436,18,4.1,6.0,3.37
+GymStreak,ai_planner,app_store,offline,584,0,0.0,500,0.0,99,0,0.0,436,0,0.0,0.0,
+GymStreak,ai_planner,app_store,timers_tools,584,15,2.6,500,2.2,99,3,3.0,436,9,2.1,0.9,3.67
+GymStreak,ai_planner,app_store,nutrition,584,9,1.5,500,1.4,99,4,4.0,436,4,0.9,3.1,3.0
+GymStreak,ai_planner,app_store,beginners,584,32,5.5,500,4.4,99,6,6.1,436,23,5.3,0.8,4.0
+GymStreak,ai_planner,google_play,pricing_paywall,511,160,31.3,511,31.3,270,141,52.2,214,9,4.2,48.0,1.38
+GymStreak,ai_planner,google_play,billing_cancel_refund,511,41,8.0,511,8.0,270,38,14.1,214,1,0.5,13.6,1.22
+GymStreak,ai_planner,google_play,ads,511,12,2.3,511,2.3,270,12,4.4,214,0,0.0,4.4,1.08
+GymStreak,ai_planner,google_play,bugs_crashes,511,69,13.5,511,13.5,270,57,21.1,214,4,1.9,19.2,1.55
+GymStreak,ai_planner,google_play,data_loss_sync,511,9,1.8,511,1.8,270,9,3.3,214,0,0.0,3.3,1.33
+GymStreak,ai_planner,google_play,export_import,511,0,0.0,511,0.0,270,0,0.0,214,0,0.0,0.0,
+GymStreak,ai_planner,google_play,logging_ux_speed,511,39,7.6,511,7.6,270,21,7.8,214,13,6.1,1.7,2.44
+GymStreak,ai_planner,google_play,exercise_library,511,16,3.1,511,3.1,270,6,2.2,214,5,2.3,-0.1,2.75
+GymStreak,ai_planner,google_play,programs_plans,511,28,5.5,511,5.5,270,16,5.9,214,8,3.7,2.2,2.43
+GymStreak,ai_planner,google_play,progress_analytics,511,6,1.2,511,1.2,270,3,1.1,214,2,0.9,0.2,2.5
+GymStreak,ai_planner,google_play,ai_recommendations,511,35,6.8,511,6.8,270,27,10.0,214,4,1.9,8.1,1.74
+GymStreak,ai_planner,google_play,wearables,511,1,0.2,511,0.2,270,1,0.4,214,0,0.0,0.4,1.0
+GymStreak,ai_planner,google_play,integrations_health,511,3,0.6,511,0.6,270,3,1.1,214,0,0.0,1.1,1.0
+GymStreak,ai_planner,google_play,social_community,511,2,0.4,511,0.4,270,2,0.7,214,0,0.0,0.7,1.0
+GymStreak,ai_planner,google_play,coaching_human,511,4,0.8,511,0.8,270,1,0.4,214,2,0.9,-0.5,3.5
+GymStreak,ai_planner,google_play,motivation_results,511,7,1.4,511,1.4,270,1,0.4,214,6,2.8,-2.4,4.29
+GymStreak,ai_planner,google_play,content_quality,511,17,3.3,511,3.3,270,9,3.3,214,4,1.9,1.4,2.41
+GymStreak,ai_planner,google_play,customer_support,511,19,3.7,511,3.7,270,18,6.7,214,0,0.0,6.7,1.11
+GymStreak,ai_planner,google_play,account_login,511,22,4.3,511,4.3,270,19,7.0,214,1,0.5,6.5,1.32
+GymStreak,ai_planner,google_play,performance_battery,511,13,2.5,511,2.5,270,12,4.4,214,0,0.0,4.4,1.31
+GymStreak,ai_planner,google_play,feature_requests,511,28,5.5,511,5.5,270,18,6.7,214,5,2.3,4.4,2.25
+GymStreak,ai_planner,google_play,updates_redesign,511,22,4.3,511,4.3,270,14,5.2,214,3,1.4,3.8,2.18
+GymStreak,ai_planner,google_play,offline,511,0,0.0,511,0.0,270,0,0.0,214,0,0.0,0.0,
+GymStreak,ai_planner,google_play,timers_tools,511,8,1.6,511,1.6,270,5,1.9,214,1,0.5,1.4,2.12
+GymStreak,ai_planner,google_play,nutrition,511,14,2.7,511,2.7,270,9,3.3,214,3,1.4,1.9,2.14
+GymStreak,ai_planner,google_play,beginners,511,9,1.8,511,1.8,270,4,1.5,214,4,1.9,-0.4,2.56
+Gravl,ai_planner,app_store,pricing_paywall,219,49,22.4,219,22.4,49,16,32.7,153,29,19.0,13.7,3.57
+Gravl,ai_planner,app_store,billing_cancel_refund,219,19,8.7,219,8.7,49,9,18.4,153,7,4.6,13.8,2.84
+Gravl,ai_planner,app_store,ads,219,10,4.6,219,4.6,49,5,10.2,153,5,3.3,6.9,3.1
+Gravl,ai_planner,app_store,bugs_crashes,219,30,13.7,219,13.7,49,19,38.8,153,7,4.6,34.2,2.37
+Gravl,ai_planner,app_store,data_loss_sync,219,12,5.5,219,5.5,49,4,8.2,153,6,3.9,4.3,3.17
+Gravl,ai_planner,app_store,export_import,219,2,0.9,219,0.9,49,0,0.0,153,2,1.3,-1.3,5.0
+Gravl,ai_planner,app_store,logging_ux_speed,219,27,12.3,219,12.3,49,6,12.2,153,20,13.1,-0.9,4.07
+Gravl,ai_planner,app_store,exercise_library,219,17,7.8,219,7.8,49,2,4.1,153,13,8.5,-4.4,4.29
+Gravl,ai_planner,app_store,programs_plans,219,37,16.9,219,16.9,49,5,10.2,153,29,19.0,-8.8,4.24
+Gravl,ai_planner,app_store,progress_analytics,219,23,10.5,219,10.5,49,4,8.2,153,19,12.4,-4.2,4.26
+Gravl,ai_planner,app_store,ai_recommendations,219,45,20.5,219,20.5,49,9,18.4,153,33,21.6,-3.2,4.04
+Gravl,ai_planner,app_store,wearables,219,13,5.9,219,5.9,49,3,6.1,153,9,5.9,0.2,3.85
+Gravl,ai_planner,app_store,integrations_health,219,8,3.7,219,3.7,49,1,2.0,153,7,4.6,-2.6,4.38
+Gravl,ai_planner,app_store,social_community,219,8,3.7,219,3.7,49,1,2.0,153,7,4.6,-2.6,4.38
+Gravl,ai_planner,app_store,coaching_human,219,15,6.8,219,6.8,49,0,0.0,153,15,9.8,-9.8,4.93
+Gravl,ai_planner,app_store,motivation_results,219,43,19.6,219,19.6,49,1,2.0,153,42,27.5,-25.5,4.88
+Gravl,ai_planner,app_store,content_quality,219,11,5.0,219,5.0,49,0,0.0,153,10,6.5,-6.5,4.64
+Gravl,ai_planner,app_store,customer_support,219,19,8.7,219,8.7,49,4,8.2,153,13,8.5,-0.3,4.16
+Gravl,ai_planner,app_store,account_login,219,8,3.7,219,3.7,49,5,10.2,153,1,0.7,9.5,2.0
+Gravl,ai_planner,app_store,performance_battery,219,6,2.7,219,2.7,49,2,4.1,153,3,2.0,2.1,3.67
+Gravl,ai_planner,app_store,feature_requests,219,41,18.7,219,18.7,49,7,14.3,153,26,17.0,-2.7,3.9
+Gravl,ai_planner,app_store,updates_redesign,219,22,10.0,219,10.0,49,5,10.2,153,16,10.5,-0.3,3.91
+Gravl,ai_planner,app_store,offline,219,0,0.0,219,0.0,49,0,0.0,153,0,0.0,0.0,
+Gravl,ai_planner,app_store,timers_tools,219,6,2.7,219,2.7,49,1,2.0,153,5,3.3,-1.3,4.5
+Gravl,ai_planner,app_store,nutrition,219,3,1.4,219,1.4,49,0,0.0,153,3,2.0,-2.0,5.0
+Gravl,ai_planner,app_store,beginners,219,11,5.0,219,5.0,49,0,0.0,153,9,5.9,-5.9,4.55
+Gravl,ai_planner,google_play,pricing_paywall,796,188,23.6,796,23.6,174,99,56.9,572,74,12.9,44.0,2.78
+Gravl,ai_planner,google_play,billing_cancel_refund,796,57,7.2,796,7.2,174,35,20.1,572,13,2.3,17.8,2.28
+Gravl,ai_planner,google_play,ads,796,12,1.5,796,1.5,174,10,5.7,572,2,0.3,5.4,1.75
+Gravl,ai_planner,google_play,bugs_crashes,796,56,7.0,796,7.0,174,39,22.4,572,9,1.6,20.8,2.05
+Gravl,ai_planner,google_play,data_loss_sync,796,24,3.0,796,3.0,174,11,6.3,572,8,1.4,4.9,2.88
+Gravl,ai_planner,google_play,export_import,796,6,0.8,796,0.8,174,1,0.6,572,3,0.5,0.1,3.67
+Gravl,ai_planner,google_play,logging_ux_speed,796,102,12.8,796,12.8,174,13,7.5,572,82,14.3,-6.8,4.37
+Gravl,ai_planner,google_play,exercise_library,796,58,7.3,796,7.3,174,4,2.3,572,50,8.7,-6.4,4.5
+Gravl,ai_planner,google_play,programs_plans,796,98,12.3,796,12.3,174,27,15.5,572,61,10.7,4.8,3.68
+Gravl,ai_planner,google_play,progress_analytics,796,58,7.3,796,7.3,174,10,5.7,572,40,7.0,-1.3,4.02
+Gravl,ai_planner,google_play,ai_recommendations,796,105,13.2,796,13.2,174,26,14.9,572,70,12.2,2.7,3.77
+Gravl,ai_planner,google_play,wearables,796,22,2.8,796,2.8,174,2,1.1,572,15,2.6,-1.5,3.91
+Gravl,ai_planner,google_play,integrations_health,796,15,1.9,796,1.9,174,1,0.6,572,10,1.7,-1.1,4.13
+Gravl,ai_planner,google_play,social_community,796,21,2.6,796,2.6,174,2,1.1,572,15,2.6,-1.5,4.24
+Gravl,ai_planner,google_play,coaching_human,796,23,2.9,796,2.9,174,0,0.0,572,23,4.0,-4.0,4.91
+Gravl,ai_planner,google_play,motivation_results,796,68,8.5,796,8.5,174,4,2.3,572,64,11.2,-8.9,4.78
+Gravl,ai_planner,google_play,content_quality,796,16,2.0,796,2.0,174,1,0.6,572,12,2.1,-1.5,4.44
+Gravl,ai_planner,google_play,customer_support,796,30,3.8,796,3.8,174,7,4.0,572,22,3.8,0.2,4.03
+Gravl,ai_planner,google_play,account_login,796,16,2.0,796,2.0,174,12,6.9,572,1,0.2,6.7,1.69
+Gravl,ai_planner,google_play,performance_battery,796,17,2.1,796,2.1,174,8,4.6,572,5,0.9,3.7,2.76
+Gravl,ai_planner,google_play,feature_requests,796,85,10.7,796,10.7,174,17,9.8,572,56,9.8,0.0,3.75
+Gravl,ai_planner,google_play,updates_redesign,796,58,7.3,796,7.3,174,13,7.5,572,36,6.3,1.2,3.74
+Gravl,ai_planner,google_play,offline,796,0,0.0,796,0.0,174,0,0.0,572,0,0.0,0.0,
+Gravl,ai_planner,google_play,timers_tools,796,31,3.9,796,3.9,174,6,3.4,572,20,3.5,-0.1,3.74
+Gravl,ai_planner,google_play,nutrition,796,9,1.1,796,1.1,174,1,0.6,572,7,1.2,-0.6,4.22
+Gravl,ai_planner,google_play,beginners,796,49,6.2,796,6.2,174,2,1.1,572,40,7.0,-5.9,4.47
+Planfit,ai_planner,app_store,pricing_paywall,149,43,28.9,149,28.9,48,21,43.8,84,18,21.4,22.4,2.84
+Planfit,ai_planner,app_store,billing_cancel_refund,149,15,10.1,149,10.1,48,12,25.0,84,2,2.4,22.6,1.67
+Planfit,ai_planner,app_store,ads,149,4,2.7,149,2.7,48,4,8.3,84,0,0.0,8.3,1.0
+Planfit,ai_planner,app_store,bugs_crashes,149,26,17.4,149,17.4,48,19,39.6,84,3,3.6,36.0,1.92
+Planfit,ai_planner,app_store,data_loss_sync,149,8,5.4,149,5.4,48,3,6.2,84,2,2.4,3.8,2.62
+Planfit,ai_planner,app_store,export_import,149,0,0.0,149,0.0,48,0,0.0,84,0,0.0,0.0,
+Planfit,ai_planner,app_store,logging_ux_speed,149,13,8.7,149,8.7,48,4,8.3,84,6,7.1,1.2,3.54
+Planfit,ai_planner,app_store,exercise_library,149,7,4.7,149,4.7,48,0,0.0,84,7,8.3,-8.3,4.43
+Planfit,ai_planner,app_store,programs_plans,149,26,17.4,149,17.4,48,6,12.5,84,15,17.9,-5.4,3.69
+Planfit,ai_planner,app_store,progress_analytics,149,8,5.4,149,5.4,48,2,4.2,84,5,6.0,-1.8,3.88
+Planfit,ai_planner,app_store,ai_recommendations,149,15,10.1,149,10.1,48,1,2.1,84,12,14.3,-12.2,4.33
+Planfit,ai_planner,app_store,wearables,149,4,2.7,149,2.7,48,0,0.0,84,2,2.4,-2.4,3.75
+Planfit,ai_planner,app_store,integrations_health,149,1,0.7,149,0.7,48,0,0.0,84,0,0.0,0.0,3.0
+Planfit,ai_planner,app_store,social_community,149,2,1.3,149,1.3,48,0,0.0,84,1,1.2,-1.2,4.0
+Planfit,ai_planner,app_store,coaching_human,149,9,6.0,149,6.0,48,2,4.2,84,4,4.8,-0.6,3.56
+Planfit,ai_planner,app_store,motivation_results,149,12,8.1,149,8.1,48,3,6.2,84,8,9.5,-3.3,3.83
+Planfit,ai_planner,app_store,content_quality,149,7,4.7,149,4.7,48,2,4.2,84,4,4.8,-0.6,3.43
+Planfit,ai_planner,app_store,customer_support,149,13,8.7,149,8.7,48,6,12.5,84,7,8.3,4.2,3.23
+Planfit,ai_planner,app_store,account_login,149,9,6.0,149,6.0,48,6,12.5,84,2,2.4,10.1,2.22
+Planfit,ai_planner,app_store,performance_battery,149,5,3.4,149,3.4,48,2,4.2,84,2,2.4,1.8,3.2
+Planfit,ai_planner,app_store,feature_requests,149,20,13.4,149,13.4,48,5,10.4,84,11,13.1,-2.7,3.3
+Planfit,ai_planner,app_store,updates_redesign,149,20,13.4,149,13.4,48,8,16.7,84,8,9.5,7.2,3.1
+Planfit,ai_planner,app_store,offline,149,2,1.3,149,1.3,48,2,4.2,84,0,0.0,4.2,1.5
+Planfit,ai_planner,app_store,timers_tools,149,8,5.4,149,5.4,48,4,8.3,84,2,2.4,5.9,2.62
+Planfit,ai_planner,app_store,nutrition,149,3,2.0,149,2.0,48,0,0.0,84,1,1.2,-1.2,3.33
+Planfit,ai_planner,app_store,beginners,149,6,4.0,149,4.0,48,0,0.0,84,5,6.0,-6.0,4.67
+Planfit,ai_planner,google_play,pricing_paywall,387,106,27.4,387,27.4,129,47,36.4,214,43,20.1,16.3,2.93
+Planfit,ai_planner,google_play,billing_cancel_refund,387,30,7.8,387,7.8,129,23,17.8,214,3,1.4,16.4,1.77
+Planfit,ai_planner,google_play,ads,387,11,2.8,387,2.8,129,8,6.2,214,3,1.4,4.8,2.0
+Planfit,ai_planner,google_play,bugs_crashes,387,46,11.9,387,11.9,129,29,22.5,214,5,2.3,20.2,2.11
+Planfit,ai_planner,google_play,data_loss_sync,387,9,2.3,387,2.3,129,6,4.7,214,1,0.5,4.2,2.11
+Planfit,ai_planner,google_play,export_import,387,0,0.0,387,0.0,129,0,0.0,214,0,0.0,0.0,
+Planfit,ai_planner,google_play,logging_ux_speed,387,16,4.1,387,4.1,129,3,2.3,214,10,4.7,-2.4,3.81
+Planfit,ai_planner,google_play,exercise_library,387,19,4.9,387,4.9,129,7,5.4,214,5,2.3,3.1,2.79
+Planfit,ai_planner,google_play,programs_plans,387,42,10.9,387,10.9,129,13,10.1,214,23,10.7,-0.6,3.55
+Planfit,ai_planner,google_play,progress_analytics,387,16,4.1,387,4.1,129,6,4.7,214,9,4.2,0.5,3.38
+Planfit,ai_planner,google_play,ai_recommendations,387,25,6.5,387,6.5,129,7,5.4,214,13,6.1,-0.7,3.52
+Planfit,ai_planner,google_play,wearables,387,5,1.3,387,1.3,129,0,0.0,214,3,1.4,-1.4,3.8
+Planfit,ai_planner,google_play,integrations_health,387,2,0.5,387,0.5,129,1,0.8,214,1,0.5,0.3,3.0
+Planfit,ai_planner,google_play,social_community,387,0,0.0,387,0.0,129,0,0.0,214,0,0.0,0.0,
+Planfit,ai_planner,google_play,coaching_human,387,13,3.4,387,3.4,129,2,1.6,214,9,4.2,-2.6,3.92
+Planfit,ai_planner,google_play,motivation_results,387,13,3.4,387,3.4,129,2,1.6,214,10,4.7,-3.1,4.23
+Planfit,ai_planner,google_play,content_quality,387,16,4.1,387,4.1,129,6,4.7,214,9,4.2,0.5,3.31
+Planfit,ai_planner,google_play,customer_support,387,12,3.1,387,3.1,129,7,5.4,214,5,2.3,3.1,2.83
+Planfit,ai_planner,google_play,account_login,387,20,5.2,387,5.2,129,14,10.9,214,3,1.4,9.5,2.0
+Planfit,ai_planner,google_play,performance_battery,387,11,2.8,387,2.8,129,4,3.1,214,3,1.4,1.7,3.0
+Planfit,ai_planner,google_play,feature_requests,387,41,10.6,387,10.6,129,10,7.8,214,17,7.9,-0.1,3.24
+Planfit,ai_planner,google_play,updates_redesign,387,24,6.2,387,6.2,129,9,7.0,214,12,5.6,1.4,3.29
+Planfit,ai_planner,google_play,offline,387,2,0.5,387,0.5,129,0,0.0,214,2,0.9,-0.9,4.0
+Planfit,ai_planner,google_play,timers_tools,387,8,2.1,387,2.1,129,5,3.9,214,2,0.9,3.0,2.5
+Planfit,ai_planner,google_play,nutrition,387,2,0.5,387,0.5,129,0,0.0,214,2,0.9,-0.9,4.5
+Planfit,ai_planner,google_play,beginners,387,25,6.5,387,6.5,129,3,2.3,214,18,8.4,-6.1,4.12
+BodBot,ai_planner,app_store,pricing_paywall,434,100,23.0,434,23.0,99,48,48.5,292,46,15.8,32.7,2.93
+BodBot,ai_planner,app_store,billing_cancel_refund,434,30,6.9,434,6.9,99,24,24.2,292,4,1.4,22.8,1.73
+BodBot,ai_planner,app_store,ads,434,2,0.5,434,0.5,99,1,1.0,292,1,0.3,0.7,2.5
+BodBot,ai_planner,app_store,bugs_crashes,434,68,15.7,434,15.7,99,39,39.4,292,18,6.2,33.2,2.43
+BodBot,ai_planner,app_store,data_loss_sync,434,17,3.9,434,3.9,99,8,8.1,292,8,2.7,5.4,2.76
+BodBot,ai_planner,app_store,export_import,434,4,0.9,434,0.9,99,1,1.0,292,2,0.7,0.3,3.25
+BodBot,ai_planner,app_store,logging_ux_speed,434,76,17.5,434,17.5,99,20,20.2,292,48,16.4,3.8,3.7
+BodBot,ai_planner,app_store,exercise_library,434,56,12.9,434,12.9,99,7,7.1,292,40,13.7,-6.6,3.96
+BodBot,ai_planner,app_store,programs_plans,434,92,21.2,434,21.2,99,14,14.1,292,69,23.6,-9.5,4.0
+BodBot,ai_planner,app_store,progress_analytics,434,14,3.2,434,3.2,99,2,2.0,292,10,3.4,-1.4,4.07
+BodBot,ai_planner,app_store,ai_recommendations,434,75,17.3,434,17.3,99,8,8.1,292,56,19.2,-11.1,4.08
+BodBot,ai_planner,app_store,wearables,434,16,3.7,434,3.7,99,6,6.1,292,9,3.1,3.0,3.19
+BodBot,ai_planner,app_store,integrations_health,434,22,5.1,434,5.1,99,3,3.0,292,16,5.5,-2.5,3.91
+BodBot,ai_planner,app_store,social_community,434,6,1.4,434,1.4,99,0,0.0,292,6,2.1,-2.1,4.83
+BodBot,ai_planner,app_store,coaching_human,434,36,8.3,434,8.3,99,2,2.0,292,31,10.6,-8.6,4.53
+BodBot,ai_planner,app_store,motivation_results,434,52,12.0,434,12.0,99,0,0.0,292,49,16.8,-16.8,4.67
+BodBot,ai_planner,app_store,content_quality,434,21,4.8,434,4.8,99,2,2.0,292,15,5.1,-3.1,4.05
+BodBot,ai_planner,app_store,customer_support,434,46,10.6,434,10.6,99,23,23.2,292,20,6.8,16.4,2.8
+BodBot,ai_planner,app_store,account_login,434,25,5.8,434,5.8,99,13,13.1,292,9,3.1,10.0,2.8
+BodBot,ai_planner,app_store,performance_battery,434,11,2.5,434,2.5,99,6,6.1,292,3,1.0,5.1,2.45
+BodBot,ai_planner,app_store,feature_requests,434,102,23.5,434,23.5,99,25,25.3,292,58,19.9,5.4,3.48
+BodBot,ai_planner,app_store,updates_redesign,434,64,14.7,434,14.7,99,24,24.2,292,31,10.6,13.6,3.17
+BodBot,ai_planner,app_store,offline,434,2,0.5,434,0.5,99,0,0.0,292,2,0.7,-0.7,5.0
+BodBot,ai_planner,app_store,timers_tools,434,31,7.1,434,7.1,99,4,4.0,292,21,7.2,-3.2,3.87
+BodBot,ai_planner,app_store,nutrition,434,51,11.8,434,11.8,99,10,10.1,292,32,11.0,-0.9,3.71
+BodBot,ai_planner,app_store,beginners,434,23,5.3,434,5.3,99,2,2.0,292,20,6.8,-4.8,4.3
+BodBot,ai_planner,google_play,pricing_paywall,1123,204,18.2,900,13.2,146,76,52.1,925,114,12.3,39.8,3.25
+BodBot,ai_planner,google_play,billing_cancel_refund,1123,41,3.7,900,2.7,146,26,17.8,925,11,1.2,16.6,2.22
+BodBot,ai_planner,google_play,ads,1123,9,0.8,900,0.6,146,4,2.7,925,5,0.5,2.2,3.22
+BodBot,ai_planner,google_play,bugs_crashes,1123,48,4.3,900,2.1,146,16,11.0,925,25,2.7,8.3,3.21
+BodBot,ai_planner,google_play,data_loss_sync,1123,15,1.3,900,0.8,146,8,5.5,925,7,0.8,4.7,2.73
+BodBot,ai_planner,google_play,export_import,1123,3,0.3,900,0.1,146,0,0.0,925,2,0.2,-0.2,4.33
+BodBot,ai_planner,google_play,logging_ux_speed,1123,86,7.7,900,3.9,146,19,13.0,925,59,6.4,6.6,3.69
+BodBot,ai_planner,google_play,exercise_library,1123,68,6.1,900,2.0,146,11,7.5,925,53,5.7,1.8,3.9
+BodBot,ai_planner,google_play,programs_plans,1123,91,8.1,900,4.3,146,15,10.3,925,71,7.7,2.6,4.12
+BodBot,ai_planner,google_play,progress_analytics,1123,35,3.1,900,1.2,146,5,3.4,925,23,2.5,0.9,3.83
+BodBot,ai_planner,google_play,ai_recommendations,1123,124,11.0,900,5.1,146,15,10.3,925,100,10.8,-0.5,4.1
+BodBot,ai_planner,google_play,wearables,1123,16,1.4,900,0.4,146,2,1.4,925,13,1.4,0.0,3.94
+BodBot,ai_planner,google_play,integrations_health,1123,24,2.1,900,0.2,146,1,0.7,925,19,2.1,-1.4,4.04
+BodBot,ai_planner,google_play,social_community,1123,12,1.1,900,0.7,146,0,0.0,925,12,1.3,-1.3,4.92
+BodBot,ai_planner,google_play,coaching_human,1123,46,4.1,900,2.3,146,3,2.1,925,41,4.4,-2.3,4.57
+BodBot,ai_planner,google_play,motivation_results,1123,58,5.2,900,3.0,146,3,2.1,925,50,5.4,-3.3,4.48
+BodBot,ai_planner,google_play,content_quality,1123,25,2.2,900,0.4,146,3,2.1,925,20,2.2,-0.1,4.12
+BodBot,ai_planner,google_play,customer_support,1123,28,2.5,900,0.9,146,10,6.8,925,16,1.7,5.1,3.32
+BodBot,ai_planner,google_play,account_login,1123,26,2.3,900,1.6,146,11,7.5,925,15,1.6,5.9,3.35
+BodBot,ai_planner,google_play,performance_battery,1123,10,0.9,900,0.4,146,4,2.7,925,5,0.5,2.2,3.4
+BodBot,ai_planner,google_play,feature_requests,1123,115,10.2,900,4.2,146,20,13.7,925,84,9.1,4.6,3.78
+BodBot,ai_planner,google_play,updates_redesign,1123,53,4.7,900,1.7,146,12,8.2,925,38,4.1,4.1,3.94
+BodBot,ai_planner,google_play,offline,1123,6,0.5,900,0.3,146,3,2.1,925,1,0.1,2.0,2.33
+BodBot,ai_planner,google_play,timers_tools,1123,37,3.3,900,1.0,146,7,4.8,925,25,2.7,2.1,3.81
+BodBot,ai_planner,google_play,nutrition,1123,53,4.7,900,1.3,146,6,4.1,925,41,4.4,-0.3,4.04
+BodBot,ai_planner,google_play,beginners,1123,49,4.4,900,2.7,146,2,1.4,925,45,4.9,-3.5,4.51
+MyFitCoach,ai_planner,app_store,pricing_paywall,222,77,34.7,222,34.7,104,67,64.4,99,7,7.1,57.3,1.51
+MyFitCoach,ai_planner,app_store,billing_cancel_refund,222,68,30.6,222,30.6,104,66,63.5,99,1,1.0,62.5,1.15
+MyFitCoach,ai_planner,app_store,ads,222,5,2.3,222,2.3,104,4,3.8,99,1,1.0,2.8,1.8
+MyFitCoach,ai_planner,app_store,bugs_crashes,222,24,10.8,222,10.8,104,17,16.3,99,6,6.1,10.2,2.12
+MyFitCoach,ai_planner,app_store,data_loss_sync,222,6,2.7,222,2.7,104,3,2.9,99,3,3.0,-0.1,2.67
+MyFitCoach,ai_planner,app_store,export_import,222,0,0.0,222,0.0,104,0,0.0,99,0,0.0,0.0,
+MyFitCoach,ai_planner,app_store,logging_ux_speed,222,39,17.6,222,17.6,104,20,19.2,99,16,16.2,3.0,2.79
+MyFitCoach,ai_planner,app_store,exercise_library,222,14,6.3,222,6.3,104,0,0.0,99,11,11.1,-11.1,4.36
+MyFitCoach,ai_planner,app_store,programs_plans,222,36,16.2,222,16.2,104,11,10.6,99,19,19.2,-8.6,3.33
+MyFitCoach,ai_planner,app_store,progress_analytics,222,10,4.5,222,4.5,104,2,1.9,99,8,8.1,-6.2,4.1
+MyFitCoach,ai_planner,app_store,ai_recommendations,222,25,11.3,222,11.3,104,9,8.7,99,15,15.2,-6.5,3.36
+MyFitCoach,ai_planner,app_store,wearables,222,5,2.3,222,2.3,104,0,0.0,99,3,3.0,-3.0,4.2
+MyFitCoach,ai_planner,app_store,integrations_health,222,2,0.9,222,0.9,104,0,0.0,99,2,2.0,-2.0,4.5
+MyFitCoach,ai_planner,app_store,social_community,222,1,0.5,222,0.5,104,0,0.0,99,1,1.0,-1.0,5.0
+MyFitCoach,ai_planner,app_store,coaching_human,222,20,9.0,222,9.0,104,4,3.8,99,14,14.1,-10.3,4.0
+MyFitCoach,ai_planner,app_store,motivation_results,222,20,9.0,222,9.0,104,0,0.0,99,19,19.2,-19.2,4.7
+MyFitCoach,ai_planner,app_store,content_quality,222,5,2.3,222,2.3,104,1,1.0,99,3,3.0,-2.0,3.6
+MyFitCoach,ai_planner,app_store,customer_support,222,30,13.5,222,13.5,104,26,25.0,99,3,3.0,22.0,1.47
+MyFitCoach,ai_planner,app_store,account_login,222,11,5.0,222,5.0,104,11,10.6,99,0,0.0,10.6,1.09
+MyFitCoach,ai_planner,app_store,performance_battery,222,5,2.3,222,2.3,104,2,1.9,99,2,2.0,-0.1,2.8
+MyFitCoach,ai_planner,app_store,feature_requests,222,42,18.9,222,18.9,104,12,11.5,99,24,24.2,-12.7,3.4
+MyFitCoach,ai_planner,app_store,updates_redesign,222,21,9.5,222,9.5,104,4,3.8,99,14,14.1,-10.3,3.62
+MyFitCoach,ai_planner,app_store,offline,222,0,0.0,222,0.0,104,0,0.0,99,0,0.0,0.0,
+MyFitCoach,ai_planner,app_store,timers_tools,222,9,4.1,222,4.1,104,0,0.0,99,8,8.1,-8.1,4.67
+MyFitCoach,ai_planner,app_store,nutrition,222,5,2.3,222,2.3,104,0,0.0,99,5,5.1,-5.1,5.0
+MyFitCoach,ai_planner,app_store,beginners,222,16,7.2,222,7.2,104,5,4.8,99,11,11.1,-6.3,3.81
+MyFitCoach,ai_planner,google_play,pricing_paywall,635,204,32.1,635,32.1,270,166,61.5,329,32,9.7,51.8,1.74
+MyFitCoach,ai_planner,google_play,billing_cancel_refund,635,146,23.0,635,23.0,270,133,49.3,329,8,2.4,46.9,1.35
+MyFitCoach,ai_planner,google_play,ads,635,6,0.9,635,0.9,270,5,1.9,329,1,0.3,1.6,1.83
+MyFitCoach,ai_planner,google_play,bugs_crashes,635,25,3.9,635,3.9,270,18,6.7,329,1,0.3,6.4,1.76
+MyFitCoach,ai_planner,google_play,data_loss_sync,635,7,1.1,635,1.1,270,4,1.5,329,3,0.9,0.6,2.43
+MyFitCoach,ai_planner,google_play,export_import,635,1,0.2,635,0.2,270,1,0.4,329,0,0.0,0.4,1.0
+MyFitCoach,ai_planner,google_play,logging_ux_speed,635,68,10.7,635,10.7,270,18,6.7,329,46,14.0,-7.3,3.72
+MyFitCoach,ai_planner,google_play,exercise_library,635,34,5.4,635,5.4,270,13,4.8,329,19,5.8,-1.0,3.38
+MyFitCoach,ai_planner,google_play,programs_plans,635,62,9.8,635,9.8,270,26,9.6,329,30,9.1,0.5,3.1
+MyFitCoach,ai_planner,google_play,progress_analytics,635,30,4.7,635,4.7,270,4,1.5,329,25,7.6,-6.1,4.13
+MyFitCoach,ai_planner,google_play,ai_recommendations,635,50,7.9,635,7.9,270,28,10.4,329,21,6.4,4.0,2.66
+MyFitCoach,ai_planner,google_play,wearables,635,10,1.6,635,1.6,270,0,0.0,329,10,3.0,-3.0,4.5
+MyFitCoach,ai_planner,google_play,integrations_health,635,10,1.6,635,1.6,270,0,0.0,329,10,3.0,-3.0,4.4
+MyFitCoach,ai_planner,google_play,social_community,635,5,0.8,635,0.8,270,2,0.7,329,3,0.9,-0.2,3.6
+MyFitCoach,ai_planner,google_play,coaching_human,635,17,2.7,635,2.7,270,7,2.6,329,10,3.0,-0.4,3.41
+MyFitCoach,ai_planner,google_play,motivation_results,635,27,4.3,635,4.3,270,3,1.1,329,23,7.0,-5.9,4.48
+MyFitCoach,ai_planner,google_play,content_quality,635,3,0.5,635,0.5,270,2,0.7,329,1,0.3,0.4,2.0
+MyFitCoach,ai_planner,google_play,customer_support,635,57,9.0,635,9.0,270,50,18.5,329,6,1.8,16.7,1.58
+MyFitCoach,ai_planner,google_play,account_login,635,26,4.1,635,4.1,270,25,9.3,329,0,0.0,9.3,1.08
+MyFitCoach,ai_planner,google_play,performance_battery,635,3,0.5,635,0.5,270,2,0.7,329,1,0.3,0.4,2.67
+MyFitCoach,ai_planner,google_play,feature_requests,635,83,13.1,635,13.1,270,21,7.8,329,53,16.1,-8.3,3.46
+MyFitCoach,ai_planner,google_play,updates_redesign,635,25,3.9,635,3.9,270,12,4.4,329,12,3.6,0.8,2.96
+MyFitCoach,ai_planner,google_play,offline,635,0,0.0,635,0.0,270,0,0.0,329,0,0.0,0.0,
+MyFitCoach,ai_planner,google_play,timers_tools,635,20,3.1,635,3.1,270,5,1.9,329,12,3.6,-1.7,3.45
+MyFitCoach,ai_planner,google_play,nutrition,635,21,3.3,635,3.3,270,2,0.7,329,13,4.0,-3.3,3.67
+MyFitCoach,ai_planner,google_play,beginners,635,23,3.6,635,3.6,270,6,2.2,329,14,4.3,-2.1,3.74
+Dr. Muscle,ai_planner,app_store,pricing_paywall,94,30,31.9,94,31.9,26,10,38.5,62,19,30.6,7.9,3.7
+Dr. Muscle,ai_planner,app_store,billing_cancel_refund,94,10,10.6,94,10.6,26,7,26.9,62,3,4.8,22.1,2.4
+Dr. Muscle,ai_planner,app_store,ads,94,2,2.1,94,2.1,26,1,3.8,62,1,1.6,2.2,3.5
+Dr. Muscle,ai_planner,app_store,bugs_crashes,94,24,25.5,94,25.5,26,17,65.4,62,5,8.1,57.3,2.12
+Dr. Muscle,ai_planner,app_store,data_loss_sync,94,6,6.4,94,6.4,26,5,19.2,62,1,1.6,17.6,1.83
+Dr. Muscle,ai_planner,app_store,export_import,94,0,0.0,94,0.0,26,0,0.0,62,0,0.0,0.0,
+Dr. Muscle,ai_planner,app_store,logging_ux_speed,94,30,31.9,94,31.9,26,9,34.6,62,18,29.0,5.6,3.7
+Dr. Muscle,ai_planner,app_store,exercise_library,94,3,3.2,94,3.2,26,2,7.7,62,1,1.6,6.1,2.67
+Dr. Muscle,ai_planner,app_store,programs_plans,94,31,33.0,94,33.0,26,4,15.4,62,26,41.9,-26.5,4.42
+Dr. Muscle,ai_planner,app_store,progress_analytics,94,27,28.7,94,28.7,26,4,15.4,62,20,32.3,-16.9,4.19
+Dr. Muscle,ai_planner,app_store,ai_recommendations,94,28,29.8,94,29.8,26,5,19.2,62,21,33.9,-14.7,4.14
+Dr. Muscle,ai_planner,app_store,wearables,94,1,1.1,94,1.1,26,1,3.8,62,0,0.0,3.8,2.0
+Dr. Muscle,ai_planner,app_store,integrations_health,94,2,2.1,94,2.1,26,0,0.0,62,2,3.2,-3.2,5.0
+Dr. Muscle,ai_planner,app_store,social_community,94,6,6.4,94,6.4,26,1,3.8,62,5,8.1,-4.3,4.33
+Dr. Muscle,ai_planner,app_store,coaching_human,94,14,14.9,94,14.9,26,0,0.0,62,14,22.6,-22.6,4.86
+Dr. Muscle,ai_planner,app_store,motivation_results,94,29,30.9,94,30.9,26,1,3.8,62,27,43.5,-39.7,4.79
+Dr. Muscle,ai_planner,app_store,content_quality,94,1,1.1,94,1.1,26,1,3.8,62,0,0.0,3.8,2.0
+Dr. Muscle,ai_planner,app_store,customer_support,94,24,25.5,94,25.5,26,5,19.2,62,18,29.0,-9.8,4.08
+Dr. Muscle,ai_planner,app_store,account_login,94,10,10.6,94,10.6,26,8,30.8,62,2,3.2,27.6,1.9
+Dr. Muscle,ai_planner,app_store,performance_battery,94,5,5.3,94,5.3,26,2,7.7,62,2,3.2,4.5,3.2
+Dr. Muscle,ai_planner,app_store,feature_requests,94,11,11.7,94,11.7,26,6,23.1,62,3,4.8,18.3,2.73
+Dr. Muscle,ai_planner,app_store,updates_redesign,94,22,23.4,94,23.4,26,8,30.8,62,11,17.7,13.1,3.41
+Dr. Muscle,ai_planner,app_store,offline,94,1,1.1,94,1.1,26,0,0.0,62,1,1.6,-1.6,5.0
+Dr. Muscle,ai_planner,app_store,timers_tools,94,5,5.3,94,5.3,26,1,3.8,62,3,4.8,-1.0,3.8
+Dr. Muscle,ai_planner,app_store,nutrition,94,6,6.4,94,6.4,26,0,0.0,62,6,9.7,-9.7,4.83
+Dr. Muscle,ai_planner,app_store,beginners,94,9,9.6,94,9.6,26,1,3.8,62,7,11.3,-7.5,4.33
+Dr. Muscle,ai_planner,google_play,pricing_paywall,186,51,27.4,186,27.4,60,17,28.3,116,30,25.9,2.4,3.47
+Dr. Muscle,ai_planner,google_play,billing_cancel_refund,186,17,9.1,186,9.1,60,9,15.0,116,8,6.9,8.1,2.82
+Dr. Muscle,ai_planner,google_play,ads,186,5,2.7,186,2.7,60,3,5.0,116,1,0.9,4.1,2.2
+Dr. Muscle,ai_planner,google_play,bugs_crashes,186,14,7.5,186,7.5,60,10,16.7,116,0,0.0,16.7,1.93
+Dr. Muscle,ai_planner,google_play,data_loss_sync,186,2,1.1,186,1.1,60,0,0.0,116,1,0.9,-0.9,3.5
+Dr. Muscle,ai_planner,google_play,export_import,186,0,0.0,186,0.0,60,0,0.0,116,0,0.0,0.0,
+Dr. Muscle,ai_planner,google_play,logging_ux_speed,186,31,16.7,186,16.7,60,10,16.7,116,19,16.4,0.3,3.52
+Dr. Muscle,ai_planner,google_play,exercise_library,186,6,3.2,186,3.2,60,0,0.0,116,5,4.3,-4.3,4.67
+Dr. Muscle,ai_planner,google_play,programs_plans,186,34,18.3,186,18.3,60,6,10.0,116,27,23.3,-13.3,4.21
+Dr. Muscle,ai_planner,google_play,progress_analytics,186,18,9.7,186,9.7,60,2,3.3,116,16,13.8,-10.5,4.61
+Dr. Muscle,ai_planner,google_play,ai_recommendations,186,34,18.3,186,18.3,60,8,13.3,116,24,20.7,-7.4,3.91
+Dr. Muscle,ai_planner,google_play,wearables,186,1,0.5,186,0.5,60,1,1.7,116,0,0.0,1.7,1.0
+Dr. Muscle,ai_planner,google_play,integrations_health,186,1,0.5,186,0.5,60,0,0.0,116,1,0.9,-0.9,5.0
+Dr. Muscle,ai_planner,google_play,social_community,186,2,1.1,186,1.1,60,0,0.0,116,1,0.9,-0.9,4.0
+Dr. Muscle,ai_planner,google_play,coaching_human,186,11,5.9,186,5.9,60,3,5.0,116,8,6.9,-1.9,4.0
+Dr. Muscle,ai_planner,google_play,motivation_results,186,33,17.7,186,17.7,60,0,0.0,116,33,28.4,-28.4,4.91
+Dr. Muscle,ai_planner,google_play,content_quality,186,1,0.5,186,0.5,60,0,0.0,116,1,0.9,-0.9,5.0
+Dr. Muscle,ai_planner,google_play,customer_support,186,24,12.9,186,12.9,60,10,16.7,116,14,12.1,4.6,3.29
+Dr. Muscle,ai_planner,google_play,account_login,186,8,4.3,186,4.3,60,7,11.7,116,0,0.0,11.7,1.38
+Dr. Muscle,ai_planner,google_play,performance_battery,186,7,3.8,186,3.8,60,7,11.7,116,0,0.0,11.7,1.0
+Dr. Muscle,ai_planner,google_play,feature_requests,186,13,7.0,186,7.0,60,5,8.3,116,7,6.0,2.3,3.38
+Dr. Muscle,ai_planner,google_play,updates_redesign,186,14,7.5,186,7.5,60,3,5.0,116,11,9.5,-4.5,4.07
+Dr. Muscle,ai_planner,google_play,offline,186,1,0.5,186,0.5,60,1,1.7,116,0,0.0,1.7,2.0
+Dr. Muscle,ai_planner,google_play,timers_tools,186,5,2.7,186,2.7,60,2,3.3,116,2,1.7,1.6,3.2
+Dr. Muscle,ai_planner,google_play,nutrition,186,8,4.3,186,4.3,60,5,8.3,116,3,2.6,5.7,2.62
+Dr. Muscle,ai_planner,google_play,beginners,186,4,2.2,186,2.2,60,2,3.3,116,2,1.7,1.6,3.25
+JuggernautAI,ai_planner,app_store,pricing_paywall,288,88,30.6,288,30.6,50,29,58.0,229,57,24.9,33.1,3.69
+JuggernautAI,ai_planner,app_store,billing_cancel_refund,288,18,6.2,288,6.2,50,14,28.0,229,4,1.7,26.3,2.06
+JuggernautAI,ai_planner,app_store,ads,288,0,0.0,288,0.0,50,0,0.0,229,0,0.0,0.0,
+JuggernautAI,ai_planner,app_store,bugs_crashes,288,16,5.6,288,5.6,50,8,16.0,229,6,2.6,13.4,2.69
+JuggernautAI,ai_planner,app_store,data_loss_sync,288,2,0.7,288,0.7,50,2,4.0,229,0,0.0,4.0,2.0
+JuggernautAI,ai_planner,app_store,export_import,288,0,0.0,288,0.0,50,0,0.0,229,0,0.0,0.0,
+JuggernautAI,ai_planner,app_store,logging_ux_speed,288,58,20.1,288,20.1,50,8,16.0,229,49,21.4,-5.4,4.45
+JuggernautAI,ai_planner,app_store,exercise_library,288,32,11.1,288,11.1,50,1,2.0,229,28,12.2,-10.2,4.66
+JuggernautAI,ai_planner,app_store,programs_plans,288,145,50.3,288,50.3,50,16,32.0,229,125,54.6,-22.6,4.48
+JuggernautAI,ai_planner,app_store,progress_analytics,288,49,17.0,288,17.0,50,5,10.0,229,42,18.3,-8.3,4.53
+JuggernautAI,ai_planner,app_store,ai_recommendations,288,79,27.4,288,27.4,50,9,18.0,229,67,29.3,-11.3,4.47
+JuggernautAI,ai_planner,app_store,wearables,288,2,0.7,288,0.7,50,0,0.0,229,2,0.9,-0.9,4.5
+JuggernautAI,ai_planner,app_store,integrations_health,288,3,1.0,288,1.0,50,0,0.0,229,2,0.9,-0.9,4.0
+JuggernautAI,ai_planner,app_store,social_community,288,13,4.5,288,4.5,50,0,0.0,229,12,5.2,-5.2,4.85
+JuggernautAI,ai_planner,app_store,coaching_human,288,52,18.1,288,18.1,50,2,4.0,229,48,21.0,-17.0,4.75
+JuggernautAI,ai_planner,app_store,motivation_results,288,42,14.6,288,14.6,50,3,6.0,229,38,16.6,-10.6,4.67
+JuggernautAI,ai_planner,app_store,content_quality,288,10,3.5,288,3.5,50,1,2.0,229,9,3.9,-1.9,4.4
+JuggernautAI,ai_planner,app_store,customer_support,288,12,4.2,288,4.2,50,6,12.0,229,5,2.2,9.8,3.0
+JuggernautAI,ai_planner,app_store,account_login,288,21,7.3,288,7.3,50,10,20.0,229,10,4.4,15.6,3.14
+JuggernautAI,ai_planner,app_store,performance_battery,288,14,4.9,288,4.9,50,4,8.0,229,10,4.4,3.6,3.86
+JuggernautAI,ai_planner,app_store,feature_requests,288,62,21.5,288,21.5,50,9,18.0,229,48,21.0,-3.0,4.1
+JuggernautAI,ai_planner,app_store,updates_redesign,288,36,12.5,288,12.5,50,4,8.0,229,30,13.1,-5.1,4.42
+JuggernautAI,ai_planner,app_store,offline,288,0,0.0,288,0.0,50,0,0.0,229,0,0.0,0.0,
+JuggernautAI,ai_planner,app_store,timers_tools,288,38,13.2,288,13.2,50,6,12.0,229,30,13.1,-1.1,4.11
+JuggernautAI,ai_planner,app_store,nutrition,288,3,1.0,288,1.0,50,0,0.0,229,3,1.3,-1.3,5.0
+JuggernautAI,ai_planner,app_store,beginners,288,15,5.2,288,5.2,50,3,6.0,229,11,4.8,1.2,4.07
+JuggernautAI,ai_planner,google_play,pricing_paywall,488,163,33.4,488,33.4,117,75,64.1,340,76,22.4,41.7,3.05
+JuggernautAI,ai_planner,google_play,billing_cancel_refund,488,38,7.8,488,7.8,117,26,22.2,340,9,2.6,19.6,2.26
+JuggernautAI,ai_planner,google_play,ads,488,3,0.6,488,0.6,117,1,0.9,340,1,0.3,0.6,3.33
+JuggernautAI,ai_planner,google_play,bugs_crashes,488,24,4.9,488,4.9,117,11,9.4,340,7,2.1,7.3,2.83
+JuggernautAI,ai_planner,google_play,data_loss_sync,488,6,1.2,488,1.2,117,3,2.6,340,1,0.3,2.3,2.17
+JuggernautAI,ai_planner,google_play,export_import,488,3,0.6,488,0.6,117,1,0.9,340,1,0.3,0.6,2.67
+JuggernautAI,ai_planner,google_play,logging_ux_speed,488,69,14.1,488,14.1,117,11,9.4,340,52,15.3,-5.9,4.25
+JuggernautAI,ai_planner,google_play,exercise_library,488,30,6.1,488,6.1,117,8,6.8,340,21,6.2,0.6,3.93
+JuggernautAI,ai_planner,google_play,programs_plans,488,156,32.0,488,32.0,117,30,25.6,340,113,33.2,-7.6,4.03
+JuggernautAI,ai_planner,google_play,progress_analytics,488,42,8.6,488,8.6,117,6,5.1,340,31,9.1,-4.0,4.14
+JuggernautAI,ai_planner,google_play,ai_recommendations,488,81,16.6,488,16.6,117,17,14.5,340,56,16.5,-2.0,3.95
+JuggernautAI,ai_planner,google_play,wearables,488,0,0.0,488,0.0,117,0,0.0,340,0,0.0,0.0,
+JuggernautAI,ai_planner,google_play,integrations_health,488,2,0.4,488,0.4,117,1,0.9,340,1,0.3,0.6,3.0
+JuggernautAI,ai_planner,google_play,social_community,488,16,3.3,488,3.3,117,2,1.7,340,12,3.5,-1.8,4.31
+JuggernautAI,ai_planner,google_play,coaching_human,488,62,12.7,488,12.7,117,6,5.1,340,56,16.5,-11.4,4.56
+JuggernautAI,ai_planner,google_play,motivation_results,488,51,10.5,488,10.5,117,7,6.0,340,43,12.6,-6.6,4.37
+JuggernautAI,ai_planner,google_play,content_quality,488,14,2.9,488,2.9,117,3,2.6,340,11,3.2,-0.6,4.21
+JuggernautAI,ai_planner,google_play,customer_support,488,25,5.1,488,5.1,117,7,6.0,340,16,4.7,1.3,3.64
+JuggernautAI,ai_planner,google_play,account_login,488,25,5.1,488,5.1,117,17,14.5,340,3,0.9,13.6,2.08
+JuggernautAI,ai_planner,google_play,performance_battery,488,14,2.9,488,2.9,117,7,6.0,340,5,1.5,4.5,2.93
+JuggernautAI,ai_planner,google_play,feature_requests,488,53,10.9,488,10.9,117,16,13.7,340,29,8.5,5.2,3.4
+JuggernautAI,ai_planner,google_play,updates_redesign,488,34,7.0,488,7.0,117,4,3.4,340,23,6.8,-3.4,4.0
+JuggernautAI,ai_planner,google_play,offline,488,2,0.4,488,0.4,117,1,0.9,340,0,0.0,0.9,2.5
+JuggernautAI,ai_planner,google_play,timers_tools,488,36,7.4,488,7.4,117,9,7.7,340,21,6.2,1.5,3.67
+JuggernautAI,ai_planner,google_play,nutrition,488,1,0.2,488,0.2,117,0,0.0,340,1,0.3,-0.3,5.0
+JuggernautAI,ai_planner,google_play,beginners,488,21,4.3,488,4.3,117,3,2.6,340,16,4.7,-2.1,4.14
+Arise,ai_planner,app_store,pricing_paywall,573,212,37.0,500,37.2,255,160,62.7,259,25,9.7,53.0,1.83
+Arise,ai_planner,app_store,billing_cancel_refund,573,55,9.6,500,9.6,255,49,19.2,259,2,0.8,18.4,1.42
+Arise,ai_planner,app_store,ads,573,11,1.9,500,1.6,255,8,3.1,259,1,0.4,2.7,2.18
+Arise,ai_planner,app_store,bugs_crashes,573,96,16.8,500,17.2,255,70,27.5,259,17,6.6,20.9,1.99
+Arise,ai_planner,app_store,data_loss_sync,573,52,9.1,500,10.0,255,39,15.3,259,8,3.1,12.2,1.81
+Arise,ai_planner,app_store,export_import,573,0,0.0,500,0.0,255,0,0.0,259,0,0.0,0.0,
+Arise,ai_planner,app_store,logging_ux_speed,573,34,5.9,500,4.6,255,15,5.9,259,15,5.8,0.1,2.88
+Arise,ai_planner,app_store,exercise_library,573,10,1.7,500,1.0,255,3,1.2,259,4,1.5,-0.3,3.1
+Arise,ai_planner,app_store,programs_plans,573,53,9.2,500,7.6,255,29,11.4,259,12,4.6,6.8,2.32
+Arise,ai_planner,app_store,progress_analytics,573,52,9.1,500,9.0,255,32,12.5,259,10,3.9,8.6,2.13
+Arise,ai_planner,app_store,ai_recommendations,573,43,7.5,500,6.2,255,27,10.6,259,11,4.2,6.4,2.19
+Arise,ai_planner,app_store,wearables,573,1,0.2,500,0.2,255,0,0.0,259,1,0.4,-0.4,5.0
+Arise,ai_planner,app_store,integrations_health,573,5,0.9,500,0.4,255,1,0.4,259,4,1.5,-1.1,4.0
+Arise,ai_planner,app_store,social_community,573,18,3.1,500,2.0,255,11,4.3,259,6,2.3,2.0,2.39
+Arise,ai_planner,app_store,coaching_human,573,9,1.6,500,0.6,255,5,2.0,259,4,1.5,0.5,2.44
+Arise,ai_planner,app_store,motivation_results,573,64,11.2,500,9.2,255,17,6.7,259,38,14.7,-8.0,3.56
+Arise,ai_planner,app_store,content_quality,573,8,1.4,500,0.6,255,3,1.2,259,3,1.2,0.0,3.0
+Arise,ai_planner,app_store,customer_support,573,49,8.6,500,9.0,255,42,16.5,259,4,1.5,15.0,1.53
+Arise,ai_planner,app_store,account_login,573,125,21.8,500,24.0,255,97,38.0,259,12,4.6,33.4,1.79
+Arise,ai_planner,app_store,performance_battery,573,7,1.2,500,1.4,255,5,2.0,259,1,0.4,1.6,1.71
+Arise,ai_planner,app_store,feature_requests,573,101,17.6,500,14.4,255,32,12.5,259,48,18.5,-6.0,3.1
+Arise,ai_planner,app_store,updates_redesign,573,60,10.5,500,8.8,255,37,14.5,259,16,6.2,8.3,2.3
+Arise,ai_planner,app_store,offline,573,0,0.0,500,0.0,255,0,0.0,259,0,0.0,0.0,
+Arise,ai_planner,app_store,timers_tools,573,4,0.7,500,0.0,255,1,0.4,259,3,1.2,-0.8,3.25
+Arise,ai_planner,app_store,nutrition,573,17,3.0,500,2.0,255,5,2.0,259,10,3.9,-1.9,3.29
+Arise,ai_planner,app_store,beginners,573,25,4.4,500,3.2,255,6,2.4,259,17,6.6,-4.2,3.72
+Arise,ai_planner,google_play,pricing_paywall,1115,262,23.5,900,14.8,288,222,77.1,753,24,3.2,73.9,1.57
+Arise,ai_planner,google_play,billing_cancel_refund,1115,72,6.5,900,3.3,288,65,22.6,753,2,0.3,22.3,1.42
+Arise,ai_planner,google_play,ads,1115,13,1.2,900,0.3,288,12,4.2,753,0,0.0,4.2,1.23
+Arise,ai_planner,google_play,bugs_crashes,1115,38,3.4,900,0.9,288,29,10.1,753,4,0.5,9.6,1.74
+Arise,ai_planner,google_play,data_loss_sync,1115,9,0.8,900,0.3,288,9,3.1,753,0,0.0,3.1,1.22
+Arise,ai_planner,google_play,export_import,1115,0,0.0,900,0.0,288,0,0.0,753,0,0.0,0.0,
+Arise,ai_planner,google_play,logging_ux_speed,1115,41,3.7,900,2.4,288,14,4.9,753,24,3.2,1.7,3.41
+Arise,ai_planner,google_play,exercise_library,1115,20,1.8,900,0.8,288,11,3.8,753,4,0.5,3.3,2.4
+Arise,ai_planner,google_play,programs_plans,1115,58,5.2,900,2.4,288,35,12.2,753,17,2.3,9.9,2.52
+Arise,ai_planner,google_play,progress_analytics,1115,22,2.0,900,0.3,288,14,4.9,753,5,0.7,4.2,2.32
+Arise,ai_planner,google_play,ai_recommendations,1115,41,3.7,900,1.7,288,26,9.0,753,12,1.6,7.4,2.44
+Arise,ai_planner,google_play,wearables,1115,1,0.1,900,0.0,288,0,0.0,753,1,0.1,-0.1,5.0
+Arise,ai_planner,google_play,integrations_health,1115,1,0.1,900,0.0,288,0,0.0,753,1,0.1,-0.1,4.0
+Arise,ai_planner,google_play,social_community,1115,11,1.0,900,0.6,288,5,1.7,753,6,0.8,0.9,3.09
+Arise,ai_planner,google_play,coaching_human,1115,7,0.6,900,0.6,288,3,1.0,753,4,0.5,0.5,3.43
+Arise,ai_planner,google_play,motivation_results,1115,56,5.0,900,3.0,288,15,5.2,753,31,4.1,1.1,3.61
+Arise,ai_planner,google_play,content_quality,1115,5,0.4,900,0.1,288,2,0.7,753,1,0.1,0.6,2.8
+Arise,ai_planner,google_play,customer_support,1115,24,2.2,900,0.6,288,19,6.6,753,1,0.1,6.5,1.67
+Arise,ai_planner,google_play,account_login,1115,29,2.6,900,1.1,288,22,7.6,753,1,0.1,7.5,1.69
+Arise,ai_planner,google_play,performance_battery,1115,13,1.2,900,0.2,288,10,3.5,753,1,0.1,3.4,1.62
+Arise,ai_planner,google_play,feature_requests,1115,71,6.4,900,2.4,288,39,13.5,753,19,2.5,11.0,2.39
+Arise,ai_planner,google_play,updates_redesign,1115,37,3.3,900,1.7,288,17,5.9,753,12,1.6,4.3,2.76
+Arise,ai_planner,google_play,offline,1115,0,0.0,900,0.0,288,0,0.0,753,0,0.0,0.0,
+Arise,ai_planner,google_play,timers_tools,1115,12,1.1,900,0.0,288,7,2.4,753,2,0.3,2.1,2.17
+Arise,ai_planner,google_play,nutrition,1115,14,1.3,900,0.3,288,6,2.1,753,8,1.1,1.0,3.14
+Arise,ai_planner,google_play,beginners,1115,33,3.0,900,1.9,288,7,2.4,753,21,2.8,-0.4,3.73
+Muscle Monster,ai_planner,app_store,pricing_paywall,671,94,14.0,500,8.2,65,47,72.3,591,42,7.1,65.2,2.88
+Muscle Monster,ai_planner,app_store,billing_cancel_refund,671,50,7.5,500,3.4,65,43,66.2,591,4,0.7,65.5,1.48
+Muscle Monster,ai_planner,app_store,ads,671,9,1.3,500,0.4,65,7,10.8,591,2,0.3,10.5,1.78
+Muscle Monster,ai_planner,app_store,bugs_crashes,671,10,1.5,500,0.6,65,6,9.2,591,2,0.3,8.9,2.3
+Muscle Monster,ai_planner,app_store,data_loss_sync,671,5,0.7,500,0.2,65,4,6.2,591,1,0.2,6.0,1.8
+Muscle Monster,ai_planner,app_store,export_import,671,1,0.1,500,0.0,65,1,1.5,591,0,0.0,1.5,1.0
+Muscle Monster,ai_planner,app_store,logging_ux_speed,671,105,15.6,500,11.4,65,11,16.9,591,92,15.6,1.3,4.5
+Muscle Monster,ai_planner,app_store,exercise_library,671,43,6.4,500,4.6,65,7,10.8,591,34,5.8,5.0,4.16
+Muscle Monster,ai_planner,app_store,programs_plans,671,101,15.1,500,9.8,65,14,21.5,591,84,14.2,7.3,4.36
+Muscle Monster,ai_planner,app_store,progress_analytics,671,16,2.4,500,0.6,65,1,1.5,591,14,2.4,-0.9,4.56
+Muscle Monster,ai_planner,app_store,ai_recommendations,671,41,6.1,500,2.8,65,12,18.5,591,27,4.6,13.9,3.68
+Muscle Monster,ai_planner,app_store,wearables,671,2,0.3,500,0.2,65,0,0.0,591,1,0.2,-0.2,4.0
+Muscle Monster,ai_planner,app_store,integrations_health,671,2,0.3,500,0.2,65,0,0.0,591,1,0.2,-0.2,4.0
+Muscle Monster,ai_planner,app_store,social_community,671,10,1.5,500,0.4,65,2,3.1,591,8,1.4,1.7,4.2
+Muscle Monster,ai_planner,app_store,coaching_human,671,20,3.0,500,2.4,65,0,0.0,591,20,3.4,-3.4,4.95
+Muscle Monster,ai_planner,app_store,motivation_results,671,70,10.4,500,6.6,65,3,4.6,591,66,11.2,-6.6,4.67
+Muscle Monster,ai_planner,app_store,content_quality,671,24,3.6,500,1.6,65,3,4.6,591,21,3.6,1.0,4.38
+Muscle Monster,ai_planner,app_store,customer_support,671,32,4.8,500,2.0,65,27,41.5,591,3,0.5,41.0,1.47
+Muscle Monster,ai_planner,app_store,account_login,671,17,2.5,500,1.2,65,13,20.0,591,3,0.5,19.5,1.88
+Muscle Monster,ai_planner,app_store,performance_battery,671,7,1.0,500,0.6,65,3,4.6,591,4,0.7,3.9,3.14
+Muscle Monster,ai_planner,app_store,feature_requests,671,40,6.0,500,1.8,65,13,20.0,591,21,3.6,16.4,3.2
+Muscle Monster,ai_planner,app_store,updates_redesign,671,19,2.8,500,1.2,65,8,12.3,591,10,1.7,10.6,2.95
+Muscle Monster,ai_planner,app_store,offline,671,0,0.0,500,0.0,65,0,0.0,591,0,0.0,0.0,
+Muscle Monster,ai_planner,app_store,timers_tools,671,3,0.4,500,0.0,65,1,1.5,591,1,0.2,1.3,3.0
+Muscle Monster,ai_planner,app_store,nutrition,671,3,0.4,500,0.0,65,2,3.1,591,1,0.2,2.9,2.33
+Muscle Monster,ai_planner,app_store,beginners,671,53,7.9,500,5.6,65,3,4.6,591,49,8.3,-3.7,4.72
+Muscle Monster,ai_planner,google_play,pricing_paywall,1117,159,14.2,900,7.1,141,100,70.9,957,52,5.4,65.5,2.39
+Muscle Monster,ai_planner,google_play,billing_cancel_refund,1117,73,6.5,900,2.9,141,66,46.8,957,4,0.4,46.4,1.33
+Muscle Monster,ai_planner,google_play,ads,1117,12,1.1,900,0.3,141,10,7.1,957,2,0.2,6.9,1.83
+Muscle Monster,ai_planner,google_play,bugs_crashes,1117,5,0.4,900,0.1,141,1,0.7,957,4,0.4,0.3,4.0
+Muscle Monster,ai_planner,google_play,data_loss_sync,1117,0,0.0,900,0.0,141,0,0.0,957,0,0.0,0.0,
+Muscle Monster,ai_planner,google_play,export_import,1117,0,0.0,900,0.0,141,0,0.0,957,0,0.0,0.0,
+Muscle Monster,ai_planner,google_play,logging_ux_speed,1117,69,6.2,900,3.7,141,7,5.0,957,59,6.2,-1.2,4.48
+Muscle Monster,ai_planner,google_play,exercise_library,1117,23,2.1,900,0.6,141,2,1.4,957,19,2.0,-0.6,4.39
+Muscle Monster,ai_planner,google_play,programs_plans,1117,111,9.9,900,4.6,141,25,17.7,957,82,8.6,9.1,3.98
+Muscle Monster,ai_planner,google_play,progress_analytics,1117,15,1.3,900,0.2,141,2,1.4,957,13,1.4,0.0,4.4
+Muscle Monster,ai_planner,google_play,ai_recommendations,1117,53,4.7,900,1.9,141,13,9.2,957,35,3.7,5.5,3.77
+Muscle Monster,ai_planner,google_play,wearables,1117,0,0.0,900,0.0,141,0,0.0,957,0,0.0,0.0,
+Muscle Monster,ai_planner,google_play,integrations_health,1117,0,0.0,900,0.0,141,0,0.0,957,0,0.0,0.0,
+Muscle Monster,ai_planner,google_play,social_community,1117,3,0.3,900,0.1,141,1,0.7,957,1,0.1,0.6,3.0
+Muscle Monster,ai_planner,google_play,coaching_human,1117,12,1.1,900,0.4,141,3,2.1,957,9,0.9,1.2,4.0
+Muscle Monster,ai_planner,google_play,motivation_results,1117,43,3.8,900,1.7,141,3,2.1,957,39,4.1,-2.0,4.67
+Muscle Monster,ai_planner,google_play,content_quality,1117,6,0.5,900,0.2,141,1,0.7,957,5,0.5,0.2,4.17
+Muscle Monster,ai_planner,google_play,customer_support,1117,26,2.3,900,0.6,141,23,16.3,957,2,0.2,16.1,1.42
+Muscle Monster,ai_planner,google_play,account_login,1117,11,1.0,900,0.2,141,5,3.5,957,5,0.5,3.0,3.0
+Muscle Monster,ai_planner,google_play,performance_battery,1117,3,0.3,900,0.0,141,2,1.4,957,0,0.0,1.4,2.0
+Muscle Monster,ai_planner,google_play,feature_requests,1117,34,3.0,900,0.3,141,18,12.8,957,13,1.4,11.4,2.68
+Muscle Monster,ai_planner,google_play,updates_redesign,1117,7,0.6,900,0.1,141,2,1.4,957,5,0.5,0.9,3.71
+Muscle Monster,ai_planner,google_play,offline,1117,0,0.0,900,0.0,141,0,0.0,957,0,0.0,0.0,
+Muscle Monster,ai_planner,google_play,timers_tools,1117,4,0.4,900,0.0,141,1,0.7,957,3,0.3,0.4,4.0
+Muscle Monster,ai_planner,google_play,nutrition,1117,6,0.5,900,0.2,141,3,2.1,957,3,0.3,1.8,2.83
+Muscle Monster,ai_planner,google_play,beginners,1117,65,5.8,900,3.4,141,6,4.3,957,57,6.0,-1.7,4.49
+Pro Gym Workout,ai_planner,app_store,pricing_paywall,38,8,21.1,38,21.1,3,1,33.3,33,7,21.2,12.1,4.25
+Pro Gym Workout,ai_planner,app_store,billing_cancel_refund,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,ads,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,bugs_crashes,38,4,10.5,38,10.5,3,2,66.7,33,2,6.1,60.6,3.0
+Pro Gym Workout,ai_planner,app_store,data_loss_sync,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,export_import,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,logging_ux_speed,38,2,5.3,38,5.3,3,0,0.0,33,2,6.1,-6.1,5.0
+Pro Gym Workout,ai_planner,app_store,exercise_library,38,5,13.2,38,13.2,3,1,33.3,33,3,9.1,24.2,3.8
+Pro Gym Workout,ai_planner,app_store,programs_plans,38,7,18.4,38,18.4,3,2,66.7,33,3,9.1,57.6,3.14
+Pro Gym Workout,ai_planner,app_store,progress_analytics,38,1,2.6,38,2.6,3,0,0.0,33,0,0.0,0.0,3.0
+Pro Gym Workout,ai_planner,app_store,ai_recommendations,38,4,10.5,38,10.5,3,1,33.3,33,3,9.1,24.2,3.75
+Pro Gym Workout,ai_planner,app_store,wearables,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,integrations_health,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,social_community,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,coaching_human,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,motivation_results,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,content_quality,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,customer_support,38,2,5.3,38,5.3,3,0,0.0,33,2,6.1,-6.1,5.0
+Pro Gym Workout,ai_planner,app_store,account_login,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,performance_battery,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,feature_requests,38,3,7.9,38,7.9,3,1,33.3,33,1,3.0,30.3,3.0
+Pro Gym Workout,ai_planner,app_store,updates_redesign,38,3,7.9,38,7.9,3,1,33.3,33,2,6.1,27.2,3.33
+Pro Gym Workout,ai_planner,app_store,offline,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,app_store,timers_tools,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,nutrition,38,1,2.6,38,2.6,3,0,0.0,33,1,3.0,-3.0,5.0
+Pro Gym Workout,ai_planner,app_store,beginners,38,0,0.0,38,0.0,3,0,0.0,33,0,0.0,0.0,
+Pro Gym Workout,ai_planner,google_play,pricing_paywall,1174,80,6.8,900,3.1,78,24,30.8,1062,53,5.0,25.8,3.61
+Pro Gym Workout,ai_planner,google_play,billing_cancel_refund,1174,9,0.8,900,0.3,78,9,11.5,1062,0,0.0,11.5,1.0
+Pro Gym Workout,ai_planner,google_play,ads,1174,25,2.1,900,1.0,78,9,11.5,1062,15,1.4,10.1,3.32
+Pro Gym Workout,ai_planner,google_play,bugs_crashes,1174,8,0.7,900,0.0,78,2,2.6,1062,5,0.5,2.1,3.62
+Pro Gym Workout,ai_planner,google_play,data_loss_sync,1174,8,0.7,900,0.1,78,2,2.6,1062,4,0.4,2.2,3.62
+Pro Gym Workout,ai_planner,google_play,export_import,1174,0,0.0,900,0.0,78,0,0.0,1062,0,0.0,0.0,
+Pro Gym Workout,ai_planner,google_play,logging_ux_speed,1174,60,5.1,900,2.6,78,4,5.1,1062,53,5.0,0.1,4.47
+Pro Gym Workout,ai_planner,google_play,exercise_library,1174,114,9.7,900,3.4,78,4,5.1,1062,104,9.8,-4.7,4.61
+Pro Gym Workout,ai_planner,google_play,programs_plans,1174,84,7.2,900,2.1,78,16,20.5,1062,65,6.1,14.4,4.01
+Pro Gym Workout,ai_planner,google_play,progress_analytics,1174,10,0.9,900,0.2,78,6,7.7,1062,4,0.4,7.3,2.5
+Pro Gym Workout,ai_planner,google_play,ai_recommendations,1174,13,1.1,900,0.6,78,5,6.4,1062,7,0.7,5.7,3.38
+Pro Gym Workout,ai_planner,google_play,wearables,1174,0,0.0,900,0.0,78,0,0.0,1062,0,0.0,0.0,
+Pro Gym Workout,ai_planner,google_play,integrations_health,1174,2,0.2,900,0.0,78,0,0.0,1062,1,0.1,-0.1,4.0
+Pro Gym Workout,ai_planner,google_play,social_community,1174,4,0.3,900,0.0,78,0,0.0,1062,4,0.4,-0.4,5.0
+Pro Gym Workout,ai_planner,google_play,coaching_human,1174,25,2.1,900,1.3,78,1,1.3,1062,23,2.2,-0.9,4.72
+Pro Gym Workout,ai_planner,google_play,motivation_results,1174,51,4.3,900,1.8,78,0,0.0,1062,50,4.7,-4.7,4.86
+Pro Gym Workout,ai_planner,google_play,content_quality,1174,21,1.8,900,0.3,78,6,7.7,1062,13,1.2,6.5,3.52
+Pro Gym Workout,ai_planner,google_play,customer_support,1174,6,0.5,900,0.0,78,3,3.8,1062,2,0.2,3.6,2.67
+Pro Gym Workout,ai_planner,google_play,account_login,1174,7,0.6,900,0.0,78,3,3.8,1062,4,0.4,3.4,3.0
+Pro Gym Workout,ai_planner,google_play,performance_battery,1174,4,0.3,900,0.0,78,1,1.3,1062,3,0.3,1.0,4.0
+Pro Gym Workout,ai_planner,google_play,feature_requests,1174,48,4.1,900,1.4,78,7,9.0,1062,37,3.5,5.5,3.96
+Pro Gym Workout,ai_planner,google_play,updates_redesign,1174,32,2.7,900,1.1,78,9,11.5,1062,19,1.8,9.7,3.34
+Pro Gym Workout,ai_planner,google_play,offline,1174,16,1.4,900,0.7,78,0,0.0,1062,16,1.5,-1.5,5.0
+Pro Gym Workout,ai_planner,google_play,timers_tools,1174,12,1.0,900,0.4,78,4,5.1,1062,6,0.6,4.5,3.08
+Pro Gym Workout,ai_planner,google_play,nutrition,1174,34,2.9,900,0.8,78,1,1.3,1062,33,3.1,-1.8,4.68
+Pro Gym Workout,ai_planner,google_play,beginners,1174,50,4.3,900,2.4,78,2,2.6,1062,47,4.4,-1.8,4.7
+Caliber,human_coaching,app_store,pricing_paywall,546,224,41.0,500,42.0,78,42,53.8,434,170,39.2,14.6,4.13
+Caliber,human_coaching,app_store,billing_cancel_refund,546,29,5.3,500,5.6,78,17,21.8,434,9,2.1,19.7,2.45
+Caliber,human_coaching,app_store,ads,546,34,6.2,500,5.6,78,18,23.1,434,16,3.7,19.4,3.0
+Caliber,human_coaching,app_store,bugs_crashes,546,39,7.1,500,6.6,78,10,12.8,434,24,5.5,7.3,3.67
+Caliber,human_coaching,app_store,data_loss_sync,546,16,2.9,500,2.8,78,5,6.4,434,10,2.3,4.1,3.75
+Caliber,human_coaching,app_store,export_import,546,1,0.2,500,0.2,78,0,0.0,434,0,0.0,0.0,3.0
+Caliber,human_coaching,app_store,logging_ux_speed,546,155,28.4,500,26.6,78,8,10.3,434,138,31.8,-21.5,4.59
+Caliber,human_coaching,app_store,exercise_library,546,122,22.3,500,21.4,78,8,10.3,434,108,24.9,-14.6,4.6
+Caliber,human_coaching,app_store,programs_plans,546,188,34.4,500,32.4,78,18,23.1,434,162,37.3,-14.2,4.51
+Caliber,human_coaching,app_store,progress_analytics,546,129,23.6,500,23.2,78,12,15.4,434,112,25.8,-10.4,4.59
+Caliber,human_coaching,app_store,ai_recommendations,546,68,12.5,500,10.6,78,4,5.1,434,61,14.1,-9.0,4.68
+Caliber,human_coaching,app_store,wearables,546,19,3.5,500,3.6,78,4,5.1,434,15,3.5,1.6,4.0
+Caliber,human_coaching,app_store,integrations_health,546,23,4.2,500,3.8,78,4,5.1,434,19,4.4,0.7,4.35
+Caliber,human_coaching,app_store,social_community,546,34,6.2,500,6.0,78,5,6.4,434,27,6.2,0.2,4.35
+Caliber,human_coaching,app_store,coaching_human,546,149,27.3,500,24.0,78,11,14.1,434,132,30.4,-16.3,4.63
+Caliber,human_coaching,app_store,motivation_results,546,139,25.5,500,22.2,78,3,3.8,434,132,30.4,-26.6,4.85
+Caliber,human_coaching,app_store,content_quality,546,25,4.6,500,4.4,78,7,9.0,434,15,3.5,5.5,3.76
+Caliber,human_coaching,app_store,customer_support,546,52,9.5,500,8.2,78,7,9.0,434,41,9.4,-0.4,4.29
+Caliber,human_coaching,app_store,account_login,546,31,5.7,500,5.8,78,14,17.9,434,9,2.1,15.8,2.71
+Caliber,human_coaching,app_store,performance_battery,546,14,2.6,500,2.6,78,4,5.1,434,8,1.8,3.3,3.71
+Caliber,human_coaching,app_store,feature_requests,546,95,17.4,500,17.0,78,10,12.8,434,71,16.4,-3.6,4.13
+Caliber,human_coaching,app_store,updates_redesign,546,59,10.8,500,10.4,78,6,7.7,434,48,11.1,-3.4,4.41
+Caliber,human_coaching,app_store,offline,546,6,1.1,500,0.8,78,3,3.8,434,2,0.5,3.3,3.0
+Caliber,human_coaching,app_store,timers_tools,546,32,5.9,500,5.8,78,5,6.4,434,24,5.5,0.9,4.12
+Caliber,human_coaching,app_store,nutrition,546,64,11.7,500,9.6,78,2,2.6,434,61,14.1,-11.5,4.8
+Caliber,human_coaching,app_store,beginners,546,65,11.9,500,11.6,78,2,2.6,434,61,14.1,-11.5,4.8
+Caliber,human_coaching,google_play,pricing_paywall,957,297,31.0,900,30.4,160,66,41.2,725,210,29.0,12.2,3.89
+Caliber,human_coaching,google_play,billing_cancel_refund,957,22,2.3,900,2.2,160,16,10.0,725,1,0.1,9.9,1.64
+Caliber,human_coaching,google_play,ads,957,55,5.7,900,5.3,160,12,7.5,725,40,5.5,2.0,4.0
+Caliber,human_coaching,google_play,bugs_crashes,957,78,8.2,900,7.7,160,29,18.1,725,33,4.6,13.5,3.0
+Caliber,human_coaching,google_play,data_loss_sync,957,17,1.8,900,1.8,160,10,6.2,725,4,0.6,5.6,2.35
+Caliber,human_coaching,google_play,export_import,957,2,0.2,900,0.2,160,0,0.0,725,2,0.3,-0.3,4.5
+Caliber,human_coaching,google_play,logging_ux_speed,957,183,19.1,900,17.1,160,22,13.8,725,148,20.4,-6.6,4.28
+Caliber,human_coaching,google_play,exercise_library,957,124,13.0,900,11.2,160,9,5.6,725,101,13.9,-8.3,4.4
+Caliber,human_coaching,google_play,programs_plans,957,167,17.5,900,16.2,160,19,11.9,725,136,18.8,-6.9,4.32
+Caliber,human_coaching,google_play,progress_analytics,957,158,16.5,900,15.9,160,11,6.9,725,135,18.6,-11.7,4.49
+Caliber,human_coaching,google_play,ai_recommendations,957,56,5.9,900,6.0,160,7,4.4,725,45,6.2,-1.8,4.38
+Caliber,human_coaching,google_play,wearables,957,7,0.7,900,0.8,160,0,0.0,725,7,1.0,-1.0,4.71
+Caliber,human_coaching,google_play,integrations_health,957,18,1.9,900,1.7,160,1,0.6,725,13,1.8,-1.2,4.11
+Caliber,human_coaching,google_play,social_community,957,45,4.7,900,4.7,160,7,4.4,725,36,5.0,-0.6,4.16
+Caliber,human_coaching,google_play,coaching_human,957,97,10.1,900,9.3,160,8,5.0,725,80,11.0,-6.0,4.41
+Caliber,human_coaching,google_play,motivation_results,957,85,8.9,900,7.6,160,4,2.5,725,79,10.9,-8.4,4.69
+Caliber,human_coaching,google_play,content_quality,957,16,1.7,900,1.7,160,2,1.2,725,11,1.5,-0.3,4.12
+Caliber,human_coaching,google_play,customer_support,957,36,3.8,900,3.4,160,8,5.0,725,24,3.3,1.7,3.86
+Caliber,human_coaching,google_play,account_login,957,46,4.8,900,5.0,160,27,16.9,725,17,2.3,14.6,2.57
+Caliber,human_coaching,google_play,performance_battery,957,50,5.2,900,5.3,160,16,10.0,725,21,2.9,7.1,3.26
+Caliber,human_coaching,google_play,feature_requests,957,123,12.9,900,12.3,160,22,13.8,725,87,12.0,1.8,3.84
+Caliber,human_coaching,google_play,updates_redesign,957,56,5.9,900,5.4,160,9,5.6,725,35,4.8,0.8,3.8
+Caliber,human_coaching,google_play,offline,957,13,1.4,900,1.3,160,3,1.9,725,3,0.4,1.5,3.0
+Caliber,human_coaching,google_play,timers_tools,957,43,4.5,900,4.4,160,9,5.6,725,28,3.9,1.7,3.74
+Caliber,human_coaching,google_play,nutrition,957,22,2.3,900,1.8,160,2,1.2,725,19,2.6,-1.4,4.5
+Caliber,human_coaching,google_play,beginners,957,58,6.1,900,5.3,160,0,0.0,725,54,7.4,-7.4,4.72
+Future,human_coaching,app_store,pricing_paywall,560,197,35.2,500,34.4,101,65,64.4,432,123,28.5,35.9,3.63
+Future,human_coaching,app_store,billing_cancel_refund,560,47,8.4,500,8.4,101,25,24.8,432,17,3.9,20.9,2.68
+Future,human_coaching,app_store,ads,560,5,0.9,500,0.8,101,2,2.0,432,3,0.7,1.3,3.2
+Future,human_coaching,app_store,bugs_crashes,560,53,9.5,500,10.0,101,22,21.8,432,25,5.8,16.0,3.13
+Future,human_coaching,app_store,data_loss_sync,560,17,3.0,500,3.2,101,5,5.0,432,9,2.1,2.9,3.59
+Future,human_coaching,app_store,export_import,560,3,0.5,500,0.6,101,2,2.0,432,0,0.0,2.0,1.67
+Future,human_coaching,app_store,logging_ux_speed,560,94,16.8,500,15.0,101,9,8.9,432,78,18.1,-9.2,4.44
+Future,human_coaching,app_store,exercise_library,560,86,15.4,500,14.8,101,10,9.9,432,66,15.3,-5.4,4.23
+Future,human_coaching,app_store,programs_plans,560,184,32.9,500,31.8,101,18,17.8,432,160,37.0,-19.2,4.57
+Future,human_coaching,app_store,progress_analytics,560,51,9.1,500,9.0,101,10,9.9,432,34,7.9,2.0,3.94
+Future,human_coaching,app_store,ai_recommendations,560,91,16.2,500,15.6,101,15,14.9,432,73,16.9,-2.0,4.33
+Future,human_coaching,app_store,wearables,560,64,11.4,500,10.4,101,9,8.9,432,49,11.3,-2.4,4.25
+Future,human_coaching,app_store,integrations_health,560,32,5.7,500,5.8,101,1,1.0,432,25,5.8,-4.8,4.47
+Future,human_coaching,app_store,social_community,560,35,6.2,500,5.8,101,9,8.9,432,23,5.3,3.6,3.89
+Future,human_coaching,app_store,coaching_human,560,430,76.8,500,74.8,101,61,60.4,432,351,81.2,-20.8,4.34
+Future,human_coaching,app_store,motivation_results,560,230,41.1,500,39.0,101,18,17.8,432,209,48.4,-30.6,4.66
+Future,human_coaching,app_store,content_quality,560,66,11.8,500,10.4,101,7,6.9,432,52,12.0,-5.1,4.3
+Future,human_coaching,app_store,customer_support,560,61,10.9,500,10.8,101,20,19.8,432,36,8.3,11.5,3.54
+Future,human_coaching,app_store,account_login,560,30,5.4,500,5.2,101,11,10.9,432,16,3.7,7.2,3.33
+Future,human_coaching,app_store,performance_battery,560,24,4.3,500,4.6,101,13,12.9,432,10,2.3,10.6,2.83
+Future,human_coaching,app_store,feature_requests,560,87,15.5,500,15.0,101,19,18.8,432,58,13.4,5.4,3.85
+Future,human_coaching,app_store,updates_redesign,560,75,13.4,500,13.8,101,23,22.8,432,47,10.9,11.9,3.72
+Future,human_coaching,app_store,offline,560,0,0.0,500,0.0,101,0,0.0,432,0,0.0,0.0,
+Future,human_coaching,app_store,timers_tools,560,8,1.4,500,1.6,101,0,0.0,432,7,1.6,-1.6,4.62
+Future,human_coaching,app_store,nutrition,560,29,5.2,500,4.6,101,5,5.0,432,22,5.1,-0.1,4.1
+Future,human_coaching,app_store,beginners,560,37,6.6,500,6.0,101,6,5.9,432,29,6.7,-0.8,4.19
+Future,human_coaching,google_play,pricing_paywall,116,22,19.0,116,19.0,27,9,33.3,70,8,11.4,21.9,3.09
+Future,human_coaching,google_play,billing_cancel_refund,116,9,7.8,116,7.8,27,7,25.9,70,2,2.9,23.0,2.22
+Future,human_coaching,google_play,ads,116,0,0.0,116,0.0,27,0,0.0,70,0,0.0,0.0,
+Future,human_coaching,google_play,bugs_crashes,116,21,18.1,116,18.1,27,12,44.4,70,4,5.7,38.7,2.38
+Future,human_coaching,google_play,data_loss_sync,116,7,6.0,116,6.0,27,2,7.4,70,1,1.4,6.0,2.71
+Future,human_coaching,google_play,export_import,116,1,0.9,116,0.9,27,0,0.0,70,0,0.0,0.0,3.0
+Future,human_coaching,google_play,logging_ux_speed,116,12,10.3,116,10.3,27,1,3.7,70,9,12.9,-9.2,4.08
+Future,human_coaching,google_play,exercise_library,116,5,4.3,116,4.3,27,2,7.4,70,3,4.3,3.1,3.8
+Future,human_coaching,google_play,programs_plans,116,18,15.5,116,15.5,27,4,14.8,70,12,17.1,-2.3,3.89
+Future,human_coaching,google_play,progress_analytics,116,11,9.5,116,9.5,27,3,11.1,70,3,4.3,6.8,3.0
+Future,human_coaching,google_play,ai_recommendations,116,12,10.3,116,10.3,27,1,3.7,70,10,14.3,-10.6,4.42
+Future,human_coaching,google_play,wearables,116,13,11.2,116,11.2,27,3,11.1,70,3,4.3,6.8,2.85
+Future,human_coaching,google_play,integrations_health,116,2,1.7,116,1.7,27,1,3.7,70,1,1.4,2.3,3.0
+Future,human_coaching,google_play,social_community,116,2,1.7,116,1.7,27,0,0.0,70,2,2.9,-2.9,5.0
+Future,human_coaching,google_play,coaching_human,116,65,56.0,116,56.0,27,12,44.4,70,44,62.9,-18.5,3.97
+Future,human_coaching,google_play,motivation_results,116,12,10.3,116,10.3,27,1,3.7,70,11,15.7,-12.0,4.75
+Future,human_coaching,google_play,content_quality,116,6,5.2,116,5.2,27,0,0.0,70,5,7.1,-7.1,4.33
+Future,human_coaching,google_play,customer_support,116,8,6.9,116,6.9,27,4,14.8,70,2,2.9,11.9,2.5
+Future,human_coaching,google_play,account_login,116,3,2.6,116,2.6,27,3,11.1,70,0,0.0,11.1,1.33
+Future,human_coaching,google_play,performance_battery,116,2,1.7,116,1.7,27,2,7.4,70,0,0.0,7.4,1.5
+Future,human_coaching,google_play,feature_requests,116,20,17.2,116,17.2,27,7,25.9,70,8,11.4,14.5,3.05
+Future,human_coaching,google_play,updates_redesign,116,15,12.9,116,12.9,27,5,18.5,70,8,11.4,7.1,3.27
+Future,human_coaching,google_play,offline,116,1,0.9,116,0.9,27,0,0.0,70,1,1.4,-1.4,4.0
+Future,human_coaching,google_play,timers_tools,116,0,0.0,116,0.0,27,0,0.0,70,0,0.0,0.0,
+Future,human_coaching,google_play,nutrition,116,2,1.7,116,1.7,27,1,3.7,70,1,1.4,2.3,3.0
+Future,human_coaching,google_play,beginners,116,4,3.4,116,3.4,27,2,7.4,70,2,2.9,4.5,3.25
+Trainwell,human_coaching,app_store,pricing_paywall,225,55,24.4,225,24.4,20,8,40.0,199,46,23.1,16.9,4.33
+Trainwell,human_coaching,app_store,billing_cancel_refund,225,23,10.2,225,10.2,20,9,45.0,199,13,6.5,38.5,3.26
+Trainwell,human_coaching,app_store,ads,225,0,0.0,225,0.0,20,0,0.0,199,0,0.0,0.0,
+Trainwell,human_coaching,app_store,bugs_crashes,225,18,8.0,225,8.0,20,6,30.0,199,12,6.0,24.0,3.67
+Trainwell,human_coaching,app_store,data_loss_sync,225,9,4.0,225,4.0,20,4,20.0,199,3,1.5,18.5,2.78
+Trainwell,human_coaching,app_store,export_import,225,0,0.0,225,0.0,20,0,0.0,199,0,0.0,0.0,
+Trainwell,human_coaching,app_store,logging_ux_speed,225,41,18.2,225,18.2,20,2,10.0,199,39,19.6,-9.6,4.71
+Trainwell,human_coaching,app_store,exercise_library,225,30,13.3,225,13.3,20,3,15.0,199,27,13.6,1.4,4.47
+Trainwell,human_coaching,app_store,programs_plans,225,83,36.9,225,36.9,20,5,25.0,199,74,37.2,-12.2,4.61
+Trainwell,human_coaching,app_store,progress_analytics,225,22,9.8,225,9.8,20,4,20.0,199,18,9.0,11.0,4.27
+Trainwell,human_coaching,app_store,ai_recommendations,225,29,12.9,225,12.9,20,2,10.0,199,26,13.1,-3.1,4.62
+Trainwell,human_coaching,app_store,wearables,225,23,10.2,225,10.2,20,3,15.0,199,18,9.0,6.0,4.22
+Trainwell,human_coaching,app_store,integrations_health,225,1,0.4,225,0.4,20,0,0.0,199,1,0.5,-0.5,5.0
+Trainwell,human_coaching,app_store,social_community,225,8,3.6,225,3.6,20,0,0.0,199,8,4.0,-4.0,5.0
+Trainwell,human_coaching,app_store,coaching_human,225,169,75.1,225,75.1,20,12,60.0,199,153,76.9,-16.9,4.63
+Trainwell,human_coaching,app_store,motivation_results,225,102,45.3,225,45.3,20,4,20.0,199,97,48.7,-28.7,4.78
+Trainwell,human_coaching,app_store,content_quality,225,17,7.6,225,7.6,20,2,10.0,199,14,7.0,3.0,4.35
+Trainwell,human_coaching,app_store,customer_support,225,25,11.1,225,11.1,20,6,30.0,199,18,9.0,21.0,3.96
+Trainwell,human_coaching,app_store,account_login,225,12,5.3,225,5.3,20,4,20.0,199,7,3.5,16.5,3.5
+Trainwell,human_coaching,app_store,performance_battery,225,7,3.1,225,3.1,20,1,5.0,199,5,2.5,2.5,4.0
+Trainwell,human_coaching,app_store,feature_requests,225,25,11.1,225,11.1,20,3,15.0,199,19,9.5,5.5,4.04
+Trainwell,human_coaching,app_store,updates_redesign,225,35,15.6,225,15.6,20,6,30.0,199,27,13.6,16.4,4.09
+Trainwell,human_coaching,app_store,offline,225,1,0.4,225,0.4,20,1,5.0,199,0,0.0,5.0,1.0
+Trainwell,human_coaching,app_store,timers_tools,225,4,1.8,225,1.8,20,1,5.0,199,3,1.5,3.5,4.0
+Trainwell,human_coaching,app_store,nutrition,225,13,5.8,225,5.8,20,0,0.0,199,13,6.5,-6.5,4.85
+Trainwell,human_coaching,app_store,beginners,225,15,6.7,225,6.7,20,1,5.0,199,13,6.5,-1.5,4.53
+Trainwell,human_coaching,google_play,pricing_paywall,69,20,29.0,69,29.0,24,8,33.3,38,9,23.7,9.6,3.0
+Trainwell,human_coaching,google_play,billing_cancel_refund,69,6,8.7,69,8.7,24,2,8.3,38,4,10.5,-2.2,3.33
+Trainwell,human_coaching,google_play,ads,69,0,0.0,69,0.0,24,0,0.0,38,0,0.0,0.0,
+Trainwell,human_coaching,google_play,bugs_crashes,69,13,18.8,69,18.8,24,5,20.8,38,5,13.2,7.6,3.0
+Trainwell,human_coaching,google_play,data_loss_sync,69,6,8.7,69,8.7,24,5,20.8,38,1,2.6,18.2,2.33
+Trainwell,human_coaching,google_play,export_import,69,0,0.0,69,0.0,24,0,0.0,38,0,0.0,0.0,
+Trainwell,human_coaching,google_play,logging_ux_speed,69,9,13.0,69,13.0,24,1,4.2,38,8,21.1,-16.9,4.56
+Trainwell,human_coaching,google_play,exercise_library,69,8,11.6,69,11.6,24,0,0.0,38,5,13.2,-13.2,4.12
+Trainwell,human_coaching,google_play,programs_plans,69,16,23.2,69,23.2,24,4,16.7,38,12,31.6,-14.9,3.88
+Trainwell,human_coaching,google_play,progress_analytics,69,4,5.8,69,5.8,24,0,0.0,38,3,7.9,-7.9,4.5
+Trainwell,human_coaching,google_play,ai_recommendations,69,5,7.2,69,7.2,24,0,0.0,38,5,13.2,-13.2,4.8
+Trainwell,human_coaching,google_play,wearables,69,9,13.0,69,13.0,24,5,20.8,38,4,10.5,10.3,3.0
+Trainwell,human_coaching,google_play,integrations_health,69,4,5.8,69,5.8,24,1,4.2,38,3,7.9,-3.7,4.25
+Trainwell,human_coaching,google_play,social_community,69,3,4.3,69,4.3,24,2,8.3,38,1,2.6,5.7,2.67
+Trainwell,human_coaching,google_play,coaching_human,69,36,52.2,69,52.2,24,9,37.5,38,22,57.9,-20.4,3.81
+Trainwell,human_coaching,google_play,motivation_results,69,13,18.8,69,18.8,24,0,0.0,38,13,34.2,-34.2,4.92
+Trainwell,human_coaching,google_play,content_quality,69,1,1.4,69,1.4,24,1,4.2,38,0,0.0,4.2,2.0
+Trainwell,human_coaching,google_play,customer_support,69,7,10.1,69,10.1,24,3,12.5,38,4,10.5,2.0,3.43
+Trainwell,human_coaching,google_play,account_login,69,6,8.7,69,8.7,24,6,25.0,38,0,0.0,25.0,1.5
+Trainwell,human_coaching,google_play,performance_battery,69,4,5.8,69,5.8,24,3,12.5,38,1,2.6,9.9,2.0
+Trainwell,human_coaching,google_play,feature_requests,69,9,13.0,69,13.0,24,5,20.8,38,3,7.9,12.9,2.67
+Trainwell,human_coaching,google_play,updates_redesign,69,3,4.3,69,4.3,24,2,8.3,38,0,0.0,8.3,1.67
+Trainwell,human_coaching,google_play,offline,69,1,1.4,69,1.4,24,0,0.0,38,1,2.6,-2.6,5.0
+Trainwell,human_coaching,google_play,timers_tools,69,3,4.3,69,4.3,24,2,8.3,38,1,2.6,5.7,2.67
+Trainwell,human_coaching,google_play,nutrition,69,1,1.4,69,1.4,24,1,4.2,38,0,0.0,4.2,1.0
+Trainwell,human_coaching,google_play,beginners,69,2,2.9,69,2.9,24,0,0.0,38,2,5.3,-5.3,5.0
+Aaptiv,content_classes,app_store,pricing_paywall,1068,393,36.8,900,34.8,458,231,50.4,502,132,26.3,24.1,2.52
+Aaptiv,content_classes,app_store,billing_cancel_refund,1068,242,22.7,900,22.4,458,183,40.0,502,43,8.6,31.4,1.91
+Aaptiv,content_classes,app_store,ads,1068,14,1.3,900,1.1,458,8,1.7,502,3,0.6,1.1,2.29
+Aaptiv,content_classes,app_store,bugs_crashes,1068,127,11.9,900,12.2,458,75,16.4,502,35,7.0,9.4,2.43
+Aaptiv,content_classes,app_store,data_loss_sync,1068,94,8.8,900,7.7,458,55,12.0,502,20,4.0,8.0,2.31
+Aaptiv,content_classes,app_store,export_import,1068,1,0.1,900,0.1,458,0,0.0,502,0,0.0,0.0,3.0
+Aaptiv,content_classes,app_store,logging_ux_speed,1068,117,11.0,900,9.0,458,37,8.1,502,67,13.3,-5.2,3.49
+Aaptiv,content_classes,app_store,exercise_library,1068,138,12.9,900,10.6,458,50,10.9,502,63,12.5,-1.6,3.16
+Aaptiv,content_classes,app_store,programs_plans,1068,188,17.6,900,12.8,458,63,13.8,502,109,21.7,-7.9,3.47
+Aaptiv,content_classes,app_store,progress_analytics,1068,35,3.3,900,2.9,458,13,2.8,502,17,3.4,-0.6,3.23
+Aaptiv,content_classes,app_store,ai_recommendations,1068,59,5.5,900,4.0,458,22,4.8,502,32,6.4,-1.6,3.29
+Aaptiv,content_classes,app_store,wearables,1068,54,5.1,900,4.8,458,23,5.0,502,18,3.6,1.4,2.96
+Aaptiv,content_classes,app_store,integrations_health,1068,25,2.3,900,2.2,458,6,1.3,502,13,2.6,-1.3,3.56
+Aaptiv,content_classes,app_store,social_community,1068,49,4.6,900,2.7,458,6,1.3,502,35,7.0,-5.7,4.12
+Aaptiv,content_classes,app_store,coaching_human,1068,346,32.4,900,27.6,458,81,17.7,502,229,45.6,-27.9,3.82
+Aaptiv,content_classes,app_store,motivation_results,1068,208,19.5,900,14.9,458,32,7.0,502,159,31.7,-24.7,4.13
+Aaptiv,content_classes,app_store,content_quality,1068,453,42.4,900,37.1,458,159,34.7,502,236,47.0,-12.3,3.34
+Aaptiv,content_classes,app_store,customer_support,1068,111,10.4,900,9.4,458,84,18.3,502,22,4.4,13.9,1.94
+Aaptiv,content_classes,app_store,account_login,1068,108,10.1,900,10.1,458,94,20.5,502,7,1.4,19.1,1.49
+Aaptiv,content_classes,app_store,performance_battery,1068,38,3.6,900,3.3,458,16,3.5,502,19,3.8,-0.3,3.18
+Aaptiv,content_classes,app_store,feature_requests,1068,227,21.3,900,17.0,458,77,16.8,502,111,22.1,-5.3,3.19
+Aaptiv,content_classes,app_store,updates_redesign,1068,266,24.9,900,23.3,458,148,32.3,502,86,17.1,15.2,2.62
+Aaptiv,content_classes,app_store,offline,1068,14,1.3,900,1.3,458,7,1.5,502,5,1.0,0.5,2.86
+Aaptiv,content_classes,app_store,timers_tools,1068,50,4.7,900,3.1,458,13,2.8,502,29,5.8,-3.0,3.5
+Aaptiv,content_classes,app_store,nutrition,1068,25,2.3,900,1.7,458,4,0.9,502,18,3.6,-2.7,4.04
+Aaptiv,content_classes,app_store,beginners,1068,83,7.8,900,4.4,458,16,3.5,502,51,10.2,-6.7,3.83
+Aaptiv,content_classes,google_play,pricing_paywall,1048,281,26.8,900,23.1,391,175,44.8,554,81,14.6,30.2,2.4
+Aaptiv,content_classes,google_play,billing_cancel_refund,1048,152,14.5,900,12.0,391,120,30.7,554,19,3.4,27.3,1.76
+Aaptiv,content_classes,google_play,ads,1048,20,1.9,900,0.9,391,17,4.3,554,1,0.2,4.1,1.4
+Aaptiv,content_classes,google_play,bugs_crashes,1048,146,13.9,900,13.8,391,90,23.0,554,27,4.9,18.1,2.2
+Aaptiv,content_classes,google_play,data_loss_sync,1048,49,4.7,900,4.0,391,34,8.7,554,11,2.0,6.7,2.16
+Aaptiv,content_classes,google_play,export_import,1048,1,0.1,900,0.1,391,1,0.3,554,0,0.0,0.3,1.0
+Aaptiv,content_classes,google_play,logging_ux_speed,1048,109,10.4,900,9.7,391,32,8.2,554,63,11.4,-3.2,3.53
+Aaptiv,content_classes,google_play,exercise_library,1048,100,9.5,900,9.7,391,39,10.0,554,50,9.0,1.0,3.21
+Aaptiv,content_classes,google_play,programs_plans,1048,148,14.1,900,11.3,391,44,11.3,554,85,15.3,-4.0,3.55
+Aaptiv,content_classes,google_play,progress_analytics,1048,18,1.7,900,1.1,391,7,1.8,554,5,0.9,0.9,2.72
+Aaptiv,content_classes,google_play,ai_recommendations,1048,40,3.8,900,3.2,391,15,3.8,554,21,3.8,0.0,3.12
+Aaptiv,content_classes,google_play,wearables,1048,11,1.0,900,1.0,391,5,1.3,554,4,0.7,0.6,2.73
+Aaptiv,content_classes,google_play,integrations_health,1048,16,1.5,900,1.6,391,3,0.8,554,8,1.4,-0.6,3.5
+Aaptiv,content_classes,google_play,social_community,1048,25,2.4,900,2.0,391,5,1.3,554,16,2.9,-1.6,3.84
+Aaptiv,content_classes,google_play,coaching_human,1048,243,23.2,900,20.8,391,53,13.6,554,162,29.2,-15.6,3.87
+Aaptiv,content_classes,google_play,motivation_results,1048,143,13.6,900,11.7,391,11,2.8,554,125,22.6,-19.8,4.53
+Aaptiv,content_classes,google_play,content_quality,1048,348,33.2,900,30.9,391,114,29.2,554,187,33.8,-4.6,3.41
+Aaptiv,content_classes,google_play,customer_support,1048,80,7.6,900,6.3,391,53,13.6,554,17,3.1,10.5,2.14
+Aaptiv,content_classes,google_play,account_login,1048,83,7.9,900,6.6,391,64,16.4,554,12,2.2,14.2,1.78
+Aaptiv,content_classes,google_play,performance_battery,1048,33,3.1,900,3.0,391,16,4.1,554,4,0.7,3.4,2.21
+Aaptiv,content_classes,google_play,feature_requests,1048,141,13.5,900,11.8,391,62,15.9,554,61,11.0,4.9,2.94
+Aaptiv,content_classes,google_play,updates_redesign,1048,163,15.6,900,13.3,391,85,21.7,554,45,8.1,13.6,2.6
+Aaptiv,content_classes,google_play,offline,1048,22,2.1,900,2.0,391,11,2.8,554,6,1.1,1.7,2.55
+Aaptiv,content_classes,google_play,timers_tools,1048,19,1.8,900,1.6,391,8,2.0,554,6,1.1,0.9,2.95
+Aaptiv,content_classes,google_play,nutrition,1048,5,0.5,900,0.3,391,0,0.0,554,3,0.5,-0.5,4.0
+Aaptiv,content_classes,google_play,beginners,1048,47,4.5,900,3.3,391,16,4.1,554,23,4.2,-0.1,3.3
+ALL ai_planner,ai_planner,app_store,pricing_paywall,8208,2451,29.9,7170,28.0,2199,1368,62.2,5343,898,16.8,45.4,2.65
+ALL ai_planner,ai_planner,app_store,billing_cancel_refund,8208,1047,12.8,7170,12.5,2199,849,38.6,5343,134,2.5,36.1,1.7
+ALL ai_planner,ai_planner,app_store,ads,8208,134,1.6,7170,1.4,2199,81,3.7,5343,43,0.8,2.9,2.49
+ALL ai_planner,ai_planner,app_store,bugs_crashes,8208,792,9.6,7170,9.0,2199,432,19.6,5343,246,4.6,15.0,2.58
+ALL ai_planner,ai_planner,app_store,data_loss_sync,8208,371,4.5,7170,3.9,2199,180,8.2,5343,137,2.6,5.6,2.77
+ALL ai_planner,ai_planner,app_store,export_import,8208,26,0.3,7170,0.3,2199,4,0.2,5343,17,0.3,-0.1,3.77
+ALL ai_planner,ai_planner,app_store,logging_ux_speed,8208,1284,15.6,7170,13.6,2199,256,11.6,5343,907,17.0,-5.4,3.96
+ALL ai_planner,ai_planner,app_store,exercise_library,8208,882,10.7,7170,8.4,2199,154,7.0,5343,627,11.7,-4.7,3.97
+ALL ai_planner,ai_planner,app_store,programs_plans,8208,1617,19.7,7170,16.8,2199,327,14.9,5343,1129,21.1,-6.2,3.9
+ALL ai_planner,ai_planner,app_store,progress_analytics,8208,734,8.9,7170,7.3,2199,131,6.0,5343,502,9.4,-3.4,3.91
+ALL ai_planner,ai_planner,app_store,ai_recommendations,8208,1533,18.7,7170,16.1,2199,382,17.4,5343,992,18.6,-1.2,3.72
+ALL ai_planner,ai_planner,app_store,wearables,8208,515,6.3,7170,5.3,2199,102,4.6,5343,332,6.2,-1.6,3.78
+ALL ai_planner,ai_planner,app_store,integrations_health,8208,230,2.8,7170,2.3,2199,41,1.9,5343,159,3.0,-1.1,3.86
+ALL ai_planner,ai_planner,app_store,social_community,8208,260,3.2,7170,2.3,2199,50,2.3,5343,187,3.5,-1.2,3.99
+ALL ai_planner,ai_planner,app_store,coaching_human,8208,850,10.4,7170,9.3,2199,115,5.2,5343,670,12.5,-7.3,4.27
+ALL ai_planner,ai_planner,app_store,motivation_results,8208,1145,13.9,7170,11.8,2199,114,5.2,5343,957,17.9,-12.7,4.4
+ALL ai_planner,ai_planner,app_store,content_quality,8208,396,4.8,7170,4.0,2199,82,3.7,5343,277,5.2,-1.5,3.91
+ALL ai_planner,ai_planner,app_store,customer_support,8208,756,9.2,7170,8.5,2199,466,21.2,5343,233,4.4,16.8,2.42
+ALL ai_planner,ai_planner,app_store,account_login,8208,573,7.0,7170,6.8,2199,411,18.7,5343,124,2.3,16.4,2.08
+ALL ai_planner,ai_planner,app_store,performance_battery,8208,184,2.2,7170,2.2,2199,76,3.5,5343,85,1.6,1.9,3.09
+ALL ai_planner,ai_planner,app_store,feature_requests,8208,1618,19.7,7170,16.6,2199,378,17.2,5343,979,18.3,-1.1,3.55
+ALL ai_planner,ai_planner,app_store,updates_redesign,8208,990,12.1,7170,10.2,2199,317,14.4,5343,535,10.0,4.4,3.38
+ALL ai_planner,ai_planner,app_store,offline,8208,34,0.4,7170,0.4,2199,14,0.6,5343,11,0.2,0.4,2.79
+ALL ai_planner,ai_planner,app_store,timers_tools,8208,489,6.0,7170,4.8,2199,102,4.6,5343,314,5.9,-1.3,3.71
+ALL ai_planner,ai_planner,app_store,nutrition,8208,277,3.4,7170,2.8,2199,51,2.3,5343,188,3.5,-1.2,3.88
+ALL ai_planner,ai_planner,app_store,beginners,8208,581,7.1,7170,5.4,2199,107,4.9,5343,424,7.9,-3.0,4.03
+ALL human_coaching,human_coaching,app_store,pricing_paywall,1331,476,35.8,1225,35.7,199,115,57.8,1065,339,31.8,26.0,3.95
+ALL human_coaching,human_coaching,app_store,billing_cancel_refund,1331,99,7.4,1225,7.6,199,51,25.6,1065,39,3.7,21.9,2.75
+ALL human_coaching,human_coaching,app_store,ads,1331,39,2.9,1225,2.6,199,20,10.1,1065,19,1.8,8.3,3.03
+ALL human_coaching,human_coaching,app_store,bugs_crashes,1331,110,8.3,1225,8.2,199,38,19.1,1065,61,5.7,13.4,3.41
+ALL human_coaching,human_coaching,app_store,data_loss_sync,1331,42,3.2,1225,3.2,199,14,7.0,1065,22,2.1,4.9,3.48
+ALL human_coaching,human_coaching,app_store,export_import,1331,4,0.3,1225,0.3,199,2,1.0,1065,0,0.0,1.0,2.0
+ALL human_coaching,human_coaching,app_store,logging_ux_speed,1331,290,21.8,1225,20.3,199,19,9.5,1065,255,23.9,-14.4,4.56
+ALL human_coaching,human_coaching,app_store,exercise_library,1331,238,17.9,1225,17.2,199,21,10.6,1065,201,18.9,-8.3,4.45
+ALL human_coaching,human_coaching,app_store,programs_plans,1331,455,34.2,1225,33.0,199,41,20.6,1065,396,37.2,-16.6,4.55
+ALL human_coaching,human_coaching,app_store,progress_analytics,1331,202,15.2,1225,14.9,199,26,13.1,1065,164,15.4,-2.3,4.39
+ALL human_coaching,human_coaching,app_store,ai_recommendations,1331,188,14.1,1225,13.1,199,21,10.6,1065,160,15.0,-4.4,4.5
+ALL human_coaching,human_coaching,app_store,wearables,1331,106,8.0,1225,7.6,199,16,8.0,1065,82,7.7,0.3,4.2
+ALL human_coaching,human_coaching,app_store,integrations_health,1331,56,4.2,1225,4.0,199,5,2.5,1065,45,4.2,-1.7,4.43
+ALL human_coaching,human_coaching,app_store,social_community,1331,77,5.8,1225,5.5,199,14,7.0,1065,58,5.4,1.6,4.21
+ALL human_coaching,human_coaching,app_store,coaching_human,1331,748,56.2,1225,54.1,199,84,42.2,1065,636,59.7,-17.5,4.47
+ALL human_coaching,human_coaching,app_store,motivation_results,1331,471,35.4,1225,33.3,199,25,12.6,1065,438,41.1,-28.5,4.74
+ALL human_coaching,human_coaching,app_store,content_quality,1331,108,8.1,1225,7.4,199,16,8.0,1065,81,7.6,0.4,4.19
+ALL human_coaching,human_coaching,app_store,customer_support,1331,138,10.4,1225,9.8,199,33,16.6,1065,95,8.9,7.7,3.9
+ALL human_coaching,human_coaching,app_store,account_login,1331,73,5.5,1225,5.5,199,29,14.6,1065,32,3.0,11.6,3.1
+ALL human_coaching,human_coaching,app_store,performance_battery,1331,45,3.4,1225,3.5,199,18,9.0,1065,23,2.2,6.8,3.29
+ALL human_coaching,human_coaching,app_store,feature_requests,1331,207,15.6,1225,15.1,199,32,16.1,1065,148,13.9,2.2,4.0
+ALL human_coaching,human_coaching,app_store,updates_redesign,1331,169,12.7,1225,12.7,199,35,17.6,1065,122,11.5,6.1,4.04
+ALL human_coaching,human_coaching,app_store,offline,1331,7,0.5,1225,0.4,199,4,2.0,1065,2,0.2,1.8,2.71
+ALL human_coaching,human_coaching,app_store,timers_tools,1331,44,3.3,1225,3.3,199,6,3.0,1065,34,3.2,-0.2,4.2
+ALL human_coaching,human_coaching,app_store,nutrition,1331,106,8.0,1225,6.9,199,7,3.5,1065,96,9.0,-5.5,4.61
+ALL human_coaching,human_coaching,app_store,beginners,1331,117,8.8,1225,8.4,199,9,4.5,1065,103,9.7,-5.2,4.57
+ALL content_classes,content_classes,app_store,pricing_paywall,1068,393,36.8,900,34.8,458,231,50.4,502,132,26.3,24.1,2.52
+ALL content_classes,content_classes,app_store,billing_cancel_refund,1068,242,22.7,900,22.4,458,183,40.0,502,43,8.6,31.4,1.91
+ALL content_classes,content_classes,app_store,ads,1068,14,1.3,900,1.1,458,8,1.7,502,3,0.6,1.1,2.29
+ALL content_classes,content_classes,app_store,bugs_crashes,1068,127,11.9,900,12.2,458,75,16.4,502,35,7.0,9.4,2.43
+ALL content_classes,content_classes,app_store,data_loss_sync,1068,94,8.8,900,7.7,458,55,12.0,502,20,4.0,8.0,2.31
+ALL content_classes,content_classes,app_store,export_import,1068,1,0.1,900,0.1,458,0,0.0,502,0,0.0,0.0,3.0
+ALL content_classes,content_classes,app_store,logging_ux_speed,1068,117,11.0,900,9.0,458,37,8.1,502,67,13.3,-5.2,3.49
+ALL content_classes,content_classes,app_store,exercise_library,1068,138,12.9,900,10.6,458,50,10.9,502,63,12.5,-1.6,3.16
+ALL content_classes,content_classes,app_store,programs_plans,1068,188,17.6,900,12.8,458,63,13.8,502,109,21.7,-7.9,3.47
+ALL content_classes,content_classes,app_store,progress_analytics,1068,35,3.3,900,2.9,458,13,2.8,502,17,3.4,-0.6,3.23
+ALL content_classes,content_classes,app_store,ai_recommendations,1068,59,5.5,900,4.0,458,22,4.8,502,32,6.4,-1.6,3.29
+ALL content_classes,content_classes,app_store,wearables,1068,54,5.1,900,4.8,458,23,5.0,502,18,3.6,1.4,2.96
+ALL content_classes,content_classes,app_store,integrations_health,1068,25,2.3,900,2.2,458,6,1.3,502,13,2.6,-1.3,3.56
+ALL content_classes,content_classes,app_store,social_community,1068,49,4.6,900,2.7,458,6,1.3,502,35,7.0,-5.7,4.12
+ALL content_classes,content_classes,app_store,coaching_human,1068,346,32.4,900,27.6,458,81,17.7,502,229,45.6,-27.9,3.82
+ALL content_classes,content_classes,app_store,motivation_results,1068,208,19.5,900,14.9,458,32,7.0,502,159,31.7,-24.7,4.13
+ALL content_classes,content_classes,app_store,content_quality,1068,453,42.4,900,37.1,458,159,34.7,502,236,47.0,-12.3,3.34
+ALL content_classes,content_classes,app_store,customer_support,1068,111,10.4,900,9.4,458,84,18.3,502,22,4.4,13.9,1.94
+ALL content_classes,content_classes,app_store,account_login,1068,108,10.1,900,10.1,458,94,20.5,502,7,1.4,19.1,1.49
+ALL content_classes,content_classes,app_store,performance_battery,1068,38,3.6,900,3.3,458,16,3.5,502,19,3.8,-0.3,3.18
+ALL content_classes,content_classes,app_store,feature_requests,1068,227,21.3,900,17.0,458,77,16.8,502,111,22.1,-5.3,3.19
+ALL content_classes,content_classes,app_store,updates_redesign,1068,266,24.9,900,23.3,458,148,32.3,502,86,17.1,15.2,2.62
+ALL content_classes,content_classes,app_store,offline,1068,14,1.3,900,1.3,458,7,1.5,502,5,1.0,0.5,2.86
+ALL content_classes,content_classes,app_store,timers_tools,1068,50,4.7,900,3.1,458,13,2.8,502,29,5.8,-3.0,3.5
+ALL content_classes,content_classes,app_store,nutrition,1068,25,2.3,900,1.7,458,4,0.9,502,18,3.6,-2.7,4.04
+ALL content_classes,content_classes,app_store,beginners,1068,83,7.8,900,4.4,458,16,3.5,502,51,10.2,-6.7,3.83
+ALL all,all,app_store,pricing_paywall,10607,3320,31.3,9295,29.7,2856,1714,60.0,6910,1369,19.8,40.2,2.82
+ALL all,all,app_store,billing_cancel_refund,10607,1388,13.1,9295,12.8,2856,1083,37.9,6910,216,3.1,34.8,1.81
+ALL all,all,app_store,ads,10607,187,1.8,9295,1.5,2856,109,3.8,6910,65,0.9,2.9,2.59
+ALL all,all,app_store,bugs_crashes,10607,1029,9.7,9295,9.2,2856,545,19.1,6910,342,4.9,14.2,2.65
+ALL all,all,app_store,data_loss_sync,10607,507,4.8,9295,4.2,2856,249,8.7,6910,179,2.6,6.1,2.74
+ALL all,all,app_store,export_import,10607,31,0.3,9295,0.3,2856,6,0.2,6910,17,0.2,0.0,3.52
+ALL all,all,app_store,logging_ux_speed,10607,1691,15.9,9295,14.1,2856,312,10.9,6910,1229,17.8,-6.9,4.03
+ALL all,all,app_store,exercise_library,10607,1258,11.9,9295,9.7,2856,225,7.9,6910,891,12.9,-5.0,3.97
+ALL all,all,app_store,programs_plans,10607,2260,21.3,9295,18.5,2856,431,15.1,6910,1634,23.6,-8.5,4.0
+ALL all,all,app_store,progress_analytics,10607,971,9.2,9295,7.9,2856,170,6.0,6910,683,9.9,-3.9,3.99
+ALL all,all,app_store,ai_recommendations,10607,1780,16.8,9295,14.5,2856,425,14.9,6910,1184,17.1,-2.2,3.79
+ALL all,all,app_store,wearables,10607,675,6.4,9295,5.6,2856,141,4.9,6910,432,6.3,-1.4,3.78
+ALL all,all,app_store,integrations_health,10607,311,2.9,9295,2.5,2856,52,1.8,6910,217,3.1,-1.3,3.94
+ALL all,all,app_store,social_community,10607,386,3.6,9295,2.8,2856,70,2.5,6910,280,4.1,-1.6,4.05
+ALL all,all,app_store,coaching_human,10607,1944,18.3,9295,17.0,2856,280,9.8,6910,1535,22.2,-12.4,4.27
+ALL all,all,app_store,motivation_results,10607,1824,17.2,9295,14.9,2856,171,6.0,6910,1554,22.5,-16.5,4.46
+ALL all,all,app_store,content_quality,10607,957,9.0,9295,7.6,2856,257,9.0,6910,594,8.6,0.4,3.67
+ALL all,all,app_store,customer_support,10607,1005,9.5,9295,8.8,2856,583,20.4,6910,350,5.1,15.3,2.57
+ALL all,all,app_store,account_login,10607,754,7.1,9295,6.9,2856,534,18.7,6910,163,2.4,16.3,2.09
+ALL all,all,app_store,performance_battery,10607,267,2.5,9295,2.5,2856,110,3.9,6910,127,1.8,2.1,3.14
+ALL all,all,app_store,feature_requests,10607,2052,19.3,9295,16.4,2856,487,17.1,6910,1238,17.9,-0.8,3.56
+ALL all,all,app_store,updates_redesign,10607,1425,13.4,9295,11.8,2856,500,17.5,6910,743,10.8,6.7,3.32
+ALL all,all,app_store,offline,10607,55,0.5,9295,0.5,2856,25,0.9,6910,18,0.3,0.6,2.8
+ALL all,all,app_store,timers_tools,10607,583,5.5,9295,4.4,2856,121,4.2,6910,377,5.5,-1.3,3.73
+ALL all,all,app_store,nutrition,10607,408,3.8,9295,3.2,2856,62,2.2,6910,302,4.4,-2.2,4.08
+ALL all,all,app_store,beginners,10607,781,7.4,9295,5.7,2856,132,4.6,6910,578,8.4,-3.8,4.09
+ALL ai_planner,ai_planner,google_play,pricing_paywall,10777,2653,24.6,9399,22.3,2870,1739,60.6,7273,718,9.9,50.7,2.26
+ALL ai_planner,ai_planner,google_play,billing_cancel_refund,10777,961,8.9,9399,8.2,2870,803,28.0,7273,97,1.3,26.7,1.6
+ALL ai_planner,ai_planner,google_play,ads,10777,185,1.7,9399,1.3,2870,141,4.9,7273,35,0.5,4.4,1.92
+ALL ai_planner,ai_planner,google_play,bugs_crashes,10777,531,4.9,9399,4.4,2870,346,12.1,7273,103,1.4,10.7,2.16
+ALL ai_planner,ai_planner,google_play,data_loss_sync,10777,153,1.4,9399,1.2,2870,83,2.9,7273,46,0.6,2.3,2.48
+ALL ai_planner,ai_planner,google_play,export_import,10777,22,0.2,9399,0.2,2870,4,0.1,7273,11,0.2,-0.1,3.5
+ALL ai_planner,ai_planner,google_play,logging_ux_speed,10777,895,8.3,9399,7.1,2870,197,6.9,7273,621,8.5,-1.6,3.86
+ALL ai_planner,ai_planner,google_play,exercise_library,10777,645,6.0,9399,4.2,2870,133,4.6,7273,445,6.1,-1.5,3.86
+ALL ai_planner,ai_planner,google_play,programs_plans,10777,1172,10.9,9399,9.1,2870,370,12.9,7273,701,9.6,3.3,3.54
+ALL ai_planner,ai_planner,google_play,progress_analytics,10777,433,4.0,9399,3.3,2870,121,4.2,7273,258,3.5,0.7,3.58
+ALL ai_planner,ai_planner,google_play,ai_recommendations,10777,1032,9.6,9399,8.3,2870,365,12.7,7273,580,8.0,4.7,3.37
+ALL ai_planner,ai_planner,google_play,wearables,10777,113,1.0,9399,0.9,2870,27,0.9,7273,70,1.0,-0.1,3.5
+ALL ai_planner,ai_planner,google_play,integrations_health,10777,121,1.1,9399,0.8,2870,27,0.9,7273,73,1.0,-0.1,3.5
+ALL ai_planner,ai_planner,google_play,social_community,10777,134,1.2,9399,0.9,2870,34,1.2,7273,83,1.1,0.1,3.69
+ALL ai_planner,ai_planner,google_play,coaching_human,10777,451,4.2,9399,3.5,2870,72,2.5,7273,358,4.9,-2.4,4.2
+ALL ai_planner,ai_planner,google_play,motivation_results,10777,698,6.5,9399,5.5,2870,78,2.7,7273,582,8.0,-5.3,4.4
+ALL ai_planner,ai_planner,google_play,content_quality,10777,232,2.2,9399,1.6,2870,58,2.0,7273,149,2.0,0.0,3.64
+ALL ai_planner,ai_planner,google_play,customer_support,10777,447,4.1,9399,3.5,2870,304,10.6,7273,120,1.6,9.0,2.22
+ALL ai_planner,ai_planner,google_play,account_login,10777,366,3.4,9399,3.1,2870,280,9.8,7273,48,0.7,9.1,1.8
+ALL ai_planner,ai_planner,google_play,performance_battery,10777,137,1.3,9399,1.1,2870,75,2.6,7273,37,0.5,2.1,2.53
+ALL ai_planner,ai_planner,google_play,feature_requests,10777,1105,10.3,9399,7.9,2870,339,11.8,7273,612,8.4,3.4,3.3
+ALL ai_planner,ai_planner,google_play,updates_redesign,10777,566,5.3,9399,4.2,2870,208,7.2,7273,288,4.0,3.2,3.24
+ALL ai_planner,ai_planner,google_play,offline,10777,48,0.4,9399,0.3,2870,15,0.5,7273,26,0.4,0.1,3.4
+ALL ai_planner,ai_planner,google_play,timers_tools,10777,363,3.4,9399,2.6,2870,107,3.7,7273,195,2.7,1.0,3.38
+ALL ai_planner,ai_planner,google_play,nutrition,10777,220,2.0,9399,1.3,2870,55,1.9,7273,145,2.0,-0.1,3.62
+ALL ai_planner,ai_planner,google_play,beginners,10777,469,4.4,9399,3.5,2870,59,2.1,7273,375,5.2,-3.1,4.24
+ALL human_coaching,human_coaching,google_play,pricing_paywall,1142,339,29.7,1085,29.1,211,83,39.3,833,227,27.3,12.0,3.78
+ALL human_coaching,human_coaching,google_play,billing_cancel_refund,1142,37,3.2,1085,3.2,211,25,11.8,833,7,0.8,11.0,2.05
+ALL human_coaching,human_coaching,google_play,ads,1142,55,4.8,1085,4.4,211,12,5.7,833,40,4.8,0.9,4.0
+ALL human_coaching,human_coaching,google_play,bugs_crashes,1142,112,9.8,1085,9.5,211,46,21.8,833,42,5.0,16.8,2.88
+ALL human_coaching,human_coaching,google_play,data_loss_sync,1142,30,2.6,1085,2.7,211,17,8.1,833,6,0.7,7.4,2.43
+ALL human_coaching,human_coaching,google_play,export_import,1142,3,0.3,1085,0.3,211,0,0.0,833,2,0.2,-0.2,4.0
+ALL human_coaching,human_coaching,google_play,logging_ux_speed,1142,204,17.9,1085,16.1,211,24,11.4,833,165,19.8,-8.4,4.28
+ALL human_coaching,human_coaching,google_play,exercise_library,1142,137,12.0,1085,10.5,211,11,5.2,833,109,13.1,-7.9,4.36
+ALL human_coaching,human_coaching,google_play,programs_plans,1142,201,17.6,1085,16.6,211,27,12.8,833,160,19.2,-6.4,4.24
+ALL human_coaching,human_coaching,google_play,progress_analytics,1142,173,15.1,1085,14.6,211,14,6.6,833,141,16.9,-10.3,4.4
+ALL human_coaching,human_coaching,google_play,ai_recommendations,1142,73,6.4,1085,6.5,211,8,3.8,833,60,7.2,-3.4,4.41
+ALL human_coaching,human_coaching,google_play,wearables,1142,29,2.5,1085,2.7,211,8,3.8,833,14,1.7,2.1,3.34
+ALL human_coaching,human_coaching,google_play,integrations_health,1142,24,2.1,1085,1.9,211,3,1.4,833,17,2.0,-0.6,4.04
+ALL human_coaching,human_coaching,google_play,social_community,1142,50,4.4,1085,4.3,211,9,4.3,833,39,4.7,-0.4,4.1
+ALL human_coaching,human_coaching,google_play,coaching_human,1142,198,17.3,1085,17.1,211,29,13.7,833,146,17.5,-3.8,4.16
+ALL human_coaching,human_coaching,google_play,motivation_results,1142,110,9.6,1085,8.6,211,5,2.4,833,103,12.4,-10.0,4.73
+ALL human_coaching,human_coaching,google_play,content_quality,1142,23,2.0,1085,2.0,211,3,1.4,833,16,1.9,-0.5,4.09
+ALL human_coaching,human_coaching,google_play,customer_support,1142,51,4.5,1085,4.2,211,15,7.1,833,30,3.6,3.5,3.59
+ALL human_coaching,human_coaching,google_play,account_login,1142,55,4.8,1085,5.0,211,36,17.1,833,17,2.0,15.1,2.38
+ALL human_coaching,human_coaching,google_play,performance_battery,1142,56,4.9,1085,5.0,211,21,10.0,833,22,2.6,7.4,3.11
+ALL human_coaching,human_coaching,google_play,feature_requests,1142,152,13.3,1085,12.9,211,34,16.1,833,98,11.8,4.3,3.66
+ALL human_coaching,human_coaching,google_play,updates_redesign,1142,74,6.5,1085,6.2,211,16,7.6,833,43,5.2,2.4,3.61
+ALL human_coaching,human_coaching,google_play,offline,1142,15,1.3,1085,1.3,211,3,1.4,833,5,0.6,0.8,3.2
+ALL human_coaching,human_coaching,google_play,timers_tools,1142,46,4.0,1085,4.0,211,11,5.2,833,29,3.5,1.7,3.67
+ALL human_coaching,human_coaching,google_play,nutrition,1142,25,2.2,1085,1.8,211,4,1.9,833,20,2.4,-0.5,4.24
+ALL human_coaching,human_coaching,google_play,beginners,1142,64,5.6,1085,5.0,211,2,0.9,833,58,7.0,-6.1,4.64
+ALL content_classes,content_classes,google_play,pricing_paywall,1048,281,26.8,900,23.1,391,175,44.8,554,81,14.6,30.2,2.4
+ALL content_classes,content_classes,google_play,billing_cancel_refund,1048,152,14.5,900,12.0,391,120,30.7,554,19,3.4,27.3,1.76
+ALL content_classes,content_classes,google_play,ads,1048,20,1.9,900,0.9,391,17,4.3,554,1,0.2,4.1,1.4
+ALL content_classes,content_classes,google_play,bugs_crashes,1048,146,13.9,900,13.8,391,90,23.0,554,27,4.9,18.1,2.2
+ALL content_classes,content_classes,google_play,data_loss_sync,1048,49,4.7,900,4.0,391,34,8.7,554,11,2.0,6.7,2.16
+ALL content_classes,content_classes,google_play,export_import,1048,1,0.1,900,0.1,391,1,0.3,554,0,0.0,0.3,1.0
+ALL content_classes,content_classes,google_play,logging_ux_speed,1048,109,10.4,900,9.7,391,32,8.2,554,63,11.4,-3.2,3.53
+ALL content_classes,content_classes,google_play,exercise_library,1048,100,9.5,900,9.7,391,39,10.0,554,50,9.0,1.0,3.21
+ALL content_classes,content_classes,google_play,programs_plans,1048,148,14.1,900,11.3,391,44,11.3,554,85,15.3,-4.0,3.55
+ALL content_classes,content_classes,google_play,progress_analytics,1048,18,1.7,900,1.1,391,7,1.8,554,5,0.9,0.9,2.72
+ALL content_classes,content_classes,google_play,ai_recommendations,1048,40,3.8,900,3.2,391,15,3.8,554,21,3.8,0.0,3.12
+ALL content_classes,content_classes,google_play,wearables,1048,11,1.0,900,1.0,391,5,1.3,554,4,0.7,0.6,2.73
+ALL content_classes,content_classes,google_play,integrations_health,1048,16,1.5,900,1.6,391,3,0.8,554,8,1.4,-0.6,3.5
+ALL content_classes,content_classes,google_play,social_community,1048,25,2.4,900,2.0,391,5,1.3,554,16,2.9,-1.6,3.84
+ALL content_classes,content_classes,google_play,coaching_human,1048,243,23.2,900,20.8,391,53,13.6,554,162,29.2,-15.6,3.87
+ALL content_classes,content_classes,google_play,motivation_results,1048,143,13.6,900,11.7,391,11,2.8,554,125,22.6,-19.8,4.53
+ALL content_classes,content_classes,google_play,content_quality,1048,348,33.2,900,30.9,391,114,29.2,554,187,33.8,-4.6,3.41
+ALL content_classes,content_classes,google_play,customer_support,1048,80,7.6,900,6.3,391,53,13.6,554,17,3.1,10.5,2.14
+ALL content_classes,content_classes,google_play,account_login,1048,83,7.9,900,6.6,391,64,16.4,554,12,2.2,14.2,1.78
+ALL content_classes,content_classes,google_play,performance_battery,1048,33,3.1,900,3.0,391,16,4.1,554,4,0.7,3.4,2.21
+ALL content_classes,content_classes,google_play,feature_requests,1048,141,13.5,900,11.8,391,62,15.9,554,61,11.0,4.9,2.94
+ALL content_classes,content_classes,google_play,updates_redesign,1048,163,15.6,900,13.3,391,85,21.7,554,45,8.1,13.6,2.6
+ALL content_classes,content_classes,google_play,offline,1048,22,2.1,900,2.0,391,11,2.8,554,6,1.1,1.7,2.55
+ALL content_classes,content_classes,google_play,timers_tools,1048,19,1.8,900,1.6,391,8,2.0,554,6,1.1,0.9,2.95
+ALL content_classes,content_classes,google_play,nutrition,1048,5,0.5,900,0.3,391,0,0.0,554,3,0.5,-0.5,4.0
+ALL content_classes,content_classes,google_play,beginners,1048,47,4.5,900,3.3,391,16,4.1,554,23,4.2,-0.1,3.3
+ALL all,all,google_play,pricing_paywall,12967,3273,25.2,11384,23.0,3472,1997,57.5,8660,1026,11.8,45.7,2.43
+ALL all,all,google_play,billing_cancel_refund,12967,1150,8.9,11384,8.0,3472,948,27.3,8660,123,1.4,25.9,1.63
+ALL all,all,google_play,ads,12967,260,2.0,11384,1.6,3472,170,4.9,8660,76,0.9,4.0,2.32
+ALL all,all,google_play,bugs_crashes,12967,789,6.1,11384,5.6,3472,482,13.9,8660,172,2.0,11.9,2.27
+ALL all,all,google_play,data_loss_sync,12967,232,1.8,11384,1.6,3472,134,3.9,8660,63,0.7,3.2,2.41
+ALL all,all,google_play,export_import,12967,26,0.2,11384,0.2,3472,5,0.1,8660,13,0.2,-0.1,3.46
+ALL all,all,google_play,logging_ux_speed,12967,1208,9.3,11384,8.1,3472,253,7.3,8660,849,9.8,-2.5,3.9
+ALL all,all,google_play,exercise_library,12967,882,6.8,11384,5.3,3472,183,5.3,8660,604,7.0,-1.7,3.86
+ALL all,all,google_play,programs_plans,12967,1521,11.7,11384,10.0,3472,441,12.7,8660,946,10.9,1.8,3.63
+ALL all,all,google_play,progress_analytics,12967,624,4.8,11384,4.2,3472,142,4.1,8660,404,4.7,-0.6,3.78
+ALL all,all,google_play,ai_recommendations,12967,1145,8.8,11384,7.7,3472,388,11.2,8660,661,7.6,3.6,3.42
+ALL all,all,google_play,wearables,12967,153,1.2,11384,1.1,3472,40,1.2,8660,88,1.0,0.2,3.41
+ALL all,all,google_play,integrations_health,12967,161,1.2,11384,1.0,3472,33,1.0,8660,98,1.1,-0.1,3.58
+ALL all,all,google_play,social_community,12967,209,1.6,11384,1.4,3472,48,1.4,8660,138,1.6,-0.2,3.81
+ALL all,all,google_play,coaching_human,12967,892,6.9,11384,6.2,3472,154,4.4,8660,666,7.7,-3.3,4.1
+ALL all,all,google_play,motivation_results,12967,951,7.3,11384,6.3,3472,94,2.7,8660,810,9.4,-6.7,4.45
+ALL all,all,google_play,content_quality,12967,603,4.7,11384,4.0,3472,175,5.0,8660,352,4.1,0.9,3.53
+ALL all,all,google_play,customer_support,12967,578,4.5,11384,3.8,3472,372,10.7,8660,167,1.9,8.8,2.33
+ALL all,all,google_play,account_login,12967,504,3.9,11384,3.5,3472,380,10.9,8660,77,0.9,10.0,1.86
+ALL all,all,google_play,performance_battery,12967,226,1.7,11384,1.6,3472,112,3.2,8660,63,0.7,2.5,2.62
+ALL all,all,google_play,feature_requests,12967,1398,10.8,11384,8.6,3472,435,12.5,8660,771,8.9,3.6,3.31
+ALL all,all,google_play,updates_redesign,12967,803,6.2,11384,5.1,3472,309,8.9,8660,376,4.3,4.6,3.14
+ALL all,all,google_play,offline,12967,85,0.7,11384,0.5,3472,29,0.8,8660,37,0.4,0.4,3.14
+ALL all,all,google_play,timers_tools,12967,428,3.3,11384,2.7,3472,126,3.6,8660,230,2.7,0.9,3.39
+ALL all,all,google_play,nutrition,12967,250,1.9,11384,1.3,3472,59,1.7,8660,168,1.9,-0.2,3.69
+ALL all,all,google_play,beginners,12967,580,4.5,11384,3.6,3472,77,2.2,8660,456,5.3,-3.1,4.21
+ALL ai_planner,ai_planner,both,pricing_paywall,18985,5104,26.9,16569,24.8,5069,3107,61.3,12616,1616,12.8,48.5,2.44
+ALL ai_planner,ai_planner,both,billing_cancel_refund,18985,2008,10.6,16569,10.1,5069,1652,32.6,12616,231,1.8,30.8,1.65
+ALL ai_planner,ai_planner,both,ads,18985,319,1.7,16569,1.4,5069,222,4.4,12616,78,0.6,3.8,2.16
+ALL ai_planner,ai_planner,both,bugs_crashes,18985,1323,7.0,16569,6.4,5069,778,15.3,12616,349,2.8,12.5,2.41
+ALL ai_planner,ai_planner,both,data_loss_sync,18985,524,2.8,16569,2.4,5069,263,5.2,12616,183,1.5,3.7,2.68
+ALL ai_planner,ai_planner,both,export_import,18985,48,0.3,16569,0.2,5069,8,0.2,12616,28,0.2,0.0,3.65
+ALL ai_planner,ai_planner,both,logging_ux_speed,18985,2179,11.5,16569,9.9,5069,453,8.9,12616,1528,12.1,-3.2,3.92
+ALL ai_planner,ai_planner,both,exercise_library,18985,1527,8.0,16569,6.0,5069,287,5.7,12616,1072,8.5,-2.8,3.92
+ALL ai_planner,ai_planner,both,programs_plans,18985,2789,14.7,16569,12.4,5069,697,13.8,12616,1830,14.5,-0.7,3.75
+ALL ai_planner,ai_planner,both,progress_analytics,18985,1167,6.1,16569,5.0,5069,252,5.0,12616,760,6.0,-1.0,3.79
+ALL ai_planner,ai_planner,both,ai_recommendations,18985,2565,13.5,16569,11.7,5069,747,14.7,12616,1572,12.5,2.2,3.58
+ALL ai_planner,ai_planner,both,wearables,18985,628,3.3,16569,2.8,5069,129,2.5,12616,402,3.2,-0.7,3.73
+ALL ai_planner,ai_planner,both,integrations_health,18985,351,1.8,16569,1.5,5069,68,1.3,12616,232,1.8,-0.5,3.74
+ALL ai_planner,ai_planner,both,social_community,18985,394,2.1,16569,1.5,5069,84,1.7,12616,270,2.1,-0.4,3.89
+ALL ai_planner,ai_planner,both,coaching_human,18985,1301,6.9,16569,6.0,5069,187,3.7,12616,1028,8.1,-4.4,4.25
+ALL ai_planner,ai_planner,both,motivation_results,18985,1843,9.7,16569,8.2,5069,192,3.8,12616,1539,12.2,-8.4,4.4
+ALL ai_planner,ai_planner,both,content_quality,18985,628,3.3,16569,2.6,5069,140,2.8,12616,426,3.4,-0.6,3.81
+ALL ai_planner,ai_planner,both,customer_support,18985,1203,6.3,16569,5.7,5069,770,15.2,12616,353,2.8,12.4,2.35
+ALL ai_planner,ai_planner,both,account_login,18985,939,4.9,16569,4.7,5069,691,13.6,12616,172,1.4,12.2,1.97
+ALL ai_planner,ai_planner,both,performance_battery,18985,321,1.7,16569,1.5,5069,151,3.0,12616,122,1.0,2.0,2.85
+ALL ai_planner,ai_planner,both,feature_requests,18985,2723,14.3,16569,11.6,5069,717,14.1,12616,1591,12.6,1.5,3.45
+ALL ai_planner,ai_planner,both,updates_redesign,18985,1556,8.2,16569,6.8,5069,525,10.4,12616,823,6.5,3.9,3.33
+ALL ai_planner,ai_planner,both,offline,18985,82,0.4,16569,0.3,5069,29,0.6,12616,37,0.3,0.3,3.15
+ALL ai_planner,ai_planner,both,timers_tools,18985,852,4.5,16569,3.5,5069,209,4.1,12616,509,4.0,0.1,3.57
+ALL ai_planner,ai_planner,both,nutrition,18985,497,2.6,16569,2.0,5069,106,2.1,12616,333,2.6,-0.5,3.77
+ALL ai_planner,ai_planner,both,beginners,18985,1050,5.5,16569,4.4,5069,166,3.3,12616,799,6.3,-3.0,4.12
+ALL human_coaching,human_coaching,both,pricing_paywall,2473,815,33.0,2310,32.6,410,198,48.3,1898,566,29.8,18.5,3.88
+ALL human_coaching,human_coaching,both,billing_cancel_refund,2473,136,5.5,2310,5.5,410,76,18.5,1898,46,2.4,16.1,2.56
+ALL human_coaching,human_coaching,both,ads,2473,94,3.8,2310,3.5,410,32,7.8,1898,59,3.1,4.7,3.6
+ALL human_coaching,human_coaching,both,bugs_crashes,2473,222,9.0,2310,8.8,410,84,20.5,1898,103,5.4,15.1,3.14
+ALL human_coaching,human_coaching,both,data_loss_sync,2473,72,2.9,2310,2.9,410,31,7.6,1898,28,1.5,6.1,3.04
+ALL human_coaching,human_coaching,both,export_import,2473,7,0.3,2310,0.3,410,2,0.5,1898,2,0.1,0.4,2.86
+ALL human_coaching,human_coaching,both,logging_ux_speed,2473,494,20.0,2310,18.4,410,43,10.5,1898,420,22.1,-11.6,4.44
+ALL human_coaching,human_coaching,both,exercise_library,2473,375,15.2,2310,14.1,410,32,7.8,1898,310,16.3,-8.5,4.42
+ALL human_coaching,human_coaching,both,programs_plans,2473,656,26.5,2310,25.3,410,68,16.6,1898,556,29.3,-12.7,4.46
+ALL human_coaching,human_coaching,both,progress_analytics,2473,375,15.2,2310,14.8,410,40,9.8,1898,305,16.1,-6.3,4.39
+ALL human_coaching,human_coaching,both,ai_recommendations,2473,261,10.6,2310,10.0,410,29,7.1,1898,220,11.6,-4.5,4.48
+ALL human_coaching,human_coaching,both,wearables,2473,135,5.5,2310,5.3,410,24,5.9,1898,96,5.1,0.8,4.01
+ALL human_coaching,human_coaching,both,integrations_health,2473,80,3.2,2310,3.0,410,8,2.0,1898,62,3.3,-1.3,4.31
+ALL human_coaching,human_coaching,both,social_community,2473,127,5.1,2310,4.9,410,23,5.6,1898,97,5.1,0.5,4.17
+ALL human_coaching,human_coaching,both,coaching_human,2473,946,38.3,2310,36.7,410,113,27.6,1898,782,41.2,-13.6,4.4
+ALL human_coaching,human_coaching,both,motivation_results,2473,581,23.5,2310,21.7,410,30,7.3,1898,541,28.5,-21.2,4.74
+ALL human_coaching,human_coaching,both,content_quality,2473,131,5.3,2310,4.9,410,19,4.6,1898,97,5.1,-0.5,4.17
+ALL human_coaching,human_coaching,both,customer_support,2473,189,7.6,2310,7.2,410,48,11.7,1898,125,6.6,5.1,3.81
+ALL human_coaching,human_coaching,both,account_login,2473,128,5.2,2310,5.2,410,65,15.9,1898,49,2.6,13.3,2.79
+ALL human_coaching,human_coaching,both,performance_battery,2473,101,4.1,2310,4.2,410,39,9.5,1898,45,2.4,7.1,3.19
+ALL human_coaching,human_coaching,both,feature_requests,2473,359,14.5,2310,14.1,410,66,16.1,1898,246,13.0,3.1,3.86
+ALL human_coaching,human_coaching,both,updates_redesign,2473,243,9.8,2310,9.7,410,51,12.4,1898,165,8.7,3.7,3.91
+ALL human_coaching,human_coaching,both,offline,2473,22,0.9,2310,0.8,410,7,1.7,1898,7,0.4,1.3,3.05
+ALL human_coaching,human_coaching,both,timers_tools,2473,90,3.6,2310,3.6,410,17,4.1,1898,63,3.3,0.8,3.93
+ALL human_coaching,human_coaching,both,nutrition,2473,131,5.3,2310,4.5,410,11,2.7,1898,116,6.1,-3.4,4.54
+ALL human_coaching,human_coaching,both,beginners,2473,181,7.3,2310,6.8,410,11,2.7,1898,161,8.5,-5.8,4.6
+ALL content_classes,content_classes,both,pricing_paywall,2116,674,31.9,1800,28.9,849,406,47.8,1056,213,20.2,27.6,2.47
+ALL content_classes,content_classes,both,billing_cancel_refund,2116,394,18.6,1800,17.2,849,303,35.7,1056,62,5.9,29.8,1.85
+ALL content_classes,content_classes,both,ads,2116,34,1.6,1800,1.0,849,25,2.9,1056,4,0.4,2.5,1.76
+ALL content_classes,content_classes,both,bugs_crashes,2116,273,12.9,1800,13.0,849,165,19.4,1056,62,5.9,13.5,2.3
+ALL content_classes,content_classes,both,data_loss_sync,2116,143,6.8,1800,5.8,849,89,10.5,1056,31,2.9,7.6,2.26
+ALL content_classes,content_classes,both,export_import,2116,2,0.1,1800,0.1,849,1,0.1,1056,0,0.0,0.1,2.0
+ALL content_classes,content_classes,both,logging_ux_speed,2116,226,10.7,1800,9.3,849,69,8.1,1056,130,12.3,-4.2,3.51
+ALL content_classes,content_classes,both,exercise_library,2116,238,11.2,1800,10.1,849,89,10.5,1056,113,10.7,-0.2,3.18
+ALL content_classes,content_classes,both,programs_plans,2116,336,15.9,1800,12.1,849,107,12.6,1056,194,18.4,-5.8,3.51
+ALL content_classes,content_classes,both,progress_analytics,2116,53,2.5,1800,2.0,849,20,2.4,1056,22,2.1,0.3,3.06
+ALL content_classes,content_classes,both,ai_recommendations,2116,99,4.7,1800,3.6,849,37,4.4,1056,53,5.0,-0.6,3.22
+ALL content_classes,content_classes,both,wearables,2116,65,3.1,1800,2.9,849,28,3.3,1056,22,2.1,1.2,2.92
+ALL content_classes,content_classes,both,integrations_health,2116,41,1.9,1800,1.9,849,9,1.1,1056,21,2.0,-0.9,3.54
+ALL content_classes,content_classes,both,social_community,2116,74,3.5,1800,2.3,849,11,1.3,1056,51,4.8,-3.5,4.03
+ALL content_classes,content_classes,both,coaching_human,2116,589,27.8,1800,24.2,849,134,15.8,1056,391,37.0,-21.2,3.84
+ALL content_classes,content_classes,both,motivation_results,2116,351,16.6,1800,13.3,849,43,5.1,1056,284,26.9,-21.8,4.3
+ALL content_classes,content_classes,both,content_quality,2116,801,37.9,1800,34.0,849,273,32.2,1056,423,40.1,-7.9,3.37
+ALL content_classes,content_classes,both,customer_support,2116,191,9.0,1800,7.9,849,137,16.1,1056,39,3.7,12.4,2.02
+ALL content_classes,content_classes,both,account_login,2116,191,9.0,1800,8.3,849,158,18.6,1056,19,1.8,16.8,1.62
+ALL content_classes,content_classes,both,performance_battery,2116,71,3.4,1800,3.2,849,32,3.8,1056,23,2.2,1.6,2.73
+ALL content_classes,content_classes,both,feature_requests,2116,368,17.4,1800,14.4,849,139,16.4,1056,172,16.3,0.1,3.1
+ALL content_classes,content_classes,both,updates_redesign,2116,429,20.3,1800,18.3,849,233,27.4,1056,131,12.4,15.0,2.62
+ALL content_classes,content_classes,both,offline,2116,36,1.7,1800,1.7,849,18,2.1,1056,11,1.0,1.1,2.67
+ALL content_classes,content_classes,both,timers_tools,2116,69,3.3,1800,2.3,849,21,2.5,1056,35,3.3,-0.8,3.35
+ALL content_classes,content_classes,both,nutrition,2116,30,1.4,1800,1.0,849,4,0.5,1056,21,2.0,-1.5,4.03
+ALL content_classes,content_classes,both,beginners,2116,130,6.1,1800,3.9,849,32,3.8,1056,74,7.0,-3.2,3.64
+ALL all,all,both,pricing_paywall,23574,6593,28.0,20679,26.0,6328,3711,58.6,15570,2395,15.4,43.2,2.62
+ALL all,all,both,billing_cancel_refund,23574,2538,10.8,20679,10.2,6328,2031,32.1,15570,339,2.2,29.9,1.73
+ALL all,all,both,ads,23574,447,1.9,20679,1.6,6328,279,4.4,15570,141,0.9,3.5,2.43
+ALL all,all,both,bugs_crashes,23574,1818,7.7,20679,7.2,6328,1027,16.2,15570,514,3.3,12.9,2.49
+ALL all,all,both,data_loss_sync,23574,739,3.1,20679,2.8,6328,383,6.1,15570,242,1.6,4.5,2.64
+ALL all,all,both,export_import,23574,57,0.2,20679,0.2,6328,11,0.2,15570,30,0.2,0.0,3.49
+ALL all,all,both,logging_ux_speed,23574,2899,12.3,20679,10.8,6328,565,8.9,15570,2078,13.3,-4.4,3.98
+ALL all,all,both,exercise_library,23574,2140,9.1,20679,7.3,6328,408,6.4,15570,1495,9.6,-3.2,3.92
+ALL all,all,both,programs_plans,23574,3781,16.0,20679,13.8,6328,872,13.8,15570,2580,16.6,-2.8,3.85
+ALL all,all,both,progress_analytics,23574,1595,6.8,20679,5.9,6328,312,4.9,15570,1087,7.0,-2.1,3.91
+ALL all,all,both,ai_recommendations,23574,2925,12.4,20679,10.8,6328,813,12.8,15570,1845,11.8,1.0,3.64
+ALL all,all,both,wearables,23574,828,3.5,20679,3.1,6328,181,2.9,15570,520,3.3,-0.4,3.71
+ALL all,all,both,integrations_health,23574,472,2.0,20679,1.7,6328,85,1.3,15570,315,2.0,-0.7,3.82
+ALL all,all,both,social_community,23574,595,2.5,20679,2.0,6328,118,1.9,15570,418,2.7,-0.8,3.97
+ALL all,all,both,coaching_human,23574,2836,12.0,20679,11.0,6328,434,6.9,15570,2201,14.1,-7.2,4.22
+ALL all,all,both,motivation_results,23574,2775,11.8,20679,10.2,6328,265,4.2,15570,2364,15.2,-11.0,4.46
+ALL all,all,both,content_quality,23574,1560,6.6,20679,5.6,6328,432,6.8,15570,946,6.1,0.7,3.61
+ALL all,all,both,customer_support,23574,1583,6.7,20679,6.0,6328,955,15.1,15570,517,3.3,11.8,2.48
+ALL all,all,both,account_login,23574,1258,5.3,20679,5.1,6328,914,14.4,15570,240,1.5,12.9,2.0
+ALL all,all,both,performance_battery,23574,493,2.1,20679,2.0,6328,222,3.5,15570,190,1.2,2.3,2.9
+ALL all,all,both,feature_requests,23574,3450,14.6,20679,12.1,6328,922,14.6,15570,2009,12.9,1.7,3.46
+ALL all,all,both,updates_redesign,23574,2228,9.5,20679,8.1,6328,809,12.8,15570,1119,7.2,5.6,3.26
+ALL all,all,both,offline,23574,140,0.6,20679,0.5,6328,54,0.9,15570,55,0.4,0.5,3.01
+ALL all,all,both,timers_tools,23574,1011,4.3,20679,3.4,6328,247,3.9,15570,607,3.9,0.0,3.59
+ALL all,all,both,nutrition,23574,658,2.8,20679,2.2,6328,121,1.9,15570,470,3.0,-1.1,3.93
+ALL all,all,both,beginners,23574,1361,5.8,20679,4.6,6328,209,3.3,15570,1034,6.6,-3.3,4.14

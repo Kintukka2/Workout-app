@@ -1,0 +1,257 @@
+app_key,app,store,competitor,kind,mentions,favours_this_app,favours_competitor,unclear,avg_rating_of_mentioning_reviews,manually_checked,date_first,date_last
+betterme,BetterMe,app_store,Personal trainer (human),human_alternative,7,1,1,5,3.14,0,2020-08-21,2026-10-25
+betterme,BetterMe,app_store,Fitbit,wearable,5,1,0,4,2.2,0,2020-02-28,2026-10-29
+betterme,BetterMe,app_store,MyFitnessPal,nutrition,5,1,1,3,3.2,0,2023-03-18,2026-05-18
+betterme,BetterMe,app_store,YouTube,free_alternative,5,1,0,4,3.2,0,2026-08-20,2026-11-17
+betterme,BetterMe,app_store,Apple Fitness+,programs,3,1,1,1,2.33,0,2023-03-18,2026-05-18
+betterme,BetterMe,app_store,Garmin,wearable,3,0,0,3,4.33,0,2024-11-24,2026-10-14
+betterme,BetterMe,app_store,ChatGPT / AI chatbots,free_alternative,2,0,1,1,1.5,0,2026-11-09,2026-12-07
+betterme,BetterMe,app_store,Leap Fitness apps,massmarket,2,0,0,2,4,0,2023-01-16,2026-10-22
+betterme,BetterMe,app_store,Lose It!,nutrition,2,0,0,2,2.5,0,2023-01-29,2024-01-29
+betterme,BetterMe,app_store,Noom,nutrition,1,1,0,0,5,0,2024-03-06,2024-03-06
+betterme,BetterMe,app_store,Peloton,programs,1,0,0,1,5,0,2023-04-16,2023-04-16
+betterme,BetterMe,app_store,Planet Fitness,gym_chain,1,0,1,0,1,0,2025-04-19,2025-04-19
+betterme,BetterMe,app_store,Yoga-Go / WalkFit (Welltech),massmarket,1,1,0,0,5,0,2025-04-25,2025-04-25
+betterme,BetterMe,google_play,YouTube,free_alternative,8,1,3,4,1.75,0,2025-03-01,2026-11-04
+betterme,BetterMe,google_play,Personal trainer (human),human_alternative,2,0,0,2,4.5,0,2026-10-07,2026-12-07
+betterme,BetterMe,google_play,FitOn,programs,1,0,1,0,1,0,2020-04-23,2020-04-23
+workout_for_women,Workout for Women: Home & Gym,app_store,Personal trainer (human),human_alternative,10,3,0,7,4.5,0,2020-10-25,2026-07-30
+workout_for_women,Workout for Women: Home & Gym,app_store,YouTube,free_alternative,8,2,1,5,3.25,0,2024-07-28,2026-08-28
+workout_for_women,Workout for Women: Home & Gym,app_store,BetterMe,massmarket,3,0,0,3,4.67,0,2019-02-25,2025-03-11
+workout_for_women,Workout for Women: Home & Gym,app_store,Leap Fitness apps,massmarket,2,0,0,2,5,0,2022-02-05,2026-04-16
+workout_for_women,Workout for Women: Home & Gym,app_store,MyFitnessPal,nutrition,2,0,0,2,5,0,2020-01-20,2020-06-20
+workout_for_women,Workout for Women: Home & Gym,app_store,FitOn,programs,1,0,0,1,1,0,2026-01-16,2026-01-16
+workout_for_women,Workout for Women: Home & Gym,app_store,Garmin,wearable,1,0,0,1,4,0,2026-02-11,2026-02-11
+workout_for_women,Workout for Women: Home & Gym,app_store,JustFit,massmarket,1,0,0,1,5,0,2018-08-03,2018-08-03
+workout_for_women,Workout for Women: Home & Gym,app_store,Lose It!,nutrition,1,0,0,1,4,0,2020-04-25,2020-04-25
+workout_for_women,Workout for Women: Home & Gym,app_store,Nike Training Club,programs,1,0,0,1,3,0,2018-07-21,2018-07-21
+workout_for_women,Workout for Women: Home & Gym,app_store,Noom,nutrition,1,0,0,1,4,0,2020-04-25,2020-04-25
+workout_for_women,Workout for Women: Home & Gym,app_store,Other gym chains,gym_chain,1,0,0,1,5,0,2020-07-17,2020-07-17
+workout_for_women,Workout for Women: Home & Gym,app_store,Planet Fitness,gym_chain,1,0,0,1,5,0,2020-07-17,2020-07-17
+workout_for_women,Workout for Women: Home & Gym,app_store,Sweat,programs,1,0,0,1,5,0,2026-06-29,2026-06-29
+workout_for_women,Workout for Women: Home & Gym,app_store,WeightWatchers,nutrition,1,0,0,1,5,0,2021-12-01,2021-12-01
+workout_for_women,Workout for Women: Home & Gym,google_play,YouTube,free_alternative,11,0,1,10,4,0,2018-11-10,2026-07-21
+workout_for_women,Workout for Women: Home & Gym,google_play,Nike Training Club,programs,2,1,0,1,4,0,2019-02-16,2023-12-26
+workout_for_women,Workout for Women: Home & Gym,google_play,Daily Burn,programs,1,0,0,1,5,0,2020-05-02,2020-05-02
+workout_for_women,Workout for Women: Home & Gym,google_play,Leap Fitness apps,massmarket,1,0,0,1,5,0,2023-11-29,2023-11-29
+workout_for_women,Workout for Women: Home & Gym,google_play,Personal trainer (human),human_alternative,1,0,0,1,5,0,2024-08-19,2024-08-19
+workout_for_women,Workout for Women: Home & Gym,google_play,Samsung Health,wearable,1,1,0,0,3,0,2020-06-08,2020-06-08
+justfit,JustFit,app_store,YouTube,free_alternative,8,0,4,4,2.12,0,2023-03-08,2026-07-21
+justfit,JustFit,app_store,Fitbit,wearable,4,1,0,3,3.5,0,2023-01-10,2025-07-31
+justfit,JustFit,app_store,BetterMe,massmarket,1,0,0,1,1,0,2024-07-27,2024-07-27
+justfit,JustFit,app_store,LazyFit,massmarket,1,0,0,1,2,0,2024-05-21,2024-05-21
+justfit,JustFit,app_store,Lose It!,nutrition,1,0,0,1,2,0,2026-10-01,2026-10-01
+justfit,JustFit,app_store,Nike Training Club,programs,1,1,0,0,1,0,2026-12-09,2026-12-09
+justfit,JustFit,app_store,Noom,nutrition,1,0,0,1,2,0,2023-03-10,2023-03-10
+justfit,JustFit,app_store,WeightWatchers,nutrition,1,0,0,1,5,0,2024-03-16,2024-03-16
+justfit,JustFit,google_play,YouTube,free_alternative,5,1,1,3,1.2,0,2023-10-11,2026-09-09
+justfit,JustFit,google_play,Fitbit,wearable,2,0,1,1,3,0,2026-05-12,2026-07-03
+justfit,JustFit,google_play,Simple (fasting),nutrition,2,0,0,2,1,0,2023-02-09,2025-04-29
+justfit,JustFit,google_play,Garmin,wearable,1,0,0,1,4,0,2024-09-21,2024-09-21
+gymverse,Gymverse,app_store,Personal trainer (human),human_alternative,38,8,1,29,4.68,0,2022-02-17,2026-10-12
+gymverse,Gymverse,app_store,Fitbod,ai_planner,6,1,2,3,2.67,0,2024-01-23,2026-08-16
+gymverse,Gymverse,app_store,Apple Fitness+,programs,4,1,0,3,3.25,0,2023-08-18,2024-03-11
+gymverse,Gymverse,app_store,ChatGPT / AI chatbots,free_alternative,3,1,0,2,3.33,0,2025-09-26,2026-09-01
+gymverse,Gymverse,app_store,Garmin,wearable,3,1,0,2,4.67,0,2026-01-05,2026-11-22
+gymverse,Gymverse,app_store,Strava,wearable,3,0,0,3,4,0,2022-06-29,2024-04-28
+gymverse,Gymverse,app_store,Gravl,ai_planner,2,0,0,2,2.5,0,2026-01-10,2026-08-18
+gymverse,Gymverse,app_store,MyFitnessPal,nutrition,2,0,1,1,4,0,2019-08-27,2022-12-01
+gymverse,Gymverse,app_store,Other gym chains,gym_chain,2,0,1,1,4,0,2022-12-14,2025-12-16
+gymverse,Gymverse,app_store,YouTube,free_alternative,2,0,0,2,4.5,0,2023-11-21,2025-11-19
+gymverse,Gymverse,app_store,Beachbody / BODi,programs,1,0,0,1,4,0,2017-01-15,2017-01-15
+gymverse,Gymverse,app_store,BetterMe,massmarket,1,0,0,1,4,0,2024-01-28,2024-01-28
+gymverse,Gymverse,app_store,Lose It!,nutrition,1,1,0,0,1,0,2024-08-23,2024-08-23
+gymverse,Gymverse,app_store,Peloton,programs,1,0,0,1,4,0,2023-06-11,2023-06-11
+gymverse,Gymverse,google_play,Personal trainer (human),human_alternative,11,2,1,8,4.55,0,2018-09-18,2025-06-27
+gymverse,Gymverse,google_play,Samsung Health,wearable,4,0,1,3,4.5,0,2019-09-29,2026-03-11
+gymverse,Gymverse,google_play,Hevy,tracker,2,1,0,1,1.5,0,2024-10-14,2026-08-06
+gymverse,Gymverse,google_play,JEFIT,tracker,2,0,0,2,4,0,2019-03-28,2019-08-01
+gymverse,Gymverse,google_play,Fitbit,wearable,1,0,0,1,4,0,2020-11-06,2020-11-06
+muscle_booster,Muscle Booster,app_store,Personal trainer (human),human_alternative,8,1,0,7,4.5,0,2019-12-15,2026-10-07
+muscle_booster,Muscle Booster,app_store,YouTube,free_alternative,4,1,0,3,1.75,0,2022-11-22,2026-07-25
+muscle_booster,Muscle Booster,app_store,Apple Fitness+,programs,1,1,0,0,5,0,2023-04-29,2023-04-29
+muscle_booster,Muscle Booster,app_store,Fitbod,ai_planner,1,0,0,1,1,0,2019-10-28,2019-10-28
+muscle_booster,Muscle Booster,app_store,JEFIT,tracker,1,0,1,0,1,0,2024-07-21,2024-07-21
+muscle_booster,Muscle Booster,app_store,Leap Fitness apps,massmarket,1,0,0,1,1,0,2026-10-07,2026-10-07
+muscle_booster,Muscle Booster,app_store,Nike Training Club,programs,1,0,0,1,1,0,2019-10-28,2019-10-28
+muscle_booster,Muscle Booster,app_store,Strava,wearable,1,0,0,1,4,0,2025-03-03,2025-03-03
+muscle_booster,Muscle Booster,app_store,StrongLifts,tracker,1,0,1,0,1,0,2024-07-21,2024-07-21
+muscle_booster,Muscle Booster,app_store,WeightWatchers,nutrition,1,1,0,0,5,0,2026-02-07,2026-02-07
+muscle_booster,Muscle Booster,google_play,YouTube,free_alternative,9,0,0,9,2.11,0,2024-06-08,2026-10-13
+muscle_booster,Muscle Booster,google_play,Personal trainer (human),human_alternative,7,1,0,6,5,0,2026-01-15,2026-07-23
+muscle_booster,Muscle Booster,google_play,Planet Fitness,gym_chain,2,0,0,2,1,0,2024-12-14,2026-04-06
+muscle_booster,Muscle Booster,google_play,Daily Burn,programs,1,0,0,1,4,0,2022-06-08,2022-06-08
+muscle_booster,Muscle Booster,google_play,Fitbit,wearable,1,0,0,1,4,0,2025-05-01,2025-05-01
+muscle_booster,Muscle Booster,google_play,Lose It!,nutrition,1,1,0,0,1,0,2024-12-12,2024-12-12
+muscle_booster,Muscle Booster,google_play,MyFitnessPal,nutrition,1,0,0,1,4,0,2026-10-08,2026-10-08
+muscle_booster,Muscle Booster,google_play,Peloton,programs,1,0,0,1,4,0,2022-06-08,2022-06-08
+muscle_booster,Muscle Booster,google_play,Samsung Health,wearable,1,0,0,1,1,0,2024-10-24,2024-10-24
+home_workout,Home Workout - No Equipment,app_store,Fitbod,ai_planner,2,2,0,0,4.5,0,2022-09-03,2026-07-24
+home_workout,Home Workout - No Equipment,app_store,Personal trainer (human),human_alternative,2,0,0,2,5,0,2024-02-01,2026-06-19
+home_workout,Home Workout - No Equipment,app_store,Apple Fitness+,programs,1,0,0,1,5,0,2025-09-29,2025-09-29
+home_workout,Home Workout - No Equipment,app_store,Beachbody / BODi,programs,1,0,0,1,5,0,2023-01-03,2023-01-03
+home_workout,Home Workout - No Equipment,app_store,BetterMe,massmarket,1,0,0,1,5,0,2021-01-07,2021-01-07
+home_workout,Home Workout - No Equipment,app_store,FitOn,programs,1,0,0,1,3,0,2020-08-05,2020-08-05
+home_workout,Home Workout - No Equipment,app_store,JEFIT,tracker,1,0,0,1,3,0,2024-06-11,2024-06-11
+home_workout,Home Workout - No Equipment,app_store,Peloton,programs,1,0,0,1,1,0,2024-06-17,2024-06-17
+home_workout,Home Workout - No Equipment,app_store,Planet Fitness,gym_chain,1,0,0,1,3,0,2025-08-30,2025-08-30
+home_workout,Home Workout - No Equipment,app_store,Simple (fasting),nutrition,1,1,0,0,5,0,2020-03-30,2020-03-30
+home_workout,Home Workout - No Equipment,app_store,Strava,wearable,1,0,0,1,4,0,2022-09-03,2022-09-03
+home_workout,Home Workout - No Equipment,app_store,YouTube,free_alternative,1,1,0,0,5,0,2026-07-14,2026-07-14
+home_workout,Home Workout - No Equipment,google_play,Personal trainer (human),human_alternative,3,1,0,2,5,0,2024-12-25,2026-11-24
+home_workout,Home Workout - No Equipment,google_play,YouTube,free_alternative,2,0,0,2,5,0,2026-09-20,2026-11-10
+home_workout,Home Workout - No Equipment,google_play,Samsung Health,wearable,1,0,0,1,5,0,2026-09-12,2026-09-12
+seven,Seven,app_store,Personal trainer (human),human_alternative,3,0,0,3,5,0,2018-05-09,2021-03-29
+seven,Seven,app_store,Nike Training Club,programs,2,1,1,0,3.5,0,2019-08-13,2020-01-29
+seven,Seven,app_store,Planet Fitness,gym_chain,1,0,1,0,3,0,2023-11-21,2023-11-21
+seven,Seven,app_store,Strong (app),tracker,1,0,0,1,4,0,2026-11-01,2026-11-01
+seven,Seven,app_store,YouTube,free_alternative,1,0,0,1,5,0,2025-04-16,2025-04-16
+seven,Seven,google_play,FitOn,programs,2,0,0,2,2.5,0,2025-09-05,2026-08-22
+seven,Seven,google_play,Garmin,wearable,2,0,0,2,3.5,0,2018-11-15,2025-09-04
+seven,Seven,google_play,Leap Fitness apps,massmarket,2,0,0,2,5,0,2023-06-09,2023-12-18
+seven,Seven,google_play,Samsung Health,wearable,2,0,0,2,4.5,0,2020-11-28,2025-07-14
+seven,Seven,google_play,Strava,wearable,2,1,0,1,3,0,2019-01-05,2021-05-26
+seven,Seven,google_play,YouTube,free_alternative,2,0,1,1,2,0,2020-07-13,2026-01-19
+seven,Seven,google_play,Apple Fitness+,programs,1,1,0,0,2,0,2021-07-09,2021-07-09
+seven,Seven,google_play,MyFitnessPal,nutrition,1,0,0,1,2,0,2022-06-14,2022-06-14
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Personal trainer (human),human_alternative,8,2,0,6,4.88,0,2018-08-02,2024-03-26
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Leap Fitness apps,massmarket,3,0,0,3,4.67,0,2018-09-12,2022-08-02
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Beachbody / BODi,programs,2,0,0,2,4.5,0,2018-09-12,2019-02-11
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,BetterMe,massmarket,2,0,0,2,5,0,2018-08-21,2022-07-18
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Sweat,programs,2,1,0,1,5,0,2019-03-14,2020-09-03
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,YouTube,free_alternative,2,1,1,0,3,0,2021-11-09,2026-08-05
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Fitbit,wearable,1,0,0,1,5,0,2020-07-01,2020-07-01
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Planet Fitness,gym_chain,1,0,0,1,2,0,2018-03-23,2018-03-23
+thirty_day_fitness_bs,30 Day Fitness (Bending Spoons),app_store,Simple (fasting),nutrition,1,0,0,1,5,0,2019-01-15,2019-01-15
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,YouTube,free_alternative,5,2,2,1,2.6,0,2020-05-30,2024-07-03
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,Apple Fitness+,programs,1,0,0,1,3,0,2023-08-20,2023-08-20
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),app_store,Personal trainer (human),human_alternative,1,0,0,1,5,0,2021-04-10,2021-04-10
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,YouTube,free_alternative,4,0,0,4,4,0,2018-11-14,2025-08-19
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,Beachbody / BODi,programs,1,0,0,1,5,0,2018-09-27,2018-09-27
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,MyFitnessPal,nutrition,1,0,0,1,5,0,2020-04-09,2020-04-09
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,Personal trainer (human),human_alternative,1,0,0,1,5,0,2019-07-31,2019-07-31
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,Samsung Health,wearable,1,0,0,1,5,0,2018-11-14,2018-11-14
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,Simple (fasting),nutrition,1,0,0,1,5,0,2025-06-01,2025-06-01
+thirty_day_fitness_leap,30 Day Fitness Challenge (Leap),google_play,Strava,wearable,1,0,0,1,5,0,2019-10-11,2019-10-11
+fitcoach,FitCoach,app_store,YouTube,free_alternative,8,1,3,4,1.12,0,2022-08-22,2023-12-04
+fitcoach,FitCoach,app_store,Fitbit,wearable,4,0,0,4,2,0,2022-01-09,2023-08-03
+fitcoach,FitCoach,app_store,Muscle Booster,massmarket,2,0,0,2,1,0,2023-03-15,2023-05-19
+fitcoach,FitCoach,app_store,Lose It!,nutrition,1,1,0,0,2,0,2023-02-23,2023-02-23
+fitcoach,FitCoach,app_store,MyFitnessPal,nutrition,1,0,0,1,1,0,2022-04-14,2022-04-14
+fitcoach,FitCoach,app_store,Personal trainer (human),human_alternative,1,0,0,1,1,0,2022-05-04,2022-05-04
+fitcoach,FitCoach,app_store,Planet Fitness,gym_chain,1,0,0,1,1,0,2023-02-11,2023-02-11
+fitcoach,FitCoach,google_play,YouTube,free_alternative,10,1,2,7,1.7,0,2021-02-07,2024-04-19
+fitcoach,FitCoach,google_play,Fitbit,wearable,5,1,0,4,2.6,0,2023-05-30,2024-01-04
+fitcoach,FitCoach,google_play,Samsung Health,wearable,2,0,0,2,3.5,0,2023-08-16,2024-05-28
+fitcoach,FitCoach,google_play,Beachbody / BODi,programs,1,0,0,1,2,0,2023-01-20,2023-01-20
+fitcoach,FitCoach,google_play,Noom,nutrition,1,0,0,1,2,0,2024-04-11,2024-04-11
+fitcoach,FitCoach,google_play,Personal trainer (human),human_alternative,1,0,0,1,5,0,2024-07-01,2024-07-01
+fitcoach,FitCoach,google_play,Simple (fasting),nutrition,1,0,0,1,2,0,2023-07-14,2023-07-14
+fitcoach,FitCoach,google_play,Yoga-Go / WalkFit (Welltech),massmarket,1,1,0,0,5,0,2022-09-29,2022-09-29
+fitness_coach_luni,Fitness Coach (Luni),app_store,YouTube,free_alternative,6,0,2,4,1.33,0,2020-12-14,2022-06-28
+fitness_coach_luni,Fitness Coach (Luni),app_store,Chloe Ting,free_alternative,2,0,1,1,2.5,0,2020-06-05,2020-06-15
+fitness_coach_luni,Fitness Coach (Luni),app_store,Nike Training Club,programs,2,0,1,1,2.5,0,2021-01-31,2021-02-19
+fitness_coach_luni,Fitness Coach (Luni),app_store,Personal trainer (human),human_alternative,2,1,1,0,2,0,2020-04-23,2022-09-06
+fitness_coach_luni,Fitness Coach (Luni),app_store,Lose It!,nutrition,1,1,0,0,1,0,2020-07-25,2020-07-25
+fitness_coach_luni,Fitness Coach (Luni),app_store,Peloton,programs,1,0,0,1,3,0,2022-09-06,2022-09-06
+fitness_coach_luni,Fitness Coach (Luni),app_store,WeightWatchers,nutrition,1,0,0,1,1,0,2020-04-12,2020-04-12
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,YouTube,free_alternative,2,1,0,1,5,0,2023-08-28,2026-08-22
+fitness_coach_leap,Fitness Coach: Weight Loss (Leap),google_play,Alpha Progression,tracker,1,0,0,1,2,0,2025-02-24,2025-02-24
+lazyfit,LazyFit,app_store,Personal trainer (human),human_alternative,2,0,0,2,5,0,2026-04-02,2026-10-23
+lazyfit,LazyFit,app_store,Beachbody / BODi,programs,1,1,0,0,5,0,2024-01-09,2024-01-09
+lazyfit,LazyFit,app_store,JustFit,massmarket,1,0,1,0,4,0,2024-04-15,2024-04-15
+lazyfit,LazyFit,app_store,Lose It!,nutrition,1,0,0,1,4,0,2026-10-21,2026-10-21
+lazyfit,LazyFit,app_store,Wall Pilates / other quiz apps,massmarket,1,0,0,1,1,0,2025-05-20,2025-05-20
+lazyfit,LazyFit,app_store,Yoga-Go / WalkFit (Welltech),massmarket,1,0,0,1,5,0,2026-10-31,2026-10-31
+lazyfit,LazyFit,google_play,YouTube,free_alternative,2,0,1,1,1,0,2025-03-17,2025-04-23
+lazyfit,LazyFit,google_play,BetterMe,massmarket,1,0,0,1,5,0,2026-11-18,2026-11-18
+lazyfit,LazyFit,google_play,JustFit,massmarket,1,0,1,0,1,0,2026-08-22,2026-08-22
+madmuscles,MadMuscles,google_play,Personal trainer (human),human_alternative,4,1,0,3,5,0,2026-09-07,2026-09-21
+madmuscles,MadMuscles,google_play,YouTube,free_alternative,4,0,1,3,1.25,0,2025-06-25,2026-09-27
+madmuscles,MadMuscles,google_play,Samsung Health,wearable,2,0,0,2,3.5,0,2026-06-07,2026-06-14
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),app_store,Apple Fitness+,programs,1,0,0,1,4,0,2022-11-21,2022-11-21
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),app_store,JEFIT,tracker,1,0,1,0,2,0,2024-11-21,2024-11-21
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,Personal trainer (human),human_alternative,3,1,0,2,4.67,0,2024-09-04,2026-11-23
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,Alpha Progression,tracker,1,0,1,0,1,0,2023-12-18,2023-12-18
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,Fitbod,ai_planner,1,1,0,0,5,0,2023-08-01,2023-08-01
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,Hevy,tracker,1,0,0,1,5,0,2025-09-26,2025-09-26
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,JEFIT,tracker,1,1,0,0,5,0,2023-04-24,2023-04-24
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,Samsung Health,wearable,1,0,0,1,4,0,2026-09-25,2026-09-25
+gym_workout_tracker_leap,Gym Workout Tracker: Gym Log (Leap),google_play,Strava,wearable,1,0,0,1,4,0,2023-05-03,2023-05-03
+fitify,Fitify,app_store,Personal trainer (human),human_alternative,1,0,0,1,1,0,2025-02-21,2025-02-21
+fitify,Fitify,app_store,YouTube,free_alternative,1,0,1,0,1,0,2024-05-06,2024-05-06
+fitify,Fitify,google_play,Personal trainer (human),human_alternative,2,0,0,2,5,0,2026-08-03,2026-12-08
+fitify,Fitify,google_play,YouTube,free_alternative,2,0,0,2,3,0,2019-01-23,2020-12-27
+fitify,Fitify,google_play,FitCoach,massmarket,1,0,0,1,3,0,2024-04-11,2024-04-11
+fitify,Fitify,google_play,Fitbit,wearable,1,0,0,1,4,0,2019-02-05,2019-02-05
+fitify,Fitify,google_play,Leap Fitness apps,massmarket,1,0,0,1,1,0,2026-10-29,2026-10-29
+fitify,Fitify,google_play,Seven (app),massmarket,1,1,0,0,2,0,2019-08-11,2019-08-11
+fitify,Fitify,google_play,Simple (fasting),nutrition,1,0,0,1,3,0,2020-12-21,2020-12-21
+vgfit,Fitness & Bodybuilding (VGFIT),app_store,YouTube,free_alternative,1,0,0,1,1,0,2021-07-01,2021-07-01
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,Personal trainer (human),human_alternative,4,0,0,4,5,0,2018-10-27,2026-07-16
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,YouTube,free_alternative,3,0,0,3,2,0,2019-11-07,2023-12-25
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,Apple Fitness+,programs,1,1,0,0,5,0,2020-09-04,2020-09-04
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,ChatGPT / AI chatbots,free_alternative,1,0,1,0,5,0,2025-03-29,2025-03-29
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,FitNotes,tracker,1,0,0,1,2,0,2023-01-02,2023-01-02
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,JEFIT,tracker,1,0,0,1,2,0,2019-04-17,2019-04-17
+vgfit,Fitness & Bodybuilding (VGFIT),google_play,Simple (fasting),nutrition,1,0,0,1,5,0,2025-07-16,2025-07-16
+six_pack,Six Pack in 30 Days,app_store,Personal trainer (human),human_alternative,5,0,0,5,4.8,0,2018-06-13,2024-06-21
+six_pack,Six Pack in 30 Days,app_store,YouTube,free_alternative,4,0,1,3,2.25,0,2023-08-21,2026-07-12
+six_pack,Six Pack in 30 Days,app_store,Apple Fitness+,programs,1,0,0,1,4,0,2026-01-05,2026-01-05
+six_pack,Six Pack in 30 Days,google_play,Fitbit,wearable,1,0,0,1,5,0,2026-10-30,2026-10-30
+six_pack,Six Pack in 30 Days,google_play,YouTube,free_alternative,1,0,1,0,1,0,2026-12-03,2026-12-03
+planet_fitness,Planet Fitness,app_store,Personal trainer (human),human_alternative,5,1,0,4,4.4,0,2019-03-19,2026-09-16
+planet_fitness,Planet Fitness,app_store,Other gym chains,gym_chain,4,0,1,3,4,0,2019-05-11,2026-11-02
+planet_fitness,Planet Fitness,app_store,MyFitnessPal,nutrition,2,0,0,2,4.5,0,2018-11-08,2019-09-18
+planet_fitness,Planet Fitness,app_store,Peloton,programs,2,0,0,2,3,0,2026-09-20,2026-11-17
+planet_fitness,Planet Fitness,app_store,Apple Fitness+,programs,1,0,0,1,1,0,2026-10-02,2026-10-02
+planet_fitness,Planet Fitness,app_store,Fitbit,wearable,1,0,0,1,1,0,2019-09-12,2019-09-12
+planet_fitness,Planet Fitness,app_store,Garmin,wearable,1,0,0,1,3,0,2023-01-31,2023-01-31
+planet_fitness,Planet Fitness,google_play,Other gym chains,gym_chain,2,0,0,2,1,0,2026-09-15,2026-10-28
+planet_fitness,Planet Fitness,google_play,Beachbody / BODi,programs,1,0,0,1,4,0,2026-09-18,2026-09-18
+planet_fitness,Planet Fitness,google_play,FitOn,programs,1,0,0,1,3,0,2026-08-04,2026-08-04
+planet_fitness,Planet Fitness,google_play,MyFitnessPal,nutrition,1,1,0,0,4,0,2026-10-16,2026-10-16
+planet_fitness,Planet Fitness,google_play,Personal trainer (human),human_alternative,1,0,0,1,5,0,2026-09-14,2026-09-14
+planet_fitness,Planet Fitness,google_play,Sweat,programs,1,0,0,1,5,0,2026-09-15,2026-09-15
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,Personal trainer (human),human_alternative,2,0,0,2,5,0,2019-05-08,2026-06-02
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,YouTube,free_alternative,2,0,0,2,1.5,0,2024-08-19,2025-05-10
+workout_for_women_leap,Workout for Women: Fitness App (Leap),google_play,Fitbit,wearable,1,0,0,1,5,0,2022-07-31,2022-07-31
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Personal trainer (human),human_alternative,129,22,4,103,4.56,0,2018-05-09,2026-12-08
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,YouTube,free_alternative,123,13,26,84,2.4,0,2018-11-10,2026-12-03
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Fitbit,wearable,26,3,1,22,3.04,0,2019-02-05,2026-10-30
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Samsung Health,wearable,15,1,1,13,3.93,0,2018-11-14,2026-09-25
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Apple Fitness+,programs,14,5,1,8,3.43,0,2020-09-04,2026-05-18
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,MyFitnessPal,nutrition,13,1,2,10,3.54,0,2019-08-27,2026-10-08
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Leap Fitness apps,massmarket,12,0,0,12,4.08,0,2018-09-12,2026-10-29
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Garmin,wearable,10,1,0,9,4.2,0,2018-11-15,2026-11-22
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Fitbod,ai_planner,10,4,2,4,3.1,0,2019-10-28,2026-08-16
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Lose It!,nutrition,9,4,0,5,2.22,0,2020-04-25,2026-10-21
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,BetterMe,massmarket,9,0,0,9,4.33,0,2018-08-21,2026-11-18
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Nike Training Club,programs,9,3,2,4,2.78,0,2018-07-21,2026-12-09
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Strava,wearable,9,1,0,8,3.89,0,2019-01-05,2025-03-03
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Planet Fitness,gym_chain,8,0,2,6,2.12,0,2018-03-23,2026-04-06
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Simple (fasting),nutrition,8,1,0,7,3.38,0,2019-01-15,2025-07-16
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Beachbody / BODi,programs,7,1,0,6,4.29,0,2017-01-15,2024-01-09
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,JEFIT,tracker,7,1,2,4,3,0,2019-03-28,2024-11-21
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,ChatGPT / AI chatbots,free_alternative,6,1,2,3,3,0,2025-03-29,2026-12-07
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Peloton,programs,5,0,0,5,3.4,0,2022-06-08,2024-06-17
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,FitOn,programs,5,0,1,4,2,0,2020-04-23,2026-08-22
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Noom,nutrition,4,1,0,3,3.25,0,2020-04-25,2024-04-11
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,WeightWatchers,nutrition,4,1,0,3,4,0,2020-04-12,2026-02-07
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Yoga-Go / WalkFit (Welltech),massmarket,3,2,0,1,5,0,2022-09-29,2026-10-31
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,JustFit,massmarket,3,0,2,1,3.33,0,2018-08-03,2026-08-22
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Other gym chains,gym_chain,3,0,1,2,4.33,0,2020-07-17,2025-12-16
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Sweat,programs,3,1,0,2,5,0,2019-03-14,2026-06-29
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Hevy,tracker,3,1,0,2,2.67,0,2024-10-14,2026-08-06
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Daily Burn,programs,2,0,0,2,4.5,0,2020-05-02,2022-06-08
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Gravl,ai_planner,2,0,0,2,2.5,0,2026-01-10,2026-08-18
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Muscle Booster,massmarket,2,0,0,2,1,0,2023-03-15,2023-05-19
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Chloe Ting,free_alternative,2,0,1,1,2.5,0,2020-06-05,2020-06-15
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Alpha Progression,tracker,2,0,1,1,1.5,0,2023-12-18,2025-02-24
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,LazyFit,massmarket,1,0,0,1,2,0,2024-05-21,2024-05-21
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,StrongLifts,tracker,1,0,1,0,1,0,2024-07-21,2024-07-21
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Strong (app),tracker,1,0,0,1,4,0,2026-11-01,2026-11-01
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Wall Pilates / other quiz apps,massmarket,1,0,0,1,1,0,2025-05-20,2025-05-20
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,FitCoach,massmarket,1,0,0,1,3,0,2024-04-11,2024-04-11
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Seven (app),massmarket,1,1,0,0,2,0,2019-08-11,2019-08-11
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,FitNotes,tracker,1,0,0,1,2,0,2023-01-02,2023-01-02

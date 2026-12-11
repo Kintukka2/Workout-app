@@ -34,7 +34,7 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,us,7,Liftoff Pro,$12.99,12.99,USD,unknown,not_inferable,
 6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,us,8,Liftoff Pro,$12.99,12.99,USD,unknown,not_inferable,
 6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,us,9,Liftoff Pro,$3.99,3.99,USD,unknown,not_inferable,
-6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,us,10,Liftoff Pro,$14.99,14.99,USD,unknown,not_inferable,
+6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,us,10,Liftoff Pro,$14.99,14.99,USD,monthly,pricing_matrix_note04,
 6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,au,1,Liftoff Pro,$119.99,119.99,AUD,unknown,not_inferable,
 6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,au,2,Liftoff Pro,$59.99,59.99,AUD,unknown,not_inferable,
 6448081563,Liftoff - Ranked Gym Workouts,strength_tracker,1,au,3,Liftoff Pro,$19.99,19.99,AUD,unknown,not_inferable,
@@ -85,19 +85,19 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 449810000,JEFIT Gym Workout Planner,strength_tracker,1,au,8,Elite Yearly Subscription,$99.99,99.99,AUD,annual,iap_name,annual
 449810000,JEFIT Gym Workout Planner,strength_tracker,1,au,9,Elite Yearly Subscription,$105.99,105.99,AUD,annual,iap_name,annual
 449810000,JEFIT Gym Workout Planner,strength_tracker,1,au,10,Elite Yearly (intro offer),$99.99,99.99,AUD,annual,iap_name,annual
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,1,RepCount Premium,$4.99,4.99,USD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,2,RepCount Premium,$29.99,29.99,USD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,3,RepCount Premium,$29.99,29.99,USD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,4,RepCount Premium,$29.99,29.99,USD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,5,RepCount Premium,$29.99,29.99,USD,unknown,not_inferable,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,1,RepCount Premium,$4.99,4.99,USD,monthly,pricing_matrix_note04,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,2,RepCount Premium,$29.99,29.99,USD,annual,pricing_matrix_note04,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,3,RepCount Premium,$29.99,29.99,USD,annual,pricing_matrix_note04,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,4,RepCount Premium,$29.99,29.99,USD,annual,pricing_matrix_note04,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,5,RepCount Premium,$29.99,29.99,USD,annual,pricing_matrix_note04,
 594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,6,RepCount Premium,$39.99,39.99,USD,unknown,not_inferable,
 594982044,RepCount - Gym Workout Tracker,strength_tracker,1,us,7,RepCount Premium,$6.99,6.99,USD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,1,RepCount Premium,$6.99,6.99,AUD,unknown,not_inferable,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,1,RepCount Premium,$6.99,6.99,AUD,monthly,pricing_matrix_note04,
 594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,2,RepCount Premium,$49.99,49.99,AUD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,3,RepCount Premium,$39.99,39.99,AUD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,4,RepCount Premium,$39.99,39.99,AUD,unknown,not_inferable,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,3,RepCount Premium,$39.99,39.99,AUD,annual,pricing_matrix_note04,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,4,RepCount Premium,$39.99,39.99,AUD,annual,pricing_matrix_note04,
 594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,5,RepCount Premium,$52.99,52.99,AUD,unknown,not_inferable,
-594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,6,RepCount Premium,$39.99,39.99,AUD,unknown,not_inferable,
+594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,6,RepCount Premium,$39.99,39.99,AUD,annual,pricing_matrix_note04,
 594982044,RepCount - Gym Workout Tracker,strength_tracker,1,au,7,RepCount Premium,$9.99,9.99,AUD,unknown,not_inferable,
 6443740936,Lyfta: Gym & Workout Tracker,strength_tracker,1,us,1,Lyfta Premium,$59.99,59.99,USD,unknown,not_inferable,
 6443740936,Lyfta: Gym & Workout Tracker,strength_tracker,1,us,2,Lyfta Premium,$49.99,49.99,USD,unknown,not_inferable,
@@ -140,7 +140,7 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 6797734161,fin fitnesstracker,strength_tracker,1,us,9,10 Training Hours,$1.99,1.99,USD,unknown,not_inferable,
 6797734161,fin fitnesstracker,strength_tracker,1,us,10,fin,$99.99,99.99,USD,unknown,not_inferable,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,1,Stronger PRO Annual,$39.99,39.99,USD,annual,apple_offer_text,annual
-1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,2,Stronger PRO,$12.99,12.99,USD,unknown,not_inferable,
+1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,2,Stronger PRO,$12.99,12.99,USD,monthly,pricing_matrix_note04,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,3,Stronger PRO Monthly,$12.99,12.99,USD,monthly,iap_name,monthly
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,4,Stronger Pro,$59.99,59.99,USD,unknown,not_inferable,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,5,STRONGER PRO ANNUAL,$69.99,69.99,USD,annual,iap_name,annual
@@ -150,35 +150,35 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,9,Stronger PRO Annual,$29.99,29.99,USD,annual,iap_name,annual
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,us,10,Stronger PRO Annual,$29.99,29.99,USD,annual,iap_name,annual
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,1,Stronger PRO Annual,$59.99,59.99,AUD,annual,apple_offer_text,annual
-1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,2,Stronger PRO,$19.99,19.99,AUD,unknown,not_inferable,
+1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,2,Stronger PRO,$19.99,19.99,AUD,monthly,pricing_matrix_note04,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,3,Stronger PRO Monthly,$19.99,19.99,AUD,monthly,iap_name,monthly
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,4,STRONGER PRO ANNUAL,$99.99,99.99,AUD,annual,iap_name,annual
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,5,Stronger Pro,$89.99,89.99,AUD,unknown,not_inferable,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,6,STRONGER PRO,$29.99,29.99,AUD,unknown,not_inferable,
-1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,7,STRONGER PRO,$59.99,59.99,AUD,unknown,not_inferable,
+1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,7,STRONGER PRO,$59.99,59.99,AUD,annual,pricing_matrix_note04,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,8,Stronger PRO,$79.99,79.99,AUD,unknown,not_inferable,
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,9,Stronger PRO Annual,$59.99,59.99,AUD,annual,apple_offer_text,annual
 1621719397,Stronger - Gym Workout Planner,strength_tracker,2,au,10,Stronger PRO annual,$79.99,79.99,AUD,annual,iap_name,annual
-1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,1,Boostcamp Pro,$59.99,59.99,USD,unknown,not_inferable,
-1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,2,Boostcamp Pro,$14.99,14.99,USD,unknown,not_inferable,
+1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,1,Boostcamp Pro,$59.99,59.99,USD,annual,pricing_matrix_note04,
+1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,2,Boostcamp Pro,$14.99,14.99,USD,monthly,pricing_matrix_note04,
 1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,3,Boostcamp Pro,$11.99,11.99,USD,unknown,not_inferable,
 1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,4,Boostcamp Pro,$79.99,79.99,USD,unknown,not_inferable,
-1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,5,Boostcamp Pro,$14.99,14.99,USD,unknown,not_inferable,
+1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,5,Boostcamp Pro,$14.99,14.99,USD,monthly,pricing_matrix_note04,
 1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,6,Boostcamp Pro,$69.99,69.99,USD,unknown,not_inferable,
-1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,7,Boostcamp Pro,$14.99,14.99,USD,unknown,not_inferable,
-1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,8,Boostcamp Pro,$59.99,59.99,USD,unknown,not_inferable,
+1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,7,Boostcamp Pro,$14.99,14.99,USD,monthly,pricing_matrix_note04,
+1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,8,Boostcamp Pro,$59.99,59.99,USD,annual,pricing_matrix_note04,
 1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,9,Limited-Time Offer,$48.99,48.99,USD,unknown,not_inferable,
-1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,10,Boostcamp Pro,$59.99,59.99,USD,unknown,not_inferable,
-1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,1,Boostcamp Pro,$99.99,99.99,AUD,unknown,not_inferable,
-1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,2,Boostcamp Pro,$22.99,22.99,AUD,unknown,not_inferable,
-1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,3,Boostcamp Pro,$22.99,22.99,AUD,unknown,not_inferable,
+1529354455,Boostcamp: Workout Tracker,strength_tracker,2,us,10,Boostcamp Pro,$59.99,59.99,USD,annual,pricing_matrix_note04,
+1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,1,Boostcamp Pro,$99.99,99.99,AUD,annual,pricing_matrix_note04,
+1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,2,Boostcamp Pro,$22.99,22.99,AUD,monthly,pricing_matrix_note04,
+1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,3,Boostcamp Pro,$22.99,22.99,AUD,monthly,pricing_matrix_note04,
 1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,4,Boostcamp Pro,$18.49,18.49,AUD,unknown,not_inferable,
 1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,5,Boostcamp Pro,$129.99,129.99,AUD,unknown,not_inferable,
 1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,6,Boostcamp Pro,$108.99,108.99,AUD,unknown,not_inferable,
 1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,7,Boostcamp Pro,$7.99,7.99,AUD,unknown,not_inferable,
-1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,8,Boostcamp Pro,$22.99,22.99,AUD,unknown,not_inferable,
-1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,9,Boostcamp Pro,$99.99,99.99,AUD,unknown,not_inferable,
-1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,10,Boostcamp Pro,$99.99,99.99,AUD,unknown,not_inferable,
+1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,8,Boostcamp Pro,$22.99,22.99,AUD,monthly,pricing_matrix_note04,
+1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,9,Boostcamp Pro,$99.99,99.99,AUD,annual,pricing_matrix_note04,
+1529354455,Boostcamp: Gym Workout Fitness,strength_tracker,2,au,10,Boostcamp Pro,$99.99,99.99,AUD,annual,pricing_matrix_note04,
 696350076,Fitlist Workout Log & Planner,strength_tracker,2,us,1,Fitlist Pro Monthly,$3.99,3.99,USD,monthly,iap_name,monthly
 696350076,Fitlist Workout Log & Planner,strength_tracker,2,us,2,Fitlist Premium,$5.99,5.99,USD,unknown,not_inferable,
 696350076,Fitlist Workout Log & Planner,strength_tracker,2,us,3,Fitlist Pro Yearly,$24.99,24.99,USD,annual,iap_name,annual
@@ -506,8 +506,8 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1446224156,Fitness AI Gym Workout Planner,ai_planner,1,au,10,Annual product,$149.99,149.99,AUD,annual,iap_name,annual
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,1,Monthly Subscription,$12.99,12.99,USD,monthly,iap_name,monthly
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,2,SHRED UNLIMITED,$99.99,99.99,USD,unknown,not_inferable,
-1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,3,Shred Unlimited,$19.99,19.99,USD,unknown,not_inferable,
-1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,4,Shred Unlimited,$119.99,119.99,USD,unknown,not_inferable,
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,3,Shred Unlimited,$19.99,19.99,USD,monthly,pricing_matrix_note04,
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,4,Shred Unlimited,$119.99,119.99,USD,annual,pricing_matrix_note04,
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,5,Free Trial Monthly,$12.99,12.99,USD,monthly,iap_name,monthly
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,6,SHRED UNLIMITED,$12.99,12.99,USD,unknown,not_inferable,
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,7,Free Trial Yearly,$99.99,99.99,USD,annual,iap_name,annual
@@ -515,12 +515,12 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,9,SHRED UNLIMITED (MONTHLY),$19.99,19.99,USD,monthly,iap_name,monthly
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,us,10,SHRED UNLIMITED (WEEKLY),$9.99,9.99,USD,weekly,iap_name,weekly
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,1,Monthly Subscription,$19.99,19.99,AUD,monthly,iap_name,monthly
-1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,2,Shred Unlimited,$29.99,29.99,AUD,unknown,not_inferable,
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,2,Shred Unlimited,$29.99,29.99,AUD,monthly,pricing_matrix_note04,
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,3,SHRED UNLIMITED,$164.99,164.99,AUD,unknown,not_inferable,
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,4,Shred Unlimited,$199.99,199.99,AUD,unknown,not_inferable,
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,5,Free Trial Monthly,$21.49,21.49,AUD,monthly,iap_name,monthly
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,6,SHRED UNLIMITED (WEEKLY),$16.49,16.49,AUD,weekly,iap_name,weekly
-1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,7,SHRED UNLIMITED,$154.99,154.99,AUD,unknown,not_inferable,
+1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,7,SHRED UNLIMITED,$154.99,154.99,AUD,annual,pricing_matrix_note04,
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,8,SHRED UNLIMITED (YEARLY),$97.99,97.99,AUD,annual,iap_name,annual
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,9,SHRED UNLIMITED (MONTHLY),$32.99,32.99,AUD,monthly,iap_name,monthly
 1439828095,SHRED: Fitness & Gym Workouts,ai_planner,1,au,10,SHRED UNLIMITED,$21.49,21.49,AUD,unknown,not_inferable,
@@ -537,7 +537,7 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,1,SmartGym Premium+ Yearly,$89.99,89.99,AUD,annual,iap_name,annual
 922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,2,SmartGym Premium+ Monthly,$14.99,14.99,AUD,monthly,iap_name,monthly
 922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,3,User Account Monthly,$9.99,9.99,AUD,monthly,iap_name,monthly
-922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,4,SG Premium,$59.99,59.99,AUD,unknown,not_inferable,
+922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,4,SG Premium,$59.99,59.99,AUD,annual,pricing_matrix_note04,
 922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,5,User Account Yearly,$59.99,59.99,AUD,annual,iap_name,annual
 922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,6,Legacy Plan,$49.99,49.99,AUD,unknown,not_inferable,
 922744883,SmartGym: Gym & Home Workouts,ai_planner,1,au,7,Family Premium+ Yearly,$149.99,149.99,AUD,annual,iap_name,annual
@@ -877,7 +877,7 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1442473191,FitOn Workouts & Fitness Plans,programs_coaching,1,au,8,FitOn PRO,$35.99,35.99,AUD,unknown,not_inferable,
 1442473191,FitOn Workouts & Fitness Plans,programs_coaching,1,au,9,FitOn PRO,$58.99,58.99,AUD,unknown,not_inferable,
 1442473191,FitOn Workouts & Fitness Plans,programs_coaching,1,au,10,FitOn PRO,$52.99,52.99,AUD,unknown,not_inferable,
-1502936453,LADDER Strength Training Plans,programs_coaching,1,us,1,PRO,$29.99,29.99,USD,unknown,not_inferable,
+1502936453,LADDER Strength Training Plans,programs_coaching,1,us,1,PRO,$29.99,29.99,USD,monthly,pricing_matrix_note04,
 1502936453,LADDER Strength Training Plans,programs_coaching,1,us,2,PRO Annual,$179.99,179.99,USD,annual,iap_name,annual
 1502936453,LADDER Strength Training Plans,programs_coaching,1,us,3,PRO Annual,$179.99,179.99,USD,annual,iap_name,annual
 1502936453,LADDER Strength Training Plans,programs_coaching,1,us,4,PRO+,$34.99,34.99,USD,unknown,not_inferable,
@@ -886,7 +886,7 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1502936453,LADDER Strength Training Plans,programs_coaching,1,us,7,ELITE+ Annual,$479.99,479.99,USD,annual,iap_name,annual
 1502936453,LADDER Strength Training Plans,programs_coaching,1,us,8,PRO+ (Annual),$329.99,329.99,USD,annual,iap_name,annual
 1502936453,LADDER Strength Training Plans,programs_coaching,1,us,9,ELITE Annual,$449.99,449.99,USD,annual,iap_name,annual
-1502936453,LADDER Strength Training Plans,programs_coaching,1,au,1,PRO,$24.99,24.99,AUD,unknown,not_inferable,
+1502936453,LADDER Strength Training Plans,programs_coaching,1,au,1,PRO,$24.99,24.99,AUD,monthly,pricing_matrix_note04,
 1502936453,LADDER Strength Training Plans,programs_coaching,1,au,2,PRO Annual,$149.99,149.99,AUD,annual,iap_name,annual
 1502936453,LADDER Strength Training Plans,programs_coaching,1,au,3,PRO Annual,$149.99,149.99,AUD,annual,iap_name,annual
 1502936453,LADDER Strength Training Plans,programs_coaching,1,au,4,PRO+,$34.99,34.99,AUD,unknown,not_inferable,
@@ -1220,8 +1220,20 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1144968481,AFLETE,programs_coaching,2,us,8,Dylan Intermediate Program,$14.99,14.99,USD,unknown,not_inferable,
 1144968481,AFLETE,programs_coaching,2,us,9,Lower Body Guide Vol.2,$13.99,13.99,USD,one_off,iap_name,one_off
 1144968481,AFLETE,programs_coaching,2,us,10,Nastassia Booty Gym Guide,$11.99,11.99,USD,one_off,iap_name,one_off
+1144968481,AFLETE,programs_coaching,2,au,1,Steph Pacca Guide,$19.99,19.99,AUD,one_off,iap_name,one_off
+1144968481,AFLETE,programs_coaching,2,au,2,GraceFit Guide,$59.99,59.99,AUD,one_off,iap_name,one_off
+1144968481,AFLETE,programs_coaching,2,au,3,natacha,$59.99,59.99,AUD,unknown,not_inferable,
+1144968481,AFLETE,programs_coaching,2,au,4,Get Fit With Hannaoeberg,$39.99,39.99,AUD,unknown,not_inferable,
+1144968481,AFLETE,programs_coaching,2,au,5,8 Week Bulk V2,$29.99,29.99,AUD,one_off,iap_name,one_off
+1144968481,AFLETE,programs_coaching,2,au,6,HIIT Workouts for Fat Loss,$0.00,0.0,AUD,unknown,not_inferable,
+1144968481,AFLETE,programs_coaching,2,au,7,RC Power Building Program,$19.99,19.99,AUD,unknown,not_inferable,
+1144968481,AFLETE,programs_coaching,2,au,8,Dylan Intermediate Program,$22.99,22.99,AUD,unknown,not_inferable,
+1144968481,AFLETE,programs_coaching,2,au,9,Strong and Sexy Guide,$49.99,49.99,AUD,one_off,iap_name,one_off
+1144968481,AFLETE,programs_coaching,2,au,10,FitOeberg Summer Guide,$39.99,39.99,AUD,one_off,iap_name,one_off
 1436884946,Good Fitness,programs_coaching,2,us,1,Unlock Programs,$69.99,69.99,USD,one_off,iap_name,one_off
 1436884946,Good Fitness,programs_coaching,2,us,2,Unlock Programs,$69.99,69.99,USD,one_off,iap_name,one_off
+1436884946,Good Fitness,programs_coaching,2,au,1,Unlock Programs,$99.99,99.99,AUD,one_off,iap_name,one_off
+1436884946,Good Fitness,programs_coaching,2,au,2,Unlock Programs,$99.99,99.99,AUD,one_off,iap_name,one_off
 1337083258,obé | Fitness for women,programs_coaching,2,us,1,Monthly,$24.99,24.99,USD,monthly,iap_name,monthly
 1337083258,obé | Fitness for women,programs_coaching,2,us,2,Annual,$169.99,169.99,USD,annual,iap_name,annual
 1337083258,obé | Fitness for women,programs_coaching,2,us,3,Quarterly,$64.99,64.99,USD,quarterly,iap_name,quarterly
@@ -1237,6 +1249,16 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 443646748,Fitness Buddy+ Workout Trainer,programs_coaching,2,us,8,Premium,$19.99,19.99,USD,unknown,not_inferable,
 443646748,Fitness Buddy+ Workout Trainer,programs_coaching,2,us,9,Premium,$49.99,49.99,USD,unknown,not_inferable,
 443646748,Fitness Buddy+ Workout Trainer,programs_coaching,2,us,10,Premium,$29.99,29.99,USD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,1,Premium,$46.99,46.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,2,Premium,$14.99,14.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,3,Fitness Buddy Premium,$46.99,46.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,4,Premium,$48.99,48.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,5,Fitness Buddy Premium,$14.99,14.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,6,Premium,$21.99,21.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,7,Premium,$87.99,87.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,8,Premium,$72.99,72.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,9,Premium,$48.99,48.99,AUD,unknown,not_inferable,
+443646748,Fitness Buddy+ Gym Workout Log,programs_coaching,2,au,10,Premium,$28.99,28.99,AUD,unknown,not_inferable,
 1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,us,1,Fitplan Monthly Subscription,$15.99,15.99,USD,monthly,iap_name,monthly
 1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,us,2,Fitplan Monthly Subscription,$15.99,15.99,USD,monthly,iap_name,monthly
 1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,us,3,Annual Subscription,$83.99,83.99,USD,annual,iap_name,annual
@@ -1247,9 +1269,22 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,us,8,Fitplan Monthly Subscription,$19.99,19.99,USD,monthly,iap_name,monthly
 1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,us,9,A Year of Fitplan Elite,$99.99,99.99,USD,annual,iap_name,annual
 1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,us,10,Fitplan Subscription,$49.99,49.99,USD,unknown,not_inferable,
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,1,Fitplan Monthly Subscription,$15.99,15.99,AUD,monthly,iap_name,monthly
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,2,Fitplan Annual Subscription,$69.99,69.99,AUD,annual,iap_name,annual
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,3,Annual Subscription,$83.99,83.99,AUD,annual,iap_name,annual
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,4,Fitplan Quarterly Subscription,$38.99,38.99,AUD,quarterly,iap_name,quarterly
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,5,Fitplan Monthly Subscription,$14.99,14.99,AUD,monthly,iap_name,monthly
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,6,Fitplan Monthly Subscription,$26.49,26.49,AUD,monthly,iap_name,monthly
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,7,A Year of Fitplan Elite,$69.99,69.99,AUD,annual,iap_name,annual
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,8,Fitplan Monthly Subscription,$19.99,19.99,AUD,monthly,iap_name,monthly
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,9,A Year of Fitplan Elite,$114.99,114.99,AUD,annual,apple_offer_text,annual
+1064119547,Fitplan®: Gym & Home Workouts,programs_coaching,2,au,10,Fitplan Annual Subscription,$99.99,99.99,AUD,annual,iap_name,annual
 536049508,Full Fitness : Workout Trainer,programs_coaching,2,us,1,Yearly Subscription,$49.99,49.99,USD,annual,iap_name,annual
 536049508,Full Fitness : Workout Trainer,programs_coaching,2,us,2,Monthly Access,$14.99,14.99,USD,monthly,iap_name,monthly
 536049508,Full Fitness : Workout Trainer,programs_coaching,2,us,3,6 Month Subscription,$38.99,38.99,USD,semiannual,iap_name,semiannual
+536049508,Full Fitness : Workout Trainer,programs_coaching,2,au,1,Yearly Subscription,$79.99,79.99,AUD,annual,iap_name,annual
+536049508,Full Fitness : Workout Trainer,programs_coaching,2,au,2,Monthly Access,$22.99,22.99,AUD,monthly,iap_name,monthly
+536049508,Full Fitness : Workout Trainer,programs_coaching,2,au,3,6 Month Subscription,$59.99,59.99,AUD,semiannual,iap_name,semiannual
 1429328712,Pvolve Streaming,programs_coaching,2,us,1,P.volve Streaming,$24.99,24.99,USD,monthly,description_price,
 1429328712,Pvolve Streaming,programs_coaching,2,us,2,P.volve Streaming,$19.99,19.99,USD,unknown,not_inferable,
 1429328712,Pvolve Streaming,programs_coaching,2,us,3,P.volve Streaming,$179.99,179.99,USD,unknown,not_inferable,
@@ -1260,14 +1295,32 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1429328712,Pvolve Streaming,programs_coaching,2,us,8,P.volve Streaming,$53.99,53.99,USD,unknown,not_inferable,
 1429328712,Pvolve Streaming,programs_coaching,2,us,9,P.volve Streaming,$19.99,19.99,USD,unknown,not_inferable,
 1429328712,Pvolve Streaming,programs_coaching,2,us,10,P.volve Streaming,$101.99,101.99,USD,unknown,not_inferable,
+1429328712,Pvolve Streaming,programs_coaching,2,au,1,P.volve Streaming,$29.99,29.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,2,P.volve Streaming,$39.99,39.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,3,P.volve Streaming,$299.99,299.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,4,P.volve,$32.99,32.99,AUD,unknown,not_inferable,
+1429328712,Pvolve Streaming,programs_coaching,2,au,5,PVOLVE Streaming,$349.99,349.99,AUD,unknown,not_inferable,
+1429328712,Pvolve Streaming,programs_coaching,2,au,6,P.volve Streaming,$88.99,88.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,7,P.volve Streaming,$164.99,164.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,8,P.volve Streaming,$32.99,32.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,9,P.volve Streaming,$88.99,88.99,AUD,monthly,us_same_name,
+1429328712,Pvolve Streaming,programs_coaching,2,au,10,P.volve Streaming,$29.49,29.49,AUD,monthly,us_same_name,
 1483001711,LES MILLS+: home workout app,programs_coaching,2,us,1,LES MILLS+ Premium Monthly,$29.99,29.99,USD,monthly,iap_name,monthly
 1483001711,LES MILLS+: home workout app,programs_coaching,2,us,2,LES MILLS+ Base Monthly,$14.99,14.99,USD,monthly,iap_name,monthly
 1483001711,LES MILLS+: home workout app,programs_coaching,2,us,3,Premium Annual,$179.99,179.99,USD,annual,iap_name,annual
 1483001711,LES MILLS+: home workout app,programs_coaching,2,us,4,Base Annual,$89.99,89.99,USD,annual,iap_name,annual
+1483001711,LES MILLS+: home workout app,programs_coaching,2,au,1,LES MILLS+ Premium Monthly,$52.90,52.9,AUD,monthly,iap_name,monthly
+1483001711,LES MILLS+: home workout app,programs_coaching,2,au,2,LES MILLS+ Base Monthly,$25.49,25.49,AUD,monthly,iap_name,monthly
+1483001711,LES MILLS+: home workout app,programs_coaching,2,au,3,Premium Annual,$319.00,319.0,AUD,annual,iap_name,annual
+1483001711,LES MILLS+: home workout app,programs_coaching,2,au,4,Base Annual,$159.00,159.0,AUD,annual,iap_name,annual
 1360949647,Stealth Fitness,programs_coaching,2,us,1,Stealth Yearly Subscription,$39.99,39.99,USD,annual,iap_name,annual
 1360949647,Stealth Fitness,programs_coaching,2,us,2,Stealth Monthly Subscription,$4.99,4.99,USD,monthly,iap_name,monthly
 1360949647,Stealth Fitness,programs_coaching,2,us,3,Stealth Yearly Subscription,$39.99,39.99,USD,annual,iap_name,annual
 1360949647,Stealth Fitness,programs_coaching,2,us,4,Stealth Monthly Subscription,$4.99,4.99,USD,monthly,iap_name,monthly
+1360949647,Stealth Fitness,programs_coaching,2,au,1,Stealth Yearly Subscription,$59.99,59.99,AUD,annual,iap_name,annual
+1360949647,Stealth Fitness,programs_coaching,2,au,2,Stealth Monthly Subscription,$6.99,6.99,AUD,monthly,iap_name,monthly
+1360949647,Stealth Fitness,programs_coaching,2,au,3,Stealth Monthly Subscription,$6.99,6.99,AUD,monthly,iap_name,monthly
+1360949647,Stealth Fitness,programs_coaching,2,au,4,Stealth Yearly Subscription,$56.99,56.99,AUD,annual,iap_name,annual
 1302056349,Muscle & Motion: Strength,programs_coaching,2,us,1,Individual Monthly,$14.99,14.99,USD,monthly,iap_name,monthly
 1302056349,Muscle & Motion: Strength,programs_coaching,2,us,2,Individual Yearly,$89.00,89.0,USD,annual,iap_name,annual
 1302056349,Muscle & Motion: Strength,programs_coaching,2,us,3,Yearly Subscription Bonus,$89.00,89.0,USD,annual,iap_name,annual
@@ -1278,6 +1331,16 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1302056349,Muscle & Motion: Strength,programs_coaching,2,us,8,Professional Yearly,$149.00,149.0,USD,annual,iap_name,annual
 1302056349,Muscle & Motion: Strength,programs_coaching,2,us,9,Pro Yearly (Free Trial),$149.00,149.0,USD,annual,iap_name,annual
 1302056349,Muscle & Motion: Strength,programs_coaching,2,us,10,Business Yearly,$499.00,499.0,USD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,1,Individual Monthly,$22.99,22.99,AUD,monthly,iap_name,monthly
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,2,Individual Yearly,$149.00,149.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,3,Yearly Subscription Bonus,$149.00,149.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,4,Professional Monthly,$39.99,39.99,AUD,monthly,iap_name,monthly
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,5,Individual Yearly,$149.00,149.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,6,Professional Yearly,$229.00,229.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,7,Individual Yearly (Free Trial),$149.00,149.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,8,Pro Yearly (Free Trial),$229.00,229.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,9,Professional Yearly,$229.00,229.0,AUD,annual,iap_name,annual
+1302056349,Muscle & Motion: Strength,programs_coaching,2,au,10,Business Yearly,$799.00,799.0,AUD,annual,iap_name,annual
 1482405410,Caliber: Strength Training,programs_coaching,2,us,1,Caliber Plus (Yearly),$72.00,72.0,USD,annual,iap_name,annual
 1482405410,Caliber: Strength Training,programs_coaching,2,us,2,Caliber Plus (Monthly),$12.00,12.0,USD,monthly,iap_name,monthly
 1482405410,Caliber: Strength Training,programs_coaching,2,us,3,Caliber Plus (Yearly),$36.00,36.0,USD,annual,iap_name,annual
@@ -1288,6 +1351,16 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1482405410,Caliber: Strength Training,programs_coaching,2,us,8,Caliber Plus (Monthly),$12.00,12.0,USD,monthly,iap_name,monthly
 1482405410,Caliber: Strength Training,programs_coaching,2,us,9,Caliber Supporter (Monthly),$3.00,3.0,USD,monthly,iap_name,monthly
 1482405410,Caliber: Strength Training,programs_coaching,2,us,10,Caliber Plus (Yearly),$54.00,54.0,USD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,1,Caliber Plus (Yearly),$99.00,99.0,AUD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,2,Caliber Plus (Monthly),$19.00,19.0,AUD,monthly,iap_name,monthly
+1482405410,Caliber: Strength Training,programs_coaching,2,au,3,Caliber Plus (Yearly),$59.00,59.0,AUD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,4,Caliber Plus (Yearly),$89.00,89.0,AUD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,5,Caliber Plus (Yearly),$99.00,99.0,AUD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,6,Caliber Plus (Yearly),$99.00,99.0,AUD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,7,Caliber Plus (Monthly),$9.00,9.0,AUD,monthly,iap_name,monthly
+1482405410,Caliber: Strength Training,programs_coaching,2,au,8,Caliber Plus (Yearly),$89.00,89.0,AUD,annual,iap_name,annual
+1482405410,Caliber: Strength Training,programs_coaching,2,au,9,Caliber Plus (Monthly),$14.00,14.0,AUD,monthly,iap_name,monthly
+1482405410,Caliber: Strength Training,programs_coaching,2,au,10,Caliber Supporter (Monthly),$5.00,5.0,AUD,monthly,iap_name,monthly
 6479605427,Workout Planner MuscleFit,programs_coaching,2,us,1,Musclefit Premium,$39.99,39.99,USD,unknown,not_inferable,
 6479605427,Workout Planner MuscleFit,programs_coaching,2,us,2,Musclefit Premium,$39.99,39.99,USD,unknown,not_inferable,
 6479605427,Workout Planner MuscleFit,programs_coaching,2,us,3,Musclefit Premium,$9.99,9.99,USD,unknown,not_inferable,
@@ -1298,8 +1371,20 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 6479605427,Workout Planner MuscleFit,programs_coaching,2,us,8,Musclefit Premium,$19.99,19.99,USD,unknown,not_inferable,
 6479605427,Workout Planner MuscleFit,programs_coaching,2,us,9,Musclefit Premium,$29.99,29.99,USD,unknown,not_inferable,
 6479605427,Workout Planner MuscleFit,programs_coaching,2,us,10,Musclefit Premium,$9.99,9.99,USD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,1,Musclefit Premium,$59.99,59.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,2,Musclefit Premium,$59.99,59.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,3,Musclefit Premium,$99.99,99.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,4,Musclefit Premium,$14.99,14.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,5,Musclefit Premium,$59.99,59.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,6,Musclefit Premium,$99.99,99.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,7,Musclefit Premium,$29.99,29.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,8,Musclefit Premium,$14.99,14.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,9,Musclefit Premium,$49.99,49.99,AUD,unknown,not_inferable,
+6479605427,Workout Planner MuscleFit,programs_coaching,2,au,10,Musclefit Premium,$59.99,59.99,AUD,unknown,not_inferable,
 839432729,HASfit: Home Workout Programs,programs_coaching,2,us,1,HASfit Subscription One Month,$6.99,6.99,USD,monthly,iap_name,monthly
 839432729,HASfit: Home Workout Programs,programs_coaching,2,us,2,HASfit Subscription One Year,$49.99,49.99,USD,annual,iap_name,annual
+839432729,HASfit: Home Workout Programs,programs_coaching,2,au,1,HASfit Subscription One Month,$9.99,9.99,AUD,monthly,iap_name,monthly
+839432729,HASfit: Home Workout Programs,programs_coaching,2,au,2,HASfit Subscription One Year,$69.99,69.99,AUD,annual,iap_name,annual
 1563460661,LEAN with Lilly,programs_coaching,2,us,1,Monthly Subscription,$22.99,22.99,USD,monthly,iap_name,monthly
 1563460661,LEAN with Lilly,programs_coaching,2,us,2,Quarterly Subscription,$52.99,52.99,USD,quarterly,iap_name,quarterly
 1563460661,LEAN with Lilly,programs_coaching,2,us,3,Annual Subscription,$158.99,158.99,USD,annual,iap_name,annual
@@ -1566,18 +1651,18 @@ app_id,app_title,segment,tier,country,iap_rank,iap_name,price_text,price,currenc
 1574460221,JustFit: Lazy Workout & Fit,massmarket_home_workout,1,us,10,JustFit Quarterly Vip,$29.99,29.99,USD,quarterly,iap_name,quarterly
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,1,Workout Premium,$59.99,59.99,USD,unknown,not_inferable,
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,2,Workout Premium,$69.99,69.99,USD,unknown,not_inferable,
-1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,3,Premium Upgrade,$19.99,19.99,USD,unknown,not_inferable,
+1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,3,Premium Upgrade,$19.99,19.99,USD,monthly,pricing_matrix_note04,
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,4,Premium Upgrade,$59.99,59.99,USD,unknown,not_inferable,
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,5,Premium Upgrade,$14.99,14.99,USD,unknown,not_inferable,
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,6,Workout Premium,$14.99,14.99,USD,unknown,not_inferable,
-1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,7,Gym Workout Premium,$19.99,19.99,USD,unknown,not_inferable,
+1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,7,Gym Workout Premium,$19.99,19.99,USD,monthly,pricing_matrix_note04,
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,8,Workout Premium,$89.99,89.99,USD,unknown,not_inferable,
 1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,9,Monthly,$19.99,19.99,USD,monthly,iap_name,monthly
-1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,10,Gymverse Premium,$119.99,119.99,USD,unknown,not_inferable,
+1048454034,Gymverse: Gym Workout Planner,massmarket_home_workout,1,us,10,Gymverse Premium,$119.99,119.99,USD,annual,pricing_matrix_note04,
 1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,1,1 Month Subscription,$19.99,19.99,USD,monthly,iap_name,monthly
 1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,2,Muscle Booster Premium,$59.99,59.99,USD,unknown,not_inferable,
 1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,3,3 Month Subscription,$29.99,29.99,USD,quarterly,iap_name,quarterly
-1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,4,Muscle Booster Workout Premium,$19.99,19.99,USD,unknown,not_inferable,
+1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,4,Muscle Booster Workout Premium,$19.99,19.99,USD,monthly,pricing_matrix_note04,
 1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,5,3 Month Subscription,$29.99,29.99,USD,quarterly,iap_name,quarterly
 1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,6,1 Year Premium,$59.99,59.99,USD,annual,iap_name,annual
 1446447749,Muscle Booster Workout Tracker,massmarket_home_workout,1,us,7,Premium Bundle,$29.99,29.99,USD,one_off,iap_name,one_off

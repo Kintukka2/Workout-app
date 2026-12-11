@@ -121,7 +121,11 @@ treino treinos academia aluno exercicio casa acompanhe supporter all one'''.spli
 
 
 def title_tokens(t):
-    return [w for w in re.findall(r"[a-z0-9]+(?:'[a-z]+)?", t.lower().replace('・', ' ')) if w not in STOP]
+    return [w for w in re.findall(r"[^\W_]+(?:'[^\W_]+)?", t.lower().replace('・', ' ')) if w not in STOP]
+
+
+# brand names made only of generic fitness words (the token rule alone would call these titles generic)
+GENERIC_WORD_BRANDS = ('Smart Fit', 'Personal Virtual', 'Treino', 'The Body Coach', 'My Workout Plan', 'Gym Day')
 
 
 def title_separator(t):
@@ -133,8 +137,9 @@ def title_separator(t):
 
 IMPERATIVE = set('''plan track build lose get take log lift train record optimize optimise sweat join enjoy download
 access reach manage show stop learn workout achieve glow find stay burn have try start make unlock transform discover
-improve boost reserve book use want work'''.split())
-SUPERLATIVE = re.compile(r"\b(most|ultimate|#1|no\. ?1|number one|best|cleanest|leading|smartest|easiest|fastest|ever)\b", re.I)
+improve boost reserve book use work'''.split())
+SUPERLATIVE = re.compile(r"(\b(most|ultimate|no\. ?1|number one|best|cleanest|leading|smartest|easiest|fastest)\b|#1)", re.I)
+FUNCTION_WORDS = set('a an the to for with and your you in at of that is are how it on by from our my or'.split())
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿\U0001F1E6-\U0001F1FF]')
 
 
@@ -143,13 +148,19 @@ def summary_features(s, title):
     low = s.lower()
     words = re.findall(r"[A-Za-z0-9#×']+", s)
     first = words[0].lower() if words else ''
+    second = words[1].lower() if len(words) > 1 else ''
+    imperative = first in IMPERATIVE
+    if first == 'workout':  # usually a noun ("Workout tracker ..."); a verb only in "Workout with / at ..."
+        imperative = second in ('with', 'at', 'anytime', 'anywhere')
+    if first == 'access' and second == 'to':
+        imperative = False
     brand = [w for w in title_tokens(title) if w not in GENERIC]
     f = {
         'summary_len': len(s),
         'summary_words': len(words),
         'sum_near_limit': len(s) >= 75,
         'sum_short': 0 < len(s) <= 35,
-        'sum_imperative_start': first in IMPERATIVE,
+        'sum_imperative_start': imperative,
         'sum_question': '?' in s,
         'sum_exclaim': '!' in s,
         'sum_superlative': bool(SUPERLATIVE.search(s)),
@@ -171,7 +182,9 @@ def summary_features(s, title):
         'sum_brand_in_summary': any(re.search(r'\b' + re.escape(b) + r'\b', low) for b in brand if len(b) > 2),
     }
     verbs = re.search(r"\b(is|are|has|have|helps?|lets?|gives?|tells?|makes?|keeps?|plans|picks)\b", low)
-    seps = len(re.findall(r'[|,&:]', s))
+    seps = len(re.findall(r'[|,&:.]', s.rstrip('.!')))
+    fw_share = sum(1 for w in words if w.lower() in FUNCTION_WORDS) / len(words) if words else 0
+    f['sum_function_word_share'] = round(fw_share, 2)
     if not s:
         formula = 'empty'
     elif f['sum_question']:
@@ -184,8 +197,8 @@ def summary_features(s, title):
         formula = 'companion_promise'
     elif re.search(r'\bofficial\b', low) or (f['sum_brand_in_summary'] and verbs):
         formula = 'brand_statement'
-    elif not verbs and (seps >= 2 or (seps >= 1 and len(words) <= 6) or len(words) <= 4):
-        formula = 'keyword_stack'
+    elif not verbs and fw_share <= 0.12 and (seps >= 1 or len(words) <= 5):
+        formula = 'keyword_stack'  # a list of search terms with (almost) no function words
     else:
         formula = 'descriptor_statement'
     f['summary_formula'] = formula
@@ -476,7 +489,7 @@ for _, s in aset.iterrows():
     r['title_len'] = len(t)
     r['title_words'] = len(t.split())
     r['title_separator'] = title_separator(t)
-    r['title_generic_only'] = bool(toks) and all(w in GENERIC for w in toks)
+    r['title_generic_only'] = bool(toks) and all(w in GENERIC for w in toks) and not t.startswith(GENERIC_WORD_BRANDS)
     r['title_brand_tokens'] = ' '.join(w for w in toks if w not in GENERIC)
     for kw in ('gym', 'workout', 'tracker', 'log', 'planner', 'plan', 'fitness', 'ai', 'home', 'coach', 'trainer', 'strength', 'women'):
         r[f'title_kw_{kw}'] = any(w == kw or (kw in ('workout', 'plan') and w == kw + 's') for w in toks)
@@ -519,12 +532,35 @@ def parse_released(txt):
     return dt.date(int(mt.group(3)), MONTHS[mt.group(1)], int(mt.group(2))) if mt and mt.group(1) in MONTHS else None
 
 
+def dev_portfolio(dev_id, name):
+    """Union of the developer-page lists: the name-addressed page first (second pass, numeric ids and home-storefront
+    retries), then the first-pass page. For numeric ids only entries carrying the same developer name are kept."""
+    out, seen, status, capped, countries = [], set(), [], False, []
+    for tag, folder in (('name_page', 'developer_byname'), ('first_page', 'developer')):
+        rec = jload(RAW / folder / f'{dev_key(dev_id)}.json')
+        if not rec:
+            continue
+        status.append(f"{tag}:{rec.get('status')}")
+        if rec.get('status') != 'ok':
+            continue
+        capped = capped or bool(rec.get('capped_at_250'))
+        countries.append(rec.get('country', 'us'))
+        for x in rec.get('apps') or []:
+            if not x.get('appId') or x['appId'] in seen:
+                continue
+            if tag == 'name_page' and dev_id.isdigit() and x.get('developer') != name:
+                continue
+            seen.add(x['appId'])
+            out.append(x)
+    return out, '; '.join(status) or 'not_fetched', capped, '/'.join(sorted(set(countries)))
+
+
 dev_rows, dev_app_rows = [], []
 dev_of_app = {}
 for dev_id, grp in aset.groupby('developer_id', sort=False):
-    rec = jload(RAW / 'developer' / f'{dev_key(dev_id)}.json') or {}
     name = grp.iloc[0]['developer']
-    page_apps = rec.get('apps') or []
+    page_apps, page_status, page_capped, page_country = dev_portfolio(dev_id, name)
+    rec = {'status': page_status, 'capped_at_250': page_capped}
     page_ids = [a['appId'] for a in page_apps]
     set_ids = list(grp['app_id'])
     # union: apps on the developer page plus set apps of the same developer id that the page did not return
@@ -557,7 +593,8 @@ for dev_id, grp in aset.groupby('developer_id', sort=False):
             if rd:
                 rel_years.append(rd.year)
             upd = dt.datetime.fromtimestamp(d['updated'] / 1000, dt.timezone.utc).date() if d.get('updated') else None
-            row.update({'genre_id': d.get('genreId'), 'max_installs': mi, 'installs_bucket': d.get('installs'), 'ratings': d.get('ratings'),
+            row.update({'detail_storefront': (jload(FIRST / f'{aid}.json') or jload(RAW / 'apps' / f'{aid}.json') or {}).get('detail_country'),
+                        'genre_id': d.get('genreId'), 'max_installs': mi, 'installs_bucket': d.get('installs'), 'ratings': d.get('ratings'),
                         'score': round(d['score'], 3) if d.get('score') else None, 'free': d.get('free'), 'offers_iap': bool(d.get('offersIAP')),
                         'ad_supported': bool(d.get('adSupported')), 'released_date': str(rd) if rd else '', 'updated_date': str(upd) if upd else '',
                         'segment_first_wave': master.get(aid, {}).get('segment', '')})
@@ -567,7 +604,7 @@ for dev_id, grp in aset.groupby('developer_id', sort=False):
     dev_rows.append({
         'developer': name, 'developer_id': dev_id, 'developer_country': master[set_ids[0]].get('developer_country') or '',
         'high_volume_publisher': name in hv_pubs,
-        'developer_page_status': rec.get('status', 'not_fetched'),
+        'developer_page_status': rec.get('status', 'not_fetched'), 'developer_page_storefront': page_country,
         'apps_in_set': len(set_ids), 'set_segments': '; '.join(f'{k} {v}' for k, v in seg_counts.most_common()),
         'apps_on_developer_page': len(page_ids), 'developer_page_capped_at_250': bool(rec.get('capped_at_250')),
         'set_apps_missing_from_page': sum(1 for a in set_ids if a not in page_ids),
@@ -812,7 +849,7 @@ if len(E):
                                                  'in_degree_top80_sources', 'in_degree_other_developers', 'rail_in_degree', 'mean_rank', 'source_segments', 'community'])
 write_csv('gp_developer_portfolios.csv', D)
 write_csv('gp_developer_portfolio_apps.csv', DA, ['developer', 'developer_id', 'app_id', 'title', 'on_developer_page', 'page_rank', 'in_app_set', 'listing_source',
-                                                  'genre_id', 'max_installs', 'installs_bucket', 'ratings', 'score', 'free', 'offers_iap', 'ad_supported',
+                                                  'detail_storefront', 'genre_id', 'max_installs', 'installs_bucket', 'ratings', 'score', 'free', 'offers_iap', 'ad_supported',
                                                   'released_date', 'updated_date', 'segment_first_wave'])
 
 # ------------------------------------------------------------------------------------------------------------
@@ -1038,7 +1075,7 @@ form = (T.groupby(['summary_formula', 'segment']).size().unstack(fill_value=0).r
 form['ALL'] = form.sum(axis=1)
 form = form.sort_values('ALL', ascending=False).reset_index()
 write_csv('gp_summary_formulas.csv', form)
-sum_flags = [c for c in T.columns if c.startswith('sum_')]
+sum_flags = [c for c in T.columns if c.startswith('sum_') and c != 'sum_function_word_share']
 write_csv('gp_summary_features_by_segment.csv', summarise_flags(GROUPS, sum_flags, 'summary_feature_share_of_apps_pct'))
 vocab = collections.defaultdict(collections.Counter)
 bigr = collections.defaultdict(collections.Counter)

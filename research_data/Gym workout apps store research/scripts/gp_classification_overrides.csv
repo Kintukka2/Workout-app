@@ -1,1 +1,110 @@
 app_id,segment,subsegment,note
+com.gotokeep.keep.intl,programs_coaching,brand_or_influencer,Keep: course / coach content platform not a lifting log
+com.mapmyfitness.android2,other_fitness,running,GPS multi-sport activity tracker
+com.motorola.health,wearable_platform_equipment,brand_platform,Motorola device health app
+com.bpmhealth.boostcamp,programs_coaching,program_library,Program library with built-in tracker (brand term in brief)
+com.stronglifts.app,strength_tracker,tracker,Logging app for the 5x5 program (same treatment as other 5x5 loggers)
+com.caliberfitness.app,programs_coaching,human_coaching,Coaching brand; free tracker is the funnel
+com.fitbod.fitbod,ai_planner,ai_planner,Algorithmic workout generator
+com.mih.planfit,ai_planner,ai_planner,AI gym workout planner
+com.nike.ntc,programs_coaching,brand_or_influencer,Brand training app
+com.freeletics.lite,programs_coaching,brand_or_influencer,Brand training app with coach programs
+com.kaylaitsines.sweatwithkayla,programs_coaching,brand_or_influencer,Influencer program app
+com.thebodycoach,programs_coaching,brand_or_influencer,Joe Wicks programs
+com.celassimplicity.toneandsculptapp,programs_coaching,brand_or_influencer,Influencer program app
+com.cc.alive,programs_coaching,brand_or_influencer,Influencer program app
+nz.co.madfit,programs_coaching,brand_or_influencer,Influencer program app
+uni.cbum,programs_coaching,brand_or_influencer,Athlete brand program app
+app.growwithjo.diet.fitness,programs_coaching,brand_or_influencer,Influencer program app
+com.fiton.android,programs_coaching,classes_on_demand,On-demand class library
+com.studio.obe,programs_coaching,classes_on_demand,On-demand class library
+com.btfit,programs_coaching,classes_on_demand,Online classes from a gym brand
+com.beachbody.bod,programs_coaching,classes_on_demand,Brand program / class library
+com.squats.fittr,programs_coaching,human_coaching,Online coaching marketplace
+com.repeat.fitnesscoaching,programs_coaching,human_coaching,Online coaching
+com.yourtrainer.app,programs_coaching,human_coaching,Online coaching
+fitness.fitprosport,programs_coaching,plans_programs,Gym plan and exercise library
+air.com.musclemotion.strength.mobile,programs_coaching,exercise_library,Exercise anatomy library
+com.rifat.ppl.push_pull_legs,programs_coaching,plans_programs,Fixed PPL program
+app.totality.ppl,programs_coaching,plans_programs,Fixed PPL program
+com.dogabayram.fitppl,strength_tracker,tracker,PPL routine tracker
+com.amomedia.madmuscles,massmarket_home_workout,gym_variant,Quiz-funnel plan app from a mass-market publisher
+com.amapps.msga,massmarket_home_workout,home_generic,Low-impact guided home plans
+com.madbarz.madbarzApp,niche_discipline,calisthenics,Bodyweight / street workout
+com.caliverseapps.caliverse,niche_discipline,calisthenics,Calisthenics
+net.smartwod.workouts,niche_discipline,crossfit_wod,WOD generator
+com.jtsstrength.juggernautai,ai_planner,ai_planner,AI powerlifting / powerbuilding programming
+com.sportable.sportable_white_label_app.allinclusivefitness,gym_chain_member,chain_or_club,German gym chain Ai Fitness (name is not artificial intelligence)
+com.anytimefitness.userapp,gym_chain_member,chain_or_club,Anytime Fitness member app
+com.modeaiconsulting.anytimefitness.prod,gym_chain_member,chain_or_club,Anytime Fitness onboarding programme
+com.fortram.pratiqueemcasa,gym_chain_member,chain_or_club,Brazilian gym chain
+com.oplayer.msmartfit,wearable_platform_equipment,device_companion,Smartwatch companion
+com.netpulse.mobile.cleverfiteu,gym_chain_member,white_label_club_app,Gym chain app on EGYM platform
+com.netpulse.mobile.whittlesea,gym_chain_member,white_label_club_app,Leisure centre app on EGYM platform
+com.gympass,gym_chain_member,access_aggregator,Corporate gym-access network
+com.totalpassmobile,gym_chain_member,access_aggregator,Corporate gym-access network
+com.classpass.classpass,gym_chain_member,access_aggregator,Class / gym pass marketplace
+com.mindbodyonline.connect,gym_chain_member,access_aggregator,Class booking marketplace
+com.urbansportsclub,gym_chain_member,access_aggregator,Multi-venue membership
+de.hansefit.mobileapp,gym_chain_member,access_aggregator,Corporate fitness network
+com.india.fitpass,gym_chain_member,access_aggregator,Multi-gym pass
+br.com.w12.evobeta,coaching_platform_b2b,gym_software_member_app,Multi-tenant member app of EVO gym software
+com.pacto,coaching_platform_b2b,gym_software_member_app,Multi-tenant member app of Pacto gym software
+com.sistemasca.scaaluno,coaching_platform_b2b,gym_software_member_app,Multi-tenant member app of SCA gym software
+com.sistemasca.scafit,coaching_platform_b2b,gym_software_member_app,Multi-tenant member app of SCA gym software
+io.noexcuse.android,coaching_platform_b2b,gym_software_member_app,Multi-tenant member app (Magicline MySports)
+com.fliipmobileapp,coaching_platform_b2b,gym_software_member_app,Multi-tenant class booking app
+com.voltathletics.NativeApplication,coaching_platform_b2b,team_training_platform,Team strength and conditioning platform
+com.peaksware.trainingpeaks,other_fitness,running,Endurance training platform
+com.athletica.ai,other_fitness,running,Endurance training plans
+app.intervalcoach.android,other_fitness,running,Endurance interval training
+com.stt.android,other_fitness,running,GPS sports tracker
+org.cagnulen.qdomyoszwift,wearable_platform_equipment,connected_equipment,Bridge app for Bluetooth cardio machines
+com.merit.sport,wearable_platform_equipment,connected_equipment,Smart home-gym equipment app
+com.powerplate.powerplateapp,wearable_platform_equipment,connected_equipment,Vibration platform equipment app
+com.starmax.runmefit,wearable_platform_equipment,device_companion,Smartwatch companion
+esiapp.aaa,out_of_scope,health_medical,Health scheme appointments
+com.cardiolens.pulse.camera,out_of_scope,health_medical,Camera heart-rate measurement
+jp.co.omron.healthcare.omron_connect,out_of_scope,health_medical,Blood pressure monitor companion
+com.omronhealthcare.omronconnect,out_of_scope,health_medical,Blood pressure monitor companion
+com.adityabirlahealth.insurance,out_of_scope,health_medical,Health insurance app
+com.heliosx.medexpress,out_of_scope,health_medical,Weight-loss medication companion
+dk.livalife.livauk,out_of_scope,health_medical,Clinical lifestyle programme
+com.sdf.untitled,out_of_scope,meditation_sleep_mental,Meditation content
+com.rituals.mindoasis,out_of_scope,meditation_sleep_mental,Relaxation content
+com.paulmckenna.pmk3,out_of_scope,meditation_sleep_mental,Hypnosis content
+com.aclo.lockin,out_of_scope,meditation_sleep_mental,Habit tracker
+com.thehutgroup.ecommerce.myprotein,out_of_scope,non_fitness,Supplement shop
+life.simple,nutrition_adjacent,fasting,Fasting / weight-loss coach
+com.nhs.weightloss,nutrition_adjacent,diet_program,Diet and activity plan
+com.seekhoai.android,nutrition_adjacent,diet_program,Diet coaching
+uk.co.ourpath.android,nutrition_adjacent,diet_program,Weight-loss programme
+com.AppetiteApp,nutrition_adjacent,diet_program,Meal delivery weight-loss plan
+com.glodin.WorkoutApp,ai_planner,ai_planner,AI workout and meal planner
+tv.uscreen.walkathome,other_fitness,walking_steps,Walking workout videos
+com.hasz.gymrats.app,other_fitness,general_fitness,Group activity challenge tracker
+com.gen.workoutme,massmarket_home_workout,home_generic,Mass-market home workout / wellness plans
+com.centr.app,programs_coaching,brand_or_influencer,Celebrity brand training app
+net.workoutinc.hiit_high_intensity_workouts,massmarket_home_workout,home_generic,HIIT plans app
+juanjo.orificeplatecalculator3,out_of_scope,non_fitness,Engineering calculator
+com.vandersw.fivebyfive,strength_tracker,tracker,5x5 program logger
+com.trei.no,coaching_platform_b2b,coach_or_gym_software,Training app for gyms and personal trainers
+com.daxko.club.automation.healthtrax,gym_chain_member,white_label_club_app,Club member app
+com.myhexfit.app,coaching_platform_b2b,coach_client_platform,Client app of a coach / clinic platform
+com.woldream.fivefive_original,strength_tracker,tracker,5x5 program logger
+com.bibire.simple5x5,strength_tracker,tracker,5x5 program logger
+com.tracerofficial,other_fitness,walking_steps,Rewards for walking / healthy habits
+com.alphabet.step.luckygo,other_fitness,walking_steps,Step rewards
+io.yuka.android,nutrition_adjacent,food_scanner,Food scanner
+com.the.pump,programs_coaching,brand_or_influencer,Celebrity brand training app
+com.yesoulchina.international.bicycle,wearable_platform_equipment,connected_equipment,Connected bike app
+com.pureai.com,nutrition_adjacent,food_scanner,Food scanner
+com.oplayer.orunningplus,wearable_platform_equipment,device_companion,Smartwatch companion
+com.ido.hama,wearable_platform_equipment,device_companion,Smartwatch companion
+com.gc.teammanager,out_of_scope,non_fitness,Youth sports team management
+vc.eucalyptus.hers,out_of_scope,health_medical,Weight-loss telehealth
+vc.eucalyptus.hims,out_of_scope,health_medical,Weight-loss telehealth
+br.com.ultraacademia.app,gym_chain_member,chain_or_club,Brazilian gym member app
+com.fit.fitletic,other_fitness,general_fitness,Social multi-activity tracker
+br.com.personalvirtual,programs_coaching,human_coaching,Remote personal trainers
+com.risenewhero.mobile,niche_discipline,rep_counter_single_exercise,Camera rep-counting home game

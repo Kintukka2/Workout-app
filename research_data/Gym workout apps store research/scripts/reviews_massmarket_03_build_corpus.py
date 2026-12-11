@@ -74,6 +74,39 @@ def blank_signoff(s):
     return s[:m.start("name")] + "[name]" + s[m.end("name"):], 1
 
 
+# sign-offs that are not at the very end ("sincerely <Name> from ...", "- <First> <Last> (..."), another reviewer's
+# handle quoted in the text ("<CamelCaseHandle> said the same thing") and @handles
+SIGNOFF_MID_RE = re.compile(
+    r"((?:[Ss]incerely|[Rr]egards|[Ss]igned|[Yy]ours(?: truly)?)[,!.]?\s+)([A-Z][a-z'\u2019-]+(?:\s+[A-Z][a-z'\u2019-]+){0,2})(?=\s+(?:from\b|\())"
+    r"|([-\u2013\u2014~]\s*)([A-Z][a-z'\u2019-]+\s+[A-Z][a-z'\u2019-]+)(?=\s*\()")
+HANDLE_RE = re.compile(r"\b((?:[A-Z][a-z]+){2,4}\d*|[A-Za-z]+\d+[A-Za-z0-9]*)(?=\s+(?:said|says|wrote|mentioned|commented|posted)\b)")
+AT_HANDLE_RE = re.compile(r"(?<![\w.])@[A-Za-z0-9_]{3,}")
+BRANDS = set("""betterme justfit lazyfit madmuscles fitcoach musclebooster youtube chatgpt myfitnesspal fiton paypal tiktok iphone
+ipad whatsapp appstore playstore googleplay stronglifts fitnotes healthkit walkfit jefit gymverse planetfitness applewatch
+applehealth googlefit weightwatchers loseit instagram facebook""".split())
+
+
+def blank_inline_names(s):
+    n = 0
+
+    def mid(m):
+        nonlocal n
+        n += 1
+        return (m.group(1) or m.group(3)) + "[name]"
+
+    def handle(m):
+        nonlocal n
+        if m.group(1).lower() in BRANDS:
+            return m.group(1)
+        n += 1
+        return "[name]"
+
+    s = SIGNOFF_MID_RE.sub(mid, s)
+    s = HANDLE_RE.sub(handle, s)
+    s, k = AT_HANDLE_RE.subn("[name]", s)
+    return s, n + k
+
+
 SELF_INTRO_RE = re.compile(r"(\b[Mm]y name(?: is|'s| -|:)\s+)([A-Z][a-z'\u2019-]+(?:\s+[A-Z][a-z'\u2019.-]+){0,2})")
 N_SIGNOFF = [0]
 
@@ -87,6 +120,8 @@ def clean(s, review_text=False):
         s, n = blank_signoff(s)
         N_SIGNOFF[0] += n
         s, n = SELF_INTRO_RE.subn(lambda m: m.group(1) + "[name]", s)     # "my name is First Last"
+        N_SIGNOFF[0] += n
+        s, n = blank_inline_names(s)
         N_SIGNOFF[0] += n
     return s or None
 
@@ -136,6 +171,52 @@ def clean_reply(s):
         s = m.group(1) + "[name]" + s[m.end():]
     s = REPLY_VOCATIVE_RE.sub(lambda m: m.group(1) if (m.group(1).lower() in VOCATIVE_OK or m.group(1).lower() in REPLY_NOT_NAME) else "[name]", s)
     return s
+
+
+def sync_cache_with_corpus():
+    """Write the blanked titles / texts of the corpus back into the cached pages, so that the cache holds no more
+    personal data than the corpus (idempotent; run after main())."""
+    corpus = {}
+    with gzip.open(CORPUS, "rt", encoding="utf-8") as fh:
+        for l in fh:
+            r = json.loads(l)
+            corpus[(r["store"], r["country"], r["app_id"], r["rid"])] = r
+    n = 0
+    for p in glob.glob(os.path.join(RAW_DIR, "ios", "*", "*", "*.json.gz")):
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            d = json.load(fh)
+        cc, app_id = d["_meta"]["country"], d["_meta"]["app_id"]
+        changed = False
+        for e in d["entries"]:
+            rid_src = label(e, "id") or json.dumps(e, sort_keys=True)
+            rid = hashlib.sha1(f"ios:{rid_src}".encode()).hexdigest()[:16]
+            r = corpus.get(("app_store", cc, app_id, rid))
+            if not r:
+                continue
+            for k, f in (("title", "title"), ("content", "text")):
+                if isinstance(e.get(k), dict) and r[f] is not None and e[k].get("label") != r[f] and "[name]" in r[f]:
+                    e[k]["label"] = r[f]
+                    changed = True
+        if changed:
+            with gzip.open(p + ".tmp", "wt", encoding="utf-8") as fh:
+                json.dump(d, fh, ensure_ascii=False)
+            os.replace(p + ".tmp", p)
+            n += 1
+    for p in glob.glob(os.path.join(RAW_DIR, "gp", "*", "*.json")):
+        d = json.load(open(p, encoding="utf-8"))
+        app_id = d["_meta"]["app_id"]
+        changed = False
+        for x in d["reviews"]:
+            r = corpus.get(("google_play", "us", app_id, x["rid"]))
+            if r and r["text"] is not None and x.get("text") != r["text"] and "[name]" in r["text"]:
+                x["text"] = r["text"]
+                changed = True
+        if changed:
+            with open(p + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(d, fh)
+            os.replace(p + ".tmp", p)
+            n += 1
+    print("sync_cache_with_corpus: rewrote", n, "cached pages")
 
 
 def sanitize_gp_cache():
@@ -334,5 +415,7 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["--sanitize-gp-cache"]:
         sanitize_gp_cache()
+    elif sys.argv[1:] == ["--sync-cache"]:
+        sync_cache_with_corpus()
     else:
         main()

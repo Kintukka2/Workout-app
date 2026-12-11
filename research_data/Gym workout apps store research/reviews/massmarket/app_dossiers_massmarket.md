@@ -53,7 +53,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Android stability complaints on v12.10.0 (Dec 2026): "now I have to restart it 4 times before the workout comes up and shuts down in the middle of the workout." (Google Play, 2026-12-08, 1 star)
+1. Recurring Android crash and freeze complaints (53 bug mentions in the Play sample, June-December 2026): "now I have to restart it 4 times before the workout comes up and shuts down in the middle of the workout." (Google Play, 2026-12-08, 1 star)
 
 **Audience and prompted-review signals**
 
@@ -110,7 +110,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Android: exercise videos fail with error 152-15 (Dec 2025 onward): "Every video for the exercise is showing error 152-15." (Google Play, 2026-01-20, 2 stars) / "YT videos are unavailable for nearly all kinds of workout programs." (Google Play, 2026-06-21, 1 star)
+1. Android: exercise videos fail with error 152-15 (8 reviews, Dec 2025-Oct 2026): "Every video for the exercise is showing error 152-15." (Google Play, 2026-01-20, 2 stars) / "YT videos are unavailable for nearly all kinds of workout programs." (Google Play, 2026-06-21, 1 star)
 2. Android: app captures unrelated links: "everytime I click a zoom or googledrive link, this app opens unnecessarily" (Google Play, 2026-05-09, 1 star)
 
 **Audience and prompted-review signals**
@@ -404,7 +404,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. May 2026 (Android): history and achievements disappeared: "After 10 yrs of using all my statistics, achievements and workouts suddenly disappeared" (Google Play, 2026-05-25, 2 stars)
+1. May 2026 (Android): history and achievements disappeared (one report): "After 10 yrs of using all my statistics, achievements and workouts suddenly disappeared" (Google Play, 2026-05-25, 2 stars)
 
 **Audience and prompted-review signals**
 
@@ -550,7 +550,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Android crashes from Dec 2025 on v10.0.6, still reported in Aug 2026: "for the past month the app crashes constantly" (Google Play, 2026-01-03, 1 star) / "on Samsung S25 ultra the app crashes immediately after starting the workout video" (Google Play, 2026-06-22, 3 stars)
+1. Android crashes from Dec 2025 on v10.0.6, still reported in Aug 2026 (9 of 21 Play reviews since Dec 2025): "for the past month the app crashes constantly" (Google Play, 2026-01-03, 1 star) / "on Samsung S25 ultra the app crashes immediately after starting the workout video" (Google Play, 2026-06-22, 3 stars)
 
 **Audience and prompted-review signals**
 
@@ -722,8 +722,8 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Nov 2026 update: progress and guided module vanished: "two days ago, an update came and my entire progress and guided exercise module vanished" (Google Play, 2026-11-01, 2 stars)
-2. Mad Band tracker cannot be paired without a subscription: "the app DOES NOT have anywhere to actually add & sync the tracker" (Google Play, 2026-11-23, 1 star)
+1. Nov 2026 update: progress and guided module vanished (one report): "two days ago, an update came and my entire progress and guided exercise module vanished" (Google Play, 2026-11-01, 2 stars)
+2. Mad Band tracker cannot be paired without a subscription (one report): "the app DOES NOT have anywhere to actually add & sync the tracker" (Google Play, 2026-11-23, 1 star)
 
 **Developer responsiveness (quotes)**
 
@@ -879,7 +879,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Nov 2026 update: long waits before content opens: "I have to wait 1–2 minutes just to view it." (Google Play, 2026-11-30, 1 star)
+1. Nov 2026 update: long waits before content opens (one report): "I have to wait 1–2 minutes just to view it." (Google Play, 2026-11-30, 1 star)
 
 ## Six Pack in 30 Days (Leap Fitness) - named in the brief
 
@@ -923,7 +923,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Nov 2026 update: timers, rest and stretches changed: "The newest update was awful." (Google Play, 2026-11-24, 1 star)
+1. Nov 2026 update: timers, rest and stretches changed (one report): "The newest update was awful." (Google Play, 2026-11-24, 1 star)
 
 **Audience and prompted-review signals**
 
@@ -979,7 +979,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 **Notable incidents**
 
-1. Sept-Oct 2026 (v10): check-in and activity history lost: "Your upgrade deleted my check-ins & activities from 09/21/25 to 08/09/26." (Google Play, 2026-10-16, 1 star)
+1. Sept-Oct 2026 (v10): check-in and activity history lost (33 reviews after 15 Sep 2026): "Your upgrade deleted my check-ins & activities from 09/21/25 to 08/09/26." (Google Play, 2026-10-16, 1 star)
 2. June 2026: login outage: "I'm getting a 500 error." (Google Play, 2026-06-03, 5 stars)
 
 **Developer responsiveness (quotes)**

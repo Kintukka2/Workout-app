@@ -21,7 +21,7 @@ betterme|4bdfc8ed|complaint|Intro price then higher renewal; add-on charges|text
 betterme|c6367882|complaint|Price shown only after the onboarding quiz|text|wouldn't it be nicer to let us know in the beginning so we don't waste 10 minutes of our life's just to figure out we are to broke to get help
 betterme|c313265d|complaint|Web/Instagram sign-up, trial converted before first use|text|I signed up for a 7 day trial on IG and did not realize I had to download an app and create an account.
 betterme|42bace09|complaint|Workouts lack sets, reps and pacing control|text|They do not give numbers of sets or reps for each exercise
-betterme|294ba205|incident|Android stability complaints on v12.10.0 (Dec 2026)|text|now I have to restart it 4 times before the workout comes up and shuts down in the middle of the workout.
+betterme|294ba205|incident|Recurring Android crash and freeze complaints (53 bug mentions in the Play sample, June-December 2026)|text|now I have to restart it 4 times before the workout comes up and shuts down in the middle of the workout.
 betterme|deb64a2c|request|Weight logging and free exercise order for gym use|text|they are missing essential features such as weight logging in the workouts
 betterme|deb64a2c|request|Weight logging and free exercise order for gym use|text|if you need to do exercises out of order due to a busy gym etc you can't just move to a different exercise
 betterme|9448ba8a|request|Favourites / saved workouts|text|there is no way to save favourites or find the ones you liked
@@ -46,8 +46,8 @@ workout_for_women|a38275ca|complaint|AI-generated imagery replaced real models|t
 workout_for_women|9da84979|complaint|AI-generated imagery replaced real models|text|not some cheesy AI mockups showing unrealistic images
 workout_for_women|b9f54e1d|complaint|Full-screen ads (Android)|text|the ad takes up my entire screen, leaving nowhere to close it
 workout_for_women|7d601651|complaint|Trial converted without a clear reminder|text|I was charged afterward without a clear enough reminder.
-workout_for_women|37556b2e|incident|Android: exercise videos fail with error 152-15 (Dec 2025 onward)|text|Every video for the exercise is showing error 152-15.
-workout_for_women|b05c95d0|incident|Android: exercise videos fail with error 152-15 (Dec 2025 onward)|text|YT videos are unavailable for nearly all kinds of workout programs.
+workout_for_women|37556b2e|incident|Android: exercise videos fail with error 152-15 (8 reviews, Dec 2025-Oct 2026)|text|Every video for the exercise is showing error 152-15.
+workout_for_women|b05c95d0|incident|Android: exercise videos fail with error 152-15 (8 reviews, Dec 2025-Oct 2026)|text|YT videos are unavailable for nearly all kinds of workout programs.
 workout_for_women|068df982|incident|Android: app captures unrelated links|text|everytime I click a zoom or googledrive link, this app opens unnecessarily
 workout_for_women|068df982|responsiveness|No answer from support (Android)|text|I contacted the support 3 times in 3 months. no response at all.
 workout_for_women|8f99fcd7|responsiveness|No answer from support (Android)|text|You cannot get a hold of anyone especially if you have an issue!
@@ -146,7 +146,7 @@ seven|243926d6|complaint|Repeated subscribe prompts|text|There needs to be a nev
 seven|10a1d4a2|complaint|Too intense for true beginners|text|throws you into high intensity workouts that are way too much for someone just starting out.
 seven|c4fb9079|complaint|Accidental annual purchase via Apple Pay|text|there's a button you can accidentally press and it automatically signs you up for a one year paid for subscription
 seven|51d39f2d|complaint|Android version has fewer features|text|Terrible for android users. Most of the features aren't available.
-seven|650f0271|incident|May 2026 (Android): history and achievements disappeared|text|After 10 yrs of using all my statistics, achievements and workouts suddenly disappeared
+seven|650f0271|incident|May 2026 (Android): history and achievements disappeared (one report)|text|After 10 yrs of using all my statistics, achievements and workouts suddenly disappeared
 seven|1ae00bde|request|Weightlifting training|text|can you add a weightlifting training?
 seven|d3fdc504|request|Editable plan calendar|text|Cannot manually manage the workouts in the plan calendar.
 seven|eb3f45d8|segment|Paying user describes repeated review prompts|title|Continually get messages to leave a review
@@ -182,8 +182,8 @@ fitcoach|c3d22b57|complaint|Web subscription not visible in Apple settings|text|
 fitcoach|919322e4|complaint|Upsell screen charges when skipped (reviewer account)|text|If you choose to SKIP the offer (like I did), the system will select the SUBSCRIBE feature regardless and process the $69.99!!!
 fitcoach|7a346acc|complaint|Money-back guarantee with conditions|text|We do have a money-back guarantee, but it's regulated by the following condition
 fitcoach|3a41850d|complaint|Lost control over own schedule|text|I lost my motivation with this app when I could no longer make my own schedule and workout mix.
-fitcoach|947694e5|incident|Android crashes from Dec 2025 on v10.0.6, still reported in Aug 2026|text|for the past month the app crashes constantly
-fitcoach|a197b916|incident|Android crashes from Dec 2025 on v10.0.6, still reported in Aug 2026|text|on Samsung S25 ultra the app crashes immediately after starting the workout video
+fitcoach|947694e5|incident|Android crashes from Dec 2025 on v10.0.6, still reported in Aug 2026 (9 of 21 Play reviews since Dec 2025)|text|for the past month the app crashes constantly
+fitcoach|a197b916|incident|Android crashes from Dec 2025 on v10.0.6, still reported in Aug 2026 (9 of 21 Play reviews since Dec 2025)|text|on Samsung S25 ultra the app crashes immediately after starting the workout video
 fitcoach|f52a43f4|request|See the product before paying|text|I couldn’t even see the capabilities it had without me making a profile and paying for it
 fitcoach|69f43b67|request|Screen mirroring to a TV|title|Please Add Screen Mirroring Capabilities
 fitcoach|ea1c75ee|responsiveness|Reply confirms there is no free trial|reply|While we don’t offer free trials right now
@@ -226,8 +226,8 @@ madmuscles|9ab64f44|complaint|Meal plans, coach and extra programmes cost extra|
 madmuscles|3c34d9c7|complaint|Cancellation and refunds need repeated e-mails|text|they just keep asking for more information in order to process the cancellation
 madmuscles|99e63c10|complaint|Cancellation and refunds need repeated e-mails|text|they kept sending the same automated replies and trying to upsell me
 madmuscles|53ec1800|complaint|Content judged no better than free apps|text|all these exercises are available in free app, just a big waste
-madmuscles|05093771|incident|Nov 2026 update: progress and guided module vanished|text|two days ago, an update came and my entire progress and guided exercise module vanished
-madmuscles|c14dccb8|incident|Mad Band tracker cannot be paired without a subscription|text|the app DOES NOT have anywhere to actually add & sync the tracker
+madmuscles|05093771|incident|Nov 2026 update: progress and guided module vanished (one report)|text|two days ago, an update came and my entire progress and guided exercise module vanished
+madmuscles|c14dccb8|incident|Mad Band tracker cannot be paired without a subscription (one report)|text|the app DOES NOT have anywhere to actually add & sync the tracker
 madmuscles|ca877499|request|Several programmes at once|text|it would be better if we can have more than one workout programs for different disciplines
 madmuscles|ca86d930|request|Casting to TV and tablet support|text|can't cast to tv or work on my tablet
 madmuscles|a2898e3b|request|Slow-motion demonstrations for first-timers|text|Multiple movements are to be explained in slow motion so that first timer may emulate the exercise.
@@ -291,7 +291,7 @@ vgfit|b01b8cee|complaint|Long-time users object to the subscription model|text|A
 vgfit|c6a92cef|complaint|Lifetime purchases reported not honoured|text|I have purchased this app for life in 2018. now I can't restore the purchase
 vgfit|0ac3fa09|complaint|Lifetime purchases reported not honoured|text|They should honor the life time purchase as they promised and not have adds.
 vgfit|f697fa61|complaint|Data loss|text|it constantly loses data so your progress is lost
-vgfit|2822618d|incident|Nov 2026 update: long waits before content opens|text|I have to wait 1–2 minutes just to view it.
+vgfit|2822618d|incident|Nov 2026 update: long waits before content opens (one report)|text|I have to wait 1–2 minutes just to view it.
 vgfit|2617f30b|request|Export of workout logs|text|Needs the ability to export the workouts as a file.
 vgfit|572a1c7e|request|Calendar scheduling|text|the ability to add the workout to a calendar
 vgfit|542a86bb|request|Bring back the timer|text|I loved the app before they removed the timer.
@@ -309,7 +309,7 @@ six_pack|09c5be53|complaint|Ads shown to paying subscribers|text|even a subscrip
 six_pack|bc5234d3|complaint|Paywall on levels that were free (iOS)|text|Then they added a premium which locked 2/3 difficulty/stages
 six_pack|a5fd0b57|complaint|Long survey before the subscription screen|text|Made me do a long drawn out survey with many of the questions being complete nonsense only to hit me up for money
 six_pack|6a345a97|complaint|Same exercises every day|text|it’s pretty much the same exercises day after day
-six_pack|0b5ddfde|incident|Nov 2026 update: timers, rest and stretches changed|text|The newest update was awful.
+six_pack|0b5ddfde|incident|Nov 2026 update: timers, rest and stretches changed (one report)|text|The newest update was awful.
 six_pack|274652ca|request|Continuous progression instead of restarting at day 1|text|restarting a training plan from Day 1 every 30 days can feel repetitive and doesn’t reflect real progression
 six_pack|f2088fc4|request|Sync across devices|text|streaks do not auto sync across devices
 six_pack|a9bb77a7|request|No ads in the middle of a workout|text|pls remove the ads from Between the workouts
@@ -330,7 +330,7 @@ planet_fitness|66cd23d5|complaint|Membership billing: late fees, annual fee, no 
 planet_fitness|76c65105|complaint|Membership billing: late fees, annual fee, no manual payment|text|No warning of annual fee until its already taken
 planet_fitness|eab4117b|complaint|Hard to pause or cancel a membership|text|Very difficult to dispute unauthorized charges, pause payments, or cancel your membership.
 planet_fitness|07896b81|complaint|New members feel lost on the gym floor|text|How do l know what to do? I am new to this world.
-planet_fitness|a6e185e7|incident|Sept-Oct 2026 (v10): check-in and activity history lost|text|Your upgrade deleted my check-ins & activities from 09/21/25 to 08/09/26.
+planet_fitness|a6e185e7|incident|Sept-Oct 2026 (v10): check-in and activity history lost (33 reviews after 15 Sep 2026)|text|Your upgrade deleted my check-ins & activities from 09/21/25 to 08/09/26.
 planet_fitness|e9162d36|incident|June 2026: login outage|text|I'm getting a 500 error.
 planet_fitness|9d4225a9|request|Watch app for check-in|text|Switching to a weekly rolling QR code for check-in is NOT a welcome change, especially since you inexplicably don't have a watch app.
 planet_fitness|20305fa6|request|Exercise library filtered by machine, muscle and club equipment|text|The exercise library is just a giant list of 600+ different things with no way to filter between machines and exercises or by muscles/groups.

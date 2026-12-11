@@ -127,3 +127,23 @@ Figures: embed the relevant charts. From a file in `reports/parts/` the path is
 - Give units, currency and country for every price (US dollars and the US
   storefront unless stated; Australian and UK prices where the notes have them).
 - Cite the note file for each claim and the original URL for key facts.
+
+## 6. Cross-part consistency (for the main report)
+
+The part writers found these differences between sources. Use the resolution
+given, and name the other figure where it matters.
+
+| Topic | Resolution |
+|---|---|
+| Hevy users | "More than 18 million" (company site, December 2026). The App Store listing text still says 15M+ and an October 2026 update said 17M. |
+| Hevy team size | About 28 (note 18), not about 10 (note 05). |
+| Chart ranks | Part 1's direct harvest of 11 December 2026 is canonical (for example Hevy #20 Google Play US grossing and #25 iOS US free; Strong #55 iOS US grossing). Note 03's ranks came from a third-party mirror. |
+| Gym / strength apps in the US top-100 grossing | 20 (App Store) and 21 (Google Play) by the cross-store registry. Note 03 counted 15 and 17 from a third-party mirror with a narrower definition. |
+| Price medians | The 240-listing App Store teardown (note 12) gives US monthly / annual medians of $9.49 / $39.99 for trackers, $14.99 / $79.99 for AI planners and $18.99 / $100.00 for program apps. Figure 9 is drawn from the 71-app pricing matrix (note 04) and shows $9.99 / $49.00, $15.49 / $79.99 and $18.49 / $109.99. Quote note 12 in text and say what Figure 9 is built from. |
+| Lifetime plans among trackers | 10 of 43 (note 12, listings) against 8 of 15 (note 04, hand-picked sample). Different samples. |
+| Future's coaching price | Sources give $129 to $399 a month (notes 05, 07, 20). Give the range. |
+| Fitbod | Funding is $4.66M or $5.3M depending on source. Annual recurring revenue of $38M is company-stated (December 2025). |
+| Gravl revenue | Founder-stated about $440K a month against a third-party estimate of about $100K a month. Show both. |
+| Strava developer API | One source reports a paid tier, another that it is free for now. State both. |
+| Classification | Freeletics and Arise are profiled as AI planners in Part 3 but classed as programs or mass-market in the registry. iOS tracker count is 1,492 (note 18) or 1,468 (registry). |
+| Size of the catalogue | 4,985 gym / strength apps surfaced on the App Store and 489 on Google Play. Not comparable: search returns 200 results per query on one store and 30 on the other. |

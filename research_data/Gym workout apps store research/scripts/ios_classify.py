@@ -4,18 +4,17 @@
 Every app gets a `category`; apps relevant to gym / strength / workout training
 additionally get one of the ten `segment` values (= the "universe").
 
-Decision procedure (applied in this order, first match wins unless noted):
-  0. manual override (ios_segment_overrides.csv) - reviewed by hand
-  1. primary genre Games -> not in universe
-  2. NAME rules   (the app title is the strongest signal)
+Decision procedure (first match wins):
+  0. manual override (ios_segment_overrides.csv) - hand-reviewed apps
+  1. store genre Games / Shopping / Finance ... -> not in universe
+  2. NAME rules (the app title is the strongest signal)
   3. DESCRIPTION rules (counts of distinct phrases per segment)
-  4. fallback: Health & Fitness / Sports apps with workout vocabulary ->
-     programs_coaching; other fitness activities -> other_fitness; everything
-     else -> not in universe.
-The rules only read name, developer / seller and description (plus the store
-genre to throw out games), as required by the brief.
+  4. fallback: workout apps -> programs_coaching; other activities ->
+     other_fitness; everything else -> not in universe.
+The rules read only name, developer / seller and description (plus the store
+genre to discard games and shopping apps), as the brief requires.
 
-Segments:
+Segments (the universe):
   strength_tracker            logging-first lifting trackers
   ai_planner                  algorithmic / AI workout generators, adaptive plans
   programs_coaching           program libraries, human coaching, influencer / brand apps
@@ -24,12 +23,14 @@ Segments:
   gym_chain_member            gym / studio operator member apps, class-booking
                               and gym-access memberships
   wearable_platform_equipment wearables, connected equipment, device companions
-  coaching_platform_b2b       software for coaches / gyms (multi-tenant platforms)
+  coaching_platform_b2b       multi-tenant software for coaches / gyms
   nutrition_adjacent          calorie / macro / diet / fasting / weight management
   niche_discipline            powerlifting, CrossFit, calisthenics, kettlebell,
                               Hyrox, timers, calculators, rep counters
   other_fitness               running, cycling, walking, yoga, pilates, mobility,
                               dance, combat, general activity tracking
+Categories outside the universe: health_medical, womens_health,
+mind_sleep_habit, health_other, non_fitness.
 """
 import csv
 import os
@@ -51,96 +52,122 @@ def R(p):
     return re.compile(p, re.I)
 
 
-# ---------------------------------------------------------------- name rules
-WORKOUT_WORDS = R(r"\b(work-?outs?|gym|gyms|lift(s|ing|er)?|weight ?lifting|weights?|strength|exercis\w*|fitness|fit\b|train(ing|er|ers)?|muscle\w*|bodybuild\w*|barbell|dumbbell\w*|reps?\b|sets?\b|hiit|cardio|abs\b|athlet\w*|coach\w*|shred\w*|bulk\w*|gains?|pump\w*|swole|iron\b|kraft\w*|krafttraining|trainings?plan|musk\w*)")
+NON_FITNESS_GENRES = {"Games", "Spiele", "Shopping", "Finance", "Finanzen", "News", "Weather", "Wetter",
+                      "Travel", "Reisen", "Books", "Bücher", "Photo & Video", "Foto und Video", "Music", "Musik",
+                      "Entertainment", "Unterhaltung", "Navigation", "Developer Tools", "Graphics & Design",
+                      "Magazines & Newspapers", "Stickers", "Kids", "Nachrichten", "Shopping", "Wirtschaft"}
+HF_GENRES = {"Health & Fitness", "Gesundheit und Fitness"}
+SPORT_GENRES = {"Sports", "Sport"}
 
-N_GAME_LIKE = R(r"\b(simulator|tycoon|idle|clicker|puzzle|match ?3|sudoku|solitaire|merge|runner game|game\b|games\b)")
+# vocabulary -----------------------------------------------------------------
+STRONG = R(r"(\bwork-?outs?\b|\bgyms?\b|weight ?lift|power ?lift|\blift(s|ing|er|ers)?\b|exercis|fitness|muscle|bodybuild|barbell|dumbbell|kettlebell|\bhiit\b|\bcardio\b|calisthenic|cross-?fit|\bwods?\b|hypertrophy|strength training|weight training|resistance training|personal train|krafttraining|trainingsplan|\bbench press|deadlift|\bsquats?\b)")
+WEAK = R(r"(\btrain(ing|er|ers|ed)?\b|\bcoach(ing|es)?\b|\bstrength\b|\bstrong(er|est)?\b|\bfit\b|\breps?\b|\bsets?\b|\babs\b|athlet|\bshred|\bbulk|\bgains?\b|\bpump|swole|\biron\b|\bsweat|\bsculpt|\bburn\b|performance|\bsport)")
 
-N_MEDICAL = R(r"(blood ?pressure|blood sugar|glucose|diabet|heart ?rate monitor|heart rate:|pulse|\becg\b|\bekg\b|spo2|oximeter|medication|pill reminder|glp-?1|peptide|ozempic|semaglutide|tirzepatide|mounjaro|wegovy|zepbound|patient|pharmacy|telehealth|\bdoctor|clinic|hospital|health plan|insurance|dental|vision care|hearing|tinnitus|migraine|symptom|psychiatr|rehab|physio|physical therapy|scoliosis|sciatica|back pain|knee pain|neck pain|\btmj\b|kegel|pelvic|incontinen|erectile|testosterone|hormone|blood test|lab results|biomarker|vitals|thermometer|medical|\bhealth ?care|healthcare|\bmyhealth|mychart|medicare|medicaid|benefits|wellness rewards|first aid|\bcpr\b|vaccin|allergy|asthma|cancer|dementia|parkinson|stroke|arthritis|prosthe|orthop|chiropract|massage|acupressure|reflexology|eye (exercise|training|care)|snor|apnea)")
-N_INSURER = R(r"\b(aetna|cigna|humana|kaiser|bcbs\w*|blue ?cross|blue ?shield|unitedhealth\w*|\buhc\b|anthem|carefirst|\bvsp\b|delta dental|medbridge|limber health|teladoc|zocdoc|goodrx|cvs|walgreens|betterhelp|talkspace|headway|grow therapy|rula\b|sydney health|healow|myquest|labcorp|optum|oscar health|molina|centene|ambetter|wellcare|highmark|florida blue|premera|regence|medi-cal|nhs\b|bupa|medibank|\bhcf\b|\bnib\b|vitality|doctolib|tk-\w+|aok\b|barmer|\bdak\b)")
-N_WOMENS = R(r"(period|ovulation|fertil|pregnan|\bbaby\b|menopaus|breastfeed|contraction|cycle (tracker|&|and)|\bcycle\b.*\b(period|health)|menstrua|\bivf\b|conceiv)")
-N_MIND = R(r"(meditat|\bsleep|calm\b|mindful|relax|breath(e|ing|work)|hypnos|anxiety|mental|\bmood\b|affirmation|motivation|quotes|self-?care|white noise|\bsounds?\b|binaural|brainwave|\badhd\b|stress|manifest|\balarm\b|wake up|\bdream|gratitude|therap|\bhabit|\bstreaks\b(?!.*workout)|focus\b|looksmax|glow ?up|skin ?care|skincare|face yoga|jawline|mewing|\bhair\b|\bquit\b|sober|sobriety|nofap|\bporn|smok|\bvape|vaping|alcohol|drink(ing)? less|\bbible|\bprayer?\b|astrolog|horoscope|tarot|\bnap\b|bedtime|insomnia|lullab|asmr|rain sounds|nature sounds|noise|chakra|reiki|sound bath|frequency|\bhz\b|solfeggio|subliminal|lucid|journal(?!.*(workout|gym|fitness|training|lift))|diary(?!.*(workout|gym|fitness|training|lift|food|diet))|water (tracker|reminder|intake|drink)|drink water|hydrat|posture|screen ?time|dopamine|detox(?!.*diet))")
-N_NUTRITION = R(r"(calorie|calories|kcal|\bmacros?\b|\bdiet\b|dieta|fasting|\bfast\b(?!er)|\bmeal|\bfood|nutri|protein|\bketo|\bcarbs?\b|recipe|\beat(ing|s)?\b|weight ?watchers|weightwatchers|\bnoom\b|lose it|myfitnesspal|cronometer|macrofactor|lifesum|yazio|fddb|fatsecret|\bbmi\b|body ?fat|weight tracker|weigh-?in|weight (diary|log|loss tracker|monitor)|supplement|vitamin|creatine|scanner|ingredient|grocery|cal ai\b|bitepal|yuka)")
-N_GYM_CHAIN = R(r"(planet fitness|crunch fitness|\bcrunch\b|la fitness|anytime fitness|\baf app\b|24 ?hour fitness|\b24go\b|gold'?s gym|equinox|life ?time (digital|fitness)|\bymca\b|\bymca|orangetheory|\bf45\b|pure ?gym|the gym group|david lloyd|virgin active|nuffield|fitness first|goodlife|snap fitness|\bjetts\b|plus fitness|world gym|blink fitness|e[oō]s fitness|vasa fitness|chuze|youfit|esporta|xsport|retro fitness|fitness 19|genesis health|mcfit|\bfitx\b|clever ?fit|john reed|fitness ?park|basic-?fit|\bsats\b|bannatyne|village (gym|health)|total fitness|jd gyms|everlast gym|revo fitness|derrimut|club lime|fitstop|gymbox|third space|1rebel|barry'?s|soulcycle|cyclebar|pure barre|club pilates|yogasix|stretchlab|rumble boxing|burn boot ?camp|ufc gym|title boxing|9round|\bcurves\b|in-?shape|onelife fitness|o2 fitness|workout anytime|fit4less|fitness world|nordic wellness|urban sports club|kieser|energie fitness|everyone active|places leisure|freedom leisure|leisure cent(re|er)|zap fitness|city fitness|fitness cartel|classpass|wellhub|gympass|egym wellpass|hussle|lifetime fitness|ea ?fit|fitness connection|fitness sf|bay club|chelsea piers|ymca|jcc\b|rec(reation)? cent(er|re)|athletic club|health club|country club|fitness club|sports ?club|racquet|aquatic|vasa\b|muscle maker|mountainside fitness|the edge fitness|planet fitness|puregym|snap\b fitness|anytime|genesis|eōs|crunch|énergie|fitness time|gold's|ffit|ff24|fitinn|easyfitness|fit\+|fitseveneleven|ai fitness|body ?street|wellyou|all inclusive fitness|mrs\.? ?sporty|injoy|update fitness|migros fitness|activ fitness|holmes place|aspria|gym ?plus\b|my ?gym\b|club ?v\b|oxygen yoga|hotworks|hot ?works|row house|solidcore|\[solidcore\]|title boxing|mayweather|anytime|tru fit|trufit|amped fitness|ascend fitness|fitness factory|world gym|american family fitness|gainesville health|cal fit|california family fitness|in shape|24 hour|lifetime|ymca of|ymca\b|the y\b)")
-N_B2B = R(r"(trainerize|truecoach|everfit|my ?pt ?hub|pt distinction|kahunas|coachrx|\bfitsw\b|teambuildr|bridge ?athletic|coachnow|hevy coach|mindbody|glofox|wodify|pushpress|zen planner|\bteamup\b|gymmaster|clubready|gymdesk|wellnessliving|vagaro|arketa|mywellness|virtuagym|trainerfu|coach(ing)? (software|platform|crm)|for (coaches|trainers|personal trainers|gyms|gym owners|pts)\b|gym management|member management|abc (fitness|ignite|glofox)|netpulse|myiclub|clubwise|\bmembr\b|perfect gym|fitbudd|quickcoach|trainermetrics|nudge coach|practice better|healthie|strivee|\bfitr\b|coachaccountable|trainerroad coach|exercise\.com|trainheroic|upper hand|omnify|punchpass|walla\b|momence|bsport|eversports|fitogram|magicline|\bresamania|deciplus|xplor|hapana|clubworx|ptminder|pt minder|keepme|gymsales|trainero|coachy|superset coach|coach catalyst|cronometer pro|carbon coach|avatar nutrition coach)")
-N_WEARABLE = R(r"(garmin|fitbit|google health|google fit|whoop|\boura\b|polar (flow|beat)|suunto|\bcoros\b|\bzepp\b|amazfit|huawei health|samsung health|mi fitness|xiaomi|withings|renpho|eufy|fitdays|arboleaf|inbody|hume health|ultrahuman|ringconn|peloton|\bifit\b|\btonal\b|tempo (fit|move)|hydrow|echelon|\bjrny\b|bowflex|nordictrack|zwift|kinomap|speediance|vitruvian|technogym|concept2|ergdata|\bwahoo\b|myzone|morpheus|apple watch|for watch|watch ?os|smart ?watch|smart ?band|smart ?ring|smart scale|\bscale\b|treadmill|da fit|da rings|veryfit|h band|\bfitpro\b|gloryfit|hryfine|wearfit|keep health|\blefun\b|fitcloud|qwatch|runmefit|zeroner|wearpro|\bomron|ihealth|beurer|medisana|sportstech|yesoul|merach|walkingpad|kingsmith|urevo|sunny health|\bsole\+|aviron|ergatta|\bclmbr\b|fiture|lululemon studio|fightcamp|liteboxer|litesport|supernatural|apple fitness|athlytic|bevel\b|gentler streak|healthfit|workoutdoors|heartwatch|autosleep|training today|recover athletics|\bhrv\b|elite hrv|stryd|form swim|\bwatch\b.*\b(workout|fitness|track)|vr\b|quest\b|egym\b|power plate|bodi bike|myx|stages|wattbike|rouvy|trainerroad|fulgaz|icon health|life fitness|precor|matrix|horizon fitness|pvolve equipment|whoop|galaxy (fit|watch)|pixel watch|noise ?fit|boat (wave|crest)|fire-?boltt|fastrack|titan smart|haylou|kospet|blackview|colmi|zeblaze|imilab|oraimo|itel|tecno|oneplus health|realme link|heytap|oppo health|honor health|vivo health)")
-N_NICHE = [
-    ("powerlifting", R(r"(powerlift|power lift|\bwilks\b|\bdots\b|strongman|\busapl\b|\bipf\b|squat bench deadlift|\bsbd\b|bar is loaded|powerbuild)")),
-    ("olympic_weightlifting", R(r"(olympic (weight)?lift|\bsnatch\b|clean (&|and) jerk|weightlifting (coach|house|federation)|usa weightlifting|\biwf\b)")),
-    ("crossfit", R(r"(cross-?fit|\bwods?\b|\bamrap\b|\bemom\b|functional fitness|sugarwod|\bbtwb\b|whiteboard|hero wod|box ?wod|smartwod|wodbook|wodproof|comptrain|mayhem|\bhwpo\b|\bprvn\b|invictus|linchpin|street parking|\bhyrox\b|roxfit|hybrid (race|athlete|training)|spartan race|deka\b|tactical|murph)")),
-    ("calisthenics", R(r"(calisthenic|street ?workout|body-?weight (training|workout|fitness|exercise)|pull-?ups?\b|push-?ups?\b|pushups?\b|pullups?\b|muscle-?ups?\b|handstand|planche|front lever|\bdips\b|gymnastic rings|thenx|caliverse|madbarz|bar ?brothers|sit-?ups?\b|situps?\b|squats? (counter|challenge|trainer)|burpee|plank (timer|challenge|workout))")),
-    ("kettlebell", R(r"(kettle ?bell|\bkb\b workout|mace\b|club ?bell|sandbag)")),
-    ("timer", R(r"(\btimer|tabata|interval|stopwatch|countdown|round timer|rest timer|\bchrono|boxing (round|bell)|metronome|seconds pro)")),
-    ("calculator", R(r"(calculator|\bcalc\b|1 ?rm\b|one rep max|rep max|plate (calc|loader|math|rack)|bar(bell)? loader|barbell math|converter|\bcalcs\b)")),
-    ("rep_counter", R(r"(rep(s|etition)? ?count|\bcounter\b|count (my |your )?reps|tally|clicker)")),
+N_GAME_LIKE = R(r"(simulator|tycoon|\bidle\b|clicker|\bpuzzle|match ?3|sudoku|solitaire|\bmerge\b|(?<!crossfit )(?<!hyrox )\bgames?\b)")
+N_MUSIC = R(r"(\bmusic\b|\bradio\b|playlist|\bbeats\b|\bbpm\b|podcast)")
+N_MEDICAL_HARD = R(r"(kegel|pelvic|physio|physical therapy|\brehab|vibrat|massag|erectile|incontinen)")
+GYM_AND_HOME = R(r"((gym|studio)\s*(&|and|or|,|/|\+)\s*home|home\s*(&|and|or|,|/|\+)\s*(the )?gym)")
+WEIGHT_LOSS = R(r"(lose weight|weight ?loss|fat loss|abnehmen)")
+N_INSURER = R(r"\b(aetna|cigna|mycigna|humana|myhumana|kaiser permanente|bcbs\w*|blue ?cross|blue ?shield|unitedhealth\w*|\buhc\b|anthem|carefirst|\bvsp\b|delta dental|medbridge|limber health|teladoc|zocdoc|goodrx|\bcvs\b|walgreens|betterhelp|talkspace|headway|grow therapy|\brula\b|sydney health|healow|myquest|labcorp|optum|oscar health|molina|ambetter|wellcare|highmark|florida blue|premera|regence|\bnhs\b|\bbupa\b|medibank|doctolib|barmer|hinge health|sword health|mychart|medicare|medicaid|\bhims\b|noom med|henry meds|rally coach)")
+N_MEDICAL = R(r"(blood ?pressure|blood sugar|glucose|diabet|heart ?rate monitor|heart rate:|\bpuls(e|ebit)\b|\becg\b|\bekg\b|spo2|oximeter|medication|pill reminder|glp-?1|peptide|ozempic|semaglutide|tirzepatide|mounjaro|wegovy|zepbound|\bpatient|pharmacy|telehealth|\bdoctor|\bclinic|hospital|health plan|insurance|\bdental|vision care|\bhearing|tinnitus|migraine|symptom|psychiatr|\brehab|physio|physical therapy|scoliosis|sciatica|back pain|knee pain|neck pain|\btmj\b|kegel|pelvic|incontinen|erectile|testosterone|hormone|blood test|lab results|biomarker|\bvitals\b|thermometer|\bmedical|health ?care|first aid|\bcpr\b|vaccin|allergy|asthma|cancer|dementia|parkinson|stroke|arthritis|chiropract|massag|vibrat|acupressure|reflexology|eye (exercise|training|care)|\bsnor|apnea|krankenkasse|gesundheitskarte|rezept)")
+N_WOMENS = R(r"(\bperiod\b|ovulation|fertil|pregnan|\bbaby\b|menopaus|breastfeed|contraction|cycle (tracker|&|and) |menstrua|\bivf\b|conceiv|zyklus|schwanger)")
+N_MIND = R(r"(meditat|\bsleep|\bcalm\b|mindful|\brelax|breath(e|ing|work|wrk)|hypnos|anxiety|\bmental|\bmood\b|affirmation|motivation|\bquotes\b|self-?care|white noise|binaural|brainwave|\badhd\b|\bstress|manifest|\balarm\b|wake up|\bdream|gratitude|\btherap|\bhabits?\b|\bstreaks\b|\bfocus\b|looksmax|glow ?up|skin ?care|skincare|face yoga|jawline|mewing|\bhair\b|\bquit\b|\bsober|sobriety|nofap|\bporn|\bsmok|\bvape|vaping|alcohol|\bbible|\bprayer?\b|astrolog|horoscope|tarot|bedtime|insomnia|lullab|\basmr\b|rain sounds|nature sounds|\bnoise\b|chakra|reiki|sound bath|solfeggio|subliminal|lucid|\bjournal|\bdiary|water (tracker|reminder|intake)|drink water|hydrat|screen ?time|dopamine|life coach|routine planner|to-?do|schlaf)")
+N_NUTRITION = R(r"(calorie|kalorien|\bkcal\b|\bmacros?\b|\bdiet\b|\bdiets\b|\bdieta\b|diät|fasting|fasten|\bmeals?\b|\bfood|nutri|ernährung|\bprotein|\bketo|\bcarbs?\b|recipe|rezepte|\beat(ing|s)?\b|weight ?watchers|\bnoom\b|lose it!|myfitnesspal|cronometer|macrofactor: |lifesum|\byazio|\bfddb\b|fatsecret|\bbmi\b|body ?fat|weight (tracker|diary|log|monitor|loss tracker)|monitor your weight|weigh-?in|supplement|vitamin|creatine|food scanner|ingredient|grocery|\bcal ai\b|bitepal|\byuka\b|abnehmen|body measurements?|progress pics|happy scale)")
+N_GYM_CHAIN = R(r"(planet fitness|crunch fitness|la fitness|anytime fitness|\baf app\b|24 ?hour fitness|\b24go\b|gold'?s gym|\bequinox|life ?time (digital|fitness)|\bymca|\bywca|orangetheory|\bf45\b|pure ?gym|the gym group|david lloyd|virgin active|nuffield health|fitness first|goodlife|snap fitness|\bjetts\b|plus fitness|world gym|blink fitness|e[oō]s fitness|vasa fitness|\bchuze\b|\byoufit\b|esporta|xsport|retro fitness|fitness 19|genesis health clubs|\bmcfit\b|\bfitx\b|clever ?fit|john reed|fitness ?park|basic-?fit|bannatyne|village (gym|health)|total fitness|jd gyms|everlast gym|revo fitness|derrimut|club lime|\bfitstop\b|\bgymbox\b|third space|1rebel|barry[’']?s\b|soulcycle|cyclebar|pure barre|club pilates|yogasix|stretchlab|rumble boxing|burn boot ?camp|ufc gym|title boxing|9round|in-shape fitness|onelife fitness|o2 fitness|workout anytime|fit4less|fitness world|nordic wellness|urban sports club|kieser|energie fitness|everyone active|places leisure|freedom leisure|leisure cent(re|er)|zap fitness|city fitness|fitness cartel|classpass|wellhub|gympass|wellpass|\bhussle\b|fitness connection|bay club|chelsea piers|\bjcc\b|rec(reation)? cent(er|re)|athletic club|health club|fitness club|sports ?club|mountainside fitness|the edge fitness|\bffit\b|fitinn|easyfitness|body ?street|mrs\.? ?sporty|update fitness|activ fitness|holmes place|aspria|hotworx|hot ?works|row house|solidcore|camp gladiator|mindbody: |fitness sf|american family fitness|california family fitness|the gym\b|gymnation|fitness time|anytime fitness|genesis fitness|fernwood|curves\b|lift brands|ymca|\bthe y\b|\bregion y\b|gym location|vasa\b|crunch\b(?! (challenge|workout)))")
+N_B2B = R(r"(trainerize|truecoach|\beverfit|my ?pt ?hub|pt distinction|kahunas|coachrx|\bfitsw\b|teambuildr|bridge ?athletic|coachnow|hevy coach|mindbody (business|for)|glofox|wodify|pushpress|zen planner|\bteamup\b|gymmaster|clubready|gymdesk|wellnessliving|vagaro|arketa|mywellness|virtuagym|trainerfu|coach(ing)? (software|platform|crm)|for (coaches|trainers|personal trainers?|gyms|gym owners|pts)\b|gym management|member management|\babc (fitness|ignite)|netpulse|myiclub|clubwise|\bmembr\b|perfect gym|fitbudd|quickcoach|trainermetrics|nudge coach|practice better|healthie|strivee|\bfitr\b|exercise\.com|trainheroic|upper hand|punchpass|momence|\bbsport\b|eversports|magicline|\bhapana|clubworx|pt ?minder|coach catalyst|superset coach|trainers? ?& ?clients|trainer(s)? and clients|client app|\bstaff\b|for business)")
+N_WEARABLE = R(r"(garmin|fitbit|google health|google fit|\bwhoop\b|\boura\b|polar (flow|beat)|suunto|\bcoros\b|\bzepp\b|amazfit|huawei health|samsung health|mi fitness|xiaomi|withings|renpho|\beufy|fitdays|arboleaf|\binbody\b|hume health|ultrahuman|ringconn|peloton|\bifit\b|\btonal\b|tempo (fit|move)|hydrow|echelon|\bjrny\b|bowflex|nordictrack|zwift|kinomap|speediance|vitruvian|technogym|concept2|ergdata|\bwahoo\b|myzone|morpheus|apple watch|for watch|watch ?os|smart ?watch|smart ?band|smart ?ring|smart scale|\bscale\b|treadmill|da fit|da rings|veryfit|h band|\bfitpro\b|gloryfit|hryfine|wearfit|keep health|\blefun\b|fitcloud|qwatch|runmefit|zeroner|wearpro|\bomron|ihealth|beurer|medisana|sportstech|yesoul|merach|walkingpad|kingsmith|urevo|sunny health|aviron|ergatta|\bclmbr\b|\bfiture\b|lululemon studio|fightcamp|liteboxer|litesport|supernatural|apple fitness|athlytic|\bbevel\b|gentler streak|healthfit|workoutdoors|heartwatch|autosleep|training today|\bhrv\b|\bstryd\b|form swim|\begym\b|power plate|wattbike|rouvy|trainerroad|fulgaz|life fitness|\bprecor\b|powerdot|compex|therabody|hyperice|dribbleup|fitshow|\bfitiv\b|peakwatch|restortrain|activity tracker・|fitnessview|watch (workout|fitness|sleep)|heart ?rate (zones?|training)|\bzones?\b for training|pixel watch|galaxy (fit|watch)|noise ?fit|fire-?boltt|haylou|\bcolmi\b|zeblaze)")
+N_NICHE_DISC = [
+    ("powerlifting", R(r"(powerlift|power lift|\bwilks\b|strongman|\busapl\b|usa powerlifting|\bipf\b|squat bench deadlift|bar is loaded|powerbuild|juggernaut|conjugate|westside|\b5/?3/?1\b|\b531\b|wendler|smolov|sheiko|nsuns|\bgzcl)")),
+    ("olympic_weightlifting", R(r"(olympic (weight)?lift|\bsnatch\b|clean (&|and) jerk|weightlifting (coach|house|federation)|usa weightlifting|\biwf\b|\boly\b)")),
+    ("crossfit_hyrox", R(r"(cross-?fit|\bwods?\b|\bamrap\b|\bemom\b|functional fitness|sugarwod|\bbtwb\b|whiteboard|smartwod|wodbook|wodproof|comptrain|\bhwpo\b|\bprvn\b|linchpin|street parking|hyrox|roxfit|hybrid (race|athlete|training)|spartan race|\bdeka\b|\bmurph\b)")),
+    ("calisthenics", R(r"(calisthenic|street ?workout|body-?weight|pull[- ]?ups?\b|push[- ]?ups?\b|muscle[- ]?ups?\b|handstand|planche|front lever|gymnastic rings|\bthenx\b|caliverse|madbarz|bar ?brothers|sit[- ]?ups?\b|burpee|\bheria\b|klimmz|liegest)")),
+    ("kettlebell", R(r"(kettle ?bell|\bmace\b|club ?bell|sandbag)")),
 ]
-N_MASS = R(r"(home ?workout|at[- ]home|\bhome\b.*\b(fitness|exercise|training|gym)|no equipment|without equipment|\b(7|14|21|28|30|60|90|100)[- ]?days?\b|challenge|lose weight|weight ?loss|fat (burn|loss)|burn fat|fat burning|belly|\babs\b|six ?pack|6 ?pack|\bbutt\b|booty|glute|buttocks|\b(legs?|arms?|chest|back|shoulders?|core|biceps?|triceps?|thigh|upper body|lower body|full body)\b.*\bwork-?outs?|7 ?min(ute)?|\bseven\b|daily work-?outs?|work-?outs? for (women|men|kids|seniors|beginners|girls|boys|teens)|(women|men|female|male|girls?|ladies|lady|woman|man)'?s? (work-?out|fitness|gym)|fitness for (women|men)|female fitness|height increase|grow taller|\blazy\b|bed work-?out|chair work-?out|quick work-?out|\bhiit\b|cardio|aerobic|dumbbell|resistance band|flat stomach|\bslim|toned?\b|bikini|summer body|fit at home|senior|over (40|50|60)|walking work-?out|indoor walk|muscle booster|madmuscles|betterme|\bjust ?fit|fitcoach|easy work-?out|simple work-?out|beginner work-?out|stay fit|get fit|keep fit|fit in \d+|shape up|body shape|hourglass|waist|\blean\b|ripped in|sculpt)")
-N_AI = R(r"(\bai\b|a\.i\.|\bgpt\b|artificial intelligence|generator|\bsmart ?(coach|trainer|workout|gym|fitness)|adaptive|algorithm|\bbot\b|virtual (coach|trainer)|digital (coach|trainer)|\bauto ?(progress|regulat))")
-N_TRACKER = R(r"(tracker|\btrack\b|tracking|\blog\b|\blogs\b|logger|logging|log ?book|journal|diary|\bnotes?\b|notebook|\brecord|\bstats\b|progress(ion)?\b|\bpr\b|\bprs\b|\bspreadsheet|trainingstagebuch|tagebuch)")
-N_PLANNER = R(r"(planner|\bplans?\b|routine|program|builder|creator|maker|schedule|split\b|trainingsplan)")
+N_TOOL = [
+    ("timer", R(r"(\btimer|tabata|\binterval|stopwatch|countdown|rest timer|\bchrono|round (timer|bell)|metronome|seconds pro)")),
+    ("calculator", R(r"(calculator|\bcalc\b|\b1 ?rm\b|one rep max|rep max|plate (calc|loader|math|rack)|bar(bell)? loader|barbell math|converter|rechner)")),
+    ("rep_counter", R(r"(rep(s|etition)? ?count|\bcounter\b|count (my |your )?reps|\btally\b|clicker)")),
+]
+TOOL_CONTEXT = R(r"(work-?out|\bgym|\bhiit\b|tabata|\binterval|\bwod|\breps?\b|repetition|\blift|barbell|\bplate|\b1 ?rm\b|rep max|exercis|boxing|training|fitness|amrap|emom|\bsets?\b|rest timer|round|crossfit|strength|bodybuild|powerlift|kettlebell|squat|bench|deadlift|push[- ]?up|pull[- ]?up|sit[- ]?up|plank|jump)")
+TOOL_EXCLUDE = R(r"(step|pedomet|calorie|macro|\bbmi\b|body ?fat|meditat|sleep|pomodoro|study|focus|egg|cook|kitchen|tip\b|loan|mortgage|tax|pregnan|contraction|period|ovulation|fasting|water|pill|medic|prayer|speech|presentation|photo|camera|chess|poker|game|dice|score|scoreboard|mileage|hours|timesheet|scientific|fraction|currency|percent|gpa|grade)")
+N_MASS = R(r"(home ?work-?outs?|at[- ]home|\bhome\b.{0,20}\b(fitness|exercise|training|gym)|home (fitness|exercise|training|gym)|no equipment|without equipment|\b(7|14|21|28|30|60|90|100)[- ]?days?\b|\bchallenges?\b|lose weight|weight ?loss|fat (burn|loss)|burn fat|fat burning|\bbelly|\babs\b|six[- ]?pack|6[- ]?pack|\bbutt\b|booty|\bglutes?\b|buttocks|\b(legs?|arms?|chest|back|shoulders?|core|biceps?|triceps?|thighs?|upper body|lower body|full body)\b.{0,12}work-?outs?|7[- ]?min(ute)?|\bseven\b|daily work-?outs?|work-?outs? for (women|men|kids|seniors|beginners|girls|boys|teens)|(women|men|female|male|girls?|ladies|lady|woman|man)[’']?s? (work-?outs?|fitness|gym)|fitness for (women|men)|female fitness|height increase|grow taller|\blazy\b|bed work-?out|chair work-?out|quick work-?out|\bhiit\b|\bcardio\b|aerobic|dumbbell|resistance band|flat stomach|\bslim|\btoned?\b|bikini|summer body|fit at home|\bseniors?\b|over (40|50|60)|\b(40|50|60)\+|walking work-?out|indoor walk|muscle booster|madmuscles|betterme|justfit|lazyfit|fitcoach|easy work-?out|simple work-?out|beginner work-?out|workouts? for beginners|stay fit|get fit|keep fit|shape up|hourglass|\bwaist|ripped in|plank|jumping jack|stretch & |warm[- ]?up)")
+N_AI = R(r"(\bai\b|a\.i\.|\bgpt\b|artificial intelligence|generator|\bsmart ?(coach|trainer|workout|gym|fitness)|adaptive|algorithm|\bbot\b|virtual (coach|trainer)|digital (coach|trainer)|auto[- ]?(progress|regulat))")
+N_TRACKER = R(r"(tracker|\btrack\b|tracking|\blogs?\b|logger|logging|log ?book|\bjournal|\bdiary|\bnotes?\b|notebook|\brecords?\b|\bstats\b|progress(ion)?\b|\bprs?\b|spreadsheet|tagebuch|gymbook|fitnotes|liftlog|gymlog|repcount|\breps\b - )")
+TRACKER_EXCLUDE = R(r"(habit|activity tracker|\bcardio\b|map ?my|heart ?rate|step|pedomet|calorie|macro tracker|\bfood|\bmeal|sleep|\bmood\b|weight (tracker|log|diary)|period|cycle|water|fasting|\brun(ning)?\b|\bride\b|cycling|\bswim|\bhike|walk|gps|route|blood|symptom|medic|peptide|glp|golf|tennis|pickleball|score|mileage|expense|time ?sheet|hours|budget|fishing|hunt)")
+N_PLANNER = R(r"(planner|\bplans?\b|routines?\b|programs?\b|programme|builder|creator|maker|\bsplits?\b|trainingsplan|\btemplates?\b)")
 N_OTHERFIT = [
-    ("running", R(r"(\brun\b|running|runner|\b5k\b|\b10k\b|marathon|\bjog|couch to|c25k|\bpace\b|strava|runkeeper|runna|mapmyrun|nike run|adidas running|treadmill run|trail|ultra\b|sprint|track & field|parkrun)")),
-    ("cycling", R(r"(cycling|cyclist|\bbike\b|biking|\bride\b|rides\b|spin(ning)? class|mtb\b|komoot|velo)")),
-    ("walking_steps", R(r"(\bwalk|step ?counter|step ?tracker|\bsteps?\b|pedometer|\bhik(e|ing)|alltrails|stepsapp|sweatcoin|weward|stride|10,?000|10k steps|rucking|\bruck\b|nordic walking|schritt)")),
-    ("yoga_pilates_mobility", R(r"(\byoga|pilates|\bbarre\b|stretch|mobility|flexib|\bsplits\b|tai ?chi|qi ?gong|somatic|lagree|gyrotonic|foam roll|myofascial|prehab|movement prep|dehn)")),
-    ("dance_combat_sport", R(r"(danc|zumba|\bswim|climb|boulder|\bbox(ing|er)?\b|kickbox|\bmma\b|karate|jiu|bjj\b|muay|taekwondo|martial|\bfight|golf|tennis|padel|pickleball|soccer|football|basketball|baseball|volleyball|hockey|\bski|surf|skate|\brow(ing|er)?\b|jump rope|skipping|rope skipping|triathl|trampoline|hula|pole (dance|fitness)|aerial|ballet|gymnast|parkour|cheer|wrestl|judo|fencing|archery|cricket|rugby|lacrosse|softball|badminton|squash|equestrian|rodeo|motocross|esport)")),
-    ("activity_general", R(r"(activity tracker|fitness tracker|health tracker|move\b|active\b|health & fitness|wellness|wellbeing|well-being|healthy|health coach|longevity|weight ?& ?fitness)")),
+    ("running", R(r"(\bruns?\b|running|runner|\b5k\b|\b10k\b|marathon|\bjog|couch to|\bc25k\b|\bpace\b|strava|runkeeper|\brunna\b|map ?my ?(run|fitness|ride|walk)|nike run|adidas running|\btrail|\bultra\b|\bsprint|parkrun|laufen|lauf-)")),
+    ("cycling", R(r"(cycling|cyclist|\bbike\b|biking|\brides?\b|\bspin(ning)?\b|\bmtb\b|komoot|\bvelo)")),
+    ("walking_steps", R(r"(\bwalk|step ?(counter|tracker)|\bsteps?\b|pedometer|\bhik(e|ing)|alltrails|stepsapp|sweatcoin|weward|\bstride|rucking|\bruck\b|schritt|get paid|earn money|\bstepbet|stompers|scrambly)")),
+    ("yoga_pilates_mobility", R(r"(\byoga|pilates|\bbarre\b|stretch|mobility|flexib|\bsplits\b|tai ?chi|qi ?gong|somatic|lagree|foam roll|myofascial|prehab|dehn|posture|bend\b)")),
+    ("dance_combat_sport", R(r"(\bdanc|zumba|\bswim|\bclimb|boulder|\bbox(ing|er)?\b|kickbox|\bmma\b|karate|jiu[- ]?jitsu|\bbjj\b|muay|taekwondo|martial|\bfight|\bgolf|tennis|padel|pickleball|soccer|football|basketball|baseball|volleyball|hockey|\bski|\bsurf|skate|\brow(ing|er)?\b|jump ?rope|skipping|triathl|trampoline|hula|pole (dance|fitness)|aerial|ballet|gymnast|parkour|\bcheer|wrestl|\bjudo|cricket|rugby|lacrosse|softball|badminton|squash|navy seal|military|army|police|firefighter|tactical)")),
+    ("activity_general", R(r"(activity tracker|fitness tracker|health tracker|health coach|wellness|wellbeing|well-being|longevity|healthy|\bhealth\b)")),
 ]
+GYM_VOCAB = R(r"(\bgym|\blift|strength|bodybuild|muscle|dumbbell|barbell|weights?\b|hypertrophy)")
 
-# ---------------------------------------------------------- description rules
+# description vocab ------------------------------------------------------------
 def _count(patterns, text):
     return sum(1 for p in patterns if p in text)
 
 
-D_LOG = ["log your workout", "log workouts", "log your sets", "log sets", "log each set", "log every set", "log your lifts",
+D_LOG = ["log your workout", "log workouts", "log your sets", "log sets", "log each set", "log every set", "log your lifts", "log exercises",
          "track your workouts", "track workouts", "track your lifts", "track sets", "track your sets", "track every set", "track every rep",
          "workout log", "workout tracker", "gym log", "gym tracker", "lifting log", "training log", "workout journal", "workout diary",
-         "sets and reps", "sets, reps", "reps and weight", "weight and reps", "sets & reps", "reps & weight",
+         "sets and reps", "sets, reps", "reps and weight", "weight and reps", "sets & reps", "reps & weight", "weight, reps",
          "personal record", "personal best", " prs", "1rm", "one rep max", "one-rep max", "rest timer", "superset", "drop set", "warm-up set", "warm up set",
          "workout history", "exercise history", "progressive overload", "training volume", "total volume", "plate calculator",
          "custom routine", "create your own routine", "create routines", "create your own workout", "custom workouts", "custom exercises",
          "workout templates", "templates", "progress charts", "progress graphs", "charts and graphs", "body measurements",
-         "export your data", "csv", "apple health", "no subscription", "no ads", "previous workout", "last workout", "notes for each"]
+         "export your data", "csv", "apple health", "no subscription", "no ads", "previous workout", "last workout", "notes for each",
+         "rpe", "rir", "logging", "tracker", "trainingstagebuch", "protokollieren"]
 D_AI = ["ai-powered", "ai powered", "powered by ai", "artificial intelligence", "ai coach", "ai trainer", "ai personal trainer",
         "ai fitness", "ai workout", "ai-generated", "ai generated", "ai-driven", "ai driven", "machine learning", "algorithm",
         "adaptive", "adapts to", "adapt to your", "automatically adjust", "auto-adjust", "generates", "generate a workout", "generate workouts",
         "generated for you", "workout generator", "smart workout", "learns from", "learns your", "recovery status", "muscle recovery",
         "chatgpt", "gpt", "builds your workout", "builds a workout", "creates a personalized", "personalized workout plan",
-        "tailored to your", "dynamic workout", "recommendation engine", "recommends the", "smart recommendations", "auto-progression", "autoregulat"]
+        "tailored to your", "dynamic workout", "recommendation engine", "smart recommendations", "auto-progression", "autoregulat",
+        "ai-based", "ai based", "using ai", "with ai", "ai assistant", "ai chat", "ai form", "ai plan", "ai gym", "ai strength", "ai-personal"]
 D_PROG = ["programs designed by", "designed by", "expert trainers", "world-class trainers", "certified personal trainer", "certified trainers",
           "our coaches", "our trainers", "top coaches", "on-demand", "on demand", "video workouts", "video classes", "workout videos",
           "follow-along", "follow along", "new workouts every", "new workouts weekly", "new classes", "challenges", "training programs",
           "workout programs", "training plans", "meal plans", "recipes", "community", "1-on-1", "1:1", "one-on-one", "your coach",
-          "message your coach", "personal coach", "real coach", "human coach", "exclusive content", "subscription", "join the team",
+          "message your coach", "personal coach", "real coach", "human coach", "exclusive content", "join the team",
           "train with me", "my workouts", "my programs", "my training", "founder", "as seen on", "instagram", "youtube", "influencer",
-          "athlete", "transformation", "weeks program", "week program", "-week", "program library", "proven programs"]
+          "transformation", "weeks program", "week program", "-week", "program library", "proven programs", "classes", "instructors",
+          "coaching", "guided workouts", "audio", "trainer-led", "coach-led", "expert-led", "expert-designed", "science-based programs"]
 D_CLUB = ["book classes", "book a class", "book your class", "class booking", "class schedule", "class timetable", "timetable", "check in", "check-in",
           "digital key", "membership card", "member card", "barcode", "qr code", "manage your membership", "your membership", "membership",
           "club news", "club locations", "find a club", "find a gym", "opening hours", "guest pass", "refer a friend", "our gym", "our club",
           "our studio", "our facilities", "your club", "your gym", "members", "locations", "front desk", "door access", "24/7 access",
           "book a session", "book sessions", "bookings", "reservations", "reserve", "waitlist", "upcoming classes", "purchase passes", "class packs",
-          "pay your bill", "billing", "freeze your", "upgrade your membership", "club hours", "amenities", "tanning", "childcare", "kids club"]
+          "pay your bill", "billing", "freeze your", "upgrade your membership", "club hours", "amenities", "tanning", "childcare", "kids club",
+          "sign up for classes", "register for classes", "view schedules", "view class", "view the schedule", "studio's", "gym's", "our box",
+          "our community", "our members", "our location", "appointments", "leaderboard", "our coaches", "class times", "push notifications",
+          "kurse buchen", "kursplan", "mitglied", "fitnessstudio"]
 D_COACHCLIENT = ["your coach", "your trainer", "your personal trainer", "provided by your", "assigned by your", "invite", "invitation", "clients",
                  "client", "coaching business", "white label", "white-label", "for personal trainers", "for fitness professionals", "for coaches",
-                 "grow your business", "manage your clients", "your athletes", "deliver workouts", "deliver programs", "check-ins", "habit coaching"]
+                 "grow your business", "manage your clients", "your athletes", "deliver workouts", "deliver programs", "check-ins", "habit coaching",
+                 "with your coach", "from your coach", "by your coach", "by your trainer", "from your trainer", "online coaching", "coaching program",
+                 "1-on-1 coaching", "1:1 coaching", "personalized coaching", "accountability"]
 D_DEVICE = ["bluetooth", "pair your", "pair with", "sync with your", "syncs with your", "smart scale", "smartwatch", "smart watch", "smart band",
             "smart ring", "wearable", "connect your bike", "connect your treadmill", "connected fitness", "compatible devices", "compatible with our",
             "our equipment", "our treadmill", "our bike", "our rower", "firmware", "watch faces", "dial", "notifications on your", "call reminder",
-            "sedentary reminder", "requires the", "hardware", "sensor", "heart rate strap", "chest strap", "body composition analyzer", "ring"]
+            "sedentary reminder", "hardware", "sensor", "heart rate strap", "chest strap", "body composition analyzer", "your device", "the device",
+            "smart home gym", "connected equipment", "smart equipment", "smart dumbbell", "smart bike", "connect to your"]
 D_HOME = ["no equipment", "at home", "home workout", "lose weight", "weight loss", "burn fat", "belly fat", "30 day", "30-day", "28 day", "28-day",
           "abs", "six pack", "7 minute", "7-minute", "beginner friendly", "bodyweight", "anytime, anywhere", "anywhere, anytime", "just a few minutes",
-          "minutes a day", "fat burning", "lose belly", "slim", "tone", "sweat"]
+          "minutes a day", "fat burning", "lose belly", "slim", "tone", "sweat", "without equipment", "no gym"]
 D_NUTR = ["calorie", "calories", "macros", "macronutrient", "diet", "fasting", "meal", "food diary", "food log", "barcode scanner", "nutrition",
-          "recipes", "protein", "carbs", "keto", "weight loss", "bmi", "water intake", "grocery"]
+          "recipes", "protein", "carbs", "keto", "weight loss", "bmi", "water intake", "grocery", "kalorien"]
 D_WORKOUT = ["workout", "workouts", "exercise", "exercises", "gym", "training", "strength", "muscle", "lifting", "reps", "sets", "fitness",
-             "cardio", "hiit", "bodybuilding", "trainer", "coach"]
+             "cardio", "hiit", "bodybuilding", "trainer", "coach", "krafttraining", "übungen", "trainingsplan"]
 D_STRENGTH = ["gym", "barbell", "dumbbell", "lifting", "weightlifting", "weight training", "strength training", "bodybuilding", "hypertrophy",
-              "squat", "bench press", "deadlift", "muscle", "powerlifting", "reps", "sets", "resistance training", "weights"]
+              "squat", "bench press", "deadlift", "muscle", "powerlifting", "reps", "sets", "resistance training", "weights", "strength"]
 
-# High-volume publishers of generic home / weight-loss / 30-day workout apps.
-# Their gym variants are classified massmarket_home_workout as the brief asks.
-# (Matched case-insensitively against developer and seller names.)
-MASSMARKET_PUBLISHERS = R(r"(leap (health|fitness)|abishkking|fast builder|welltech|betterme|amazing apps|simple design|\bvgfit\b|fitness22|nexoft|\bluni\b|7m\b|olson applications|daily workout apps|takalogy|dmytro (shvaher|dolotov)|mobway|verv\b|perigee|sworkit|nexercise|workout apps|fitify|appyfurious|gismart|asana rebel|zing coach|enerjoy|lumowell|ego360|vigour|impala studios|bending spoons|easybrain|appsflow|wellnesstech|fittech|jakub (wolak)?|axiom mobile|at team llc|zipoapps|ohealth apps|app diggity|app factory|muslim zabirov|vera molofeeva|alexander senin|javid multani|andor mate|anna basalyga|zoltan ferke|beesoft|organicapps|passion4profession|nlabsoft|mosaic s\.r\.l|outside television)")
+# Curated high-volume publishers of generic home / weight-loss / 30-day workout
+# apps (matched on developer + seller).  The build script additionally flags,
+# from the data, every developer with >= 3 apps classified massmarket.
+MASSMARKET_PUBLISHERS = R(r"(leap (health|fitness)|abishkking|fast builder|welltech|betterme|amazing apps|simple design|\bvgfit\b|nexoft|\bluni\b|daily workout apps|takalogy|\bverv\b|perigee|nexercise|fitify|appyfurious|gismart|enerjoy|ego360|loyal health|shred apps|fitric|mobway|axiom mobile|at team llc|ohealth apps)")
 
 
 def load_overrides():
@@ -153,117 +180,124 @@ def load_overrides():
     return ov
 
 
+def signals(app):
+    d = (app.get("description") or "").lower()
+    return {
+        "log": _count(D_LOG, d), "ai": _count(D_AI, d), "prog": _count(D_PROG, d), "club": _count(D_CLUB, d),
+        "cc": _count(D_COACHCLIENT, d), "dev": _count(D_DEVICE, d), "home": _count(D_HOME, d),
+        "nutr": _count(D_NUTR, d), "wo": _count(D_WORKOUT, d), "str": _count(D_STRENGTH, d),
+    }
+
+
 def classify(app, overrides=None):
     """app: dict(app_id, name, developer, seller, description, primary_genre).
     Returns dict(category, segment, subsegment, rule)."""
     overrides = overrides or {}
     aid = app.get("app_id")
-    if aid in overrides:
-        o = overrides[aid]
-        seg = o.get("segment", "").strip()
-        if seg in SEGMENTS:
-            return {"category": seg, "segment": seg, "subsegment": o.get("subsegment", "").strip(), "rule": "manual_override"}
-        return {"category": seg or "non_fitness", "segment": "", "subsegment": o.get("subsegment", "").strip(), "rule": "manual_override"}
-
-    name = (app.get("name") or "")
-    n = name.lower()
-    dev = ((app.get("developer") or "") + " | " + (app.get("seller") or "")).lower()
-    d = (app.get("description") or "").lower()
-    genre = app.get("primary_genre") or ""
-    is_hf = genre in ("Health & Fitness", "Gesundheit und Fitness")
-    is_sport = genre in ("Sports", "Sport")
-    has_workout_name = bool(WORKOUT_WORDS.search(n))
 
     def out(seg, sub="", rule=""):
         if seg in SEGMENTS:
             return {"category": seg, "segment": seg, "subsegment": sub, "rule": rule}
         return {"category": seg, "segment": "", "subsegment": sub, "rule": rule}
 
-    if genre in ("Games", "Spiele"):
-        return out("non_fitness", "game", "genre_games")
+    if aid in overrides:
+        o = overrides[aid]
+        return out((o.get("segment") or "").strip() or "non_fitness", (o.get("subsegment") or "").strip(), "manual_override")
 
-    c_log, c_ai, c_prog = _count(D_LOG, d), _count(D_AI, d), _count(D_PROG, d)
-    c_club, c_cc, c_dev = _count(D_CLUB, d), _count(D_COACHCLIENT, d), _count(D_DEVICE, d)
-    c_home, c_nutr, c_wo, c_str = _count(D_HOME, d), _count(D_NUTR, d), _count(D_WORKOUT, d), _count(D_STRENGTH, d)
-    mass_pub = bool(MASSMARKET_PUBLISHERS.search(dev))
+    n = (app.get("name") or "").lower()
+    dev = ((app.get("developer") or "") + " | " + (app.get("seller") or "")).lower()
+    genre = app.get("primary_genre") or ""
+    is_hf, is_sport = genre in HF_GENRES, genre in SPORT_GENRES
+    strong = bool(STRONG.search(n))
+    weak = bool(WEAK.search(n))
+    s = signals(app)
+    n_mass = GYM_AND_HOME.sub(" ", n)  # "Gym & Home Workouts" is not a home-workout signal
 
-    # ---- 2. name rules ----------------------------------------------------
-    if N_INSURER.search(n) or N_INSURER.search(dev):
+    if genre in NON_FITNESS_GENRES:
+        return out("non_fitness", genre.lower(), "genre")
+    if (N_GAME_LIKE.search(n) and not is_hf) or N_MUSIC.search(n):
+        return out("non_fitness", "game_or_music", "name_game_music")
+    otherfit_name = next((sub for sub, rxp in N_OTHERFIT[:5] if rxp.search(n)), None)
+    fit_ctx = (strong or ((is_hf or is_sport) and (weak or s["wo"] >= 2 or otherfit_name)) or s["wo"] >= 6)
+
+    # ---- name rules -------------------------------------------------------
+    for sub, rxp in N_TOOL:
+        if rxp.search(n) and not TOOL_EXCLUDE.search(n) and (TOOL_CONTEXT.search(n) or ((is_hf or is_sport) and s["wo"] >= 2)):
+            if sub == "rep_counter" and N_TRACKER.search(n) and GYM_VOCAB.search(n):
+                break  # e.g. a gym log that also counts reps -> handled as tracker below
+            return out("niche_discipline", sub, "name_tool")
+    if N_INSURER.search(n):
         return out("health_medical", "insurer_telehealth", "name_insurer")
+    if N_MEDICAL_HARD.search(n):
+        return out("health_medical", "", "name_medical")
     if N_GYM_CHAIN.search(n) and not N_TRACKER.search(n):
-        if c_club >= 1 or not d:
-            return out("gym_chain_member", "", "name_chain")
-    if N_B2B.search(n) or N_B2B.search(dev):
+        return out("gym_chain_member", "", "name_chain")
+    if N_B2B.search(n):
         return out("coaching_platform_b2b", "", "name_b2b")
     if N_WEARABLE.search(n):
         return out("wearable_platform_equipment", "", "name_wearable")
-    if N_MEDICAL.search(n) and not has_workout_name:
+    if N_MEDICAL.search(n) and not strong:
         return out("health_medical", "", "name_medical")
-    if N_WOMENS.search(n) and not has_workout_name:
+    if N_WOMENS.search(n) and not strong:
         return out("womens_health", "", "name_womens")
-    if N_NUTRITION.search(n) and not re.search(r"work-?out|gym|exercise|lifting|training", n):
+    if N_NUTRITION.search(n) and not re.search(r"work-?out|\bgym|exercise|lifting|training", n) and (
+            is_hf or genre in ("Food & Drink", "Medical", "Lifestyle", "Essen und Trinken") or s["nutr"] >= 3):
         return out("nutrition_adjacent", "", "name_nutrition")
-    for sub, rxp in N_NICHE:
-        if rxp.search(n):
-            if sub in ("timer", "calculator", "rep_counter") and not (is_hf or is_sport or has_workout_name or c_wo >= 3):
-                continue  # generic timers / calculators outside fitness
-            if sub == "calculator" and N_NUTRITION.search(n):
-                continue
-            return out("niche_discipline", sub, "name_niche")
-    if N_MIND.search(n) and not has_workout_name:
+    if N_MIND.search(n) and (not strong or re.search(r"meditat|breath|sleep|habit", n)) and not re.search(
+            r"(work-?out|gym|lift|fitness|training|exercise).{0,25}(journal|diary)|(journal|diary).{0,25}(work-?out|gym|lift|fitness|training|exercise)", n):
         return out("mind_sleep_habit", "", "name_mind")
-    for sub, rxp in N_OTHERFIT[:5]:
-        if rxp.search(n) and not re.search(r"gym|lift|strength|bodybuild|muscle|dumbbell|barbell", n):
-            # activity named in the title and no gym vocabulary -> other fitness
-            if sub == "yoga_pilates_mobility" or not re.search(r"work-?out", n) or sub in ("running", "cycling", "walking_steps"):
-                return out("other_fitness", sub, "name_otherfit")
-    if mass_pub and (has_workout_name or is_hf) and (c_wo >= 2 or has_workout_name):
-        return out("massmarket_home_workout", "publisher", "publisher_massmarket")
-    if N_MASS.search(n) and (has_workout_name or is_hf):
-        if N_AI.search(n) and not re.search(r"home|lose weight|weight ?loss|belly|abs\b|days?\b", n):
+    if not fit_ctx:
+        return out("non_fitness", "", "no_fitness_signal")
+    for sub, rxp in N_NICHE_DISC:
+        if rxp.search(n):
+            return out("niche_discipline", sub, "name_discipline")
+    if otherfit_name and not GYM_VOCAB.search(n):
+        return out("other_fitness", otherfit_name, "name_otherfit")
+    if WEIGHT_LOSS.search(n) and not strong:
+        if s["nutr"] > s["wo"]:
+            return out("nutrition_adjacent", "weight_loss", "name_weightloss_desc_nutrition")
+        return out("massmarket_home_workout", "", "name_weightloss")
+    if MASSMARKET_PUBLISHERS.search(dev) and (strong or weak):
+        return out("massmarket_home_workout", "curated_publisher", "publisher_massmarket")
+    if N_MASS.search(n_mass):
+        if N_AI.search(n) and not re.search(r"home|lose weight|weight ?loss|belly|\babs\b|days?\b|challenge", n_mass):
             return out("ai_planner", "", "name_ai")
         return out("massmarket_home_workout", "", "name_massmarket")
-    if N_AI.search(n) and (has_workout_name or (is_hf and c_wo >= 3)):
+    if N_AI.search(n) and (strong or s["wo"] >= 3) and not re.search(r"health coach|life coach|wellness coach|calorie|nutrition|food|meal|diet", n):
         return out("ai_planner", "", "name_ai")
-    if N_TRACKER.search(n) and (has_workout_name or (is_hf and c_str >= 3)):
+    if N_TRACKER.search(n) and not TRACKER_EXCLUDE.search(n) and (strong or weak or s["str"] >= 3):
         return out("strength_tracker", "", "name_tracker")
-    if N_PLANNER.search(n) and (has_workout_name or (is_hf and c_wo >= 3)):
-        if c_ai >= 3 and c_ai > c_log:
+    if N_PLANNER.search(n) and (strong or weak):
+        if s["ai"] >= 3 and s["ai"] > s["log"]:
             return out("ai_planner", "", "name_planner_desc_ai")
-        if c_log >= 4 and c_log >= c_prog:
+        if s["log"] >= 4 and s["log"] >= s["prog"]:
             return out("strength_tracker", "planner", "name_planner_desc_log")
         return out("programs_coaching", "", "name_planner")
 
-    # ---- 3. description rules --------------------------------------------
-    fitnessy = is_hf or is_sport or has_workout_name
-    if not fitnessy and c_wo < 4:
-        return out("non_fitness", "", "no_fitness_signal")
-    if c_club >= 4 and c_club > c_log and c_club >= c_prog:
+    # ---- description rules -----------------------------------------------
+    if s["club"] >= 4 and s["club"] > s["log"] and s["club"] >= s["prog"]:
         return out("gym_chain_member", "", "desc_club")
-    if c_cc >= 3 and c_log < 4 and re.search(r"(your (coach|trainer)|personal trainer)", d[:600]):
-        return out("programs_coaching", "coach_client_app", "desc_coach_client")
-    if c_dev >= 3 and c_dev > c_log:
+    if s["dev"] >= 3 and s["dev"] > s["log"]:
         return out("wearable_platform_equipment", "", "desc_device")
-    if c_nutr >= 5 and c_nutr > c_wo:
+    if s["nutr"] >= 5 and s["nutr"] > s["wo"]:
         return out("nutrition_adjacent", "", "desc_nutrition")
-    if c_wo >= 2 or has_workout_name:
-        if c_ai >= 3 and c_ai >= c_log:
+    if s["cc"] >= 3 and s["log"] < 5:
+        return out("programs_coaching", "coach_client_app", "desc_coach_client")
+    if s["wo"] >= 2 or strong:
+        if s["ai"] >= 3 and s["ai"] >= s["log"]:
             return out("ai_planner", "", "desc_ai")
-        if c_log >= 5 and c_log > c_prog:
+        if s["log"] >= 5 and s["log"] > s["prog"]:
             return out("strength_tracker", "", "desc_log")
-        if c_home >= 4 and c_home > c_log and c_str < 4:
+        if s["home"] >= 4 and s["home"] > s["log"] and s["str"] < 4:
             return out("massmarket_home_workout", "", "desc_home")
-        if c_club >= 3 and c_club > c_log:
+        if s["club"] >= 3 and s["club"] > s["log"]:
             return out("gym_chain_member", "", "desc_club2")
-        for sub, rxp in N_OTHERFIT:
-            if rxp.search(n):
-                return out("other_fitness", sub, "name_otherfit2")
+        if otherfit_name and not GYM_VOCAB.search(n):
+            return out("other_fitness", otherfit_name, "name_otherfit2")
         return out("programs_coaching", "", "fallback_workout")
     for sub, rxp in N_OTHERFIT:
         if rxp.search(n):
             return out("other_fitness", sub, "name_otherfit3")
-    if N_MIND.search(n):
-        return out("mind_sleep_habit", "", "name_mind2")
-    if is_hf or is_sport:
+    if is_hf:
         return out("health_other", "", "hf_no_workout_signal")
     return out("non_fitness", "", "fallback_none")

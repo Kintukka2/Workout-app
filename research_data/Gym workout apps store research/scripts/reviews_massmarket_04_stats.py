@@ -50,6 +50,11 @@ CUT_365 = AS_OF - dt.timedelta(days=365)
 CAPS = {("app_store", "us"): 500, ("app_store", "au"): 200, ("app_store", "gb"): 200, ("google_play", "us"): 900}
 
 
+# developer replies that ask the reviewer to give / change to a five-star rating
+ASK_STARS = re.compile(r"(?:give|giving|rate|rating|leave|leaving|updat\w+|upgrad\w+|chang\w+|reconsider\w*|consider\w*|earn)\b.{0,60}(?:5[- ]?stars?|five[- ]stars?)"
+                       r"|hopefully more stars", re.I)
+
+
 def parse(s):
     return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
 
@@ -188,7 +193,10 @@ for key in gkeys:
                     delays.append(d)
         opening = collections.Counter(re.sub(r"\s+", " ", (r["developer_reply"] or "").replace("[name]", "").lower()).strip()[:60] for r in rep)
         templ = sum(c for k, c in opening.items() if c >= 5)
+        ask = [r for r in rep if ASK_STARS.search(r["developer_reply"])]
         row.update({
+            "n_replies_asking_for_5_stars": len(ask), "pct_replies_asking_for_5_stars": pct(len(ask), len(rep)),
+            "replies_asking_5_stars_by_review_rating": "; ".join(f"{k}*:{v}" for k, v in sorted(collections.Counter(r["rating"] for r in ask).items())),
             "n_replies": len(rep), "pct_with_reply": pct(len(rep), n),
             "pct_low_with_reply": pct(sum(1 for r in low if r["developer_reply"]), len(low)),
             "pct_high_with_reply": pct(sum(1 for r in high if r["developer_reply"]), len(high)),
@@ -238,6 +246,7 @@ stat_cols = ["app_key", "app", "publisher", "role", "store", "country", "app_id"
              "diff_12m_vs_alltime", "store_hist_pct_1_2", "store_hist_pct_5", "gp_ad_supported", "gp_max_installs",
              "n_replies", "pct_with_reply", "pct_low_with_reply", "pct_high_with_reply", "median_reply_delay_hours",
              "p90_reply_delay_hours", "n_reply_delays_used", "pct_replies_with_repeated_opening", "distinct_reply_texts",
+             "n_replies_asking_for_5_stars", "pct_replies_asking_for_5_stars", "replies_asking_5_stars_by_review_rating",
              "median_text_words", "pct_reviews_le3_words", "avg_rating_helpful_only"]
 write_csv("review_stats_massmarket.csv", stat_cols, stats_rows)
 write_csv("monthly_reviews_massmarket.csv", ["app_key", "app", "store", "country", "month", "n_reviews", "avg_rating",

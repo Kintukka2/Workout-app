@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Spot-check helper for the pattern dictionaries of the strength-tracker review job (notes 14).
 
-  python3 reviews_trackers_validate.py themes [k]       k random hits per theme, match marked >>like this<<
+  python3 reviews_trackers_validate.py themes [k] [seed]  k random hits per theme, match marked >>like this<<
   python3 reviews_trackers_validate.py signals [k]      k random hits per signal
   python3 reviews_trackers_validate.py competitors [k]  k random directional hits per direction
   python3 reviews_trackers_validate.py features [k]     k random request sentences per feature
@@ -26,7 +26,7 @@ def ctx(text, a, b, w=70):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "themes"
     k = int(sys.argv[2]) if len(sys.argv) > 2 else 8
-    random.seed(20261211)
+    random.seed(int(sys.argv[3]) if len(sys.argv) > 3 else 20261211)   # optional third argument: random seed
     rows = [r for r in load_corpus() if r["country"] == "us" and r["_core"] and r["_full"]]
     random.shuffle(rows)
     if mode == "themes":

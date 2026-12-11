@@ -97,7 +97,7 @@ THEMES = {
                     r"\b(ui|ux)\b", r"\btoo many (taps|clicks|steps|buttons|screens|menus)\b", r"\bquick\b", r"\bquick(ly|er) (and|to|log|add|enter|input|track|record|start|create|see|find|access|switch|jot|check|view|edit|change)\b", r"\b(fast|faster|fastest) (to|and easy|logging|entry|way|input)\b", r"\bclean\b", r"\bcomplicated\b", r"\bclutter\w*", r"\bcumbersome\b",
                     r"\btedious\b", r"\bnavigat\w+", r"\blayout\b", r"\bdesign(ed)?\b", r"\b(hard|difficult|impossible|annoying|pain) to (use|navigate|figure|find|understand|log|track|edit|add|change|enter|input)\b",
                     r"\bseamless\w*", r"\bsmooth\w*", r"\bconvenient\w*", r"\blearning curve\b", r"\bminimal(ist|istic)?\b", r"\bno[- ](bs|nonsense|frills|fluff|bloat)\b", r"\bbloat\w*", r"\bstreamlined\b", r"\befficient\w* (to|way|logging|tracking|app|ui|interface|design|workflow)\b",
-                    r"\bhassle\b", r"\beffortless\w*", r"\bfrustrat\w+", r"\bannoying\b", r"\b(log|track|record|enter|input)(ging|king|ing)? (my |your |a |each |every )?(sets?|reps?|weights?|workouts?|exercises?|lifts?)\b"]),
+                    r"\bhassle\b", r"\beffortless\w*", r"\bfrustrat\w+", r"\bannoying\b"]),
     },
     "exercise_library": {
         "pats": _c([r"\bexercise (library|database|list|selection|catalog(ue)?|options|choices|bank)\b", r"\bcustom exercises?\b", r"\b(add|adding|create|creating|make|making) (my own |your own |our own |custom |new |an |a )?(exercises?|movements?|lifts?)\b",
@@ -117,13 +117,13 @@ THEMES = {
     "progress_analytics": {
         "strip": _c([r"\b(to|can|could|and|i|you|easily|just|quickly|will|would|helps?( me| you)?|lets?( me| you)?|able to) record\b", r"\brecord(s|ed|ing)? (my|your|the|a|an|each|every|all|what|sets?|reps?|weights?|workouts?|exercises?|it|them|everything|how)\b"]),
         "pats": _c([r"\bprogress(ion|ions|ing|ed|es)?\b", r"\bcharts?\b", r"\bgraphs?\b", r"\bstat(s|istics|istic)\b", r"\bpersonal (records?|bests?)\b", r"\brecords?\b", r"\bhistor(y|ies|ical)\b", r"\b1 ?rm\b|\be1rm\b|\bone[- ]rep[- ]max\w*|\b(rep )?max(es)?\b",
-                    r"\banalytics\b", r"\banaly[sz]\w+", r"\bvolume\b", r"\btrends?\b", r"\binsights?\b", r"\bmetrics\b", r"\bimprov(e|ed|ing|ement|ements)\b", r"\b(previous|last|past|prior) (workouts?|sessions?|sets?|weights?|lifts?|numbers|time|performance|reps)\b",
+                    r"\banalytics\b", r"\banaly[sz]\w+", r"\bvolume\b", r"\btrends?\b", r"\binsights?\b", r"\bmetrics\b", r"\bimprov(e|ed|ing|ement|ements)\b", r"\b(previous|prior) (workouts?|sessions?|sets?|weights?|lifts?|numbers|time|performance|reps)\b", r"\b(last|past) (workouts?|sessions?|time|weeks?|weights?|lifts?|numbers|performance)\b",
                     r"\bcalendar\b", r"\bbody ?(measurements?|weight|fat|composition|stats)\b", r"\bmeasurements?\b", r"\bprogress (photos?|pics?|pictures?)\b", r"\boverload\w*", r"\bplateau\w*",
                     r"\bstrength (score|level|standards?)\b", r"\bsee (how|what|where|my|your) .{0,30}\b(progress|improv|lifted|did last|done|far)\w*"]),
         "pats_cs": [re.compile(r"\bPRs?\b"), re.compile(r"\bPBs?\b")],
     },
     "ai_recommendations": {
-        "strip": _c([r"\bsmart ?(watch|phone)\w*", r"\b(highly |definitely |would |strongly |totally |100% |i |really |absolutely |can'?t |cannot |will |do |don'?t |wouldn'?t |not |never |to |and |5/5 |10/10 )+recommend(ed|ing|s)?\b(?! (weights?|reps|sets|exercises|a weight|what|when|how|increas|the next|next))",
+        "strip": _c([r"\bsmart ?(watch|phone)\w*", r"\b(i|i'd|id|i'll|we|we'd|would|will|can|could|do|definitely|highly|strongly|totally|absolutely|really|to|and|not|never|don'?t|wouldn'?t|can'?t|cannot)\s+(\w+\s+){0,2}?recommend(ed|ing|s)?\b(?! (weights?|reps|sets|exercises|a weight|what|when|how|increas|the next|next))", r"\b(highly |definitely |would |strongly |totally |100% |i |really |absolutely |can'?t |cannot |will |do |don'?t |wouldn'?t |not |never |to |and |5/5 |10/10 )+recommend(ed|ing|s)?\b(?! (weights?|reps|sets|exercises|a weight|what|when|how|increas|the next|next))",
                      r"\brecommend(ed|ing|s)? (this|it|the app|to (anyone|everyone|all|any|my|friends|others|people|a friend)|for (anyone|everyone|all|beginners|people)|hevy|strong|jefit|liftoff|lyfta|downloading|getting|trying|using|you|them|him|her|enough)\b",
                      r"\b(was|were|been|got|came) recommended\b", r"\brecommended (by|to me)\b"]),
         "pats": _c([r"\b(ai|a\.i\.)\b", r"\balgorithm\w*", r"\brecommendations?\b", r"\brecommend(s|ed|ing)?\b", r"\bsuggest(s|ed|ing)? (weights?|reps|sets|exercises|a weight|what|when|how|increas\w*|the next|next|i|you|me)\b", r"\b(weight|rep|exercise|workout|progression|smart|load) suggestions?\b",
@@ -144,7 +144,7 @@ THEMES = {
                     r"\bapple fitness\b", r"\bhealth data\b", r"\bgoogle health\b"]),
     },
     "social_community": {
-        "strip": _c([r"\bmuscle groups?\b", r"\b(fair|its|their|my|our) share of\b", r"\bshare of\b", r"\b(gym|equipment|exercise) profiles?\b"]),
+        "strip": _c([r"\bmuscle groups?\b", r"\bgroups? of muscles?\b", r"\b(fair|its|their|my|our) share of\b", r"\bshare of\b", r"\b(gym|equipment|exercise) profiles?\b"]),
         "pats": _c([r"\bfriends?\b", r"\bsocial\w*", r"\b(news ?|activity |home |main |workout )?feed\b", r"\bshar(e|es|ed|ing)\b", r"\bcommunit(y|ies)\b", r"\bleader ?boards?\b", r"\bfollowers?\b", r"\bfollow(ing)? (my |your |other |each )?(friends|buddies|people|others|other|users|athletes)\b",
                     r"\bbudd(y|ies)\b", r"\bgym ?bros?\b", r"\bcompet(e|es|ing|ition|itions|itive)\b", r"\brank(s|ed|ing|ings)?\b", r"\bpost(s|ing|ed)? (my |a |your |our )?(workouts?|pics?|photos?|lifts?|prs?)\b", r"\bworkout partners?\b",
                     r"\bwith (my |your |our )?(friends|buddies|partner|wife|husband|girlfriend|boyfriend|gf|bf|brother|sister|son|daughter|dad|mom|family|homies|boys)\b", r"\bgroup (chat|workouts?|challenges?)\b|\bfriend group\b|\bgroups\b",
@@ -166,7 +166,7 @@ THEMES = {
                     r"\bjourney\b", r"\bbuild(ing)? muscle\b", r"\bphysique\b", r"\bfun\b", r"\benjoy\w*", r"\bexcited\b", r"\bhooked\b"]),
     },
     "content_quality": {
-        "pats": _c([r"\bclass(es)?\b", r"\binstructors?\b", r"\bvideo quality\b", r"\bmusic\b", r"\bvariety\b", r"\bplaylists?\b", r"\bworkout videos?\b", r"\bfollow[- ]along\b", r"\bguided (workouts?|sessions?|routines?)\b", r"\bcontent\b",
+        "pats": _c([r"\bclasses\b", r"\b(an?|the|each|every|per|fitness|workout|gym|group|live|video|yoga|spin|hiit) class\b", r"\binstructors?\b", r"\bvideo quality\b", r"\bmusic\b", r"\bvariety\b", r"\bplaylists?\b", r"\bworkout videos?\b", r"\bfollow[- ]along\b", r"\bguided (workouts?|sessions?|routines?)\b", r"\bcontent\b",
                     r"\bspotify\b", r"\baudio (cues?|coach\w*|guid\w+)\b", r"\bvoice (over|coach\w*|guid\w+|cues?)\b"]),
     },
     "customer_support": {
@@ -180,14 +180,14 @@ THEMES = {
                     r"\bhelp (center|desk|centre)\b", r"\bfeedback\b", r"\btickets?\b", r"\bdiscord\b", r"\b(email|e-mail)(ed|ing)? (them|support|the (devs?|developers?|team|company|creator|owner)|back|me back|response|reply)\b", r"\b(sent|send|sending|wrote|write|writing) (them |the \w+ |support )?(an? |several |multiple |two |three |\d+ )?(emails?|e-mails?|messages?)\b", r"\b(emails?|e-mails?|messages?) (to|from) (support|the (devs?|developers?|team|company))\b", r"\bfaq\b", r"\bshout ?out to\b", r"\bkudos to\b", r"\b(solo|indie|one[- ]man|single|small) (dev|developer|team)\b"]),
     },
     "account_login": {
-        "pats": _c([r"\blog ?in\b", r"\blog(ged|ging|s)? (me |you |back )?(in|out|on|into)\b", r"\baccounts?\b", r"\bsign(ed|ing|s)?[- ]?(in|up|out|on)\b", r"\bpassword\w*", r"\bregist(er|ration|ered|ering)\b", r"\bverif(y|ication|ied)\b",
+        "pats": _c([r"\blog ?in\b", r"\blog(ged|ging|s)? (me |you |back )?(in|out|on|into)\b(?! (to |into )?(a|the|my|your) (workout|exercise|set|session))", r"\baccounts?\b", r"\bsign(ed|ing|s)?[- ]?(in|up|out|on)\b", r"\bpassword\w*", r"\bregistration\b", r"\bregister(ed|ing)? (an? |my |for an? |with (my |an? )?)?(account|email|e-mail|profile)\b", r"\bverif(y|ication|ied)\b",
                     r"\buser ?name\b", r"\bapple id\b", r"\bcreate an? (account|profile|login)\b", r"\blocked out\b", r"\bauthenticat\w+", r"\b(google|facebook|apple) (sign|log)\w*", r"\bcredentials\b", r"\bsso\b"]),
     },
     "performance_battery": {
         "pats": _c([r"\bslow(er|ed|s|ing|est)?\b", r"\b(runs?|loads?|opens?|works?|responds?|syncs?) (so |very |really |too |extremely )?slowly\b", r"\blag(s|gy|ging|ged)?\b", r"\bbattery\b", r"\bloading (screen|time|times|circle|icon|wheel|forever|spinner)\b", r"\b(load|loads|loaded|loading) (so |very |really |too |super |extremely )?(slow\w*|fast|quick\w*|instantly)\b",
                     r"\b(slow|forever|ages|long|time|seconds|minutes) to (load|open|start|launch|save|sync)\b", r"\b(keeps?|kept|just|still|constantly|always|endless\w*|infinite\w*) loading\b", r"\btakes? (forever|ages|too long|so long|a long time|a while|several|\d+ (seconds|minutes))\b",
                     r"\bunresponsive\b", r"\bdrain\w*", r"\boverheat\w*", r"\bstutter\w*", r"\bsluggish\b", r"\btakes? up (a lot of |too much |so much |lots of |tons of )?(space|storage|memory)\b", r"\bsnappy\b", r"\bperformance (issues?|problems?)\b",
-                    r"\b(poorly|badly|well|not|better|needs?) optimi[sz]\w+", r"\boptimi[sz](ed|ation) (app|for (android|ios|iphone|tablet|ipad|pixel|samsung)|performance)\b", r"\bload times?\b", r"\b(storage|memory|ram|mb|gb)\b", r"\bhangs?\b", r"\bjanky?\b", r"\bbuffer\w*"]),
+                    r"\b(poorly|badly|well|not|better|needs?) optimi[sz]\w+", r"\boptimi[sz](ed|ation) (app|for (android|ios|iphone|tablet|ipad|pixel|samsung)|performance)\b", r"\bload times?\b", r"\b(storage|memory|ram) (usage|hog|leak|issues?|problems?|consumption)\b", r"\buses? (up )?(too much|a lot of|so much|all the|all my) (storage|memory|ram|data|battery)\b", r"\b(consum\w+|eat\w*|hog\w*) (all |so much |too much |a lot of )?(the |my )?(memory|ram|battery|storage|data)\b", r"\bhangs?\b", r"\bjanky?\b", r"\bbuffering\b"]),
     },
     "feature_requests": {
         "strip": _c([r"\b(all|everything|what|exactly what|anything|just what|all that|the only (thing|app)|features?|tools?|things?|options?|info\w*|data) (that )?(i|you|u|one|we|anyone|a lifter|someone)( could| would| will| might| may| ever| really| actually| possibly)* (need|want)(s|ed)?\b",
@@ -201,7 +201,7 @@ THEMES = {
                     r"\b(no|not an|isn'?t an|without an?) (option|way|ability|setting|feature|function|possibility)\b", r"\b(doesn'?t|does not|don'?t|do not|didn'?t) (have|let|allow|support|offer|include|provide|give|show)\b", r"\b(there'?s|there is|there are|theres) no\b",
                     r"\bnot support(ed|ing)?\b", r"\b(unable|not able|not possible|impossible|no way) to (add|edit|change|create|reorder|delete|see|view|customi[sz]e|adjust|set|track|log|record|remove|switch|move|copy|share|export|import)\b",
                     r"\b(can'?t|cannot|can not|couldn'?t) (even )?(add|edit|change|create|reorder|customi[sz]e|see|view|adjust|set|track|log|record|remove|switch|move|copy|share|export|import|delete|find|choose|select|modify|rename|swap|replace|duplicate|pause|skip)\b",
-                    r"\b(add|adding|bring|include|implement) (a|an|the|some|more|back) .{0,40}\b(option|feature|ability|setting|function|mode|support)\b", r"\bfuture updates?\b", r"\blooking forward to\b", r"\b(option|ability|feature) to\b",
+                    r"\b(add|adding|bring|include|implement) (a|an|the|some|more|back) .{0,40}\b(option|feature|ability|setting|function|mode|support)\b", r"\bfuture updates?\b", r"\blooking forward to\b", r"\b(add|have|having|wish|need|needs|want|give|like|love|missing|lack\w*|no|without)\b.{0,25}\b(option|ability|feature) to\b",
                     r"\b(would|could|can) be (improved|better)\b", r"\b(want|wanted|wanting|like) to be able to\b", r"\b(i|we) (really |just |only |also |still |do )?(want|need) (an?|the|to be able|more|some|better)\b", r"\bit'?d be (nice|great|good|cool|awesome|helpful|better|useful)\b",
                     r"\bimprovements?\b", r"\b(isn'?t|is not|aren'?t|are not|not) (available|included|possible|supported|an option)\b"]),
     },
@@ -234,7 +234,7 @@ THEMES = {
                     r"\bsupplements?\b|\bcreatine\b", r"\beating\b", r"\bhydration\b"]),
     },
     "beginners": {
-        "pats": _c([r"\bbeginners?\b", r"\bnew to (the gym|lifting|working out|weight ?lifting|fitness|strength training|weights|this|gym|training|exercise|exercising|bodybuilding|all this|the fitness|weight training|resistance)\b", r"\bjust start(ed|ing)\b",
+        "pats": _c([r"\bbeginners?\b", r"\bnew to (the gym|lifting|working out|weight ?lifting|fitness|strength training|weights|this|gym|training|exercise|exercising|bodybuilding|all this|the fitness|weight training|resistance)\b", r"\bjust start(ed|ing) (\w+ ){0,2}(lifting|working out|the gym|gym|training|exercising|weights|my (fitness|gym|lifting) journey|going to the gym|weight ?lifting|out)\b",
                     r"\bnewb(ie|ies|s)?\b|\bnoobs?\b|\bnovices?\b|\brookies?\b", r"\bfirst[- ]time\w*\b", r"\bnever (lifted|been to|worked out|gone to|used a gym|stepped|touched|trained|really)\b", r"\b(getting|get|got|gotten) (back )?into (the gym|lifting|fitness|shape|working out|weight ?lifting|weights|training|strength|exercise|exercising|bodybuilding)\b",
                     r"\bstarting out\b", r"\bgym anxiety\b", r"\bintimidat\w+", r"\bno idea (what|how|where)\b", r"\b(don'?t|didn'?t|did not|do not) know (what|how|where) (to|i)\b", r"\b(fitness|gym|lifting|weight ?lifting|health|strength) journey\b",
                     r"\b(just|recently|only|i|i'?ve|since i|when i|i have|have|who|since|after|before|and|am|i'?m|was|been) (just |recently |only |first )?start(ed|ing) (going to the gym|lifting|working out|my (fitness|gym|lifting)|the gym|weight ?lifting|strength training|training)\b", r"\b(a|an) (complete |total |absolute |gym |relative )?(beginner|newbie|novice|rookie)\b",

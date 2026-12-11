@@ -12,6 +12,7 @@ Writes <out_dir>/review_lines.json and <out_dir>/review_table.md
 """
 import csv
 import datetime as dt
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
 import re
@@ -59,7 +60,13 @@ def month(s):
 
 
 def f2(x):
-    return f"{float(x):.2f}"
+    """Two decimals, halves rounded up (the store tables carry three decimals, e.g. 4.645 -> 4.65)."""
+    return str(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def share(hits, n):
+    """Percentage recomputed from the counts, so that the tables' own rounding is not rounded again."""
+    return 100.0 * int(hits) / int(n)
 
 
 def truthy(x):
@@ -89,8 +96,8 @@ def low_themes(app, store):
     n = int(t[0]["n_1_2_star"])
     if n < MIN_LOW:
         return f"too few 1-2-star reviews in the sample to rank themes (n={n})"
-    top = sorted(t, key=lambda r: -float(r["share_1_2_star_pct"]))[:4]
-    return ", ".join(f'{THEME[r["theme"]]} {float(r["share_1_2_star_pct"]):.0f}%' for r in top) + f" (n={n})"
+    top = sorted(t, key=lambda r: -share(r["hits_1_2_star"], n))[:4]
+    return ", ".join(f'{THEME[r["theme"]]} {share(r["hits_1_2_star"], n):.0f}%' for r in top) + f" (n={n})"
 
 
 def low_points(s):
@@ -129,7 +136,7 @@ SIGNAL = {
     "ads_complaint": "complaints about ads",
 }
 SIG = rows("segment_signals_trackers.csv")
-SIG_ALL = {(r["store"], r["signal"]): float(r["share_core_pct"]) for r in SIG if r["app"] == "ALL APPS"}
+SIG_ALL = {(r["store"], r["signal"]): share(r["hits_core"], r["n_reviews_core"]) for r in SIG if r["app"] == "ALL APPS"}
 
 
 def signals(app):
@@ -138,14 +145,15 @@ def signals(app):
     for r in SIG:
         if r["app"] != app or r["signal"] not in SIGNAL:
             continue
-        share, base, hits = float(r["share_core_pct"]), SIG_ALL[(r["store"], r["signal"])], int(r["hits_core"])
-        if share >= 2.0 and hits >= 8 and base > 0 and share / base >= 1.75:
+        pct, base, hits = share(r["hits_core"], r["n_reviews_core"]), SIG_ALL[(r["store"], r["signal"])], int(r["hits_core"])
+        if pct >= 2.0 and hits >= 8 and base > 0 and pct / base >= 1.75:
             store = "App Store" if r["store"] == "app_store" else "Google Play"
-            out.append((share / base, f'{SIGNAL[r["signal"]]} in {share:.1f}% of {store} reviews (17-app rate {base:.1f}%)'))
+            out.append((pct / base, f'{SIGNAL[r["signal"]]} in {pct:.1f}% of {store} reviews (rate {base:.1f}%)'))
     return [x[1] for x in sorted(out, key=lambda x: -x[0])[:3]]
 
 
 def paragraph(app):
+    """Markdown block (heading line plus bullets) for one deep-profile app."""
     ios, gp = STATS.get((app, "app_store")), STATS.get((app, "google_play"))
     parts = []
     for s, label, tail in ((ios, "US App Store", "against a store average of "), (gp, "Google Play US", "against ")):
@@ -153,27 +161,27 @@ def paragraph(app):
             txt, short = twelve_months(s)
             if short:  # the collected sample is younger than 12 months (App Store feed: at most 500 reviews)
                 txt = txt.replace(")", "; the collected sample does not reach back further)")
-            parts.append(f'{label} {txt}, {tail}{f2(s["store_avg_rating_alltime"])}')
-    p = ("**Recent written reviews** [S, computed by the review-mining job from store reviews collected 11 Dec 2026, "
-         "`DATA/reviews/trackers/`; read with the cautions in Part 5]. Average of written reviews in the last 12 months: " + "; ".join(parts) + ". ")
+            parts.append(f'{label} {txt} {tail}{f2(s["store_avg_rating_alltime"])}')
+    out = ["**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].", "",
+           "- Average, last 12 months: " + "; ".join(parts) + "."]
     th = []
     for store, label in (("app_store", "App Store"), ("google_play", "Google Play")):
         t = low_themes(app, store)
         if t:
             th.append(f"{label}, {t}")
-    p += "Themes most often mentioned in 1-2-star reviews: " + "; ".join(th) + ". "
+    out.append("- Most-mentioned themes in 1-2-star reviews: " + "; ".join(th) + ".")
     sg = signals(app)
     if sg:
-        p += "Signals well above the segment rate: " + "; ".join(sg) + ". "
+        out.append("- Signals well above the 17-app rate: " + "; ".join(sg) + ".")
     lp = []
     for s, label in ((ios, "App Store"), (gp, "Google Play")):
         if s:
             x = low_points(s)
             if x:
                 lp.append(f"{label}, " + ", ".join(x))
-    p += ("Low points flagged in 2025-2026: " + "; ".join(lp) + ". ") if lp else "No version or month in 2025-2026 is flagged as a low point. "
-    p += "Switching or preference statements naming another product (all stores, number of reviews): " + switching(app) + "."
-    return p
+    out.append(("- Low points flagged in 2025-2026: " + "; ".join(lp) + ".") if lp else "- Low points: no version or month in 2025-2026 is flagged.")
+    out.append("- Switching statements (number of reviews, all stores): " + switching(app) + ".")
+    return "\n".join(out)
 
 
 def table():
@@ -212,7 +220,8 @@ def main():
     json.dump(lines, open(os.path.join(out_dir, "review_lines.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(out_dir, "review_table.md"), "w", encoding="utf-8").write(table())
     for app in A_LIST:
-        print(app, "::", lines[app], "\n")
+        print("##", app)
+        print(lines[app], "\n")
     print(table())
 
 

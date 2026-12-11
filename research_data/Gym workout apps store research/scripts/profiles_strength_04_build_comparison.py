@@ -5,7 +5,8 @@ One row per profiled app. Store-reported columns come from the fact sheets writt
 profiles_strength_01_store_facts.py (datasets collected 11 Dec 2026); release cadence comes
 from strength_trackers_version_history.csv; everything in CURATED below was entered by the
 researcher from the sources named in `key_sources` (official sites, App Store pages, first-wave
-notes) and is labelled in the column `curated_label`.
+notes) and is labelled in the column `curated_label`.  For the 17 apps covered by the review-mining
+job, five written-review columns are copied from DATA/reviews/trackers/*.csv when those files exist.
 
 Usage: python3 profiles_strength_04_build_comparison.py <store_facts.json> <out.csv>
 """
@@ -330,12 +331,45 @@ COLS = ["app", "list", "ios_app_id", "gp_app_id", "ios_developer", "gp_developer
         "ios_releases_last_90d", "ios_avg_days_between_releases",
         "gp_max_installs", "gp_ratings", "gp_score", "gp_one_star_share_pct", "gp_chart_ranks", "gp_kw_top10_us",
         "gp_best_keyword_us", "gp_released", "gp_last_update", "gp_ads", "gp_iap_range",
+        "written_reviews_12m_avg_ios_us", "written_reviews_12m_avg_gp_us", "top_theme_in_low_star_reviews_ios_us",
+        "top_theme_in_low_star_reviews_gp_us", "gp_dev_reply_share_low_star_pct", "written_review_label",
         "company_stated_scale", "third_party_revenue_estimate", "company_facts", "momentum_2025_2026", "threat_to_new_entrant",
         "key_sources", "store_data_label", "curated_label", "as_of"]
 
 
+def load_reviews():
+    """Written-review statistics of the review-mining job (US storefronts), keyed by (store, store app id).
+
+    avg   = average stars of written reviews dated within 12 months of 11 Dec 2026 (n = reviews);
+    theme = most-mentioned theme among 1-2-star reviews (keyword match; needs at least 20 such reviews);
+    reply = share of 1-2-star Google Play reviews that carry a developer reply.
+    """
+    d = os.path.join(DATA, "reviews", "trackers")
+    try:
+        stats = [r for r in csv.DictReader(open(os.path.join(d, "review_stats_trackers.csv"), encoding="utf-8")) if r["country"] == "us"]
+        themes = [r for r in csv.DictReader(open(os.path.join(d, "theme_matrix_trackers.csv"), encoding="utf-8")) if r["country"] == "us"]
+    except OSError:
+        return {}
+    top = {}
+    for r in themes:
+        k = (r["app"], r["store"])
+        if int(r["n_1_2_star"]) >= 20 and (k not in top or int(r["hits_1_2_star"]) > int(top[k]["hits_1_2_star"])):
+            top[k] = r
+    out = {}
+    for r in stats:
+        short = "" if r["sample_covers_12m"] == "True" else "; sample starts %s" % r["recent_first_date"]
+        t = top.get((r["app"], r["store"]))
+        out[(r["store"], str(r["app_id"]))] = {
+            "avg": "%.2f (n=%d%s)" % (float(r["avg_last_12m"]), int(float(r["n_last_12m"])), short),
+            "theme": ("%s %.0f%% (n=%s)" % (t["theme"], 100.0 * int(t["hits_1_2_star"]) / int(t["n_1_2_star"]), t["n_1_2_star"])) if t else "too few 1-2-star reviews to rank",
+            "reply": r.get("dev_reply_share_1_2_star_pct", ""),
+        }
+    return out
+
+
 def main():
     facts = json.load(open(sys.argv[1], encoding="utf-8"))
+    rev = load_reviews()
     out = sys.argv[2]
     cad = {}
     vh = os.path.join(DATA, "profiles", "strength_trackers_version_history.csv")
@@ -380,6 +414,14 @@ def main():
             "gp_best_keyword_us": ("%s #%s" % (g.get("best_keyword_us"), g.get("best_keyword_rank_us"))) if g.get("best_keyword_us") else "",
             "gp_released": g.get("released_date", ""), "gp_last_update": g.get("updated_date", ""),
             "gp_ads": g.get("ad_supported", ""), "gp_iap_range": g.get("iap_range", ""),
+            "written_reviews_12m_avg_ios_us": rev.get(("app_store", str(r["ios_id"])), {}).get("avg", ""),
+            "written_reviews_12m_avg_gp_us": rev.get(("google_play", str(r["gp_id"])), {}).get("avg", ""),
+            "top_theme_in_low_star_reviews_ios_us": rev.get(("app_store", str(r["ios_id"])), {}).get("theme", ""),
+            "top_theme_in_low_star_reviews_gp_us": rev.get(("google_play", str(r["gp_id"])), {}).get("theme", ""),
+            "gp_dev_reply_share_low_star_pct": rev.get(("google_play", str(r["gp_id"])), {}).get("reply", ""),
+            "written_review_label": ("store reviews collected 11 Dec 2026, statistics computed by the review-mining job (reviews/trackers/*.csv); "
+                                     "written reviews average below the store rating for every app"
+                                     if (("app_store", str(r["ios_id"])) in rev or ("google_play", str(r["gp_id"])) in rev) else ""),
             "company_stated_scale": c.get("company_scale", ""), "third_party_revenue_estimate": c.get("revenue_3p", ""),
             "company_facts": c.get("company", ""), "momentum_2025_2026": c.get("momentum", ""),
             "threat_to_new_entrant": c.get("threat", ""), "key_sources": c.get("sources", ""),

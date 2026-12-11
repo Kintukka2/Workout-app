@@ -408,3 +408,22 @@ justfit|f87c14c2|request|Show the next exercise during the rest|text|Why not sho
 justfit|7f7940f1|segment|Five-star reviews written after the first session|text|So far good for my first time exercising
 justfit|1c7d00f3|responsiveness|Reviewer reports repeated developer messages after a low rating|text|If you leave a review that has less than 5 stars, you will receive numerous notifications from the developer per day
 justfit|8f2b9e85|responsiveness|Refund requests redirected to Google Play|reply|For refund requests, please follow Google Play’s official process
+lazyfit|74021d3e|segment|Rating requested before first use|text|They are asking for a review before I have used the app.
+lazyfit|1546f7f1|segment|Rating requested before first use|text|You asked me to rate the app before you actually allowed me to access the app.
+justfit|f87ad233|segment|Rating requested before first use|text|they ask for a review before trying it out
+muscle_booster|a5096c00|segment|Rating requested at first launch|text|Immediately asks you to review it the second you open it for the first time.
+muscle_booster|b669faae|segment|Rating requested at first launch|text|maybe ask for a review after a week or so
+fitcoach|45ddaaf5|segment|Review requests after every session|text|constantly asking you for review requests for after every exercise session
+gym_workout_tracker_leap|8d70540c|segment|In-app requests for five stars|text|don't ask for 5 stars, or I'll make it a 1 star
+home_workout|6bce83e4|segment|In-app prompt routes a low rating to support (reviewer account)|text|it asked for a review and I clicked 1 star and one of options said something about technical support
+workout_for_women|9e53324e|segment|Repeated rating prompts to a long-time user|text|I hope they stop asking me to rate the app! This is like my 4th update to the review.
+betterme|3c032587|segment|Paid coach asked for a review|text|half way through the subscription the coach asked for a review, so I left this
+gymverse|09ea0d29|segment|Review left because the app asked|text|Asked me to review so here you go
+thirty_day_fitness_bs|5592d569|segment|Review prompts in the first half hour|text|It’s asked me to leave a review about 70 times
+home_workout|c0b34db5|responsiveness|Developer reply asks a 4-star reviewer for five stars|reply|It would mean the world to us if you could reconsider and give us a 5-star rating.
+six_pack|f3ab8052|responsiveness|Developer reply asks a 4-star reviewer for five stars|reply|could you please give us 5 stars
+fitness_coach_leap|e4173343|responsiveness|Developer reply asks to change a 1-star rating to five|reply|It looks like you may have accidentally given us a 1-star rating.
+workout_for_women_leap|dbacd3a2|responsiveness|Developer reply asks a 4-star reviewer for five stars|reply|would you consider giving us a 5-star rating
+gym_workout_tracker_leap|ca344422|responsiveness|Developer reply asks a 4-star reviewer for five stars|reply|could you please take a few seconds to rate us 5 stars
+thirty_day_fitness_leap|3e4041e6|responsiveness|Developer reply asks a 4-star reviewer for five stars|reply|could you please give us 5 stars
+betterme|16c0f770|responsiveness|Developer reply calls three stars a negative rating|reply|3 stars is considered a negative rating

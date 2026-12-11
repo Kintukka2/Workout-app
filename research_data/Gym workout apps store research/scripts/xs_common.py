@@ -162,19 +162,19 @@ def fmt_int(v):
     return "" if v is None else f"{int(round(v)):,}"
 
 
-def compact(v):
-    """1,284 / 12.9K / 4.2M / 1.3B for table cells and chart labels."""
+def compact(v, tick=False):
+    """Numbers for chart labels and table cells: in full under 10,000 (1,284), then 12K / 108K / 4.2M / 1.3B.
+    tick=True drops a trailing .0 (10M, 2B) for axis ticks."""
     v = num(v)
     if v is None:
         return ""
     a = abs(v)
     if a >= 1e9:
-        return f"{v / 1e9:.2f}B".replace(".00B", "B")
-    if a >= 1e6:
+        s = f"{v / 1e9:.1f}B"
+    elif a >= 1e6:
         s = f"{v / 1e6:.1f}M"
-        return s.replace(".0M", "M")
-    if a >= 1e4:
+    elif a >= 1e4:
         return f"{v / 1e3:.0f}K"
-    if a >= 1e3:
-        return f"{v / 1e3:.1f}K"
-    return f"{int(v)}"
+    else:
+        return f"{int(round(v)):,}"
+    return s.replace(".0", "") if tick else s

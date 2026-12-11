@@ -277,3 +277,43 @@ fitify|78405ab1|segment|Star rating used to gain visibility, not to rate|text|Th
 fitify|17f7c0aa|segment|Generic, brochure-like five-star text (July 2026)|text|Fitify is a fantastic fitness app with a wide variety of workouts for all fitness levels.
 fitify|dbca8881|segment|Audience includes children and teenagers|text|Hello, I am 11 years old.
 fitify|b471e04d|responsiveness|Reply restates the freemium model|reply|Fitify is a freemium app, which means you can enjoy many workouts for free!
+vgfit|78655ae7|praise|Exercise library by muscle with technique|text|it gives you the option to choose the muscles you want to work and it also teaches you the technique to do them correctly
+vgfit|95a442b9|praise|Real-person exercise videos|text|the best thing about this app is the real video of workout
+vgfit|db004112|praise|Real-person exercise videos|text|all I needed is exercise videos, so I can see and do it in a better form
+vgfit|83c100fa|praise|Simple plan-following with weight entry|text|I can enter the weight I used, so I don’t forget.
+vgfit|22d130f8|praise|Long-time users track daily workouts|text|it is by far the best to track my daily workouts
+vgfit|1a10c79b|praise|Simplicity|text|Simple to use and that's whats exactly needed.
+vgfit|96868b03|complaint|Ads and premium prompts after every tap (Android free tier)|text|showing ads after each exercise is way too much
+vgfit|0aa98dfc|complaint|Ads and premium prompts after every tap (Android free tier)|text|every time you click on a workout it gonna show an premium ad for 10sec
+vgfit|9438e51c|complaint|Ads and premium prompts after every tap (Android free tier)|text|Because of annoying ads free version is unusable
+vgfit|5cd5bd40|complaint|Long-time users object to the subscription model|text|was an awesome app for years until it updated and became a money grab
+vgfit|b01b8cee|complaint|Long-time users object to the subscription model|text|After this last update, everything now has a monthly subscription to even use it.
+vgfit|c6a92cef|complaint|Lifetime purchases reported not honoured|text|I have purchased this app for life in 2018. now I can't restore the purchase
+vgfit|0ac3fa09|complaint|Lifetime purchases reported not honoured|text|They should honor the life time purchase as they promised and not have adds.
+vgfit|f697fa61|complaint|Data loss|text|it constantly loses data so your progress is lost
+vgfit|2822618d|incident|Nov 2026 update: long waits before content opens|text|I have to wait 1–2 minutes just to view it.
+vgfit|2617f30b|request|Export of workout logs|text|Needs the ability to export the workouts as a file.
+vgfit|572a1c7e|request|Calendar scheduling|text|the ability to add the workout to a calendar
+vgfit|542a86bb|request|Bring back the timer|text|I loved the app before they removed the timer.
+vgfit|f697fa61|request|Reorder exercises|text|there is no way to change the order of the exercises listed
+six_pack|81bd0fef|praise|A ready plan without having to think|text|it gives a decent workout plan without me having to think too much about what I'm going to do that day
+six_pack|f0e32174|praise|Each exercise can be made easier or harder|text|each exercise includes ways to make it easier or harder
+six_pack|7f627f3a|praise|Instructions and videos teach the movement|text|the instructions and videos they use to teach how to do the exercise, are very helpful
+six_pack|a744ac07|praise|Free, at home, no equipment|text|it is free so you can exercise at home and at anytime
+six_pack|0e4acc72|praise|Free, at home, no equipment|text|you do not need any gadgets likeWeights
+six_pack|e0547050|complaint|Android ads that cannot be closed (Aug-Dec 2026)|text|now the ads never close so you can't even use the app anymore
+six_pack|3d64128e|complaint|Android ads that cannot be closed (Aug-Dec 2026)|text|Now you're forced to watch 15 seconds, then forced to go to the play store then back into the app
+six_pack|80dcf0ff|complaint|Android ads that cannot be closed (Aug-Dec 2026)|text|if you touch the X to close it, it takes you to the playstore and starts to download the game
+six_pack|81bd0fef|complaint|Ads shown to paying subscribers|text|Despite paying for premium, however, it recently started showing ads
+six_pack|09c5be53|complaint|Ads shown to paying subscribers|text|even a subscription leads to an ad-enabled version of the app
+six_pack|bc5234d3|complaint|Paywall on levels that were free (iOS)|text|Then they added a premium which locked 2/3 difficulty/stages
+six_pack|a5fd0b57|complaint|Long survey before the subscription screen|text|Made me do a long drawn out survey with many of the questions being complete nonsense only to hit me up for money
+six_pack|6a345a97|complaint|Same exercises every day|text|it’s pretty much the same exercises day after day
+six_pack|0b5ddfde|incident|Nov 2026 update: timers, rest and stretches changed|text|The newest update was awful.
+six_pack|274652ca|request|Continuous progression instead of restarting at day 1|text|restarting a training plan from Day 1 every 30 days can feel repetitive and doesn’t reflect real progression
+six_pack|f2088fc4|request|Sync across devices|text|streaks do not auto sync across devices
+six_pack|a9bb77a7|request|No ads in the middle of a workout|text|pls remove the ads from Between the workouts
+six_pack|8a498036|segment|Essay-like generic five-star text|text|In today’s world, staying healthy and active is more important than ever.
+six_pack|d5a7d202|segment|Five-star text describing features of another kind of app|text|It helps me track my daily activities, count my steps, monitor my exercise and remind me to drink water.
+six_pack|ca67d462|segment|Audience includes children and teenagers|text|It also works for younger people like 10 and 11 and nine
+six_pack|8037a077|responsiveness|Templated reply to ad complaints|reply|We depend on ad revenue to help maintain and improve the app.

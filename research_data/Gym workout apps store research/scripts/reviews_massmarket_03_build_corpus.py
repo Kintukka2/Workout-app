@@ -53,9 +53,20 @@ chair wall tai chi walking steps diet meal meals review reviews rating support s
 tomorrow now soon always never again still more less big small strong fit healthy lifestyle journey goals goal progress""".split())
 
 
+# single first name after an explicit closing formula ("... Many thanks <Name>", "Regards, <Name>")
+SIGNOFF1_RE = re.compile(r"(?P<lead>(?:[Tt]hanks|[Tt]hank you|[Rr]egards|[Ss]incerely|[Cc]heers|[Rr]espectfully|[Ss]igned)[,!.]?\s+)"
+                         r"(?P<name>[A-Z][a-z'\u2019-]{2,})\s*[.!]?\s*$")
+NOT_NAME1 = set("""fitify leap lazyfit betterme justfit gymverse madmuscles vgfit perigee welltech apple google guys team developers
+devs everyone all again much lot lots alot so very guys folks friends buddy mate dear sir madam ladies gentlemen creators creator
+developer dev app god jesus lord seven planet fitness coach trainer trainers staff support""".split())
+
+
 def blank_signoff(s):
     m = SIGNOFF_RE.search(s)
     if not m:
+        m1 = SIGNOFF1_RE.search(s)
+        if m1 and m1.group("name").lower() not in NOT_NAME and m1.group("name").lower() not in NOT_NAME1:
+            return s[:m1.start("name")] + "[name]" + s[m1.end("name"):], 1
         return s, 0
     toks = [t.strip(".").lower() for t in m.group("name").split()]
     if any(t in NOT_NAME for t in toks):

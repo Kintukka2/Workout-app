@@ -72,7 +72,7 @@ NAME_OVERRIDE = {  # ios id or play id -> short display name
     "1064119547": "Fitplan", "1288178982": "Future", "1466445684": "Trainwell", "1190148494": "Jillian Michaels",
     "1483001711": "Les Mills+", "1520242025": "Blogilates", "1436884946": "Good Fitness", "6479605427": "MuscleFit",
     # Google Play only
-    "com.asianmobile.gymworkout": "Gym Workout Tracker (BG.Studio)", "homeworkout.fitness.app": "FitAI (Social Tech)",
+    "com.asianmobile.gymworkout": "BG.Studio Gym Tracker", "homeworkout.fitness.app": "FitAI (Social Tech)",
     "com.github.jamesgay.fitnotes": "FitNotes", "com.imperon.android.gymapp": "GymRun", "com.kg.app.sportdiary": "GymKeeper",
     "com.amomedia.madmuscles": "MadMuscles", "com.popularapp.sevenmins": "7 Minute Workout (Simple Design)",
     "dumbbellworkout.dumbbellapp.homeworkout": "Dumbbell Workout (Leap)",

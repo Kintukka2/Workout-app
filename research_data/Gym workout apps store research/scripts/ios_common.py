@@ -126,6 +126,12 @@ KEYWORDS = [
 ]
 KEYWORD_LIST = [k for k, _, _ in KEYWORDS]
 KEYWORD_GROUP = {k: g for k, g, _ in KEYWORDS}
+# Extension beyond the brief's (English) list: five German-language terms searched
+# in the DE storefront only, to see what local demand surfaces.  They never enter
+# the US / GB / AU keyword-visibility counts.
+DE_LOCAL_KEYWORDS = ["krafttraining", "trainingsplan", "trainingstagebuch", "fitnessstudio", "muskelaufbau"]
+KEYWORD_GROUP.update({k: "de_local" for k in DE_LOCAL_KEYWORDS})
+ALL_KEYWORDS = KEYWORD_LIST + DE_LOCAL_KEYWORDS
 BRAND_KEYWORDS = [k for k, _, b in KEYWORDS if b]
 GENERIC_KEYWORDS = [k for k, _, b in KEYWORDS if not b]
 FIRST_40 = KEYWORD_LIST[:40]
@@ -156,6 +162,7 @@ SEARCH_PLAN = [
     ("de", CORE15),
     ("gb", KEYWORD_LIST[40:]),
     ("au", KEYWORD_LIST[40:]),
+    ("de", DE_LOCAL_KEYWORDS),
 ]
 
 # --------------------------------------------------------------------------

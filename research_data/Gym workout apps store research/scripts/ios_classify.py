@@ -167,7 +167,14 @@ D_STRENGTH = ["gym", "barbell", "dumbbell", "lifting", "weightlifting", "weight 
 # Curated high-volume publishers of generic home / weight-loss / 30-day workout
 # apps (matched on developer + seller).  The build script additionally flags,
 # from the data, every developer with >= 3 apps classified massmarket.
-MASSMARKET_PUBLISHERS = R(r"(leap (health|fitness)|abishkking|fast builder|welltech|betterme|amazing apps|simple design|\bvgfit\b|nexoft|\bluni\b|daily workout apps|takalogy|\bverv\b|perigee|nexercise|fitify|appyfurious|gismart|enerjoy|ego360|loyal health|shred apps|fitric|mobway|axiom mobile|at team llc|ohealth apps)")
+MASSMARKET_PUBLISHERS = R(r"(leap (health|fitness)|abishkking|fast builder|welltech|betterme|amazing apps|simple design|\bvgfit\b|nexoft|\bluni\b|daily workout apps|takalogy|\bverv\b|perigee|nexercise|fitify|appyfurious|gismart|enerjoy|ego360|loyal health|shred apps|fitric|mobway|axiom mobile|at team llc|ohealth apps|fitness22|samantha roobol|powerpunch|shane clifford|vera molofeeva|olson applications|javid multani|anna basalyga|passion4profession|zipoapps|zipo apps|dmytro (shvaher|dolotov)|muslim zabirov|\brumble enterprise)")
+
+
+# White-label vendors: one developer account publishing many operator-branded apps.
+# Gym-software vendors -> the branded apps are gym / studio member apps;
+# coach-software vendors -> the branded apps are a coach's client app.
+GYM_VENDOR_DEVS = R(r"(pushpress|perfect gym|treshna|gym flow limited|teamup sports|momence|smart health clubs|smartweights|wodify|zen planner|glofox|mindbody|netpulse|\begym\b|abc fitness|digifit|virtuagym|clubready|\bxplor\b|hapana|clubworx|gymdesk|wellnessliving|arketa|\bbsport\b|mariana tek|motionsoft|daxko|club automation|innovatise|legitfit|rhinofit|gymcatch|fitogram|magicline|eversports|resamania|wellyx|zenoti|vagaro|punchpass|clubwise|keepme|branded apps|fitness on demand|gymmaster|upace|clubconnect|myfitapp|engage app|fisikal|trainingmate|fitsense)")
+COACH_VENDOR_DEVS = R(r"(trainerize|kahunas|everfit|exercise\.com|\bfitr\b|sutra fitness|my pt hub|pt distinction|truecoach|trainerfu|fitbudd|coachrx|quickcoach|my strength book|trainheroic|teambuildr|bridgeathletic|coachmeplus|passion\.io|uscreen|playbook|\bwlth\b|ptenhance|fitspark|superset|appex|trainwell|budgym|strivee|hexfit|coachplus|mevolife|virtuagym)")
 
 
 def load_overrides():
@@ -246,6 +253,10 @@ def classify(app, overrides=None):
     if N_MIND.search(n) and (not strong or re.search(r"meditat|breath|sleep|habit", n)) and not re.search(
             r"(work-?out|gym|lift|fitness|training|exercise).{0,25}(journal|diary)|(journal|diary).{0,25}(work-?out|gym|lift|fitness|training|exercise)", n):
         return out("mind_sleep_habit", "", "name_mind")
+    if GYM_VENDOR_DEVS.search(dev) and (is_hf or is_sport or strong or weak):
+        return out("gym_chain_member", "white_label_gym_app", "dev_gym_vendor")
+    if COACH_VENDOR_DEVS.search(dev) and (is_hf or is_sport or strong or weak):
+        return out("programs_coaching", "white_label_coach_app", "dev_coach_vendor")
     if not fit_ctx:
         return out("non_fitness", "", "no_fitness_signal")
     for sub, rxp in N_NICHE_DISC:

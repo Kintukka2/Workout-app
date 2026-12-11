@@ -2,7 +2,7 @@
 """Loaders that turn the raw caches into plain Python rows (no network)."""
 import glob
 
-from ios_common import (CHART_DIR, COUNTRIES, KEYWORD_LIST, LOOKUP_DIR,
+from ios_common import (ALL_KEYWORDS, CHART_DIR, COUNTRIES, LOOKUP_DIR,
                         SEARCH_DIR, os, read_cache)
 
 CHART_ORDER = ["top_free", "top_paid", "top_grossing"]
@@ -43,7 +43,7 @@ def load_charts():
 def load_search():
     """-> (rows, metas).  rows: one dict per (country, keyword, rank)."""
     rows, metas = [], []
-    order = {k: i for i, k in enumerate(KEYWORD_LIST)}
+    order = {k: i for i, k in enumerate(ALL_KEYWORDS)}
     files = sorted(glob.glob(os.path.join(SEARCH_DIR, "*", "*.json.gz")))
     caches = [read_cache(p) for p in files]
     caches.sort(key=lambda c: (COUNTRIES.index(c["_meta"]["country"]), order[c["_meta"]["keyword"]]))

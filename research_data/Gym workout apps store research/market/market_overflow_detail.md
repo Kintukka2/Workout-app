@@ -6,7 +6,7 @@ Compiled 11 December 2026. Every figure carries its type and date; URLs are in t
 
 | File | Contents |
 |---|---|
-| `per_app_figures.csv` | 194 rows: app, segment, metric, value, date, type, source URL, notes — reference set plus a few context apps |
+| `per_app_figures.csv` | 195 rows: app, segment, metric, value, date, type, source URL, notes — reference set plus a few context apps |
 | `market_totals_by_source.csv` | Category totals, by source, with scope and type (who says what, and where they disagree) |
 | `sensor_tower_us_top5_quarterly_2025.csv` | Sensor Tower's US top-5 Health & Fitness pages, Q1–Q4 2025 (weekly revenue, downloads, active users) |
 | `us_store_charts_health_fitness_2026-12-11.csv` | US top-grossing Health & Fitness charts (iOS and Google Play, full as shown) and top-free charts (filtered to fitness entries), with my gym/strength flag |
@@ -15,7 +15,7 @@ Compiled 11 December 2026. Every figure carries its type and date; URLs are in t
 
 ## 2. Access log and method limits
 
-- **Web search stopped early.** The shared WebSearch budget for this session ran out after about 25 queries. Everything after that came from fetching pages whose URLs were already known (company sites, press releases, report pages, chart mirrors). Apps and topics that needed discovery searches are marked "not found" or "not researched".
+- **Web search stopped early.** The shared WebSearch budget for this session ran out after 21 queries. Everything after that came from fetching pages whose URLs were already known (company sites, press releases, report pages, chart mirrors). Apps and topics that needed discovery searches are marked "not found" or "not researched".
 - **Blocked or failing pages (not worked around):** Business of Apps (HTTP 403), Statista (403), eMarketer (403), fitbod.me (403), Business Wire (403), whoop.com press centre (403), gameindustrylibrary.com copy of State of Mobile 2026 (403), appshunter.io (403), Adjust (429), hevyapp.com (bot-check page), burn.fit (503), AppGoblin app page (500), AppsFlyer benchmark page (renders no values without a browser). Sensor Tower's 2026 quarterly "top 5" pages returned 404 at the URL pattern used for 2025.
 - **Figures seen only in a search-result summary, not on a fetched page** (flagged in the CSVs): eMarketer $5.98B; Business of Apps ">$5B in 2024"; Hevy "18+ million users" on hevyapp.com; Fitbod "State of Strength 2025" (71M workouts); AppGoblin estimates for JEFIT, StrongLifts and Boostcamp; Fitbod "300,000 paid subscribers".
 - **Sensor Tower "top 5" pages** are short AI-written blog summaries (byline "Timothy, Your Friendly Neighborhood AI"). They give selected weekly values, not quarter totals, and do not define "active users".
@@ -74,6 +74,6 @@ URLs: https://grandviewresearch.com/industry-analysis/fitness-app-market ; https
 - **MyFitnessPal acquired Cal AI** (reported 2 Mar 2026; https://athletechnews.com/myfitnesspal-cal-ai-acquisition). **Strava owns Runna** (Apr 2025) and The Breakaway (May 2025) (https://sacra.com/c/strava/).
 - **Stronger by the Day**: strongerbytheday.com is a parked domain; no figures located.
 
-## 7. Reference apps with no usable figure
+## 7. Reference apps with no company-stated usage or revenue figure
 
-FitNotes, HeavySet, RepCount, GymBook, FitHero, Liftin', Burn.fit, Dr. Muscle (no numbers on site), Zing Coach, SensAI, Caliber (no member count), Centr (no member count), Nike Training Club, Apple Fitness+, Gymshark Training, Stronger by the Day, TrainHeroic, Tonal, 30 Day Fitness, Apple Fitness/Workout, Samsung Health (no MAU), Garmin Connect (no user count). Most of these were not researched because the search budget ran out; Apple, Garmin and Samsung do not publish app-level figures.
+FitNotes, HeavySet, RepCount, GymBook, FitHero, Liftin', Burn.fit, Dr. Muscle (no numbers on site), Zing Coach, SensAI, Caliber (no member count), Centr (no member count), Nike Training Club, Apple Fitness+, Gymshark Training, Stronger by the Day, TrainHeroic, Tonal, 30 Day Fitness, Apple Fitness/Workout, Samsung Health (no MAU), Garmin Connect (no user count). Most of these were not researched because the search budget ran out; Apple, Garmin and Samsung do not publish app-level figures. Caliber, Centr and Garmin Connect still have chart ranks or Adapty bands in `per_app_figures.csv`.

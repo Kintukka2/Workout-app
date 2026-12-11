@@ -1907,7 +1907,7 @@ au,ai fitness coach,5,6467860470,"Trainerize:Strong,Snap Fitness",LIFTOUTLOUD,18
 au,ai fitness coach,6,395686735,Workout Trainer AI,Skimble,528,ai_planner,ai_planner
 au,ai fitness coach,7,1463386686,"Fitify: Home Workout, AI Coach",Fitify,1235,massmarket_home_workout,massmarket_home_workout
 au,ai fitness coach,8,1446354547,Flex AI Workout Trainer & Log,Flex Artificial Intelligence Inc.,53,ai_planner,ai_planner
-au,ai fitness coach,9,6747623785,Macaron AI - Your personal AI,MINDAI,160,ai_planner,ai_planner
+au,ai fitness coach,9,6747623785,Macaron AI - Your personal AI,MINDAI,160,,non_fitness
 au,ai fitness coach,10,1610650149,AI Home Workout: FitCraft,FitCraft Studios Inc,0,ai_planner,ai_planner
 au,workout generator,1,1041517543,Fitbod Workout & Gym Planner,Fitbod Inc.,9948,ai_planner,ai_planner
 au,workout generator,2,1048454034,Gymverse: Gym Workout Planner,FITNESS22 LTD,10874,massmarket_home_workout,massmarket_home_workout
@@ -2309,3 +2309,53 @@ de,ai workout,7,1446224156,Workouts Zuhause - Fitness AI,FitnessAI Inc.,520,ai_p
 de,ai workout,8,6783878379,Cubex Fitness: KI-Coach & Gym,Cubex AI Technologies Inc.,0,ai_planner,ai_planner
 de,ai workout,9,539362759,BodBot KI-Trainingsplan,BodBot,83,ai_planner,ai_planner
 de,ai workout,10,6770570604,Stance: AI Fitness Coach,Ysamihal Labs,38,ai_planner,ai_planner
+de,krafttraining,1,1458862350,Hevy - Gym & Trainingstagebuch,Hevy Studios S.L.,14438,strength_tracker,strength_tracker
+de,krafttraining,2,1114387800,"Fitness App—Gym Workout, Sport",FITNESS ONLINE MChJ,18610,programs_coaching,programs_coaching
+de,krafttraining,3,650113307,GymBook: Trainingstagebuch,Appwise GmbH,5258,strength_tracker,strength_tracker
+de,krafttraining,4,1313192037,Workouts Zuhause - Fitness App,Leap Health,17927,massmarket_home_workout,massmarket_home_workout
+de,krafttraining,5,1462277793,Alpha Progression Muskelaufbau,Alpha Progression GmbH,12372,strength_tracker,strength_tracker
+de,krafttraining,6,1266612768,Abnehmen & Fitness für Frauen,ABISHKKING LIMITED.,4448,massmarket_home_workout,massmarket_home_workout
+de,krafttraining,7,464254577,Strong Workout Tracker Gym Log,Strong Fitness PTE Limited,10139,strength_tracker,strength_tracker
+de,krafttraining,8,654810212,Freeletics: HIIT Fitness Coach,Freeletics GmbH,53163,ai_planner,ai_planner
+de,krafttraining,9,301521403,Nike Training Club,"Nike, Inc",40644,programs_coaching,programs_coaching
+de,krafttraining,10,1468877008,Hanteltraining für zu Hause,Axiom Mobile LLC,1138,massmarket_home_workout,massmarket_home_workout
+de,trainingsplan,1,1114387800,"Fitness App—Gym Workout, Sport",FITNESS ONLINE MChJ,18610,programs_coaching,programs_coaching
+de,trainingsplan,2,1458862350,Hevy - Gym & Trainingstagebuch,Hevy Studios S.L.,14438,strength_tracker,strength_tracker
+de,trainingsplan,3,1462277793,Alpha Progression Muskelaufbau,Alpha Progression GmbH,12372,strength_tracker,strength_tracker
+de,trainingsplan,4,1484612659,MyFitCoach - Trainingsplan,MyFitCoach GmbH,5606,ai_planner,ai_planner
+de,trainingsplan,5,650113307,GymBook: Trainingstagebuch,Appwise GmbH,5258,strength_tracker,strength_tracker
+de,trainingsplan,6,1313192037,Workouts Zuhause - Fitness App,Leap Health,17927,massmarket_home_workout,massmarket_home_workout
+de,trainingsplan,7,464254577,Strong Workout Tracker Gym Log,Strong Fitness PTE Limited,10139,strength_tracker,strength_tracker
+de,trainingsplan,8,1645679272,MCI - Personal Training AI,MCI Solutions GmbH,2977,ai_planner,ai_planner
+de,trainingsplan,9,1409190654,Gym Planer: Trainingstagebuch,Anthony Ng,1486,strength_tracker,strength_tracker
+de,trainingsplan,10,654810212,Freeletics: HIIT Fitness Coach,Freeletics GmbH,53163,ai_planner,ai_planner
+de,trainingstagebuch,1,1458862350,Hevy - Gym & Trainingstagebuch,Hevy Studios S.L.,14438,strength_tracker,strength_tracker
+de,trainingstagebuch,2,650113307,GymBook: Trainingstagebuch,Appwise GmbH,5258,strength_tracker,strength_tracker
+de,trainingstagebuch,3,594982044,RepCount - Trainingstagebuch,Siper Apps AB,2292,strength_tracker,strength_tracker
+de,trainingstagebuch,4,464254577,Strong Workout Tracker Gym Log,Strong Fitness PTE Limited,10139,strength_tracker,strength_tracker
+de,trainingstagebuch,5,6476094177,Sport Tracker & Sporttagebuch,Tobias Feldmann,152,strength_tracker,strength_tracker
+de,trainingstagebuch,6,1170920787,GAINSFIRE Trainingstagebuch,Raoul Schrievers,5952,strength_tracker,strength_tracker
+de,trainingstagebuch,7,1506898151,Forma Trainingsplan & Tagebuch,Pavel Chernikov,46,strength_tracker,strength_tracker
+de,trainingstagebuch,8,6839584646,RepMap: Gym Trainingstagebuch,Louis Beyer,2,strength_tracker,strength_tracker
+de,trainingstagebuch,9,1409190654,Gym Planer: Trainingstagebuch,Anthony Ng,1486,strength_tracker,strength_tracker
+de,trainingstagebuch,10,1462277793,Alpha Progression Muskelaufbau,Alpha Progression GmbH,12372,strength_tracker,strength_tracker
+de,fitnessstudio,1,1114387800,"Fitness App—Gym Workout, Sport",FITNESS ONLINE MChJ,18610,programs_coaching,programs_coaching
+de,fitnessstudio,2,1206433997,MySports,MySports GmbH,38864,coaching_platform_b2b,coaching_platform_b2b
+de,fitnessstudio,3,650113307,GymBook: Trainingstagebuch,Appwise GmbH,5258,strength_tracker,strength_tracker
+de,fitnessstudio,4,976506047,Technogym - gym & fitness app,Technogym,9057,wearable_platform_equipment,wearable_platform_equipment
+de,fitnessstudio,5,464254577,Strong Workout Tracker Gym Log,Strong Fitness PTE Limited,10139,strength_tracker,strength_tracker
+de,fitnessstudio,6,1313192037,Workouts Zuhause - Fitness App,Leap Health,17927,massmarket_home_workout,massmarket_home_workout
+de,fitnessstudio,7,1143516053,My Gym: Fitnessstudio-Manager,Tatem Games Ltd,889,,non_fitness
+de,fitnessstudio,8,1567915969,Viva-Fitness,ViVa Management GmbH,636,programs_coaching,programs_coaching
+de,fitnessstudio,9,773676355,Muskelaufbau Trainingsplan App,Steffen Ruppel,2054,programs_coaching,programs_coaching
+de,fitnessstudio,10,1444572844,Trainingstagebuch - FitNote24,Andrey Verevkin,87,programs_coaching,programs_coaching
+de,muskelaufbau,1,1313192037,Workouts Zuhause - Fitness App,Leap Health,17927,massmarket_home_workout,massmarket_home_workout
+de,muskelaufbau,2,1114387800,"Fitness App—Gym Workout, Sport",FITNESS ONLINE MChJ,18610,programs_coaching,programs_coaching
+de,muskelaufbau,3,1323917721,Workout Zuhause für Männer,ABISHKKING LIMITED.,644,massmarket_home_workout,massmarket_home_workout
+de,muskelaufbau,4,1338655056,Sixpack in 30 Tagen,Leap Health,7264,massmarket_home_workout,massmarket_home_workout
+de,muskelaufbau,5,1462277793,Alpha Progression Muskelaufbau,Alpha Progression GmbH,12372,strength_tracker,strength_tracker
+de,muskelaufbau,6,654810212,Freeletics: HIIT Fitness Coach,Freeletics GmbH,53163,ai_planner,ai_planner
+de,muskelaufbau,7,525094310,Fitness Point Zuhause & Studio,ZERO ONE GmbH,2282,strength_tracker,strength_tracker
+de,muskelaufbau,8,1484612659,MyFitCoach - Trainingsplan,MyFitCoach GmbH,5606,ai_planner,ai_planner
+de,muskelaufbau,9,1645679272,MCI - Personal Training AI,MCI Solutions GmbH,2977,ai_planner,ai_planner
+de,muskelaufbau,10,1167377348,Fitness & Workout: 30 Tage Fit,Leap Health,7823,massmarket_home_workout,massmarket_home_workout

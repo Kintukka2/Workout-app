@@ -1,0 +1,9 @@
+segment,apps,median_title_chars,title_ge28_pct,title_le15_pct,median_subtitle_chars,subtitle_ge28_pct,no_subtitle_pct,title_colon_pct,title_dash_pct,title_no_separator_pct,ai_in_title_pct,ai_in_subtitle_pct,ai_in_either_pct
+strength_tracker,56,29.0,55.4,5.4,29.0,67.9,0.0,41.1,30.4,28.6,0.0,1.8,1.8
+ai_planner,28,28.5,64.3,7.1,28.0,57.1,0.0,42.9,14.3,39.3,50.0,21.4,67.9
+programs_coaching,92,24.0,38.0,29.3,27.0,48.9,0.0,31.5,3.3,63.0,1.1,0.0,1.1
+massmarket_home_workout,30,29.0,76.7,3.3,28.0,70.0,0.0,50.0,16.7,30.0,0.0,3.3,3.3
+gym_chain_member,12,15.0,16.7,50.0,21.5,25.0,0.0,25.0,0.0,75.0,0.0,0.0,0.0
+coaching_platform_b2b,10,15.5,30.0,50.0,21.0,20.0,0.0,10.0,0.0,90.0,0.0,0.0,0.0
+wearable_platform_equipment,12,9.5,8.3,75.0,24.5,16.7,0.0,16.7,0.0,83.3,0.0,0.0,0.0
+ALL,240,27.0,47.1,22.1,28.0,52.9,0.0,35.4,12.1,50.8,6.2,3.3,9.2

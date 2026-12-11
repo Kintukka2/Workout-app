@@ -1,0 +1,55 @@
+{
+ "as_of": "2026-12-11",
+ "similar_modularity": 0.357,
+ "apps": 173,
+ "segment_counts": {
+  "strength_tracker": 42,
+  "ai_planner": 15,
+  "programs_coaching": 41,
+  "massmarket_home_workout": 40,
+  "gym_chain_member": 15,
+  "coaching_platform_b2b": 10,
+  "niche_discipline": 10
+ },
+ "publisher_type_counts": {
+  "single_app_specialist": 103,
+  "small_portfolio_specialist": 6,
+  "multi_app_publisher": 0,
+  "brand_or_creator": 11,
+  "high_volume_studio": 28,
+  "gym_operator_or_aggregator": 15,
+  "b2b_software_vendor": 10
+ },
+ "call_status": {
+  "datasafety": {
+   "ok": 173
+  },
+  "permissions": {
+   "ok": 173
+  },
+  "similar": {
+   "ok": 146,
+   "not_fetched": 27
+  },
+  "developer_pages": {
+   "not_fetched": 154
+  },
+  "portfolio_listing_source": {
+   "first_wave_cache": 173
+  }
+ },
+ "fetch_window_utc": [
+  "2026-12-11T08:12:01.412Z",
+  "2026-12-11T08:21:17.117Z"
+ ],
+ "fetch_calls": {
+  "datasafety:ok": 173,
+  "permissions:ok": 173,
+  "similar:ok": 151
+ },
+ "snapshot_consistency": {
+  "apps_with_second_view": 146,
+  "installs_counter_changed": 0,
+  "ratings_changed": 51
+ }
+}

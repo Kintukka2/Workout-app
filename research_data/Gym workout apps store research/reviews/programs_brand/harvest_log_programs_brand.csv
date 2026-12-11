@@ -1,0 +1,85 @@
+store,country,app,app_id,feed,pages_fetched,reviews_returned,feed_exhausted,first_fetch_utc,last_fetch_utc
+appstore,au,Ladder,1502936453,recent,4,200,0,2026-12-11T08:09:29Z,2026-12-11T08:09:34Z
+appstore,gb,Ladder,1502936453,recent,4,200,0,2026-12-11T08:09:35Z,2026-12-11T08:09:40Z
+appstore,us,Ladder,1502936453,helpful,4,200,0,2026-12-11T08:09:23Z,2026-12-11T08:09:28Z
+appstore,us,Ladder,1502936453,recent,10,500,0,2026-12-11T08:09:20Z,2026-12-11T08:17:50Z
+appstore,au,Nike Training Club,301521403,recent,4,200,0,2026-12-11T08:10:02Z,2026-12-11T08:10:07Z
+appstore,gb,Nike Training Club,301521403,recent,4,200,0,2026-12-11T08:10:08Z,2026-12-11T08:10:13Z
+appstore,us,Nike Training Club,301521403,helpful,4,200,0,2026-12-11T08:09:56Z,2026-12-11T08:10:01Z
+appstore,us,Nike Training Club,301521403,recent,10,500,0,2026-12-11T08:09:41Z,2026-12-11T08:09:55Z
+googleplay,us,Nike Training Club,com.nike.ntc,helpful,2,300,0,2026-12-11T08:09:50Z,2026-12-11T08:09:51Z
+googleplay,us,Nike Training Club,com.nike.ntc,recent,6,900,0,2026-12-11T08:09:44Z,2026-12-11T08:09:49Z
+appstore,au,FitOn,1442473191,recent,4,200,0,2026-12-11T08:10:35Z,2026-12-11T08:10:40Z
+appstore,gb,FitOn,1442473191,recent,4,200,0,2026-12-11T08:10:41Z,2026-12-11T08:10:46Z
+appstore,us,FitOn,1442473191,helpful,4,200,0,2026-12-11T08:10:29Z,2026-12-11T08:10:34Z
+appstore,us,FitOn,1442473191,recent,10,500,0,2026-12-11T08:10:14Z,2026-12-11T08:10:28Z
+googleplay,us,FitOn,com.fiton.android,helpful,2,300,0,2026-12-11T08:09:58Z,2026-12-11T08:09:59Z
+googleplay,us,FitOn,com.fiton.android,recent,6,900,0,2026-12-11T08:09:52Z,2026-12-11T08:09:57Z
+appstore,au,Peloton,792750948,recent,2,41,1,2026-12-11T08:11:08Z,2026-12-11T08:11:10Z
+appstore,gb,Peloton,792750948,recent,4,200,0,2026-12-11T08:11:11Z,2026-12-11T08:11:16Z
+appstore,us,Peloton,792750948,helpful,4,200,0,2026-12-11T08:11:02Z,2026-12-11T08:17:52Z
+appstore,us,Peloton,792750948,recent,10,500,0,2026-12-11T08:10:47Z,2026-12-11T08:11:01Z
+googleplay,us,Peloton,com.onepeloton.callisto,helpful,2,300,0,2026-12-11T08:10:06Z,2026-12-11T08:10:07Z
+googleplay,us,Peloton,com.onepeloton.callisto,recent,6,900,0,2026-12-11T08:10:00Z,2026-12-11T08:10:05Z
+appstore,us,Peloton Strength+,6476712925,helpful,4,200,0,2026-12-11T08:11:32Z,2026-12-11T08:11:37Z
+appstore,us,Peloton Strength+,6476712925,recent,10,464,1,2026-12-11T08:11:17Z,2026-12-11T08:11:31Z
+googleplay,us,Peloton Strength+,com.peloton.draper,helpful,1,12,1,2026-12-11T08:10:09Z,2026-12-11T08:10:09Z
+googleplay,us,Peloton Strength+,com.peloton.draper,recent,1,12,1,2026-12-11T08:10:08Z,2026-12-11T08:10:08Z
+appstore,au,Sweat,1049234587,recent,4,200,0,2026-12-11T08:11:59Z,2026-12-11T08:12:04Z
+appstore,us,Sweat,1049234587,helpful,4,200,0,2026-12-11T08:11:53Z,2026-12-11T08:11:58Z
+appstore,us,Sweat,1049234587,recent,10,500,0,2026-12-11T08:11:38Z,2026-12-11T08:11:52Z
+googleplay,us,Sweat,com.kaylaitsines.sweatwithkayla,helpful,2,300,0,2026-12-11T08:10:16Z,2026-12-11T08:10:17Z
+googleplay,us,Sweat,com.kaylaitsines.sweatwithkayla,recent,6,900,0,2026-12-11T08:10:10Z,2026-12-11T08:10:15Z
+appstore,us,SHRED,1439828095,helpful,4,200,0,2026-12-11T08:12:20Z,2026-12-11T08:12:25Z
+appstore,us,SHRED,1439828095,recent,10,500,0,2026-12-11T08:12:05Z,2026-12-11T08:12:19Z
+googleplay,us,SHRED,app.shred.android,helpful,2,300,0,2026-12-11T08:10:21Z,2026-12-11T08:10:22Z
+googleplay,us,SHRED,app.shred.android,recent,3,345,1,2026-12-11T08:10:18Z,2026-12-11T08:10:20Z
+appstore,us,Alive by Whitney Simmons,1488020055,helpful,4,200,0,2026-12-11T08:12:41Z,2026-12-11T08:12:46Z
+appstore,us,Alive by Whitney Simmons,1488020055,recent,10,500,0,2026-12-11T08:12:26Z,2026-12-11T08:12:40Z
+googleplay,us,Alive by Whitney Simmons,com.cc.alive,helpful,2,300,0,2026-12-11T08:10:27Z,2026-12-11T08:10:28Z
+googleplay,us,Alive by Whitney Simmons,com.cc.alive,recent,4,518,1,2026-12-11T08:10:23Z,2026-12-11T08:10:26Z
+appstore,au,Centr,1382530817,recent,4,200,0,2026-12-11T08:13:08Z,2026-12-11T08:18:07Z
+appstore,us,Centr,1382530817,helpful,4,200,0,2026-12-11T08:13:02Z,2026-12-11T08:13:07Z
+appstore,us,Centr,1382530817,recent,10,500,0,2026-12-11T08:12:47Z,2026-12-11T08:13:01Z
+googleplay,us,Centr,com.centr.app,helpful,2,300,0,2026-12-11T08:10:35Z,2026-12-11T08:10:36Z
+googleplay,us,Centr,com.centr.app,recent,6,900,0,2026-12-11T08:10:29Z,2026-12-11T08:10:34Z
+appstore,gb,EvolveYou,1446735127,recent,4,200,0,2026-12-11T08:13:34Z,2026-12-11T08:13:38Z
+appstore,us,EvolveYou,1446735127,helpful,4,200,0,2026-12-11T08:13:28Z,2026-12-11T08:13:32Z
+appstore,us,EvolveYou,1446735127,recent,10,500,0,2026-12-11T08:13:13Z,2026-12-11T08:13:26Z
+googleplay,us,EvolveYou,com.celassimplicity.toneandsculptapp,helpful,2,300,0,2026-12-11T08:10:43Z,2026-12-11T08:10:44Z
+googleplay,us,EvolveYou,com.celassimplicity.toneandsculptapp,recent,6,900,0,2026-12-11T08:10:37Z,2026-12-11T08:10:42Z
+appstore,au,BODi,1031660123,recent,2,14,1,2026-12-11T08:13:56Z,2026-12-11T08:13:58Z
+appstore,gb,BODi,1031660123,recent,4,200,0,2026-12-11T08:13:59Z,2026-12-11T08:14:04Z
+appstore,us,BODi,1031660123,helpful,4,200,0,2026-12-11T08:18:47Z,2026-12-11T08:18:51Z
+appstore,us,BODi,1031660123,recent,10,500,0,2026-12-11T08:13:40Z,2026-12-11T08:13:53Z
+googleplay,us,BODi,com.beachbody.bod,helpful,2,300,0,2026-12-11T08:10:51Z,2026-12-11T08:10:52Z
+googleplay,us,BODi,com.beachbody.bod,recent,6,900,0,2026-12-11T08:10:45Z,2026-12-11T08:10:50Z
+appstore,us,Playbook,1107266414,helpful,4,200,0,2026-12-11T08:14:20Z,2026-12-11T08:14:25Z
+appstore,us,Playbook,1107266414,recent,10,500,0,2026-12-11T08:14:05Z,2026-12-11T08:14:19Z
+googleplay,us,Playbook,io.playbookapp.android,helpful,2,300,0,2026-12-11T08:10:59Z,2026-12-11T08:11:00Z
+googleplay,us,Playbook,io.playbookapp.android,recent,6,900,0,2026-12-11T08:10:53Z,2026-12-11T08:10:58Z
+appstore,us,Bodybuilding.com,1389506691,helpful,4,200,0,2026-12-11T08:14:41Z,2026-12-11T08:14:46Z
+appstore,us,Bodybuilding.com,1389506691,recent,10,500,0,2026-12-11T08:14:26Z,2026-12-11T08:14:40Z
+googleplay,us,Bodybuilding.com,com.bodybuilding.rise,helpful,2,300,0,2026-12-11T08:11:07Z,2026-12-11T08:11:08Z
+googleplay,us,Bodybuilding.com,com.bodybuilding.rise,recent,6,900,0,2026-12-11T08:11:01Z,2026-12-11T08:11:06Z
+appstore,us,Tonal,1437460744,helpful,4,200,0,2026-12-11T08:15:02Z,2026-12-11T08:15:07Z
+appstore,us,Tonal,1437460744,recent,10,461,1,2026-12-11T08:14:47Z,2026-12-11T08:15:01Z
+googleplay,us,Tonal,com.tonal.companion,helpful,2,259,1,2026-12-11T08:11:11Z,2026-12-11T08:11:12Z
+googleplay,us,Tonal,com.tonal.companion,recent,2,259,1,2026-12-11T08:11:09Z,2026-12-11T08:11:10Z
+appstore,us,Keep Trainer,1287964023,helpful,4,200,0,2026-12-11T08:15:23Z,2026-12-11T08:15:28Z
+appstore,us,Keep Trainer,1287964023,recent,10,500,0,2026-12-11T08:15:08Z,2026-12-11T08:15:22Z
+googleplay,us,Keep Trainer,com.gotokeep.keep.intl,helpful,2,300,0,2026-12-11T08:11:19Z,2026-12-11T08:11:20Z
+googleplay,us,Keep Trainer,com.gotokeep.keep.intl,recent,6,900,0,2026-12-11T08:11:13Z,2026-12-11T08:11:18Z
+appstore,us,Apple Fitness,1208224953,helpful,4,200,0,2026-12-11T08:15:44Z,2026-12-11T08:15:49Z
+appstore,us,Apple Fitness,1208224953,recent,10,500,0,2026-12-11T08:15:29Z,2026-12-11T08:15:43Z
+appstore,gb,Gymondo,1011796416,recent,3,84,1,2026-12-11T08:15:59Z,2026-12-11T08:16:02Z
+appstore,us,Gymondo,1011796416,helpful,3,78,1,2026-12-11T08:15:55Z,2026-12-11T08:15:58Z
+appstore,us,Gymondo,1011796416,recent,3,78,1,2026-12-11T08:15:50Z,2026-12-11T08:15:53Z
+googleplay,us,Gymondo,de.gymondo.app.gymondo,helpful,2,300,0,2026-12-11T08:11:24Z,2026-12-11T08:11:25Z
+googleplay,us,Gymondo,de.gymondo.app.gymondo,recent,3,404,1,2026-12-11T08:11:21Z,2026-12-11T08:11:23Z
+appstore,gb,The Body Coach,1502129212,helpful,4,200,0,2026-12-11T08:16:25Z,2026-12-11T08:16:29Z
+appstore,gb,The Body Coach,1502129212,recent,10,500,0,2026-12-11T08:16:10Z,2026-12-11T08:16:23Z
+appstore,us,The Body Coach,1502129212,helpful,2,14,1,2026-12-11T08:16:07Z,2026-12-11T08:16:08Z
+appstore,us,The Body Coach,1502129212,recent,2,14,1,2026-12-11T08:16:04Z,2026-12-11T08:16:05Z
+googleplay,us,The Body Coach,com.thebodycoach,helpful,2,300,0,2026-12-11T08:11:32Z,2026-12-11T08:11:33Z
+googleplay,us,The Body Coach,com.thebodycoach,recent,6,860,1,2026-12-11T08:11:26Z,2026-12-11T08:11:31Z

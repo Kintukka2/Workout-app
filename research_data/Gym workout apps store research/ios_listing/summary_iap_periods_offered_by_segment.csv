@@ -1,0 +1,9 @@
+segment,apps_with_iap_list,weekly_pct,monthly_pct,quarterly_pct,semiannual_pct,annual_pct,lifetime_pct,no_period_identified_pct
+strength_tracker,43,9.3,62.8,14.0,7.0,65.1,23.3,27.9
+ai_planner,26,23.1,73.1,30.8,15.4,80.8,7.7,11.5
+programs_coaching,83,1.2,78.3,32.5,14.5,71.1,1.2,20.5
+massmarket_home_workout,30,40.0,73.3,46.7,13.3,80.0,10.0,3.3
+gym_chain_member,1,0.0,0.0,0.0,0.0,0.0,0.0,100.0
+coaching_platform_b2b,2,0.0,100.0,50.0,0.0,50.0,0.0,0.0
+wearable_platform_equipment,7,0.0,85.7,0.0,0.0,85.7,0.0,14.3
+ALL,192,12.0,73.4,29.2,12.0,72.4,8.3,18.2

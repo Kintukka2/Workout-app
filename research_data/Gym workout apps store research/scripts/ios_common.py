@@ -7,9 +7,14 @@ Public endpoints used (and nothing else):
   * iTunes Search API       https://itunes.apple.com/search?term=..&entity=software&country=..&limit=200
   * iTunes Lookup API       https://itunes.apple.com/lookup?id=..&country=..
 
-Raw responses are cached (gzip) OUTSIDE the repo, under RAW_DIR; derived
-datasets go to ../ios relative to this file.  A rerun never refetches a cached
-resource unless the cache file is deleted.
+Raw responses are cached (gzip) OUTSIDE the repo, under RAW_DIR (override with
+the IOS_RAW_DIR environment variable); derived datasets go to ../ios relative
+to this file.  A rerun never refetches a cached resource unless the cache file
+is deleted.
+
+Pipeline:  ios_01_fetch_charts.py -> ios_02_fetch_search.py ->
+           ios_03_fetch_lookup.py -> ios_04_build_datasets.py ->
+           ios_05_analysis.py (tables) / ios_06_web_search_check.py (spot checks)
 
 To keep the cache compact the bulky, analysis-irrelevant URL arrays are
 replaced by counts before a response is written to the cache:

@@ -1,0 +1,15 @@
+direction,purpose,apps,pct_of_apps
+collected,App functionality,140,80.9
+collected,Analytics,138,79.8
+collected,Developer communications,60,34.7
+collected,Advertising or marketing,60,34.7
+collected,"Fraud prevention, security, and compliance",52,30.1
+collected,Personalization,83,48.0
+collected,Account management,119,68.8
+shared,App functionality,40,23.1
+shared,Analytics,67,38.7
+shared,Developer communications,23,13.3
+shared,Advertising or marketing,48,27.7
+shared,"Fraud prevention, security, and compliance",18,10.4
+shared,Personalization,18,10.4
+shared,Account management,20,11.6

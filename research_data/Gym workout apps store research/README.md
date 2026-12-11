@@ -18,15 +18,17 @@ with Python or grep, never read them whole.
 
 ### App Store (DATA/ios/)
 
-- `ios_universe.csv` — about 6,600 gym / workout-relevant iOS apps: `app_id`,
+- `ios_universe.csv` — 7,082 gym / workout-relevant iOS apps: `app_id`,
   `name`, `developer`, `segment`, `tier`, `us_rating_count`, `us_rating`,
   Health & Fitness chart ranks, keyword counts, `release_date`, `last_update`,
   rating counts for GB / AU / CA / DE, `store_url`.
-- `ios_apps_master.csv` / `.json` — about 7,850 apps found on charts or in
-  keyword search; the JSON keeps descriptions and release notes.
+- `ios_apps_master.csv` / `.json` / `_full.json.gz` — 10,445 apps found on
+  charts or in keyword search; the JSON keeps descriptions and release notes.
 - `ios_charts.csv` — top free / paid / grossing, Health & Fitness and overall,
-  for US, GB, AU, CA, DE.
-- `ios_keyword_rankings.csv` — search results for 67 keywords (US, GB, AU).
+  for US, GB, AU, CA, DE (2,968 rows; the feeds cap at 100 per chart).
+- `ios_keyword_rankings.csv` — search results for 67 keywords (US, GB, AU;
+  43,919 rows). Order comes from the iTunes Search API, which approximates but
+  does not equal in-app search ranking.
 
 ### Google Play (DATA/android/)
 

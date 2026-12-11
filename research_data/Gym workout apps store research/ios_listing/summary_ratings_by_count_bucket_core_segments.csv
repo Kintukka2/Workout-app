@@ -1,0 +1,16 @@
+segment,count_bucket,apps,median_avg,median_1_star_pct
+ai_planner,<100,2,4.5,12.5
+ai_planner,100-999,1,4.795,0.8
+ai_planner,1k-9.9k,14,4.745,1.9
+ai_planner,10k-99k,9,4.718,2.7
+ai_planner,100k+,1,4.805,1.3
+programs_coaching,<100,8,4.707000000000001,2.9
+programs_coaching,100-999,11,4.78,2.5
+programs_coaching,1k-9.9k,44,4.811999999999999,1.9
+programs_coaching,10k-99k,23,4.779,2.1
+programs_coaching,100k+,5,4.874,0.6
+strength_tracker,<100,11,4.723,0.0
+strength_tracker,100-999,6,4.8075,1.9
+strength_tracker,1k-9.9k,25,4.789,1.7
+strength_tracker,10k-99k,6,4.811,1.2
+strength_tracker,100k+,3,4.862,0.9

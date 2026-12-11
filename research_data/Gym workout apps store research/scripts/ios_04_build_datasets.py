@@ -2,12 +2,18 @@
 """Build the derived iOS datasets from the raw caches (no network access).
 
 Outputs (in ../ios):
-  ios_charts.csv              one row per chart entry (5 storefronts x 3 charts x 2 scopes)
-  ios_keyword_rankings.csv    one row per (storefront, keyword, rank) from the iTunes Search API
-  ios_apps_master.csv / .json one record per unique app found in charts or search
-  ios_universe.csv            apps relevant to gym / strength / workout training (10 segments, 3 tiers)
-  ios_collection_log.csv      what was fetched, when, and how many records came back
+  ios_charts.csv                one row per chart entry (5 storefronts x 3 charts x 2 scopes);
+                                `rank` is the position inside the feed (feeds return <= 100 entries)
+  ios_keyword_rankings.csv      one row per (storefront, keyword, rank) from the iTunes Search API
+  ios_apps_master.csv           one record per unique app found in charts or search (71 columns)
+  ios_apps_master.json          same apps: core metadata + description / release notes
+                                (text truncated for tier-3 and non-universe apps to stay < 15 MB)
+  ios_apps_master_full.json.gz  every column, full description, release notes, languages, icon URL,
+                                per-keyword and per-chart ranks
+  ios_universe.csv              apps relevant to gym / strength / workout training (10 segments, 3 tiers)
+  ios_collection_log.csv        what was fetched, when, and how many records came back
 
+Classification comes from ios_classify.py (+ ios_segment_overrides.csv); tier rules are in build().
 Run after ios_01..ios_03.  Safe to rerun; everything is rebuilt from cache.
 """
 import collections

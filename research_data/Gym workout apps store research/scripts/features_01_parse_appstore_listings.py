@@ -120,19 +120,29 @@ def parse(dd):
         if isinstance(it, dict):
             cats = [c.get("title") for c in (it.get("categories") or []) if isinstance(c, dict)]
             res["privacy"].append({"type": it.get("title"), "categories": cats})
-    # version history
-    vh = find_all(dd, lambda o: isinstance(o, dict) and "versionDisplay" in o
-                  and ("releaseNotes" in o or "releaseDate" in o), [])
-    seen = set()
+    # version history: mostRecentVersion.seeAllAction.pageData.shelves[*].items
+    # (TitledParagraph: text = release notes, primarySubtitle = version,
+    #  secondarySubtitle = release timestamp). The page carries the latest 25 versions.
     hist = []
-    for v in vh:
-        key = (v.get("versionDisplay"), v.get("releaseDate") or v.get("releaseTimestamp"))
-        if key in seen:
-            continue
-        seen.add(key)
-        hist.append({"version": v.get("versionDisplay"),
-                     "date": v.get("releaseDate") or v.get("releaseTimestamp"),
-                     "notes": v.get("releaseNotes")})
+    mrv = sm.get("mostRecentVersion") or {}
+    page = ((mrv.get("seeAllAction") or {}).get("pageData") or {})
+    for sh in page.get("shelves") or []:
+        for it in sh.get("items") or []:
+            if isinstance(it, dict) and it.get("$kind") == "TitledParagraph":
+                raw = it.get("secondarySubtitle") or ""
+                m = re.match(r"\w{3} (\w{3}) (\d{2}) (\d{4})", raw)
+                date = raw
+                if m:
+                    mon = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6, "Jul": 7,
+                           "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}[m.group(1)]
+                    date = "%s-%02d-%s" % (m.group(3), mon, m.group(2))
+                hist.append({"version": it.get("primarySubtitle"), "date": date,
+                             "notes": it.get("text")})
+    if not hist:
+        for it in mrv.get("items") or []:
+            if isinstance(it, dict):
+                hist.append({"version": it.get("primarySubtitle"),
+                             "date": it.get("secondarySubtitle"), "notes": it.get("text")})
     res["version_history"] = hist
     return res
 

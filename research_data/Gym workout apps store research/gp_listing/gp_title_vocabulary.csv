@@ -1,0 +1,75 @@
+token,type,generic_keyword,strength_tracker,ai_planner,programs_coaching,massmarket_home_workout,gym_chain_member,coaching_platform_b2b,niche_discipline,ALL
+workout,word,True,29,8,13,28,1,0,2,81
+gym,word,True,24,6,9,1,2,0,0,42
+fitness,word,True,3,3,15,9,10,1,0,41
+tracker,word,True,26,0,0,1,0,0,0,27
+home,word,True,1,1,2,15,0,0,0,19
+log,word,True,16,1,1,1,0,0,0,19
+app,word,True,0,1,6,6,1,0,0,14
+workouts,word,True,3,1,5,2,0,1,1,13
+planner,word,True,1,6,3,1,0,0,0,11
+ai,word,True,1,9,0,0,0,0,0,10
+women,word,True,0,0,1,8,0,0,0,9
+personal,word,True,1,3,5,0,0,0,0,9
+coach,word,True,0,1,2,4,0,0,1,8
+trainer,word,True,1,3,4,0,0,0,0,8
+fit,word,True,0,1,0,1,3,2,0,7
+training,word,True,0,1,4,0,0,0,1,6
+weight,word,True,0,0,0,5,0,0,0,5
+lose,word,True,0,0,0,5,0,0,0,5
+timer,word,True,0,0,0,0,0,0,5,5
+plan,word,True,4,0,1,0,0,0,0,5
+muscle,word,True,0,1,2,1,0,0,0,4
+strength,word,True,0,0,4,0,0,0,0,4
+loss,word,True,0,0,0,3,0,0,0,3
+abs,word,True,0,0,0,3,0,0,0,3
+fat,word,True,0,0,0,3,0,0,0,3
+belly,word,True,0,0,0,3,0,0,0,3
+interval,word,True,0,0,0,0,0,0,3,3
+plans,word,True,0,0,3,0,0,0,0,3
+diet,word,True,0,0,2,1,0,0,0,3
+equipment,word,True,0,0,0,2,0,0,0,2
+no,word,True,0,0,0,2,0,0,0,2
+days,word,True,0,0,0,2,0,0,0,2
+30,word,True,0,0,0,2,0,0,0,2
+day,word,True,1,0,0,1,0,0,0,2
+club,word,True,0,0,2,0,0,0,0,2
+minute,word,True,0,0,0,2,0,0,0,2
+7,word,True,0,0,0,2,0,0,0,2
+bodybuilding,word,True,0,0,1,1,0,0,0,2
+dumbbell,word,True,0,0,0,2,0,0,0,2
+body,word,True,0,0,1,1,0,0,0,2
+calisthenics,word,True,0,0,0,0,0,0,2,2
+tabata,word,True,0,0,0,0,0,0,2,2
+wellness,word,True,0,0,0,0,2,0,0,2
+hiit,word,True,0,0,0,1,0,0,1,2
+fitnotes,word,False,2,0,0,0,0,0,0,2
+programs,word,True,0,0,1,0,0,0,1,2
+treino,word,True,1,0,0,0,0,1,0,2
+nutrition,word,True,0,0,2,0,0,0,0,2
+sca,word,False,0,0,0,0,0,2,0,2
+5x5,word,True,2,0,0,0,0,0,0,2
+workout tracker,bigram,,19,0,0,1,0,0,0,20
+gym workout,bigram,,9,3,5,1,1,0,0,19
+home workout,bigram,,1,0,0,10,0,0,0,11
+workout planner,bigram,,1,5,3,1,0,0,0,10
+gym log,bigram,,7,1,0,1,0,0,0,9
+fitness app,bigram,,0,1,5,1,0,0,0,7
+workout fitness,bigram,,0,1,2,1,1,0,0,5
+personal trainer,bigram,,1,2,2,0,0,0,0,5
+fitness coach,bigram,,0,1,0,3,0,0,0,4
+tracker gym,bigram,,3,0,0,1,0,0,0,4
+workout plan,bigram,,3,0,1,0,0,0,0,4
+workout log,bigram,,3,0,1,0,0,0,0,4
+weight loss,bigram,,0,0,0,3,0,0,0,3
+lose weight,bigram,,0,0,0,3,0,0,0,3
+abs workout,bigram,,0,0,0,3,0,0,0,3
+belly fat,bigram,,0,0,0,3,0,0,0,3
+workout women,bigram,,0,0,0,3,0,0,0,3
+women workout,bigram,,0,0,0,3,0,0,0,3
+fitness workouts,bigram,,0,0,2,0,0,1,0,3
+workout home,bigram,,0,0,1,2,0,0,0,3
+interval timer,bigram,,0,0,0,0,0,0,3,3
+tracker log,bigram,,3,0,0,0,0,0,0,3
+log workout,bigram,,3,0,0,0,0,0,0,3
+gym tracker,bigram,,3,0,0,0,0,0,0,3

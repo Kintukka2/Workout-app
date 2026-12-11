@@ -1,0 +1,24 @@
+{
+  "_comment": "App set for the strength-tracker review mining job (notes 14). IDs come from ios/ios_universe.csv, android/gp_universe.csv and android/gp_android_vs_ios_match.csv (collected 11 December 2026). ios_id / gp_id = null means the app is absent from that store. ios_extra_countries lists the storefronts harvested in addition to US (the five largest apps by US App Store rating count).",
+  "apps": [
+    {"order": 1,  "app": "Strong",               "ios_id": "464254577",  "gp_id": "io.strongapp.strong",                    "ios_extra_countries": ["au", "gb"]},
+    {"order": 2,  "app": "Hevy",                 "ios_id": "1458862350", "gp_id": "com.hevy",                               "ios_extra_countries": ["au", "gb"]},
+    {"order": 3,  "app": "JEFIT",                "ios_id": "449810000",  "gp_id": "je.fit",                                 "ios_extra_countries": ["au", "gb"]},
+    {"order": 4,  "app": "Liftoff",              "ios_id": "6448081563", "gp_id": "com.gymbros.app",                        "ios_extra_countries": ["au", "gb"]},
+    {"order": 5,  "app": "Lyfta",                "ios_id": "6443740936", "gp_id": "com.lyfta",                              "ios_extra_countries": []},
+    {"order": 6,  "app": "RepCount",             "ios_id": "594982044",  "gp_id": "sp.repcount",                            "ios_extra_countries": []},
+    {"order": 7,  "app": "Setgraph",             "ios_id": "1209781676", "gp_id": "app.setgraph",                           "ios_extra_countries": []},
+    {"order": 8,  "app": "Boostcamp",            "ios_id": "1529354455", "gp_id": "com.bpmhealth.boostcamp",                "ios_extra_countries": []},
+    {"order": 9,  "app": "StrongLifts 5x5",      "ios_id": "488580022",  "gp_id": "com.stronglifts.app",                    "ios_extra_countries": ["au", "gb"]},
+    {"order": 10, "app": "FitNotes",             "ios_id": null,         "gp_id": "com.github.jamesgay.fitnotes",           "ios_extra_countries": [], "note": "James Gay's FitNotes is Android-only; the iOS apps named FitNotes (ids 1059245195, 1538896016) belong to unrelated publishers and were not harvested."},
+    {"order": 11, "app": "Symmetry",             "ios_id": "6474446718", "gp_id": "club.symmetry.application",              "ios_extra_countries": []},
+    {"order": 12, "app": "Alpha Progression",    "ios_id": "1462277793", "gp_id": "com.alphaprogression.alphaprogression",  "ios_extra_countries": []},
+    {"order": 13, "app": "StrengthLog",          "ios_id": "1434229662", "gp_id": "com.styrkelabbet.Styrkelabbet",          "ios_extra_countries": []},
+    {"order": 14, "app": "MacroFactor Workouts", "ios_id": "6737156524", "gp_id": "com.sbs.train",                          "ios_extra_countries": []},
+    {"order": 15, "app": "Gym WP",               "ios_id": "1524374229", "gp_id": "com.lealApps.pedro.gymWorkoutPlan",      "ios_extra_countries": []},
+    {"order": 16, "app": "Gym Workout Tracker & Fitness (BG.Studio)", "ios_id": null, "gp_id": "com.asianmobile.gymworkout", "ios_extra_countries": [], "note": "Android-only (about 11 million installs); the iOS app with a similar title (id 1523577328) is another publisher."},
+    {"order": 17, "app": "Stronger",             "ios_id": "1621719397", "gp_id": "com.atlassmarttech.stronger",            "ios_extra_countries": []}
+  ],
+  "ios_plan": {"us": {"mostrecent": 10, "mosthelpful": 4}, "extra": {"mostrecent": 4}},
+  "gp_plan": {"country": "us", "lang": "en", "newest": 800, "helpful": 300}
+}

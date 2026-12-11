@@ -17,6 +17,7 @@ Strong,google_play,us,2026-11-15,2,v6.2.8,pricing,pricing_paywall,I asked Claude
 Strong,google_play,us,2026-11-22,1,v6.3,pricing,pricing_paywall,bank size is tied to subscription. scummy,41,0,recent,reading_sample,12c2db6595fe
 Strong,app_store,us,2026-12-02,4,6.6.0,request,ai_recommendations,I have to take screenshots of my workouts to import into ChatGPT. Needs an api or ChatGPT interface,99,0,recent,reading_sample,5293dd53354c
 Strong,app_store,us,2026-12-02,4,6.6.0,request,feature_requests,I really would like the app to have a pause function.,53,0,recent,reading_sample,33656995d19f
+Strong,app_store,us,2026-12-02,4,6.6.0,request,ai_recommendations,Needs an api or ChatGPT interface,33,0,recent,reading_sample,5293dd53354c
 Strong,app_store,us,2026-12-08,5,6.6.0,request,timers_tools,Can you please add notes for workouts in addition to exercise Notes?,68,0,recent,reading_sample,f1df5c4bf070
 Strong,google_play,us,2026-11-13,5,v6.2.9,request,timers_tools,"it could be made even better if users could create their own custom ""set types""",79,1,recent,reading_sample,bd4a39645caa
 Strong,app_store,us,2025-07-12,1,6.1.1,switching,,"I switched to Hevy, and I'm not coming back.",44,0,recent,keyword_context,65378162bd1f
@@ -158,6 +159,7 @@ Setgraph,app_store,us,2026-10-26,5,27.0.0,praise,logging_ux_speed,"if you're jus
 Setgraph,app_store,us,2022-06-20,1,7.14,pricing,pricing_paywall,Just charge for it upfront. Don't tease people to put in info and then pop up the payment screen.,97,2,recent,reading_sample,17cd34469b28
 Setgraph,app_store,us,2023-06-04,2,8.40,pricing,pricing_paywall,"Block the other features, not the ability to record a single set.",65,0,recent+helpful,reading_sample,304ac727de52
 Setgraph,app_store,us,2025-09-30,1,26.0.1,pricing,pricing_paywall,I'm not even opening the app if I have to pay to log my workouts. The notes app is free.,88,2,recent,reading_sample,469b97740b74
+Setgraph,app_store,us,2025-09-30,1,26.0.1,pricing,pricing_paywall,The notes app is free.,22,2,recent,reading_sample,469b97740b74
 Setgraph,app_store,us,2021-03-30,1,6.01,prompted,,The developers must have asked everyone they knew to enter a rating.,68,0,recent,reading_sample,6a55bc325db4
 Setgraph,app_store,us,2022-09-07,4,7.14,prompted,,the developers made me click this pop up to rate every single time I opened the app,83,0,recent+helpful,keyword_context,0e0714890cf3
 Setgraph,app_store,us,2026-11-30,4,27.1.1,request,feature_requests,"it would be helpful to have a ""Swap Exercise"" option that suggests suitable alternatives for that session only",110,0,recent+helpful,reading_sample,7a883a7942e3

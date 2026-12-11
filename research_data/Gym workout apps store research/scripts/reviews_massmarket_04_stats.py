@@ -513,4 +513,48 @@ cross.sort(key=lambda z: -z[2])
 write_csv("cross_app_duplicate_texts_massmarket.csv", ["text_normalised", "n_reviews", "apps"],
           [{"text_normalised": t[:160], "n_reviews": c, "apps": "; ".join(f"{k}/{s}" for k, s in v)} for t, v, c in cross])
 
+# ----------------------------------------------------------------------------------------------
+# 5. small supporting cuts
+# ----------------------------------------------------------------------------------------------
+# (a) weekly review counts (newest sample, US feeds) - shows step changes in review volume
+import datetime as _dt
+wk = collections.defaultdict(lambda: [0, 0, 0, 0.0])
+for r in recs:
+    if r["_new"] and r["country"] == "us":
+        d = r["_dt"].date()
+        k = (r["app_key"], r["store"], (d - _dt.timedelta(days=d.weekday())).isoformat())
+        wk[k][0] += 1
+        wk[k][1] += r["rating"] == 5
+        wk[k][2] += r["rating"] <= 2
+        wk[k][3] += r["rating"]
+write_csv("weekly_reviews_massmarket.csv", ["app_key", "store", "week_starting_monday", "n_reviews", "n_5_star", "n_1_2_star", "avg_rating"],
+          [{"app_key": k[0], "store": k[1], "week_starting_monday": k[2], "n_reviews": v[0], "n_5_star": v[1], "n_1_2_star": v[2],
+            "avg_rating": round(v[3] / v[0], 2)} for k, v in sorted(wk.items(), key=lambda kv: (order[kv[0][0]], kv[0][1], kv[0][2]))])
+
+# (b) feed checks: currency words per store (is the Google Play feed US-only?) and what the most-helpful
+#     1-2 star Google Play reviews are about
+CUR = {"USD": r"\$ ?\d|\bUSD\b|\bdollars?\b|\bbucks\b", "GBP": r"£|\bGBP\b|\bquid\b", "INR": r"₹|\brupees?\b|\bRs\.? ?\d|\bINR\b",
+       "EUR": r"€|\beuros?\b|\bEUR\b", "AUD_CAD_NZD": r"\bAUD\b|\bA\$|\bCAD\b|\bNZD\b|\bC\$", "PHP": r"₱|\bPHP\b|\bpesos?\b",
+       "ZAR_NGN_KES": r"\bnaira\b|₦|\bKsh\b|\bKES\b|\brand\b"}
+check_rows = []
+for store, cc in (("google_play", "us"), ("app_store", "us"), ("app_store", "gb"), ("app_store", "au")):
+    rs = [r for r in recs if r["store"] == store and r["country"] == cc]
+    for name, pat in CUR.items():
+        check_rows.append({"check": "currency_mentions", "store": store, "country": cc, "app_key": "", "item": name,
+                           "n_base": len(rs), "count": sum(1 for r in rs if re.search(pat, r["text"] or ""))})
+for a in ROSTER:
+    hl = [r for r in recs if r["app_key"] == a["key"] and r["store"] == "google_play" and r.get("helpful_rank") and r["rating"] <= 2]
+    if not hl:
+        continue
+    for name, test in (("ads_theme", lambda r: "ads" in r["_themes"]), ("in_app_ads_flag", lambda r: "in_app_ads" in r["_flags"]),
+                       ("billing_theme", lambda r: "billing_cancel_refund" in r["_themes"]), ("pricing_theme", lambda r: "pricing_paywall" in r["_themes"])):
+        check_rows.append({"check": "most_helpful_1_2_star_reviews", "store": "google_play", "country": "us", "app_key": a["key"],
+                           "item": name, "n_base": len(hl), "count": sum(1 for r in hl if test(r))})
+leap_new = [r for r in recs if r["publisher"] == "Leap Fitness" and r["store"] == "google_play" and r["_new"]]
+check_rows.append({"check": "leap_google_play_newest_in_app_ads", "store": "google_play", "country": "us", "app_key": "_leap", "item": "all_reviews",
+                   "n_base": len(leap_new), "count": sum(1 for r in leap_new if "in_app_ads" in r["_flags"])})
+check_rows.append({"check": "leap_google_play_newest_in_app_ads", "store": "google_play", "country": "us", "app_key": "_leap", "item": "1_2_star_reviews",
+                   "n_base": sum(1 for r in leap_new if r["rating"] <= 2), "count": sum(1 for r in leap_new if "in_app_ads" in r["_flags"] and r["rating"] <= 2)})
+write_csv("feed_checks_massmarket.csv", ["check", "store", "country", "app_key", "item", "n_base", "count"], check_rows)
+
 print("reviews:", len(recs), "| newest sample:", sum(1 for r in recs if r["_new"]))

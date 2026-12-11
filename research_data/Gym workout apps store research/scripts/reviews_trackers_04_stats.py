@@ -238,6 +238,9 @@ def main():
     add(("ALL APPS", "app_store", "us"), [r for r in us if r["store"] == "app_store"])
     add(("ALL APPS", "google_play", "us"), [r for r in us if r["store"] == "google_play"])
     add(("ALL APPS", "both_stores", "us"), us)
+    # robustness row: the pooled picture without the two outliers (StrongLifts' paywall backlash, BG.Studio's ad complaints)
+    outliers = {"StrongLifts 5x5", "Gym Workout Tracker & Fitness (BG.Studio)"}
+    add(("ALL APPS EXCEPT STRONGLIFTS AND BG.STUDIO", "both_stores", "us"), [r for r in us if r["app"] not in outliers])
     add(("APPS IN BOTH STORES", "app_store", "us"), [r for r in us if r["store"] == "app_store" and r["app"] in both_store_apps])
     add(("APPS IN BOTH STORES", "google_play", "us"), [r for r in us if r["store"] == "google_play" and r["app"] in both_store_apps])
     tm = []

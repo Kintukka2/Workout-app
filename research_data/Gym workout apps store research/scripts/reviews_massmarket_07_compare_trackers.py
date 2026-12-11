@@ -79,6 +79,13 @@ for store in ("app_store", "google_play"):
         rows.append({"store": store, "group": g, "metric": "_pct_1_2_star", "share_all_pct": round(100 * len(low) / len(rs), 1)})
         rows.append({"store": store, "group": g, "metric": "_pct_5_star",
                      "share_all_pct": round(100 * sum(1 for r in rs if r["rating"] == 5) / len(rs), 1)})
+        short = []
+        for v in by_app.values():
+            five = [r for r in v if r["rating"] == 5]
+            if len(v) >= 100 and five:
+                short.append(100 * sum(1 for r in five if r["_w"] <= 2) / len(five))
+        rows.append({"store": store, "group": g, "metric": "_pct_of_5_star_reviews_with_le2_words_median_of_apps",
+                     "share_all_pct": round(statistics.median(short), 1) if short else "", "mean_of_app_shares_all_pct": len(short)})
         rows.append({"store": store, "group": g, "metric": "_median_words", "share_all_pct": statistics.median(r["_w"] for r in rs),
                      "share_low_1_2_pct": statistics.median(r["_w"] for r in low) if low else "",
                      "share_high_4_5_pct": statistics.median(r["_w"] for r in high) if high else ""})
@@ -102,7 +109,7 @@ print("wrote", out, len(rows), "rows")
 idx = {(r["store"], r["group"], r["metric"]): r for r in rows}
 for store in ("app_store", "google_play"):
     print(f"\n== {store}: mass-market core 15 vs dedicated trackers  (all / 1-2 star / 4-5 star, % of reviews)")
-    for m in ["_n_reviews", "_avg_rating_written_reviews", "_pct_1_2_star", "_pct_5_star", "_median_words"] + names:
+    for m in ["_n_reviews", "_avg_rating_written_reviews", "_pct_1_2_star", "_pct_5_star", "_pct_of_5_star_reviews_with_le2_words_median_of_apps", "_median_words"] + names:
         a, b = idx[(store, "massmarket_core15", m)], idx[(store, "dedicated_trackers", m)]
         f = lambda r: f"{str(r.get('share_all_pct','')):>6} {str(r.get('share_low_1_2_pct','')):>6} {str(r.get('share_high_4_5_pct','')):>6}"
         print(f"{m:32s} MM {f(a)} | TR {f(b)}")

@@ -94,7 +94,7 @@ CURATED = {
         company_scale="8M+ users, 600M+ lifts [C site]; 700M+ lifts [C press page, 25 Nov 2026]",
         revenue_3p="~$500K/month, ~400K downloads/month [T: Adapty, Sep 2026]",
         company="Lindberg Development AS; two founder brothers; small independent team; no funding found",
-        momentum="Up: charts free in 5 iOS storefronts; top-10 free on Play in AU and CA", threat="High on Android and internationally [I]",
+        momentum="Up: charts free in 5 iOS storefronts; top-10 free on Play in AU and CA; written-review averages drifted down during 2026", threat="High on Android and internationally [I]",
         sources="https://www.lyfta.app/ ; https://www.lyfta.app/subscription ; https://www.lyfta.app/about ; https://www.lyfta.app/press"),
     "repcount": dict(
         positioning="No-frills fast logger: unlimited workouts, routines and exercises free; analytics in a $30/year Premium",
@@ -130,7 +130,7 @@ CURATED = {
         company_scale="1.5M+ lifters, 120M+ workouts [C site]; 1.3M and 300M+ [C store text]",
         revenue_3p="not found (<$10K/month AppGoblin snippet, low reliability)",
         company="BPM Health Co.; two co-founders; pre-seed 2021 (Hustle Fund) [T]; Eric Helms advisor",
-        momentum="Up: watch app, community, auto progression all shipped in H2 2026", threat="Medium-high for program followers [I]",
+        momentum="Up in product: watch app, community, auto progression all shipped in H2 2026; recent written reviews are weak on iOS (see written_reviews columns)", threat="Medium-high for program followers [I]",
         sources="https://www.boostcamp.app/ ; https://www.boostcamp.app/pro ; https://www.boostcamp.app/about ; https://apps.apple.com/us/app/id1529354455"),
     "stronglifts": dict(
         positioning="Single-method guided 5x5 barbell app for beginners and returners with automatic progression and deloads; hard paywall",
@@ -141,7 +141,7 @@ CURATED = {
         plan_ai="Rule-based automatic progression and deload; no AI", social="None",
         export="Apple Health; iOS-Android sync; export not verified", company_scale="5M+ downloads, 30M+ workouts [C site]; 3M+ lifters [C store text]",
         revenue_3p="~$50K/month [T: Adapty band, Oct 2026]; <$10K [T: AppGoblin]",
-        company="Stronglifts Limited; founder Mehdi Hadim; self-funded", momentum="Flat: rebuilt watch app Oct 2026; Play rating 4.17 with 18.5% one-star",
+        company="Stronglifts Limited; founder Mehdi Hadim; self-funded", momentum="Down: subscription-only since Aug 2025 on Android and Jan 2026 on iOS per reviewers, and recent written reviews have collapsed (see written_reviews columns); rebuilt watch app Oct 2026; Play rating 4.17 with 18.5% one-star",
         threat="Low (niche); a paywall warning [I]", sources="https://stronglifts.com/app/ ; https://stronglifts.com/about/ ; https://apps.apple.com/us/app/id488580022"),
     "fitnotes": dict(
         positioning="Free, ad-free, offline Android notebook with CSV export and no account", hq="United Kingdom [S: Play developer country]",
@@ -204,7 +204,7 @@ CURATED = {
         platforms="iPhone; Android (last updated Apr 2026)", free_tier="Disputed: description says logging free; reviews report a forced paywall (note 04)", trial="7 days on annual [T: Hevy table]",
         usd_month="12.99 (also 19.99)", usd_year="39.99-69.99", usd_lifetime="none", aud_month="19.99", aud_year="59.99-99.99", aud_lifetime="none",
         plan_ai="Coach plan sets weekly weights; readiness insights", social="Ranks", export="not found", company_scale="2M+ lifters [C store text]",
-        revenue_3p="~$50K/month [T: Adapty band]", company="Atlas Smart Technologies LTD", momentum="Relaunch Nov 2026", threat="Low-medium [I]",
+        revenue_3p="~$50K/month [T: Adapty band]", company="Atlas Smart Technologies LTD", momentum="Relaunch Nov 2026 (v7.0) after a hard paywall that reviewers date to Dec 2025-Jan 2026 and rate poorly (see written_reviews columns)", threat="Low-medium [I]",
         sources="https://apps.apple.com/us/app/id1621719397"),
     "gymwp": dict(positioning="Brazilian planner-tracker with ready plans by goal; huge Android base, ad-supported", hq="Brazil [S]", first_release="2016 (Android)",
         platforms="Android; iPhone; Apple Watch", free_tier="Free tier with ads on Android", trial="not found", usd_month="9.99", usd_year="49.99-59.99",

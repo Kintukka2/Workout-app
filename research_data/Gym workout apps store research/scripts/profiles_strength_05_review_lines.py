@@ -8,6 +8,7 @@ into the review passages of strength_trackers_dossiers.md and of notes 18:
   review_crossapp.md    cross-app readings under that table
   review_blist.json     one bullet each for the three brief-profile apps the review job covers
   review_notes.json     the sentences used in notes 18
+  review_keys.json      the individual figures quoted elsewhere in the dossier file
   review_checks.txt     phrases of the review job's own write-up that the hand-condensed
                         INCIDENTS texts rely on, each marked FOUND or MISSING
 
@@ -77,25 +78,29 @@ INCIDENTS = {
     "Strong": "version 6 reached Android in February-March 2025 (187 reviews in two months against about 20 a month before; 39 of March's 131 are "
               "1-2-star complaints about the update, log-in or lost data) and drew lag and rest-timer complaints on iOS in May-June 2025; the newest "
               "reviews of the Wear OS app (November 2026) are positive",
-    "Hevy": "six 1-2-star reviews between 2 and 8 Dec 2026 object to a new requirement to consent to health-data processing; the ChatGPT and Claude "
-            "connection is mentioned in 26 of the 500 newest App Store reviews (21 Nov-10 Dec 2026)",
+    "Hevy": "six 1-2-star reviews between 2 and 8 Dec 2026 object to a new requirement to consent to health-data processing; low-star reviewers also "
+            "say the Discovery feed cannot be turned off; 49 US reviews in November-December 2026 name an AI assistant (26 of the 500 newest App Store "
+            "reviews), and the Hevy reviews that name one average 4.7 stars",
     "JEFIT": "App Store monthly averages of 2.26-2.71 in May-July 2025 after the redesign (versions 14.2.0 to 15.0.3); in 2026 reviewers mention pop-ups "
              "for the adaptive AI plans, and one October 2026 review says that switching to an AI plan erased years of routines",
-    "Liftoff": "2024 reviews describe the app as free, with Pro unlockable through in-app currency; trial-and-charge complaints start in mid-2026 (10 "
-               "low-star trial or charge reviews on the App Store in June 2026 alone); the December 2026 interface update (2.18.x) is called a downgrade "
-               "in the newest reviews of both stores; 39% of its Google Play reviews are five-star reviews of three words or fewer, which lifts that "
-               "store's average",
-    "Lyfta": "the Google Play monthly average drifted from about 4.45 (January-March 2026) to 4.0-4.2 (June-November 2026); low-star reviews about "
-             "trial, subscription or sign-up run at 4-8 a month since May 2026; App Store volume is thin (about 11 reviews a month since September 2026)",
+    "Liftoff": "2024 reviews describe the app as free, with Pro unlockable through in-app currency; from mid-2026 low-star reviews describe a paywall "
+               "after a long onboarding questionnaire and a seven-day trial that converts to a $79.99 annual charge (10 low-star trial or charge reviews on "
+               "the App Store in June 2026 alone); the December 2026 interface update (2.18.x) is called a downgrade in the newest reviews of both stores; "
+               "39% of its Google Play reviews are five-star reviews of three words or fewer, which lifts that store's average",
+    "Lyfta": "since mid-2026 low-star reviews say the app asks for a questionnaire, an account and a trial before anything can be used; the Google "
+             "Play monthly average drifted from about 4.45 (January-March 2026) to 4.0-4.2 (June-November 2026); App Store volume is thin (about 11 "
+             "reviews a month since September 2026)",
     "RepCount": "no large incident; two Google Play reviews in early December 2026 report entries disappearing after the latest update",
-    "Setgraph": "Android reviews from November 2025 to January 2026 complain about ads (the Play listing declares none on 11 Dec 2026); Android version "
-                "2.0.0, first reviewed in May 2026, averages 2.30 on 10 reviews; samples are small",
+    "Setgraph": "low-star reviewers say logging itself stops after a trial or a set limit ('pay to log'); Android reviews from November 2025 to January "
+                "2026 complain about ads (the Play listing declares none on 11 Dec 2026); Android version 2.0.0, first reviewed in May 2026, averages 2.30 "
+                "on 10 reviews; samples are small",
     "Boostcamp": "reviewers report personal records moving behind the paywall for free users in November 2026, the month in which others thank the "
                  "developer for making the rest timer free again; the Google Play monthly average rose from 2.9-3.5 (January-May 2026) to 3.7-4.4 "
                  "(June-November 2026)",
     "StrongLifts 5x5": "subscription-only on Android from August 2025 (version 4.0) and on iOS from version 4.1.x (January 2026), when the App Store "
-                       "monthly average fell from 4.0-4.5 (September-November 2025) to 2.72; a log-in requirement in May 2026 brought reports of users "
-                       "locked out of years of data (76 App Store reviews that month, average 1.99)",
+                       "monthly average fell from 4.0-4.5 (September-November 2025) to 2.72; reviewers say earlier one-time 'Power Pack' purchases are no "
+                       "longer honoured; a log-in requirement in May 2026 brought reports of users locked out of years of data (76 App Store reviews "
+                       "that month, average 1.99)",
     "FitNotes": "none",
     "Symmetry": "41% of its App Store reviews are in Spanish or Portuguese and the median Google Play review has three words, so English keyword themes "
                 "under-count; Google Play volume swings between about 200 reviews a month (February-March and November 2026) and 13-16 (July-August "
@@ -105,29 +110,33 @@ INCIDENTS = {
     "StrengthLog": "the version 9.0 redesign pulled September 2026 down to 3.46 on the App Store and 3.62 on Google Play (13 reviews each); reviewers "
                    "date the five-template limit for free users to October 2026",
     "MacroFactor Workouts": "385 reviews in the launch month (January 2026) at about 4.3; monthly averages of 3.3-3.7 in April-May 2026 on 9-21 reviews",
-    "Stronger": "reviewers date a hard paywall to December 2025-January 2026 (Google Play, January 2026: 71 reviews averaging 2.51) and several say "
-                "they arrived from TikTok",
+    "Stronger": "reviewers date a hard paywall to December 2025-January 2026 (Google Play, January 2026: 71 reviews averaging 2.51), describe an "
+                "unskippable questionnaire that leads to a paid plan, and several say they arrived from TikTok",
     "Gym WP": "reviewers report that since October 2025 the free iOS version no longer runs saved workouts",
     BG: "October 2026 alone brought 730 reviews, 128 of them 1-2-star reviews about ads; reviewers treat it as an ad-funded workout app, not a tracker",
 }
 CHECKS = {
     "Strong": ["187 reviews in two months", "39 of its 131 reviews", "lag and changed rest timers", "Wear OS watch app released"],
-    "Hevy": ["requires consent to health-data processing", "6 reviews between 2 and 8 December", "26 of the 500 newest App Store reviews"],
+    "Hevy": ["requires consent to health-data processing", "6 reviews between 2 and 8 December", "26 of the 500 newest App Store reviews",
+             "feed cannot be turned off", "49 US reviews in November-December 2026", "average 4.7 stars"],
     "JEFIT": ["averages of 2.26-2.71 for three months", "adaptive AI plans and pop-ups", "erased years of routines"],
     "Liftoff": ["Pro unlockable by in-app currency", "10 low-star trial / charge reviews in June 2026", "interface update called a downgrade",
+                "paywall after a long onboarding questionnaire", "converts to a $79.99 annual charge",
                 "39% of all reviews are five stars with three words or fewer"],
-    "Lyfta": ["from about 4.45 (January-March 2026) to 4.0-4.2 (June-November 2026)", "4-8 a month since May 2026", "about 11 reviews a month"],
+    "Lyfta": ["from about 4.45 (January-March 2026) to 4.0-4.2 (June-November 2026)", "about 11 reviews a month",
+              "asks for a questionnaire, an account and a trial before anything can be used"],
     "RepCount": ["two Google Play reviews in early December 2026 report entries disappearing"],
-    "Setgraph": ["ads added", "averages 2.30 (n=10)"],
+    "Setgraph": ["ads added", "averages 2.30 (n=10)", "Logging itself stops after a trial or a set limit"],
     "Boostcamp": ["records / PRs paywalled for free users", "rest timer free again", "from 2.9-3.5 (January-May 2026) to 3.7-4.4 (June-November 2026)"],
     "StrongLifts 5x5": ["August 2025 (Android v4.0): subscription-only model", "January 2026 (iOS v4.1.x)", "to 2.72 (January 2026)",
-                        "log-in required", "76 App Store reviews that month, average 1.99"],
+                        "log-in required", "76 App Store reviews that month, average 1.99", "lifetime purchases no longer honoured"],
     "Symmetry": ["41% of the App Store reviews are in Spanish or Portuguese", "median Google Play review has 3 words",
                  "22 five-star reviews of three words or fewer", "12 reviews, average 2.83", "trial screen cannot be closed"],
     "Alpha Progression": ["monthly average 4.09 (n=46)"],
     "StrengthLog": ["September averages 3.46 on the App Store (n=13) and 3.62 on Google Play (n=13)", "limited to five"],
     "MacroFactor Workouts": ["385 reviews in January", "monthly averages 3.3-3.7 on 9-21 reviews"],
-    "Stronger": ["hard paywall", "71 reviews at 2.51", "arriving from TikTok"],
+    "Stronger": ["hard paywall", "71 reviews at 2.51", "arriving from TikTok", "unskippable questionnaire"],
+    "Segment (note 14)": ["JEFIT, Stronger and Symmetry draw complaints about AI pop-ups"],
     "Gym WP": ["free version no longer runs saved workouts"],
     BG: ["730 reviews in the month", "128 of them are 1-2 star reviews about ads", "ad-funded workout app"],
 }
@@ -186,6 +195,23 @@ REQUESTS = [r for r in rows("feature_requests_trackers.csv") if r["app"] == "ALL
 BYMONTH = {(r["app"], r["store"], r["country"], r["month"]): r for r in rows("reviews_by_month_trackers.csv")}
 
 
+# Store averages: the datasets behind the dossier's snapshot tables (via strength_trackers_comparison.csv), so that one
+# file does not show two roundings of the same store figure; the review job's own reading is the fallback.
+STORE_AVG = {}
+_comp = os.path.normpath(os.path.join(HERE, "..", "profiles", "strength_trackers_comparison.csv"))
+if os.path.exists(_comp):
+    for _r in csv.DictReader(open(_comp, encoding="utf-8", newline="")):
+        if _r.get("ios_app_id") and _r.get("ios_us_rating"):
+            STORE_AVG[("app_store", _r["ios_app_id"])] = _r["ios_us_rating"]
+        if _r.get("gp_app_id") and _r.get("gp_score"):
+            STORE_AVG[("google_play", _r["gp_app_id"])] = _r["gp_score"]
+
+
+def savg(s):
+    """Store-reported average rating of the listing behind one review_stats row, two decimals."""
+    return f2(STORE_AVG.get((s["store"], str(s["app_id"])), s["store_avg_rating_alltime"]))
+
+
 def a12(app, store):
     return f2(STATS[(app, store)]["avg_last_12m"])
 
@@ -195,7 +221,7 @@ def a90(app, store):
 
 
 def store_avg(app, store):
-    return f2(STATS[(app, store)]["store_avg_rating_alltime"])
+    return savg(STATS[(app, store)])
 
 
 def vol(app, store):
@@ -283,7 +309,7 @@ def paragraph(app):
             txt, short = twelve_months(s)
             if short:  # the collected sample is younger than 12 months (App Store feed: at most 500 reviews)
                 txt = txt.replace(")", "; the collected sample does not reach back further)")
-            parts.append(f'{label} {txt} {tail}{f2(s["store_avg_rating_alltime"])}')
+            parts.append(f'{label} {txt} {tail}{savg(s)}')
     out = ["**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].", "",
            "- Average, last 12 months: " + "; ".join(parts) + "."]
     th = []
@@ -303,7 +329,8 @@ def paragraph(app):
                 lp.append(f"{label}, " + ", ".join(x))
     out.append(("- Low points flagged in 2025-2026: " + "; ".join(lp) + ".") if lp else "- Low points: no version or month in 2025-2026 is flagged.")
     out.append("- Switching statements (number of reviews, all stores): " + switching(app) + ".")
-    out.append("- Dated incidents in the reviews (the review job's reading, `DATA/reviews/trackers/app_dossiers_trackers.md`): " + INCIDENTS[app] + ".")
+    out.append("- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): "
+               + INCIDENTS[app] + ".")
     return "\n".join(out)
 
 
@@ -328,7 +355,7 @@ def blist_bullets():
     lead_txt = "ads are" if top["theme"] == "ads" else THEME[top["theme"]] + " is"
     out[BG] = (
         f"- Reviews {src}: the {nint(s['n_last_12m']):,} written US reviews collected (all since {day(s['recent_first_date'])}) average "
-        f"{f2(s['avg_last_12m'])} against a store average of {f2(s['store_avg_rating_alltime'])}; {lead_txt} the leading theme in 1-2-star "
+        f"{f2(s['avg_last_12m'])} against a store average of {savg(s)}; {lead_txt} the leading theme in 1-2-star "
         f"reviews ({share(top['hits_1_2_star'], top['n_1_2_star']):.0f}% of {top['n_1_2_star']}); "
         f"{float(s['pct_5star_3_words_or_fewer']):.0f}% of the reviews are five-star reviews of three words or fewer; {INCIDENTS[BG]}.")
     return out
@@ -352,7 +379,7 @@ def table():
                 cells.append(f'{f2(s["avg_last_90d"])} (n={nint(s["n_last_90d"]):,})')
             else:
                 cells.append("same reviews †")
-            cells.append(f2(s["store_avg_rating_alltime"]))
+            cells.append(savg(s))
         cells.append(" / ".join("n/a" if s is None else vol(s["app"], s["store"]) for s in (ios, gp)))
         cells.append("n/a" if gp is None or gp["dev_reply_share_1_2_star_pct"] == "" else f'{float(gp["dev_reply_share_1_2_star_pct"]):.0f}%')
         out.append("| " + " | ".join(cells) + " |\n")
@@ -491,8 +518,8 @@ def notes_sentences(k):
         f"Strong, {k['jefit_to_hevy']} from JEFIT, {k['stronglifts_to_hevy']} from StrongLifts [S, computed by the review-mining job, `reviews/trackers/`].")
     wp = [r for r in SIG if r["app"] == "Strong" and r["store"] == "app_store" and r["signal"] == "watch_problem"][0]
     n["profiles"] = (
-        "- **Recent written reviews** [S, computed by the review-mining job, `reviews/trackers/`; written reviews average below store ratings for "
-        f"every app, so compare the gaps]. Price or paywall is the leading theme in 1-2-star reviews on {k['price_top_listings']} of {k['listings_ranked']} "
+        "- **Recent written reviews** [S, computed by the review-mining job, `reviews/trackers/`; written reviews average at or below store ratings "
+        f"for every app, so compare the gaps]. Price or paywall is the leading theme in 1-2-star reviews on {k['price_top_listings']} of {k['listings_ranked']} "
         f"listings. \"Updates or redesign\" is mentioned in {k['jefit_redesign_ios']}% of JEFIT's low-star App Store reviews and "
         f"{low_share('Strong', 'app_store', 'updates_redesign'):.0f}% of Strong's, where {share(wp['hits_core'], wp['n_reviews_core']):.1f}% of reviews mention a "
         f"watch problem (17-app rate {SIG_ALL[('app_store', 'watch_problem')]:.1f}%). Liftoff's low-star App Store reviews centre on price "
@@ -500,7 +527,7 @@ def notes_sentences(k):
         f"StrongLifts' on price ({low_share('StrongLifts 5x5', 'app_store', 'pricing_paywall'):.0f}% App Store, "
         f"{low_share('StrongLifts 5x5', 'google_play', 'pricing_paywall'):.0f}% Play). Reviewers date StrongLifts' move to subscription-only to August 2025 on "
         "Android and January 2026 on iOS, and Stronger's hard paywall to December 2025-January 2026 [the review job's reading, "
-        "`reviews/trackers/app_dossiers_trackers.md`].")
+        "note 14].")
     top = k["req_top"]
     n["requests"] = (
         f"- What reviewers ask for across 17 trackers ({k['req_scope']} reviews): " + ", ".join(f"{name} {cnt}" for name, cnt in top)
@@ -515,10 +542,12 @@ def notes_sentences(k):
 
 def check_incidents():
     """Report whether the phrases behind the hand-condensed incident texts are still in the review job's write-up."""
+    note14 = os.path.normpath(os.path.join(HERE, "..", "..", "..", "research_notes", "Gym workout apps store research", "14_reviews_strength_trackers.md"))
     try:
         text = open(os.path.join(REV, "app_dossiers_trackers.md"), encoding="utf-8").read()
-    except OSError:
-        return ["MISSING FILE app_dossiers_trackers.md"], 1
+        text += "\n" + open(note14, encoding="utf-8").read()
+    except OSError as e:
+        return [f"MISSING FILE {e.filename}"], 1
     lines, missing = [], 0
     for app, phrases in CHECKS.items():
         for p in phrases:
@@ -537,6 +566,13 @@ def main():
     json.dump(lines, open(os.path.join(out_dir, "review_lines.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(blist_bullets(), open(os.path.join(out_dir, "review_blist.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(notes_sentences(k), open(os.path.join(out_dir, "review_notes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    k.update(stronglifts_ios_12m=a12("StrongLifts 5x5", "app_store"), stronglifts_gp_12m=a12("StrongLifts 5x5", "google_play"),
+             stronglifts_ios_store=store_avg("StrongLifts 5x5", "app_store"), boostcamp_ios_12m=a12("Boostcamp", "app_store"),
+             hevy_ios_span_days=STATS[("Hevy", "app_store")]["recent_span_days"],
+             written_at_or_below_store=all(float(s["avg_last_12m"]) <= float(savg(s)) + 1e-9 for s in STATS.values()),
+             tables_modified_utc=dt.datetime.fromtimestamp(max(os.path.getmtime(os.path.join(REV, f)) for f in os.listdir(REV) if f.endswith(".csv")),
+                                                           dt.timezone.utc).strftime("%H:%M"))
+    json.dump(k, open(os.path.join(out_dir, "review_keys.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(out_dir, "review_table.md"), "w", encoding="utf-8").write(table())
     open(os.path.join(out_dir, "review_crossapp.md"), "w", encoding="utf-8").write(cross)
     open(os.path.join(out_dir, "review_checks.txt"), "w", encoding="utf-8").write("\n".join(checks) + "\n")

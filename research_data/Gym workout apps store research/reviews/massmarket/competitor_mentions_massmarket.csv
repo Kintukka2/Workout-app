@@ -50,7 +50,7 @@ gymverse,Gymverse,app_store,Other gym chains,gym_chain,2,0,0,2,4,2,2022-12-14,20
 gymverse,Gymverse,app_store,YouTube,free_alternative,2,1,0,1,4.5,2,2023-11-21,2025-11-19
 gymverse,Gymverse,app_store,Beachbody / BODi,programs,1,0,0,1,4,1,2017-01-15,2017-01-15
 gymverse,Gymverse,app_store,Peloton,programs,1,0,0,1,4,1,2023-06-11,2023-06-11
-gymverse,Gymverse,app_store,Zing,ai_planner,1,0,0,1,5,0,2024-08-19,2024-08-19
+gymverse,Gymverse,app_store,Zing,ai_planner,1,1,0,0,5,1,2024-08-19,2024-08-19
 gymverse,Gymverse,google_play,Personal trainer (human),human_alternative,11,6,0,5,4.55,0,2018-09-18,2025-06-27
 gymverse,Gymverse,google_play,Samsung Health,wearable_integration,4,0,1,3,4.5,0,2019-09-29,2026-03-11
 gymverse,Gymverse,google_play,Hevy,tracker,2,0,2,0,1.5,2,2024-10-14,2026-08-06
@@ -82,7 +82,7 @@ home_workout,Home Workout - No Equipment,app_store,JEFIT,tracker,1,0,1,0,3,1,202
 home_workout,Home Workout - No Equipment,app_store,Peloton,programs,1,0,1,0,1,1,2024-06-17,2024-06-17
 home_workout,Home Workout - No Equipment,app_store,Planet Fitness,gym_chain,1,0,0,1,3,1,2025-08-30,2025-08-30
 home_workout,Home Workout - No Equipment,app_store,Strava,wearable_integration,1,0,0,1,4,0,2022-09-03,2022-09-03
-home_workout,Home Workout - No Equipment,app_store,Strong (app),tracker,1,0,0,1,3,0,2024-06-11,2024-06-11
+home_workout,Home Workout - No Equipment,app_store,Strong (app),tracker,1,0,1,0,3,1,2024-06-11,2024-06-11
 home_workout,Home Workout - No Equipment,app_store,YouTube,free_alternative,1,1,0,0,5,1,2026-07-14,2026-07-14
 home_workout,Home Workout - No Equipment,google_play,Personal trainer (human),human_alternative,3,3,0,0,5,0,2024-12-25,2026-11-24
 home_workout,Home Workout - No Equipment,google_play,YouTube,free_alternative,2,0,0,2,5,2,2026-09-20,2026-11-10
@@ -215,10 +215,10 @@ _all_mass,ALL mass-market apps (excl. Planet Fitness),both,Alpha Progression,tra
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,JustFit,massmarket,2,0,1,1,2.5,2,2024-04-15,2026-08-22
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,Sweat,programs,1,1,0,0,5,1,2026-06-29,2026-06-29
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,LazyFit,massmarket,1,0,0,1,2,1,2024-05-21,2024-05-21
-_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Zing,ai_planner,1,0,0,1,5,0,2024-08-19,2024-08-19
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Zing,ai_planner,1,1,0,0,5,1,2024-08-19,2024-08-19
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,StrongLifts,tracker,1,0,1,0,1,1,2024-07-21,2024-07-21
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,Daily Burn,programs,1,0,1,0,4,1,2022-06-08,2022-06-08
-_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Strong (app),tracker,1,0,0,1,3,0,2024-06-11,2024-06-11
+_all_mass,ALL mass-market apps (excl. Planet Fitness),both,Strong (app),tracker,1,0,1,0,3,1,2024-06-11,2024-06-11
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,Reverse Health,massmarket,1,0,0,1,1,1,2025-05-20,2025-05-20
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,Leap Fitness apps,massmarket,1,0,1,0,1,1,2026-10-29,2026-10-29
 _all_mass,ALL mass-market apps (excl. Planet Fitness),both,Seven (app),massmarket,1,1,0,0,2,1,2019-08-11,2019-08-11

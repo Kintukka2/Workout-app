@@ -22,12 +22,13 @@ State as of **11 December 2026**. Part of the gym workout apps store research; t
 | Play dataset | `DATA/android/gp_apps_master.json`, `DATA/android/gp_universe.csv` | Installs (exact `max_installs` and display band), ratings, score, histogram, chart and keyword ranks, descriptions |
 | App Store page | `https://apps.apple.com/{us,au,gb}/app/id{ID}`; parsed into `DATA/profiles/strength_trackers_appstore_pages.csv` | Subtitle, platforms, in-app purchase list, rating histogram, privacy labels, in-app events |
 | Version history | `DATA/profiles/strength_trackers_version_history.csv` | Latest 25 App Store versions per app with dates and release notes (873 rows, 35 apps) |
-| Comparison | `DATA/profiles/strength_trackers_comparison.csv` | One row per app (85 apps), 53 columns |
+| Comparison | `DATA/profiles/strength_trackers_comparison.csv` | One row per app (85 apps), 59 columns |
+| Review tables | `DATA/reviews/trackers/*.csv` and `app_dossiers_trackers.md` (review-mining job, note 14) | Written-review statistics for 17 trackers: averages by period, themes, signals, switching statements, feature requests, dated incidents. Reformatted for this file by `DATA/scripts/profiles_strength_05_review_lines.py` |
 | Notes 01-11 | `research_notes/Gym workout apps store research/` | First-wave research; cited as "note 04" and so on |
 
 DATA = `/home/user/Workout-app/research_data/Gym workout apps store research`. App Store pages for the 14 deep-profile apps were read in the US, AU and GB storefronts; the brief-profile apps in the US storefront only. Australian prices are the Australian App Store's in-app purchase list. Google Play rating counts are worldwide; App Store rating counts are per storefront.
 
-**Limits.** App Store in-app purchase lists show at most ten products, mix current, promotional and legacy items, and carry no duration, so some monthly/annual assignments are inferred from product names. The App Store shows only the latest 25 versions, which covers 4.5 months for Hevy and 17 months for Strong. hevyapp.com and macrofactor.com refused the fetch tool and were read with one plain request each. Reddit was unreachable, so user voice comes from note 06 (Hacker News, Lemmy, vendor-relayed Reddit quotes), note 07 (reviewer roundups) and the reviews Apple features on each listing page. Five of six permitted web searches were used. The universe files were still being updated by other jobs; counts are as read at about 08:30 UTC on 11 Dec 2026.
+**Limits.** App Store in-app purchase lists show at most ten products, mix current, promotional and legacy items, and carry no duration, so some monthly/annual assignments are inferred from product names. The App Store shows only the latest 25 versions, which covers 4.5 months for Hevy and 17 months for Strong. hevyapp.com and macrofactor.com refused the fetch tool and were read with one plain request each. Reddit was unreachable, so user voice comes from note 06 (Hacker News, Lemmy, vendor-relayed Reddit quotes), note 07 (reviewer roundups), the reviews Apple features on each listing page and, added last, the review-mining job's tables for 17 of the apps (Part 5 explains how to read them). That job finished its tables and its note 14 while this file was being completed; its own write-up takes precedence where figures differ. Five of six permitted web searches were used. The universe files were still being updated by other jobs; counts are as read at about 08:30 UTC on 11 Dec 2026.
 
 ---
 
@@ -95,7 +96,7 @@ Sources: version histories, store descriptions and the official sites cited per 
 - Entrants since 2022 price higher: Lyfta $9.99-$12.99 / $49.99-$59.99, Liftoff $12.99-$14.99 / $79.99, Symmetry $14.99 / $49.99-$59.99, Logr $12.99 / $39.99, MacroFactor Workouts $11.99 / $71.99 [S, App Store pages].
 - The dearest logger is StrengthLog at $16.90 / $109.00, with the most generous free tier [S, `https://apps.apple.com/us/app/id1434229662`].
 - Lifetime options sit with logging-first products (Strong, Hevy, Setgraph, Lyfta, Liftosaur, Gym Day, GymBook, HeavySet). None of the apps built around prescribing loads (Alpha Progression, MacroFactor Workouts, JEFIT, Liftoff, Symmetry, Boostcamp) sells one. StrongLifts replaced lifetime with a "5 Years" product at $199.99-$239.99 [S, `https://apps.apple.com/us/app/id488580022`; note 04].
-- Free-tier design falls into four patterns: usage caps (Strong 3 routines; Hevy 4 routines, 7 custom exercises, 3 months of graphs; JEFIT 7 custom exercises, 2 plans, 14 days of stats; StrengthLog 5 programs); unlimited logging with analytics paid (RepCount, Lyfta, Alpha Progression, Boostcamp); fully free (FitNotes, Iron, Stacked); and no free tier (StrongLifts, MacroFactor Workouts).
+- Free-tier design falls into four patterns: usage caps (Strong 3 routines; Hevy 4 routines, 7 custom exercises, 3 months of graphs; JEFIT 7 custom exercises, 2 plans, 14 days of stats; StrengthLog 5 programs); unlimited logging with analytics paid (RepCount, Lyfta, Alpha Progression, Boostcamp); fully free (FitNotes, Iron, Stacked); and no free tier (StrongLifts, MacroFactor Workouts). StrongLifts' reviewers date its move to subscription-only to August 2025 on Android and January 2026 on iOS, and its written reviews collapsed afterwards (section 2.9).
 - Trials: 7 days on the annual plan (Boostcamp, StrongLifts, MacroFactor Workouts, RepCount iOS) or 14 days (Lyfta, Alpha Progression, StrengthLog). Hevy and Strong state none.
 - Australia: the App Store price numeral runs about 1.5x the US numeral for the same product. Examples: Strong A$7.49 / A$44.99 / A$149.99; Hevy A$4.99 / A$38.99 / A$119.99; JEFIT A$19.49 / A$99.99-105.99; Alpha Progression A$19.99 / A$119.99; StrengthLog A$24.90 / A$159.00; MacroFactor Workouts A$19.99 / A$99.99 [S, Australian App Store pages, e.g. `https://apps.apple.com/au/app/id464254577`]. Setgraph is the exception at A$9.99 / A$59.99, the same numerals as in the US.
 - Price testing is visible in the product lists of the newer apps: Symmetry lists annual products at $34.99, $49.99 and $59.99 plus a $6.99 weekly plan; Logr lists "Exit Offer" products at $19.99-$24.99 a year; Stronger lists annual products from $29.99 to $69.99; Liftoff lists ten unlabelled "Liftoff Pro" items from $3.99 to $79.99 [S, App Store pages]. Hevy says its "prices stay the same" [C, `https://www.hevyapp.com/community-updates/october-26/`].
@@ -104,7 +105,7 @@ Sources: version histories, store descriptions and the official sites cited per 
 
 1. **Loggers are turning into coaches.** In 2026 Hevy shipped Trainer (announced 18 Feb 2026), JEFIT its Adaptive Plan, Boostcamp AI program creation (14 Mar), Auto Progression (2 Oct) and Smart Workouts (2 Dec), Liftoff a plan builder (27 Nov), Gravitus auto-progressing programs (2 Oct), Stronger a coached-plan rebuild (24 Nov), My Workout Plan AI plans (11 Dec) and Gymaholic an on-device generator (14 Sep) [S, version histories; C, `https://www.hevyapp.com/announcing-hevy-trainer/`].
 2. **"Rules, not AI" has become a selling point.** Hevy: Trainer "is grounded in training science and uses no AI, so it doesn't make things up" [C, `https://www.hevyapp.com/community-updates/october-26/`]. MacroFactor: "rule-based logic, not generative AI" [C, `https://macrofactor.com/workouts/`]. JEFIT, Symmetry, Setgraph and Boostcamp use the AI label instead.
-3. **The language model sits outside the app.** Hevy: "it's better to let you connect Hevy to the AI you already use" [C, same update]. JEFIT added Claude on 26 Nov and ChatGPT on 3 Dec 2026; StrengthLog added read-only MCP on 19 Oct and optional calendar write access on 24 Nov 2026 [S, version histories].
+3. **The language model sits outside the app.** Hevy: "it's better to let you connect Hevy to the AI you already use" [C, same update]. JEFIT added Claude on 26 Nov and ChatGPT on 3 Dec 2026; StrengthLog added read-only MCP on 19 Oct and optional calendar write access on 24 Nov 2026 [S, version histories]. Reviewers reward it: 49 US reviews of Hevy name an AI assistant in November-December 2026 and the Hevy reviews that name one average 4.7 stars, while JEFIT, Stronger and Symmetry draw complaints about AI pop-ups and AI-broken updates [S, the review job's count and reading, note 14].
 4. **Ranks spread from Liftoff to everyone.** After Liftoff (2023) and Symmetry (2025), StrengthLog added Strength Levels (17 Feb 2026), Stronger 18 ranks (24 Nov 2026), Logr launched with ranks (Sep 2026), and Hevy is "expanding" Strength Level [S, version histories; C, Hevy update].
 5. **Social is being added carefully.** StrengthLog caps friends at 25 with no public profiles: "We're not building an influencer platform" [S, version 9.1 notes]. Hevy added gym profiles with leaderboards on 28 Oct 2026 and tells users who dislike social they can stay private [S; C].
 6. **Wrist and lock screen.** Liftoff (8 Sep), Gym Day (3 Nov) and Boostcamp (2 Dec) shipped first Apple Watch apps in 2026; StrongLifts and Hevy rebuilt theirs [S, version histories].
@@ -124,6 +125,8 @@ All points are my inference from the evidence cited.
 6. **Plans that bend.** Missed sessions, illness and every-other-day schedules are poorly handled (note 06); JEFIT's "bridge week" and break screens (Nov 2026) and Hevy's one-session swaps (Jul 2026) are first attempts [S, version histories; C].
 7. **Explaining the recommendation.** Rule-based progression is sold as trustworthy, but only JEFIT states why an exercise was swapped ("injury, difficulty, or equipment", 21 Sep 2026) [S, version history]. Note 08 flags explanation as the open quality gap.
 8. **Beginners who are not gamers.** The beginner-facing entrants (Liftoff, Symmetry, Logr) lead with ranks and streaks; note 06 finds streaks are almost never requested and that beginners ask for direction and a free tier.
+
+**Check against store reviews** [S, computed by the review-mining job; see Part 5]. Across 17 trackers the most frequent requests in 21,355 reviews are cheaper or more free features (484), a program or template library (266), equipment variants or unilateral logging (218), a watch app (190), exercise videos or instructions (175), a rest timer (173), more or custom exercises (173). That supports gaps 2 and 4. Automatic progression is requested in 49 reviews, export or backup in 48 and import from another app in 28, so gaps 1 and 5 are voiced mainly in the enthusiast forums behind note 06, not by the average reviewer [I].
 
 ---
 
@@ -174,6 +177,7 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 **2025-2026 trajectory** [S, version history unless stated].
 
 - Strong 6.0 was in public beta on Android in November 2024 [C, [help article](https://help.strongapp.io/article/254-google-fit-health-connect-integration), dated 21 Nov 2024]; iOS was on 6.1.2 by July 2025.
+- Review dates place the public rollout of version 6 on Android in February-March 2025 and show the US App Store on 6.0.x by late May 2025; both drew low ratings (see "Recent written reviews" below).
 - 2025: fixes for slow record calculation, upload failures and CSV format; measurements export (8 Sep 2025).
 - 2026: template search (19 Mar), exercise-search ranking (16 Apr), calendar and activity widgets (28 May), Live Activity and Dynamic Island rest timers (12 Aug), formatted notes and faster Live Sync (19 Nov).
 - Four of the five releases between 23 February and 16 April 2026 carry a fix for Strong PRO not unlocking ("requiring restore purchases"); sign-in and sync fixes recur through December.
@@ -194,6 +198,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Watch sync after the 6.x rebuild: a featured Australian review (10 Dec 2025, one star) says "watch and phone no longer sync properly" [S, [AU page](https://apps.apple.com/au/app/id464254577)].
 - Android: 4.28 with 9.6% one-star and a version number three minor releases behind iOS [S].
 - "$100+ for such a simple app feels excessive" (note 06).
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 3.85 (n=287) against a store average of 4.86; Google Play US 3.69 (n=190) against 4.28.
+- Most-mentioned themes in 1-2-star reviews: App Store, bugs or crashes 54%, updates or redesign 54%, watch or wearables 45%, logging experience 43% (n=132); Google Play, price or paywall 32%, account or login 31%, bugs or crashes 27%, updates or redesign 27% (n=258).
+- Signals well above the 17-app rate: reports of lost data in 2.7% of Google Play reviews (rate 0.5%); watch problems in 16.2% of App Store reviews (rate 3.6%); reports that an update broke something in 2.4% of App Store reviews (rate 1.0%).
+- Low points flagged in 2025-2026: App Store, version 6.3.2 (Apr 2026, 10 reviews, average 2.60), version 6.0.3 (May 2025, 16 reviews, average 2.88); Google Play, the month of Mar 2025 (131 reviews, average 3.15), the month of Jul 2026 (16 reviews, average 3.12).
+- Switching statements (number of reviews, all stores): towards it from JEFIT (4), a notes app or paper (4), Bodybuilding.com (2), Hevy (2); away from it to Hevy (17).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): version 6 reached Android in February-March 2025 (187 reviews in two months against about 20 a month before; 39 of March's 131 are 1-2-star complaints about the update, log-in or lost data) and drew lag and rest-timer complaints on iOS in May-June 2025; the newest reviews of the Wear OS app (November 2026) are positive.
 
 **Threat and lesson.** Threat: high in search, low in product [I]. Strong owns the exact phrases a new logger wants and converts them without a free-chart presence. Lesson: a narrow, fast product with a fair one-time price keeps users for a decade, but slow shipping let Hevy take the recommendation slot. Do not fight Strong on head terms; beat it on guidance, Android quality and visible momentum.
 
@@ -264,6 +277,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Apple Watch reliability: a featured Australian review (1 Jul 2026, three stars) reports sync "breaking during almost every workout" for three months [S, [AU page](https://apps.apple.com/au/app/id1458862350)]; "none of these apps have provided a good experience on the Apple Watch" (note 06).
 - Garmin reportedly blocks Hevy from pushing completed sets back (single source, note 08).
 
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 4.88 (n=500, all written since 21 Nov 2026; the collected sample does not reach back further) against a store average of 4.92; Google Play US 4.76 (n=7,416) against 4.88.
+- Most-mentioned themes in 1-2-star reviews: App Store, too few 1-2-star reviews in the sample to rank themes (n=6); Google Play, logging experience 27%, updates or redesign 27%, bugs or crashes 20%, feature requests 20% (n=30).
+- Signals well above the 17-app rate: 'worth the money' statements in 7.8% of App Store reviews (rate 4.2%); praise for the free tier in 16.5% of App Store reviews (rate 9.4%).
+- Low points: no version or month in 2025-2026 is flagged.
+- Switching statements (number of reviews, all stores): towards it from Strong (17), JEFIT (12), a notes app or paper (8), StrongLifts 5x5 (8); away from it to Lyfta (3), Alpha Progression (2), FitNotes (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): six 1-2-star reviews between 2 and 8 Dec 2026 object to a new requirement to consent to health-data processing; low-star reviewers also say the Discovery feed cannot be turned off; 49 US reviews in November-December 2026 name an AI assistant (26 of the 500 newest App Store reviews), and the Hevy reviews that name one average 4.7 stars.
+
 **Threat and lesson.** Threat: very high [I]. Hevy sets the price floor ($24 a year), ships weekly, is on every platform and is now adding the guidance its critics asked for. Lesson: generous free tier plus a social loop plus a low price compounds over seven years with almost no ad spend; a newcomer cannot win by being a slightly nicer Hevy. The openings are the users who reject social features, who want their own progression rules automated, or who want a private, account-less tool.
 
 ---
@@ -327,6 +349,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Reviewers: "ads in free tier" (BarBend), "cluttered free version, learning curve" (Startuprise), "ads, sync delays" (Credihealth) (note 07).
 - Featured store reviews: "There is not A DAY that goes by without having to report a bug" (US, 25 Jul 2026, two stars); "Essentially got tricked into buying the subscription" (AU, 25 Jan 2025, one star); "It often doesn't save workouts, especially if you don't have internet connection" (GB, 11 Oct 2024, one star) [S, [US](https://apps.apple.com/us/app/id449810000), [AU](https://apps.apple.com/au/app/id449810000), [GB](https://apps.apple.com/gb/app/id449810000) pages].
 - Three lifetime watch workouts and 14 days of stats are the tightest free caps in the segment [C].
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 3.55 (n=249) against a store average of 4.76; Google Play US 3.97 (n=712) against 4.50.
+- Most-mentioned themes in 1-2-star reviews: App Store, updates or redesign 59%, logging experience 46%, price or paywall 40%, bugs or crashes 30% (n=217); Google Play, updates or redesign 39%, price or paywall 38%, bugs or crashes 31%, logging experience 22% (n=235).
+- Signals well above the 17-app rate: redesign backlash in 2.4% of App Store reviews (rate 0.8%).
+- Low points flagged in 2025-2026: App Store, version 14.2.0 (Jun 2025, 26 reviews, average 1.77), version 15.0.3 (Jul 2025, 15 reviews, average 2.47), the month of Jul 2025 (42 reviews, average 2.43), the month of Jun 2025 (31 reviews, average 2.26); Google Play, version 17.4.4 (Sep 2026, 8 reviews, average 3.00), version 17.0.1 (Apr 2026, 17 reviews, average 3.06).
+- Switching statements (number of reviews, all stores): towards it from a notes app or paper (4), Fitbod (3); away from it to Hevy (12), Strong (4), MacroFactor Workouts (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): App Store monthly averages of 2.26-2.71 in May-July 2025 after the redesign (versions 14.2.0 to 15.0.3); in 2026 reviewers mention pop-ups for the adaptive AI plans, and one October 2026 review says that switching to an AI plan erased years of routines.
 
 **Threat and lesson.** Threat: medium [I]. JEFIT has the base and is rebuilding fast around adaptive plans, but it carries a reputation for upsell and bugs. Lesson: retroactive paywalls and feature sprawl turn a first-mover into the app people say they left; a public content library is a durable search asset; and even a 15-year-old logger now treats assistant connectors as mandatory.
 
@@ -396,6 +427,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - "To an experienced gym goer it seems useless" (featured US review, 28 Apr 2025); lag and bugs (featured GB review, 17 Jul 2026) [S, [US](https://apps.apple.com/us/app/id6448081563) and [GB](https://apps.apple.com/gb/app/id6448081563) pages].
 - English only; no Wear OS, web or lifetime option.
 
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 3.86 (n=500, all written since 27 May 2026; the collected sample does not reach back further) against a store average of 4.83; Google Play US 4.41 (n=2,674) against 4.75.
+- Most-mentioned themes in 1-2-star reviews: App Store, price or paywall 58%, billing, cancellation or refund 38%, social features 23%, account or login 23% (n=128); Google Play, price or paywall 48%, billing, cancellation or refund 28%, bugs or crashes 27%, feature requests 26% (n=94).
+- Signals well above the 17-app rate: billing disputes in 5.4% of App Store reviews (rate 2.1%).
+- Low points flagged in 2025-2026: App Store, version 2.15.5 (Sep 2026, 9 reviews, average 2.89); Google Play, version 2.9.9 (Nov 2025, 26 reviews, average 3.54), the month of Dec 2025 (60 reviews, average 3.75).
+- Switching statements (number of reviews, all stores): towards it from Hevy (2); away from it to Hevy (2), a notes app or paper (2), Symmetry (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): 2024 reviews describe the app as free, with Pro unlockable through in-app currency; from mid-2026 low-star reviews describe a paywall after a long onboarding questionnaire and a seven-day trial that converts to a $79.99 annual charge (10 low-star trial or charge reviews on the App Store in June 2026 alone); the December 2026 interface update (2.18.x) is called a downgrade in the newest reviews of both stores; 39% of its Google Play reviews are five-star reviews of three words or fewer, which lifts that store's average.
+
 **Threat and lesson.** Threat: high for a beginner-to-intermediate audience under 25 [I]. Liftoff proved a third route into a "saturated" category: an ordinary tracker wrapped in status and distributed through short video. Lesson: a rank answers the beginner's question "am I any good?" better than a chart does, and it is cheap to build; but ranks are now copied by at least eight apps, and paywall friction is this app's main complaint.
 
 ---
@@ -441,7 +481,7 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Growth.** Android first: 17 top-10 keywords on Play against 3 on iOS, and 8.5 Play ratings for every US iOS rating [S, `android/gp_android_vs_ios_match.csv`]. Localisation into 37 languages [S]. Three live in-app events on the App Store page: "Year in Gym 2026", "50,000 lb in December", "Get Stronger with Recovery" [S]. Site content aimed at search: "Hevy alternatives", "vs" pages, an exercise library, calculators [C]. An affiliate programme and promo codes [C]. A data press release ("Busting five lifting myths", 3 Dec 2026, from 1.07 million users) [C, press page]. The privacy label declares identifiers and usage data "used to track you", which usually accompanies paid acquisition [S, App Store page; I].
 
-**2025-2026 trajectory.** Release notes are boilerplate ("We're always improving Lyfta"), so feature history is not visible [S, version history]. Outcomes are: top-10 free on Play in Australia and Canada, free-chart positions in five iOS storefronts, and a grossing rank on Play US (#40) ahead of Strong (#77) [S]. Momentum: up.
+**2025-2026 trajectory.** Release notes are boilerplate ("We're always improving Lyfta"), so feature history is not visible [S, version history]. Outcomes are: top-10 free on Play in Australia and Canada, free-chart positions in five iOS storefronts, and a grossing rank on Play US (#40) ahead of Strong (#77) [S]. Momentum: up in charts, while written-review averages drifted down during 2026 (see "Recent written reviews" below).
 
 **Strengths.**
 
@@ -455,6 +495,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Data control: a user reverse-engineered the app because "I have no access or control over my data" (note 06).
 - Featured reviews: onboarding asks about equipment and muscles and then gives no workouts (AU, 16 Sep 2026, one star); "Feels like AI based app" with vague muscle naming (US, 11 Oct 2026); the watch "doesn't treat it like a workout" (GB, Dec 2024) [S, App Store pages].
 - Small US iPhone footprint: 7,749 ratings against Hevy's 108,325 [S].
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 3.92 (n=75) against a store average of 4.81; Google Play US 4.25 (n=1,048) against 4.73.
+- Most-mentioned themes in 1-2-star reviews: App Store, price or paywall 50%, bugs or crashes 31%, updates or redesign 23%, billing, cancellation or refund 19% (n=26); Google Play, price or paywall 55%, billing, cancellation or refund 27%, account or login 16%, feature requests 15% (n=154).
+- Signals well above the 17-app rate: billing disputes in 2.8% of Google Play reviews (rate 1.2%).
+- Low points flagged in 2025-2026: App Store, the month of Oct 2026 (12 reviews, average 3.58), the month of Sep 2026 (11 reviews, average 3.82); Google Play, version 1.599 (Sep 2026, 8 reviews, average 3.38), version 1.610 (Oct 2026, 18 reviews, average 3.39).
+- Switching statements (number of reviews, all stores): towards it from Hevy (3); away from it to Hevy (4).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): since mid-2026 low-star reviews say the app asks for a questionnaire, an account and a trial before anything can be used; the Google Play monthly average drifted from about 4.45 (January-March 2026) to 4.0-4.2 (June-November 2026); App Store volume is thin (about 11 reviews a month since September 2026).
 
 **Threat and lesson.** Threat: high on Android and outside the US [I]. Lyfta shows that a 2022 entrant could reach 5M Play installs by removing the free-tier cap the incumbents kept, localising widely and treating Android as the main platform. Lesson: generosity in the free tier is a positioning choice competitors with caps cannot easily copy; opaque pricing and uninformative release notes are the cost of that growth style.
 
@@ -499,6 +548,14 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 **Strengths.** 4.85 on iOS and 4.84 on Play with under 1% one-star [S]. A featured UK review (30 Jan 2026) calls it "simple to use" and notes that Premium "only gives you stats" [S, [GB page](https://apps.apple.com/gb/app/id594982044)]. It is Apple's first "You Might Also Like" suggestion on Strong's page [S].
 
 **Weaknesses.** Supersets, a table-stakes feature elsewhere, are paid [C]. No watch app, programs, progression or social layer. The 2020 move to subscription still shows: "I would happily pay a one-off $5 to even $20" (featured AU review, 16 Jan 2020) [S, [AU page](https://apps.apple.com/au/app/id594982044)]. Not covered in notes 06 or 07.
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 4.81 (n=100) against a store average of 4.85; Google Play US 4.33 (n=63) against 4.84.
+- Most-mentioned themes in 1-2-star reviews: App Store, feature requests 38%, price or paywall 33%, logging experience 29%, bugs or crashes 21% (n=24); Google Play, price or paywall 60%, logging experience 20%, feature requests 17%, billing, cancellation or refund 14% (n=35).
+- Low points: no version or month in 2025-2026 is flagged.
+- Switching statements (number of reviews, all stores): towards it from a notes app or paper (4).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): no large incident; two Google Play reviews in early December 2026 report entries disappearing after the latest update.
 
 **Threat and lesson.** Threat: low to medium [I]. Lesson: "log free forever, pay for insight" at $30 a year sustains a small company for 13 years and earns near-perfect ratings; it does not produce chart positions. It is the cleanest example of the fair free tier that note 06 says users reward.
 
@@ -550,6 +607,14 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Weaknesses.** Reliability in featured UK reviews: "Nice App. Awful Backend Coding" with freezes and delayed taps (10 Oct 2025); sets recorded in "today" but missing from the exercise list after an update (9 Oct 2026) [S, [GB page](https://apps.apple.com/gb/app/id1209781676)]. One-star share of 3.4% on iOS and 18.9% on Play, the worst of the deep-profile set [S]. Twice Strong's price, with a $199.99 lifetime in a market where "$100+ lifetime" is attacked (note 06). No top-10 US keyword.
 
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 3.84 (n=55) against a store average of 4.72; Google Play US 3.16 (n=31) against 3.97.
+- Most-mentioned themes in 1-2-star reviews: App Store, price or paywall 60%, updates or redesign 22%, logging experience 20%, feature requests 17% (n=82); Google Play, price or paywall 34%, logging experience 32%, bugs or crashes 22%, feature requests 17% (n=41).
+- Low points flagged in 2025-2026: Google Play, version 2.0.0 (May 2026, 10 reviews, average 2.30).
+- Switching statements (number of reviews, all stores): fewer than two statements for any pair.
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): low-star reviewers say logging itself stops after a trial or a set limit ('pay to log'); Android reviews from November 2025 to January 2026 complain about ads (the Play listing declares none on 11 Dec 2026); Android version 2.0.0, first reviewed in May 2026, averages 2.30 on 10 reviews; samples are small.
+
 **Threat and lesson.** Threat: low [I]. Lesson: "fastest logging" is a claim every tracker makes; without distribution it yields 67,000 users in nine years. A second platform shipped late and left unmaintained drags the brand's rating down.
 
 ---
@@ -594,7 +659,7 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Growth.** A Reddit launch that "quickly gained thousands of users overnight (and crashed our servers!)" [C, About]. Coaches bring their audiences; program pages show lifter counts [C]. Search content: 1,931 sitemap URLs including coach, user, "best", "vs" and "alternatives" pages; Reddit is the top social referrer (note 10). A 2025 transformation contest [C, site]. It quotes a "Best Workout App Overall in 2026" award from Garage Gym Reviews that note 07 could not verify.
 
-**2025-2026 trajectory** [S, version history]. Year in review (16 Dec 2025); brand update and AI program creation (14 Mar 2026); resettable PR baseline (29 Jun); Community (25 Jul); redesigned Program Creator and Apple Health bodyweight (13 Aug); Auto Progression, similar exercises (2 Oct); AI support and improved personalised programs (28 Oct); history calendar (6 Nov); Apple Watch app and Smart Workouts (2 Dec). Momentum: up in product terms; store visibility beyond its brand term remains near zero.
+**2025-2026 trajectory** [S, version history]. Year in review (16 Dec 2025); brand update and AI program creation (14 Mar 2026); resettable PR baseline (29 Jun); Community (25 Jul); redesigned Program Creator and Apple Health bodyweight (13 Aug); Auto Progression, similar exercises (2 Oct); AI support and improved personalised programs (28 Oct); history calendar (6 Nov); Apple Watch app and Smart Workouts (2 Dec). Momentum: up in product terms; store visibility beyond its brand term remains near zero, and written reviews of the last 12 months average 3.30 on the US App Store (see "Recent written reviews" below).
 
 **Strengths.**
 
@@ -609,6 +674,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Upsell friction: a featured UK review (9 Nov 2024, one star) describes two "subscribe now" screens on every open [S, [GB page](https://apps.apple.com/gb/app/id1529354455)].
 - Earlier reviews report lost entries without a connection (US, 2023) [S, App Store page].
 - English only; no Wear OS.
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 3.30 (n=84) against a store average of 4.85; Google Play US 3.70 (n=243) against 4.76.
+- Most-mentioned themes in 1-2-star reviews: App Store, price or paywall 53%, bugs or crashes 44%, updates or redesign 35%, programs or plans 25% (n=106); Google Play, price or paywall 43%, bugs or crashes 37%, updates or redesign 29%, programs or plans 25% (n=276).
+- Signals well above the 17-app rate: reports of lost data in 2.3% of App Store reviews (rate 0.8%).
+- Low points flagged in 2025-2026: Google Play, version 243 (Jun 2025, 19 reviews, average 2.63), the month of Jul 2025 (19 reviews, average 2.89), the month of Sep 2025 (13 reviews, average 2.77).
+- Switching statements (number of reviews, all stores): towards it from a notes app or paper (4), spreadsheets (3); away from it to Hevy (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): reviewers report personal records moving behind the paywall for free users in November 2026, the month in which others thank the developer for making the rest timer free again; the Google Play monthly average rose from 2.9-3.5 (January-May 2026) to 3.7-4.4 (June-November 2026).
 
 **Threat and lesson.** Threat: medium to high among program followers [I]. Lesson: licensed or donated coach content is both moat and acquisition channel, and it converts spreadsheet users; charging for edits to a free program is the fastest way to lose them. Boostcamp's 2026 additions (community, progression, watch) show how quickly a content app can close feature gaps.
 
@@ -653,7 +727,7 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Growth.** A long-running content site and newsletter around one method; brand search ("5x5", "stronglifts"). No chart presence and no visible paid activity.
 
-**2025-2026 trajectory** [S, version history]. Twenty-two of 25 releases list only fixes. Exceptions: Ukrainian localisation (9 May 2025); a new home screen and "a rebuilt Apple Watch app" with Digital Crown controls, complications and a Smart Stack card (5 Oct 2026); body-weight logging (16 Oct 2026). Momentum: flat.
+**2025-2026 trajectory** [S, version history]. Twenty-two of 25 releases list only fixes. Exceptions: Ukrainian localisation (9 May 2025); a new home screen and "a rebuilt Apple Watch app" with Digital Crown controls, complications and a Smart Stack card (5 Oct 2026); body-weight logging (16 Oct 2026). Momentum: down. The product barely changes, and written reviews have collapsed since the app became subscription-only (see "Recent written reviews" below).
 
 **Strengths.** Clarity for beginners and automated progression; 77,003 US ratings at 4.85 [S]. It remains the reference implementation that Strong and Gym Day name in their own descriptions [C, store descriptions].
 
@@ -664,7 +738,16 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Rigidity: "This app used to be flexible, but now it's rigid" (featured AU review, 24 Oct 2026, three stars) [S, [AU page](https://apps.apple.com/au/app/id488580022)].
 - One method; lifters outgrow it.
 
-**Threat and lesson.** Threat: low [I]. Lessons: a single well-explained program still converts beginners; a hard paywall on a formerly free tool splits the audience by platform; and a single-program app is easy to clone, as five tier-2 5x5 apps in the universes show (Part 4).
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 2.22 (n=416) against a store average of 4.85; Google Play US 1.47 (n=542) against 4.17.
+- Most-mentioned themes in 1-2-star reviews: App Store, price or paywall 89%, updates or redesign 52%, billing, cancellation or refund 27%, logging experience 19% (n=313); Google Play, price or paywall 94%, updates or redesign 41%, billing, cancellation or refund 19%, programs or plans 16% (n=783).
+- Signals well above the 17-app rate: mentions of a lifetime or one-time purchase in 29.0% of Google Play reviews (rate 2.5%); objections to subscriptions in 19.4% of Google Play reviews (rate 1.7%); 'too expensive' statements in 8.3% of Google Play reviews (rate 1.4%).
+- Low points flagged in 2025-2026: App Store, version 4.3.2 (Sep 2026, 9 reviews, average 1.00), version 4.3.3 (Sep 2026, 45 reviews, average 1.47), the month of Sep 2026 (52 reviews, average 1.31).
+- Switching statements (number of reviews, all stores): towards it from spreadsheets (2); away from it to Hevy (8), a notes app or paper (4), spreadsheets (3).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): subscription-only on Android from August 2025 (version 4.0) and on iOS from version 4.1.x (January 2026), when the App Store monthly average fell from 4.0-4.5 (September-November 2025) to 2.72; reviewers say earlier one-time 'Power Pack' purchases are no longer honoured; a log-in requirement in May 2026 brought reports of users locked out of years of data (76 App Store reviews that month, average 1.99).
+
+**Threat and lesson.** Threat: low [I]. Lessons: a single well-explained program still converts beginners; a hard paywall on a formerly free tool wrecks recent reviews (written reviews of the last 12 months average 2.22 on the US App Store and 1.47 on Google Play) while the all-time iOS average still shows 4.85; and a single-program app is easy to clone, as five tier-2 5x5 apps in the universes show (Part 4).
 
 ---
 
@@ -705,6 +788,14 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 **Strengths.** "No subscription or account, offline, CSV" (note 06). 4.81 after 13 years [S]. Trust: nothing to cancel and nothing to lose.
 
 **Weaknesses.** "The ui is old but effective" (note 06). No guidance, media, sync between devices or iPhone version. A single maintainer and a 13-month gap since the last update.
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: Google Play US 4.81 (n=523) against 4.81.
+- Most-mentioned themes in 1-2-star reviews: Google Play, feature requests 38%, price or paywall 31%, logging experience 23%, progress charts 15% (n=26).
+- Low points: no version or month in 2025-2026 is flagged.
+- Switching statements (number of reviews, all stores): towards it from a notes app or paper (3), Hevy (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): none.
 
 **Threat and lesson.** Threat: medium on Android [I]: it anchors the expectation that logging is free. Lesson: privacy, offline use and export earn recommendations that advertising cannot buy; a donation model does not fund development; and iPhone users who want this have nowhere obvious to go.
 
@@ -769,6 +860,14 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 - Thin English-market presence: 7,436 US and 210 Australian iOS ratings [S].
 - No watch app, export or lifetime plan.
 
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 4.25 (n=118) against a store average of 4.80; Google Play US 4.63 (n=1,315) against 4.79.
+- Most-mentioned themes in 1-2-star reviews: App Store, price or paywall 48%, billing, cancellation or refund 33%, bugs or crashes 24%, programs or plans 14% (n=21); Google Play, price or paywall 32%, bugs or crashes 17%, feature requests 17%, programs or plans 15% (n=60).
+- Low points flagged in 2025-2026: App Store, version 7.20.0 (Nov 2026, 10 reviews, average 3.20), version 7.15.0 (Oct 2026, 9 reviews, average 3.33); Google Play, the month of Jul 2025 (18 reviews, average 3.89), the month of Jul 2026 (16 reviews, average 3.94).
+- Switching statements (number of reviews, all stores): towards it from Liftoff (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): 41% of its App Store reviews are in Spanish or Portuguese and the median Google Play review has three words, so English keyword themes under-count; Google Play volume swings between about 200 reviews a month (February-March and November 2026) and 13-16 (July-August 2026), and 17 February 2026 alone has 22 five-star reviews of three words or fewer; the 12 App Store reviews of December 2026 average 2.83 and several say the trial screen cannot be closed.
+
 **Threat and lesson.** Threat: medium to high for young and Spanish-speaking lifters [I]. Lesson: the Liftoff formula travels; three founders with their own YouTube audiences reached 50,000 paying subscribers in 16 months by pairing ranks with a free generated plan and a creator network. For a new entrant it shows that the beginner end of the market is won on short video and status, and that a non-English home market can be the wedge.
 
 ---
@@ -819,6 +918,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 **Strengths.** The highest iOS rating in the set, 4.92 with 95.2% five-star [S]. "Volume progression" and "auto-regulation" in vendor comparisons (note 07). A free tier that already contains logging, videos and export.
 
 **Weaknesses.** "Learning curve" and "gym-oriented, steeper learning curve" (note 07). The generator is behind the paywall: "you can't generate a workout plan without being forced into a subscription" (featured AU review, 21 Jan 2025) [S, [AU page](https://apps.apple.com/au/app/id1462277793)]. No watch app, no iPad layout, no social layer. Low English-market visibility: no US top-10 keyword on iOS.
+
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 4.67 (n=58) against a store average of 4.92; Google Play US 4.74 (n=553) against 4.80.
+- Most-mentioned themes in 1-2-star reviews: App Store, too few 1-2-star reviews in the sample to rank themes (n=12); Google Play, price or paywall 65%, logging experience 21%, feature requests 20%, billing, cancellation or refund 13% (n=71).
+- Signals well above the 17-app rate: 'worth the money' statements in 4.7% of Google Play reviews (rate 2.0%); 'worth the money' statements in 8.0% of App Store reviews (rate 4.2%).
+- Low points flagged in 2025-2026: Google Play, the month of Sep 2025 (46 reviews, average 4.09).
+- Switching statements (number of reviews, all stores): towards it from Hevy (2), RP Hypertrophy (2).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): one dip, September 2025 on Google Play (4.09 on 46 reviews against 4.7-4.8 in other months).
 
 **Threat and lesson.** Threat: medium within hypertrophy and in German-speaking markets [I]. Lesson: keep the notebook free and sell the thinking. Per-set recommendations are the clearest paid value in the segment, and this app earns the best ratings while charging four times Hevy's price.
 
@@ -872,6 +980,15 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Weaknesses.** The highest price in the set ($109 a year). Redesign fatigue: "Formerly great, now just OK ... changing things for the sake of changing things", with no opt-out from Strength Levels (featured US review, 27 Sep 2026) [S, App Store page]. Play score 4.65 with 5.1% one-star [S]. One iOS top-10 keyword in the US.
 
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 4.52 (n=75) against a store average of 4.85; Google Play US 4.29 (n=152) against 4.65.
+- Most-mentioned themes in 1-2-star reviews: App Store, too few 1-2-star reviews in the sample to rank themes (n=18); Google Play, price or paywall 34%, bugs or crashes 24%, updates or redesign 23%, logging experience 20% (n=74).
+- Signals well above the 17-app rate: praise for the free tier in 25.5% of App Store reviews (rate 9.4%); praise for the free tier in 13.1% of Google Play reviews (rate 6.8%).
+- Low points flagged in 2025-2026: App Store, the month of Sep 2026 (13 reviews, average 3.46); Google Play, version 7.2.4 (Aug 2025, 9 reviews, average 3.33), the month of Sep 2026 (13 reviews, average 3.62), the month of Sep 2025 (10 reviews, average 3.70).
+- Switching statements (number of reviews, all stores): fewer than two statements for any pair.
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): the version 9.0 redesign pulled September 2026 down to 3.46 on the App Store and 3.62 on Google Play (13 reviews each); reviewers date the five-template limit for free users to October 2026.
+
 **Threat and lesson.** Threat: low to medium [I]. Lesson: an evidence-based content site is a slow but real acquisition channel for a logger. StrengthLog's 2026 choices are a template for adding social and AI without alienating a utility-minded base: friends capped at 25, no public profiles, assistant access read-only by default and opt-in for writing.
 
 ---
@@ -923,6 +1040,14 @@ Each dossier uses the same order: snapshot, positioning, platforms, pricing, fea
 
 **Weaknesses.** "Dense interface and no free tier" (note 07). A thread titled "am I the only person not liking what WO generates" (note 06). Featured reviews: "over engineered, unintuitive ... Way too many clicks to just see what I did on an exercise last session" (US, 12 Jun 2026, two stars); "if it were not included for free in the promotional bundle, I wouldn't pay for it" (AU, 28 Jan 2026) [S, [US](https://apps.apple.com/us/app/id6737156524) and [AU](https://apps.apple.com/au/app/id6737156524) pages]. No watch app, no history import, no social layer.
 
+**Recent written reviews** [S, review-mining job tables, store reviews collected 11 Dec 2026; how to read them: Part 5].
+
+- Average, last 12 months: US App Store 4.10 (n=308) against a store average of 4.84; Google Play US 4.16 (n=466) against 4.75.
+- Most-mentioned themes in 1-2-star reviews: App Store, feature requests 56%, programs or plans 50%, logging experience 48%, price or paywall 33% (n=48); Google Play, logging experience 52%, feature requests 37%, price or paywall 33%, exercise library 28% (n=60).
+- Low points flagged in 2025-2026: App Store, version 1.1.8 (Apr 2026, 11 reviews, average 2.82); Google Play, version 1.3.1 (Sep 2026, 8 reviews, average 3.25), the month of May 2026 (15 reviews, average 3.33), the month of Sep 2026 (12 reviews, average 3.08).
+- Switching statements (number of reviews, all stores): towards it from Fitbod (5), RP Hypertrophy (3), Hevy (2), JEFIT (2); away from it to Hevy (5).
+- Incidents and complaints in the reviews (the review job's reading: note 14 and `DATA/reviews/trackers/app_dossiers_trackers.md`): 385 reviews in the launch month (January 2026) at about 4.3; monthly averages of 3.3-3.7 in April-May 2026 on 9-21 reviews.
+
 **Threat and lesson.** Threat: medium in the premium, evidence-based niche [I]. Lesson: a trusted brand with a paying audience can launch a tracker with no free tier at $72 a year and collect 5,181 US ratings in 11 months. For a newcomer without that audience the transferable parts are the transparency ("rules, not AI"), the privacy stance and equipment-aware planning.
 
 ---
@@ -937,6 +1062,7 @@ Store facts are [S] from the iOS and Play datasets and from each US App Store pa
 - Product: version 7.0 (24 Nov 2026) is "a whole new app, rebuilt from the ground up": a plan coached week by week, daily insights "from your sleep and readiness", a strength score and 18 ranks. iPhone only on the App Store page.
 - Price: monthly $12.99 (also $19.99); annual products at $29.99, $39.99, $49.99, $59.99 and $69.99. A competitor's table lists no free tier and a 7-day trial [T: Hevy]. Note 04 records reviews of a forced paywall ("greed machine behind a pay wall", 1 Dec 2026).
 - Scale: about $50K a month [T: Adapty band, note 03].
+- Reviews [S, review-mining job tables and its reading of the reviews, `DATA/reviews/trackers/`; how to read them: Part 5]: written reviews of the last 12 months average 3.06 on the US App Store (n=210) and 2.97 on Google Play US (n=202), against store averages of 4.77 and 4.65; price or paywall is mentioned in 62% and 54% of 1-2-star reviews; reviewers date a hard paywall to December 2025-January 2026 (Google Play, January 2026: 71 reviews averaging 2.51), describe an unskippable questionnaire that leads to a paid plan, and several say they arrived from TikTok.
 - Read: converging on the Liftoff and Symmetry formula (ranks plus a coached plan) with visible price testing; the Android app has not been updated since 20 April 2026.
 
 ### 3.2 Gym WP (Leal Apps, Brazil)
@@ -944,11 +1070,13 @@ Store facts are [S] from the iOS and Play datasets and from each US App Store pa
 - Positioning: "Build muscle, lose weight and gain strength with Personalized Workout Plan optimized just for you - for free"; "join over 5 million users"; the iOS text claims "97.8% of users saw improved gym outcomes".
 - Price: $9.99 a month, $23.99 a quarter, $49.99-$59.99 a year; Australia A$12.99 and A$59.99 (note 04 matrix).
 - Recent: "Smart Suggestions" from workout history (18 Jul 2026); iOS 27 redesign (7 Dec 2026); a 2026 retrospective on Android.
+- Reviews [S, review-mining job tables and its reading of the reviews, `DATA/reviews/trackers/`; how to read them: Part 5]: written reviews of the last 12 months average 3.83 on Google Play US (n=145) and 3.74 on the US App Store (n=35), against 4.53 and 4.80; price or paywall is mentioned in 55% of 1-2-star Google Play reviews and the developer replies to 76% of them; reviewers report that since October 2025 the free iOS version no longer runs saved workouts.
 - Read: the second-largest tracker by Play installs, built on Brazil and on ads; little presence in English-speaking iPhone markets.
 
 ### 3.3 "Gym Workout Tracker & Fitness" (BG.Studio, Vietnam)
 - Store: Play 11,165,817 installs, the most of any tracker; 65,831 ratings at 4.42; ads and purchases of $3.99-$79.99; released 16 Sep 2024; last update 27 Oct 2026; free charts India #16, Brazil #28, Canada #113, US #127; no US top-10 keyword; [Google Play](https://play.google.com/store/apps/details?id=com.asianmobile.gymworkout). No iOS app from this publisher.
 - Positioning: "over 500 expertly curated gym exercises"; routines generated from age, goals and available equipment.
+- Reviews [S, review-mining job tables and its reading of the reviews, `DATA/reviews/trackers/`; how to read them: Part 5]: the 2,100 written US reviews collected (all since 17 Jul 2026) average 3.67 against a store average of 4.42; ads are the leading theme in 1-2-star reviews (56% of 402); 49% of the reviews are five-star reviews of three words or fewer; October 2026 alone brought 730 reviews, 128 of them 1-2-star reviews about ads; reviewers treat it as an ad-funded workout app, not a tracker.
 - Read: 11 million installs in 27 months with no search ranking points to paid or cross-promoted installs. It is evidence of large, low-revenue Android demand in India and Brazil, not a product benchmark.
 
 ### 3.4 Gym Day (individual developer, Canada)
@@ -1214,6 +1342,53 @@ Sources: iOS and Play datasets for ratings and installs; App Store pages (US and
 | 14 to 30 | MacroFactor Workouts (14.4), MuscleWiki (15.7), Boostcamp (16.9), Gravitus (18.4), Gymaholic (18.7), FitHero (19.6), Strong (21.2), StrongLifts (22.8), Setgraph (25.5) |
 | Over 30 or dormant | Bolt (61), GAINSFIRE (67), GymUp (76), Keep Trainer (115), My Workout Plan (118), HeavySet (132); Iron and Stacked have no developer release since 2022 |
 
+**Recent written reviews, 17 trackers** [S, computed by the review-mining job from store reviews collected on 11 Dec 2026; tables in `DATA/reviews/trackers/` as last modified at 09:19 UTC, reformatted by `DATA/scripts/profiles_strength_05_review_lines.py`]. That job's own write-up is note 14 (`14_reviews_strength_trackers.md`), with a per-app file at `DATA/reviews/trackers/app_dossiers_trackers.md`. Both were completed while this file was being finished and take precedence where figures differ. I used its tables and its write-up; I did not read the review texts.
+
+How to read these figures:
+
+- **Sample.** 35,224 reviews of 17 apps: up to 500 most recent written reviews per app from the US App Store feed (plus 200 each from the Australian and UK feeds for the five largest apps), about 900 newest from Google Play US (more for Hevy, Liftoff, Symmetry, Lyfta and BG.Studio), and "most helpful" samples, which feed the theme, request and switching counts but not the averages.
+- **A written review is not a rating.** Most star ratings arrive without text and written reviews skew critical, so the written-review average sits at or below the store average for every app here [I]. Compare the size of the gap between apps; do not read the written average as the "true" rating.
+- **Themes and signals are keyword matches** on English text. They count mentions, not sentiment; within 1-2-star reviews a mention is a complaint in practice.
+- **Switching counts** are reviews that state a move or a preference between two named products. They are rare (a few per thousand reviews) and show direction, not volume.
+- **Flagged versions** have at least 8 reviews and average 0.7 stars below the app's sample average, or carry 25 points more 1-2-star reviews. **Flagged months** have at least 8 reviews and average 0.6 below the app's median month.
+- **Store averages** in this section are the dataset values used in the snapshot tables.
+
+| App | App Store US, last 12 months: average of written reviews (n) | App Store US, last 90 days (n) | App Store US store average | Google Play US, last 12 months (n) | Google Play US, last 90 days (n) | Google Play store average | Written reviews a month, last 90 days: App Store US / Play US | Play: 1-2-star reviews with a developer reply |
+|---|---|---|---|---|---|---|---|---|
+| Strong | 3.85 (n=287) | 3.95 (n=57) | 4.86 | 3.69 (n=190) | 3.68 (n=25) | 4.28 | 19 / 8 | 20% |
+| Hevy | 4.88 (n=500, all written since 21 Nov 2026) † | same reviews † | 4.92 | 4.76 (n=7,416) | 4.79 (n=1,952) | 4.88 | 761 / 660 | 46% |
+| JEFIT | 3.55 (n=249) | 3.55 (n=47) | 4.76 | 3.97 (n=712) | 3.79 (n=131) | 4.50 | 16 / 44 | 93% |
+| Liftoff | 3.86 (n=500, all written since 27 May 2026) † | 3.81 (n=204) | 4.83 | 4.41 (n=2,674) | 4.57 (n=834) | 4.75 | 69 / 282 | 18% |
+| Lyfta | 3.92 (n=75) | 3.59 (n=32) | 4.81 | 4.25 (n=1,048) | 4.10 (n=201) | 4.73 | 11 / 68 | 99% |
+| RepCount | 4.81 (n=100) | 4.81 (n=31) | 4.85 | 4.33 (n=63) | 4.29 (n=21) | 4.84 | 10 / 7 | 100% |
+| Setgraph | 3.84 (n=55) | 4.27 (n=11) | 4.72 | 3.16 (n=31) | 4.20 (n=5) | 3.97 | 4 / 2 | 98% |
+| Boostcamp | 3.30 (n=84) | 3.12 (n=32) | 4.85 | 3.70 (n=243) | 3.94 (n=77) | 4.76 | 11 / 26 | 50% |
+| StrongLifts 5x5 | 2.22 (n=416) | 1.90 (n=122) | 4.85 | 1.47 (n=542) | 1.42 (n=120) | 4.17 | 41 / 41 | 21% |
+| FitNotes | no app | no app | n/a | 4.81 (n=523) | 4.81 (n=123) | 4.81 | n/a / 42 | 0% |
+| Symmetry | 4.25 (n=118) | 4.04 (n=54) | 4.80 | 4.63 (n=1,315) | 4.60 (n=466) | 4.79 | 18 / 158 | 56% |
+| Alpha Progression | 4.67 (n=58) | 4.39 (n=18) | 4.92 | 4.74 (n=553) | 4.58 (n=104) | 4.80 | 6 / 35 | 100% |
+| StrengthLog | 4.52 (n=75) | 4.07 (n=27) | 4.85 | 4.29 (n=152) | 4.12 (n=51) | 4.65 | 9 / 17 | 88% |
+| MacroFactor Workouts | 4.10 (n=308) | 3.84 (n=25) | 4.84 | 4.16 (n=466) | 3.86 (n=44) | 4.75 | 8 / 15 | 7% |
+| Stronger - Gym Workout Planner | 3.06 (n=210) | 3.37 (n=35) | 4.77 | 2.97 (n=202) | 4.00 (n=29) | 4.65 | 12 / 10 | 5% |
+| Gym WP | 3.74 (n=35) | 4.17 (n=6) | 4.80 | 3.83 (n=145) | 3.44 (n=18) | 4.53 | 2 / 6 | 76% |
+| Gym Workout Tracker & Fitness (BG.Studio, Android) | no app | no app | n/a | 3.67 (n=2,100, all written since 17 Jul 2026) † | 3.59 (n=1,531) | 4.42 | n/a / 518 | 20% |
+
+† The collected sample does not reach back 12 months, so the figure covers the period shown; Hevy's 500 US App Store reviews span 20 days.
+
+What the review tables add to the profiles [I, from the table above and the files named]:
+
+- **Healthy.** FitNotes (written average 4.81, store average 4.81), Hevy (4.88 on the US App Store, 4.76 on Play), RepCount on iOS (4.81), Alpha Progression (4.67 and 4.74) and Symmetry on Android (4.63).
+- **Slipping.** StrongLifts (2.22 on iOS and 1.47 on Play over 12 months; 1.90 and 1.42 in the last 90 days), Stronger (3.06 and 2.97), Boostcamp on iOS (3.30; 3.12 in the last 90 days), JEFIT on iOS (3.55) and Strong (3.85 and 3.69).
+- **Review volume tracks momentum.** Written reviews a month over the last 90 days: Hevy 761 on the US App Store and 660 on Play; BG.Studio's Android tracker 518; Liftoff 69 and 282; Symmetry 18 and 158; StrongLifts 41 and 41 (55% and 81% of its recent reviews are one-star); Strong 19 and 8.
+- **Price or paywall is the leading low-star theme** on 16 of the 24 deep-profile listings that have at least 20 low-star reviews, covering 10 of the 14 apps [`theme_matrix_trackers.csv`]. Billing, cancellation or refund is among the four most-mentioned themes for Liftoff, Lyfta and StrongLifts on both stores; Symmetry on iOS; RepCount and Alpha Progression on Play.
+- **Redesigns are the main self-inflicted wound.** "Updates or redesign" leads JEFIT's low-star reviews on both stores (59% on iOS, 39% on Play) and is among the four most-mentioned themes for Strong, JEFIT, Boostcamp and StrongLifts on both stores; Lyfta and Setgraph on iOS; Hevy and StrengthLog on Play. Strong's Android rollout of version 6 produced 131 written US reviews in March 2025 averaging 3.15, against about 20 a month in the four months before [`reviews_by_month_trackers.csv`].
+- **Hevy is where switchers go.** Strong to Hevy 17 reviews, JEFIT to Hevy 12, a notes app or paper to Hevy 8, StrongLifts to Hevy 8, Fitbod to Hevy 6, MacroFactor Workouts to Hevy 5, spreadsheets to Hevy 5. The largest flow that does not end at Hevy is Fitbod to MacroFactor Workouts (5) [`switching_flows_trackers.csv`].
+- **The most-named alternative is not an app.** A notes app, notebook or paper is named in 364 of 35,224 reviews (10.3 per 1,000) and a spreadsheet in 201 (5.7 per 1,000); Hevy is named in 113 reviews of other apps and Strong in 47. An AI chatbot is named in 131 reviews, 100 of them reviews of Hevy that average 4.76 stars [`competitor_mentions_trackers.csv`].
+- **What reviewers ask for** (21,355 reviews in scope, 4,193 with a request cue) [`feature_requests_trackers.csv`]: cheaper or more free features 484 reviews (22.7 per 1,000); a program or template library 266; equipment variants or unilateral logging 218; a watch app 190 (18.7 per 1,000 on the App Store); exercise videos or instructions 175; a rest timer 173; more or custom exercises 173; charts and statistics 167; folders and search 142; cardio tracking 131; social features 123. Further down: a lifetime or one-time purchase 57, automatic progression suggestions 49, export or backup 48, import from another app 28.
+- **Developer replies to 1-2-star reviews on Google Play** [`review_stats_trackers.csv`]: RepCount 100%, Alpha Progression 100%, Lyfta 99%, Setgraph 98%, JEFIT 93%, StrengthLog 88%, Gym WP 76%, Symmetry 56%, Boostcamp 50%, Hevy 46%, StrongLifts 21%, Strong 20%, BG.Studio's tracker 20%, Liftoff 18%, MacroFactor Workouts 7%, Stronger 5%, FitNotes 0%. The App Store review feed does not carry developer replies.
+- **Very short five-star reviews lift some Android averages.** Share of the collected Google Play reviews that are five stars with three words or fewer [`review_stats_trackers.csv`]: BG.Studio's tracker 49%, Symmetry 47%, Liftoff 39%, Gym WP 24%, Lyfta 24%, Stronger 22%, Hevy 13%; at the other end MacroFactor Workouts 6%, Strong 5%, Setgraph 5%, StrongLifts 2%. The tables do not show why; in-app rating prompts are one possible cause [I].
+- **Ads.** Complaints about ads appear in 8.9% of the reviews of BG.Studio's tracker, against 0.9% across the 17 apps on Google Play [`segment_signals_trackers.csv`].
+
 ---
 
 # Part 6. Gaps and cautions
@@ -1223,7 +1398,7 @@ Sources: iOS and Play datasets for ratings and installs; App Store pages (US and
 - **Release notes can be empty:** Lyfta and most Liftoff and StrongLifts notes are boilerplate, so their feature history is understated.
 - **Company-stated user counts are marketing copy** and often inconsistent across surfaces (Strong 1.2M, 3M and 5M; Boostcamp 120M and 300M workouts; Lyfta 5M and 8M users). None is audited.
 - **Third-party revenue estimates** are banded, usually App Store only, and conflict by up to fivefold (StrongLifts, Setgraph). Use them for rank order.
-- **User voice** rests on notes 06 and 07 and on the eight reviews Apple features per storefront page. The dedicated review-mining job (trackers) was still running and is not used here.
+- **User voice** rests on notes 06 and 07, on the eight reviews Apple features per storefront page and, for 17 apps, on the review-mining job's tables and write-up (`DATA/reviews/trackers/`, note 14). I did not read the review texts. That job was still revising its tables while this file was written; the figures here come from the tables as last modified at 09:19 UTC on 11 Dec 2026. Rerun `profiles_strength_05_review_lines.py` to refresh them, and treat note 14 as the reference.
 - **Google Play presence** for Gymaholic, GymBook, Arrow, HeavySet, Bolt, Iron and Stacked was checked with one Play search each on 11 Dec 2026; absence from those results is not proof that no Android app exists.
 - **Tiers and segments** are the harvesters' classification. Keep Trainer and Volt are classed outside this segment in the universes and were profiled because the brief names them.
 - **Possible conflicts of interest in sources:** price and feature comparisons published by Hevy, Symmetry, SensAI, JEFIT, Boostcamp and Alpha Progression are vendor pages; they are labelled [T] or attributed where used.
@@ -1233,4 +1408,5 @@ Sources: iOS and Play datasets for ratings and installs; App Store pages (US and
 - `DATA/scripts/profiles_strength_01_store_facts.py`: builds per-app fact sheets from the datasets.
 - `DATA/scripts/profiles_strength_02_appstore_pages.py`: parses cached App Store pages (fetches only missing ones; 15 US pages were fetched for this job at one request per six seconds, the rest came from the pricing job's cache).
 - `DATA/scripts/profiles_strength_03_export_tables.py`: writes `strength_trackers_version_history.csv` and `strength_trackers_appstore_pages.csv` (e-mail addresses and @handles removed).
-- `DATA/scripts/profiles_strength_04_build_comparison.py`: writes `strength_trackers_comparison.csv`; its `CURATED` block holds the researcher-entered fields with sources.
+- `DATA/scripts/profiles_strength_04_build_comparison.py`: writes `strength_trackers_comparison.csv`; its `CURATED` block holds the researcher-entered fields with sources, and five written-review columns are copied from the review job's tables.
+- `DATA/scripts/profiles_strength_05_review_lines.py`: reformats the review-mining job's tables into the "Recent written reviews" passages of this file and of notes 18. It fetches nothing and reads no review text.

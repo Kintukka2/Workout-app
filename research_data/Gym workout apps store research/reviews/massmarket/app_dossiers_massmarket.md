@@ -234,6 +234,8 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 **Audience and prompted-review signals**
 
 1. Review left because the app asked: "Asked me to review so here you go" (App Store US, 2026-02-10, 1 star)
+2. The app as a personal-trainer substitute: "like having a personal trainer in your pocket" (App Store GB, 2024-10-08, 5 stars)
+3. Switching phones loses purchases: "I had an iphone and switched to galaxy and my lifetime membership was lost" (Google Play, 2026-05-25, 2 stars)
 
 **Developer responsiveness (quotes)**
 
@@ -297,6 +299,7 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 **Audience and prompted-review signals**
 
 1. Rating requested at first launch: "Immediately asks you to review it the second you open it for the first time." (Google Play, 2026-07-21, 1 star) / "maybe ask for a review after a week or so" (Google Play, 2026-11-11, 5 stars)
+2. Free alternative named: YouTube: "You can find all this for free on YouTube" (App Store AU, 2024-01-10, 1 star)
 
 **Developer responsiveness (quotes)**
 
@@ -493,6 +496,10 @@ Collected 11 December 2026 from the App Store reviews RSS (US; GB and AU for the
 
 1. One-time purchase instead of subscription: "it was a $60 yearly subscription instead of just a one-time purchase" (Google Play, 2026-05-02, 4 stars)
 2. Progress that survives a phone change: "There should be some kinda system that saves ur progress" (Google Play, 2025-11-12, 2 stars)
+
+**Audience and prompted-review signals**
+
+1. Home-app user asks for a gym equivalent: "Is there a similar app for gym workout?" (App Store US, 2021-02-10, 5 stars)
 
 **Developer responsiveness (quotes)**
 

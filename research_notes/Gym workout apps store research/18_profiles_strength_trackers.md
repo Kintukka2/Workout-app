@@ -1,12 +1,13 @@
 # 18 — Competitor profiles: strength-training tracker apps (as of 11 Dec 2026)
 
-Labels: **[S]** store-reported (App Store / Google Play, 11 Dec 2026) · **[C]** company-stated · **[T: name]** third-party estimate · **[I]** own inference or calculation. Full dossiers (14 deep, 26 brief, 45 listed): `"/home/user/Workout-app/research_data/Gym workout apps store research/profiles/strength_trackers_dossiers.md"`. One row per app (85 apps, 53 columns): `strength_trackers_comparison.csv` in the same folder, with `strength_trackers_version_history.csv` (873 App Store releases) and `strength_trackers_appstore_pages.csv`. "iOS dataset" = `ios/ios_apps_master_full.json.gz`; "Play dataset" = `android/gp_apps_master.json`. Limits: the App Store shows only 25 versions and unlabelled price lists; Reddit was unreachable; hevyapp.com and macrofactor.com were read with one plain request each; five web searches used.
+Labels: **[S]** store-reported (App Store / Google Play, 11 Dec 2026) · **[C]** company-stated · **[T: name]** third-party estimate · **[I]** own inference or calculation. Full dossiers (14 deep, 26 brief, 45 listed): `"/home/user/Workout-app/research_data/Gym workout apps store research/profiles/strength_trackers_dossiers.md"`. One row per app (85 apps, 59 columns): `strength_trackers_comparison.csv` in the same folder, with `strength_trackers_version_history.csv` (873 App Store releases) and `strength_trackers_appstore_pages.csv`. "iOS dataset" = `ios/ios_apps_master_full.json.gz`; "Play dataset" = `android/gp_apps_master.json`. Limits: the App Store shows only 25 versions and unlabelled price lists; Reddit was unreachable; hevyapp.com and macrofactor.com were read with one plain request each; five web searches used. Review statistics are the review-mining job's (`reviews/trackers/`, note 14), reformatted by `scripts/profiles_strength_05_review_lines.py`.
 
 ## Key findings
 
 - **Three apps hold half the segment.** Strong (108,575 US iOS ratings), Hevy (108,325) and Liftoff (107,075) hold 51.6% of the US ratings of 1,492 iOS trackers; the top ten hold 81.5% [S/I, `ios/ios_universe.csv`].
 - **Hevy is the reference competitor.** Free with no ads, $2.99 / $23.99 / $74.99 lifetime, on iPhone, iPad, Apple Watch, Android, Wear OS and web, 18M+ claimed users, a release every six days and 28 people on its team page [C, [site](https://www.hevyapp.com/), [About](https://www.hevyapp.com/about/); S, [listing](https://apps.apple.com/us/app/id1458862350)].
 - **Strong lives on search, not momentum.** #1 for seven tracker keywords in the US App Store, no free-chart position in five storefronts, three releases in 90 days, 4.28 on Google Play [S, iOS and Play datasets].
+- **Recent written reviews separate the healthy from the slipping.** Twelve-month averages of written US reviews: Hevy 4.88 (App Store) and 4.76 (Play), FitNotes 4.81, RepCount 4.81 (App Store); Strong 3.85 and 3.69, JEFIT 3.55 (App Store), Boostcamp 3.30 (App Store), StrongLifts 2.22 and 1.47 after it became subscription-only. Reviews that describe a move to Hevy: 17 from Strong, 12 from JEFIT, 8 from StrongLifts [S, computed by the review-mining job, `reviews/trackers/`].
 - **Newcomers broke in on status and short video, not features.** Liftoff (2023, ranks) matches Strong's US rating count; Symmetry (launched 6 Jun 2025) claims 3.5M downloads and 50,000 paying subscribers in 16 months [S; C, [Symmetry](https://symmetry.club/en/articles/rc-app-week-ny)].
 - **Every logger became a coach in 2026.** Hevy Trainer (18 Feb), JEFIT Adaptive Plan, Boostcamp Auto Progression (2 Oct), Liftoff plans (27 Nov), Stronger 7.0 (24 Nov) [C, [Hevy](https://www.hevyapp.com/announcing-hevy-trainer/); S, version history file]. Strong, RepCount and FitNotes did not.
 - **"Rules, not AI" is a selling point.** Hevy Trainer "uses no AI"; MacroFactor uses "rule-based logic, not generative AI" [C, [Hevy](https://www.hevyapp.com/community-updates/october-26/), [MacroFactor](https://macrofactor.com/workouts/)]. Language models arrive as connectors: Hevy, JEFIT, StrengthLog and Liftosaur expose logs through MCP [S, version history file; note 06].
@@ -103,9 +104,10 @@ Each leader owns one idea; none combines fast logging, user-editable automatic p
 - **Alpha Progression** (Alpha Progression GmbH, Germany; 2019). "Recommends weight and reps for every set"; logging, 795 videos and CSV export free; full refund on request [C, [site](https://alphaprogression.com/en)]. 13 languages after a 2026 push [S]. Highest iOS score, 4.92 [S]. "Learning curve" (note 07).
 - **StrengthLog** (Styrkelabbet AB, Sweden; seven people). "The world's most generous workout tracker"; 200+ programs; watch apps free [C, [site](https://www.strengthlog.com/app/), [About](https://www.strengthlog.com/about/)]. 2026: Strength Levels, friends capped at 25, MCP read access then opt-in calendar writing, Strava [S, version history file].
 - **MacroFactor Workouts** (Stronger By Science Technologies, US; 12 Jan 2026). No free tier; "200k+ downloads"; "You cannot import past workout data from other apps" [C, [site](https://macrofactor.com/workouts/)]. Legacy nutrition subscribers have free access until 12 Jan 2027 [C, [price page](https://macrofactor.com/workouts/price/)]. About $200K a month [T: Adapty, note 03]. Praised for trust, faulted for a dense interface (notes 06, 07).
+- **Recent written reviews** [S, computed by the review-mining job, `reviews/trackers/`; written reviews average at or below store ratings for every app, so compare the gaps]. Price or paywall is the leading theme in 1-2-star reviews on 16 of 24 listings. "Updates or redesign" is mentioned in 59% of JEFIT's low-star App Store reviews and 54% of Strong's, where 16.2% of reviews mention a watch problem (17-app rate 3.6%). Liftoff's low-star App Store reviews centre on price (58%) and billing (38%); StrongLifts' on price (89% App Store, 94% Play). Reviewers date StrongLifts' move to subscription-only to August 2025 on Android and January 2026 on iOS, and Stronger's hard paywall to December 2025-January 2026 [the review job's reading, note 14].
 
 ### Inferences
-- Momentum up: Hevy, Liftoff, Lyfta, Symmetry, Boostcamp, MacroFactor Workouts, StrengthLog. Flat: Strong, RepCount, Setgraph, Alpha Progression, StrongLifts, FitNotes. Rebuilding: JEFIT.
+- Momentum up: Hevy, Liftoff, Lyfta, Symmetry, MacroFactor Workouts, StrengthLog, and Boostcamp in product though not in reviews. Flat: Strong, RepCount, Setgraph, Alpha Progression, FitNotes. Falling: StrongLifts. Rebuilding: JEFIT.
 - Two of the four testimonials in Symmetry's store description carry the names of two co-founders listed on its About page; I could not tell whether that is coincidence.
 
 ### Gaps
@@ -165,6 +167,7 @@ Convergence on "log plus coach plus ranks plus feed" leaves room at the edges: c
 - Cautious social: StrengthLog, "We're not building an influencer platform" [S, version 9.1 notes].
 - Localisation: Alpha Progression went from two to 13 languages in 2026; Lyfta lists 37 [S, App Store pages].
 - First Apple Watch apps in 2026: Liftoff, Gym Day, Boostcamp [S, version history file].
+- What reviewers ask for across 17 trackers (21,355 reviews): cheaper or more free features 484, a program or template library 266, equipment variants or unilateral logging 218, a watch app 190, exercise videos or instructions 175, a rest timer 173, more or custom exercises 173; automatic progression 49, export or backup 48. A notes app or paper is named in 364 reviews and spreadsheets in 201, more than any rival app [S, computed by the review-mining job, `reviews/trackers/feature_requests_trackers.csv`, `competitor_mentions_trackers.csv`].
 
 ### Inferences
 Gaps, drawing on notes 06 and 08:
@@ -174,6 +177,8 @@ Gaps, drawing on notes 06 and 08:
 4. Full import and export; MacroFactor, Boostcamp and Lyfta are weak here.
 5. Plans that absorb missed sessions and explain each load change.
 6. Beginners who want direction without ranks and streaks.
+
+Calibration: store reviews rank automatic progression (49 requests) far below free features, programs and exercise handling; gap 1 reflects enthusiast forums more than the average reviewer.
 
 ### Gaps
 - No usage data shows how many users want each gap filled; the evidence is community comments and store reviews.
@@ -186,7 +191,7 @@ Do not attack the middle: Hevy is cheaper, broader and faster than a new team ca
 ### Inferences
 - **Highest threats:** Hevy (price floor, weekly releases, openness); Liftoff and Symmetry (young beginners); Lyfta (Android, international); Strong (search).
 - **Lessons:**
-  1. A generous free tier is positioning (Hevy, Lyfta, RepCount, StrengthLog); retroactive paywalls cost reputation (JEFIT) and platform ratings (StrongLifts).
+  1. A generous free tier is positioning (Hevy, Lyfta, RepCount, StrengthLog); retroactive paywalls cost reputation (JEFIT) and recent reviews (StrongLifts, Stronger; note 14).
   2. Sell the thinking, not the notebook: Alpha Progression earns 4.92 charging for recommendations while logging stays free.
   3. Distribution decides: social loops (Hevy), creators (Liftoff, Symmetry), coach content (Boostcamp), an existing audience (MacroFactor), content search (StrengthLog, JEFIT).
   4. Ship both platforms properly or one; a neglected second platform drags ratings (Setgraph, Strong).

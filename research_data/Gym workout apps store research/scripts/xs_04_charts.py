@@ -287,8 +287,8 @@ def chart_04(CC):
     footer(fig, "ios_charts.csv, gp_charts.csv (Health & Fitness charts fetched 11 Dec 2026), stats_chart_composition.csv.",
            "Number = top-grossing count; read the top-free count from the axis (one gridline per app). Each app carries its own store's segment label (inference).")
     save(fig, "04_gym_share_top50_free_vs_grossing.png", "Gym / strength share of top free versus top grossing",
-         "For every store and storefront, the number of gym / strength apps (four segments) in the Health & Fitness top 50 free and top 50 grossing.",
-         "Gym / strength apps hold more top-grossing than top-free places in all 12 store-country lists: 45 of 250 grossing against 27 of 250 free slots on iOS, 41 against 16 on Google Play (five shared storefronts).",
+         "For every store and storefront, the number of trackers, AI planners, programs / coaching and niche-discipline apps (the four segments counted in notes 01 and 02; no mass-market apps) in the Health & Fitness top 50 free and top 50 grossing.",
+         "Gym / strength apps hold more top-grossing than top-free places in all 12 store-country lists: 45 of 250 grossing against 27 of 250 free slots on iOS, 41 against 16 on Google Play (five shared storefronts); without niche disciplines 45 against 25 and 41 against 13.",
          "cross_store/stats_chart_composition.csv")
 
 

@@ -37,7 +37,8 @@ registry (both stores),price_model label,programs_coaching,61,,,,,,,,"free + IAP
 registry (both stores),price_model label,programs_coaching,1,,,,,,,,free + ads,0.9
 registry (both stores),price_model label,programs_coaching,7,,,,,,,,free + ads + IAP,6.6
 registry (both stores),price_model label,programs_coaching,1,,,,,,,,free download (IAP not captured),0.9
-registry (both stores),price_model label,programs_coaching,6,,,,,,,,"free, no IAP, no ads",5.7
+registry (both stores),price_model label,programs_coaching,2,,,,,,,,"free download, no IAP (plan billed outside the store)",1.9
+registry (both stores),price_model label,programs_coaching,4,,,,,,,,"free, no IAP, no ads",3.8
 registry (both stores),price_model label,programs_coaching,4,,,,,,,,paid upfront,3.8
 registry (both stores),price_model label,programs_coaching,2,,,,,,,,paid upfront + IAP,1.9
 registry (both stores),price_model label,strength_tracker,15,,,,,,,,free + IAP (ads unknown: iOS only),19.2

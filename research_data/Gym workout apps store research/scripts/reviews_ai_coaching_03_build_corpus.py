@@ -20,7 +20,8 @@ Output: ../reviews/ai_coaching/reviews_ai_coaching.jsonl.gz — one JSON object 
 
 No reviewer name, avatar, profile link or review permalink is stored.  E-mail addresses are replaced
 by "[email]"; names after a greeting or in a sign-off of developer replies, and a trailing "- Name"
-signature in review text, are replaced by "[name]" (best effort).
+signature in review text, are replaced by "[name]"; review titles that consist only of a personal name or handle
+are replaced by "[name]" (best effort).
 """
 import collections
 import datetime as dt
@@ -72,6 +73,35 @@ def scrub_signature(s):
     if m and m.group(3).lower() not in NOT_A_SIGNATURE:
         return s[:m.start()] + m.group(1) + m.group(2) + "[name]"
     return s
+
+
+# Review titles that consist only of a personal name or handle (reviewers sometimes type their own name as the
+# title).  They were identified on 2026-12-11 with a name heuristic plus manual review; only SHA-1 prefixes of the
+# lower-cased titles are kept here so that the names themselves appear in no file.  Matching titles become "[name]".
+NAME_TITLE_HASHES = {
+    "088e16a10192", "08a34801d8d6", "0aa1c221ca98", "0e2c8e8cfb1a", "13cabdc1da58", "1a6ca6fd77ba",
+    "1ae622480450", "1bfba4a54814", "1ea5bdebcf17", "1ee2afc7ad37", "1fa2ef4755a9", "23a0b5e4fb6c",
+    "2659ef224e2a", "26727a2669ca", "28a1ed606312", "28c94a18e26a", "28d9e899a284", "29314525bc35",
+    "2b4a0a43888b", "2d00481764d2", "32575260c515", "37e7a4be2741", "39722801a099", "39caf24e9de3",
+    "3d0f3b9ddcac", "3d143a4c3d77", "3fb1f95a1aa6", "3fe108b362b7", "407a59febe7d", "410fec888f9f",
+    "44f878afe53e", "497910925f83", "4ea0184b9df1", "5084bad268d1", "511ba3e5aa5a", "52915a473152",
+    "5a7a6a189b47", "5b285bd8f096", "5b5824e4d4aa", "5c995bbb81b0", "5cc68ab1744d", "5ee0edb9e222",
+    "615923d86676", "6279d2272b32", "6307a7b07897", "68b4b0984a68", "68c46a606457", "6d15310eaec4",
+    "729889b301f7", "72fde2dcd528", "760e7dab2836", "76df8ac0591f", "7e49f68a7915", "86a8c2da8527",
+    "8964af7e7645", "8d32267b6b48", "8df061f52855", "8fd372806fca", "95bb9e298e9c", "96835dd8bfa7",
+    "98a93942a1b2", "99996b911567", "9dc7226a8706", "9fd8de5fc2a7", "a17fed27eaa8", "a4e625ecc14b",
+    "a6312121e15c", "a9d86aabb41b", "aa743a0aaec8", "aa8fd915cc4e", "af13032d9d9a", "b2ffdbeb87e8",
+    "b42a6d93d796", "b4dc5464cbde", "b5f3644f206a", "b988ea53373e", "bb2cd606ee74", "bd1793790bb7",
+    "befa1a4282e6", "c028c213ed5e", "c1573d36e1e8", "c7b99c7f039f", "c7d97d59578e", "ca7eacdb6a1b",
+    "cb654ac8f36f", "cd45fae3155c", "cd53d99625b1", "cecc5445b718", "d7006429ba2e", "dd378c4ca75f",
+    "dfa80fe18cd2", "e1c76ae3dd65", "e3579b1e47f2", "ee699dae5836", "f0965ce61e2f", "f1b5a91d4d6a",
+    "f27183276cbd", "f68d8137ff4d", "f6ad5d90d331", "f9f039034290", "fe13bce5bf3f", "ff048afefa28",
+}
+
+
+def scrub_title(t):
+    key = hashlib.sha1(re.sub(r"\s+", " ", (t or "").strip().lower()).encode("utf-8")).hexdigest()[:12]
+    return "[name]" if key in NAME_TITLE_HASHES else t
 
 
 def scrub_emails(s):
@@ -151,7 +181,7 @@ def main():
             rows[key] = {
                 "store": "app_store", "country": m["country"], "app": a["app"], "app_id": a["ios_id"],
                 "rating": int(lab(e, "im:rating", "0") or 0), "date": to_utc(lab(e, "updated")),
-                "version": lab(e, "im:version"), "title": scrub_emails(clean(lab(e, "title"))),
+                "version": lab(e, "im:version"), "title": scrub_title(scrub_emails(clean(lab(e, "title")))),
                 "text": scrub_signature(scrub_emails(clean(lab(e, "content")))),
                 "thumbs_up": max(0, (vote_count + vote_sum) // 2), "developer_reply": None, "reply_date": None,
                 "_feeds": {feed}, "vote_count": vote_count, "group": a["group"], "review_key": key,

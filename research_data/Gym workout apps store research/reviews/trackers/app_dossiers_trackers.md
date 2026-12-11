@@ -21,8 +21,8 @@ IDs: App Store id 464254577; Google Play `io.strongapp.strong`. Reading sample: 
 **Trend:** Flat around 3.7-3.9 in both stores, about one star below the store averages; no recovery to pre-v6 levels is visible. Versions flagged as low-rated: 6.3.2 (n=10, avg=2.60, 2026-04); 6.0.3 (n=16, avg=2.88, 2025-05).
 
 **Most praised** (share of 1233 four- and five-star reviews mentioning the theme):
-- Fast, uncluttered logging with no ads and little upselling - `logging_ux_speed` 49.8%
-- History, personal records, 1RM estimates and charts - `progress_analytics` 32.7%
+- Fast, uncluttered logging with no ads and little upselling - `logging_ux_speed` 45.6%
+- History, personal records, 1RM estimates and charts - `progress_analytics` 32.9%
 - Templates that can be edited mid-workout - `programs_plans` 23.3%
 - Rest timers and set types (warm-up, drop set, failure) - `timers_tools` 21.1%
 - The Apple Watch app when it works; a Wear OS app arrived in November 2026 (reviews on v6.3) - `wearables` 10.9%
@@ -31,10 +31,10 @@ IDs: App Store id 464254577; Google Play `io.strongapp.strong`. Reading sample: 
 - Apple Watch sync and reliability, reported from 2018 through 2026 - `wearables` 15.6%; watch problems flagged in 110 of 677 App Store reviews (16.2%)
 - Regressions after big updates (v6 on Android in February-March 2025, v6.0.x on iOS in May-June 2025) - `updates_redesign` 35.9%
 - Free tier capped at three templates and a price seen as high (reviewers name $99-100 lifetime and $30 a year) - `pricing_paywall` 31.5%
-- Log-in and password-reset failures, lost access after changing phone - `account_login` 25.6%
+- Log-in and password-reset failures, lost access after changing phone - `account_login` 25.1%
 - Slow development: 'dead app' perception on Android before v6, exercise list not updated - `bugs_crashes` 35.9%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1808 core reviews): watch app 61; custom or more exercises 57; rest timer 49; notes per exercise or set 41; equipment variants unilateral 41; charts stats analytics 38; folders search organisation 35.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1808 core reviews): watch app 58; custom or more exercises 49; rest timer 41; equipment variants unilateral 36; charts stats analytics 35; notes per exercise or set 35; folders search organisation 32.
 Specific asks seen in the reading sample: Notes per workout, not only per exercise; A pause button for the workout timer; Custom set types; An API or AI-assistant export (reviewer screenshots workouts into ChatGPT); Landscape / tablet layout; More than three free templates.
 
 **Incidents:**
@@ -71,7 +71,7 @@ IDs: App Store id 1458862350; Google Play `com.hevy`. Reading sample: 52 reviews
 
 **Most praised** (share of 1633 four- and five-star reviews mentioning the theme):
 - A free tier that covers normal use (free-tier praise matched in 223 of 1,697 core reviews) - `pricing_paywall` 29.0%
-- Clean, easy logging - `logging_ux_speed` 46.8%
+- Clean, easy logging - `logging_ux_speed` 38.6%
 - Progress graphs, statistics and the year-in-review - `progress_analytics` 31.0%
 - Exercise library with animations; set types for drop sets, supersets and failure sets - `exercise_library` 15.2%
 - Low price and the lifetime plan (reviews naming a price average 4.86 stars; $2.99-3 a month is the amount named most) - `motivation_results` 21.8%
@@ -84,7 +84,7 @@ IDs: App Store id 1458862350; Google Play `com.hevy`. Reading sample: 52 reviews
 - Health Connect / Samsung Health sync failures - `integrations_health` 22.2%
 - Free caps (4 routines, 7 custom exercises) and small regressions: notes not carried to the next session, time entry changed to a scroll picker (December 2025) - `pricing_paywall` 19.4%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1697 core reviews): equipment variants unilateral 25; charts stats analytics 21; social sharing friends 20; watch app 19; custom or more exercises 19; rest timer 14; exercise videos instructions 14.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1697 core reviews): equipment variants unilateral 21; watch app 18; charts stats analytics 18; social sharing friends 15; custom or more exercises 14; exercise videos instructions 13; rest timer 11.
 Specific asks seen in the reading sample: Rest timer per set, not per exercise; Notes carried over to the next session; More equipment options and secondary muscles; A way to hide the social feed; Deeper AI-assistant integration.
 
 **Incidents:**
@@ -123,8 +123,8 @@ IDs: App Store id 449810000; Google Play `je.fit`. Reading sample: 56 reviews.
 **Most praised** (share of 1077 four- and five-star reviews mentioning the theme):
 - Large exercise library with pictures and instructions - `exercise_library` 12.3%
 - Ready-made plans and custom routines - `programs_plans` 21.2%
-- Progress tracking: photos, measurements, muscle breakdown, 1RM - `progress_analytics` 23.8%
-- Easy to use once set up; some users have 10+ years of history in it - `logging_ux_speed` 32.5%
+- Progress tracking: photos, measurements, muscle breakdown, 1RM - `progress_analytics` 23.5%
+- Easy to use once set up; some users have 10+ years of history in it - `logging_ux_speed` 27.7%
 - A support team that answers - `customer_support` 2.5%
 
 **Most common complaints** (share of 452 one- and two-star reviews mentioning the theme):
@@ -132,9 +132,9 @@ IDs: App Store id 449810000; Google Play `je.fit`. Reading sample: 56 reviews.
 - Upsell pop-ups and features moved behind the paywall (smartwatch use, saving individual sets) at a price called 'overpriced' - `pricing_paywall` 38.9%
 - AI plans and AI progression prompts pushed on users who did not ask for them - `ai_recommendations` 14.2%
 - Bugs after releases and occasional data loss - `bugs_crashes` 30.8%
-- More taps and screens to finish a workout - `logging_ux_speed` 38.9%
+- More taps and screens to finish a workout - `logging_ux_speed` 33.4%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1705 core reviews): watch app 28; equipment variants unilateral 26; custom or more exercises 25; rest timer 24; exercise videos instructions 17; reorder edit workouts 14; folders search organisation 14.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1705 core reviews): watch app 28; equipment variants unilateral 25; custom or more exercises 21; rest timer 19; exercise videos instructions 14; folders search organisation 13; charts stats analytics 12.
 Specific asks seen in the reading sample: Bring back the weight / reps sliders; A pause button; More machines (Planet Fitness); Body-log sync with smart scales; Fewer pop-ups.
 
 **Incidents:**
@@ -183,7 +183,7 @@ IDs: App Store id 6448081563; Google Play `com.gymbros.app`. Reading sample: 56 
 - Interface changes every few weeks; December 2026 update disliked - `updates_redesign` 14.4%
 - Rank accuracy and recommended workouts that do not suit strength athletes - `social_community` 22.5%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1678 core reviews): nutrition tracking 21; social sharing friends 12; folders search organisation 8; equipment variants unilateral 8; exercise videos instructions 7; cardio tracking 6; units kg lb 6.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1678 core reviews): nutrition tracking 21; social sharing friends 11; equipment variants unilateral 8; exercise videos instructions 7; folders search organisation 7; cardio tracking 6; units kg lb 6.
 Specific asks seen in the reading sample: Log a workout after the fact instead of live; Left / right tracking for unilateral lifts; Fewer taps to end a workout; Edit workout duration; Manual calorie entry.
 
 **Incidents:**
@@ -221,10 +221,10 @@ IDs: App Store id 6443740936; Google Play `com.lyfta`. Reading sample: 56 review
 
 **Most praised** (share of 1091 four- and five-star reviews mentioning the theme):
 - Free core tracking without ads - `pricing_paywall` 19.4%
-- Easy to build workouts by muscle group - `logging_ux_speed` 23.2%
-- Progress view and previous weights shown while logging - `progress_analytics` 16.4%
+- Easy to build workouts by muscle group - `logging_ux_speed` 18.5%
+- Progress view and previous weights shown while logging - `progress_analytics` 16.3%
 - Large exercise database with videos and a YouTube link per exercise - `exercise_library` 9.7%
-- Helps beginners who do not know the equipment - `beginners` 5.8%
+- Helps beginners who do not know the equipment - `beginners` 5.4%
 
 **Most common complaints** (share of 180 one- and two-star reviews mentioning the theme):
 - Since mid-2026 the app asks for a questionnaire, an account and a trial before anything can be used; 'not free as advertised' - `pricing_paywall` 53.9%
@@ -233,7 +233,7 @@ IDs: App Store id 6443740936; Google Play `com.lyfta`. Reading sample: 56 review
 - Database quality: typos, wrong images, AI artwork, missing exercises that cannot be added - `exercise_library` 6.1%
 - Frequent interface changes - `updates_redesign` 7.8%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1315 core reviews): timed or duration exercises 11; charts stats analytics 10; cardio tracking 10; exercise videos instructions 8; folders search organisation 8; mobility yoga stretching calisthenics 7; nutrition tracking 7.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1315 core reviews): timed or duration exercises 11; charts stats analytics 9; cardio tracking 9; folders search organisation 8; mobility yoga stretching calisthenics 7; nutrition tracking 7; equipment variants unilateral 7.
 Specific asks seen in the reading sample: Timer per set; Custom exercises; Scheduling workouts ahead; Better cardio features; More default programs.
 
 **Incidents:**
@@ -269,7 +269,7 @@ IDs: App Store id 594982044; Google Play `sp.repcount`. Reading sample: 44 revie
 **Trend:** App Store steady at 4.81; Google Play 4.33 over 12 months on small numbers (63 reviews).
 
 **Most praised** (share of 942 four- and five-star reviews mentioning the theme):
-- Simple one-page workout view with history at hand - `logging_ux_speed` 49.4%
+- Simple one-page workout view with history at hand - `logging_ux_speed` 43.9%
 - Progress statistics and graphs - `progress_analytics` 25.2%
 - Free logging without ads; premium is not pushed - `pricing_paywall` 24.2%
 - Flexible custom exercises and routines - `programs_plans` 12.7%
@@ -278,11 +278,11 @@ IDs: App Store id 594982044; Google Play `sp.repcount`. Reading sample: 44 revie
 **Most common complaints** (share of 59 one- and two-star reviews mentioning the theme):
 - Statistics and charts sit behind a $29.99-a-year subscription; reviewers want to pay once - `pricing_paywall` 49.2%
 - Few preloaded exercises and machines - `exercise_library` 8.5%
-- The name suggests a rep counter - `logging_ux_speed` 25.4%
+- The name suggests a rep counter - `logging_ux_speed` 23.7%
 - Crashes and, in December 2026 (v8.1.0), inputs resetting mid-workout - `bugs_crashes` 16.9%
 - Dated look; notes shown on one line - `timers_tools` 10.2%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1032 core reviews): charts stats analytics 14; folders search organisation 13; custom or more exercises 12; watch app 11; supersets circuits dropsets 10; social sharing friends 8; notes per exercise or set 8.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1032 core reviews): charts stats analytics 13; watch app 11; folders search organisation 11; custom or more exercises 10; supersets circuits dropsets 9; social sharing friends 8; exercise videos instructions 7.
 Specific asks seen in the reading sample: Folders for routines; Import of custom workouts and use of the reviewer's own AI key; Decimals in more fields; A short tutorial.
 
 **Incidents:**
@@ -315,7 +315,7 @@ IDs: App Store id 1209781676; Google Play `app.setgraph`. Reading sample: 44 rev
 **Trend:** Small samples: 55 App Store and 31 Google Play reviews in 12 months; the Google Play app has only 94 reviews in total and averages 3.05. Versions flagged as low-rated: 8.20 (n=9, avg=2.78, 2023-02); 9.20 (n=16, avg=3.00, 2023-12) | 2.0.0 (n=10, avg=2.30, 2026-05).
 
 **Most praised** (share of 283 four- and five-star reviews mentioning the theme):
-- Quick set logging that replaces a notebook - `logging_ux_speed` 47.0%
+- Quick set logging that replaces a notebook - `logging_ux_speed` 42.0%
 - Progress per lift at a glance - `progress_analytics` 34.6%
 - Helpful support - `customer_support` 6.0%
 - Plate helper and notes - `timers_tools` 13.4%
@@ -328,7 +328,7 @@ IDs: App Store id 1209781676; Google Play `app.setgraph`. Reading sample: 44 rev
 - Crashes and lost statistics - `bugs_crashes` 17.1%
 - Trial charges - `billing_cancel_refund` 11.4%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 433 core reviews): charts stats analytics 17; rest timer 14; folders search organisation 13; custom or more exercises 7; watch app 6; calendar scheduling reminders 6; supersets circuits dropsets 5.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 433 core reviews): charts stats analytics 16; rest timer 13; folders search organisation 12; watch app 6; custom or more exercises 6; exercise videos instructions 5; calendar scheduling reminders 5.
 Specific asks seen in the reading sample: Swap an exercise for one session; Rest timer on the lock screen and per exercise; Time-based sets; Feature parity on Android.
 
 **Incidents:**
@@ -363,9 +363,9 @@ IDs: App Store id 1529354455; Google Play `com.bpmhealth.boostcamp`. Reading sam
 
 **Most praised** (share of 867 four- and five-star reviews mentioning the theme):
 - Free library of well-known programs from named coaches - `programs_plans` 36.8%
-- Simple tracking that removes guesswork - `logging_ux_speed` 30.6%
+- Simple tracking that removes guesswork - `logging_ux_speed` 28.1%
 - Free tier and, since November 2026, a free rest timer again - `pricing_paywall` 29.1%
-- Progress, streaks and (2026) automatic progression - `progress_analytics` 15.8%
+- Progress, streaks and (2026) automatic progression - `progress_analytics` 16.0%
 - Exercise demonstration videos - `exercise_library` 8.7%
 
 **Most common complaints** (share of 382 one- and two-star reviews mentioning the theme):
@@ -375,7 +375,7 @@ IDs: App Store id 1529354455; Google Play `com.bpmhealth.boostcamp`. Reading sam
 - Custom routines hard to edit; program targets not updating - `programs_plans` 24.9%
 - Slow support; long-time users feel locked in by their history - `customer_support` 4.7%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1378 core reviews): reorder edit workouts 17; exercise videos instructions 13; rest timer 12; charts stats analytics 10; tablet landscape web desktop 10; rpe rir 8; equipment variants unilateral 8.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1378 core reviews): reorder edit workouts 14; rest timer 12; exercise videos instructions 12; charts stats analytics 10; tablet landscape web desktop 10; equipment variants unilateral 8; rpe rir 6.
 Specific asks seen in the reading sample: A lifetime licence (one reviewer offers $80); Delete or reorder exercises in a routine; Warm-up sets in plans; Editable progression rules.
 
 **Incidents:**
@@ -413,19 +413,19 @@ IDs: App Store id 488580022; Google Play `com.stronglifts.app`. Reading sample: 
 
 **Most praised** (share of 528 four- and five-star reviews mentioning the theme):
 - The 5x5 program itself: a fixed plan that tells beginners what to do - `programs_plans` 49.4%
-- Simple to follow - `logging_ux_speed` 46.2%
+- Simple to follow - `logging_ux_speed` 44.9%
 - Results stories, including from older beginners - `motivation_results` 35.2%
-- Progress tracking and automatic weight increases - `progress_analytics` 30.7%
+- Progress tracking and automatic weight increases - `progress_analytics` 30.9%
 - Plate calculator and form videos - `timers_tools` 13.1%
 
 **Most common complaints** (share of 1096 one- and two-star reviews mentioning the theme):
 - One-time 'Power Pack' / lifetime purchases no longer honoured; subscription now required - `pricing_paywall` 92.4%
 - Free version removed and an unskippable questionnaire leading to a paid 'personalised plan' - `updates_redesign` 44.2%
 - Billing: forced re-purchase, no refund - `billing_cancel_refund` 21.4%
-- Years of history inaccessible without paying; log-in failures - `account_login` 12.2%
+- Years of history inaccessible without paying; log-in failures - `account_login` 12.0%
 - No answer from support - `customer_support` 3.4%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1682 core reviews): lifetime or one time purchase 26; watch app 9; exercise videos instructions 9; plate calculator 7; auto progression suggestions 6; charts stats analytics 6; units kg lb 6.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1682 core reviews): lifetime or one time purchase 24; watch app 9; exercise videos instructions 7; charts stats analytics 6; units kg lb 6; equipment variants unilateral 6; export backup 5.
 Specific asks seen in the reading sample: Give legacy buyers back the features they paid for; A free logging tier; Export of historical data.
 
 **Incidents:**
@@ -460,7 +460,7 @@ IDs: Google Play `com.github.jamesgay.fitnotes`. Note: James Gay's FitNotes is A
 **Trend:** Flat at 4.81, identical to the store average; only 26 one- and two-star reviews in a core sample of 1,115.
 
 **Most praised** (share of 1070 four- and five-star reviews mentioning the theme):
-- Simple, fast logging with no extras - `logging_ux_speed` 60.5%
+- Simple, fast logging with no extras - `logging_ux_speed` 56.1%
 - Graphs, personal records and the calendar - `progress_analytics` 26.9%
 - Free, no subscription, no account - `pricing_paywall` 21.1%
 - No ads - `ads` 17.7%
@@ -468,12 +468,12 @@ IDs: Google Play `com.github.jamesgay.fitnotes`. Note: James Gay's FitNotes is A
 
 **Most common complaints** (share of 26 one- and two-star reviews mentioning the theme):
 - Some entry types (reps-only, timed) need the paid Supporter app - `pricing_paywall` 30.8%
-- No guidance for first-time users - `logging_ux_speed` 26.9%
+- No guidance for first-time users - `logging_ux_speed` 23.1%
 - Basic exercises missing from the default list - `exercise_library` 7.7%
 - Data is local: lost on uninstall unless backed up - `data_loss_sync` 3.8%
 - Saved weights reverting (two reports) - `bugs_crashes` 7.7%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1115 core reviews): charts stats analytics 19; export backup 18; folders search organisation 17; custom or more exercises 16; supersets circuits dropsets 12; bodyweight or assisted load handling 12; rest timer 11.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1115 core reviews): charts stats analytics 18; folders search organisation 17; export backup 14; custom or more exercises 13; supersets circuits dropsets 12; bodyweight or assisted load handling 12; notes per exercise or set 11.
 Specific asks seen in the reading sample: More than one muscle group per exercise; Drop sets; Rest timer per exercise; Assisted-machine weights; Print or share a plan.
 
 **Incidents:**
@@ -507,7 +507,7 @@ IDs: App Store id 6474446718; Google Play `club.symmetry.application`. Reading s
 - Motivation from muscle rankings and streaks - `motivation_results` 7.9%
 - Free tracking and body map - `pricing_paywall` 3.5%
 - Seeing progress - `progress_analytics` 3.1%
-- Guidance for people who do not know what to do in the gym - `beginners` 2.3%
+- Guidance for people who do not know what to do in the gym - `beginners` 1.8%
 - Exercise animations - `exercise_library` 0.5%
 
 **Most common complaints** (share of 81 one- and two-star reviews mentioning the theme):
@@ -550,7 +550,7 @@ IDs: App Store id 1462277793; Google Play `com.alphaprogression.alphaprogression
 **Trend:** High and steady (4.67 App Store, 4.74 Google Play over 12 months).
 
 **Most praised** (share of 1210 four- and five-star reviews mentioning the theme):
-- Easy to use once learned - `logging_ux_speed` 38.6%
+- Easy to use once learned - `logging_ux_speed` 34.5%
 - Progression recommendations that make progressive overload easy - `progress_analytics` 29.3%
 - Plan generator tailored to goals and available equipment - `programs_plans` 26.8%
 - Exercise videos and a wide library - `exercise_library` 19.8%
@@ -558,12 +558,12 @@ IDs: App Store id 1462277793; Google Play `com.alphaprogression.alphaprogression
 
 **Most common complaints** (share of 83 one- and two-star reviews mentioning the theme):
 - Subscription only; the trial needs a card and reviewers report being billed during or right after it - `pricing_paywall` 68.7%
-- Clunky navigation and a learning curve - `logging_ux_speed` 24.1%
+- Clunky navigation and a learning curve - `logging_ux_speed` 20.5%
 - Billing after cancellation - `billing_cancel_refund` 18.1%
 - Data lost without an account or after a crash - `data_loss_sync` 4.8%
 - Changes that break things (rest notification sound) - `updates_redesign` 4.8%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1315 core reviews): equipment variants unilateral 25; exercise videos instructions 20; custom or more exercises 17; cardio tracking 17; watch app 16; rest timer 16; ai coach or generated workouts 12.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1315 core reviews): equipment variants unilateral 23; cardio tracking 16; watch app 15; custom or more exercises 15; exercise videos instructions 15; rest timer 11; ai coach or generated workouts 10.
 Specific asks seen in the reading sample: Cardio and stretching; Export / import and an MCP server; Pictures or videos for custom exercises; Shorter session options; A one-time purchase.
 
 **Incidents:**
@@ -595,7 +595,7 @@ IDs: App Store id 1434229662; Google Play `com.styrkelabbet.Styrkelabbet`. Readi
 **Trend:** Last 90 days 4.07 (App Store) and 4.12 (Google Play), down from about 4.8 and 4.4. Versions flagged as low-rated: 7.2.4 (n=9, avg=3.33, 2025-08).
 
 **Most praised** (share of 910 four- and five-star reviews mentioning the theme):
-- Logging that does not get in the way - `logging_ux_speed` 37.4%
+- Logging that does not get in the way - `logging_ux_speed` 32.4%
 - A free version that 'has everything you need' - `pricing_paywall` 33.2%
 - Free programs for novices - `programs_plans` 22.6%
 - Volume and progress tracking - `progress_analytics` 20.2%
@@ -605,10 +605,10 @@ IDs: App Store id 1434229662; Google Play `com.styrkelabbet.Styrkelabbet`. Readi
 - Premium price ($16-17 a month named) and subscription instead of one payment - `pricing_paywall` 33.7%
 - September 2026 redesign (v9): programs moved off the home screen, social and gamification on top, more taps - `updates_redesign` 28.3%
 - Slower and buggier after updates; Apple Watch sync about half the time - `bugs_crashes` 25.0%
-- Hard to find things - `logging_ux_speed` 22.8%
+- Hard to find things - `logging_ux_speed` 20.7%
 - Free custom workouts capped at five (October 2026); a program removed (October 2023) - `programs_plans` 21.7%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1045 core reviews): exercise videos instructions 17; custom or more exercises 11; rest timer 10; charts stats analytics 9; watch app 7; reorder edit workouts 7; equipment variants unilateral 7.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1045 core reviews): exercise videos instructions 15; rest timer 10; custom or more exercises 8; watch app 7; charts stats analytics 7; reorder edit workouts 7; equipment variants unilateral 7.
 Specific asks seen in the reading sample: A one-time payment; Warm-up option in programs; Filters for bodyweight / no equipment; An in-app tutorial.
 
 **Incidents:**
@@ -643,20 +643,20 @@ IDs: App Store id 6737156524; Google Play `com.sbs.train`. Reading sample: 44 re
 **Trend:** Launch enthusiasm faded: last 90 days 3.84 (App Store) and 3.86 (Google Play). Versions flagged as low-rated: 1.1.8 (n=11, avg=2.82, 2026-04) | 1.3.1 (n=8, avg=3.25, 2026-09).
 
 **Most praised** (share of 573 four- and five-star reviews mentioning the theme):
-- Clean logging once set up - `logging_ux_speed` 32.8%
+- Clean logging once set up - `logging_ux_speed` 30.7%
 - Programs built around the user's equipment and gym profiles - `programs_plans` 25.5%
-- Progress and volume breakdowns - `progress_analytics` 21.8%
-- Automatic progression: suggested weights, reps and RIR - `ai_recommendations` 19.0%
+- Progress and volume breakdowns - `progress_analytics` 21.6%
+- Automatic progression: suggested weights, reps and RIR - `ai_recommendations` 18.7%
 - Bundle with the MacroFactor nutrition app; responsive team - `exercise_library` 17.1%
 
 **Most common complaints** (share of 108 one- and two-star reviews mentioning the theme):
-- Over-engineered, confusing interface ('a maze') - `logging_ux_speed` 51.9%
+- Over-engineered, confusing interface ('a maze') - `logging_ux_speed` 50.0%
 - Rigid plans: launch-week reviews call the generator male-oriented; progression only for generated exercises - `programs_plans` 38.0%
 - Price for what is still an early product - `pricing_paywall` 33.3%
 - Bugs: stuck sessions, silent rest timer, wrong durations - `bugs_crashes` 26.9%
-- Odd weight suggestions (18.5 lb dumbbells) - `ai_recommendations` 25.9%
+- Odd weight suggestions (18.5 lb dumbbells) - `ai_recommendations` 24.1%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 774 core reviews): equipment variants unilateral 26; exercise videos instructions 23; watch app 18; cardio tracking 16; nutrition tracking 16; reorder edit workouts 14; auto progression suggestions 13.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 774 core reviews): equipment variants unilateral 26; exercise videos instructions 23; watch app 18; cardio tracking 16; nutrition tracking 16; reorder edit workouts 13; auto progression suggestions 12.
 Specific asks seen in the reading sample: A watch app; Cardio tracking; More split options (PPL, upper / lower); Weekly sets per muscle group; Time-boxed workouts; Sharing programs.
 
 **Incidents:**
@@ -691,7 +691,7 @@ IDs: App Store id 1524374229; Google Play `com.lealApps.pedro.gymWorkoutPlan`. R
 
 **Most praised** (share of 759 four- and five-star reviews mentioning the theme):
 - A yearly price some call fair - `pricing_paywall` 13.3%
-- Easy interface - `logging_ux_speed` 12.8%
+- Easy interface - `logging_ux_speed` 12.0%
 - Ready-made plans for beginners and intermediates - `programs_plans` 10.9%
 - Many exercises with animations - `exercise_library` 6.3%
 - Results stories - `motivation_results` 6.6%
@@ -703,7 +703,7 @@ IDs: App Store id 1524374229; Google Play `com.lealApps.pedro.gymWorkoutPlan`. R
 - Repeated requests to rate the app - `ads` 10.0%
 - Subscription where reviewers would pay once - `billing_cancel_refund` 10.8%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1092 core reviews): equipment variants unilateral 14; rest timer 11; health platform sync 8; exercise videos instructions 7; ai coach or generated workouts 6; body weight measurements photos 6; bodyweight or assisted load handling 6.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1092 core reviews): equipment variants unilateral 13; rest timer 11; health platform sync 8; exercise videos instructions 7; ai coach or generated workouts 6; body weight measurements photos 6; bodyweight or assisted load handling 6.
 Specific asks seen in the reading sample: RIR / RPE; A pause button; Kettlebell, calisthenics and home-gym exercises; Separate rest times within and between exercises.
 
 **Incidents:**
@@ -738,7 +738,7 @@ IDs: Google Play `com.asianmobile.gymworkout`. Note: Android-only (about 11 mill
 
 **Most praised** (share of 631 four- and five-star reviews mentioning the theme):
 - Free workouts that also run offline - `offline` 0.2%
-- Simple for beginners at home - `beginners` 0.6%
+- Simple for beginners at home - `beginners` 0.5%
 - Praise is almost wordless: 88% of five-star reviews have three words or fewer - `logging_ux_speed` 1.6%
 
 **Most common complaints** (share of 402 one- and two-star reviews mentioning the theme):
@@ -775,20 +775,20 @@ IDs: App Store id 1621719397; Google Play `com.atlassmarttech.stronger`. Reading
 **Trend:** 12-month averages of 3.06 (App Store) and 2.97 (Google Play). Versions flagged as low-rated: 4.6.2 (n=8, avg=2.12, 2026-01); 4.5.1 (n=32, avg=2.47, 2025-12); 4.3.5 (n=12, avg=2.50, 2025-09) | 4.6.1 (n=13, avg=2.08, 2026-01); 4.1.1 (n=14, avg=2.71, 2024-09); 4.0.3 (n=12, avg=2.83, 2024-07).
 
 **Most praised** (share of 665 four- and five-star reviews mentioning the theme):
-- Easy to use - `logging_ux_speed` 17.4%
+- Easy to use - `logging_ux_speed` 14.9%
 - Strength score, body map and milestones that motivate - `motivation_results` 16.5%
 - Seeing progress - `progress_analytics` 15.3%
-- Friends, groups and competition - `social_community` 9.5%
-- Appeals to teenagers and beginners - `beginners` 2.3%
+- Friends, groups and competition - `social_community` 9.3%
+- Appeals to teenagers and beginners - `beginners` 2.1%
 
 **Most common complaints** (share of 358 one- and two-star reviews mentioning the theme):
 - No usable free version since about December 2025: card details for a trial before anything works; the advertised strength score is paid - `pricing_paywall` 57.3%
 - Bugs and freezes, worst after the December 2026 update that added AI - `bugs_crashes` 23.2%
 - Trial charges - `billing_cancel_refund` 17.6%
 - Updates that remove or hide features; Android left behind the iPhone version - `updates_redesign` 16.5%
-- Few exercises and no way to add timed or bodyweight work - `logging_ux_speed` 18.4%
+- Few exercises and no way to add timed or bodyweight work - `logging_ux_speed` 15.9%
 
-**Most requested** (reviews naming the feature next to a request or gap cue, of 1135 core reviews): social sharing friends 17; cardio tracking 15; equipment variants unilateral 14; rest timer 13; custom or more exercises 12; bodyweight or assisted load handling 12; body weight measurements photos 10.
+**Most requested** (reviews naming the feature next to a request or gap cue, of 1135 core reviews): social sharing friends 16; cardio tracking 14; equipment variants unilateral 14; rest timer 13; bodyweight or assisted load handling 12; custom or more exercises 11; body weight measurements photos 10.
 Specific asks seen in the reading sample: Calisthenics and timed exercises; Cardio; A pause button; Notes; The same updates on Android.
 
 **Incidents:**

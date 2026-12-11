@@ -36,6 +36,7 @@ comps = rd("competitor_mentions_massmarket.csv")
 quotes = rd("quotes_massmarket.csv")
 
 STORE = {"app_store": "App Store", "google_play": "Google Play"}
+FEED = {"app_store": "App Store US", "google_play": "Google Play (en)"}
 SECTIONS = [("praise", "Most praised"), ("complaint", "Most common complaints"), ("request", "Most requested features"),
             ("incident", "Notable incidents"), ("segment", "Audience and prompted-review signals"),
             ("responsiveness", "Developer responsiveness (quotes)")]
@@ -82,7 +83,8 @@ for a in ROSTER:
         cov12 = "" if f(r["days_covered_12m"], 0) == "365" else f", window {f(r['days_covered_12m'], 0)} d"
         a90 = f"{f(r['avg_rating_last_90d'])} ({r['n_last_90d']}{cov90})" if r["avg_rating_last_90d"] else "no reviews"
         a12 = f"{f(r['avg_rating_last_12m'])} ({r['n_last_12m']}{cov12})" if r["avg_rating_last_12m"] else "no reviews"
-        lines.append(f"| {STORE[r['store']]} {r['country'].upper()} | {r['n_newest']} / {r['n_helpful_only']} | {r['newest_date_first']} to {r['newest_date_last']} | "
+        feed = "Google Play (en)" if r["store"] == "google_play" else f"App Store {r['country'].upper()}"
+        lines.append(f"| {feed} | {r['n_newest']} / {r['n_helpful_only']} | {r['newest_date_first']} to {r['newest_date_last']} | "
                      f"{r['reviews_per_month']} | {r['pct_low_1_2']} | {f(r['avg_rating_newest'])} | {a90} | {a12} | "
                      f"{f(r['store_alltime_avg'])} ({r['store_alltime_ratings'] or 'n/a'}) |")
     lines.append("")
@@ -90,11 +92,11 @@ for a in ROSTER:
     for store in ("app_store", "google_play"):
         ms = sorted((m for m in monthly if m["app_key"] == key and m["store"] == store and m["country"] == "us"), key=lambda m: m["month"])[-9:]
         if ms:
-            lines.append(f"- Monthly average, {STORE[store]} US (n; * = month only partly in the sample): " +
+            lines.append(f"- Monthly average, {FEED[store]} (n; * = month only partly in the sample): " +
                          ", ".join(f"{m['month']} {f(m['avg_rating'])} ({m['n_reviews']}){'' if m['month_complete_in_sample'] == 'True' else '*'}" for m in ms))
         vs = [v for v in versions if v["app_key"] == key and v["store"] == store and v["country"] == "us" and v["version"] != "(none)"][-8:]
         if vs:
-            lines.append(f"- Rating by version, {STORE[store]} US (first review month; n): " +
+            lines.append(f"- Rating by version, {FEED[store]} (first review month; n): " +
                          ", ".join(f"{v['version']} {f(v['avg_rating'])} ({v['first_review'][:7]}; {v['n_reviews']})" for v in vs))
     # themes
     for store in ("app_store", "google_play"):
@@ -103,7 +105,7 @@ for a in ROSTER:
             continue
         low = sorted(th, key=lambda t: -float(t["share_low_pct"] or 0))[:6]
         high = sorted(th, key=lambda t: -float(t["share_high_pct"] or 0))[:6]
-        lines.append(f"- Themes, {STORE[store]} US - in 1-2 star reviews (n={th[0]['n_low_1_2']}): " +
+        lines.append(f"- Themes, {FEED[store]} - in 1-2 star reviews (n={th[0]['n_low_1_2']}): " +
                      ", ".join(f"{t['theme']} {t['share_low_pct']}%" for t in low) +
                      f"; in 4-5 star reviews (n={th[0]['n_high_4_5']}): " + ", ".join(f"{t['theme']} {t['share_high_pct']}%" for t in high))
     # developer replies
@@ -136,7 +138,8 @@ for a in ROSTER:
             parts = []
             for q in lst:
                 src = "developer reply, " if q["source_field"] == "developer reply" else ""
-                parts.append(f"\"{q['quote']}\" ({src}{q['store']} {q['country']}, {q['date']}, {q['stars']} star{'s' if q['stars'] != '1' else ''})")
+                where = q["store"] if q["store"] == "Google Play" else f"{q['store']} {q['country']}"
+                parts.append(f"\"{q['quote']}\" ({src}{where}, {q['date']}, {q['stars']} star{'s' if q['stars'] != '1' else ''})")
             lines.append(f"{i}. {point}: " + " / ".join(parts))
         lines.append("")
 with open(os.path.join(OUT, "app_dossiers_massmarket.md"), "w", encoding="utf-8") as fh:

@@ -8,8 +8,8 @@ Strong,10,4,3.25,1808
 Strong,7,3,3.0,1808
 Strong,1,2,3.0,1808
 Strong,6,2,2.0,1808
-Strong,40,2,3.0,1808
 Strong,50,2,3.5,1808
+Strong,40,2,3.0,1808
 Strong,199,1,1.0,1808
 Strong,20,1,4.0,1808
 Hevy,ANY,21,4.86,1697
@@ -20,8 +20,8 @@ Hevy,70,2,5.0,1697
 Hevy,75,2,5.0,1697
 Hevy,35,1,4.0,1697
 Hevy,12,1,5.0,1697
-Hevy,300,1,5.0,1697
 Hevy,200,1,5.0,1697
+Hevy,300,1,5.0,1697
 Hevy,2,1,5.0,1697
 Hevy,20,1,5.0,1697
 Hevy,100,1,5.0,1697
@@ -78,8 +78,8 @@ Setgraph,ANY,11,2.36,433
 Setgraph,30,7,3.0,433
 Setgraph,5,2,2.0,433
 Setgraph,10,1,2.0,433
-Setgraph,60,1,1.0,433
 Setgraph,100,1,1.0,433
+Setgraph,60,1,1.0,433
 Setgraph,20,1,1.0,433
 Setgraph,2,1,1.0,433
 Boostcamp,ANY,30,2.4,1378
@@ -127,8 +127,8 @@ Alpha Progression,6.67,1,5.0,1315
 Alpha Progression,86,1,1.0,1315
 Alpha Progression,12,1,2.0,1315
 Alpha Progression,20,1,5.0,1315
-Alpha Progression,69,1,1.0,1315
 Alpha Progression,5,1,1.0,1315
+Alpha Progression,69,1,1.0,1315
 Alpha Progression,40,1,2.0,1315
 StrengthLog,ANY,10,2.7,1045
 StrengthLog,100,3,2.67,1045

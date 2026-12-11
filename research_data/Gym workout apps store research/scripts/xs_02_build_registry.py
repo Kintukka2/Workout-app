@@ -332,6 +332,10 @@ def main():
             pmodel = "free, no IAP" + (", no ads" if e.get("gp_app_id") else " (ads unknown: iOS only)")
         else:
             pmodel = "free download (IAP not captured)"
+        if pmodel.startswith("free, no IAP") and pm is not None:
+            m_ = re.search(r"(\d+(?:\.\d+)?)", (pm.monthly + " " + pm.annual).replace(",", ""))
+            if m_ and float(m_.group(1)) > 0:
+                pmodel = "free download, no IAP (plan billed outside the store)"
         e["price_model"] = pmodel
         e["price_model_basis"] = "; ".join(x for x in (
             "iOS upfront price (lookup)" if iid else "", "iOS IAP flag (listing page)" if e.get("ios_has_iap_flag") not in ("", None) else "",
@@ -463,7 +467,7 @@ DICT = [
     ("vs_harvester_match_file", "comparison with android/gp_android_vs_ios_match.csv"),
     ("ios_app_id .. ios_data_source", "App Store fields from ios_apps_master.csv (or the iTunes lookup spot check): US rating count and average, rating counts for GB / AU / CA / DE and their sum, US and best Health & Fitness chart ranks with storefront (feeds stop at rank 100), US keyword counts out of 67 (top 10, generic top 10 out of 59, top 50), GB / AU top-10 counts, best keyword, release date, last update, upfront price, IAP flag from the US listing page (ios_listing teardown; blank when not parsed)"),
     ("gp_app_id .. gp_data_source", "Google Play fields from gp_apps_master.csv (or the listing spot check): lifetime worldwide installs and ratings, US score, US and best Health & Fitness chart ranks with storefront (free lists 200, grossing 57-200), US keyword counts out of 67 (top 10, generic top 10; `gp_keywords_returned_us` = returned at all, at most 30 results per query), GB / AU / CA / DE top-10 counts, release and update dates, free / price / IAP / ads flags"),
-    ("price_model", "label derived from the iOS upfront price, the iOS IAP flag and the Play free / IAP / ads flags"), ("price_model_basis", "which of those inputs were available"),
+    ("price_model", "label derived from the iOS upfront price, the iOS IAP flag and the Play free / IAP / ads flags; 'free, no IAP' apps with a priced plan in the pricing matrix are labelled as billed outside the store; without a matrix row a 'free, no IAP' app may be free or billed elsewhere"), ("price_model_basis", "which of those inputs were available"),
     ("pm_*", "US row of pricing/pricing_matrix.csv where the app is in it: monthly, annual, lifetime price text, trial and free-tier notes"),
     ("first_release_date / first_release_year / released_since_2025", "earliest release date across the two stores"),
     ("ios_months_live / gp_months_live", "months between the store release date and 2026-12-11"),

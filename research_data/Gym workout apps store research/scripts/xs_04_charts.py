@@ -268,22 +268,24 @@ def chart_04(CC):
         last = s
         f, g = int(r.gym_strength_4_segments), int(gro[(s, c)].gym_strength_4_segments)
         ax.plot([f, g], [y, y], color=AXIS, linewidth=1.6, zorder=2, solid_capstyle="round")
-        ax.scatter([f], [y], s=46, color="#84b9f3", edgecolor=SURFACE, linewidth=1.0, zorder=4)
-        ax.scatter([g], [y], s=46, color="#0f4a96", edgecolor=SURFACE, linewidth=1.0, zorder=5)
+        ax.scatter([f], [y], s=46, color="#84b9f3", edgecolor=SURFACE, linewidth=1.5, zorder=4)
+        ax.scatter([g], [y], s=46, color="#0f4a96", edgecolor=SURFACE, linewidth=1.5, zorder=5)
         ax.text(g + 0.33, y, f"{g}", va="center", ha="left", fontsize=8, color=INK)
-        ax.text(f - 0.33, y, f"{f}", va="center", ha="right", fontsize=8, color=INK2)
         ys.append(y)
         labels.append(("App Store  " if s == "app_store" else "Google Play  ") + c.upper())
         y += 1
     ax.set_ylim(y - 0.4, -0.6)
     ax.set_xlim(0, 14.5)
     ax.set_xticks(range(0, 15, 2))
+    ax.set_xticks(range(1, 15, 2), minor=True)
     style_h(ax, "Gym / strength apps among the top 50 (count; 2 apps = 4% of the list)")
+    ax.xaxis.grid(True, which="minor", color=GRID, linewidth=0.6)
+    ax.tick_params(axis="x", which="minor", length=0)
     ax.set_yticks(ys)
     ax.set_yticklabels(labels, color=INK)
     legend_row(fig, 0.16, 5.9 - 0.80, [("Top free", "#84b9f3"), ("Top grossing", "#0f4a96")], marker="dot")
     footer(fig, "ios_charts.csv, gp_charts.csv (Health & Fitness charts fetched 11 Dec 2026), stats_chart_composition.csv.",
-           "Each app is classified with its own store's segment label (inference). App Store feeds stop at rank 100; Play grossing lists return 57-200 apps.")
+           "Number = top-grossing count; read the top-free count from the axis (one gridline per app). Each app carries its own store's segment label (inference).")
     save(fig, "04_gym_share_top50_free_vs_grossing.png", "Gym / strength share of top free versus top grossing",
          "For every store and storefront, the number of gym / strength apps (four segments) in the Health & Fitness top 50 free and top 50 grossing.",
          "Gym / strength apps hold more top-grossing than top-free places in all 12 store-country lists: 45 of 250 grossing against 27 of 250 free slots on iOS, 41 against 16 on Google Play (five shared storefronts).",
@@ -435,7 +437,7 @@ def chart_08(IU, GU):
         for h_, e in zip(share, edges[:-1]):
             vbar(ax, e + 0.05, 0, h_, 0.078, C_ST, r_css=3)
         med = float(vals.median())
-        ax.axvline(med, color=INK2, linewidth=1.1, linestyle=(0, (4, 2.7)), zorder=5)
+        ax.axvline(med, color=INK2, linewidth=1.5, linestyle=(0, (4, 2.7)), zorder=5)
         ax.text(med - 0.03, 29.3, f"median {med:.2f}", ha="right", va="center", fontsize=8, color=INK)
         ax.set_xticks([2.95, 3.5, 4.0, 4.5, 5.0])
         ax.set_xticklabels(["<3.0", "3.5", "4.0", "4.5", "5.0"])
@@ -469,7 +471,7 @@ def chart_09(R):
     PM["seg"] = [lab.get(s) or reg.get(a) for s, a in zip(PM.segment, PM.app)]
     PM = PM[PM.seg.notna()]
     PM.to_csv(os.path.join(OUT, "chart_price_points.csv"), index=False, columns=["app", "segment", "seg", "monthly", "annual", "monthly_usd", "annual_usd", "source_url"], lineterminator="\n")
-    fig = new_fig(10.6, 5.6, "US price points by segment (monthly and annual plans)",
+    fig = new_fig(10.6, 5.85, "US price points by segment (monthly and annual plans)",
                   "One dot per app with a listed price; first listed price point, lower bound of ranges; log scale; free apps omitted")
     segs = ["strength_tracker", "ai_planner", "programs_coaching", MM]
     short = {"strength_tracker": "Strength tracker", "ai_planner": "AI / adaptive planner", "programs_coaching": "Programs / coaching", MM: "Mass-market"}
@@ -480,7 +482,7 @@ def chart_09(R):
              ("annual_usd", "JuggernautAI"): (4, -11, "center"), ("annual_usd", "RP Hypertrophy"): (-4, 10, "center")}
     for k, (col, label, lo, hi, ticks) in enumerate((("monthly_usd", "Monthly plan (USD per month)", 0.8, 480, [1, 2, 5, 10, 20, 50, 100, 200, 400]),
                                                      ("annual_usd", "Annual plan (USD per year)", 4, 1600, [5, 10, 20, 50, 100, 200, 400, 1000]))):
-        ax = add_axes(fig, 1.95 + k * 4.35, 0.95, 3.9, 3.5)
+        ax = add_axes(fig, 1.95 + k * 4.35, 1.2, 3.9, 3.5)
         ax.set_xscale("log")
         ax.set_xlim(lo, hi)
         ax.set_ylim(3.55, -0.75)
@@ -492,7 +494,7 @@ def chart_09(R):
             d = PM[(PM.seg == s) & (PM[col] > 0)].sort_values(col)
             rng = np.random.default_rng(11 + i)
             jit = rng.uniform(-0.2, 0.2, len(d))
-            ax.scatter(d[col], i + jit, s=28, color=SEG_COLOR[s], edgecolor=SURFACE, linewidth=0.8, zorder=4)
+            ax.scatter(d[col], i + jit, s=34, color=SEG_COLOR[s] if s != MM else C_OTHER, edgecolor=SURFACE, linewidth=1.2, zorder=4)
             if len(d):
                 med = float(d[col].median())
                 ax.plot([med, med], [i - 0.33, i + 0.33], color=INK, linewidth=1.4, zorder=5)
@@ -506,7 +508,8 @@ def chart_09(R):
         ax.set_yticks(range(4))
         ax.set_yticklabels([short[s] for s in segs] if k == 0 else [""] * 4, color=INK)
     footer(fig, "pricing/pricing_matrix.csv (US rows; App Store in-app purchase lists and vendor pages, note 04), chart_price_points.csv.",
-           "Segment labels are the pricing matrix's own; apps it lists as 'other' take the registry segment. Black tick = median of the dots in the row.")
+           "Segment labels are the pricing matrix's own; apps it lists as 'other' take the registry segment. Black tick = median of the dots in the row.\n"
+           "Colours as in the other charts; mass-market is grey here so that no more than three hues share a dot plot.")
     m = notes
     save(fig, "09_price_points_by_segment.png", "Price points by segment",
          "US monthly and annual plan prices for the apps in the pricing matrix, grouped by segment, with the row median.",
@@ -536,9 +539,9 @@ def chart_10(R):
     ax.spines["left"].set_color(AXIS)
     ang = float(np.degrees(np.arctan(ah / aw)))
     xs = np.array([lo, hi])
-    ax.plot(xs, xs * med, color=INK2, linewidth=1.1, linestyle=(0, (4, 2.7)), zorder=2)
+    ax.plot(xs, xs * med, color=INK2, linewidth=1.5, linestyle=(0, (4, 2.7)), zorder=2)
     for f in (4, 0.25):
-        ax.plot(xs, xs * med * f, color=AXIS, linewidth=0.8, zorder=2)
+        ax.plot(xs, xs * med * f, color=AXIS, linewidth=1.2, linestyle=(0, (4, 2.7)), zorder=2)
     ax.text(2.8e6, 2.8e6 * med * 0.86, f"median ratio {med:.2f}", ha="right", va="top", fontsize=7.8, color=INK, rotation=ang, rotation_mode="anchor")
     ax.text(7.0e5, 7.0e5 * med * 4 * 1.16, "4× the median", ha="right", va="bottom", fontsize=7.4, color=INK2, rotation=ang, rotation_mode="anchor")
     ax.text(2.5e6, 2.5e6 * med * 0.25 * 0.86, "¼ of the median", ha="right", va="top", fontsize=7.4, color=INK2, rotation=ang, rotation_mode="anchor")
@@ -546,12 +549,12 @@ def chart_10(R):
     ax.text(hi * 0.88, 105, "Below the line: stronger on iOS", fontsize=8.2, color=INK2, ha="right", va="center")
     for s in GYM_SEGMENTS + [MM]:
         x = d[d.segment == s]
-        ax.scatter(x.x, x.y, s=34, color=SEG_COLOR[s] if s != MM else C_OTHER, edgecolor=SURFACE, linewidth=0.9, zorder=4)
+        ax.scatter(x.x, x.y, s=36, color=SEG_COLOR[s] if s != MM else C_OTHER, edgecolor=SURFACE, linewidth=1.3, zorder=4)
     # label -> (dx, dy in points, ha)
     lab = {"Symmetry": (7, 0, "left"), "Gym Workout Planner (Leap)": (-7, 0, "right"), "Gym WP": (-7, 0, "right"),
            "Queima Diária": (-7, 0, "right"), "Gymtone": (-7, 0, "right"), "BodBot": (-7, -3, "right"), "Lyfta": (7, -4, "left"),
            "Workout Trainer (Skimble)": (-7, 4, "right"), "Arise": (-7, 3, "right"), "Freeletics": (0, 9, "center"),
-           "Muscle Booster": (-2, -10, "center"), "Hevy": (-3, 9, "center"), "Nike Training Club": (0, 10, "center"), "FitOn": (8, 0, "left"),
+           "Muscle Booster": (-2, -10, "center"), "Hevy": (8, -5, "left"), "Nike Training Club": (-22, 10, "center"), "FitOn": (8, 0, "left"),
            "Liftoff": (8, 3, "left"), "StrongLifts 5x5": (-7, 6, "right"), "JEFIT": (-7, -5, "right"), "Strong": (-7, -4, "right"),
            "Gymverse": (8, 5, "left"), "Fitbod": (8, 5, "left"), "BODi": (8, -6, "left"), "Sweat": (-7, 0, "right"),
            "V Shred": (8, 0, "left"), "SHRED": (8, 0, "left"), "FitnessAI": (8, 0, "left"), "Alive (W. Simmons)": (8, -2, "left"),
@@ -679,7 +682,7 @@ def main():
              "| # | File | What it shows | One-line takeaway | Table behind the chart |", "|---|---|---|---|---|"]
     for i, (name, title, shows, takeaway, table) in enumerate(CAPTIONS, 1):
         lines.append(f"| {i} | `{name}` | **{title}.** {shows} | {takeaway} | `{table}` |")
-    lines += ["", "Colour key used in every chart: strength tracker blue, AI planner orange, programs / coaching aqua, mass-market yellow, "
+    lines += ["", "Colour key used in every chart: strength tracker blue, AI planner orange, programs / coaching aqua, mass-market yellow (grey in the two dot plots, 09 and 10, so that no more than three hues share a dot plot), "
               "niche discipline pink, other grey; ordered buckets use a single blue ramp (darker = larger or more recent). "
               "Palettes were checked for colour-vision-deficiency separation with the dataviz validator; values that matter are also printed as labels "
               "or available in the table named in the last column."]

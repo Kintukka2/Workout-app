@@ -147,7 +147,7 @@ def main():
             if r["app"] == app and r["d"] >= dt.date(2025, 1, 1):
                 for m in set(PRICE_RX.findall(r["full"])):
                     cnt[m.replace(",", ".")] += 1
-        for amount, n in cnt.most_common(8):
+        for amount, n in sorted(cnt.items(), key=lambda kv: (-kv[1], float(kv[0])))[:8]:
             add("price_points", app, "both", f"${amount}", n)
 
     # ---- near duplicates

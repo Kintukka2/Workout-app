@@ -90,3 +90,5 @@ boostcamp|auto_rest_timer|yes|boostcamp_wt;boostcamp_best|"The rest timer starts
 boostcamp|entry_model|"Tap to log a set": weight, reps and RPE per set; last logged weight shown and next session's weight pre-set; finished exercises collapse|boostcamp_wt;iosn|
 boostcamp|previous_values_prefill|yes|boostcamp_wt;site|"your last logged weight" shown; "the next session's weight is already there"
 repcount|entry_model|Set rows pre-filled with last time's weight and reps; record the set and the rest timer runs (auto-start optional)|ios;repcount_features|"Use your previous weights and reps as a starting point for today's sets"
+lyfta|cloud_sync|yes|lyfta_new;site|Account-based; scheduling "synced with web" (Sep 2025); rest timer synced between phone and watch (Mar 2026)
+fitbod|plate_calculator|partial|d_ai|Reported as a 2026 addition in a founder interview (search snippet relayed in note 08); not verified, vendor site blocks automated access

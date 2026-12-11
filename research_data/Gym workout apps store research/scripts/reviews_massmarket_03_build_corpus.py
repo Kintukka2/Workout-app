@@ -63,6 +63,7 @@ def blank_signoff(s):
     return s[:m.start("name")] + "[name]" + s[m.end("name"):], 1
 
 
+SELF_INTRO_RE = re.compile(r"(\b[Mm]y name(?: is|'s| -|:)\s+)([A-Z][a-z'\u2019-]+(?:\s+[A-Z][a-z'\u2019.-]+){0,2})")
 N_SIGNOFF = [0]
 
 
@@ -74,6 +75,8 @@ def clean(s, review_text=False):
     if review_text:
         s, n = blank_signoff(s)
         N_SIGNOFF[0] += n
+        s, n = SELF_INTRO_RE.subn(lambda m: m.group(1) + "[name]", s)     # "my name is First Last"
+        N_SIGNOFF[0] += n
     return s or None
 
 
@@ -84,6 +87,18 @@ REPLY_NOT_NAME = set("""thank thanks it we there team friend user sir madam cust
 mate dear again and sorry fitify fitness planet betterme justfit seven our your this that the so glad happy great good""".split())
 
 
+# ... and a handle used as a vocative between a comma and the end of a clause (", <Handle>." / ", <Handle>,"),
+# whatever its capitalisation.  Ordinary words and product names are left alone.
+REPLY_VOCATIVE_RE = re.compile(r"(?<=, )([A-Z][A-Za-z0-9_'\u2019-]{2,})(?=[.!,](?:\s|$))")
+VOCATIVE_OK = set("""google play apple android ios team support sir madam friend there user customer betterme justfit madmuscles
+fitcoach gymverse fitify seven perigee leap welltech vgfit planet fitness premium pro please thanks thank sorry however
+unfortunately also yes no ok okay well so and but etc regards sincerely cheers best lazyfit paypal samsung huawei xiaomi
+youtube facebook instagram tiktok spotify fitbit garmin strava whatsapp email gmail monday tuesday wednesday thursday friday
+saturday sunday january february march april may june july august september october november december english spanish
+settings subscriptions subscription account payments profile menu home workout workouts plan plans musclebooster
+yogago walkfit omo fasteasy enerjoy fitness22 gymverse amo harna unimeal""".split())
+
+
 def clean_reply(s):
     s = clean(s)
     if not s:
@@ -91,6 +106,7 @@ def clean_reply(s):
     m = REPLY_GREETING_RE.match(s)
     if m and m.group(2).lower() not in REPLY_NOT_NAME:
         s = m.group(1) + "[name]" + s[m.end():]
+    s = REPLY_VOCATIVE_RE.sub(lambda m: m.group(1) if (m.group(1).lower() in VOCATIVE_OK or m.group(1).lower() in REPLY_NOT_NAME) else "[name]", s)
     return s
 
 
@@ -283,7 +299,7 @@ def main():
     leftovers = sum(1 for r in recs for f in ("title", "text", "developer_reply")
                     if r[f] and EMAIL_RE.search(r[f]))
     print("e-mail addresses left in text fields:", leftovers)
-    print("full-name sign-offs blanked in review texts:", N_SIGNOFF[0])
+    print("full-name sign-offs / self-introductions blanked in review texts:", N_SIGNOFF[0])
 
 
 if __name__ == "__main__":

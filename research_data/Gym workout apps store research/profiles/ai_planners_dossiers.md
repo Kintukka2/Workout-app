@@ -20,11 +20,11 @@ State as of **11 December 2026**. Part of the "Gym workout apps store research" 
 
 | File | Content |
 |---|---|
-| `profiles/ai_planners_appstore_extract.json` | Parsed App Store pages, US for all 41 apps and AU for the A-list: subtitle, platforms, seller, in-app purchase list, up to 25 version-history entries, privacy labels, in-app events. E-mail addresses removed. |
+| `profiles/ai_planners_appstore_extract.json` | Parsed App Store pages — US for the 40 apps that have an App Store listing, AU for the A-list: subtitle, platforms, seller, in-app purchase list, up to 25 version-history entries, privacy labels, in-app events. E-mail addresses removed. |
 | `profiles/ai_planners_release_cadence.csv` | Release dates and counts per app, from the version histories. |
 | `profiles/ai_planners_recent_reviews_sample_stats.csv` | Star mix and theme counts of the latest 50 written US App Store reviews for each A-list app. No review text or names. |
 | `profiles/ai_planners_comparison.csv` | Key facts, one row per app. |
-| `scripts/ai_planners_appstore_pages.py`, `scripts/ai_planners_reviews_rss.py`, `scripts/ai_planners_build_comparison.py` | Fetch, parse and build scripts. |
+| `scripts/ai_planners_appstore_pages.py`, `scripts/ai_planners_reviews_rss.py`, `scripts/ai_planners_gp_lookup.mjs`, `scripts/ai_planners_build_comparison.py` | Fetch, parse and build scripts. |
 
 Larger review samples for many of these apps are in the parallel review-mining dataset `reviews/ai_coaching/review_stats_ai_coaching.csv` (same date); it is cited below as "review-mining dataset".
 
@@ -51,7 +51,7 @@ Larger review samples for many of these apps are in the parallel review-mining d
 |---|---|---|---|---|
 | **Declared rules / expert system** | Gravl (its own blog describes fixed formulas and never says "AI") | JuggernautAI, Evolve ("Expert System"), RP Hypertrophy, MyFitCoach, Dr. Muscle, Volt (coach-built plans, "Cortex AI" sets loads) | SmartGym (Smart Trainer) | MCI (plan by "AI", sports scientists answer within 48 hours); JuggernautAI annual plan (one consultation with its head coach) |
 | **Learned model or undisclosed "AI", no chat** (company-stated, not verifiable) | Fitbod's core engine (in-house LLM-based next-workout model and a neural network for loads), FitnessAI, Planfit, Zing, Freeletics; undisclosed: Muscle Monster, Thelo, Arise | — | Motra (wrist-motion detection; being shut down) | Built With Science+ (creator-led, "advanced algorithm"); SHRED (coach plans "personalized with AI") |
-| **LLM chat that builds or edits the plan** | GymStreak ("Spot"), Gym Bot, Stance, SensAI, FitCraft, Flex AI ("Lex"), uFit AI, FitAI, Fitbod's coach beta (reported by reviewers, Dec 2026) | Dr. Muscle AI Chat (answers reviewed by a human within one business day) | SmartGym 8 (natural-language workout creation; Apple on-device and private-cloud models), Workout Trainer AI, Top Challenger | Zing's coach inside gym-branded apps (NYSC "MYCO") |
+| **LLM chat that builds or edits the plan** | GymStreak ("Spot"), Gym Bot, Stance, SensAI, FitCraft, Flex AI ("Lex"), uFit AI, FitAI, Fitbod's Coach Beta (in reviews since Jun 2026) | Dr. Muscle AI Chat (answers reviewed by a human within one business day) | SmartGym 8 (natural-language workout creation; Apple on-device and private-cloud models), Workout Trainer AI, Top Challenger | Zing's coach inside gym-branded apps (NYSC "MYCO") |
 | **LLM as adviser only** | BodBot Signal, Freeletics Coach+ (pilot; a tester reports it cannot change the plan) | — | — | — |
 
 Sources: [Gravl blog, 16 Jul 2026](https://gravl.ai/blog/how-gravl-algorithm-works); [Evolve blog, 4 Feb 2025](https://www.evolvetrainingapp.com/post/how-does-evolve-decide-your-training); [Fitbod CEO, Subversive podcast, 26 Dec 2025](https://www.buzzsprout.com/2432582/episodes/18398750-how-fitbod-uses-ai-to-hyperpersonalize-strength-workouts); [SmartGym features](https://smartgymapp.com/features); [GymStreak about](https://gymstreak.com/about); [MCI site](https://mcisolutions.de); listings in `profiles/ai_planners_appstore_extract.json`; Freeletics tester report in `tech/ai_feature_table.csv`.
@@ -103,7 +103,7 @@ Reviewers' verdict on the label: BarBend and Fortune give "best AI" to TR[Ai]NER
 ### Where the segment is heading
 
 1. **The adaptive plan is now bundled by platform owners.** Apple put Gym Strength into Fitness+ ($9.99 a month), Google's Health Coach costs $9.99 a month, and Hevy's Trainer sits in a tier of about $24 a year (`08_ai_technology_trends.md`). Fitbod's price went the other way, from $9.99 to $12.99 to $15.99 a month [SR].
-2. **Incumbents are adding LLM coaches, and long-time users are not grateful.** Fitbod's 90-day written-review average is 3.69 against 4.81 all-time, with reviews titled "Too much AI nonsense now" (26 Nov 2026) and "Was great before coach beta" (9 Dec 2026). GymStreak's 2026 release notes are a list of fixes for "assistant hangs" and "model errors" [SR/UR].
+2. **Incumbents are adding LLM coaches, and their own users are split.** Fitbod's "Coach Beta" appears in reviews from 28 Jun 2026. Some welcome it — "Per exercise messaging on why the ai has scheduled what it did. It's extremely helpful" (2 Sep 2026) — and more object: "There is no way to remove the AI ChatBot that shows up on top of the workout" (14 Aug 2026), "Too much AI nonsense now" (26 Nov 2026). Of 22 Fitbod reviews since June that mention the coach or the new AI features, about 11 are critical and 6 favourable (my reading of `reviews/ai_coaching/reviews_ai_coaching.jsonl.gz`). Fitbod's 90-day written-review average is 3.69 against 4.81 all-time. GymStreak's 2026 release notes are a list of fixes for "assistant hangs" and "model errors" [SR/UR].
 3. **The quality frontier moved from "generates a plan" to "explains and can be steered".** Gravl publishes its formulas and shows the reason for each load; SensAI added manual editing "without asking Coach" on 5 Dec 2026; Stance promises "Nothing changes without you" [SR, listings].
 4. **Distribution is shifting off the store.** Zing now leads with a gym-operator offer; Gravl, Evolve, MyFitCoach, RP and Built With Science sell on the web, where Evolve is 29–40% cheaper than in-app (`04_pricing_monetization_paywalls.md`).
 5. **Openness is a new axis.** Gravl offers an API and an MCP server; Motra exposed logs to ChatGPT before WHOOP bought it (`08_ai_technology_trends.md`).
@@ -111,12 +111,12 @@ Reviewers' verdict on the label: BarBend and Fortune give "best AI" to TR[Ai]NER
 
 ### Gaps nobody serves well [INF, from the evidence in the dossiers]
 
-1. **Proof before payment.** The largest low-star theme for Fitbod, FitnessAI and Arise is being asked to pay before seeing a workout. Only SmartGym and Planfit let a user train for free indefinitely, and neither adapts loads well in the free tier.
+1. **Proof before payment.** The largest low-star theme for Fitbod, FitnessAI and Arise is being asked to pay before seeing a workout. In the review-mining dataset, pricing or paywall appears in 58–77% of one- and two-star App Store reviews of Fitbod, FitnessAI, Zing, Freeletics, MyFitCoach, JuggernautAI and Arise (`reviews/ai_coaching/theme_matrix_ai_coaching.csv`). Only SmartGym and Planfit let a user train for free indefinitely, and neither adapts loads well in the free tier.
 2. **Control for lifters who know what they want.** Roundups fault Fitbod for "little manual control"; a SmartGym reviewer wants RPE or RIR in custom routines (27 Nov 2026); a JuggernautAI reviewer was given high-bar squats after choosing low-bar (20 May 2026). The programme engines have the control but cost $21–50 a month.
 3. **Equipment truth.** "1/3rd of my gym equipment" (Gravl, 11 Oct 2026), "Half of the gym equipment does not exist here" (Zing, 22 Sep 2026), "Lacks Machine Options" (MyFitCoach, 21 Nov 2026). Planfit's mapping is the only systematic answer.
 4. **Adaptation inside the session.** Fitbod's coach beta "cannot adapt mid workout" (9 Dec 2026); a Planfit feature for busy machines is the nearest thing.
 5. **Deloads in generators.** Gravl's are user-scheduled; Fitbod's handling was not found; only the block-based engines automate them.
-6. **Clean billing.** Cancellation and renewal complaints lead the low-star reviews of FitnessAI (18 of 26), MyFitCoach (12 of 20) and Arise; Fitbod and Zing carry the same theme on Trustpilot (`05_companies_funding_ma.md`, `06_community_voice.md`).
+6. **Clean billing.** Cancellation and renewal complaints lead the low-star reviews of FitnessAI (18 of 26), MyFitCoach (12 of 20) and Arise in my samples, and appear in 64% of MyFitCoach's, 56% of Zing's and 48% of FitnessAI's and Freeletics' low-star App Store reviews in the review-mining dataset; Fitbod and Zing carry the same theme on Trustpilot (`05_companies_funding_ma.md`, `06_community_voice.md`).
 7. **Android with a real watch app.** Fitbod's Play written-review average is 2.97 over twelve months (n=742) and its listing mentions only a Wear OS tile; Gravl's is the only A-list listing that describes a standalone Wear OS app.
 8. **Offline and data ownership.** RP Hypertrophy "needs internet connection to log a workout" (7 Dec 2026); a FitnessAI user asks for "an API or an automated way to export" (27 Nov 2026).
 
@@ -138,7 +138,7 @@ Reviewers' verdict on the label: BarBend and Fortune give "best AI" to TR[Ai]NER
 - *Recovery*: tracks when each muscle group was last trained and estimates recovery time [CS, same].
 - *Feedback*: no RPE or reps-in-reserve prompt was found on the listings. *Deloads*: not found.
 - *User control*: swap, add or remove exercises, save and build own workouts, apply "workout modifiers" [CS, listing].
-- *Chat*: none on the listing. A TechRadar interview, seen only in a search summary, says a "Coach Chat" and "Workout Insights" (explaining why an exercise or weight was chosen) were coming; App Store reviewers refer to a "coach beta" by 9 Dec 2026 [PR snippet; UR].
+- *Chat and explanations*: none on the listing. A TechRadar interview, seen only in a search summary, says a "Coach Chat" and "Workout Insights" (explaining why an exercise or weight was chosen) were coming [PR snippet]. Reviews show a "Coach Beta" in users' hands from 28 Jun 2026: "Having the coach explain why you are at the reps/ weight you are doing and letting you know how you did" (GB, 28 Jun 2026). Reviewers describe an "AI ChatBot that shows up on top of the workout" (14 Aug 2026); one Play reviewer reports that it could be disabled by 20 Aug 2026, another still asks on 14 Oct 2026 to "allow us to block 'coach beta'" [UR, `reviews/ai_coaching/reviews_ai_coaching.jsonl.gz`].
 - *AI or rules?* The company says AI, and by its own account it now is a learned model. Reviewers on roundups call the load suggestions "odd" (`07_expert_reviews_awards.md`).
 
 **Pricing and free tier.**
@@ -162,16 +162,17 @@ Reviewers' verdict on the label: BarBend and Fortune give "best AI" to TR[Ai]NER
 
 **Growth.** Word of mouth and referrals first; paid as "an accelerant" — Meta is the largest channel, then Apple Search Ads, Google and TikTok; fifth most visible US Health & Fitness app in store search in 2025 (MobileAction); exercise pages that rank on the web (first for "core workouts"); recurring in-app events ("Exercise Drop: 54 New Moves", 11–24 Dec 2026) (`10_aso_growth_marketing.md`).
 
-**Trajectory 2025–2026.** Twenty-five iOS releases between 18 May and 10 Dec 2026, every one noted only as "Bug fixes and improvements" [SR]. Three price generations coexist in the purchase list. 2026 additions reported in the founder interview: Focus Exercises, Exercise Percentiles, Injury Mode, Plate Calculator, Live Heart Rate (search snippet, `tech/ai_feature_table.csv`). Momentum is split: chart positions hold, user sentiment is falling.
+**Trajectory 2025–2026.** Twenty-five iOS releases between 18 May and 10 Dec 2026, every one noted only as "Bug fixes and improvements" [SR]. Three price generations coexist in the purchase list. 2026 additions reported in the founder interview: Focus Exercises, Exercise Percentiles, Injury Mode, Plate Calculator, Live Heart Rate (search snippet, `tech/ai_feature_table.csv`). The Coach Beta arrived by late June 2026 [UR]. Momentum is split: chart positions hold, user sentiment is falling.
 
 **Strengths and weaknesses.**
 - Roundups: "best AI" and "best for the gym"; praised for auto-generated sessions and ease; faulted for no free tier, odd load suggestions and little manual control; absent from all seven BarBend and Fortune lists (`07_expert_reviews_awards.md`).
 - Forums: appears "mainly as an app people left"; "tired of paying for Fitbod and it seems to only get worse"; Trustpilot 3.2 from 39 reviews with billing complaints (`06_community_voice.md`).
 - Review-mining dataset: iOS US written reviews average 3.69 over the last 90 days (n=339) against 4.81 all-time; Play US 2.97 over twelve months (n=742), 44% one or two stars; the developer replies to 91.8% of Play reviews.
-- Latest 50 US reviews (25 Nov–9 Dec 2026): 14 are one or two stars; paywall and billing lead. Long-time subscribers object to the 2026 AI work: "Too much AI nonsense now … My workouts are no longer appropriately calibrated" (26 Nov 2026); "The coach beta … cannot adapt mid workout" (9 Dec 2026); "I don't personally find much value in the new AI features, and I wish it worked with Garmin" (5 Dec 2026) [UR].
+- Latest 50 US reviews (25 Nov–9 Dec 2026): 14 are one or two stars; paywall and billing lead.
+- The AI coach divides users. Favourable: "Good use of ai … Per exercise messaging on why the ai has scheduled what it did" (2 Sep 2026). Critical: "Had the 'AI Coach' just suggest I jump an excercise from last week by an extra 40 lbs" (1 Oct 2026); "Too much AI nonsense now … My workouts are no longer appropriately calibrated" (26 Nov 2026); "The coach beta … cannot adapt mid workout" (9 Dec 2026); "I don't personally find much value in the new AI features, and I wish it worked with Garmin" (5 Dec 2026). Among 22 reviews since June 2026 that mention it, about 11 are critical and 6 favourable (my reading). A daily rating prompt also draws one-star protests (29 Sep 2026) [UR, review corpus].
 - My reading of the listing: the strongest search footprint in the category and an App Store Editors' Note, but release notes that tell users nothing.
 
-**Threat and lesson.** The incumbent to beat on iOS search and the proof that a generator can reach about $38M ARR without a free tier. Its exposed flanks are Android quality, billing trust, opacity about what changed, and an LLM coach its core users did not ask for. Lesson: keep the generated-session loop fast and predictable, make AI additions optional, and say what each release changes.
+**Threat and lesson.** The incumbent to beat on iOS search and the proof that a generator can reach about $38M ARR without a free tier. Its exposed flanks are Android quality, billing trust, opacity about what changed, and an AI coach that part of its core base wants to switch off. Lesson: keep the generated-session loop fast and predictable, make AI additions optional, and say what each release changes.
 
 ---
 
@@ -803,7 +804,7 @@ Figures are [SR] from the project datasets and the App Store pages in `profiles/
 
 ## Not found, conflicts and cautions
 
-- **Fitbod**: current subscriber count; how deloads are handled; whether the card-required 7-day trial is universal; launch date and scope of the coach beta; the TechRadar interview body. fitbod.me blocks automated access.
+- **Fitbod**: current subscriber count; how deloads are handled; whether the card-required 7-day trial is universal; exact launch date, model and opt-out status of the Coach Beta; the TechRadar interview body. fitbod.me blocks automated access.
 - **FitnessAI**: buyer and date of the sale; current owner's legal name (Google Play shows "Appex Group"; the App Store shows "FitnessAI Inc.").
 - **SmartGym**: headquarters, team size, funding.
 - **Zing**: current consumer prices by plan length; free-tier limits; headcount; the 850,000 "paying users" figure has no period.

@@ -143,9 +143,9 @@ lyfta:gp,Lyfta,Google Play listing: description,Google Play listing: description
 lyfta:gpm,Lyfta,"Google Play listing: metadata (installs, ads flag, IAP range)","Google Play listing: metadata (installs, ads flag, IAP range)",https://play.google.com/store/apps/details?id=com.lyfta&hl=en_US&gl=US,DATA/android/gp_apps_master.json (google-play-scraper),2026-12-11,1
 lyfta:ios,Lyfta,App Store listing: description,App Store listing: description,https://apps.apple.com/us/app/id6443740936,"public listing page (cached HTML, embedded JSON)",2026-12-11,25
 lyfta:iosm,Lyfta,"App Store listing: platforms, compatibility, in-app purchase list","App Store listing: platforms, compatibility, in-app purchase list",https://apps.apple.com/us/app/id6443740936,"public listing page (cached HTML, embedded JSON)",2026-12-11,4
-lyfta:site_home,Lyfta,vendor site,vendor site,https://www.lyfta.app/,cached page (plain fetch),2026-12-11,6
+lyfta:site_home,Lyfta,vendor site,vendor site,https://www.lyfta.app/,cached page (plain fetch),2026-12-11,7
 lyfta_llms,Lyfta,vendor site (llms.txt),Lyfta machine-readable product summary,https://www.lyfta.app/llms.txt,WebFetch,2026-12-11,4
-lyfta_new,Lyfta,vendor changelog,"Lyfta ""What's New"" release notes, 2025-2026",https://www.lyfta.app/whats-new,WebFetch,2026-12-11,22
+lyfta_new,Lyfta,vendor changelog,"Lyfta ""What's New"" release notes, 2025-2026",https://www.lyfta.app/whats-new,WebFetch,2026-12-11,23
 macrofactorworkouts:gpm,MacroFactor Workouts,"Google Play listing: metadata (installs, ads flag, IAP range)","Google Play listing: metadata (installs, ads flag, IAP range)",https://play.google.com/store/apps/details?id=com.sbs.train&hl=en_US&gl=US,DATA/android/gp_apps_master.json (google-play-scraper),2026-12-11,1
 macrofactorworkouts:ios,MacroFactor Workouts,App Store listing: description,App Store listing: description,https://apps.apple.com/us/app/id6737156524,"public listing page (cached HTML, embedded JSON)",2026-12-11,16
 macrofactorworkouts:iosm,MacroFactor Workouts,"App Store listing: platforms, compatibility, in-app purchase list","App Store listing: platforms, compatibility, in-app purchase list",https://apps.apple.com/us/app/id6737156524,"public listing page (cached HTML, embedded JSON)",2026-12-11,4

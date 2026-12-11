@@ -160,8 +160,8 @@ CURATED = {
         plan_ai="AI routine builder; AI body scan from a photo; Symmetry Intelligence assistant; automatic progressive overload (Pro)",
         social="Feed, friends, tags, head-to-head challenges, 9 ranks", export="Import from Hevy, Strong, Liftoff; Apple Health; Health Connect; export not found",
         company_scale="3.5M+ downloads, 50,000+ subscribers [C Oct 2026]; 1M+ active users [C May 2026]",
-        revenue_3p="not found", company="Symmetry Club LLC; three co-founders; 15 people listed; funding not found",
-        momentum="Steep: 0 to 3.5M downloads in 16 months; TikTok creators since Jan 2026", threat="Medium-high with young and Spanish-speaking lifters [I]",
+        revenue_3p="not found", company="Symmetry Club LLC; three co-founders who previously ran YouTube channels (350K+, 50K+, 20K+ subscribers) [C]; 15 people listed; funding not found",
+        momentum="Steep: 0 to 3.5M downloads and 50,000 paying subscribers in 16 months; TikTok creators since Jan 2026", threat="Medium-high with young and Spanish-speaking lifters [I]",
         sources="https://www.symmetry.club/ ; https://symmetry.club/en/articles/rc-app-week-ny ; https://symmetry.club/llms.txt ; https://apps.apple.com/us/app/id6474446718"),
     "alpha": dict(
         positioning="Evidence-based hypertrophy planner that recommends weight and reps for every set; logging itself stays free",

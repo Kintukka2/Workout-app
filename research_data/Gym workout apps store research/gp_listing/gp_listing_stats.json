@@ -22,8 +22,8 @@
   "same_developer_links_pct": 2.6,
   "in_set_links": 2594,
   "in_set_links_reciprocated_pct": 39.9,
-  "links_with_known_genre_pct": 93.1,
-  "health_fitness_genre_pct_of_known_links": 93.9,
+  "links_with_known_genre_pct": 100.0,
+  "health_fitness_genre_pct_of_known_links": 89.1,
   "cluster_size_counts": {
    "50": 127,
    "0": 9,
@@ -90,7 +90,7 @@
  },
  "fetch_window_utc": [
   "2026-12-11T08:12:01.412Z",
-  "2026-12-11T08:42:41.710Z"
+  "2026-12-11T08:48:43.746Z"
  ],
  "fetch_calls": {
   "datasafety:ok": 173,
@@ -102,7 +102,7 @@
   "developer:error": 1,
   "developer_byname:ok": 66,
   "similar_recheck:ok": 15,
-  "app:ok": 1156
+  "app:ok": 1608
  },
  "snapshot_consistency": {
   "apps_with_second_view": 173,

@@ -131,13 +131,13 @@ def iap_text(aid, ccs=("us", "gb", "au", "in", "br", "de")):
 # ----------------------------------------------------------------------------------------------------------
 FEATS = {
     "checkin_access": r"check[- ]?in|qr[- ]?code|digital (membership|key|pass|card|access)|contactless|barcode|access (to )?(the|your) (gym|club)|gym entry|\bdoor|unlock|entry (pin|code)|member(ship)? (id|card)|access key|zutritt|einchecken|studio-?zugang|catraca|acesso (à|a) academia|club pass",
-    "class_booking": r"book(ing)?s? (a |your |in |into |onto |for |any |any of the )?(group |fitness |gym |favorite |favourite )?(class|session|court|workout|slot|activit|appointment)|class (schedul|booking|timetable|reservation|sign)|reserve|timetable|book classes|kurs(e)? (buchen|reserv)|kursbuchung|termin(e)? buchen|kursplan|agend(ar|amento)|reserv(ar|e) (sua|aulas)|register for classes|book and manage|scheduling",
+    "class_booking": r"book(ing)?s? (a |your |in |into |onto |for |any |any of the )?(group |fitness |gym |favorite |favourite )?(class|session|court|workout|slot|activit|appointment)|class (schedul|booking|timetable|reservation|sign)|reserve|timetable|book classes|kurs(e)? (buchen|reserv)|kursbuchung|termin(e)? buchen|kursplan|agend(ar|amento)|reserv(ar|e) (sua|aulas)|register for classes|book and manage|scheduling|book activities|information and schedules",
     "on_demand_content": r"on[- ]demand|workout videos|video workouts|virtual class|live ?stream|digital workouts|classes at home|at[- ]home workout|home workouts|video library|streaming|online[- ]?(kurse|classes|courses)|aulas online",
     "workout_plans": r"workout (plan|program|routine)|training (plan|program|schedule)|personali[sz]ed (plan|workout|program|training)|curated routine|fitness plan|custom(i[sz]ed)? workout|workout builder|build (your own )?workout|trainingspl(a|ä)n|treino(s)? personalizado|ficha de treino|exercise sheet|your workouts|access your workouts|ai workouts|induction workouts|training routine",
-    "workout_logging": r"log (your |an |a |each |the )?(workout|exercise|set|weight|lift|activit|rep)|track (your |all your |every |and log )?(workout|set|rep|weight|lift|exercise|training)|workout (log|tracker|history|diary|tracking)|activity tracker|record your (workout|set|training)|log exercises|logbook|track sets|performance tracking|capture all your workout data|track load|load (evolution|data|history)|note your weights|registr(e|ar) (suas )?cargas|carga|trainingsfortschritt|log results|log workouts|workout logging|each set is recorded",
+    "workout_logging": r"log (your |an |a |each |the )?(workout|exercise|set|weight|lift|activit|rep)|track (your |all your |every |and log )?(workout|set|rep|weight|lift|exercise|training)|workout (log|tracker|history|diary|tracking)|activity tracker|record your (workout|set|training)|log exercises|logbook|track sets|performance tracking|capture all your workout data|track load|load (evolution|data|history)|note your weights|registr(e|ar) (suas )?cargas|carga|trainingsfortschritt|log results|log workouts|workout logging|each set is recorded|record and view your training",
     "exercise_library": r"exercise (library|tutorial|video|database|demo|guide|instruction)|equipment (tutorial|guide)|how to use|video demonstrations|explanatory videos|exercise technique|movement prep videos|übungs(katalog|videos)|vídeos (explicativos|dos exercícios)|demo video",
     "equipment_integration": r"egym|technogym|matrix|life fitness|precor|smart (equipment|strength)|connected equipment|scan (the|a) (machine|equipment|qr)|data from gym equipment|set up gym equipment|otbeat|myzone",
-    "wearables_health_sync": r"apple (health|watch)|health ?connect|healthkit|google fit|fitbit|garmin|strava|heart[- ]rate|wearable|polar|samsung health|withings",
+    "wearables_health_sync": r"apple (health|watch)|health ?connect|healthkit|google fit|fitbit|garmin|strava|heart[- ]rate|wearable|polar|samsung health|withings|\bhealth app\b",
     "crowd_meter": r"crowd meter|how busy|live (attendance|occupancy|capacity)|gym capacity|busy(ness)?|quieter times|real-time (club )?capacity|popular times|capacity utili[sz]ation|auslastung|ocupação|unit occupancy|club occupancy",
     "perks_discounts": r"perks|discount|rewards|exclusive offers|\bdeals\b|partner offers|savings|member benefits|bonus(programm| program)|vorteile|descontos|benefícios",
     "referral_guest": r"refer[- ]a[- ]friend|referral|invite (a |your )?friend|guest pass|bring a (friend|guest)|refer friends|club pass|freunde (einladen|werben)|indique|convide",
@@ -145,7 +145,7 @@ FEATS = {
     "social_challenges": r"challenge|leaderboard|community|friends|social|compete|achievement|badge|streak|ranking|desafio|comunidade",
     "nutrition": r"nutrition|meal|recipe|calorie|\bdiet|ernährung|rezept|nutri|receitas|dieta",
     "ai_features": r"\bai\b|a\.i\.|artificial intelligence|machine learning|smart coach|genius|\bki\b|inteligência artificial|l•ai•c",
-    "membership_mgmt": r"manage (your )?(membership|account)|payment|billing|freeze|upgrade (your )?membership|join (online|today|in the app)|sign up for (your|a) membership|direct debit|contract|membership details|mitgliedschaft|vertrag|kündig|mensalidade|plano|contrato|financeiro",
+    "membership_mgmt": r"manage (your )?(membership|account)|payment|billing|freeze|upgrade (your )?membership|join (online|today|in the app)|sign up for (your|a) membership|direct debit|contract|membership details|mitgliedschaft|vertrag|kündig|mensalidade|plano|contrato|financeiro|account management",
     "body_scan": r"body (scan|composition|analysis)|inbody|evolt|styku|bio[- ]?age|body metrics|physical (assessment|evaluation)|avaliação física",
 }
 RX = {k: re.compile(v, re.I) for k, v in FEATS.items()}
@@ -344,7 +344,10 @@ def gp_metrics(gid):
 def store_urls(ios_id, gp_id):
     u = []
     if ios_id:
-        u.append("https://apps.apple.com/us/app/id%s" % ios_id)
+        cc = "us"
+        if ios_id not in IOS_U:  # looked up in another storefront for this job
+            cc = next((c for (i, c) in sorted(IOS_X) if i == ios_id and c != "us"), "us")
+        u.append("https://apps.apple.com/%s/app/id%s" % (cc, ios_id))
     if gp_id:
         u.append("https://play.google.com/store/apps/details?id=%s" % gp_id)
     return u
@@ -804,7 +807,7 @@ COACH_FEATS = {
     "client_messaging": r"messag|chat|comment",
     "client_video": r"video",
     "client_wearables": r"apple (health|watch)|health ?connect|healthkit|fitbit|garmin|withings|wearable",
-    "booking_or_checkin": r"book|reserv|schedule|check-?in|class",
+    "booking_or_checkin": r"book (a |your |into |in to |into your hosts' )?(class|session|appointment|private)|class (schedul|booking|reserv)|reserve (your|their) (place|spot)|timetable|book classes|register for classes|sign into upcoming classes|schedule, cancel|check-?in to (the |your )?(gym|club|class)|performing check-in|check-in classes|agendar",
 }
 CRX = {k: re.compile(v, re.I) for k, v in COACH_FEATS.items()}
 
@@ -881,7 +884,7 @@ def build_coach():
             "client_video": c.get("video", auto["client_video"]),
             "client_wearables": c.get("wearables", auto["client_wearables"]),
             "payments": c.get("payments", ""),
-            "booking_or_checkin": auto["booking_or_checkin"],
+            "class_booking_or_gym_checkin": auto["booking_or_checkin"],
             "feature_basis": "reviewed (listing + official pages)" if c else "listing_keywords",
             "marketplace": c.get("marketplace", ""), "ai_features": c.get("ai", ""),
             "company_stated_scale": c.get("scale", ""),
@@ -904,7 +907,7 @@ def build_coach():
             "gp_score", "gp_share_1_star", "gp_hf_chart_ranks", "gp_released", "gp_updated", "gp_offers_iap", "gp_data_source",
             "who_pays", "entry_price", "price_usd_month_at_50_clients", "price_at_50_basis", "price_per_client_month_at_50", "pricing_detail",
             "free_trial", "custom_branded_app_price", "client_app_features", "client_workout_logging", "client_habits", "client_nutrition",
-            "client_messaging", "client_video", "client_wearables", "payments", "booking_or_checkin", "feature_basis", "marketplace",
+            "client_messaging", "client_video", "client_wearables", "payments", "class_booking_or_gym_checkin", "feature_basis", "marketplace",
             "ai_features", "company_stated_scale", "ios_in_app_purchases", "recent_review_sample", "sources", "as_of"]
     write(os.path.join(OUT, "coaching_platforms.csv"), cols, rows)
     return rows

@@ -98,57 +98,57 @@ com.hormona.hormonaapp,Hormona: Period & Hormones,Hormona,womens_weight_loss_hom
 com.cbt.mindhealthy,MindHealth: CBT Mental Health,MindHealth,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 cura.com.cura,Physical Therapy: Knee & Back,Curovate Inc.,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,MEDICAL,2
 com.deliciouslyfitnhealthy.makefitsimple,Make Fit Simple,Deliciously Fit n Healthy,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
-com.trifoiltrailblazer.water_tracker_app,Water Tracker: Drink Reminder,Trifoil Trailblazer,womens_weight_loss_home_workout,,3,False,not_in_first_wave_dataset,health_tracking,,2
-com.dailyburn.fasting.tracker,Window - Fasting tracker,Mosaic Srl,womens_weight_loss_home_workout,,3,False,not_in_first_wave_dataset,nutrition_diet,,2
+com.trifoiltrailblazer.water_tracker_app,Water Tracker: Drink Reminder,Trifoil Trailblazer,womens_weight_loss_home_workout,,3,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,2
+com.dailyburn.fasting.tracker,Window - Fasting tracker,Mosaic Srl,womens_weight_loss_home_workout,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,2
 co.thefabulous.app,Fabulous Daily Routine Planner,TheFabulous,womens_weight_loss_home_workout,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.flourish.app,Flourish: 24/7 Wellness Buddy,Flourish Science Inc.,womens_weight_loss_home_workout,,6,False,out_of_scope,other,HEALTH_AND_FITNESS,2
 calo.ai.calorie.counter.weight.loss.diet.nutrition.macro.tracker.fasting,Calo: AI Food Calorie Counter,Next Vision Limited,womens_weight_loss_home_workout,,7,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,2
-com.redhoney.eatlist,Honeydew: Recipe Manager,Red Honey,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,nutrition_diet,,1
+com.redhoney.eatlist,Honeydew: Recipe Manager,Red Honey,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
 periodtracker.pregnancy.ovulationtracker,Ovulation & Period Tracker,Leap Fitness Group,womens_weight_loss_home_workout,,2,False,out_of_scope,health_tracking,HEALTH_AND_FITNESS,1
-com.periodtracker.periodcalendar.ovulation.periodcycle,Period Tracker Ovulation Cycle,Macro Tap,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,,1
-com.meetyou.intl,MeetYou - Period Tracker,MEETYOU PTE.LTD.,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,,1
+com.periodtracker.periodcalendar.ovulation.periodcycle,Period Tracker Ovulation Cycle,Macro Tap,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+com.meetyou.intl,MeetYou - Period Tracker,MEETYOU PTE.LTD.,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
 org.iggymedia.periodtracker,Flo Ovulation & Period Tracker,Flo Health Inc.,womens_weight_loss_home_workout,,2,False,out_of_scope,health_tracking,HEALTH_AND_FITNESS,1
 com.popularapp.periodcalendar,Period Calendar Period Tracker,Simple Design Ltd.,womens_weight_loss_home_workout,,2,False,out_of_scope,health_tracking,HEALTH_AND_FITNESS,1
-com.drip,drip period & cycle tracker,drip team,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,,1
-life.femin.pregnancy.period,Period Tracker－Pregnancy・Femin,Ocean Float Mobile,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,,1
-co.bellehealth.bellehealth,Belle Period & PMDD Tracker,Belle Health Ai Technologies Ltd,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,,1
+com.drip,drip period & cycle tracker,drip team,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+life.femin.pregnancy.period,Period Tracker－Pregnancy・Femin,Ocean Float Mobile,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+co.bellehealth.bellehealth,Belle Period & PMDD Tracker,Belle Health Ai Technologies Ltd,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
 com.wachanga.womancalendar,Clover: Period & Cycle Tracker,Wachanga,womens_weight_loss_home_workout,,2,False,out_of_scope,health_tracking,HEALTH_AND_FITNESS,1
-com.ovuline.fertility,Ovia Cycle & Pregnancy Tracker,Ovia Health,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
+com.ovuline.fertility,Ovia Cycle & Pregnancy Tracker,Ovia Health,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,MEDICAL,1
 com.balance_app.app,Balance: salud hormonal,Newson Health Limited,womens_weight_loss_home_workout,,2,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-mydiary.journal.diary.diarywithlock.diaryjournal.secretdiary,My Diary - Daily Diary Journal,Dairy App & Notes & Audio Editor & Voice Recorder,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
+mydiary.journal.diary.diarywithlock.diaryjournal.secretdiary,My Diary - Daily Diary Journal,Dairy App & Notes & Audio Editor & Voice Recorder,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,LIFESTYLE,1
 daily.planner.routine.habits,Me+ Lifestyle Routine,ENERJOY PTE. LTD.,womens_weight_loss_home_workout,,2,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.headway.books,Headway - Daily Micro Learning,Books Made Easy Corp,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
+com.headway.books,Headway - Daily Micro Learning,Books Made Easy Corp,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,EDUCATION,1
 com.bodyfast,BodyFast: Intermittent Fasting,BodyFast GmbH,womens_weight_loss_home_workout,,2,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,1
-com.mosalingua.defree,Learn German Fast: Course,MosaLingua (digiSchool),womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-net.offlinefirst.smoxy,Quit smoking cigarette - Smoxy,Good to Me,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-com.medlang.medicalenglish,Doxa - Medical English,LONG-AWAITED GUESTS LIMITED,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
+com.mosalingua.defree,Learn German Fast: Course,MosaLingua (digiSchool),womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,EDUCATION,1
+net.offlinefirst.smoxy,Quit smoking cigarette - Smoxy,Good to Me,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.medlang.medicalenglish,Doxa - Medical English,LONG-AWAITED GUESTS LIMITED,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,EDUCATION,1
 cc.pacer.androidapp,Pacer Pedometer & Step Counter,Pacer Health,womens_weight_loss_home_workout,,2,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-com.farmasi.app,Farmasi International,Farmasi Enternasyonal,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-fr.vestiairecollective,Vestiaire Collective,Vestiaire Engineering,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-com.lightinthebox.android,LightInTheBox Online Shopping,Light In The Box Limited,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-com.pantoh.application.pantoh,"Pantoh: Your Recipes, Your Way",The Pantoh App,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.bold.flexjobs,Remote Jobs Search - FlexJobs,Bold LLC,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-com.ornament.monitor,Ornament: Your Health Coach,Ornament Health AG,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
+com.farmasi.app,Farmasi International,Farmasi Enternasyonal,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,SHOPPING,1
+fr.vestiairecollective,Vestiaire Collective,Vestiaire Engineering,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.lightinthebox.android,LightInTheBox Online Shopping,Light In The Box Limited,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.pantoh.application.pantoh,"Pantoh: Your Recipes, Your Way",The Pantoh App,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.bold.flexjobs,Remote Jobs Search - FlexJobs,Bold LLC,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.ornament.monitor,Ornament: Your Health Coach,Ornament Health AG,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 com.milamovement.app,Mila: Home Workout & Fitness,Mila App AS,womens_weight_loss_home_workout,,2,False,massmarket_home_workout,home_workout,HEALTH_AND_FITNESS,1
-com.diet.pixsterstudio.ketodietican,Keto Manager: Low Carb Diet,Pixster Studio,womens_weight_loss_home_workout,,3,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.electrolux.oneapp.android.electrolux,Electrolux,AB Electrolux,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-com.vuitton.android,Louis Vuitton,Louis Vuitton Malletier,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
-com.theordinaryguide.app,Skincare Routine,Mento Apps Ltd,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,,1
+com.diet.pixsterstudio.ketodietican,Keto Manager: Low Carb Diet,Pixster Studio,womens_weight_loss_home_workout,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+com.electrolux.oneapp.android.electrolux,Electrolux,AB Electrolux,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,HOUSE_AND_HOME,1
+com.vuitton.android,Louis Vuitton,Louis Vuitton Malletier,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.theordinaryguide.app,Skincare Routine,Mento Apps Ltd,womens_weight_loss_home_workout,,2,False,not_in_first_wave_dataset,other,BEAUTY,1
 com.downdogapp,Yoga | Down Dog,Yoga Buddhi Co.,womens_weight_loss_home_workout,,2,False,other_fitness,yoga_stretch_mobility,HEALTH_AND_FITNESS,1
-com.n2f.mobile,N2F - Expense Reports,n2jsoft,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-co.tapcart.app.id_M7pcNt95TK,Nominalx,Nominal LLC,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.elizavetapolitova.mindpower,Mind Power: manifest wish,FOXMIND INC,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-fasting.healthtracker.intermittent.foodtracker,HitFast-Fasting tracker & Diet,"The Wind Co., Ltd",womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.foodycraft.mobile,Nurish Life,Nurish Pro,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.byagowi.persiancalendar,Persian Calendar,Persian Calendar,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-de.ocm.app,OUTLETCITY METZINGEN,OUTLETCITY AG,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.telus.health.wellbeing,TELUS Health Wellbeing,Sprout Wellness Solutions Inc.,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.reflectlyApp,Reflectly: Mood Tracker Diary,"Kodeon, Inc.",womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.diglocal,Dig Local,"Gah-lee Enterprises, LLC",womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.henner,myHenner,GROUPE HENNER,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.lesmills.fitnessplus,LES MILLS+: home workout app,Les Mills,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,home_workout,,1
-com.feelgoodcompany.feelgood,SELF - Positive affirmations,My True Value,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
-com.multibrains.taxi.passenger.tirhal,Tirhal,Tirhal App,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,,1
+com.n2f.mobile,N2F - Expense Reports,n2jsoft,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,FINANCE,1
+co.tapcart.app.id_M7pcNt95TK,Nominalx,Nominal LLC,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.elizavetapolitova.mindpower,Mind Power: manifest wish,FOXMIND INC,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+fasting.healthtracker.intermittent.foodtracker,HitFast-Fasting tracker & Diet,"The Wind Co., Ltd",womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+com.foodycraft.mobile,Nurish Life,Nurish Pro,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.byagowi.persiancalendar,Persian Calendar,Persian Calendar,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+de.ocm.app,OUTLETCITY METZINGEN,OUTLETCITY AG,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.telus.health.wellbeing,TELUS Health Wellbeing,Sprout Wellness Solutions Inc.,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.reflectlyApp,Reflectly: Mood Tracker Diary,"Kodeon, Inc.",womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.diglocal,Dig Local,"Gah-lee Enterprises, LLC",womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.henner,myHenner,GROUPE HENNER,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.lesmills.fitnessplus,LES MILLS+: home workout app,Les Mills,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,home_workout,HEALTH_AND_FITNESS,1
+com.feelgoodcompany.feelgood,SELF - Positive affirmations,My True Value,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.multibrains.taxi.passenger.tirhal,Tirhal,Tirhal App,womens_weight_loss_home_workout,,8,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
 com.popularapp.sevenmins,7 Minute Workout,Simple Design Ltd.,womens_weight_loss_home_workout,,2,True,massmarket_home_workout,home_workout,HEALTH_AND_FITNESS,0
 absworkout.bellyfatworkout.waistworkout.abdominalworkout,Abs Workout - Burn Belly Fat,Easy Fitness App,womens_weight_loss_home_workout,,2,True,massmarket_home_workout,home_workout,HEALTH_AND_FITNESS,0
 workoutforwomen.femalefitness.womenworkout.loseweight,Workout for Women at home,Leap Fitness Group,womens_weight_loss_home_workout,,2,True,massmarket_home_workout,women_focus,HEALTH_AND_FITNESS,0
@@ -252,32 +252,32 @@ sp.repcount,RepCount: Gym Workout Tracker,Siper Apps,gym_strength_core,2.0,5,Tru
 com.kure.kure,KURE: Rewire by Hypnosis,Greatness,gym_strength_core,1.0,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,3
 com.owletcare.sleep,Owlet Dream,"Owlet Baby Care, Inc.",gym_strength_core,1.0,5,False,out_of_scope,other,HEALTH_AND_FITNESS,3
 com.bunnit.haja.android,BurnFit: Gym & Workout Tracker,Bunnit_official,gym_strength_core,1.0,1,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,2
-com.vitotechnology.SolarWalk2,Solar Walk 2: Planetarium 3D,Vito Technology,gym_strength_core,1.0,5,False,not_in_first_wave_dataset,running_walking_cycling,,2
-com.bssolutions.wheelfit,Wheel Fit - Wheelchair Fitness,HealthByte,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,,2
+com.vitotechnology.SolarWalk2,Solar Walk 2: Planetarium 3D,Vito Technology,gym_strength_core,1.0,5,False,not_in_first_wave_dataset,running_walking_cycling,EDUCATION,2
+com.bssolutions.wheelfit,Wheel Fit - Wheelchair Fitness,HealthByte,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,SPORTS,2
 com.nautilus.bowflex,JRNY®,Johnson Health Tech Trading inc.,gym_strength_core,1.0,1,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,2
-com.wildforkfoods,Wild Fork,Wild Fork Foods,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
-com.aol.app,Art of Living,Art of Living Foundation,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,,1
-com.ft.news,Financial Times: Business News,The Financial Times Limited,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,,1
-com.strong.andsxy,STRNG,STRNG,gym_strength_core,2.0,1,False,not_in_first_wave_dataset,other,,1
-app.dogo.com.dogo_android,Dogo — Puppy and Dog Training,Dogo,gym_strength_core,4.0,1,False,not_in_first_wave_dataset,other,,1
-starshipproduct.perifit_pump,Perifit Pump,X6 innovations,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
-sputnik.axmor.com,Nash dom,Sputnik LLC,gym_strength_core,2.0,1,False,not_in_first_wave_dataset,other,,1
+com.wildforkfoods,Wild Fork,Wild Fork Foods,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.aol.app,Art of Living,Art of Living Foundation,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.ft.news,Financial Times: Business News,The Financial Times Limited,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+com.strong.andsxy,STRNG,STRNG,gym_strength_core,2.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+app.dogo.com.dogo_android,Dogo — Puppy and Dog Training,Dogo,gym_strength_core,4.0,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+starshipproduct.perifit_pump,Perifit Pump,X6 innovations,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+sputnik.axmor.com,Nash dom,Sputnik LLC,gym_strength_core,2.0,1,False,not_in_first_wave_dataset,other,HOUSE_AND_HOME,1
 com.garagestrength.peakstrength,Peak Strength,Garage Strength,gym_strength_core,4.0,1,False,programs_coaching,gym_strength,HEALTH_AND_FITNESS,1
-app.calsee,Calsee - AI Calorie Counter,"Pixel Tokyo inc,",gym_strength_core,2.0,5,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.chirpbirding.birda,Birda - Birding Made Better,Birda,gym_strength_core,2.0,5,False,not_in_first_wave_dataset,other,,1
-com.dogpack,DogPack: Dog Parks & Places,DogPack App Inc.,gym_strength_core,2.0,5,False,not_in_first_wave_dataset,other,,1
-br.com.ctncardoso.ctncar,Drivvo - Car Expense Tracker,Drivvo,gym_strength_core,2.0,5,False,not_in_first_wave_dataset,other,,1
-com.fourdesire.plantnanny2,Plant Nanny - Water Tracker,SPARKFUL,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,health_tracking,,1
-com.hundeo.hundeo,Hundeo - Puppy & Dog Training,Hundeo,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
-com.bestfungames.ccrn,CCRN Exam Prep: Pass 2026 Test,"Best Fun Games, LLC",gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
-com.sunkissedtanningbotique.app,Sun Kissed Tanning & Boutique,Apptile,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,,1
-com.lifetimefitness.interests.fitness,Life Time Digital,"Life Time, Inc.",gym_strength_core,2.0,1,False,not_in_first_wave_dataset,other,,1
-com.neurostrikereflexpro.com,NeuroStrike: Reaction Training,ChampaDev,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,,1
-awesomelabs.awesomebreathing.app,Awesome Breathing: Pacer Timer,Awesome Labs LLC,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,timer_tool,,1
-co.twenty.stop.spread,Healthy Together,Twenty Inc.,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
-uk.org.stem4.worthwarrior,Worth Warrior: help body image,stem4,gym_strength_core,5.0,1,False,not_in_first_wave_dataset,other,,1
-pp.atls,ATLS Test Prep 2027,Fast Prep,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
-pro.iprep.cosm,Cosmetology Exam Prep Center,Exam Prep Master,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,,1
+app.calsee,Calsee - AI Calorie Counter,"Pixel Tokyo inc,",gym_strength_core,2.0,5,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+com.chirpbirding.birda,Birda - Birding Made Better,Birda,gym_strength_core,2.0,5,False,not_in_first_wave_dataset,other,BOOKS_AND_REFERENCE,1
+com.dogpack,DogPack: Dog Parks & Places,DogPack App Inc.,gym_strength_core,2.0,5,False,not_in_first_wave_dataset,other,SOCIAL,1
+br.com.ctncardoso.ctncar,Drivvo - Car Expense Tracker,Drivvo,gym_strength_core,2.0,5,False,not_in_first_wave_dataset,other,AUTO_AND_VEHICLES,1
+com.fourdesire.plantnanny2,Plant Nanny - Water Tracker,SPARKFUL,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+com.hundeo.hundeo,Hundeo - Puppy & Dog Training,Hundeo,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.bestfungames.ccrn,CCRN Exam Prep: Pass 2026 Test,"Best Fun Games, LLC",gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.sunkissedtanningbotique.app,Sun Kissed Tanning & Boutique,Apptile,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.lifetimefitness.interests.fitness,Life Time Digital,"Life Time, Inc.",gym_strength_core,2.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.neurostrikereflexpro.com,NeuroStrike: Reaction Training,ChampaDev,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+awesomelabs.awesomebreathing.app,Awesome Breathing: Pacer Timer,Awesome Labs LLC,gym_strength_core,3.0,1,False,not_in_first_wave_dataset,timer_tool,HEALTH_AND_FITNESS,1
+co.twenty.stop.spread,Healthy Together,Twenty Inc.,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+uk.org.stem4.worthwarrior,Worth Warrior: help body image,stem4,gym_strength_core,5.0,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+pp.atls,ATLS Test Prep 2027,Fast Prep,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+pro.iprep.cosm,Cosmetology Exam Prep Center,Exam Prep Master,gym_strength_core,1.0,1,False,not_in_first_wave_dataset,other,EDUCATION,1
 fit.cure.android,cult.fit Gym Workout & Fitness,Curefit Healthcare Pvt. Ltd.,gym_strength_core,3.0,1,True,gym_chain_member,gym_strength,HEALTH_AND_FITNESS,0
 com.workout.workout,Pro Gym Workout - AI Trainer,FitCraft Technologies,gym_strength_core,3.0,1,True,ai_planner,gym_strength,HEALTH_AND_FITNESS,0
 fitness.online.app,Fitness App: Gym Workout Plan,FITNESS ONLINE LLC,gym_strength_core,2.0,1,True,programs_coaching,gym_strength,HEALTH_AND_FITNESS,0
@@ -315,155 +315,155 @@ com.gymworkout.workouttracker.gymlogapp,GymWorkout - Gym Log Tracker,TOMODEV JSC
 com.fitnesslogbook.app,Fitness Logbook - Workout Log,Fitness Logbook OÜ,gym_strength_core,4.0,1,True,strength_tracker,other,HEALTH_AND_FITNESS,0
 com.kotlan.powerlog,Power Log - Workout Tracker,Kotlan Apps,gym_strength_core,5.0,1,True,strength_tracker,other,HEALTH_AND_FITNESS,0
 app.resilient.diet.fitness,Resilient: strength workouts,"activerse.app: Fitness, Nutrition, Home Workouts",gym_strength_core,1.0,1,True,programs_coaching,gym_strength,HEALTH_AND_FITNESS,0
-home.fitness.challenge,FitMe: Weight Loss & Pilates,Extramile Limited,nutrition_and_body_composition_adjacent,,2,False,other_fitness,women_focus,HEALTH_AND_FITNESS,35
-club.symmetry.application,Symmetry: AI Gym Workout Log,Symmetry Dev,nutrition_and_body_composition_adjacent,,3,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,21
-app.aibod.aibod,Calorii: Workouts & Nutrition,Calorii LLC,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,19
-com.zozo.zozofit,ZOZOFIT: 3D Body Scanner,"ZOZO Apparel USA, Inc.",nutrition_and_body_composition_adjacent,,1,False,out_of_scope,other,HEALTH_AND_FITNESS,18
-com.walkingyoga.app,Walking Yoga: Walk & Fitness,westfees,nutrition_and_body_composition_adjacent,,1,False,not_in_first_wave_dataset,running_walking_cycling,HEALTH_AND_FITNESS,18
-com.joincarbon.nutrition,Carbon - Macro Coach & Tracker,Reform LLC,nutrition_and_body_composition_adjacent,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,17
-com.calorie.counter.food.tracker,Calowise: AI Calorie Tracker,UPLOSS LIMITED,nutrition_and_body_composition_adjacent,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,15
-com.everdance.everdance,Everdance: Weight Loss Workout,Everdance LLC,nutrition_and_body_composition_adjacent,,3,False,massmarket_home_workout,home_workout,EDUCATION,13
-com.sbs.diet,MacroFactor - Macro Tracker,Stronger By Science Technologies LLC,nutrition_and_body_composition_adjacent,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,12
-com.yogainternational.yiapp,Yoga International,"Gaia, Inc.",nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,yoga_stretch_mobility,HEALTH_AND_FITNESS,12
-com.nodiet.app,no.Diet: Mediterranean Diet,westfees,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,12
-dance.workout.home.fitness,Dancebit: Weight Loss Dance,Gismart,nutrition_and_body_composition_adjacent,,2,False,not_in_first_wave_dataset,home_workout,HEALTH_AND_FITNESS,10
-com.sheikhpublishinginc.calfinity,AI Calorie Counter: Calfinity,ZOLARYS,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,10
-de.fylet.foodlog,FoodLog: IBS & FODMAP Tracker,LogFor.Life,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,9
-app.weglow.v1,WeGLOW: Home Workout for Women,WEGLOW APP LTD,nutrition_and_body_composition_adjacent,,1,False,massmarket_home_workout,women_focus,HEALTH_AND_FITNESS,8
-com.quvideo.wisemeal,WiseMeal: AI Calorie Tracker,WiseMeal App Team,nutrition_and_body_composition_adjacent,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,7
-com.eightsleep.eight,Eight Sleep,Eight Sleep,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,7
-ai.calzen.caloriecounter,AI Food Calorie Tracker－CalZen,"42apps, TOO",nutrition_and_body_composition_adjacent,,2,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,6
-com.hapibrain,HapiBrain,"Amen Clinics, Inc., A Medical Corporation",nutrition_and_body_composition_adjacent,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,6
-com.fitnow.loseit,Calorie Counter by Lose It!,"FitNow, Inc.",nutrition_and_body_composition_adjacent,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,6
-com.finalsurge.runtracker,Final Surge,Final Surge,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,6
-com.snapcalorie.alpha002,SnapCalorie AI Calorie Counter,"Perception Labs, Inc.",nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,5
-com.mindfulness.android,Mindfulness.com Meditation App,Mindfulness.com,nutrition_and_body_composition_adjacent,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,5
-com.claudiadeanworld,Claudia Dean World,Claudia Dean World,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,5
-com.viraldevelopment.calai,Cal AI - Food Calorie Tracker,"Cal AI, Inc.",nutrition_and_body_composition_adjacent,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,4
-com.xponential.clubpilates,Club Pilates,Xponential Fitness,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,women_focus,HEALTH_AND_FITNESS,4
-co.supp.app,SuppCo: Supplement Scanner,SuppCo,nutrition_and_body_composition_adjacent,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,4
-com.qingniu.arboleaf,arboleaf,Arboleaf Corporation,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,4
-com.planmyfood.app,Xume: Health Food Scanner App,MAJA Solutions LLP,nutrition_and_body_composition_adjacent,,1,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,4
-com.fed.smart.oversea,FED Fitness,Feier,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,4
-com.ddpyoga.android,DDP Yoga Fitness & Motivation,DDP YOGA INC,nutrition_and_body_composition_adjacent,,6,False,other_fitness,yoga_stretch_mobility,HEALTH_AND_FITNESS,4
-com.openreply.pam,Pam App,Pamela Rf,nutrition_and_body_composition_adjacent,,1,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,3
-ott.speirpilates,Speir On Demand,Speir On Demand,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,3
-com.tenmeya.tenmeyamobile,Tenmeya: Learn & Grow,Tenmeya,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,EDUCATION,3
-com.fitnesslife.keto,Keto Diet: Tracker & Recipes,Keto LifeStyle,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,2
-com.whoop.android,WHOOP,WHOOP,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
-com.makevisible.visible,Visible: Pacing for illness,VisibleHealth,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
-com.humdesapp,Human Design - Humdes,Humdes Limited,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.vagustim.vagustimpro,Vagustim: Vagus Activation,Vagustim,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.slytrunk.trashpanda,Trash Panda - Food Scanner,"Trash Panda Technologies, Inc.",nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,2
-com.ce.android.brand.flyfuelfoodco,FLYFUEL,Incentivio Inc.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.carolinegirvan.mobile,CGX: Home of Strength Training,CGX,nutrition_and_body_composition_adjacent,,3,True,programs_coaching,gym_strength,HEALTH_AND_FITNESS,2
-com.anytimefitness.userapp,AF App,"Anytime Fitness, LLC",nutrition_and_body_composition_adjacent,,3,True,gym_chain_member,other,HEALTH_AND_FITNESS,2
-com.smilingmind.app,Smiling Mind: Mental Wellbeing,Smiling Mind,nutrition_and_body_composition_adjacent,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,2
-com.app.BELIGHT,BE LIGHT: Calm & Focus Boost,BE LIGHT Now GmbH,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.invaluable.invaluable,Invaluable Auctions: Bid Live,Invaluable,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-de.work4dogs.TheMantrailingApp,The Mantrailing App,Niklas Kuse,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.thehabitproject,Habit Project,The Habit Project,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.flowwow,"Flowwow: flowers, cakes, gifts",LLC FLOWWOW,nutrition_and_body_composition_adjacent,,1,False,not_in_first_wave_dataset,other,,2
-com.ns412.naturallyslim,Wondr Health,Naturally Slim,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
-com.vald.movehealth,MoveHealth,VALD,nutrition_and_body_composition_adjacent,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,2
-org.ifsta.instructor9,IFSTA Instructor 9,IFSTA - International Fire Service Training Assoc.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.thebarreteja,Barre Teja,The Barre Teja,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.immediatemedia.wdytyamag,Who Do You Think You Are?,Our Media Limited,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,2
-com.savvytrader.savvytradermobile,Savvy Trader,"Savvy Trader, Inc.",nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,2
-com.wse.newsepick,Newsepick,WSE Infratech,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,2
-com.xrpllabs.xumm,Xaman: XRP Ledger Wallet,XRPL Labs (The Integrators BV),nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,2
-com.easyfastapp.app,Easy Fast Intermittent Fasting,Samtark,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,1
-skin.care.product.scanner.skincare.cosmetic.ingredient.checker,OnSkin - Skincare Scanner,AIBY Inc.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.pzizz.android,"Pzizz - Sleep, Nap, Focus","Pzizz, Inc.",nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,health_tracking,,1
-com.gen.bettermeditation,BetterMe: Mental Health,BetterMe Limited,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
-com.pg.oralb.oralbapp,Oral-B,P&G Health Care,nutrition_and_body_composition_adjacent,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.goosehead.mobile,Goosehead Insurance,"Goosehead Insurance, Inc",nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.waterdrop.shopapp,waterdrop® Shopping App,waterdrop®,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,health_tracking,,1
-com.healthyminds,Healthy Minds Program by Humin,Healthy Minds Innovations,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.neris.sixteenpersonalities,16Personalities,16Personalities,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.fandom.playercompanion,D&D Beyond,Wizards of the Coast LLC,nutrition_and_body_composition_adjacent,,3,False,out_of_scope,other,ENTERTAINMENT,1
-com.joinzoe.results,ZOE Health: AI Food Scanner,ZOE Limited,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.storypark.families.android,Storypark for Families,Storypark,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-org.alphabeet.app,Garden Planner by Fryd,Fryd GmbH,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-org.railstotrails.traillink,"TrailLink: Bike, Run, Walk",Rails-to-Trails Conservancy,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,running_walking_cycling,,1
-com.saltlaketribune.android.prod,The Salt Lake Tribune,The Salt Lake Tribune Inc.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.vizio.vue.launcher,VIZIO,VIZIO,nutrition_and_body_composition_adjacent,,1,False,out_of_scope,other,ENTERTAINMENT,1
-com.eco.global.app,ECOVACS HOME,ECOVACS ROBOTICS,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-im.bigc.lively,BIGC-THE SHOW Vote & Bias Live,(주)빅크,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.thewayapp.mobile,The Way: Meditation & Zen,"The Way App, Inc.",nutrition_and_body_composition_adjacent,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.zigam.pwmon,Netzero for Powerwall,Netzero Labs,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.mytheresa.app.mytheresa,Mytheresa: Exclusive Luxury,mytheresa.com GmbH,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.lovevery.mobile.android,Lovevery: Baby & Toddler App,"Lovevery, Inc",nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.dossier.perfumes,Dossier Perfumes,Dossier,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.hcceg.veg.compassionfree,HappyCow - Vegan Food Near You,HappyCow,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.firstview.foundations,First View,First Student Inc.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.mhh.survivor,UrSpace,MHACC,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.yesoulchina.international.bicycle,YESOUL FITNESS,YESOULFITNESS,nutrition_and_body_composition_adjacent,,3,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,1
-com.sevenchairs,Circles: Mental Health Support,Circles Workshops Ltd.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.getfitoapp.fito,"Fito: Fitness Streak, Calorie",Verse Tech,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.appslab.photo.widgetspro,Photo Widget Pro,AppsLab Co.,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.maxkruiswegt.kaizen,Kaizen: Focus & Study Timer,Max Kruiswegt,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,timer_tool,,1
-com.ultrahuman.android,Ultrahuman,Ultrahuman.com,nutrition_and_body_composition_adjacent,,3,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,1
-com.snapdiet,SnapDiet,Pratt Software Inc,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.desertcartnative,desertcart,Desertcart,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-live.hexis.app,Hexis,Applied Behaviour Systems Ltd,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.megathilendeavours.megathil,Megathil,Megathil Endeavours,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.agorify.app,Agorify,Agorify,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-co.shopney.ozarkjyxiiapp,Ozarke,Ozarke E-commerce LLC,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.tykr,Tykr: Confident Investing,Tykr LLC,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.gelato.Optimalprint,Optimalprint: Photo Gifts,Gelato,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.khcreations.nowaste,NoWaste: Food Inventory Lists,KH Creations ApS,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.apposter.bring,b.ring - Easy Health Care,Apposter.inc,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.thehutgroup.ecommerce.myprotein,Myprotein: Fitness & Shopping,THG (The Hut Group),nutrition_and_body_composition_adjacent,,3,False,out_of_scope,other,SHOPPING,1
-com.libas.libas,Libas Collective,Libas Collective Trading LLC,nutrition_and_body_composition_adjacent,,3,False,not_in_first_wave_dataset,other,,1
-com.appetiser.bbr.bodiesbyrachel,Move With Us,Move With Us,nutrition_and_body_composition_adjacent,,8,True,programs_coaching,other,HEALTH_AND_FITNESS,1
-com.voxcinemas.voxcinemasdev,VOX Cinemas,Majid Al Futtaim Cinemas LLC,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.fourthfrontier.biostrip,Frontier X,Fourth Frontier Technologies Private Limited,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.vividseats.android,Vivid Seats | Event Tickets,Vivid Seats,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.naatakflix,Vahaflix - Dramas & Shows,Techcrow Labs,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.amigo.ultimatebudapest,Ultimate Budapest,Ultimate Budapest,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-ai.growth.zipped,NewsCvg: World News Coverage,ENDURRA TECHNOLOGY COMPANY LIMITED,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-au.com.cricket,Cricket Australia Live,Cricket Australia,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.trassion.infinix.xclub,XClub,Transsion Holdings,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.folio3.cattlytics,Cattlytics Beef: Cattle App,Folio3 Software Inc,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.nationalworld.nw,National World News,Iconic Media Group Limited,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.im.worldofcrossstitching,The World of Cross Stitching,Our Media Limited,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.nscatv,NSCA TV,NSCA,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.airborneathletics.dr_dish_player_app,Dr. Dish Player,Airborne Athletics Inc.,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.balaji.alt,"ALTT : Web Series, Short Drama",Developer @ Kutingg,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.magazinecloner.yourhome,Your Home Magazine,Our Media Limited,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.streamisrael,IZZY TV,"Israel Media Group, Inc.",nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-drama.shorts.reel.short.story.tv.films.movies,DramaBay - Short Drama Series,StorySync Inc,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.footage.app,Footage - Stream TV & Dramas,"Beijing Jiaoben Film & TV Co., Ltd.",nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-tbn_mobile.android,TBN+ Christian Streaming,Trinity Broadcasting Networks,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.todaytix.TodayTix,TodayTix – Theatre Tickets,TodayTix,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-ott.peakfightingondemand,Peak Fighting,PeakFighting,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-ps.goldendeveloper.alnoor,Noor Play,MITHAQ MEDIA PRODUCTION,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.shorten,Shorten: Short Drama Series,Shorten,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.racketpal,RacketPal by Sportega,RacketPal,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.wingfield,Wingfield Sports,Wingfield GmbH,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.yawentv.ywshortplay,HoneyReels-Short Drama & Reels,HK YAWEN INFORMATION TECHNOLOGY LIMITED,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.superstarjudo,Fighting Films+,Fighting Films,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.imdb.mobile,IMDb: Movie & TV Show Ratings,IMDb,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.rollingstorm.iamflix,Pure Flix,"PureFlix GAM Holdings, LLC.",nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.free.freeshort,FreeShort,FreeShort,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.flipps.fitetv,TrillerTV: Live Sports,Flipps Media Inc.,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.usatoday.android.news,USA TODAY: US & Breaking News,USA TODAY,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-tv.chaupal.android,Chaupal - Movies & Web Series,BOSNA DIGITAL ENTERTAINMENT PRIVATE LIMITED,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.sightsound,Sight & Sound TV,"Sight & Sound Ministries, Inc.",nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.tqshort.drama,HappyShort,Dramas & Shorts,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.spotme.eventspace,Eventspace by SpotMe,SpotMe,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.ntathome,National Theatre at Home,National Theatre IT,nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.damacproperties.damacagentsapp.android,DAMAC 360,DAMAC PROPERTIES CO (L.L.C),nutrition_and_body_composition_adjacent,,8,False,not_in_first_wave_dataset,other,,1
-com.fitifyapps.bwcardio,HIIT & Cardio Workout,Fitify Apps,nutrition_and_body_composition_adjacent,,3,True,massmarket_home_workout,home_workout,HEALTH_AND_FITNESS,0
-de.gymmittim.trainingstracker,fin fitnesstracker,Gymmittim,nutrition_and_body_composition_adjacent,,3,True,strength_tracker,other,HEALTH_AND_FITNESS,0
-com.jtsstrength.juggernautai,JuggernautAI,Juggernaut Apps,nutrition_and_body_composition_adjacent,,3,True,ai_planner,other,HEALTH_AND_FITNESS,0
-com.puregym,Pure Fitness,Pure Gym Ltd,nutrition_and_body_composition_adjacent,,1,True,gym_chain_member,other,HEALTH_AND_FITNESS,0
-com.sbs.train,MacroFactor Workouts - Tracker,Stronger By Science Technologies LLC,nutrition_and_body_composition_adjacent,,1,True,strength_tracker,nutrition_diet,HEALTH_AND_FITNESS,0
-com.FitCraftStudios.FitCraft,AI Fitness Coach: FitCraft,FitCraft Studios Inc,nutrition_and_body_composition_adjacent,,3,True,ai_planner,other,HEALTH_AND_FITNESS,0
-com.applotictech.flexaura,Flex Aura - AI Fitness App,APPLOTIC TECHNOLOGIES PRIVATE LIMITED,nutrition_and_body_composition_adjacent,,3,True,ai_planner,other,HEALTH_AND_FITNESS,0
-com.squats.fittr,"FITTR: Fitness, Diet & Workout",FITTR - Fitness & Personal Training,nutrition_and_body_composition_adjacent,,3,True,programs_coaching,nutrition_diet,HEALTH_AND_FITNESS,0
-com.thegymfiction.app,Gym Faction: Fitness Diet App,bajarangisoft,nutrition_and_body_composition_adjacent,,3,True,programs_coaching,nutrition_diet,HEALTH_AND_FITNESS,0
+home.fitness.challenge,FitMe: Weight Loss & Pilates,Extramile Limited,diet_weight_loss_and_mixed,,2,False,other_fitness,women_focus,HEALTH_AND_FITNESS,35
+club.symmetry.application,Symmetry: AI Gym Workout Log,Symmetry Dev,diet_weight_loss_and_mixed,,3,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,21
+app.aibod.aibod,Calorii: Workouts & Nutrition,Calorii LLC,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,19
+com.zozo.zozofit,ZOZOFIT: 3D Body Scanner,"ZOZO Apparel USA, Inc.",diet_weight_loss_and_mixed,,1,False,out_of_scope,other,HEALTH_AND_FITNESS,18
+com.walkingyoga.app,Walking Yoga: Walk & Fitness,westfees,diet_weight_loss_and_mixed,,1,False,not_in_first_wave_dataset,running_walking_cycling,HEALTH_AND_FITNESS,18
+com.joincarbon.nutrition,Carbon - Macro Coach & Tracker,Reform LLC,diet_weight_loss_and_mixed,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,17
+com.calorie.counter.food.tracker,Calowise: AI Calorie Tracker,UPLOSS LIMITED,diet_weight_loss_and_mixed,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,15
+com.everdance.everdance,Everdance: Weight Loss Workout,Everdance LLC,diet_weight_loss_and_mixed,,3,False,massmarket_home_workout,home_workout,EDUCATION,13
+com.sbs.diet,MacroFactor - Macro Tracker,Stronger By Science Technologies LLC,diet_weight_loss_and_mixed,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,12
+com.yogainternational.yiapp,Yoga International,"Gaia, Inc.",diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,yoga_stretch_mobility,HEALTH_AND_FITNESS,12
+com.nodiet.app,no.Diet: Mediterranean Diet,westfees,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,12
+dance.workout.home.fitness,Dancebit: Weight Loss Dance,Gismart,diet_weight_loss_and_mixed,,2,False,not_in_first_wave_dataset,home_workout,HEALTH_AND_FITNESS,10
+com.sheikhpublishinginc.calfinity,AI Calorie Counter: Calfinity,ZOLARYS,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,10
+de.fylet.foodlog,FoodLog: IBS & FODMAP Tracker,LogFor.Life,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,9
+app.weglow.v1,WeGLOW: Home Workout for Women,WEGLOW APP LTD,diet_weight_loss_and_mixed,,1,False,massmarket_home_workout,women_focus,HEALTH_AND_FITNESS,8
+com.quvideo.wisemeal,WiseMeal: AI Calorie Tracker,WiseMeal App Team,diet_weight_loss_and_mixed,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,7
+com.eightsleep.eight,Eight Sleep,Eight Sleep,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,7
+ai.calzen.caloriecounter,AI Food Calorie Tracker－CalZen,"42apps, TOO",diet_weight_loss_and_mixed,,2,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,6
+com.hapibrain,HapiBrain,"Amen Clinics, Inc., A Medical Corporation",diet_weight_loss_and_mixed,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,6
+com.fitnow.loseit,Calorie Counter by Lose It!,"FitNow, Inc.",diet_weight_loss_and_mixed,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,6
+com.finalsurge.runtracker,Final Surge,Final Surge,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,6
+com.snapcalorie.alpha002,SnapCalorie AI Calorie Counter,"Perception Labs, Inc.",diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,5
+com.mindfulness.android,Mindfulness.com Meditation App,Mindfulness.com,diet_weight_loss_and_mixed,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,5
+com.claudiadeanworld,Claudia Dean World,Claudia Dean World,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,5
+com.viraldevelopment.calai,Cal AI - Food Calorie Tracker,"Cal AI, Inc.",diet_weight_loss_and_mixed,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,4
+com.xponential.clubpilates,Club Pilates,Xponential Fitness,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,women_focus,HEALTH_AND_FITNESS,4
+co.supp.app,SuppCo: Supplement Scanner,SuppCo,diet_weight_loss_and_mixed,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,4
+com.qingniu.arboleaf,arboleaf,Arboleaf Corporation,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,4
+com.planmyfood.app,Xume: Health Food Scanner App,MAJA Solutions LLP,diet_weight_loss_and_mixed,,1,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,4
+com.fed.smart.oversea,FED Fitness,Feier,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,4
+com.ddpyoga.android,DDP Yoga Fitness & Motivation,DDP YOGA INC,diet_weight_loss_and_mixed,,6,False,other_fitness,yoga_stretch_mobility,HEALTH_AND_FITNESS,4
+com.openreply.pam,Pam App,Pamela Rf,diet_weight_loss_and_mixed,,1,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,3
+ott.speirpilates,Speir On Demand,Speir On Demand,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,3
+com.tenmeya.tenmeyamobile,Tenmeya: Learn & Grow,Tenmeya,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,EDUCATION,3
+com.fitnesslife.keto,Keto Diet: Tracker & Recipes,Keto LifeStyle,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,2
+com.whoop.android,WHOOP,WHOOP,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.makevisible.visible,Visible: Pacing for illness,VisibleHealth,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.humdesapp,Human Design - Humdes,Humdes Limited,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,LIFESTYLE,2
+com.vagustim.vagustimpro,Vagustim: Vagus Activation,Vagustim,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.slytrunk.trashpanda,Trash Panda - Food Scanner,"Trash Panda Technologies, Inc.",diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,2
+com.ce.android.brand.flyfuelfoodco,FLYFUEL,Incentivio Inc.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,2
+com.carolinegirvan.mobile,CGX: Home of Strength Training,CGX,diet_weight_loss_and_mixed,,3,True,programs_coaching,gym_strength,HEALTH_AND_FITNESS,2
+com.anytimefitness.userapp,AF App,"Anytime Fitness, LLC",diet_weight_loss_and_mixed,,3,True,gym_chain_member,other,HEALTH_AND_FITNESS,2
+com.smilingmind.app,Smiling Mind: Mental Wellbeing,Smiling Mind,diet_weight_loss_and_mixed,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,2
+com.app.BELIGHT,BE LIGHT: Calm & Focus Boost,BE LIGHT Now GmbH,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.invaluable.invaluable,Invaluable Auctions: Bid Live,Invaluable,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,SHOPPING,2
+de.work4dogs.TheMantrailingApp,The Mantrailing App,Niklas Kuse,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,SPORTS,2
+com.thehabitproject,Habit Project,The Habit Project,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.flowwow,"Flowwow: flowers, cakes, gifts",LLC FLOWWOW,diet_weight_loss_and_mixed,,1,False,not_in_first_wave_dataset,other,SHOPPING,2
+com.ns412.naturallyslim,Wondr Health,Naturally Slim,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.vald.movehealth,MoveHealth,VALD,diet_weight_loss_and_mixed,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,2
+org.ifsta.instructor9,IFSTA Instructor 9,IFSTA - International Fire Service Training Assoc.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,EDUCATION,2
+com.thebarreteja,Barre Teja,The Barre Teja,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.immediatemedia.wdytyamag,Who Do You Think You Are?,Our Media Limited,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,2
+com.savvytrader.savvytradermobile,Savvy Trader,"Savvy Trader, Inc.",diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,FINANCE,2
+com.wse.newsepick,Newsepick,WSE Infratech,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,EDUCATION,2
+com.xrpllabs.xumm,Xaman: XRP Ledger Wallet,XRPL Labs (The Integrators BV),diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,FINANCE,2
+com.easyfastapp.app,Easy Fast Intermittent Fasting,Samtark,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+skin.care.product.scanner.skincare.cosmetic.ingredient.checker,OnSkin - Skincare Scanner,AIBY Inc.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.pzizz.android,"Pzizz - Sleep, Nap, Focus","Pzizz, Inc.",diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+com.gen.bettermeditation,BetterMe: Mental Health,BetterMe Limited,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.pg.oralb.oralbapp,Oral-B,P&G Health Care,diet_weight_loss_and_mixed,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,1
+com.goosehead.mobile,Goosehead Insurance,"Goosehead Insurance, Inc",diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,FINANCE,1
+com.waterdrop.shopapp,waterdrop® Shopping App,waterdrop®,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,health_tracking,SHOPPING,1
+com.healthyminds,Healthy Minds Program by Humin,Healthy Minds Innovations,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.neris.sixteenpersonalities,16Personalities,16Personalities,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.fandom.playercompanion,D&D Beyond,Wizards of the Coast LLC,diet_weight_loss_and_mixed,,3,False,out_of_scope,other,ENTERTAINMENT,1
+com.joinzoe.results,ZOE Health: AI Food Scanner,ZOE Limited,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+com.storypark.families.android,Storypark for Families,Storypark,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
+org.alphabeet.app,Garden Planner by Fryd,Fryd GmbH,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HOUSE_AND_HOME,1
+org.railstotrails.traillink,"TrailLink: Bike, Run, Walk",Rails-to-Trails Conservancy,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,running_walking_cycling,HEALTH_AND_FITNESS,1
+com.saltlaketribune.android.prod,The Salt Lake Tribune,The Salt Lake Tribune Inc.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+com.vizio.vue.launcher,VIZIO,VIZIO,diet_weight_loss_and_mixed,,1,False,out_of_scope,other,ENTERTAINMENT,1
+com.eco.global.app,ECOVACS HOME,ECOVACS ROBOTICS,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+im.bigc.lively,BIGC-THE SHOW Vote & Bias Live,(주)빅크,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.thewayapp.mobile,The Way: Meditation & Zen,"The Way App, Inc.",diet_weight_loss_and_mixed,,3,False,out_of_scope,other,HEALTH_AND_FITNESS,1
+com.zigam.pwmon,Netzero for Powerwall,Netzero Labs,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,TOOLS,1
+com.mytheresa.app.mytheresa,Mytheresa: Exclusive Luxury,mytheresa.com GmbH,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.lovevery.mobile.android,Lovevery: Baby & Toddler App,"Lovevery, Inc",diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.dossier.perfumes,Dossier Perfumes,Dossier,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.hcceg.veg.compassionfree,HappyCow - Vegan Food Near You,HappyCow,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,TRAVEL_AND_LOCAL,1
+com.firstview.foundations,First View,First Student Inc.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.mhh.survivor,UrSpace,MHACC,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.yesoulchina.international.bicycle,YESOUL FITNESS,YESOULFITNESS,diet_weight_loss_and_mixed,,3,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,1
+com.sevenchairs,Circles: Mental Health Support,Circles Workshops Ltd.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.getfitoapp.fito,"Fito: Fitness Streak, Calorie",Verse Tech,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+com.appslab.photo.widgetspro,Photo Widget Pro,AppsLab Co.,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,PERSONALIZATION,1
+com.maxkruiswegt.kaizen,Kaizen: Focus & Study Timer,Max Kruiswegt,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,timer_tool,PRODUCTIVITY,1
+com.ultrahuman.android,Ultrahuman,Ultrahuman.com,diet_weight_loss_and_mixed,,3,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,1
+com.snapdiet,SnapDiet,Pratt Software Inc,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.desertcartnative,desertcart,Desertcart,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,SHOPPING,1
+live.hexis.app,Hexis,Applied Behaviour Systems Ltd,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.megathilendeavours.megathil,Megathil,Megathil Endeavours,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.agorify.app,Agorify,Agorify,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,EVENTS,1
+co.shopney.ozarkjyxiiapp,Ozarke,Ozarke E-commerce LLC,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.tykr,Tykr: Confident Investing,Tykr LLC,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,FINANCE,1
+com.gelato.Optimalprint,Optimalprint: Photo Gifts,Gelato,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.khcreations.nowaste,NoWaste: Food Inventory Lists,KH Creations ApS,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.apposter.bring,b.ring - Easy Health Care,Apposter.inc,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.thehutgroup.ecommerce.myprotein,Myprotein: Fitness & Shopping,THG (The Hut Group),diet_weight_loss_and_mixed,,3,False,out_of_scope,other,SHOPPING,1
+com.libas.libas,Libas Collective,Libas Collective Trading LLC,diet_weight_loss_and_mixed,,3,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.appetiser.bbr.bodiesbyrachel,Move With Us,Move With Us,diet_weight_loss_and_mixed,,8,True,programs_coaching,other,HEALTH_AND_FITNESS,1
+com.voxcinemas.voxcinemasdev,VOX Cinemas,Majid Al Futtaim Cinemas LLC,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.fourthfrontier.biostrip,Frontier X,Fourth Frontier Technologies Private Limited,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.vividseats.android,Vivid Seats | Event Tickets,Vivid Seats,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,EVENTS,1
+com.naatakflix,Vahaflix - Dramas & Shows,Techcrow Labs,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.amigo.ultimatebudapest,Ultimate Budapest,Ultimate Budapest,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+ai.growth.zipped,NewsCvg: World News Coverage,ENDURRA TECHNOLOGY COMPANY LIMITED,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+au.com.cricket,Cricket Australia Live,Cricket Australia,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,SPORTS,1
+com.trassion.infinix.xclub,XClub,Transsion Holdings,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,SOCIAL,1
+com.folio3.cattlytics,Cattlytics Beef: Cattle App,Folio3 Software Inc,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.nationalworld.nw,National World News,Iconic Media Group Limited,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+com.im.worldofcrossstitching,The World of Cross Stitching,Our Media Limited,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+com.nscatv,NSCA TV,NSCA,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.airborneathletics.dr_dish_player_app,Dr. Dish Player,Airborne Athletics Inc.,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.balaji.alt,"ALTT : Web Series, Short Drama",Developer @ Kutingg,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.magazinecloner.yourhome,Your Home Magazine,Our Media Limited,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+com.streamisrael,IZZY TV,"Israel Media Group, Inc.",diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+drama.shorts.reel.short.story.tv.films.movies,DramaBay - Short Drama Series,StorySync Inc,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.footage.app,Footage - Stream TV & Dramas,"Beijing Jiaoben Film & TV Co., Ltd.",diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+tbn_mobile.android,TBN+ Christian Streaming,Trinity Broadcasting Networks,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.todaytix.TodayTix,TodayTix – Theatre Tickets,TodayTix,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,EVENTS,1
+ott.peakfightingondemand,Peak Fighting,PeakFighting,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+ps.goldendeveloper.alnoor,Noor Play,MITHAQ MEDIA PRODUCTION,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.shorten,Shorten: Short Drama Series,Shorten,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.racketpal,RacketPal by Sportega,RacketPal,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,SPORTS,1
+com.wingfield,Wingfield Sports,Wingfield GmbH,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,SPORTS,1
+com.yawentv.ywshortplay,HoneyReels-Short Drama & Reels,HK YAWEN INFORMATION TECHNOLOGY LIMITED,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.superstarjudo,Fighting Films+,Fighting Films,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,SPORTS,1
+com.imdb.mobile,IMDb: Movie & TV Show Ratings,IMDb,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.rollingstorm.iamflix,Pure Flix,"PureFlix GAM Holdings, LLC.",diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.free.freeshort,FreeShort,FreeShort,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.flipps.fitetv,TrillerTV: Live Sports,Flipps Media Inc.,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.usatoday.android.news,USA TODAY: US & Breaking News,USA TODAY,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+tv.chaupal.android,Chaupal - Movies & Web Series,BOSNA DIGITAL ENTERTAINMENT PRIVATE LIMITED,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.sightsound,Sight & Sound TV,"Sight & Sound Ministries, Inc.",diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.tqshort.drama,HappyShort,Dramas & Shorts,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.spotme.eventspace,Eventspace by SpotMe,SpotMe,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.ntathome,National Theatre at Home,National Theatre IT,diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.damacproperties.damacagentsapp.android,DAMAC 360,DAMAC PROPERTIES CO (L.L.C),diet_weight_loss_and_mixed,,8,False,not_in_first_wave_dataset,other,HOUSE_AND_HOME,1
+com.fitifyapps.bwcardio,HIIT & Cardio Workout,Fitify Apps,diet_weight_loss_and_mixed,,3,True,massmarket_home_workout,home_workout,HEALTH_AND_FITNESS,0
+de.gymmittim.trainingstracker,fin fitnesstracker,Gymmittim,diet_weight_loss_and_mixed,,3,True,strength_tracker,other,HEALTH_AND_FITNESS,0
+com.jtsstrength.juggernautai,JuggernautAI,Juggernaut Apps,diet_weight_loss_and_mixed,,3,True,ai_planner,other,HEALTH_AND_FITNESS,0
+com.puregym,Pure Fitness,Pure Gym Ltd,diet_weight_loss_and_mixed,,1,True,gym_chain_member,other,HEALTH_AND_FITNESS,0
+com.sbs.train,MacroFactor Workouts - Tracker,Stronger By Science Technologies LLC,diet_weight_loss_and_mixed,,1,True,strength_tracker,nutrition_diet,HEALTH_AND_FITNESS,0
+com.FitCraftStudios.FitCraft,AI Fitness Coach: FitCraft,FitCraft Studios Inc,diet_weight_loss_and_mixed,,3,True,ai_planner,other,HEALTH_AND_FITNESS,0
+com.applotictech.flexaura,Flex Aura - AI Fitness App,APPLOTIC TECHNOLOGIES PRIVATE LIMITED,diet_weight_loss_and_mixed,,3,True,ai_planner,other,HEALTH_AND_FITNESS,0
+com.squats.fittr,"FITTR: Fitness, Diet & Workout",FITTR - Fitness & Personal Training,diet_weight_loss_and_mixed,,3,True,programs_coaching,nutrition_diet,HEALTH_AND_FITNESS,0
+com.thegymfiction.app,Gym Faction: Fitness Diet App,bajarangisoft,diet_weight_loss_and_mixed,,3,True,programs_coaching,nutrition_diet,HEALTH_AND_FITNESS,0
 com.claytonindustries.parkrun,parkrun Official,parkrun Global,timers_and_utilities,,3,False,other_fitness,other,HEALTH_AND_FITNESS,14
 com.elcoach.me,ElCoach - Workout & Meal plans,"ElCoach, Inc",timers_and_utilities,,7,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,13
 com.lodecom.apps.deciplusmember,Xplor Active,LODECOM,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,9
@@ -505,7 +505,7 @@ com.garageapp.alarmchallenges,Challenges Alarm Clock,Garage App Co,timers_and_ut
 com.starmax.runmefit,"Runmefit – Walk, Sleep, Health",Runmefit,timers_and_utilities,,3,False,wearable_platform_equipment,running_walking_cycling,HEALTH_AND_FITNESS,3
 com.boostedproductivity.app,Boosted Time Tracker,Boosted Productivity,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,2
 tech.truestudio.tuner.ukuleletuner,Ukulele Tuner,TrueStudio,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,TOOLS,2
-com.sierrachica.fitboxing,GoHit - Kickboxing Workouts,Sierra Chica Software SL,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,2
+com.sierrachica.fitboxing,GoHit - Kickboxing Workouts,Sierra Chica Software SL,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.humand.demo,Humand,Humand,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,COMMUNICATION,2
 com.crrepa.band.dafit,Da Fit,MO YOUNG LIMITED,timers_and_utilities,,5,False,wearable_platform_equipment,other,SPORTS,2
 tech.miidii.offscreen_android,OffScreen - Less Screen Time,Miidii Tech,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
@@ -526,67 +526,67 @@ com.weekly.app,My Tasks: Planner & To-Do List,My Tasks,timers_and_utilities,,8,F
 com.stoicroutine.stoic,stoic. journal & habit tracker,Stoic app inc.,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 meditofoundation.medito,Medito: Meditation & Sleep,"Medito for Mindfulness, Meditation and Sleep",timers_and_utilities,,5,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,2
 com.factorialhr.factorialapp,Factorial,Factorial Team,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,TOOLS,2
-com.toggl.giskard,Toggl Track - Time Tracking,Toggl.com,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.mysteryhike.mystery_hike,MysteryHike: Travel & Explore,MysteryTech,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-io.onesoil.scouting,OneSoil Scouting: Farming Tool,OneSoil,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.mynoise.mynoise,myNoise - The Soundscape App,myNoise BV,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.cannondale.app,Cannondale,Cannondale Bikes,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
+com.toggl.giskard,Toggl Track - Time Tracking,Toggl.com,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.mysteryhike.mystery_hike,MysteryHike: Travel & Explore,MysteryTech,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+io.onesoil.scouting,OneSoil Scouting: Farming Tool,OneSoil,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.mynoise.mynoise,myNoise - The Soundscape App,myNoise BV,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.cannondale.app,Cannondale,Cannondale Bikes,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 com.thestepupapp.stepup,StepUp Pedometer Step Counter,StepUp Inc,timers_and_utilities,,5,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-com.jwantplan.mealplanner,MealLog - Meal Planner,j.wantplan,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,,1
+com.jwantplan.mealplanner,MealLog - Meal Planner,j.wantplan,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
 com.trekbikes.rideclubplus,Trek Ride Club,Trek Bikes,timers_and_utilities,,5,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-com.kakaku.tabelog.tourists,Tabelog - Food Guide in Japan,"Kakaku.com, Inc.",timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.hotmart.sparkle,Hotmart,Hotmart Company,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
+com.kakaku.tabelog.tourists,Tabelog - Food Guide in Japan,"Kakaku.com, Inc.",timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.hotmart.sparkle,Hotmart,Hotmart Company,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
 com.urbansportsclub,Urban Sports Club,Urban Sports GmbH,timers_and_utilities,,1,False,gym_chain_member,other,HEALTH_AND_FITNESS,1
-dev.giall.timelog,Timelog - Goal & Time Tracker,CodeGamma Technologies,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.rauscha.apps.timesheet,Timesheet - Work Time Tracker,Timesheet - Mobile Time Tracking OG,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-asn.ark.amazfitwatches,Amazfit GTR 4 GTS 4 WatchFaces,Mi Band Watch Face Maker,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-ua.napps.scorekeeper,Score Counter: Count Anything,napps,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,,1
-com.graspery.www.sink_timer.sink_timer,Daypad - Simple Time Tracker,Graspery,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-weather.alert.storm.radar,Weather Forecast,KX Camera Team,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.lose.weight.intermittent.fasting.tracker.x,Intermittent Fasting Tracker X,One Music Player,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,,1
+dev.giall.timelog,Timelog - Goal & Time Tracker,CodeGamma Technologies,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.rauscha.apps.timesheet,Timesheet - Work Time Tracker,Timesheet - Mobile Time Tracking OG,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+asn.ark.amazfitwatches,Amazfit GTR 4 GTS 4 WatchFaces,Mi Band Watch Face Maker,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+ua.napps.scorekeeper,Score Counter: Count Anything,napps,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,TOOLS,1
+com.graspery.www.sink_timer.sink_timer,Daypad - Simple Time Tracker,Graspery,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+weather.alert.storm.radar,Weather Forecast,KX Camera Team,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,WEATHER,1
+com.lose.weight.intermittent.fasting.tracker.x,Intermittent Fasting Tracker X,One Music Player,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
 com.sleepmonitor.aio,Sleep Monitor: Sleep Tracker,Fasting APP Group,timers_and_utilities,,5,False,out_of_scope,health_tracking,HEALTH_AND_FITNESS,1
-com.app.caloriecounter,Calosync AI - Calorie Counter,CaloSyncAI.com,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,,1
+com.app.caloriecounter,Calosync AI - Calorie Counter,CaloSyncAI.com,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
 com.slydroid.watch,Tabata Interval HIIT Timer,Slydroid Development,timers_and_utilities,,5,False,niche_discipline,timer_tool,HEALTH_AND_FITNESS,1
-me.clockify.android,Clockify — Time Tracker,CAKE.com Inc,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.digital.analog.antique.clockwally,Smart Watch - Clock Wallpaper,One Music Player,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
+me.clockify.android,Clockify — Time Tracker,CAKE.com Inc,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.digital.analog.antique.clockwally,Smart Watch - Clock Wallpaper,One Music Player,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PERSONALIZATION,1
 com.pedometer.stepcounter.tracker,Step counter - Pedometer App,"WELLY TECH., JSC",timers_and_utilities,,5,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-com.maize.digitalClock,Digital Clock Widget,Maize,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.munice.miraclenight_android,Renight: AI Sleep Sounds,Munice inc.,timers_and_utilities,,5,False,not_in_first_wave_dataset,health_tracking,,1
-com.google.android.deskclock,Clock,Google LLC,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.knowt.app,Knowt: AI Flashcards & Notes,Knowt,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.pallo.passiontimerscoped,YPT - Study Timer & Tracker,Pallo Inc,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,,1
-com.better.alarm,Simple Alarm Clock,Yuriy Kulikov,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-xo.pixels.mr.screamy.alarm,Mr. Screamy - Loud Alarm Clock,XO Pixels,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-sk.mildev84.agendareminder,Calendar Widget: Month/Agenda,Milan Sillik,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.cetinkaya.time_balance,Pomodoro Focus Timer: Balance,Ufuk Cetinkaya,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,,1
-com.tonestro.trumpet,Trumpet Lessons - tonestro,tonestro,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.mapmyride.android2,Map My Ride With GPS Tracker,"MapMyFitness, Inc.",timers_and_utilities,,5,False,not_in_first_wave_dataset,running_walking_cycling,,1
+com.maize.digitalClock,Digital Clock Widget,Maize,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,TOOLS,1
+com.munice.miraclenight_android,Renight: AI Sleep Sounds,Munice inc.,timers_and_utilities,,5,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+com.google.android.deskclock,Clock,Google LLC,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,TOOLS,1
+com.knowt.app,Knowt: AI Flashcards & Notes,Knowt,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.pallo.passiontimerscoped,YPT - Study Timer & Tracker,Pallo Inc,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,EDUCATION,1
+com.better.alarm,Simple Alarm Clock,Yuriy Kulikov,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,TOOLS,1
+xo.pixels.mr.screamy.alarm,Mr. Screamy - Loud Alarm Clock,XO Pixels,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,TOOLS,1
+sk.mildev84.agendareminder,Calendar Widget: Month/Agenda,Milan Sillik,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.cetinkaya.time_balance,Pomodoro Focus Timer: Balance,Ufuk Cetinkaya,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,PRODUCTIVITY,1
+com.tonestro.trumpet,Trumpet Lessons - tonestro,tonestro,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.mapmyride.android2,Map My Ride With GPS Tracker,"MapMyFitness, Inc.",timers_and_utilities,,5,False,not_in_first_wave_dataset,running_walking_cycling,HEALTH_AND_FITNESS,1
 com.ridewithgps.mobile,Ride with GPS: Bike Navigation,Ride with GPS,timers_and_utilities,,5,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-com.tonestro.tuba,Tuba Lessons - tonestro,tonestro,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.casio.wac_app,CASIO WATCHES,"CASIO COMPUTER CO., LTD.",timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.tonestro.trombone,Trombone Lessons - tonestro,tonestro,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.amplenote,Amplenote,Alloy.dev,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-app.avocation.avocation,Avocation Goal & Habit Tracker,Mindvoll,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.shikudo.focusapp.google,Striving: Pomodoro focus timer,Shikudo - Walking and Focus Games,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,,1
-com.abdula.pranabreath,"Prana Breath: Meditation, Calm",Oleksandr Albul,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.ruguoapp.otterlife,OtterLife,YIFU,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-ru.mybook,MyBook: books and audiobooks,Litres Operations,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.dejiapps.a4do,4.Do: Task & To Do List,Deji Apps,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.smartdongschool.dotetimer,Dote Timer - Time Management,Smartdong School,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,,1
-net.nutrilio,AI Calorie Counter: Nutrilio,Habitics,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,,1
-org.stepic.droid,Stepik: online courses,Stepik,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.albul.timeplanner,Time Planner: Schedule & Tasks,Oleksandr Albul,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
-com.dayoneapp.dayone,Day One Diary: Daily Journal,"Automattic, Inc",timers_and_utilities,,5,False,not_in_first_wave_dataset,other,,1
+com.tonestro.tuba,Tuba Lessons - tonestro,tonestro,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.casio.wac_app,CASIO WATCHES,"CASIO COMPUTER CO., LTD.",timers_and_utilities,,5,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.tonestro.trombone,Trombone Lessons - tonestro,tonestro,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.amplenote,Amplenote,Alloy.dev,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+app.avocation.avocation,Avocation Goal & Habit Tracker,Mindvoll,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.shikudo.focusapp.google,Striving: Pomodoro focus timer,Shikudo - Walking and Focus Games,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,PRODUCTIVITY,1
+com.abdula.pranabreath,"Prana Breath: Meditation, Calm",Oleksandr Albul,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.ruguoapp.otterlife,OtterLife,YIFU,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+ru.mybook,MyBook: books and audiobooks,Litres Operations,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,BOOKS_AND_REFERENCE,1
+com.dejiapps.a4do,4.Do: Task & To Do List,Deji Apps,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.smartdongschool.dotetimer,Dote Timer - Time Management,Smartdong School,timers_and_utilities,,5,False,not_in_first_wave_dataset,timer_tool,PRODUCTIVITY,1
+net.nutrilio,AI Calorie Counter: Nutrilio,Habitics,timers_and_utilities,,5,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+org.stepic.droid,Stepik: online courses,Stepik,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.albul.timeplanner,Time Planner: Schedule & Tasks,Oleksandr Albul,timers_and_utilities,,5,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.dayoneapp.dayone,Day One Diary: Daily Journal,"Automattic, Inc",timers_and_utilities,,5,False,not_in_first_wave_dataset,other,LIFESTYLE,1
 com.basicfit.trainingApp,Basic-Fit,Basic-Fit,timers_and_utilities,,3,True,gym_chain_member,other,HEALTH_AND_FITNESS,1
 com.topstep.fitcloudpro,FitCloudPro,topstep,timers_and_utilities,,3,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,1
-com.dyson.mobile.android,MyDyson™,Dyson Ltd,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.grupet.web.app,Untis,Untis GmbH,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.stt.android.suunto,Suunto,Suunto,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.yf.smart.coros.dist,COROS,"COROS Wearables, Inc.",timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.radioplayer.mobile,Radioplayer - Radio & Podcast,Radioplayer Worldwide,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.amazon.relay,Amazon Relay,Amazon Mobile LLC,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.universalstudios.orlandoresort,Universal Orlando Resort,"NBCUniversal Media, LLC",timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
-com.chargemap_beta.android,Chargemap - Charging stations,Chargemap,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,,1
+com.dyson.mobile.android,MyDyson™,Dyson Ltd,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.grupet.web.app,Untis,Untis GmbH,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.stt.android.suunto,Suunto,Suunto,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.yf.smart.coros.dist,COROS,"COROS Wearables, Inc.",timers_and_utilities,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.radioplayer.mobile,Radioplayer - Radio & Podcast,Radioplayer Worldwide,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,MUSIC_AND_AUDIO,1
+com.amazon.relay,Amazon Relay,Amazon Mobile LLC,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.universalstudios.orlandoresort,Universal Orlando Resort,"NBCUniversal Media, LLC",timers_and_utilities,,3,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.chargemap_beta.android,Chargemap - Charging stations,Chargemap,timers_and_utilities,,3,False,not_in_first_wave_dataset,other,MAPS_AND_NAVIGATION,1
 cc.dreamspark.intervaltimer,Interval Timer,dreamspark,timers_and_utilities,,5,True,niche_discipline,timer_tool,HEALTH_AND_FITNESS,0
 com.brucemax.boxintervals,Boxing Interval Timer,Brucemax,timers_and_utilities,,5,True,niche_discipline,timer_tool,HEALTH_AND_FITNESS,0
 pro.godok.gymwork,Gymwork: Workout Tracker Log,짐워크,timers_and_utilities,,5,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,0
@@ -614,105 +614,105 @@ com.nb.benefitspro,Benefits Pro,"NationsBenefits, LLC",us_gym_chains_and_local_s
 com.ifs.mobilebanking.fiid3164,ECU Mobile,EASTMAN CREDIT UNION,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,2
 com.medco.medcopharmacy,Express Scripts,"Express Scripts, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,MEDICAL,2
 com.frontier.selfserve,MyFrontier,Frontier - A Verizon company,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,COMMUNICATION,2
-co.legion.client,Legion Workforce Engagement,Legion Technologies,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
+co.legion.client,Legion Workforce Engagement,Legion Technologies,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,BUSINESS,2
 com.ideawork.icrunch,Crunch Fitness,Crunch Gym,us_gym_chains_and_local_services,,4,True,gym_chain_member,other,HEALTH_AND_FITNESS,2
-com.toasttab.consumer,Toast - Local Restaurants,"Toast, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
-com.dollywood.parkguide,Dollywood Parks & Resorts,Herschend Family Entertainment,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
-com.mysalesforce.mycommunity.C00D6g000000DEMvEAO.A0OT3p000000CaRIGA0,Grifols Plasma Donor Hub,GRIFOLS SA,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
-com.fredmeyer.mobile,Fred Meyer,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
+com.toasttab.consumer,Toast - Local Restaurants,"Toast, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,2
+com.dollywood.parkguide,Dollywood Parks & Resorts,Herschend Family Entertainment,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,ENTERTAINMENT,2
+com.mysalesforce.mycommunity.C00D6g000000DEMvEAO.A0OT3p000000CaRIGA0,Grifols Plasma Donor Hub,GRIFOLS SA,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,MEDICAL,2
+com.fredmeyer.mobile,Fred Meyer,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,2
 com.dierbergs.prod,Dierbergs,Dierbergs Markets,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,2
-com.cafezupasres.co,Cafe Zupas,"Order Ahead, Delivery, Rewards",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
-com.coopershawkwinery.mobileapp,Cooper's Hawk,Cooper's Hawk Winery & Restaurant,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
-com.kingsoopers.mobile,King Soopers,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
-com.officedepot.mobile.ui,Office Depot®- Rewards & Deals,Office Depot LLC.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,2
+com.cafezupasres.co,Cafe Zupas,"Order Ahead, Delivery, Rewards",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,2
+com.coopershawkwinery.mobileapp,Cooper's Hawk,Cooper's Hawk Winery & Restaurant,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,2
+com.kingsoopers.mobile,King Soopers,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,2
+com.officedepot.mobile.ui,Office Depot®- Rewards & Deals,Office Depot LLC.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,2
 epic.mychart.android,MyChart,Epic Systems Corporation,us_gym_chains_and_local_services,,4,False,out_of_scope,other,MEDICAL,1
-com.xfinity.digitalhome,Xfinity,Comcast,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
+com.xfinity.digitalhome,Xfinity,Comcast,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
 com.cvs.launchers.cvs,CVS Health,CVS Pharmacy,us_gym_chains_and_local_services,,4,False,out_of_scope,other,MEDICAL,1
-com.bbbus.bbbus,BBBUS COM,BBBus,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.nestle.us.purina.fellowshipapp,myPurina – Pet Rewards & Care,Nestlé Purina Petcare,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.vytal.vytalconsumerapp,Vytal,VYTAL | Smart & Sustainable Packaging,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
+com.bbbus.bbbus,BBBUS COM,BBBus,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,AUTO_AND_VEHICLES,1
+com.nestle.us.purina.fellowshipapp,myPurina – Pet Rewards & Care,Nestlé Purina Petcare,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.vytal.vytalconsumerapp,Vytal,VYTAL | Smart & Sustainable Packaging,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
 com.konylabs.capitalone,Capital One Mobile,"Capital One Services, LLC",us_gym_chains_and_local_services,,4,False,out_of_scope,other,FINANCE,1
-org.adblockplus.browser,Adblock Browser: Fast & Secure,Adblock Plus Apps,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.DailyPay.DailyPay,DailyPay On-Demand Pay,DailyPay Inc,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.usps.id45833,Informed Delivery® Mobile,United States Postal Service®,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.step.step,Step: All-In-One Money App,"Step Mobile, Inc",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.guidedchoice.iiinickels,"3Nickels: Invest, Budget, Save",3Nickels,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.trycaviar.customer,Caviar - Order Food Delivery,"Caviar, Inc",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.kroger.mobile,Kroger,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.safeway.client.android.shaws,Shaw's Deals & Delivery,"Albertsons Companies, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.imperfectfoods,Imperfect Foods-Grocery App,Imperfect Foods,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.baylert,Alerts for eBay: Dealerts,GetWipfIt LLC,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.intuit.turbotax.mobile,TurboTax: File Your Tax Return,Intuit Inc,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
+org.adblockplus.browser,Adblock Browser: Fast & Secure,Adblock Plus Apps,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,COMMUNICATION,1
+com.DailyPay.DailyPay,DailyPay On-Demand Pay,DailyPay Inc,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.usps.id45833,Informed Delivery® Mobile,United States Postal Service®,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.step.step,Step: All-In-One Money App,"Step Mobile, Inc",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.guidedchoice.iiinickels,"3Nickels: Invest, Budget, Save",3Nickels,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.trycaviar.customer,Caviar - Order Food Delivery,"Caviar, Inc",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.kroger.mobile,Kroger,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.safeway.client.android.shaws,Shaw's Deals & Delivery,"Albertsons Companies, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.imperfectfoods,Imperfect Foods-Grocery App,Imperfect Foods,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,SHOPPING,1
+com.baylert,Alerts for eBay: Dealerts,GetWipfIt LLC,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.intuit.turbotax.mobile,TurboTax: File Your Tax Return,Intuit Inc,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
 com.costco.app.android,Costco Wholesale,Costco Wholesale,us_gym_chains_and_local_services,,4,False,out_of_scope,other,SHOPPING,1
 io.a24go.android.dev,24GO by 24 Hour Fitness,Muuv Solutions LLC,us_gym_chains_and_local_services,,4,True,gym_chain_member,other,HEALTH_AND_FITNESS,1
-com.estmob.android.sendy.app,Rakuten Drive (Transfer&Cloud),"Rakuten Mobile, INC.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.optum.rx,OptumRx,Optum Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.brighthouse.mybhn,My Spectrum,Charter/Spectrum,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.grameen.members,My Grameen,Grameen America Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.tmobile.services.nameid,T-Mobile Scam Shield,T-Mobile USA,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.livelyme.lively,Lively Benefits,Lively HSA,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.ally.MobileBanking,"Ally: Bank, Auto & Invest",Ally Financial,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.careit.careitapp,Careit Food Donation & Rescue,Careit,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.farmers.ifarmers,Farmers Insurance Inc.,Farmers Group Inc,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.prosper.borrower.mobile,Prosper: Personal Loans,"Prosper Marketplace, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.vzbusiness,My Verizon For Business,Verizon Consumer Group,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.gusto.money,Gusto Mobile,"Gusto, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.citizensbank.androidapp,Citizens Bank Mobile Banking,"Citizens Bank, N.A.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
+com.estmob.android.sendy.app,Rakuten Drive (Transfer&Cloud),"Rakuten Mobile, INC.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.optum.rx,OptumRx,Optum Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,MEDICAL,1
+com.brighthouse.mybhn,My Spectrum,Charter/Spectrum,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,TOOLS,1
+com.grameen.members,My Grameen,Grameen America Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.tmobile.services.nameid,T-Mobile Scam Shield,T-Mobile USA,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,COMMUNICATION,1
+com.livelyme.lively,Lively Benefits,Lively HSA,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.ally.MobileBanking,"Ally: Bank, Auto & Invest",Ally Financial,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.careit.careitapp,Careit Food Donation & Rescue,Careit,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.farmers.ifarmers,Farmers Insurance Inc.,Farmers Group Inc,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.prosper.borrower.mobile,Prosper: Personal Loans,"Prosper Marketplace, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.vzbusiness,My Verizon For Business,Verizon Consumer Group,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.gusto.money,Gusto Mobile,"Gusto, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.citizensbank.androidapp,Citizens Bank Mobile Banking,"Citizens Bank, N.A.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
 com.fullscript.mobile,Fullscript,Fullscript,us_gym_chains_and_local_services,,4,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.uhaul.android.myuhaul,U-Haul: Moving Made Easier®,U-Haul International,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.google.android.apps.fiber.myfiber,gFiber: The Google Fiber App,Google Fiber Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.frostbank.android,Frost Bank,Frost,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.publicstorage.officialapp,Public Storage,Public Storage Apps,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.walmart.android.b2b,Walmart Business: B2B Shopping,Walmart,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.bakersplus.mobile,Baker’s,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.relaypro.app,Relay | Communicator,"Relay, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.vestwell.app,Vestwell,Vestwell Holdings Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.chipotle.ordering,Chipotle,Chipotle Mexican Grill,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
+com.uhaul.android.myuhaul,U-Haul: Moving Made Easier®,U-Haul International,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.google.android.apps.fiber.myfiber,gFiber: The Google Fiber App,Google Fiber Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,TOOLS,1
+com.frostbank.android,Frost Bank,Frost,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.publicstorage.officialapp,Public Storage,Public Storage Apps,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.walmart.android.b2b,Walmart Business: B2B Shopping,Walmart,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.bakersplus.mobile,Baker’s,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.relaypro.app,Relay | Communicator,"Relay, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,COMMUNICATION,1
+com.vestwell.app,Vestwell,Vestwell Holdings Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.chipotle.ordering,Chipotle,Chipotle Mexican Grill,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
 com.wf.wellsfargomobile,Wells Fargo Mobile®,Wells Fargo Mobile,us_gym_chains_and_local_services,,4,False,out_of_scope,other,FINANCE,1
-com.olo.dairyqueen.production,Dairy Queen® Food & Treats,International Dairy Queen®️,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,,1
-co.tapcart.app.id_KCI9elLqNV,Jamie Kay USA,Jamie Kay Official,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.mercatustechnologies.smartfinal,Smart & Final,Smart & Final Stores LLC,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.kfc.us.mobile,KFC US: Ordering & Delivery,KFC US,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.vanguard,"Vanguard: Save, Invest, Retire","The Vanguard Group, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.freshthyme.app.android,Fresh Thyme Market,Fresh Thyme Farmers Market,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.panera.bread,Panera Bread,Panera Bread,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.choptsalad.choptsalad.android.app,CHOPT,Chop't Creative Salad Company,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.thanx.choolaah,Choolaah Ordering,Thanx,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.frysfood.mobile,Fry’s,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-wb.mobile.cx.client.droid,Whataburger,Whataburger,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.subway.mobile.subwayapp03,Subway®,SUBWAY Restaurants,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.arbys.android.arbysapp,Arby’s - Pickup or Delivery,"Arby's Restaurant Group, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.bmoharris.digital,BMO Digital Banking,BMO Bank National Association,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.gerbes.mobile,Gerbes,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.ce.android.brand.barrelhouse,Barrel House,Barrel House,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.tropicalsmoothie.tropicalsmoothiecafe.android.app,Tropical Smoothie Cafe,Tropical Smoothie Cafe,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.fandango.regal,Regal: Tickets and Showtimes,Regal Cinemas,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.instacart.shopper,Instacart Shopper: Earn money,Instacart,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.geico.mobile,GEICO Mobile - Car Insurance,GEICO Insurance,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.picknsave.mobile,Pick 'n Save,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.tdbank,TD Bank (US),"TD Bank, N.A.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.smithsfoodanddrug.mobile,Smith's,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.seamlessweb.android.view,Seamless: Local Food Delivery,Seamless,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.marianos.android,Marianos,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.olo.wafflehouse,Waffle House Ordering,Waffle House,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.ten.mtodplay,MotorTrend,"Hearst Communications, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.pictarine.photoprint.cvs,Picta x CVS Photo Print,Pictarine - Printing Photos,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.darden.mobile.yardhouse,Yard House,"Darden Restaurants, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.acehardware.rewards,Ace Hardware: Home Improvement,Ace Hardware Corporation,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-co.tapcart.app.id_n06PA1ylPa,Bully Bunches US,BB USA INC,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.flowers1800.androidapp2,1800Flowers: Flowers & Gifts,1-800-flowers.com,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.roomstogo.dealstogo,Rooms To Go,"Roomstogo.Com, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-co.shopney.bartlettarboristsupply,Bartlett Arborist Supply,Bartlett Arborist Supply,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.gap.mobile.oldnavy,Old Navy: Fashion at a Value!,Gap Official,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-co.grove.android,Grove Collaborative,Grove Co,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.gopetplan.petplanclaims,Fetch Pet Insurance,Fetch Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-io.ionic.seed2spoon,Seed to Spoon - Garden Planner,From Seed to Spoon,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.hellobb.app,HelloWish,HelloBB,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.trubeacon.scooters_mobile_android,Scooter's Coffee,Scooter's Coffee,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.tryperdiem.wh.tikkashack,Tikka Shack,"Per Diem Subscriptions, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-com.fifthfinger.clients.joann,JOANN - Shopping & Crafts,Jo-Ann Stores,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
-net.foodsco.mobile,Foods Co,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.qfc.mobile,QFC,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,,1
+com.olo.dairyqueen.production,Dairy Queen® Food & Treats,International Dairy Queen®️,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+co.tapcart.app.id_KCI9elLqNV,Jamie Kay USA,Jamie Kay Official,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.mercatustechnologies.smartfinal,Smart & Final,Smart & Final Stores LLC,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.kfc.us.mobile,KFC US: Ordering & Delivery,KFC US,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.vanguard,"Vanguard: Save, Invest, Retire","The Vanguard Group, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.freshthyme.app.android,Fresh Thyme Market,Fresh Thyme Farmers Market,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.panera.bread,Panera Bread,Panera Bread,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.choptsalad.choptsalad.android.app,CHOPT,Chop't Creative Salad Company,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.thanx.choolaah,Choolaah Ordering,Thanx,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.frysfood.mobile,Fry’s,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+wb.mobile.cx.client.droid,Whataburger,Whataburger,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.subway.mobile.subwayapp03,Subway®,SUBWAY Restaurants,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.arbys.android.arbysapp,Arby’s - Pickup or Delivery,"Arby's Restaurant Group, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.bmoharris.digital,BMO Digital Banking,BMO Bank National Association,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.gerbes.mobile,Gerbes,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.ce.android.brand.barrelhouse,Barrel House,Barrel House,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.tropicalsmoothie.tropicalsmoothiecafe.android.app,Tropical Smoothie Cafe,Tropical Smoothie Cafe,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.fandango.regal,Regal: Tickets and Showtimes,Regal Cinemas,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.instacart.shopper,Instacart Shopper: Earn money,Instacart,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.geico.mobile,GEICO Mobile - Car Insurance,GEICO Insurance,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.picknsave.mobile,Pick 'n Save,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.tdbank,TD Bank (US),"TD Bank, N.A.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FINANCE,1
+com.smithsfoodanddrug.mobile,Smith's,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.seamlessweb.android.view,Seamless: Local Food Delivery,Seamless,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.marianos.android,Marianos,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.olo.wafflehouse,Waffle House Ordering,Waffle House,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.ten.mtodplay,MotorTrend,"Hearst Communications, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.pictarine.photoprint.cvs,Picta x CVS Photo Print,Pictarine - Printing Photos,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.darden.mobile.yardhouse,Yard House,"Darden Restaurants, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.acehardware.rewards,Ace Hardware: Home Improvement,Ace Hardware Corporation,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+co.tapcart.app.id_n06PA1ylPa,Bully Bunches US,BB USA INC,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.flowers1800.androidapp2,1800Flowers: Flowers & Gifts,1-800-flowers.com,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.roomstogo.dealstogo,Rooms To Go,"Roomstogo.Com, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+co.shopney.bartlettarboristsupply,Bartlett Arborist Supply,Bartlett Arborist Supply,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.gap.mobile.oldnavy,Old Navy: Fashion at a Value!,Gap Official,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+co.grove.android,Grove Collaborative,Grove Co,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.gopetplan.petplanclaims,Fetch Pet Insurance,Fetch Inc.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+io.ionic.seed2spoon,Seed to Spoon - Garden Planner,From Seed to Spoon,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,HOUSE_AND_HOME,1
+com.hellobb.app,HelloWish,HelloBB,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.trubeacon.scooters_mobile_android,Scooter's Coffee,Scooter's Coffee,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.tryperdiem.wh.tikkashack,Tikka Shack,"Per Diem Subscriptions, Inc.",us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.fifthfinger.clients.joann,JOANN - Shopping & Crafts,Jo-Ann Stores,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
+net.foodsco.mobile,Foods Co,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,nutrition_diet,SHOPPING,1
+com.qfc.mobile,QFC,The Kroger Co.,us_gym_chains_and_local_services,,4,False,not_in_first_wave_dataset,other,SHOPPING,1
 com.lafitness.lafitness,LA Fitness Mobile,"Fitness International, LLC",us_gym_chains_and_local_services,,4,True,gym_chain_member,other,HEALTH_AND_FITNESS,0
 com.asanayoga.asanarebel,Asana Rebel: Get in Shape,Asana Rebel,wellness_classes_and_mindfulness,,1,False,out_of_scope,other,LIFESTYLE,50
 com.liftosaur.www.twa,Liftosaur: Scriptable Workouts,Liftosaur,wellness_classes_and_mindfulness,,6,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,17
@@ -738,76 +738,76 @@ com.dancemasterclass.DanceMasterclass2,DANCE MASTERCLASS,Dance Masterclass,welln
 com.ginger,Headspace Care (Ginger),"Headspace Care (formerly Ginger.io, Inc.)",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,3
 com.talkspace.talkspaceapp,Talkspace Therapy & Counseling,Talkspace,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,3
 org.spurry.emt,EMT Exam Prep 2027,Spurry Inc.,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,EDUCATION,2
-org.fiteq.app,FITEQ,Teqball International,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,,2
+org.fiteq.app,FITEQ,Teqball International,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,SPORTS,2
 com.cube.arc.fa,First Aid: American Red Cross,American Red Cross,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 vision.pathfinder.iparent,Hearty App: Everyday Bonding,Pathfinder FZCO,wellness_classes_and_mindfulness,,2,False,not_in_first_wave_dataset,other,PARENTING,2
-com.myperformanceiq.yogasix,Y6,Xponential Fitness,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-com.changecollective.tenpercenthappier,Happier Meditation,"Happier Meditation, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-com.punchh.moes,Moe’s Southwest Grill,Moe's Southwest Grill,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,2
-com.dillons.mobile,Dillons,The Kroger Co.,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,2
-com.amensclinic.brainfitlife.mobileapplication,Brain Fit Life: Mental Health,"Amen Clinics, Inc., A Medical Corporation",wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,2
+com.myperformanceiq.yogasix,Y6,Xponential Fitness,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.changecollective.tenpercenthappier,Happier Meditation,"Happier Meditation, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.punchh.moes,Moe’s Southwest Grill,Moe's Southwest Grill,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,LIFESTYLE,2
+com.dillons.mobile,Dillons,The Kroger Co.,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,SHOPPING,2
+com.amensclinic.brainfitlife.mobileapplication,Brain Fit Life: Mental Health,"Amen Clinics, Inc., A Medical Corporation",wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.lekfit,LEKFIT online studio,LEKFIT,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
-co.groundsapp.grounds,Grounds,Grounds LLC,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-com.aardvark.app,Aardvark Book Club,Aardvark Book Club,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-org.understood.community,Understood: Support ADHD Kids,"Understood for All, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-com.headlamp.uno,Headlamp Health,Headlamp Health Inc,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-co.tapcart.app.id_AEFqMfFqTm,HydroJug,HydroJug Apps,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,2
-com.modernsam.modernsam,ModernSam: The Self-Care RPG,ModernSam,wellness_classes_and_mindfulness,,5,False,not_in_first_wave_dataset,other,,2
-org.who.academy,WHO Academy,World Health Organization,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,,1
-com.fproshop.fproshop,FPRO: Train football at home,Maximize your game,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,,1
+co.groundsapp.grounds,Grounds,Grounds LLC,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.aardvark.app,Aardvark Book Club,Aardvark Book Club,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,BOOKS_AND_REFERENCE,2
+org.understood.community,Understood: Support ADHD Kids,"Understood for All, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,PARENTING,2
+com.headlamp.uno,Headlamp Health,Headlamp Health Inc,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+co.tapcart.app.id_AEFqMfFqTm,HydroJug,HydroJug Apps,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,SHOPPING,2
+com.modernsam.modernsam,ModernSam: The Self-Care RPG,ModernSam,wellness_classes_and_mindfulness,,5,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+org.who.academy,WHO Academy,World Health Organization,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.fproshop.fproshop,FPRO: Train football at home,Maximize your game,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 com.onepeloton.callisto,Peloton - Fitness & Workouts,"Peloton Interactive, Inc",wellness_classes_and_mindfulness,,3,False,wearable_platform_equipment,other,HEALTH_AND_FITNESS,1
-com.atlassian.android.confluence.core,Confluence Cloud,Atlassian,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,,1
+com.atlassian.android.confluence.core,Confluence Cloud,Atlassian,wellness_classes_and_mindfulness,,3,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
 com.watchic.app,Fitbeing,Creek Wearable,wellness_classes_and_mindfulness,,3,False,nutrition_adjacent,other,HEALTH_AND_FITNESS,1
-co.swasth.cbtcompanion,Untangle: CBT Companion,"Resiliens, Inc",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.etekcity.vesyncplatform,VeSync,Vesync,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.tetraom.tetraom,Tetraom,Mediaone ltd,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.goddessapp.goddess,"Goddess: Self Care, Wellbeing",Goddess Wellbeing and Empowerment for Women,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.firsttable.live,First Table,First Table,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.levor.liferpgtasks,Do It Now: RPG To Do List,Taras Lozovyi,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.meditationmoments.meditationmoments,Meditation Moments,Meditation Moments B.V.,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-xyz.kinnu,Kinnu - General Knowledge,Kinnu,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.gaiali.app,Yuno - General knowledge,Gaiali GmbH,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.polywise.lucid,Imprint: Learn Visually,Polywise,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.pocketprep.android.professional,Pocket Prep Professional 2027,"Pocket Prep, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-uneo.prosper,Prosper: Self Care Companion,uneo,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-org.plumvillageapp,Plum Village: Mindfulness,Centre for Applied Ethics,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
+co.swasth.cbtcompanion,Untangle: CBT Companion,"Resiliens, Inc",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.etekcity.vesyncplatform,VeSync,Vesync,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.tetraom.tetraom,Tetraom,Mediaone ltd,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.goddessapp.goddess,"Goddess: Self Care, Wellbeing",Goddess Wellbeing and Empowerment for Women,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.firsttable.live,First Table,First Table,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.levor.liferpgtasks,Do It Now: RPG To Do List,Taras Lozovyi,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.meditationmoments.meditationmoments,Meditation Moments,Meditation Moments B.V.,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+xyz.kinnu,Kinnu - General Knowledge,Kinnu,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.gaiali.app,Yuno - General knowledge,Gaiali GmbH,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.polywise.lucid,Imprint: Learn Visually,Polywise,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.pocketprep.android.professional,Pocket Prep Professional 2027,"Pocket Prep, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+uneo.prosper,Prosper: Self Care Companion,uneo,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+org.plumvillageapp,Plum Village: Mindfulness,Centre for Applied Ethics,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 com.slowdive,Slowdive | Meditation & Mantra,Reliz LTD,wellness_classes_and_mindfulness,,6,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.soxes.getAbstract,getAbstract: Book Summaries,getabstract,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.somashare,SomaShare - Deep Healing,SomaShare LLC,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.typology.app,Typology Paris - Skincare,Typology developer,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-co.shopney.fsfnyc.com,FSF NYC,First Stop Fashion,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.missingcorner.calmkids,Calm Kids: Mindfulness & Yoga,"Missing Corner, Inc",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,yoga_stretch_mobility,,1
-com.rockethen.zori,Zori Affirmations & Self Love,RocketHen,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.growthday,GrowthDay: Motivation Mindset,GrowthDay,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.thehutgroup.ecommerce.dermstore,Dermstore: Shop Pro Skin Care,THG (The Hut Group),wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-co.tapcart.app.id_lZYLqGs6FX,Happiness Project,happiness project,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.musiciansfriend.mobile.app,Musician's Friend,"Musician's Friend, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.JacquieLawson.JLParisAdventCalendar2024,JL Paris Advent Calendar,Microcourt Limited,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-app.bearable.lumifox,Foxtale - Mood Tracker Journal,Bearable,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,1
+com.soxes.getAbstract,getAbstract: Book Summaries,getabstract,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.somashare,SomaShare - Deep Healing,SomaShare LLC,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.typology.app,Typology Paris - Skincare,Typology developer,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,BEAUTY,1
+co.shopney.fsfnyc.com,FSF NYC,First Stop Fashion,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.missingcorner.calmkids,Calm Kids: Mindfulness & Yoga,"Missing Corner, Inc",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,yoga_stretch_mobility,HEALTH_AND_FITNESS,1
+com.rockethen.zori,Zori Affirmations & Self Love,RocketHen,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.growthday,GrowthDay: Motivation Mindset,GrowthDay,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.thehutgroup.ecommerce.dermstore,Dermstore: Shop Pro Skin Care,THG (The Hut Group),wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+co.tapcart.app.id_lZYLqGs6FX,Happiness Project,happiness project,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.musiciansfriend.mobile.app,Musician's Friend,"Musician's Friend, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.JacquieLawson.JLParisAdventCalendar2024,JL Paris Advent Calendar,Microcourt Limited,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+app.bearable.lumifox,Foxtale - Mood Tracker Journal,Bearable,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 com.gravitywell.adhdlove,dubbii: ADHD Cleaning & Focus,ADHD Love,wellness_classes_and_mindfulness,,4,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.hss.msb,"MSB Parent, USA",Global Payments Inc.,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,1
-com.ourfamilywizard,OurFamilyWizard Co-Parent App,"OurFamilyWizard, LLC",wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,1
-com.wonderschool.mobile,Wonderschool,Wonderschool,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,1
-com.prettycatGame.www,PrettyCat: Couple Pet Game,Ignacio Casale,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,1
-events.tracx.larnakarun,#LarnakaRun,TRACX,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,,1
+com.hss.msb,"MSB Parent, USA",Global Payments Inc.,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.ourfamilywizard,OurFamilyWizard Co-Parent App,"OurFamilyWizard, LLC",wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,PARENTING,1
+com.wonderschool.mobile,Wonderschool,Wonderschool,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.prettycatGame.www,PrettyCat: Couple Pet Game,Ignacio Casale,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+events.tracx.larnakarun,#LarnakaRun,TRACX,wellness_classes_and_mindfulness,,4,False,not_in_first_wave_dataset,other,SPORTS,1
 com.fiton.android,FitOn Workouts & Fitness Plans,FitOn,wellness_classes_and_mindfulness,,2,True,programs_coaching,other,HEALTH_AND_FITNESS,1
-com.trace.plus,Trace+: Afro-Urban Culture,TRACE GLOBAL,wellness_classes_and_mindfulness,,2,False,not_in_first_wave_dataset,other,,1
-com.abide.magellantv,MagellanTV Documentaries,MagellanTV Documentaries,wellness_classes_and_mindfulness,,2,False,not_in_first_wave_dataset,other,,1
+com.trace.plus,Trace+: Afro-Urban Culture,TRACE GLOBAL,wellness_classes_and_mindfulness,,2,False,not_in_first_wave_dataset,other,MUSIC_AND_AUDIO,1
+com.abide.magellantv,MagellanTV Documentaries,MagellanTV Documentaries,wellness_classes_and_mindfulness,,2,False,not_in_first_wave_dataset,other,EDUCATION,1
 com.dailyyoga.inc,Daily Yoga ®: Yoga for Fitness,DAILY FITNESS,wellness_classes_and_mindfulness,,2,False,other_fitness,yoga_stretch_mobility,HEALTH_AND_FITNESS,1
-com.economist.darwin,Espresso: World news in a shot,The Economist Newspaper,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.aheadsolutions.aHead,Ahead: Emotions Coach,Ahead App,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.soaak,Soaak,"Soaak Technologies, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
+com.economist.darwin,Espresso: World news in a shot,The Economist Newspaper,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+com.aheadsolutions.aHead,Ahead: Emotions Coach,Ahead App,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.soaak,Soaak,"Soaak Technologies, Inc.",wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 org.wakingup.android,Waking Up: Meditation & Wisdom,Waking Up LLC,wellness_classes_and_mindfulness,,6,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.synctuition.synctuition,Beginning Sleep & Meditation,Beginning.com,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,health_tracking,,1
-com.Meditation.app,Breethe - Sleep & Meditation,Breethe,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,health_tracking,,1
-uk.co.serenity.guided.meditation,Serenity: Guided Meditation,Olson Meditation and Mindfulness Apps,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.bswift,bswift Mobile,Bswift,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
+com.synctuition.synctuition,Beginning Sleep & Meditation,Beginning.com,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+com.Meditation.app,Breethe - Sleep & Meditation,Breethe,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+uk.co.serenity.guided.meditation,Serenity: Guided Meditation,Olson Meditation and Mindfulness Apps,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.bswift,bswift Mobile,Bswift,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
 app.becomeunstuck.unstuck,Unstuck: CBT Therapy Journal,Unstuck Developments LLC,wellness_classes_and_mindfulness,,6,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-com.oto.tinnitus,Oto: Tinnitus Sounds & Support,Oto Health,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-co.tapcart.app.id_LIUGo10ByE,Marley's Monsters,Marley's Monsters,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.isa.flashcards,ISA Flashcards: Arborist Exam,Nordic Social Media,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
-com.yiqi.binaural.beats,Binaural Beats: Sleep & Focus,TOPYD LLC,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,health_tracking,,1
-com.cizotech.fit2flaunt,Fit2Flaunt Pole Dancing App,Fit 2 Flaunt,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,,1
+com.oto.tinnitus,Oto: Tinnitus Sounds & Support,Oto Health,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+co.tapcart.app.id_LIUGo10ByE,Marley's Monsters,Marley's Monsters,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.isa.flashcards,ISA Flashcards: Arborist Exam,Nordic Social Media,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.yiqi.binaural.beats,Binaural Beats: Sleep & Focus,TOPYD LLC,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,health_tracking,HEALTH_AND_FITNESS,1
+com.cizotech.fit2flaunt,Fit2Flaunt Pole Dancing App,Fit 2 Flaunt,wellness_classes_and_mindfulness,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 com.beachbody.bod,"BODi Fitness, Workouts, & Gym","Beachbody, LLC",wellness_classes_and_mindfulness,,6,True,programs_coaching,gym_strength,HEALTH_AND_FITNESS,0
 com.sweatmates.app,Sweatmates: Couples Fitness,KnightCollar Inc.,wellness_classes_and_mindfulness,,4,True,strength_tracker,other,HEALTH_AND_FITNESS,0
 de.gymondo.app.gymondo,Gymondo: Fitness & Nutrition,Gymondo GmbH,wellness_classes_and_mindfulness,,6,True,programs_coaching,nutrition_diet,HEALTH_AND_FITNESS,0
@@ -817,69 +817,69 @@ com.dvs.uvtan,UV Tan: Tanning & Sun Tracker,Emmett Deen,lifestyle_miscellany,,2,
 pl.beactive.app,BeActiveTV: Home Workouts,BeBio,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,home_workout,HEALTH_AND_FITNESS,2
 com.holisticly.app,SolaVieve,Holisticly Platform,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.labmobil.lotusyoga,Lotus Flow - Yoga & Workout,HubX,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,yoga_stretch_mobility,HEALTH_AND_FITNESS,2
-com.breathwork.othership,Othership: Guided Breathwork,Othership,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,2
-com.calkins.ksl,KSL+,Deseret Digital Media,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,2
-com.g4app,Therabody,"Therabody, Inc",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,2
+com.breathwork.othership,Othership: Guided Breathwork,Othership,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.calkins.ksl,KSL+,Deseret Digital Media,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,2
+com.g4app,Therabody,"Therabody, Inc",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.visionwizard.workout,Home Workout for Women: SheFit,Codeway Technologies,lifestyle_miscellany,,2,True,massmarket_home_workout,women_focus,HEALTH_AND_FITNESS,1
-com.cerdillac.hotuneb,Hotune Body Editor & Face Slim,cerdillac,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
+com.cerdillac.hotuneb,Hotune Body Editor & Face Slim,cerdillac,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
 breastenlarger.bodyeditor.photoeditor,"Face Editor, Retouch - FixPlus",Photo Editor & Collage Maker,lifestyle_miscellany,,2,False,out_of_scope,other,HEALTH_AND_FITNESS,1
-proxy.browser.unblock.sites.proxybrowser.unblocksites,Proxy Browser,DS tools,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.cutestudio.photomixer,Blend Photos - Photo Blender,Taka Group - Maxlabs Photo Editor,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.xprodev.cutcam,Cut Cut: Photo Editor & CutOut,Glory Passion Network Limited,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.lionmountaintv,Lion Mountain TV,Lion Mountain Media,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.bpva.video.player.free,All Video Player Media Player,Prometheus Interactive LLC,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-younow.live,YouNow - Live Stream & Go Live,Younow Media,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-org.plus18.android,18+,Muse Technology LLC,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.knkn.social,"SK Lite- Live, Party Karo!",Tipping Points Technology Ltd.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.angcosmin.couple,Couple Joy - Relationship App,HEARTBIT,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.lyrebirdstudio.collage,Photo Collage Maker & Editor,Firehawk,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.photo.imageslideshow.photovideomaker,Photo Video Maker: Slideshows,Video & Photo Editor Apps,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-toontap.photoeditor.cartoon.cartoonphotoeditor,AI Photo & Video - ToonTap,Photo Editor & Collage Maker,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.kakideveloper.pickupline,Pickup Lines - Love Messages,Prometheus Interactive LLC,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.vidmat.allvideodownloader,All Video Downloader Master,Vidmark Inc.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.aiuta.fashion,AIUTA Editorial,aiuta.com,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-games.storypop.app,StoryPop: Host Game Nights,StoryPop Games,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-ai.undefined.fitbykaty,Sesh: Workouts for Women,Sesh Fitness App,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,women_focus,,1
-land.lifeoasis.maum,Maum: 1 on 1 Voice Chat,LIFE OASIS,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.internxt.cloud,"Internxt, Secure Cloud Storage",Internxt,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.stary.dreamshort,DreameShort - Dramas and Shows,CRATER PTE. LTD.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.thinkdirty.thinkdirtyapp,Think Dirty,Think Dirty Inc.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.glidetalk.glideapp,Glide - Video Chat Messenger,Endless Technologies Ltd.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-lose.weight.together,Litely-Food Tracker & Wellness,Lighter Life Limited,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.madcat.easyposer,Easy Pose - 3D pose making app,MadcatGames,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.funcamerastudio.collagemaker,Collage Maker Photo Editor PIP,VIDEOSHOW Video Editor & Maker & AI Chat Generator,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-live.hala,Hala Video Chat & Voice Call,Amy and Brody Limited,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.aichatbot.mateai,MateAI: AI Virtual Chatbot,Saeta Tech Ltd.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-com.rokit.project510.android.flutter,ROKiT FLiX,ROKiT,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
-videoeditor.mvedit.musicvideomaker,"AI Video Editor, Reels: inMelo",Music Video Editor with Effects & Slideshow,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,,1
+proxy.browser.unblock.sites.proxybrowser.unblocksites,Proxy Browser,DS tools,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,TOOLS,1
+com.cutestudio.photomixer,Blend Photos - Photo Blender,Taka Group - Maxlabs Photo Editor,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.xprodev.cutcam,Cut Cut: Photo Editor & CutOut,Glory Passion Network Limited,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.lionmountaintv,Lion Mountain TV,Lion Mountain Media,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.bpva.video.player.free,All Video Player Media Player,Prometheus Interactive LLC,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,VIDEO_PLAYERS,1
+younow.live,YouNow - Live Stream & Go Live,Younow Media,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,SOCIAL,1
+org.plus18.android,18+,Muse Technology LLC,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,TOOLS,1
+com.knkn.social,"SK Lite- Live, Party Karo!",Tipping Points Technology Ltd.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.angcosmin.couple,Couple Joy - Relationship App,HEARTBIT,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+com.lyrebirdstudio.collage,Photo Collage Maker & Editor,Firehawk,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.photo.imageslideshow.photovideomaker,Photo Video Maker: Slideshows,Video & Photo Editor Apps,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,VIDEO_PLAYERS,1
+toontap.photoeditor.cartoon.cartoonphotoeditor,AI Photo & Video - ToonTap,Photo Editor & Collage Maker,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.kakideveloper.pickupline,Pickup Lines - Love Messages,Prometheus Interactive LLC,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.vidmat.allvideodownloader,All Video Downloader Master,Vidmark Inc.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,TOOLS,1
+com.aiuta.fashion,AIUTA Editorial,aiuta.com,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+games.storypop.app,StoryPop: Host Game Nights,StoryPop Games,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+ai.undefined.fitbykaty,Sesh: Workouts for Women,Sesh Fitness App,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,women_focus,HEALTH_AND_FITNESS,1
+land.lifeoasis.maum,Maum: 1 on 1 Voice Chat,LIFE OASIS,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,SOCIAL,1
+com.internxt.cloud,"Internxt, Secure Cloud Storage",Internxt,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.stary.dreamshort,DreameShort - Dramas and Shows,CRATER PTE. LTD.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.thinkdirty.thinkdirtyapp,Think Dirty,Think Dirty Inc.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.glidetalk.glideapp,Glide - Video Chat Messenger,Endless Technologies Ltd.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,COMMUNICATION,1
+lose.weight.together,Litely-Food Tracker & Wellness,Lighter Life Limited,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,nutrition_diet,HEALTH_AND_FITNESS,1
+com.madcat.easyposer,Easy Pose - 3D pose making app,MadcatGames,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ART_AND_DESIGN,1
+com.funcamerastudio.collagemaker,Collage Maker Photo Editor PIP,VIDEOSHOW Video Editor & Maker & AI Chat Generator,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+live.hala,Hala Video Chat & Voice Call,Amy and Brody Limited,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,COMMUNICATION,1
+com.aichatbot.mateai,MateAI: AI Virtual Chatbot,Saeta Tech Ltd.,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.rokit.project510.android.flutter,ROKiT FLiX,ROKiT,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+videoeditor.mvedit.musicvideomaker,"AI Video Editor, Reels: inMelo",Music Video Editor with Effects & Slideshow,lifestyle_miscellany,,2,False,not_in_first_wave_dataset,other,VIDEO_PLAYERS,1
 com.cc.alive,Alive by Whitney Simmons,Alive by Whitney Simmons,lifestyle_miscellany,,6,True,programs_coaching,other,HEALTH_AND_FITNESS,1
-com.theliven.livenhabits,Liven: Discover yourself,LivenTech,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-dev.strongpigeon.fivethreeone,Five/Three/One - 531 Workouts,Strong Pigeon,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.sangotech.tapnow,TapNow - Friends on homescreen,Sango Technologies Inc.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.aryuthere.visionplus,Litchi for DJI Drones,VC Technology Ltd,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-co.tapcart.app.id_YKzFhd5WWE,YoungLA,YoungLA,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.qumai.linkfly,Linkfly - Build link site tree,"Hangzhou Qumai Internet Technology Co., Ltd.",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.spartan.plus,Spartan Race,Spartan Race Inc,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.lightricks.videoboost,Boosted Ad Maker by Lightricks,Lightricks Ltd.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.creativeinnovations.mea,VUZ: Live 360 VR Videos,MEAInnovations,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.eklip.se,Eklipse: AI Gaming Clip Maker,Eklipse,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.rainbowmeteo.weather.rainbow.ai,Rainbow Weather: Storm Radar,Weather Forecast Technologies,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.pexels.app,Pexels: HD+ videos & photos,Pexels,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-co.herohero.android,Herohero,Herohero a.s.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-jp.dena.showroom,SHOWROOM-video live streaming,SHOWROOM Inc.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.getresq.resqvm,ResQ for Techs,GetResQ Ltd.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.bonfire.matterhorn,Matterhorn,Bonfire AG,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.flygaggle.flutterapp,"Gaggle Paragliding, Ultralight",Viszen,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-ai.social.pooca,Pooca,NATUREAI TECHNOLOGY PTE. LTD.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.goghjapan.gogh_android,gogh - Focus with Your Avatar,gogh Japan,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.visitacity.visitacityapp,Visit A City,Visit A City,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-us.rocked.rockedapp,The RockED App,The RockED Company Inc,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.checkitt,Ground News,Snapwise Inc.(dba Ground News),lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-lv.mcprotector.mcpro24fps,mcpro24fps manual video camera,Chantal Pro SIA,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.ubermind.rei,REI Co-op – Shop Outdoor Gear,"Recreational Equipment, Inc.",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.Likewise.apps.Likewise,Likewise: Entertainment Picks,"Likewise, Inc.",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.photopills.android.photopills,PhotoPills,"PhotoPills, SL",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
-com.downdogapp.meditation,Meditation | Down Dog,Yoga Buddhi Co.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,,1
+com.theliven.livenhabits,Liven: Discover yourself,LivenTech,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,LIFESTYLE,1
+dev.strongpigeon.fivethreeone,Five/Three/One - 531 Workouts,Strong Pigeon,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.sangotech.tapnow,TapNow - Friends on homescreen,Sango Technologies Inc.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,SOCIAL,1
+com.aryuthere.visionplus,Litchi for DJI Drones,VC Technology Ltd,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+co.tapcart.app.id_YKzFhd5WWE,YoungLA,YoungLA,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.qumai.linkfly,Linkfly - Build link site tree,"Hangzhou Qumai Internet Technology Co., Ltd.",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.spartan.plus,Spartan Race,Spartan Race Inc,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.lightricks.videoboost,Boosted Ad Maker by Lightricks,Lightricks Ltd.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,VIDEO_PLAYERS,1
+com.creativeinnovations.mea,VUZ: Live 360 VR Videos,MEAInnovations,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.eklip.se,Eklipse: AI Gaming Clip Maker,Eklipse,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,TOOLS,1
+com.rainbowmeteo.weather.rainbow.ai,Rainbow Weather: Storm Radar,Weather Forecast Technologies,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,WEATHER,1
+com.pexels.app,Pexels: HD+ videos & photos,Pexels,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+co.herohero.android,Herohero,Herohero a.s.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+jp.dena.showroom,SHOWROOM-video live streaming,SHOWROOM Inc.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.getresq.resqvm,ResQ for Techs,GetResQ Ltd.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.bonfire.matterhorn,Matterhorn,Bonfire AG,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.flygaggle.flutterapp,"Gaggle Paragliding, Ultralight",Viszen,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,SPORTS,1
+ai.social.pooca,Pooca,NATUREAI TECHNOLOGY PTE. LTD.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.goghjapan.gogh_android,gogh - Focus with Your Avatar,gogh Japan,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.visitacity.visitacityapp,Visit A City,Visit A City,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+us.rocked.rockedapp,The RockED App,The RockED Company Inc,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.checkitt,Ground News,Snapwise Inc.(dba Ground News),lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,NEWS_AND_MAGAZINES,1
+lv.mcprotector.mcpro24fps,mcpro24fps manual video camera,Chantal Pro SIA,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.ubermind.rei,REI Co-op – Shop Outdoor Gear,"Recreational Equipment, Inc.",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.Likewise.apps.Likewise,Likewise: Entertainment Picks,"Likewise, Inc.",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.photopills.android.photopills,PhotoPills,"PhotoPills, SL",lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,PHOTOGRAPHY,1
+com.downdogapp.meditation,Meditation | Down Dog,Yoga Buddhi Co.,lifestyle_miscellany,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
 musclebooster.workout.home.gym.abs.loseweight,Muscle Booster Workout Planner,WELLTECH APPS LIMITED,mens_muscle_home_workout,,7,True,massmarket_home_workout,gym_strength,HEALTH_AND_FITNESS,59
 gymworkout.gym.gymlog.gymtrainer,Gym Workout Tracker: Gym Log,Leap Fitness Group,mens_muscle_home_workout,,7,True,massmarket_home_workout,gym_strength,HEALTH_AND_FITNESS,58
 com.lyfta,Lyfta: Gym Log Workout Tracker,Lyfta Gym Workout Tracker,mens_muscle_home_workout,,7,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,53
@@ -930,16 +930,16 @@ com.activy,Activy Sports Challenges,Activy,mens_muscle_home_workout,,7,False,not
 net.forge7.fantasyhike,Fantasy Hike,Forge7 AB,mens_muscle_home_workout,,7,False,other_fitness,other,HEALTH_AND_FITNESS,3
 habittracker.todolist.tickit.daily.planner,Habit Tracker - Habit Diary,Leap Fitness Group,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,LIFESTYLE,2
 com.habitgenius.habit.tracker,Habit Tracker - HabitGenius,Ashish Mangukiya,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,PRODUCTIVITY,2
-stoameditation.stoa,Daily Stoic Meditation: Stoa,Zeno Apps LLC,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,2
-com.mcentric.mcclient.FCBWorld,FC Barcelona Official App,F.C. Barcelona,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,1
-com.mcentric.mcclient.MyMadrid,Real Madrid,Real Madrid C.F.,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,1
+stoameditation.stoa,Daily Stoic Meditation: Stoa,Zeno Apps LLC,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
+com.mcentric.mcclient.FCBWorld,FC Barcelona Official App,F.C. Barcelona,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,SPORTS,1
+com.mcentric.mcclient.MyMadrid,Real Madrid,Real Madrid C.F.,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,SPORTS,1
 pedometer.stepcounter.calorieburner.pedometerforwalking,Pedometer - Step Counter,Simple Design Ltd.,mens_muscle_home_workout,,7,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
 com.nike.plusgps,Nike Run Club - Running Coach,"Nike, Inc.",mens_muscle_home_workout,,7,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
 com.fitnesskeeper.runkeeper.pro,ASICS Runkeeper: Run Tracker,ASICS Runner App Inc.,mens_muscle_home_workout,,7,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-com.motivated.app,Motivated: Habit Tracker,Hazel Apps SIA,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,1
-bunpro.jp.bunpro_srs,Bunpro Japanese SRS,Bunpro SRS,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,1
-io.unorderly.structured,Structured - Daily Planner,unorderly GmbH,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,1
-com.habitrpg.android.habitica,Habitica: Gamify Your Tasks,"HabitRPG, Inc.",mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,,1
+com.motivated.app,Motivated: Habit Tracker,Hazel Apps SIA,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+bunpro.jp.bunpro_srs,Bunpro Japanese SRS,Bunpro SRS,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,EDUCATION,1
+io.unorderly.structured,Structured - Daily Planner,unorderly GmbH,mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.habitrpg.android.habitica,Habitica: Gamify Your Tasks,"HabitRPG, Inc.",mens_muscle_home_workout,,7,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
 dumbbellworkout.dumbbellapp.homeworkout,Dumbbell Workout at Home,Leap Fitness Group,mens_muscle_home_workout,,7,True,massmarket_home_workout,gym_strength,HEALTH_AND_FITNESS,0
 com.asianmobile.gymworkout,Gym Workout Tracker & Fitness,BG.Studio,mens_muscle_home_workout,,1,True,strength_tracker,gym_strength,HEALTH_AND_FITNESS,0
 com.taka.homeworkout,Home Workout - Fitness Coach,KFitness Studio,mens_muscle_home_workout,,7,True,massmarket_home_workout,home_workout,HEALTH_AND_FITNESS,0
@@ -970,49 +970,49 @@ com.sonarapp.health,Sonar - Health & Performance,"Sonar Health, Inc.",booking_ag
 com.simpletherapy.android.mhealth,SimpleTherapy,SimpleTherapy Inc.,booking_aggregators_and_gym_software,,6,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 watertracker.waterreminder.watertrackerapp.drinkwater,Water Tracker: Water Reminder,ZANKHANA PTE LTD,booking_aggregators_and_gym_software,,7,False,nutrition_adjacent,health_tracking,HEALTH_AND_FITNESS,2
 com.decathlon.racer,Kiprun Pacer Running Plans,Decathlon,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,running_walking_cycling,HEALTH_AND_FITNESS,2
-com.teya.ac,Teya,Teya Services LTD,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,2
-com.soothe.client,Soothe: Wellness On Demand,"Soothe, Inc.",booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,2
+com.teya.ac,Teya,Teya Services LTD,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,FINANCE,2
+com.soothe.client,Soothe: Wellness On Demand,"Soothe, Inc.",booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.runtastic.android,adidas Running: Run tracker,adidas,booking_aggregators_and_gym_software,,3,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,2
-com.iomango.chrisheria,Heria Pro,"Chris Heria, LLC",booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,2
+com.iomango.chrisheria,Heria Pro,"Chris Heria, LLC",booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,2
 com.nu.production,Nu: Everyday mobile banking,Nu,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,FINANCE,2
 com.strava,"Strava: Run, Bike, Walk",Strava Inc.,booking_aggregators_and_gym_software,,3,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,2
 com.ammo.runtime,Runtime,Runtime Media,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,running_walking_cycling,ENTERTAINMENT,2
-com.medictests.ionic.app,MedicTests 2026 EMS Education,MedicTests,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.embrlabs.eden,Embr Wave 2,Embr Labs,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.riu,RIU Hotels & Resorts,Riu Hotels & Resorts,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,other,,1
-com.xiaojukeji.didi.global.customer,DiDi Food: Express Delivery,DiDi Global,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.didiglobal.passenger,DiDi Rider: Affordable rides,DiDi Global,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,running_walking_cycling,,1
-org.domestika,Domestika - Online courses,Domestika Incorporated,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.faynutrition.android,Fay Nutrition Dietitians,"Fay Health, Inc",booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,nutrition_diet,,1
-com.udemy.android,Udemy - Online Courses,Udemy,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-trendytransfers.android.app,Trendy Transfers,Sension Holdings LLC.,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.waymarkedtrails.hiiker,HiiKER: The Offline Hiking app,Waymarked Trails LTD,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.opentable,OpenTable: Dining Reservations,OpenTable,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.everlance,Everlance: Mileage Tracker,Everlance Mileage Tracker,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-super.planner.todolist.task.reminder,Super Planner: ADHD Routine AI,Polestar App Cloner Dev.,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.wix.admin,Wix - Website Builder,"Wix.com, INC.",booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.wishowex.beenovel,Beenovel — Reading Romance,Friver,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,,1
-com.hopper.mountainview.play,"Hopper: Hotels, Flights & Cars",Hopper Inc.,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,,1
-com.hilton.android.hhonors,Hilton Honors: Book Hotels,Hilton,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,,1
-com.cratebind.crowdhealth,CrowdHealth,CrowdHealth,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.qalo.QRNT,QALO,Win Brands Group,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,,1
-com.wahoofitness.fitness,"Wahoo: Ride, Run, Train",Wahoo Fitness,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,running_walking_cycling,,1
+com.medictests.ionic.app,MedicTests 2026 EMS Education,MedicTests,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.embrlabs.eden,Embr Wave 2,Embr Labs,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.riu,RIU Hotels & Resorts,Riu Hotels & Resorts,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.xiaojukeji.didi.global.customer,DiDi Food: Express Delivery,DiDi Global,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,nutrition_diet,FOOD_AND_DRINK,1
+com.didiglobal.passenger,DiDi Rider: Affordable rides,DiDi Global,booking_aggregators_and_gym_software,,7,False,not_in_first_wave_dataset,running_walking_cycling,MAPS_AND_NAVIGATION,1
+org.domestika,Domestika - Online courses,Domestika Incorporated,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+com.faynutrition.android,Fay Nutrition Dietitians,"Fay Health, Inc",booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,nutrition_diet,LIFESTYLE,1
+com.udemy.android,Udemy - Online Courses,Udemy,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,EDUCATION,1
+trendytransfers.android.app,Trendy Transfers,Sension Holdings LLC.,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.waymarkedtrails.hiiker,HiiKER: The Offline Hiking app,Waymarked Trails LTD,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,MAPS_AND_NAVIGATION,1
+com.opentable,OpenTable: Dining Reservations,OpenTable,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+com.everlance,Everlance: Mileage Tracker,Everlance Mileage Tracker,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,FINANCE,1
+super.planner.todolist.task.reminder,Super Planner: ADHD Routine AI,Polestar App Cloner Dev.,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.wix.admin,Wix - Website Builder,"Wix.com, INC.",booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,PRODUCTIVITY,1
+com.wishowex.beenovel,Beenovel — Reading Romance,Friver,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
+com.hopper.mountainview.play,"Hopper: Hotels, Flights & Cars",Hopper Inc.,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.hilton.android.hhonors,Hilton Honors: Book Hotels,Hilton,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,TRAVEL_AND_LOCAL,1
+com.cratebind.crowdhealth,CrowdHealth,CrowdHealth,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.qalo.QRNT,QALO,Win Brands Group,booking_aggregators_and_gym_software,,1,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.wahoofitness.fitness,"Wahoo: Ride, Run, Train",Wahoo Fitness,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,running_walking_cycling,HEALTH_AND_FITNESS,1
 cc.relive.reliveapp,"Relive: Run, Ride, Hike & more",Relive B.V.,booking_aggregators_and_gym_software,,3,False,other_fitness,running_walking_cycling,HEALTH_AND_FITNESS,1
-me.planetory.io,Shopl for frontline workers,"SHOPL&COMPANY, Inc.",booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,1
-com.codesignal.cosmo,Cosmo: Learn GenAI & More,CodeSignal,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,1
-de.traderepublic.app,Trade Republic: Broker & Bank,Trade Republic Bank GmbH,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,1
+me.planetory.io,Shopl for frontline workers,"SHOPL&COMPANY, Inc.",booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,BUSINESS,1
+com.codesignal.cosmo,Cosmo: Learn GenAI & More,CodeSignal,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,EDUCATION,1
+de.traderepublic.app,Trade Republic: Broker & Bank,Trade Republic Bank GmbH,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,FINANCE,1
 com.myfitnesspal.android,MyFitnessPal: Calorie Counter,"MyFitnessPal, Inc.",booking_aggregators_and_gym_software,,3,False,nutrition_adjacent,nutrition_diet,HEALTH_AND_FITNESS,1
-com.adeo.android.app,LEROY MERLIN,Leroy Merlin SA,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,1
-com.lafourchette.lafourchette,TheFork - Restaurant bookings,LaFourchette SAS,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,,1
-app.streamguide,StreamGuide: TV Shows & Movies,Christian Krueger,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,,1
+com.adeo.android.app,LEROY MERLIN,Leroy Merlin SA,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,SHOPPING,1
+com.lafourchette.lafourchette,TheFork - Restaurant bookings,LaFourchette SAS,booking_aggregators_and_gym_software,,3,False,not_in_first_wave_dataset,other,FOOD_AND_DRINK,1
+app.streamguide,StreamGuide: TV Shows & Movies,Christian Krueger,booking_aggregators_and_gym_software,,8,False,not_in_first_wave_dataset,other,ENTERTAINMENT,1
 com.eokoe.smartfitcoach,Smart Fit,Smart Fit Oficial,booking_aggregators_and_gym_software,,7,True,gym_chain_member,other,HEALTH_AND_FITNESS,0
 com.sistemasca.scaaluno,SCA Aluno,ProSistemas Tecnologia em Software,booking_aggregators_and_gym_software,,3,True,coaching_platform_b2b,other,HEALTH_AND_FITNESS,0
 com.btfit,BTFIT: Online Personal Trainer,BTFIT,booking_aggregators_and_gym_software,,8,True,programs_coaching,other,HEALTH_AND_FITNESS,0
 br.com.w12.evobeta,Fiti,W12 EVO,booking_aggregators_and_gym_software,,3,True,coaching_platform_b2b,other,HEALTH_AND_FITNESS,0
 com.totalpassmobile,TotalPass: fitness e bem-estar,TotalPass - O benefício corporativo descomplicado.,booking_aggregators_and_gym_software,,3,True,gym_chain_member,other,HEALTH_AND_FITNESS,0
 br.com.fitastic.appaluno,Next Fit,Next Fit,booking_aggregators_and_gym_software,,8,True,coaching_platform_b2b,other,HEALTH_AND_FITNESS,0
-com.airlyn.app,"Airlyn, the asthma app",Voicemed,other_10,,9,False,not_in_first_wave_dataset,other,,1
-com.myclim8.clim8,Clim8,Clim8,other_10,,9,False,not_in_first_wave_dataset,other,,1
-com.grasshopper.mobile,Grasshopper Bank Business,Grasshopper Bank,other_10,,9,False,not_in_first_wave_dataset,other,,1
-co.tapcart.app.id_ofoi4cplGT,Renegade Products USA,Renegade Products USA,other_10,,9,False,not_in_first_wave_dataset,other,,1
+com.airlyn.app,"Airlyn, the asthma app",Voicemed,other_10,,9,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.myclim8.clim8,Clim8,Clim8,other_10,,9,False,not_in_first_wave_dataset,other,HEALTH_AND_FITNESS,1
+com.grasshopper.mobile,Grasshopper Bank Business,Grasshopper Bank,other_10,,9,False,not_in_first_wave_dataset,other,FINANCE,1
+co.tapcart.app.id_ofoi4cplGT,Renegade Products USA,Renegade Products USA,other_10,,9,False,not_in_first_wave_dataset,other,SHOPPING,1
 com.treshna.memberportal,GymMaster Member Portal,GymMaster,other_10,,9,True,coaching_platform_b2b,gym_strength,HEALTH_AND_FITNESS,0

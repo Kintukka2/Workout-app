@@ -859,7 +859,7 @@ ANCHORS = [
     ('cc.dreamspark.intervaltimer', 'timers_and_utilities'),
     ('com.classpass.classpass', 'booking_aggregators_and_gym_software'),
     ('com.fiton.android', 'wellness_classes_and_mindfulness'),
-    ('club.symmetry.application', 'nutrition_and_body_composition_adjacent'),
+    ('club.symmetry.application', 'diet_weight_loss_and_mixed'),
     ('com.cc.alive', 'lifestyle_miscellany'),
 ]
 community, community_unw, core_sub = {}, {}, {}

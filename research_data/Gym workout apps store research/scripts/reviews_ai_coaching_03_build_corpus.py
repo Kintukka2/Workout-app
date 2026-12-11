@@ -19,7 +19,8 @@ Output: ../reviews/ai_coaching/reviews_ai_coaching.jsonl.gz — one JSON object 
   review_key     12-character hash, used only for de-duplication (cannot be mapped back to a reviewer)
 
 No reviewer name, avatar, profile link or review permalink is stored.  E-mail addresses are replaced
-by "[email]"; names after a greeting in developer replies are replaced by "[name]" (best effort).
+by "[email]"; names after a greeting or in a sign-off of developer replies, and a trailing "- Name"
+signature in review text, are replaced by "[name]" (best effort).
 """
 import collections
 import datetime as dt
@@ -58,6 +59,21 @@ SIGNOFF_RE = re.compile(
     r"\b(Best|Regards|Best regards|Kind regards|Warm regards|Sincerely|Cheers|Warmly|Yours)([,!]?\s*[-–—]?\s*)([A-Z][a-z]{2,})(?=\s*(?:$|\(|from\b|at\b|,|\||[-–—]))")
 
 
+# a trailing "- Firstname" / "~ Firstname L." signature at the very end of a review or reply
+SIG_END_RE = re.compile(r"(\n|\s)([-–—~]\s?)([A-Z][a-z]+)((?: [A-Z]\.?| [A-Z][a-z]+)?)\s*$")
+NOT_A_SIGNATURE = NOT_A_NAME | {"great", "love", "recommended", "awesome", "excellent", "perfect", "amazing", "cheers", "done",
+                                "update", "edit", "pros", "cons", "yes", "nope", "period", "enough", "said", "fixed", "resolved"}
+
+
+def scrub_signature(s):
+    if not s:
+        return s
+    m = SIG_END_RE.search(s)
+    if m and m.group(3).lower() not in NOT_A_SIGNATURE:
+        return s[:m.start()] + m.group(1) + m.group(2) + "[name]"
+    return s
+
+
 def scrub_emails(s):
     return EMAIL_RE.sub("[email]", s) if s else s
 
@@ -80,7 +96,7 @@ def scrub_reply(s):
     s = THANKS_RE.sub(greet, s)
     s = VOCATIVE_END_RE.sub(voc, s)
     s = SIGNOFF_RE.sub(sign, s)
-    return scrub_emails(s)
+    return scrub_signature(scrub_emails(s))
 
 
 def to_utc(s):
@@ -136,7 +152,7 @@ def main():
                 "store": "app_store", "country": m["country"], "app": a["app"], "app_id": a["ios_id"],
                 "rating": int(lab(e, "im:rating", "0") or 0), "date": to_utc(lab(e, "updated")),
                 "version": lab(e, "im:version"), "title": scrub_emails(clean(lab(e, "title"))),
-                "text": scrub_emails(clean(lab(e, "content"))),
+                "text": scrub_signature(scrub_emails(clean(lab(e, "content")))),
                 "thumbs_up": max(0, (vote_count + vote_sum) // 2), "developer_reply": None, "reply_date": None,
                 "_feeds": {feed}, "vote_count": vote_count, "group": a["group"], "review_key": key,
                 "_prio": a["priority"],
@@ -158,7 +174,7 @@ def main():
             rows[key] = {
                 "store": "google_play", "country": "us", "app": a["app"], "app_id": a["gp_id"],
                 "rating": int(r.get("score") or 0), "date": to_utc(r.get("date")),
-                "version": r.get("version") or "", "title": "", "text": scrub_emails(clean(r.get("text"))),
+                "version": r.get("version") or "", "title": "", "text": scrub_signature(scrub_emails(clean(r.get("text")))),
                 "thumbs_up": int(r.get("thumbsUp") or 0), "developer_reply": reply,
                 "reply_date": to_utc(r.get("replyDate")) if reply else None,
                 "_feeds": {feed}, "vote_count": None, "group": a["group"], "review_key": key,

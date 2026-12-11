@@ -78,9 +78,9 @@ MACHINE = """## 2. How the machine works
 
 **2.3 Offers**
 
-- Web paywalls "converged on three pricing options plus an introductory offer on the first subscription period"; the most popular periods are one week and one
+- Web paywalls have converged on three pricing options plus an introductory offer on the first subscription period; the most popular periods are one week and one
   month; Apple Pay lifts checkout conversion 20–30% [3P: [FunnelFox, 7 May 2026](https://blog.funnelfox.com/scaling-web2app-funnels-trends-data-patterns/)].
-  Many teams skip free trials for "a discounted first billing cycle" priced $4–$13, and post-checkout upsells "often add 20–30% revenue"
+  Many teams skip free trials for a discounted first billing cycle priced $4–$13, and post-checkout upsells "often add 20–30% revenue"
   [3P: [FunnelFox, 26 Jun 2025](https://blog.funnelfox.com/753-funnels-mobile-app-growth/)].
 - BetterMe's terms list weekly, 4-week, 12-week and yearly web periods and paid trials [CS, note 04]; its App Store list shows "Fat Loss Program. 3 days trial"
   $9.99 and a weekly plan at $9.99 [SR]. Simple's terms: an intro price, then the regular price shown at checkout, a 1- or 3-month pause, and refunds on request
@@ -105,7 +105,7 @@ MACHINE = """## 2. How the machine works
 
 **2.5 Creative volume and ads**
 
-- Creatives a year: BetterMe 687K, Simple 161K, Mad Muscles 160K [3P: FunnelFox, May 2026, in note 10]; BetterMe runs "12 core funnel topics", each split
+- Creatives a year: BetterMe 687K, Simple 161K, Mad Muscles 160K [3P: FunnelFox, May 2026, in note 10]; BetterMe runs 12 core funnel topics, each split
   into 10–50+ flows, with 500–1,000 creatives per flow per month and about 1.5% reaching 100k impressions
   [3P: [FunnelFox, 25 Apr 2025](https://blog.funnelfox.com/betterme-web2app-ads-analysis/)].
 - Ad income on Android: 43 of Leap's 46 Play apps, 35 of Simple Design's 38 and 10 of EZ Health's 13 carry the "contains ads" flag; none of Welltech's,
@@ -144,7 +144,7 @@ A_TEXT = {
 **Identity and ownership.** Google Play account "Leap Fitness Group", developer country Hong Kong [SR]. App Store account "Leap Health", seller
 Leap Health Fitness Limited [SR]. The company site is headed "Leap Apps", footer "© 2023 Leap Apps Group", and calls itself "a fitness and health mobile apps
 development company" [CS, [leap.app](https://leap.app/)]. Owner, founders, headcount and funding: not found. An AppMagic chart published by Statista is titled for
-"Simple Design (previously known as Leap Fitness Group)" [3P, search snippet of
+"Simple Design (previously Leap Fitness Group)" [3P, search snippet of
 [Statista](https://www.statista.com/statistics/1268215/top-grossing-leap-fitness-group-apps-worldwide/); the page itself returned HTTP 403]. Store evidence points
 the same way: the two Play accounts share the package prefix `com.popularapp` (Leap's "30 Day Fitness Challenge", Simple Design's "Period Calendar" and
 "7 Minute Workout") and several Leap Health App Store listings give `abishkking.com` as their website [SR]; that Leap, Simple Design, ABISHKKING and Simple Health
@@ -238,7 +238,7 @@ app: an online store (activewear, home gym gear, Pilates kits), a fitness band a
 [betterme.world](https://betterme.world/)].
 
 **Acquisition and funnel.** Meta-led paid social into goal-specific web quizzes. The home page offers separate flows for Calisthenics, Home Pilates, Gym ("Build
-muscle strength and endurance"), Chair Yoga and General Well-being on `quiz.betterme.world` [CS]. "12 core funnel topics", each run as 10–50+ flows; 500–1,000
+muscle strength and endurance"), Chair Yoga and General Well-being on `quiz.betterme.world` [CS]. 12 core funnel topics, each run as 10–50+ flows; 500–1,000
 creatives per flow per month; about 58% of creatives in English [3P: [FunnelFox, 25 Apr 2025](https://blog.funnelfox.com/betterme-web2app-ads-analysis/)]; 687K
 creatives a year [3P: FunnelFox, May 2026]; betterme.world 3.8M visits in November 2026, 35.56% paid social [3P: Similarweb, in note 10]. DOU listed nine
 vacancies on 11 Dec 2026, among them Google Ads Demand Gen, Creator Content, AI Creator and AI Content Producer roles [3P:
@@ -301,7 +301,7 @@ allegation]. App Store only: about $100K a month in September 2026 [3P: Adapty l
 owners and officers. Claims: Section 5 of the FTC Act and the Restore Online Shoppers' Confidence Act — offers presented as low one-time payments, renewal terms
 "relegat[ed] ... to the smallest print on the page", unauthorised upsell and duplicate charges, and cancellation paths "that do not work". MadMuscles, Harna and
 Unimeal are named as the "Amo Products" [[complaint](https://www.ftc.gov/system/files/ftc_gov/pdf/Growthmind-Wisey-Complaint.pdf)]. Status: a federal court
-"has temporarily halted" the enterprise at the FTC's request; "The case will be decided by the court"
+"temporarily halted" the enterprise at the FTC's request; "The case will be decided by the court"
 [[FTC, 17 Jun 2026](https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-sues-stop-sprawling-enterprise-operating-unlawful-subscription-schemes)].
 The subsidiaries gave no immediate comment [REP: [TechCrunch, 17 Jun 2026](https://techcrunch.com/2026/06/17/ftc-lawsuit-reveals-how-subscription-scam-networks-evade-app-store-enforcement/)].
 No answer by the defendants and no later ruling was found as of 11 Dec 2026 (last commentary read:
@@ -332,8 +332,7 @@ grossing #82 [SR].
 
 **Gym offer.** None: "Lazy Workout", "Female Fitness and Exercise"; no gym keyword in the top 10 on either store [SR].
 
-**Revenue.** "Join 26.8 million JustFit users" and "Over 12 millions 5-star ratings" [CS]; Enerjoy "80M+ downloads" on iOS and Android, "data collected September 3,
-2024" [CS]. App Store estimates: JustFit, ShutEye and Me+ about $100K a month each [3P: Adapty library].
+**Revenue.** "Join 26.8 million JustFit users" and "Over 12 millions 5-star ratings" [CS]; Enerjoy 80M+ downloads on iOS and Android (data collected 3 September 2024) [CS]. App Store estimates: JustFit, ShutEye and Me+ about $100K a month each [3P: Adapty library].
 
 **Reputation and legal status.** App Store 4.79 (2.1% one-star); Google Play 4.63 (5.5%) [SR]. Trustpilot, justfit.app: 3.6 from 438 reviews, 54% one-star,
 replies to 1% of negative reviews; recent reviews allege a cancellation path of five screens and charges after a pause (22 Nov–8 Dec 2026) [3P:
@@ -406,7 +405,7 @@ treating the two as one publisher rests on the shared 7M brand and website. Owne
 """,
         body="""
 **Monetisation.** "7M Supporter" subscriptions from $4.99 to $29.99, "Get Yearly Premium!" $29.99–$49.99, "Unlock all workout plans" $59.99 [SR]. The Play
-flagship contains ads [SR]. Site claims: "TRUSTED BY 9,000,000+ WOMEN", "8M+ Downloaded", "Editors' Choice — Apple App Store" [CS].
+flagship contains ads [SR]. Site claims: "TRUSTED BY 9,000,000+ WOMEN", "8M+ Downloaded", and an "Editors' Choice" label for the Apple App Store [CS].
 
 **Acquisition and funnel.** App Store search on women's and head terms: "Workout for Women: Home & Gym" ranks 2 for "workout", "workout app" and "workout
 routine" and 3 for "workout planner" and "strength training for women" in the US — nine of 41 gym keywords [SR]. A "1-minute quiz" runs on
@@ -441,7 +440,7 @@ labelled; single workout packs $9.99 [SR]. No ads [SR].
 
 **Charts.** Germany App Store grossing #70; no US top-100 position [SR].
 
-**Gym offer.** None: seven-minute bodyweight circuits, "12 instructors", challenges with friends [CS].
+**Gym offer.** None: seven-minute bodyweight circuits, a choice of 12 instructors, challenges with friends [CS].
 
 **Revenue.** "over 30 million" users and 4.7 from "Over 600K ratings" [CS]; about $50K a month on the App Store [3P: Adapty library].
 
@@ -488,7 +487,7 @@ updated in August 2026 [SR].
 
 **Charts.** Google Play grossing: India #16, US #86 [SR].
 
-**Gym offer.** "over 900 exercises" with barbell, dumbbell, kettlebell, sandbag and "Gym Machines" among the equipment; plans adapt to the user; a human-coaching
+**Gym offer.** "over 900 exercises" with barbell, dumbbell, kettlebell, sandbag and gym machines among the equipment; plans adapt to the user; a human-coaching
 feature [CS]. Plan-led; no per-set logging claimed [SR].
 
 **Revenue.** Not found.
@@ -536,8 +535,8 @@ countries" appears only in secondary coverage [unverified].
         body="""
 **Monetisation.** Free tier (answers from the AI coach, nutrition scores, trackers) plus Premium; prices "vary based on the subscription length" [CS,
 [simple.life](https://simple.life/)]. App Store items "Simple Pro" $14.99–$49.99 and "Simple Premium" $29.99–$59.99; Play range $9.99–$239.99 [SR]. Web terms:
-introductory price, then the regular price shown at checkout; pause for one or three months; "you may request a refund within 30 days after any subscription
-charge" for web purchases [CS, [terms, 3 Sep 2026](https://simple.life/subscription-terms)].
+introductory price, then the regular price shown at checkout; pause for one or three months; a refund can be requested within 30 days after any subscription
+charge on web purchases [CS, [terms, 3 Sep 2026](https://simple.life/subscription-terms)].
 
 **Acquisition and funnel.** The largest web funnel in this set: simple.life 16.7M visits in November 2026, display 58.5% leading, then paid social; visits from the
 US 29.11%, Japan 9.47%, Italy 8.97%, Brazil 7.51% [3P: [Similarweb](https://www.similarweb.com/website/simple.life/)]; 161K creatives a year [3P: FunnelFox, May 2026].
@@ -550,7 +549,7 @@ All site buttons lead to `simple.life/survey` [CS].
 **Gym offer.** None. A nutrition, fasting and habit coach with "Pilates, yoga, and walking plans"; one top-10 gym keyword on the App Store and none on Google Play
 [SR]. It competes for the same paid audience, not for gym search.
 
-**Revenue.** 2024 revenue $100 million, +64%, "operating profitability"; 800,000+ active subscribers; 20M+ downloads [CS, release of 9 Oct 2025]. "$160M in ARR"
+**Revenue.** 2024 revenue $100 million, +64%, operating profitability; 800,000+ active subscribers; 20M+ downloads [CS, release of 9 Oct 2025]. $160M ARR
 and 700,000 subscribers [REP: TechCrunch, 1 Oct 2025]. App Store only: about $100K a month [3P: Adapty library] — a small fraction of the stated revenue, consistent
 with web billing [INF].
 

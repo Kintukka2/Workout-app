@@ -61,24 +61,3 @@ export function usesWeight(tracking: TrackingType): boolean {
     tracking === 'weight_distance'
   )
 }
-
-/** True when a set of this exercise counts reps. */
-export function usesReps(tracking: TrackingType): boolean {
-  return (
-    tracking === 'weight_reps' ||
-    tracking === 'bodyweight_reps' ||
-    tracking === 'weighted_bodyweight' ||
-    tracking === 'assisted_bodyweight' ||
-    tracking === 'reps_only'
-  )
-}
-
-/** True when a set of this exercise is timed. */
-export function usesDuration(tracking: TrackingType): boolean {
-  return tracking === 'duration' || tracking === 'distance_duration'
-}
-
-/** True when a set of this exercise covers a distance. */
-export function usesDistance(tracking: TrackingType): boolean {
-  return tracking === 'distance_duration' || tracking === 'weight_distance'
-}

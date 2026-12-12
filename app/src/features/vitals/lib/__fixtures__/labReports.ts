@@ -67,7 +67,7 @@ const haematology = `${header('FULL BLOOD EXAMINATION', 'HAE')}
    Coll. Time:                           08:05                  result)
    Lab Number:                          #00000001
  -------------------------------------------------------------------------
-  HAEMOGLOBIN                                151   (125 - 175)  g/L
+  HAEMOGLOBIN                                151   (130 - 180)  g/L
    RBC                                       5.02   (4.40 - 6.20)x10 12/L
    HCT                                       0.45   (0.38 - 0.52)
    MCV                                         90   (78 - 98)    fL
@@ -308,9 +308,9 @@ CBC With Differential/Platelet
  Hemoglobin                  15.3            g/dL         13.0-17.7            01
  Hematocrit                  45.6            %            37.5-51.0            01
  MCV                         89              fL           79-97                01
- Platelets                   254             x10E3/uL     150-450              01
+ Platelets                   254             x10E3/uL     140-415              01
  Neutrophils (Absolute)      3.1             x10E3/uL     1.4-7.0              01
- Lymphs (Absolute)           1.8             x10E3/uL     0.7-3.1              01
+ Lymphs (Absolute)           2.2             x10E3/uL     0.7-3.1              01
 Ferritin                     24       Low    ng/mL        30-400               01
 Vitamin B12                  412             pg/mL        232-1245             01
 Hemoglobin A1c               5.2             %            4.8-5.6              01
@@ -341,16 +341,16 @@ B -Hb               151      g/l        134 - 167
 P -Krea             98       µmol/l     60 - 100
 P -ALAT             31       U/l        alle 50
 S -D-25             96       nmol/l     yli 50
-P -TSH              1,78     mU/l       0,4 - 4,0
+P -TSH              1,78     mU/l       0,5 - 4,5
 fP-Gluk             5,1      mmol/l     4,0 - 6,0
 B -HbA1c            34       mmol/mol   20 - 42
 P -Ferrit           121      µg/l       30 - 400
 `
 
 export const PLAIN_TEXT = `Collected 5 March 2026
-Sodium 140 mmol/L (135-145)
-Potassium 4.2 mmol/L (3.5-5.2)
-Creatinine 88 umol/L (60-110)
+Sodium 140 mmol/L (134-146)
+Potassium 4.2 mmol/L (3.4-5.3)
+Creatinine 88 umol/L (58-108)
 LDL Cholesterol 2.6 mmol/L (<3.0)
 Vitamin D 78 nmol/L (>50)
 CRP <1 mg/L (<5)

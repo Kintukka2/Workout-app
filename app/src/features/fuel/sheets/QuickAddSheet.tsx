@@ -13,7 +13,7 @@ import { NumberPad } from '@/ui/NumberPad'
 import { Sheet } from '@/ui/Sheet'
 import { TextField } from '@/ui/TextField'
 import { Field, MealPicker, NumberTile } from '../components/parts'
-import { announceAdded, removeEntryWithUndo, reportFailure, timeOnDay } from '../lib/entries'
+import { announceAdded, nextEntryTime, removeEntryWithUndo, reportFailure } from '../lib/entries'
 import { useKeep, useSheetTarget } from '../lib/hooks'
 import { SLOT_WORDS } from '../lib/meals'
 import { energyLabel, energyToKcal, energyValue } from '../lib/units'
@@ -77,10 +77,7 @@ function QuickAddBody({ open, entry, onClose, meal, day, onLogged }: Omit<QuickA
         await nutritionRepo.updateEntry(entry.id, { name: name.trim() || 'Quick add', macros, meal: slot })
         haptics.success()
       } else {
-        const input: Parameters<typeof nutritionRepo.quickAdd>[0] = { name, macros, meal: slot, day }
-        const ts = timeOnDay(day)
-        if (ts !== undefined) input.ts = ts
-        const logged = await nutritionRepo.quickAdd(input)
+        const logged = await nutritionRepo.quickAdd({ name, macros, meal: slot, day, ts: await nextEntryTime(day) })
         haptics.success()
         announceAdded([logged], slot, units.energy)
         onLogged?.(logged)

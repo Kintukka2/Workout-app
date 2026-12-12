@@ -61,7 +61,7 @@ describe('planImport', () => {
   })
 
   it('unmatches a row whose unit the marker is never reported in', () => {
-    const report = parseLabReport('Test          Result    Units    Range\nNeutrophils    55        %       40-75\nNeutrophils    3.1       x10^9/L  2.0-8.0', { today: TODAY })
+    const report = parseLabReport('Test          Result    Units    Range\nNeutrophils    55        %       40-75\nNeutrophils    3.1       x10^9/L  1.8-7.6', { today: TODAY })
     const plan = planImport(report)
     expect(plan.map((r) => [r.markerId, r.include, r.notes])).toEqual([
       [undefined, false, ['unit_unknown']],
@@ -79,7 +79,7 @@ describe('planImport', () => {
   })
 
   it('flags a value that cannot be right for its marker', () => {
-    const report = parseLabReport('Sodium      14000     mmol/L    135-145', { today: TODAY })
+    const report = parseLabReport('Sodium      14000     mmol/L    134-146', { today: TODAY })
     expect(planImport(report)[0]?.notes).toContain('check_value')
   })
 })

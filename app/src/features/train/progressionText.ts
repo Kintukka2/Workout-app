@@ -141,9 +141,3 @@ export function suggestionText(sets: readonly SuggestedSet[], tracking: Tracking
   if (allEqual(weights)) return `${count(reps)} · ${fmt.weight(weights[0] as number)}`
   return weights.map((weight, index) => `${weight !== undefined ? fmt.weight(weight) : '–'} × ${reps[index]}`).join(', ')
 }
-
-/** The load of the first working set of a suggestion, when it has one. */
-export function suggestedWeightKg(sets: readonly SuggestedSet[]): number | undefined {
-  const weight = sets.find((set) => set.type !== 'warmup')?.weightKg
-  return weight !== undefined && weight > 0 ? weight : undefined
-}

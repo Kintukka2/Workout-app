@@ -79,9 +79,7 @@ export async function logPortion({ food, product, portion, meal, day }: LogReque
   const input: Parameters<typeof nutritionRepo.logFood>[0] = { food: saved, amountG: portionGrams(saved, portion), meal, day }
   const label = portionLabel(saved, portion)
   if (label) input.servingLabel = label
-  // A past or future day gets a time on that day rather than this moment.
-  const ts = timeOnDay(day)
-  if (ts !== undefined) input.ts = ts
+  input.ts = await nextEntryTime(day)
   return nutritionRepo.logFood(input)
 }
 
@@ -93,6 +91,22 @@ export async function logPortion({ food, product, portion, meal, day }: LogReque
 export function timeOnDay(day: Day, now: Date = new Date()): number | undefined {
   if (toDay(now) === day) return undefined
   return dayAt(day, now.getHours(), now.getMinutes(), now.getSeconds()) + now.getMilliseconds()
+}
+
+/**
+ * The time for a new entry on a day: this moment for today, the present
+ * clock time for another day, and in any case after everything the day
+ * already has, so that what is added last is listed last (and is what an
+ * undo takes back) even when an earlier day is being filled in.
+ */
+export async function nextEntryTime(day: Day, now: Date = new Date()): Promise<number> {
+  const entries = await nutritionRepo.entriesForDay(day)
+  return laterThan(timeOnDay(day, now) ?? now.getTime(), entries[entries.length - 1]?.ts)
+}
+
+/** `base`, or just after `last` when that is later. */
+export function laterThan(base: number, last: number | undefined): number {
+  return last !== undefined && last >= base ? last + 1 : base
 }
 
 /**

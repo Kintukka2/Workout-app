@@ -168,7 +168,7 @@ export function Component() {
               day={view.day}
               waterMl={view.data.waterMl}
               goalMl={view.targets?.waterMl ?? defaultWaterGoalMl(view.weightKg ?? expenditure?.weightKg)}
-              drinks={view.data.water.length}
+              drinks={view.data.water}
               volumeUnit={units.volume}
             />
 

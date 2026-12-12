@@ -31,14 +31,6 @@ export function supersetLetters(exercises: readonly Entry[]): Map<string, string
   return out
 }
 
-/** Entries sharing a superset with `id`, the entry itself included. Empty when it is in none. */
-export function supersetMembers<T extends Entry>(exercises: readonly T[], id: string): T[] {
-  const group = exercises.find((entry) => entry.id === id)?.supersetId
-  if (group === undefined) return []
-  const members = exercises.filter((entry) => entry.supersetId === group)
-  return members.length >= 2 ? members : []
-}
-
 /** Drop the `supersetId` of any entry left alone in its group. */
 export function tidySupersets<T extends Entry>(exercises: readonly T[]): T[] {
   const sizes = new Map<string, number>()

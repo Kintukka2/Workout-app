@@ -1,7 +1,7 @@
 import { Droplets, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { nutritionRepo } from '@/data/repos'
-import type { Day, VolumeUnit } from '@/data/types'
+import type { Day, VolumeUnit, WaterEntry } from '@/data/types'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
 import { formatVolume, unitLabel } from '@/ui/format'
@@ -12,7 +12,7 @@ import { Num } from '@/ui/Num'
 import { NumberPad } from '@/ui/NumberPad'
 import { SegmentedBar } from '@/ui/SegmentedBar'
 import { StatusPill } from '@/ui/StatusPill'
-import { reportFailure, timeOnDay } from '../lib/entries'
+import { laterThan, reportFailure, timeOnDay } from '../lib/entries'
 import { waterAmounts, waterToMl, waterValue } from '../lib/units'
 
 export interface WaterCardProps {
@@ -21,8 +21,8 @@ export interface WaterCardProps {
   waterMl: number
   /** The day's goal, ml. */
   goalMl: number
-  /** How many drinks were logged, so undo knows whether there is anything to take back. */
-  drinks: number
+  /** The day's drinks, earliest first. Undo takes back the last. */
+  drinks: readonly WaterEntry[]
   volumeUnit: VolumeUnit
 }
 
@@ -39,8 +39,9 @@ export function WaterCard({ day, waterMl, goalMl, drinks, volumeUnit }: WaterCar
   const add = async (ml: number) => {
     if (!(ml > 0)) return
     try {
-      const ts = timeOnDay(day)
-      await nutritionRepo.addWater(ml, ts === undefined ? { day } : { day, ts })
+      // After the day's last drink, so that undo takes this one back even on a day being filled in afterwards.
+      const ts = laterThan(timeOnDay(day) ?? Date.now(), drinks[drinks.length - 1]?.ts)
+      await nutritionRepo.addWater(ml, { day, ts })
       // Crossing the goal is worth a firmer tap.
       if (waterMl < goalMl && waterMl + ml >= goalMl) haptics.success()
     } catch (error) {
@@ -71,7 +72,7 @@ export function WaterCard({ day, waterMl, goalMl, drinks, volumeUnit }: WaterCar
           </div>
         </div>
         {reached ? <StatusPill tone="mint">Goal met</StatusPill> : null}
-        {drinks > 0 ? (
+        {drinks.length > 0 ? (
           <IconButton label="Undo the last drink" size="sm" variant="soft" onClick={() => void undo()}>
             <Undo2 />
           </IconButton>

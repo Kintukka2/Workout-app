@@ -23,7 +23,7 @@ import { FOOD_ROW_HEIGHT, FoodRow } from './components/FoodRow'
 import { OnlineSearch } from './components/OnlineSearch'
 import { MealPicker } from './components/parts'
 import { cleanBarcode, looksLikeBarcode } from './lib/barcode'
-import { announceAdded, logPortion, reportFailure } from './lib/entries'
+import { announceAdded, logPortion, nextEntryTime, reportFailure } from './lib/entries'
 import { useGoBack, useLastPortions } from './lib/hooks'
 import { isMealSlot, SLOT_WORDS, suggestSlot } from './lib/meals'
 import { productAsFood, type OffProduct } from './lib/off'
@@ -110,7 +110,7 @@ export function Component() {
 
   const quickLogMeal = async (saved: SavedMeal) => {
     try {
-      const entries = await addSavedMeal(saved, meal, day)
+      const entries = await addSavedMeal(saved, meal, day, await nextEntryTime(day))
       haptics.success()
       announceAdded(entries, meal, units.energy, `${saved.name} · ${formatCount(entries.length, 'food')}`)
     } catch (error) {

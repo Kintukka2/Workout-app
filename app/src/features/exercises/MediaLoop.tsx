@@ -128,16 +128,9 @@ export function MediaLoop({ frames, name, onError, className }: MediaLoopProps) 
 
       {hasLoop ? (
         <div aria-hidden className="pointer-events-none absolute inset-x-6 bottom-5 flex items-center justify-between">
-          <span className="tick relative h-3.5 w-16">
-            {['Start', 'End'].map((label, index) => (
-              <span
-                key={label}
-                className="absolute inset-0 transition-opacity ease-out"
-                style={{ opacity: index === frame ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
-              >
-                {label}
-              </span>
-            ))}
+          {/* One word at a time: it changes with the picture rather than fading through the other. */}
+          <span key={frame} className="tick animate-fade-in">
+            {frame === 0 ? 'Start' : 'End'}
           </span>
           <span className="flex items-center gap-2.5">
             <span className="flex gap-1">

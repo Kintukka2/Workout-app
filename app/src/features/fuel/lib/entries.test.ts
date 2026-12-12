@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { foodsRepo, nutritionRepo } from '@/data/repos'
 import { toDay } from '@/domain/dates'
 import { resetDb } from '@/test/db'
-import { findFoodByBarcode, isUnsavedFood, logPortion, removeEntries, restoreEntry, saveProduct, timeOnDay } from './entries'
+import { findFoodByBarcode, isUnsavedFood, laterThan, logPortion, nextEntryTime, removeEntries, restoreEntry, saveProduct, timeOnDay } from './entries'
 import { parseProduct, productAsFood } from './off'
 import { BY_WEIGHT } from './portions'
 
@@ -26,6 +26,18 @@ describe('diary writes', () => {
     expect(new Date(ts).getHours()).toBe(9)
     expect(new Date(ts).getMinutes()).toBe(14)
     expect(ts % 1000).toBe(250)
+  })
+
+  it('times a new entry after what the day already has', async () => {
+    const day = '2026-12-10'
+    const morning = new Date(2026, 11, 12, 9, 0)
+    expect(toDay(await nextEntryTime(day, morning))).toBe(day)
+    // The day already has a dinner logged at 19:10.
+    const dinner = await nutritionRepo.quickAdd({ name: 'Dinner', macros: { kcal: 700, proteinG: 40, carbsG: 70, fatG: 25 }, meal: 'dinner', day, ts: new Date(2026, 11, 10, 19, 10).getTime() })
+    expect(await nextEntryTime(day, morning)).toBe(dinner.ts + 1)
+    expect(laterThan(100, undefined)).toBe(100)
+    expect(laterThan(100, 50)).toBe(100)
+    expect(laterThan(100, 100)).toBe(101)
   })
 
   it('logs a portion of a saved food with how it was entered', async () => {

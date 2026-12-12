@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { SetTemplate } from '@/data/types'
 import type { SuggestedSet } from '@/domain/progression'
 import { makeSetTemplate } from '@/test/factories'
-import { describeRule, isStepUp, suggestedWeightKg, suggestionText, type RuleContext } from './progressionText'
+import { describeRule, isStepUp, suggestionText, type RuleContext } from './progressionText'
 
 const fmt = {
   weight: (kg: number) => `${kg} kg`,
@@ -116,11 +116,5 @@ describe('helpers', () => {
     expect(isStepUp('repeat')).toBe(false)
     expect(isStepUp('deload')).toBe(false)
     expect(isStepUp('start')).toBe(false)
-  })
-
-  it('finds the load of the first working set', () => {
-    expect(suggestedWeightKg([{ type: 'warmup', weightKg: 40 }, { type: 'normal', weightKg: 80 }])).toBe(80)
-    expect(suggestedWeightKg([{ type: 'normal', reps: 10 }])).toBeUndefined()
-    expect(suggestedWeightKg([])).toBeUndefined()
   })
 })

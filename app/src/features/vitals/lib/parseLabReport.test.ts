@@ -27,7 +27,7 @@ describe('fixed-width cumulative report', () => {
   })
 
   it('reads value, range and unit when the range comes before the unit', () => {
-    expect(row(report, 'hemoglobin')).toMatchObject({ name: 'HAEMOGLOBIN', value: 151, unit: 'g/L', refLow: 125, refHigh: 175, day: '2026-03-04' })
+    expect(row(report, 'hemoglobin')).toMatchObject({ name: 'HAEMOGLOBIN', value: 151, unit: 'g/L', refLow: 130, refHigh: 180, day: '2026-03-04' })
     expect(row(report, 'sodium')).toMatchObject({ value: 140, unit: 'mmol/L', refLow: 134, refHigh: 146 })
     expect(row(report, 'creatinine')).toMatchObject({ value: 96, unit: 'µmol/L', refLow: 58, refHigh: 108 })
   })
@@ -241,7 +241,7 @@ describe('specimen prefixes and decimal commas', () => {
   it('reads decimal commas and dotted dates', () => {
     expect(report.day).toBe('2026-02-03')
     expect(row(report, 'hdl_cholesterol')).toMatchObject({ value: 1.46, unit: 'mmol/L' })
-    expect(row(report, 'tsh')).toMatchObject({ value: 1.78, refLow: 0.4, refHigh: 4 })
+    expect(row(report, 'tsh')).toMatchObject({ value: 1.78, refLow: 0.5, refHigh: 4.5 })
   })
 
   it('reads limits given in words', () => {
@@ -274,7 +274,7 @@ describe('edge cases', () => {
   })
 
   it('reads a value with a flag glued to it', () => {
-    const report = parse('Test          Result     Range        Units\nPotassium     5.9H       3.5-5.2      mmol/L\nSodium        133L       135-145      mmol/L')
+    const report = parse('Test          Result     Range        Units\nPotassium     5.9H       3.4-5.3      mmol/L\nSodium        133L       134-146      mmol/L')
     expect(row(report, 'potassium')).toMatchObject({ value: 5.9, flag: 'high' })
     expect(row(report, 'sodium')).toMatchObject({ value: 133, flag: 'low' })
   })
@@ -311,18 +311,18 @@ describe('edge cases', () => {
   })
 
   it('reads an ambiguous date day first unless told otherwise', () => {
-    const text = 'Collected: 03/04/2026\nSodium      140     mmol/L    135-145'
+    const text = 'Collected: 03/04/2026\nSodium      140     mmol/L    134-146'
     expect(parse(text).day).toBe('2026-04-03')
     expect(parseLabReport(text, { today: TODAY, dateOrder: 'mdy' }).day).toBe('2026-03-04')
   })
 
   it('reads two-digit years in the past', () => {
-    expect(parse('Collected: 05/11/24\nSodium      140     mmol/L    135-145').day).toBe('2024-11-05')
-    expect(parse('Collected: 05/11/98\nSodium      140     mmol/L    135-145').day).toBe('1998-11-05')
+    expect(parse('Collected: 05/11/24\nSodium      140     mmol/L    134-146').day).toBe('2024-11-05')
+    expect(parse('Collected: 05/11/98\nSodium      140     mmol/L    134-146').day).toBe('1998-11-05')
   })
 
   it('keeps international units as the laboratory spelled them', () => {
-    const report = parse('TSH            2.10     mIU/L     0.40-4.00\nLH             4.2      IU/L      1.7-8.6')
+    const report = parse('TSH            2.10     mIU/L     0.45-4.20\nLH             4.2      IU/L      1.7-8.6')
     expect(row(report, 'tsh').unit).toBe('mIU/L')
     expect(row(report, 'lh').unit).toBe('IU/L')
   })

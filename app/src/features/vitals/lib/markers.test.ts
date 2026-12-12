@@ -23,7 +23,7 @@ const results: BiomarkerResult[] = [
   result('creatinine', '2026-10-10', 108),
   result('ferritin', '2026-10-10', 121, { rawValue: 121, rawUnit: 'ng/mL' }),
   result('tsh', '2026-10-10', 3.8, { refLow: 0.5, refHigh: 3.6 }),
-  result('custom:bicarbonate', '2026-10-10', 26, { name: 'Bicarbonate', unit: 'mmol/L', refLow: 22, refHigh: 32 }),
+  result('custom:bicarbonate', '2026-10-10', 26, { name: 'Bicarbonate', unit: 'mmol/L', refLow: 21, refHigh: 31 }),
   result('custom:mpv', '2026-10-10', 9.8, { name: 'MPV', unit: 'fL' }),
 ]
 

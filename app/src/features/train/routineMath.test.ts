@@ -14,7 +14,6 @@ import {
   setTargetText,
   shortExerciseName,
   typicalDurationSec,
-  uniformTargetWeightKg,
   workingSetsText,
 } from './routineMath'
 
@@ -175,12 +174,6 @@ describe('one-line targets', () => {
     const sets = [warmup(), warmup(), makeSetTemplate({ repsMin: 6, repsMax: 8 }), makeSetTemplate({ repsMin: 6, repsMax: 8 })]
     expect(entryPlanText(sets, 'weight_reps', fmt, '3:00')).toBe('2 warm-up · 2 × 6–8 · rest 3:00')
     expect(entryPlanText(sets.slice(2), 'weight_reps', fmt)).toBe('2 × 6–8')
-  })
-
-  it('reports a planned weight only when every working set shares it', () => {
-    expect(uniformTargetWeightKg([warmup({ targetWeightKg: 40 }), makeSetTemplate({ targetWeightKg: 80 }), makeSetTemplate({ targetWeightKg: 80 })])).toBe(80)
-    expect(uniformTargetWeightKg([makeSetTemplate({ targetWeightKg: 80 }), makeSetTemplate({ targetWeightKg: 75 })])).toBeUndefined()
-    expect(uniformTargetWeightKg([makeSetTemplate()])).toBeUndefined()
   })
 })
 

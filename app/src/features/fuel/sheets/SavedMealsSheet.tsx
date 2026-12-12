@@ -13,7 +13,7 @@ import { List, ListRow } from '@/ui/ListRow'
 import { Sheet } from '@/ui/Sheet'
 import { toast } from '@/ui/toast'
 import { MacroReadout } from '../components/parts'
-import { announceAdded, reportFailure } from '../lib/entries'
+import { announceAdded, nextEntryTime, reportFailure } from '../lib/entries'
 import { macroLine, SLOT_WORDS } from '../lib/meals'
 import { describeAmount } from '../lib/portions'
 import { addSavedMeal, describeItems, mealTotals, type SavedMeal } from '../lib/savedMeals'
@@ -47,7 +47,7 @@ export function SavedMealsSheet({ open, onOpenChange, meals, initial, slot, day,
     if (busy) return
     setBusy(true)
     try {
-      const entries = await addSavedMeal(meal, slot, day)
+      const entries = await addSavedMeal(meal, slot, day, await nextEntryTime(day))
       haptics.success()
       announceAdded(entries, slot, units.energy, `${meal.name} · ${formatCount(entries.length, 'food')}`)
       onAdded?.(entries)

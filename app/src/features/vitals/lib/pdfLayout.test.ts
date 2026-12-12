@@ -16,7 +16,7 @@ function monospace(lines: readonly string[], options: { charWidth?: number; line
 
 describe('layoutLines', () => {
   it('rebuilds fixed-width lines with their columns', () => {
-    const page = ['Sodium            140   (135 - 145)   mmol/L', 'Potassium         4.3   (3.5 - 5.2)   mmol/L']
+    const page = ['Sodium            140   (134 - 146)   mmol/L', 'Potassium         4.3   (3.4 - 5.3)   mmol/L']
     expect(layoutLines(monospace(page))).toEqual(page)
   })
 
@@ -83,7 +83,7 @@ describe('layoutLines', () => {
       '',
       ' Date:                       17/09/25    04/03/26',
       ' ------------------------------------------------------------------',
-      ' Ferritin                         84          121     (30 - 500)    ug/L',
+      ' Ferritin                         84          121     (28 - 480)    ug/L',
       ' Haemoglobin                                  151     (130 - 180)   g/L',
     ]
     const items = page.flatMap((line, row) => (line === '' ? [] : monospace([line], { top: 700 - row * 10 })))

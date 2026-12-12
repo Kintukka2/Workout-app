@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { setSupersetPartners, supersetLetters, supersetMembers, tidySupersets } from './supersets'
+import { setSupersetPartners, supersetLetters, tidySupersets } from './supersets'
 
 interface Entry {
   id: string
@@ -25,15 +25,6 @@ describe('supersetLetters', () => {
 
   it('gives no letter to an entry alone in its group', () => {
     expect(supersetLetters([entry('a', 'x'), entry('b')]).size).toBe(0)
-  })
-})
-
-describe('supersetMembers', () => {
-  it('lists the group of an entry, itself included', () => {
-    const entries = [entry('a', 'x'), entry('b'), entry('c', 'x')]
-    expect(ids(supersetMembers(entries, 'a'))).toEqual(['a', 'c'])
-    expect(supersetMembers(entries, 'b')).toEqual([])
-    expect(supersetMembers([entry('a', 'x')], 'a')).toEqual([])
   })
 })
 

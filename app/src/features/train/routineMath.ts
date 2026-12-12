@@ -232,14 +232,6 @@ export function entryPlanText(
     .join(' · ')
 }
 
-/** The planned load of the working sets, when one is set and it is the same on all of them. */
-export function uniformTargetWeightKg(sets: readonly SetTemplate[]): number | undefined {
-  const working = sets.filter((set) => !isWarmup(set))
-  const first = working[0]?.targetWeightKg
-  if (first === undefined || !(first > 0)) return undefined
-  return working.every((set) => set.targetWeightKg === first) ? first : undefined
-}
-
 /** `Bench Press (Barbell)` without its equipment: `Bench Press`. For previews, where room is short. */
 export function shortExerciseName(name: string): string {
   const short = name.replace(/\s*\([^)]*\)\s*$/, '').trim()

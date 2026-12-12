@@ -139,12 +139,13 @@ page.on('request', (request) => {
 })
 
 let passed = 0
-let failed = 0
+/** Names of the checks that failed, for the recap at the end. */
+const failures = []
 /** One line per check. The detail is what was read: always shown for a failure, and for a pass when it is short. */
 function check(name, ok, detail = '') {
   if (ok) passed += 1
-  else failed += 1
-  const note = String(detail)
+  else failures.push(name)
+  const note = String(detail ?? '')
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${note && (!ok || note.length <= 72) ? `  (${note.slice(0, 400)})` : ''}`)
 }
 
@@ -157,6 +158,16 @@ async function shot(name) {
 
 /** A short pause for a sheet, a page or a number to finish moving before it is photographed. */
 const rest = (ms = 500) => page.waitForTimeout(ms)
+
+/** Whether an element shows up within a few seconds. */
+const appears = (locator, timeout = 5000) =>
+  locator
+    .first()
+    .waitFor({ timeout })
+    .then(
+      () => true,
+      () => false,
+    )
 
 /** Read until `accept` likes the value or time runs out. Resolves to the last value read. */
 async function eventually(read, accept = Boolean, timeout = 8000) {
@@ -182,6 +193,11 @@ const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const grouped = (value) => value.toLocaleString('en-US')
 /** The first number in a text: `Energy 330 kcal, no target set` gives 330. */
 const numberIn = (text) => Number((/-?[\d,]+(?:\.\d+)?/.exec(text ?? '')?.[0] ?? 'NaN').replace(/,/g, ''))
+/** The goal in a water line, in millilitres: `water 0 / 2.5 l` and `0 ml of 2.9 L water` give 2500 and 2900. */
+function goalMl(text) {
+  const match = /(?:\/|\bof) ([\d.,]+) ?(ml|l)\b/i.exec(text ?? '')
+  return match ? Math.round(Number(match[1].replace(/,/g, '')) * (match[2].toLowerCase() === 'l' ? 1000 : 1)) : Number.NaN
+}
 /** The level a readiness label names: `Readiness 80 of 100, High` gives `high`. */
 const levelIn = (label) => /of 100, (\w+)/.exec(label ?? '')?.[1]?.toLowerCase()
 
@@ -245,7 +261,7 @@ async function figure(scope, label) {
         if (part.classList.contains('digit')) text += part.style.getPropertyValue('--current').trim()
         else text += part.querySelector('.symbol__value:not([inert])')?.textContent ?? ''
       }
-      return Number(text.replace(/,/g, '').replace('−', '-'))
+      return Number(text.replace(/,/g, '').replace('\u2212', '-'))
     }, wanted)
   // Two readings that agree: a numeral that has only just mounted, or is between two values, is read again.
   let last = await read()
@@ -305,9 +321,7 @@ async function clearToasts() {
  * reminder lies over the header. Whenever it is in the way of a tap it is sent
  * away first, as the owner would do.
  */
-let reminders = 0
 await page.addLocatorHandler(toasts().filter({ has: page.getByRole('button', { name: 'Back up', exact: true }) }), async () => {
-  reminders += 1
   console.log(`     a reminder to back up came up on ${pathOf()} and was sent away`)
   await clearToasts()
 })
@@ -360,6 +374,8 @@ async function readToday() {
     weekVolume: await figure(weekCard, 'Volume'),
     weightToday: weighedToday ? await figure(weightCard, /^weight · today$/i) : null,
     energyKcal: (await energy.count()) === 1 ? numberIn(await energy.getAttribute('aria-label')) : null,
+    // `Water 0 / 2.5 L` on the fuel card.
+    waterGoalMl: goalMl(/water [\d.,]+ \/ [\d.,]+ ?(?:ml|l)\b/.exec(flat(await cardWith('Open fuel').innerText()))?.[0]),
     readiness: (await readiness.count()) === 1 ? numberIn(await readiness.getAttribute('aria-label')) : null,
     // `Readiness 80 of 100, high. …`: the word after the score.
     readinessLevel: (await readiness.count()) === 1 ? levelIn(await readiness.getAttribute('aria-label')) : null,
@@ -410,7 +426,7 @@ step('first run', async () => {
 
 step('train', async () => {
   await tab('Train', '/train')
-  check('with no routines, Train says what they are for', await page.getByText('No routines yet').isVisible())
+  check('with no routines, Train says what they are for', await appears(page.getByText('No routines yet')))
   await page.getByRole('button', { name: 'New routine', exact: true }).tap()
   await page.waitForURL('**/train/routine/new/edit')
   await screen('New routine')
@@ -479,7 +495,8 @@ step('workout', async () => {
   await page.waitForURL('**/workout')
   const name = page.getByLabel('Workout name')
   await name.waitFor()
-  check('starting the routine opens the logger with it', pathOf() === '/workout' && (await name.inputValue()) === ROUTINE && (await page.getByRole('timer', { name: 'Workout time' }).isVisible()))
+  const clock = page.getByRole('timer', { name: 'Workout time' })
+  check('starting the routine opens the logger with it, and its clock runs', pathOf() === '/workout' && (await name.inputValue()) === ROUTINE && (await appears(clock)))
   const sections = await Promise.all(LIFTS.map((lift) => page.getByRole('region', { name: lift.name, exact: true }).count()))
   check('both exercises are there with their planned sets', sections.every((count) => count === 1) && (await page.getByRole('checkbox', { name: /^Set \d+ done$/ }).count()) === seen.plannedSets, `${sections.join('+')} cards`)
   await rest(600)
@@ -533,9 +550,10 @@ step('workout', async () => {
   }
   check('the rest timer came up after every tick and went away when skipped', rests === SETS && (await timer.count()) === 0, `${rests} rests`)
 
-  const header = page.locator('.screen-header')
-  const status = flat(await header.innerText())
-  check('the header counts the sets done and the load moved', (await figure(header)) === SETS && has(status, `/${seen.plannedSets} sets`, `${grouped(VOLUME_KG)} kg`), status)
+  // The line the clock sits in: `0:13 · 4/6 sets · 1,705 kg`, the 4 being a rolling numeral.
+  const line = clock.locator('xpath=..')
+  const status = flat(await line.innerText())
+  check('the header counts the sets done and the load moved', (await figure(line)) === SETS && has(status, `/${seen.plannedSets} sets`, `${grouped(VOLUME_KG)} kg`), status)
   await shot('03-logged')
 
   await page.getByRole('button', { name: 'Finish', exact: true }).tap()
@@ -558,7 +576,7 @@ step('workout', async () => {
     // Lifts the summary lists a record for. The first session of an exercise is a baseline, not a record.
     records: await page.getByRole('region', { name: 'Records', exact: true }).getByRole('listitem').count(),
   }
-  check('the summary shows the session: its name, volume, sets and reps', (await page.getByRole('heading', { name: ROUTINE, level: 2 }).isVisible()) && seen.summary.volume === VOLUME_KG && seen.summary.sets === SETS && seen.summary.reps === REPS, JSON.stringify(seen.summary))
+  check('the summary shows the session: its name, volume, sets and reps', (await appears(page.getByRole('heading', { name: ROUTINE, level: 2 }))) && seen.summary.volume === VOLUME_KG && seen.summary.sets === SETS && seen.summary.reps === REPS, JSON.stringify(seen.summary))
   await rest(600)
   await shot('03-summary')
 
@@ -796,6 +814,11 @@ step('fuel', async () => {
   const mealText = flat(await meal.innerText())
   check('the diary total is the food that was added', diary === FOOD.kcal, `${diary} kcal`)
   check('lunch lists it with its amount and energy', (await meal.getByRole('listitem').count()) === 1 && has(mealText, FOOD.name, `${FOOD.grams} g`, FOOD.kcal), mealText)
+  const diaryText = flat(await body().innerText())
+  check('the diary reads the protein against the weight logged from Today', has(diaryText, `at ${WEIGHT_KG} kg`, '1 weigh-in'), /protein .{0,40}/.exec(diaryText)?.[0])
+  // `0 ml of 2.9 L water`: what the diary holds the day's water against.
+  const waterBar = page.getByRole('img', { name: / water$/ })
+  const waterGoal = goalMl(await waterBar.getAttribute('aria-label'))
   await rest(500)
   await shot('06-fuel-diary')
 
@@ -809,6 +832,7 @@ step('fuel', async () => {
   const today = await eventually(readToday, (state) => state.energyKcal === FOOD.kcal)
   check('Today\'s fuel card shows the same energy as the diary and the database', today.energyKcal === diary && today.energyKcal === stored.kcal, `Today ${today.energyKcal}, diary ${diary}, stored ${stored.kcal}`)
   check('and the protein that came with it', has(flat(await cardWith('Open fuel').innerText()), `Protein ${FOOD.proteinG} g`), flat(await cardWith('Open fuel').innerText()).slice(0, 80))
+  check('Today and the diary hold the day\'s water against the same goal', today.waterGoalMl > 0 && today.waterGoalMl === waterGoal, `Today ${today.waterGoalMl / 1000} L, diary ${waterGoal / 1000} L`)
   await cardWith('Open fuel').scrollIntoViewIfNeeded()
   await rest(500)
   await shot('06-today-fuel')
@@ -869,6 +893,12 @@ step('recovery', async () => {
   )
   await rest(900)
   await shot('07-today-readiness')
+
+  // The Body tab carries the score too, on its way in to Recovery.
+  await tab('Body', '/body')
+  const link = flat(await page.getByRole('link', { name: /^Recovery/ }).innerText())
+  check('and the Body tab shows the same score on its link to Recovery', numberIn(/readiness \d+/.exec(link)?.[0]) === recovery && has(link, level), link)
+  await tab('Today', '/')
 })
 
 // 8 ─ Data safety: backup, erase, restore ────────────────────────────────────
@@ -877,6 +907,8 @@ step('data', async () => {
   await page.getByRole('link', { name: 'Settings', exact: true }).tap()
   await page.waitForURL('**/settings')
   await screen('Settings')
+  const hero = await eventually(async () => flat(await page.getByTestId('settings-hero').innerText()), (text) => /workouts \d/.test(text))
+  check('Settings counts one workout, and no backup yet', has(hero, 'Workouts 1', 'Last backup Never'), hero)
   await page.getByRole('link', { name: /^Data\b/ }).tap()
   await page.waitForURL('**/settings/data')
   await screen('Data')
@@ -940,7 +972,11 @@ step('data', async () => {
   await skip.tap()
   await todayReady()
   const empty = await eventually(readToday, (state) => has(state.text, 'No plan yet'))
-  check('Today is empty again', empty.done === null && empty.weightToday === null && empty.energyKcal === 0 && empty.readiness === null && has(empty.text, 'No plan yet'), JSON.stringify({ ...empty, text: undefined }))
+  check(
+    'Today is empty again',
+    empty.done === null && empty.weekSessions === 0 && empty.weightToday === null && empty.energyKcal === 0 && empty.readiness === null && empty.newBests === 0 && has(empty.text, 'No plan yet', 'No check-in yet'),
+    JSON.stringify({ ...empty, text: undefined }),
+  )
 
   // Restore the file that was downloaded: Settings, Data, Restore a backup.
   await page.getByRole('link', { name: 'Settings', exact: true }).tap()
@@ -982,7 +1018,7 @@ step('data', async () => {
   await page.waitForURL('**/settings/data')
   await screen('Data')
 
-  const back1 = await data(async (app, id) => {
+  const returned = await data(async (app, id) => {
     const today = app.toDay()
     const workout = await app.workoutsRepo.get(id)
     const day = await app.nutritionRepo.day(today)
@@ -996,22 +1032,21 @@ step('data', async () => {
       onboarded: (await app.settingsRepo.get()).onboardedAt !== undefined,
     }
   }, seen.workoutId)
-  check('the workout is back, with its totals', back1.workout?.name === ROUTINE && back1.workout.totals.volumeKg === VOLUME_KG && back1.workout.totals.sets === SETS && back1.workout.totals.reps === REPS, JSON.stringify(back1.workout))
-  check('the weight is back', back1.weightKg === WEIGHT_KG, String(back1.weightKg))
-  check('the food entry is back', back1.food.length === 1 && back1.food[0].join() === [FOOD.name, FOOD.grams, FOOD.kcal].join(), JSON.stringify(back1.food))
-  check('the check-in is back', JSON.stringify(back1.checkin) === JSON.stringify(CHECKIN), JSON.stringify(back1.checkin))
-  check('and so are the routine and the finished setup', back1.routines.join() === ROUTINE && back1.onboarded, JSON.stringify(back1.routines))
+  check('the workout is back, with its totals', returned.workout?.name === ROUTINE && returned.workout.totals.volumeKg === VOLUME_KG && returned.workout.totals.sets === SETS && returned.workout.totals.reps === REPS, JSON.stringify(returned.workout))
+  check('the weight is back', returned.weightKg === WEIGHT_KG, String(returned.weightKg))
+  check('the food entry is back', returned.food.length === 1 && returned.food[0].join() === [FOOD.name, FOOD.grams, FOOD.kcal].join(), JSON.stringify(returned.food))
+  check('the check-in is back', JSON.stringify(returned.checkin) === JSON.stringify(CHECKIN), JSON.stringify(returned.checkin))
+  check('and so are the routine and the finished setup', returned.routines.join() === ROUTINE && returned.onboarded, JSON.stringify(returned.routines))
 
   // The screens show it again without a reload.
   await back('/settings')
   await back('/')
   await todayReady()
   const today = await eventually(readToday, (state) => state.done !== null && state.readiness !== null && state.weightToday !== null)
-  seen.todayAfterRestore = { ...today, text: undefined }
   check(
     'Today shows the day again: session, weight, energy and readiness',
     today.done?.href === `/history/${seen.workoutId}` && today.weekVolume === VOLUME_KG && today.weightToday === WEIGHT_KG && today.energyKcal === FOOD.kcal && today.readiness === seen.readiness,
-    JSON.stringify(seen.todayAfterRestore),
+    JSON.stringify({ ...today, text: undefined }),
   )
   await rest(900)
   await shot('08-today-restored')

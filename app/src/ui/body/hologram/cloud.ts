@@ -373,10 +373,9 @@ function thin(work: Work, from: number, to: number): void {
       next[count] = heads[cellIndex]
       heads[cellIndex] = count
       count += 1
-      // The chain heads are read through `work`, the count only at the end of the batch.
-      work.count = count
     }
   }
+  work.count = count
 }
 
 /** Root cells searched, and leaves thinned, between two yields of the generator. */

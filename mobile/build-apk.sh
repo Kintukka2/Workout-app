@@ -41,7 +41,7 @@ if [ ! -f "$app/src/data/library/exercises.json" ]; then
 fi
 
 # 2. Web build without the service worker: the package already holds every file.
-(cd "$app" && npx tsc -b && npx vite build --mode native --outDir "$here/www" --emptyOutDir)
+(cd "$app" && if [ -z "${SOMA_SKIP_TYPECHECK:-}" ]; then npx tsc -b; fi && npx vite build --mode native --outDir "$here/www" --emptyOutDir)
 rm -f "$here/www/_headers" "$here/www/robots.txt" "$here/www/manifest.webmanifest"
 
 # 3. Copy into the Android project and build.

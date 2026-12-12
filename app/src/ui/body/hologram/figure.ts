@@ -205,18 +205,21 @@ export function createFigure(build?: HologramBuild | null): Figure {
   const Z: V3 = [0, 0, 1]
 
   // ── Trunk ────────────────────────────────────────────────────────────────
+  // Pelvis, waist and ribcage: a column of elliptical sections, wider than it is deep.
   b.blob(PART_TORSO, 0.014, [0, 0.975, -0.004], [0.155 * hips, 0.125, 0.098 * belly])
   b.cone(PART_TORSO, 0.014, [0, 1.02, 0], [0, 1.15, -0.002], 0.14 * hips, 0.134 * W, { along: Z, ratio: 0.65 * belly })
   b.cone(PART_TORSO, 0.014, [0, 1.15, -0.002], [0, 1.33, -0.012], 0.135 * ribs, 0.15 * chest, { along: Z, ratio: 0.74 })
   // Chest and upper back give the trunk its depth in profile.
   b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.335, 0.063], [0.088 * chest, 0.066, 0.031], [0.95, 0, -0.3], Y)
   b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.315, -0.08], [0.078 * chest, 0.118, 0.044], [0.96, 0, 0.27], Y)
-  // Shoulder girdle, and the slope of the trapezius from the neck.
+  // Shoulder girdle, the slope of the trapezius from the neck, and the nape between its two sides.
   const shoulderX = 0.182 * S
   b.cone(PART_TORSO, 0.012, [0, 1.44, -0.014], [shoulderX - 0.028, 1.438, -0.014], 0.05, 0.045)
   b.cone(PART_TORSO, 0.011, [0.026, 1.542, -0.03], [shoulderX - 0.045, 1.474, -0.028], 0.04, 0.035)
   b.blob(PART_TORSO, 0.011, [0, 1.5, -0.044], [0.062, 0.062, 0.044])
-  b.blob(PART_TORSO, 0.011, [0, 1.452, 0.004], [0.085, 0.045, 0.058]) // collar: the trunk ends where the neck begins
+  // Collar: the trunk reaches up to where the neck begins, front and back.
+  b.blob(PART_TORSO, 0.011, [0, 1.452, 0.004], [0.085, 0.045, 0.058])
+  // Seat.
   b.blob(PART_TORSO, 0.012, [0.072, 0.94, -0.06], [0.08 * seat, 0.096, 0.06 * seat])
 
   // ── Neck and head ────────────────────────────────────────────────────────
@@ -231,12 +234,12 @@ export function createFigure(build?: HologramBuild | null): Figure {
   const hip: V3 = [0.09, 0.905, 0]
   const knee: V3 = [0.099, 0.512, 0.012]
   const ankle: V3 = [0.106, 0.1, -0.012]
-  b.cone(PART_LEG, 0.011, hip, knee, 0.085 * L, 0.053 * L)
+  b.cone(PART_LEG, 0.011, hip, knee, 0.085 * L, 0.053 * L) // thigh
   b.blob(PART_LEG, 0.01, [0.058, 0.755, 0.004], [0.043 * L, 0.14, 0.058 * L]) // adductors
   b.blob(PART_LEG, 0.01, [0.098, 0.735, 0.034], [0.054 * L, 0.17, 0.047 * L]) // quadriceps
   b.blob(PART_LEG, 0.01, [0.092, 0.71, -0.032], [0.054 * L, 0.18, 0.044 * L]) // hamstrings
   b.blob(PART_LEG, 0.008, [0.099, 0.508, 0.036], [0.034 * L, 0.04, 0.026 * L]) // kneecap
-  b.cone(PART_LEG, 0.009, [0.099, 0.49, 0.012], ankle, 0.049 * L, 0.033 * L)
+  b.cone(PART_LEG, 0.009, [0.099, 0.49, 0.012], ankle, 0.049 * L, 0.033 * L) // shin
   b.blob(PART_LEG, 0.009, [0.086, 0.355, -0.034], [0.041 * L, 0.105, 0.045 * L]) // calf, inner head
   b.blob(PART_LEG, 0.009, [0.119, 0.375, -0.03], [0.037 * L, 0.095, 0.041 * L]) // calf, outer head
   // The foot points a few degrees out.
@@ -258,27 +261,22 @@ export function createFigure(build?: HologramBuild | null): Figure {
   const wrist: V3 = [shoulderX + 0.124, 0.885, 0.04]
   const upperArm = unit(sub(elbow, shoulder))
   const foreArm = unit(sub(wrist, elbow))
-  b.blob(PART_ARM, 0.011, [shoulderX + 0.006, 1.425, -0.012], [0.078, 0.055 * (1 + 0.5 * (L - 1)), 0.061], [0.2, -0.98, 0], X)
-  b.cone(PART_ARM, 0.009, along(shoulder, upperArm, 0.05), elbow, 0.045 * L, 0.037 * L)
+  b.blob(PART_ARM, 0.011, [shoulderX + 0.006, 1.425, -0.012], [0.078, 0.055 * (1 + 0.5 * (L - 1)), 0.061], [0.2, -0.98, 0], X) // deltoid
+  b.cone(PART_ARM, 0.009, along(shoulder, upperArm, 0.05), elbow, 0.045 * L, 0.037 * L) // upper arm
   b.blob(PART_ARM, 0.009, add(along(shoulder, upperArm, 0.15), [0, 0, 0.004]), [0.105, 0.044 * L, 0.049 * L], upperArm, X) // biceps and triceps
   b.blob(PART_ARM, 0.008, add(along(elbow, foreArm, 0.07), [0.002, 0, 0]), [0.085, 0.04 * L, 0.042 * L], foreArm, X) // forearm belly
   // The hand hangs with the thumb forward and the palm turned in and a little back, as a relaxed hand does.
   const handDown = unit([0.06, -0.985, 0.16])
   const [, handWide, palmIn] = frame(handDown, [-0.6, 0, 0.8])
-  b.cone(PART_ARM, 0.008, along(elbow, foreArm, 0.018), wrist, 0.04 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 })
+  b.cone(PART_ARM, 0.008, along(elbow, foreArm, 0.018), wrist, 0.04 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 }) // forearm, flatter at the wrist
   b.blob(PART_ARM, 0.005, along(wrist, handDown, 0.048), [0.05, 0.043 * ends, 0.0155 * ends], handDown, handWide) // palm
   // Fingers as one tapering slab, curling in a little; the thumb lies along its front edge.
   const curl = unit(add(handDown, mul(palmIn, 0.3)))
   const knuckles = add(add(along(wrist, handDown, 0.094), mul(palmIn, 0.004)), mul(handWide, -0.003))
   b.cone(PART_ARM, 0.004, knuckles, along(knuckles, curl, 0.062), 0.037 * ends, 0.025 * ends, { along: palmIn, ratio: 0.34 })
-  b.cone(
-    PART_ARM,
-    0.004,
-    add(add(along(wrist, handDown, 0.03), mul(handWide, 0.034)), mul(palmIn, -0.004)),
-    add(add(along(wrist, handDown, 0.105), mul(handWide, 0.062)), mul(palmIn, 0.012)),
-    0.0145 * ends,
-    0.0105 * ends,
-  )
+  const thumbBase = add(add(along(wrist, handDown, 0.03), mul(handWide, 0.034)), mul(palmIn, -0.004))
+  const thumbTip = add(add(along(wrist, handDown, 0.105), mul(handWide, 0.062)), mul(palmIn, 0.012))
+  b.cone(PART_ARM, 0.004, thumbBase, thumbTip, 0.0145 * ends, 0.0105 * ends)
 
   return b.build(FIGURE_HEIGHT)
 }

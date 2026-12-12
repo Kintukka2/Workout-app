@@ -605,6 +605,33 @@ every region is labelled.
 }} />
 ```
 
+**`BodyHologram`** — the same five segments on a figure made of points of
+light, which turns under a finger. It takes the props of `BodySegments`, so one
+can replace the other: `segments` `Partial<Record<SegmentId, { value?, detail?,
+intensity?, tone? }>>` · `selected` · `onSelect(segment | null)` · `tone` ·
+`height` (360) · `label` (required) · `build` `{ shoulders?, waist?, limbs? }`
+(0.8 to 1.2 each, scales the figure's radii) · `interactive` (default true:
+drag to turn, tap to select)
+
+```tsx
+<BodyHologram label="Lean mass by segment" segments={lean} selected={segment} onSelect={setSegment}
+  build={{ shoulders: 1.05, waist: 0.95 }} />
+```
+
+- A segment without data stays unlit; `intensity` raises its brightness, point
+  size and share of the tone. Give any segment a `value` or `detail` and all
+  five are labelled beside the figure as in `BodySegments`; give intensities
+  only and the figure stands alone, read out to screen readers.
+- WebGL 2 without a 3D library, in a chunk of its own (35 kB) fetched on first
+  use. The SVG figure stands in while it loads, where WebGL is missing and
+  after a lost context. Each hologram holds one WebGL context: a few per screen.
+- It draws only while something moves: one scan on arrival, a drag (horizontal;
+  vertical swipes still scroll), the throw after it, a change of data. With
+  reduced motion it is drawn still, and still turns with the finger.
+- Keys on the focused figure: left and right turn it, up and down walk the
+  selection, Escape clears it, Home faces it front.
+- `node e2e/hologram.mjs` (dev server on 5190) screenshots every state.
+
 ---
 
 ## 7. Helpers

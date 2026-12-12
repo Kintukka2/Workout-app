@@ -99,8 +99,12 @@ let webglMissing = typeof window === 'undefined' || !('WebGL2RenderingContext' i
 /** `loading`: the SVG stands in. `live`: the hologram is drawn. `fallback`: the SVG is all there will be. */
 type Phase = 'loading' | 'live' | 'fallback'
 
-/** How often a hologram that lost its context tries again, each time the app comes back to the foreground. */
+/** How often in a row a hologram that lost its context, or could not load, tries again before it settles for the SVG. */
 const MAX_RETRIES = 2
+/** A hologram that has run this long is trusted again. */
+const STEADY_MS = 20_000
+/** How long after a failure in plain view the next try waits. */
+const RETRY_MS = 1500
 
 /**
  * The three-dimensional counterpart of `BodySegments`: a figure made of
@@ -128,7 +132,9 @@ export function BodyHologram({
   const [phase, setPhase] = useState<Phase>(webglMissing ? 'fallback' : 'loading')
   // The SVG stays for a moment after the hologram's first frame, to fade out over it.
   const [standIn, setStandIn] = useState(true)
+  // Each try mounts a new canvas; failures count the tries that went wrong lately.
   const [attempt, setAttempt] = useState(0)
+  const [failures, setFailures] = useState(0)
   const [Canvas, setCanvas] = useState<ComponentType<HologramCanvasProps> | null>(() => canvasModule)
 
   useEffect(() => {
@@ -140,28 +146,44 @@ export function BodyHologram({
       },
       // Offline before the chunk was cached, most likely: the SVG stays.
       () => {
-        if (!cancelled) setPhase('fallback')
+        if (cancelled) return
+        setFailures((n) => n + 1)
+        setPhase('fallback')
       },
     )
     return () => {
       cancelled = true
     }
-  }, [Canvas, phase])
+  }, [Canvas, phase, attempt])
 
-  // A lost context, or a chunk that would not load, usually mends itself by the
-  // time the app is opened again: try once more when it returns to the foreground.
-  const retry = phase === 'fallback' && !webglMissing && attempt < MAX_RETRIES
+  // A lost context, or a chunk that would not load, usually mends itself: try
+  // again shortly, or when the app comes back to the foreground, a few times
+  // at most. (Too many WebGL canvases on one screen take each other's
+  // contexts; trying for ever would have them fight.)
+  const retry = phase === 'fallback' && !webglMissing && failures <= MAX_RETRIES
   useEffect(() => {
     if (!retry) return
-    const onVisible = () => {
-      if (document.visibilityState !== 'visible') return
+    const again = () => {
       setAttempt((n) => n + 1)
       setStandIn(true)
       setPhase('loading')
     }
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') again()
+    }
     document.addEventListener('visibilitychange', onVisible)
-    return () => document.removeEventListener('visibilitychange', onVisible)
+    const timer = document.visibilityState === 'visible' ? window.setTimeout(again, RETRY_MS) : undefined
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible)
+      window.clearTimeout(timer)
+    }
   }, [retry])
+
+  useEffect(() => {
+    if (phase !== 'live' || failures === 0) return
+    const timer = window.setTimeout(() => setFailures(0), STEADY_MS)
+    return () => window.clearTimeout(timer)
+  }, [phase, failures])
 
   const labelled = SEGMENTS.some((id) => segments?.[id]?.value != null || segments?.[id]?.detail != null)
 
@@ -241,6 +263,7 @@ export function BodyHologram({
             onFail={(reason) => {
               // Without WebGL there is nothing to wait for; a lost context may come back.
               if (reason === 'unavailable') webglMissing = true
+              setFailures((n) => n + 1)
               setStandIn(true)
               setPhase('fallback')
             }}

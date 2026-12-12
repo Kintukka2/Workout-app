@@ -629,11 +629,15 @@ export class HologramEngine {
   }
 
   private readonly onPointerDown = (event: PointerEvent): void => {
-    if (!this.interactive || this.pointer || (event.pointerType === 'mouse' && event.button !== 0)) return
+    if (!this.interactive || (event.pointerType === 'mouse' && event.button !== 0)) return
+    // A second finger, or a press whose release was never seen, starts over.
+    this.releasePointer()
     // A press stops the figure where it is.
     this.spin = 0
     this.keyTurn = 0
     this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: this.yaw, dragging: false, lastX: event.clientX, lastTime: event.timeStamp }
+    // A finger stays with the element it touched; a mouse has to be held on to, or its release outside the canvas is missed.
+    if (event.pointerType === 'mouse') this.canvas.setPointerCapture(event.pointerId)
   }
 
   private readonly onPointerMove = (event: PointerEvent): void => {
@@ -646,7 +650,7 @@ export class HologramEngine {
       if (Math.abs(dx) < TAP_SLOP && Math.abs(dy) < TAP_SLOP) return
       // Mostly vertical: this is a scroll, and the browser takes it from here.
       if (Math.abs(dx) < Math.abs(dy) * 1.2) {
-        this.pointer = null
+        this.releasePointer()
         return
       }
       pointer.dragging = true
@@ -702,7 +706,7 @@ export class HologramEngine {
     if (!pointer) return
     this.pointer = null
     this.tiltTarget = 0
-    if (pointer.dragging && this.canvas.hasPointerCapture(pointer.id)) this.canvas.releasePointerCapture(pointer.id)
+    if (this.canvas.hasPointerCapture(pointer.id)) this.canvas.releasePointerCapture(pointer.id)
     if (this.interactive) this.canvas.style.cursor = 'grab'
   }
 

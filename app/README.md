@@ -72,9 +72,12 @@ BASE_URL=http://127.0.0.1:5181 node e2e/workout.mjs
 ```
 
 `today`, `workout`, `train`, `stats`, `body`, `vitals`, `fuel`, `settings`,
-`tools`, `kit` (design system), `back` (Android's Back gesture on overlays),
-`journey` (one path across every area) and `preview` (the preview build in a
-sandboxed frame). Screenshots go to `e2e/.shots/` unless `SHOTS` says
+`tools`, `kit` (design system), `back` (Android's Back gesture on overlays)
+and `journey` (one path across every area) run against the dev server.
+`preview` serves the preview build inside a sandboxed frame, and `native`
+serves the Android package's files with a stand-in for the native bridge that
+records what the app asks of it (Back, file export, automatic backup, the
+rest notification). Screenshots go to `e2e/.shots/` unless `SHOTS` says
 otherwise.
 
 ## Hosting the web app

@@ -25,7 +25,7 @@ export function NextSessionPreview({ entry, modifiers, className }: NextSessionP
   return (
     <div className={cn('rounded-md border border-line bg-black/50 px-3.5 py-3', className)} aria-live="polite">
       <div className="flex min-h-5 items-center justify-between gap-3">
-        <span className="eyebrow">Next session</span>
+        <span className="eyebrow">Next workout</span>
         {result ? (
           <StatusPill size="sm" dot={false} tone={isStepUp(result.suggestion.action) ? 'mint' : 'neutral'}>
             {ACTION_LABELS[result.suggestion.action]}

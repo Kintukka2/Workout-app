@@ -6,11 +6,12 @@ import { useFolders, useRoutine, useSettings } from '@/data/hooks'
 import { useExerciseMap, useExerciseMetaMap } from '@/data/library'
 import { RecordNotFoundError, routinesRepo } from '@/data/repos'
 import type { Exercise, ProgressionRule, Routine, RoutineExercise } from '@/data/types'
+import { formatDurationEstimate, planRoutineDurationSec } from '@/domain/routineDuration'
 import { ExercisePicker } from '@/features/exercises/ExercisePicker'
 import { Button } from '@/ui/Button'
 import { confirm } from '@/ui/confirm'
 import { EmptyState } from '@/ui/EmptyState'
-import { formatCount, formatDuration } from '@/ui/format'
+import { formatCount } from '@/ui/format'
 import { haptics } from '@/ui/haptics'
 import { Screen } from '@/ui/Screen'
 import { Select } from '@/ui/Select'
@@ -24,7 +25,7 @@ import { ProgressionSheet } from './editor/ProgressionSheet'
 import { RestSheet } from './editor/RestSheet'
 import { SetSheet } from './editor/SetSheet'
 import { SupersetSheet } from './editor/SupersetSheet'
-import { countSets, estimateDurationSec, shortExerciseName } from './routineMath'
+import { countSets, shortExerciseName } from './routineMath'
 import { setSupersetPartners, supersetLetters, tidySupersets } from './supersets'
 
 /** `/train/routine/:id/edit`, and `/train/routine/new/edit` for a new routine (`?folder=<id>` puts it in a folder). */
@@ -56,11 +57,11 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<ClipboardList />}
-          title="This routine is gone"
+          title="This routine is not here"
           body="It may have been deleted, so there is nothing to edit."
           action={
             <Button asChild>
-              <Link to="/train">Back to Train</Link>
+              <Link to="/train?tab=routines">See routines</Link>
             </Button>
           }
         />
@@ -187,7 +188,8 @@ function Editor({ routine, folderId }: { routine: Routine | null; folderId: stri
 
   const letters = useMemo(() => supersetLetters(draft.exercises), [draft.exercises])
   const sets = countSets(draft.exercises)
-  const duration = estimateDurationSec(draft.exercises, {
+  // The plan alone: a routine being edited is not the one its past workouts were timed on.
+  const duration = planRoutineDurationSec(draft.exercises, {
     defaultRestSec: settings.restTimer.defaultSec,
     warmupRestSec: settings.restTimer.warmupSec,
   })
@@ -244,7 +246,8 @@ function Editor({ routine, folderId }: { routine: Routine | null; folderId: stri
             {draft.exercises.length > 0 ? (
               <span className="tick">
                 {formatCount(sets.working, 'set')}
-                {sets.working > 0 ? ` · ${formatDuration(duration)}` : ''}
+                {/* The estimate keeps its own case: `min` is a unit. */}
+                {sets.working > 0 ? <> · <span className="normal-case">{formatDurationEstimate(duration)}</span></> : null}
               </span>
             ) : null}
           </div>

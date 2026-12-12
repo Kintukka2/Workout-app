@@ -1,54 +1,20 @@
-import { ChevronRight, Dumbbell } from 'lucide-react'
+import { Dumbbell } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { Link } from 'react-router'
 import { useLatestWeight, useRecords } from '@/data/hooks'
-import {
-  STANDARD_LIFT_LABELS,
-  STANDARD_LIFTS,
-  STRENGTH_LEVEL_LABELS,
-  STRENGTH_LEVELS,
-  STRENGTH_STANDARDS_NOTE,
-} from '@/domain/standards'
+import { STANDARD_LIFT_LABELS, STANDARD_LIFTS, STRENGTH_LEVEL_LABELS, STRENGTH_STANDARDS_NOTE } from '@/domain/standards'
 import { strengthProfile } from '@/domain/trainingStats'
-import { Button, Card, cn, formatNumber, formatWeight, haptics, Num, StatusPill } from '@/ui'
+import { Button, Card, convertWeight, formatNumber, formatWeight, haptics, Num, StatusPill } from '@/ui'
 import type { StatsData } from '../data'
-import { BlockHint, CardEyebrow } from '../parts'
-
-const RANKED_LEVELS = STRENGTH_LEVELS.filter((level) => level !== 'untrained')
-
-/**
- * A 0 to 100 strength score as five segments, one per level from beginner to
- * elite. A segment fills as the score crosses its 20 points.
- */
-function LevelMeter({ score, label, className }: { score: number; label: string; className?: string }) {
-  return (
-    <div
-      role="progressbar"
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(score)}
-      className={cn('flex gap-[3px]', className)}
-    >
-      {RANKED_LEVELS.map((level, i) => {
-        const fill = Math.min(1, Math.max(0, (score - i * 20) / 20))
-        return (
-          <span key={level} className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
-            <span
-              className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-accent transition-transform duration-(--dur-spring) ease-spring"
-              style={{ transform: `scaleX(${fill})` }}
-            />
-          </span>
-        )
-      })}
-    </div>
-  )
-}
+import { BlockHint, CardEyebrow, LevelMeter } from '../parts'
+import { LEVEL_SHORT, LIFT_SHORT } from '../text'
 
 /**
- * Strength level per lift that has a standard, from the best estimated 1RM
- * on record, the lifter's sex and current body weight. Estimates, and
- * labelled as such.
+ * How strong, in one number and five: the mean strength score, and under it
+ * the squat, bench press, deadlift, overhead press and row side by side, each
+ * with its best estimated 1RM on record and its level. Each lift opens its
+ * own screen, which has the step to the next level. Estimates, and labelled
+ * as such.
  */
 export const StrengthBlock = memo(function StrengthBlock({ data }: { data: StatsData }) {
   const records = useRecords()
@@ -102,18 +68,14 @@ export const StrengthBlock = memo(function StrengthBlock({ data }: { data: Stats
     )
   }
 
-  const missing = STANDARD_LIFTS.filter((lift) => !rated.some((r) => r.lift === lift))
   const overall = profile?.overall
 
   return (
     <Card data-block="strength" data-state="rated">
       <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <CardEyebrow>Strength level · estimate</CardEyebrow>
-          <div className="mt-1 flex items-baseline gap-2" data-stat="strength-score" data-value={overall?.score ?? 0}>
-            <Num value={overall?.score ?? 0} className="dot text-5xl leading-none text-fg" />
-            <span className="unit">/ 100</span>
-          </div>
+        <div className="flex items-baseline gap-2" data-stat="strength-score" data-value={overall?.score ?? 0}>
+          <Num value={overall?.score ?? 0} className="dot text-5xl leading-none text-fg" />
+          <span className="unit">/ 100</span>
         </div>
         {overall ? (
           <StatusPill tone="neutral" variant="outline" dot={false} className="mt-1">
@@ -122,54 +84,55 @@ export const StrengthBlock = memo(function StrengthBlock({ data }: { data: Stats
         ) : null}
       </div>
       <p className="mt-2 text-xs text-fg-2">
-        Mean of {formatNumber(rated.length)} {rated.length === 1 ? 'lift' : 'lifts'} at {formatWeight(bodyweightKg, unit, { maxDecimals: 1 })} body
-        weight.
+        Mean of {formatNumber(rated.length)} {rated.length === 1 ? 'lift' : 'lifts'} at {formatWeight(bodyweightKg, unit, { decimals: 1 })} body weight.
       </p>
 
-      <ul className="mt-4 flex flex-col">
-        {rated.map(({ lift, rating, exerciseId }) => (
-          <li key={lift} className="border-t border-line">
-            <Link
-              to={`/stats/exercise/${exerciseId}`}
-              onClick={() => haptics.tap()}
-              data-lift={lift}
-              data-score={rating.score}
-              data-e1rm={rating.oneRmKg}
-              className="-mx-1 flex min-h-16 items-center gap-3 rounded-sm px-1 py-2.5 active:bg-white/5"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="truncate text-base font-medium text-fg">{STANDARD_LIFT_LABELS[lift]}</span>
-                  <span className="shrink-0 font-mono text-xs font-medium text-fg tabular-nums">
-                    {formatWeight(rating.oneRmKg, unit, { maxDecimals: 1 })}
-                  </span>
-                </div>
-                <LevelMeter className="mt-2" score={rating.score} label={`${STANDARD_LIFT_LABELS[lift]} strength score`} />
-                <div className="mt-1.5 flex items-baseline justify-between gap-3">
-                  <span className="tick text-fg">
-                    {STRENGTH_LEVEL_LABELS[rating.level].name} · {formatNumber(rating.score)}
-                  </span>
-                  <span className="tick truncate">
-                    {rating.next
-                      ? `${STRENGTH_LEVEL_LABELS[rating.next.level].name} at ${formatWeight(rating.next.oneRmKg, unit, { maxDecimals: 0 })}`
-                      : 'Top level'}
-                  </span>
-                </div>
-              </div>
-              <ChevronRight aria-hidden className="size-[18px] shrink-0 text-fg-3" />
-            </Link>
-          </li>
-        ))}
+      <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-3">
+        <span className="tick">Best estimated 1RM</span>
+        <span className="unit">{unit}</span>
+      </div>
+      <ul className="mt-2 grid grid-cols-5 gap-1.5">
+        {STANDARD_LIFTS.map((lift) => {
+          const entry = rated.find((r) => r.lift === lift)
+          if (!entry) {
+            return (
+              <li key={lift} className="min-w-0 px-0.5 py-1.5" aria-label={`${STANDARD_LIFT_LABELS[lift]}: not logged`}>
+                <span className="tick block truncate text-fg-3">{LIFT_SHORT[lift]}</span>
+                <span className="display mt-1.5 block text-lg leading-none text-fg-3">–</span>
+                <LevelMeter className="mt-2.5 opacity-50" score={0} label={`${STANDARD_LIFT_LABELS[lift]} strength score`} />
+                <span className="tick mt-1.5 block truncate text-fg-3">None</span>
+              </li>
+            )
+          }
+          const { rating, exerciseId } = entry
+          const score = Math.round(rating.score)
+          return (
+            <li key={lift} className="min-w-0">
+              <Link
+                to={`/stats/exercise/${exerciseId}`}
+                onClick={() => haptics.tap()}
+                data-lift={lift}
+                data-score={rating.score}
+                data-e1rm={rating.oneRmKg}
+                aria-label={`${STANDARD_LIFT_LABELS[lift]}: ${formatWeight(rating.oneRmKg, unit, { decimals: 1 })}, ${STRENGTH_LEVEL_LABELS[rating.level].name.toLowerCase()}, score ${score} of 100`}
+                className="block rounded-sm px-0.5 py-1.5 active:bg-white/5"
+              >
+                <span className="tick block truncate">{LIFT_SHORT[lift]}</span>
+                <span data-series="strength-e1rm" className="display mt-1.5 block truncate text-lg leading-none text-fg">
+                  {formatNumber(convertWeight(rating.oneRmKg, unit), { decimals: 1 })}
+                </span>
+                <LevelMeter className="mt-2.5" score={rating.score} label={`${STANDARD_LIFT_LABELS[lift]} strength score`} />
+                <span className="tick mt-1.5 block truncate">
+                  {LEVEL_SHORT[rating.level]} {formatNumber(score)}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
 
-      {missing.length > 0 ? (
-        <p className="border-t border-line pt-3 text-xs text-fg-2">
-          <span className="tick mr-2">Not logged</span>
-          {missing.map((lift) => STANDARD_LIFT_LABELS[lift]).join(', ')}
-        </p>
-      ) : null}
       <p className="mt-3 text-pretty text-xs text-fg-2">
-        {STRENGTH_STANDARDS_NOTE} Uses your best estimated 1RM on record.
+        {STRENGTH_STANDARDS_NOTE} A bar fills a segment per level, from beginner to elite.
       </p>
     </Card>
   )

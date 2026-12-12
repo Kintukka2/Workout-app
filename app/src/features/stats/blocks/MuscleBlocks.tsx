@@ -1,90 +1,80 @@
-import { Radar, Rows3 } from 'lucide-react'
+import { BicepsFlexed } from 'lucide-react'
 import { Link } from 'react-router'
-import { MUSCLE_GROUP_IDS, MUSCLE_GROUPS, MUSCLES } from '@/data/types'
-import { STATS_PERIOD_LABELS } from '@/domain/trainingStats'
+import { MUSCLE_IDS, MUSCLES } from '@/data/types'
 import { WEEKLY_SET_TARGET } from '@/domain/volume'
-import { Card, formatNumber, haptics } from '@/ui'
-import { RadarChart } from '@/ui/charts'
+import { Card, haptics, toneVar } from '@/ui'
+import { BodyMap, type MuscleIntensity } from '@/ui/body'
 import type { PeriodStats } from '../data'
-import { BandLegend, BlockHint, CardEyebrow, MuscleBandRows } from '../parts'
+import { BandLegend, BlockHint } from '../parts'
+import { formatSets, furthestUnderBand, VOLUME_STATUS_TEXT } from '../text'
 
-const BAND_NOTE = `The band is ${WEEKLY_SET_TARGET.min} to ${WEEKLY_SET_TARGET.max} hard sets a week per muscle, a rule of thumb. A set counts 1 for a prime mover and 0.5 for a helper.`
+const { min: BAND_MIN, max: BAND_MAX } = WEEKLY_SET_TARGET
+
+/** What the band is and how a set is counted. Shown where every muscle is listed. */
+export const BAND_NOTE = `The band is ${BAND_MIN} to ${BAND_MAX} hard sets a week per muscle, a rule of thumb. A set counts 1 for a prime mover and 0.5 for a helper.`
 
 /**
- * Weekly sets per muscle against the target band, largest first. The whole
- * card opens the muscles screen.
+ * Where the period's sets went, and what they left short: the body lit by
+ * sets, beside the five muscles furthest under the target band. The whole
+ * card opens the muscles screen, which has every muscle, the balance between
+ * the groups and the freshness of each.
  */
-export function MuscleBandCard({ stats, empty }: { stats: PeriodStats; empty: boolean }) {
-  const trained = stats.muscles.filter((m) => m.sets > 0).sort((a, b) => b.weeklySets - a.weeklySets)
-  const untrained = stats.muscles.filter((m) => m.sets === 0)
+export function MusclesBlock({ stats }: { stats: PeriodStats }) {
+  const sets = stats.muscleSets
+  const most = MUSCLE_IDS.reduce((max, id) => Math.max(max, sets[id]), 0)
 
-  if (trained.length === 0) {
+  if (most === 0) {
     return (
-      <Card data-block="muscle-band">
-        <CardEyebrow>Sets per week</CardEyebrow>
-        <BlockHint icon={<Rows3 />} className="mt-2">
-          {empty
-            ? `Each muscle gets a bar for its weekly sets, drawn against a band of ${WEEKLY_SET_TARGET.min} to ${WEEKLY_SET_TARGET.max}: under it, inside it or over it at a glance.`
-            : 'No sets in this period.'}
-        </BlockHint>
+      <Card data-block="muscles">
+        <BlockHint icon={<BicepsFlexed />}>No sets in this period.</BlockHint>
       </Card>
     )
   }
 
+  const intensity: MuscleIntensity = {}
+  for (const id of MUSCLE_IDS) if (sets[id] > 0) intensity[id] = sets[id] / most
+  const { rows, under } = furthestUnderBand(stats.muscles)
+
   return (
     // A link, but without the press-and-shrink of small cards: at this size that is a lot of screen moving.
-    <Card asChild className="block transition-colors duration-(--dur-base) ease-out active:bg-surface-2" data-block="muscle-band">
+    <Card asChild className="block transition-colors duration-(--dur-base) ease-out active:bg-surface-2" data-block="muscles">
       <Link to="/stats/muscles" aria-label="Sets per muscle against the target band. Open muscles." onClick={() => haptics.tap()}>
-        <CardEyebrow trailing={<BandLegend muscles={trained} className="justify-end" />}>Sets per week</CardEyebrow>
-        <MuscleBandRows muscles={trained} className="mt-3" />
-        {untrained.length > 0 ? (
-          <p className="mt-3 text-xs text-fg-2">
-            <span className="tick mr-2">Not trained</span>
-            {untrained.map((m) => MUSCLES[m.muscle].name).join(', ')}
-          </p>
-        ) : null}
-        <p className="mt-3 border-t border-line pt-3 text-pretty text-xs text-fg-2">{BAND_NOTE}</p>
+        <div className="flex items-center gap-4">
+          <BodyMap label="Sets per muscle in this period: brighter is more" intensity={intensity} height={176} viewLabels={false} className="shrink-0" />
+
+          <div className="min-w-0 flex-1">
+            <div className="tick">{under ? 'Furthest under band' : 'Fewest sets · none under band'}</div>
+            <ul className="mt-2.5 flex flex-col gap-2.5">
+              {rows.map((row) => (
+                <li key={row.muscle} data-muscle={row.muscle} data-status={row.status} data-value={row.weeklySets}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="truncate text-sm text-fg">{MUSCLES[row.muscle].name}</span>
+                    <span data-col="under-band" className="shrink-0 font-mono text-xs font-medium text-fg tabular-nums">
+                      {formatSets(row.weeklySets)}
+                    </span>
+                  </div>
+                  {/* The track runs from nothing to where the band begins; the dot says where the muscle stands. */}
+                  <span aria-hidden className="relative mt-1.5 block h-1 rounded-full bg-white/8">
+                    <span
+                      className="absolute inset-y-0 left-0 origin-left animate-grow-x rounded-full bg-white/25"
+                      style={{ width: `${Math.min(1, row.weeklySets / BAND_MIN) * 100}%` }}
+                    />
+                    <span
+                      className="absolute top-1/2 size-1.5 -translate-1/2 rounded-full ring-2 ring-surface-1"
+                      style={{ left: `${Math.min(1, row.weeklySets / BAND_MIN) * 100}%`, background: toneVar[VOLUME_STATUS_TEXT[row.status].tone] }}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <BandLegend muscles={stats.muscles} className="mt-4 border-t border-line pt-3" />
+        <p className="mt-2 text-pretty text-xs text-fg-2">
+          Sets a week against the band of {BAND_MIN} to {BAND_MAX}. Each bar ends where the band begins.
+        </p>
       </Link>
-    </Card>
-  )
-}
-
-/**
- * Balance between the six muscle groups: each group's share of the period's
- * sets, with the period before as a dashed outline.
- */
-export function BalanceCard({ stats, empty }: { stats: PeriodStats; empty: boolean }) {
-  const { balance, previousBalance, window } = stats
-  const hasData = balance.some((group) => group.sets > 0)
-  const name = STATS_PERIOD_LABELS[window.period].name
-  const percent = (groups: typeof balance) => Object.fromEntries(groups.map((g) => [g.group, Math.round(g.share * 1000) / 10]))
-  // Fit the outer ring closely: the shape should use the chart.
-  const largest = Math.max(...balance.map((g) => g.share), ...(previousBalance ?? []).map((g) => g.share)) * 100
-  const top = Math.max(20, Math.ceil((largest * 1.04) / 10) * 10)
-
-  return (
-    <Card data-block="balance" data-balance={JSON.stringify(Object.fromEntries(balance.map((g) => [g.group, g.share])))}>
-      <CardEyebrow>Share of sets by muscle group</CardEyebrow>
-      {hasData ? (
-        <RadarChart
-          key={window.period}
-          label={`Share of sets by muscle group, ${window.period === 'all' ? 'all time' : `last ${name} against the ${name} before`}`}
-          height={236}
-          max={top}
-          axes={MUSCLE_GROUP_IDS.map((id) => ({ key: id, label: MUSCLE_GROUPS[id].name }))}
-          series={[
-            { id: 'now', label: window.period === 'all' ? 'All time' : `Last ${name}`, values: percent(balance) },
-            ...(previousBalance ? [{ id: 'before', label: `${name} before`, values: percent(previousBalance), muted: true }] : []),
-          ]}
-          formatValue={(v) => `${formatNumber(v, { maxDecimals: 1 })}%`}
-        />
-      ) : (
-        <BlockHint icon={<Radar />} className="mt-2">
-          {empty
-            ? 'A six-point shape of chest, back, shoulders, arms, core and legs: how your sets are shared out. A lopsided shape means lopsided training.'
-            : 'No sets in this period.'}
-        </BlockHint>
-      )}
     </Card>
   )
 }

@@ -10,7 +10,7 @@ import { haptics } from '@/ui/haptics'
 import { ProgressBar } from '@/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
-import { findAdded, LEVEL_LABELS } from './programs'
+import { findAdded, LEVEL_LABELS, programName } from './programs'
 import { useLastKnown } from './useLastKnown'
 
 /**
@@ -40,7 +40,7 @@ export function ProgramsTab() {
     <div className="flex flex-col gap-3">
       <p className="text-sm text-pretty text-fg-2">
         A program is a schedule of routines over several weeks. Adding one puts its routines in a folder and lines up
-        the next session for you.
+        the next workout for you.
       </p>
       <div className="stagger flex flex-col gap-3">
         {PROGRAM_TEMPLATES.map((template) => {
@@ -49,7 +49,7 @@ export function ProgramsTab() {
             <ProgramCard
               key={template.id}
               to={`/train/program/${template.id}`}
-              name={template.name}
+              name={programName(template.name)}
               description={template.description}
               tags={[LEVEL_LABELS[template.level], TRAINING_GOAL_LABELS[template.goal]]}
               daysPerWeek={template.daysPerWeek}
@@ -64,7 +64,7 @@ export function ProgramsTab() {
           <ProgramCard
             key={program.id}
             to={`/train/program/${program.id}`}
-            name={program.name}
+            name={programName(program.name)}
             description={program.description}
             tags={[program.level ? LEVEL_LABELS[program.level] : undefined, program.goal ? TRAINING_GOAL_LABELS[program.goal] : undefined].filter(
               (tag): tag is string => tag !== undefined,
@@ -88,6 +88,7 @@ interface ProgramCardProps {
   tags: string[]
   daysPerWeek: number
   weeks: number
+  /** Workouts in one run of the program. */
   sessions: number
   /** The stored program, once added. */
   added: Program | undefined
@@ -114,7 +115,7 @@ function ProgramCard({ to, name, description, tags, daysPerWeek, weeks, sessions
         <dl className="mt-3.5 grid grid-cols-3 gap-2 border-t border-line pt-3">
           <Figure value={daysPerWeek} label="Days a week" />
           <Figure value={weeks} label="Weeks" />
-          <Figure value={sessions} label="Sessions" />
+          <Figure value={sessions} label="Workouts" />
         </dl>
 
         {progress ? (

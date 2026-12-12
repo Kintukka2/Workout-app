@@ -1,5 +1,5 @@
 import { FileText, FileUp, Info, PenLine, Plus, TestTubeDiagonal } from 'lucide-react'
-import { useMemo, useRef, useState } from 'react'
+import { Fragment, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useBiomarkerResults, useLabReports, useSettings } from '@/data/hooks'
 import type { BiomarkerResult, LabReport } from '@/data/types'
@@ -28,7 +28,9 @@ import {
   countMarkers,
   filterMarkers,
   groupMarkers,
+  isOutOfRange,
   SOURCE_LABELS,
+  STATUS_LOOK,
   summarizeMarkers,
   type MarkerCategory,
   type MarkerChoice,
@@ -52,8 +54,9 @@ export function Component() {
   const markers = useMemo(() => (results ? summarizeMarkers(results, { sex: settings.profile.sex, units }) : undefined), [results, settings.profile.sex, units])
   const custom = useMemo<MarkerChoice[]>(() => (markers ?? []).filter((m) => !m.def).map((m) => ({ markerId: m.markerId, name: m.name })), [markers])
 
+  // The neutral header button: lime is for a screen's one primary action, and this screen is for reading.
   const addButton = (
-    <IconButton label="Add results" variant="accent" size="sm" className="mr-2" onClick={() => setAdding(true)}>
+    <IconButton label="Add results" onClick={() => setAdding(true)}>
       <Plus />
     </IconButton>
   )
@@ -110,16 +113,19 @@ function Overview({ markers, reports, results, filter, onFilter, category, onCat
   // A category that the filter emptied falls back to all of them.
   const shownCategory = category !== 'all' && allGroups.some((g) => g.category === category) ? category : 'all'
   const groups = shownCategory === 'all' ? allGroups : allGroups.filter((g) => g.category === shownCategory)
+  // What needs a look comes first: with everything shown, the out-of-range markers are pinned above the categories.
+  const outOfRange = useMemo(() => markers.filter((marker) => isOutOfRange(marker.status)), [markers])
+  const pinned = filter === 'all' && shownCategory === 'all' ? outOfRange : []
   const perReport = useMemo(() => {
     const map = new Map<string, number>()
     for (const result of results) map.set(result.reportId, (map.get(result.reportId) ?? 0) + 1)
     return map
   }, [results])
-  const count = (n: number) => <span className="ml-1.5 font-mono text-micro text-fg-3 tabular-nums">{n}</span>
+  const count = (n: number) => <span className="ml-1.5 font-mono text-micro text-fg-2 tabular-nums">{n}</span>
 
   return (
     <div className="stagger flex flex-col">
-      <OverviewHero counts={counts} latest={reports[0]} />
+      <OverviewHero counts={counts} latest={reports[0]} outOfRange={outOfRange} />
 
       <p className="mt-3 flex items-start gap-2 px-1 text-xs text-pretty text-fg-2">
         <Info aria-hidden className="mt-px size-3.5 shrink-0" />
@@ -154,6 +160,17 @@ function Overview({ markers, reports, results, filter, onFilter, category, onCat
         ) : null}
       </div>
 
+      {pinned.length > 0 ? (
+        <section className="mt-4" aria-label="Out of range" data-vitals="pinned">
+          <SectionHeader eyebrow={`Out of range · ${pinned.length}`} />
+          <div className="grid grid-cols-2 gap-3">
+            {pinned.map((marker, index) => (
+              <MarkerTile key={marker.markerId} marker={marker} wide={pinned.length % 2 === 1 && index === pinned.length - 1} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {groups.length === 0 ? (
         <Card padding="none" className="mt-4">
           {filter === 'out' ? (
@@ -164,7 +181,7 @@ function Overview({ markers, reports, results, filter, onFilter, category, onCat
         </Card>
       ) : (
         groups.map((group) => (
-          <section key={group.category} className="mt-6 first:mt-4" aria-label={group.label}>
+          <section key={group.category} className="mt-6 first:mt-4" aria-label={group.label} data-vitals-group={group.category}>
             <SectionHeader
               eyebrow={group.label}
               trailing={group.judged > 0 ? <span className="tick shrink-0">{group.inRange} of {group.judged} in range</span> : undefined}
@@ -201,7 +218,10 @@ function Overview({ markers, reports, results, filter, onFilter, category, onCat
   )
 }
 
-function OverviewHero({ counts, latest }: { counts: OverviewCounts; latest: LabReport | undefined }) {
+/** Up to this many out-of-range markers are named in the summary; more are a count. */
+const NAMED_OUT_OF_RANGE = 3
+
+function OverviewHero({ counts, latest, outOfRange }: { counts: OverviewCounts; latest: LabReport | undefined; outOfRange: MarkerSummary[] }) {
   const segments: BarSegment[] = [{ label: 'In range', value: counts.inRange, tone: 'mint' }]
   if (counts.outOfRange > 0) segments.push({ label: 'Out of range', value: counts.outOfRange, tone: 'coral' })
   if (counts.unknown > 0) segments.push({ label: 'No range', value: counts.unknown, tone: 'neutral' })
@@ -221,6 +241,18 @@ function OverviewHero({ counts, latest }: { counts: OverviewCounts; latest: LabR
         segments={segments}
         ariaLabel={`${counts.inRange} of ${counts.total} markers in range, ${counts.outOfRange} out of range${counts.unknown ? `, ${counts.unknown} without a range` : ''}`}
       />
+      {outOfRange.length > 0 && outOfRange.length <= NAMED_OUT_OF_RANGE ? (
+        // Which ones: a count alone sends the reader looking through every category.
+        <p className="mt-4 border-t border-line pt-3.5 text-sm text-pretty text-fg-2" data-vitals="out-of-range-names">
+          {outOfRange.map((marker, index) => (
+            <Fragment key={marker.markerId}>
+              {index === 0 ? null : index === outOfRange.length - 1 ? ' and ' : ', '}
+              <span className="font-medium text-fg">{marker.name}</span>
+            </Fragment>
+          ))}{' '}
+          {outOfRange.length === 1 ? `is ${STATUS_LOOK[outOfRange[0].status].label.toLowerCase()}` : 'are out of range'}.
+        </p>
+      ) : null}
     </Card>
   )
 }
@@ -240,7 +272,7 @@ function AddSheet({ open, onOpenChange, onEnter }: { open: boolean; onOpenChange
           size="lg"
           wrap
           leading={
-            <IconTile tone="accent">
+            <IconTile>
               <FileUp />
             </IconTile>
           }

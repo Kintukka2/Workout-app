@@ -226,7 +226,8 @@ export const PROGRAM_TEMPLATES: readonly ProgramTemplate[] = [
   },
   {
     id: 'strength-5x5',
-    name: '5 x 5 Strength',
+    // A multiplication sign, not the letter: the name is set in capitals in places.
+    name: '5 × 5 Strength',
     description:
       'Three days a week, two alternating sessions of the big barbell lifts for five sets of five, adding weight every session.',
     level: 'beginner',

@@ -112,9 +112,9 @@ export function ProgressionSheet({ open, onOpenChange, entry, exercise, onChange
             <Parameter label={`Weight step, ${unit}`} hint="Added once every set reaches the top of the range.">
               {stepChips(rule.incrementKg, (incrementKg) => onChange(withParam(rule, 'incrementKg', incrementKg)))}
             </Parameter>
-            <Parameter label="Reduce after" inline hint="Sessions in a row under the bottom of the range.">
+            <Parameter label="Reduce after" inline hint="Workouts in a row under the bottom of the range.">
               <Stepper
-                label="Missed sessions before the weight is reduced"
+                label="Workouts under the range before the weight is reduced"
                 value={rule.missesBeforeReduce ?? 2}
                 min={1}
                 max={6}
@@ -137,12 +137,12 @@ export function ProgressionSheet({ open, onOpenChange, entry, exercise, onChange
 
         {rule?.kind === 'linear' ? (
           <Parameters>
-            <Parameter label={`Weight step, ${unit}`} hint="Added after every session where the reps are met.">
+            <Parameter label={`Weight step, ${unit}`} hint="Added after every workout where the reps are met.">
               {stepChips(rule.incrementKg, (incrementKg) => onChange(withParam(rule, 'incrementKg', incrementKg)))}
             </Parameter>
-            <Parameter label="Deload after" inline hint="Failed sessions in a row at one weight.">
+            <Parameter label="Deload after" inline hint="Failed workouts in a row at one weight.">
               <Stepper
-                label="Failed sessions before a deload"
+                label="Failed workouts before a deload"
                 value={rule.failuresBeforeDeload ?? 3}
                 min={1}
                 max={6}
@@ -177,7 +177,7 @@ export function ProgressionSheet({ open, onOpenChange, entry, exercise, onChange
                 onChange={(value) => onChange({ ...rule, targetRpe: value })}
               />
             </Parameter>
-            <Parameter label="Largest change" inline hint="From one session to the next.">
+            <Parameter label="Largest change" inline hint="From one workout to the next.">
               <Stepper
                 label="Largest change in one step"
                 value={round((rule.maxStepPct ?? 0.1) * 100, 1)}

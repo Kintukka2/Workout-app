@@ -1,8 +1,9 @@
-import { ListOrdered, Trophy } from 'lucide-react'
+import { ChevronRight, ListOrdered, Trophy } from 'lucide-react'
 import { memo } from 'react'
+import { Link } from 'react-router'
 import type { Day, Exercise, UnitPrefs } from '@/data/types'
 import type { ExerciseTotals, RecordGroup } from '@/domain/trainingStats'
-import { Card, formatCount, formatNumber, formatRelativeDay, IconTile, List, ListRow } from '@/ui'
+import { Card, formatCount, formatNumber, formatRelativeDay, haptics, IconTile, List, ListRow } from '@/ui'
 import { BlockHint } from '../parts'
 import { formatRecordDetail, formatRecordValue, formatVolume, RECORD_SHORT } from '../text'
 
@@ -13,40 +14,49 @@ export interface TopExercisesProps {
   units: UnitPrefs
   /** Rows to show. Default 5. */
   limit?: number
-  /** True when there are no workouts at all, to explain the block rather than report nothing. */
-  empty?: boolean
 }
 
-/** The exercises trained most, by working sets. Each row opens that exercise's analytics. */
-export function TopExercises({ exercises, index, units, limit = 5, empty }: TopExercisesProps) {
+/**
+ * The exercises trained most, by working sets. Each row opens that
+ * exercise's analytics. Volumes sit in one column at the end of the second
+ * line, in full, so they compare by their digits.
+ */
+export function TopExercises({ exercises, index, units, limit = 5 }: TopExercisesProps) {
   const top = exercises.slice(0, limit)
 
   if (top.length === 0) {
     return (
       <Card data-block="top-exercises">
-        <BlockHint icon={<ListOrdered />}>
-          {empty
-            ? 'Your most trained lifts, ranked by sets. Each one opens its own trend, rep maxes and session log.'
-            : 'No sets in this period.'}
-        </BlockHint>
+        <BlockHint icon={<ListOrdered />}>No sets in this period.</BlockHint>
       </Card>
     )
   }
 
   return (
-    <List inset="leading" data-block="top-exercises">
+    <List data-block="top-exercises">
       {top.map((row, i) => (
-        <ListRow
+        <Link
           key={row.exerciseId}
           to={`/stats/exercise/${row.exerciseId}`}
-          leading={
-            <span className="grid size-10 place-items-center rounded-sm bg-white/5 font-mono text-sm font-medium text-fg-2">
-              {formatNumber(i + 1)}
+          onClick={() => haptics.tap()}
+          className="flex min-h-14 items-center gap-3 px-4 py-2.5 transition-colors duration-(--dur-base) ease-out active:bg-white/5"
+        >
+          <span className="w-4 shrink-0 text-center font-mono text-xs font-medium text-fg-2 tabular-nums">{formatNumber(i + 1)}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-base font-medium text-fg">{index.get(row.exerciseId)?.name ?? 'Unknown exercise'}</span>
+            <span className="mt-0.5 flex items-baseline justify-between gap-3 text-sm text-fg-2">
+              <span className="truncate">
+                {formatCount(row.sets, 'set')} · {formatCount(row.sessions, 'workout')}
+              </span>
+              {row.volumeKg > 0 ? (
+                <span data-col="top-volume" className="shrink-0 font-mono text-xs tabular-nums">
+                  {formatVolume(row.volumeKg, units.weight)}
+                </span>
+              ) : null}
             </span>
-          }
-          title={index.get(row.exerciseId)?.name ?? 'Unknown exercise'}
-          subtitle={`${formatCount(row.sets, 'set')} · ${formatCount(row.sessions, 'session')}${row.volumeKg > 0 ? ` · ${formatVolume(row.volumeKg, units.weight, true)}` : ''}`}
-        />
+          </span>
+          <ChevronRight aria-hidden className="-mr-1 size-[18px] shrink-0 text-fg-3" />
+        </Link>
       ))}
     </List>
   )
@@ -59,25 +69,22 @@ export interface RecordFeedProps {
   units: UnitPrefs
   today: Day
   limit?: number
-  empty?: boolean
-  /** Shown when there is nothing to list and `empty` is false. */
+  /** Shown when there is nothing to list. */
   none?: string
 }
 
 /**
  * Records broken, one row per exercise and workout: the record that matters
- * most leads, the other kinds broken in the same session are named under it.
+ * most leads, the other kinds broken in the same workout are named under it.
  */
-export const RecordFeed = memo(function RecordFeed({ groups, index, units, today, limit = 5, empty, none }: RecordFeedProps) {
+export const RecordFeed = memo(function RecordFeed({ groups, index, units, today, limit = 5, none }: RecordFeedProps) {
   const latest = groups.slice(0, limit)
 
   if (latest.length === 0) {
     return (
       <Card data-block="record-feed">
         <BlockHint icon={<Trophy />}>
-          {empty
-            ? 'When you beat your heaviest weight, best estimated 1RM, set volume or reps, it lands here. The first session of an exercise sets the baseline.'
-            : (none ?? 'No records yet. The first session of an exercise sets the baseline; the next one can beat it.')}
+          {none ?? 'No records yet. The first workout with an exercise sets the baseline; the next one can beat it.'}
         </BlockHint>
       </Card>
     )
@@ -94,7 +101,7 @@ export const RecordFeed = memo(function RecordFeed({ groups, index, units, today
             key={`${group.workoutId}-${group.exerciseId}`}
             to={`/stats/exercise/${group.exerciseId}`}
             leading={
-              <IconTile tone="accent">
+              <IconTile>
                 <Trophy />
               </IconTile>
             }
@@ -103,8 +110,8 @@ export const RecordFeed = memo(function RecordFeed({ groups, index, units, today
             wrap
             trailing={
               <span className="flex flex-col items-end">
-                <span className="font-medium text-fg">{formatRecordValue(lead.type, lead.value, units)}</span>
-                {detail ? <span className="text-xs text-fg-2">{detail}</span> : null}
+                <span className="font-medium text-fg tabular-nums">{formatRecordValue(lead.type, lead.value, units)}</span>
+                {detail ? <span className="text-xs text-fg-2 tabular-nums">{detail}</span> : null}
               </span>
             }
           />

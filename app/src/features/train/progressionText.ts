@@ -6,15 +6,16 @@
 import type { ProgressionRule, SetTemplate, TrackingType } from '@/data/types'
 import type { ProgressionAction, SuggestedSet } from '@/domain/progression'
 
+/** What the engine asks for, in a word or two. The logger's coach line uses the same words. */
 export const ACTION_LABELS: Record<ProgressionAction, string> = {
-  start: 'First session',
+  start: 'First time',
   add_weight: 'Add weight',
   add_reps: 'Add reps',
   add_set: 'Add a set',
   add_time: 'Add time',
   repeat: 'Repeat',
   reduce: 'Reduce',
-  deload: 'Lighter',
+  deload: 'Deload',
 }
 
 /** True for the actions that ask for more than last time. */
@@ -51,13 +52,13 @@ export function describeRule(rule: ProgressionRule, context: RuleContext): strin
   const hasRange = working.some((set) => set.repsMin !== undefined || set.repsMax !== undefined)
   const assisted = tracking === 'assisted_bodyweight'
 
-  if (rule.kind === 'none') return 'Off. Every session uses the targets exactly as written.'
+  if (rule.kind === 'none') return 'Off. Every workout uses the targets exactly as written.'
   if (working.length === 0) return 'Add a working set to get a suggestion.'
   if (tracking === 'duration' || tracking === 'distance_duration') {
     return 'Timed work: once every set reaches its planned time, about 5% is added.'
   }
-  if (tracking === 'weight_distance') return 'Carries repeat the load and distance of the last session.'
-  if (!hasRange && rule.kind !== 'rpe') return 'Set a rep range to get progression. Until then the last session repeats.'
+  if (tracking === 'weight_distance') return 'Carries repeat the load and distance of the last workout.'
+  if (!hasRange && rule.kind !== 'rpe') return 'Set a rep range to get progression. Until then the last workout repeats.'
 
   const top = max !== undefined ? `${max}` : 'the top of the range'
   const bottom = min !== undefined ? `${min}` : 'the bottom of the range'
@@ -79,11 +80,11 @@ export function describeRule(rule: ProgressionRule, context: RuleContext): strin
   if (rule.kind === 'linear') {
     const step = formatWeight(rule.incrementKg !== undefined && rule.incrementKg > 0 ? rule.incrementKg : stepKg)
     const change = assisted ? `Take ${step} of assistance off` : `Add ${step}`
-    return `${change} after every session where each set reaches ${bottom}. ${rule.failuresBeforeDeload ?? 3} misses in a row: deload ${percent(rule.deloadPct ?? 0.1)}.`
+    return `${change} after every workout where each set reaches ${bottom}. ${rule.failuresBeforeDeload ?? 3} misses in a row: deload ${percent(rule.deloadPct ?? 0.1)}.`
   }
 
   if (rule.kind === 'rpe' && !assisted) {
-    return `Sets the weight so your working sets land at RPE ${rule.targetRpe}, moving at most ${percent(rule.maxStepPct ?? 0.1)} a session.`
+    return `Sets the weight so your working sets land at RPE ${rule.targetRpe}, moving at most ${percent(rule.maxStepPct ?? 0.1)} a workout.`
   }
 
   const double = rule.kind === 'double' ? rule : { kind: 'double' as const }

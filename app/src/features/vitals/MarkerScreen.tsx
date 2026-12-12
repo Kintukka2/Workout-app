@@ -9,7 +9,7 @@ import { dayStart } from '@/domain/dates'
 import { useUiPref } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
-import { Legend, LineChart } from '@/ui/charts'
+import { Legend } from '@/ui/charts'
 import { EmptyState } from '@/ui/EmptyState'
 import { formatDate, formatNumber } from '@/ui/format'
 import { IconButton } from '@/ui/IconButton'
@@ -20,6 +20,7 @@ import { SegmentedControl } from '@/ui/SegmentedControl'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { SwipeRow } from '@/ui/SwipeRow'
 import { toast } from '@/ui/toast'
+import { HistoryChart, monthTick } from './components/HistoryChart'
 import { ReferenceBar } from './components/ReferenceBar'
 import { ResultSheet } from './components/ResultSheet'
 import { ChangeMark, StatusBadge } from './components/StatusBadge'
@@ -72,7 +73,7 @@ export function Component() {
       back="/body/vitals"
       actions={
         marker ? (
-          <IconButton label="Add result" variant="soft" size="sm" className="mr-2" onClick={() => setAdding(true)}>
+          <IconButton label="Add result" onClick={() => setAdding(true)}>
             <Plus />
           </IconButton>
         ) : undefined
@@ -109,8 +110,8 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<SearchX />}
-          title="No such marker"
-          body="There are no results under this name. It may have been deleted."
+          title="This marker is not here"
+          body="No result is stored under this name: the last one may have been deleted."
           action={
             <Button asChild>
               <Link to="/body/vitals">All markers</Link>
@@ -164,7 +165,12 @@ function MarkerDetail({ marker, reportById, onUnit, onEdit, onDelete }: MarkerDe
   const barEnds = barScale(shown(latest.value), range, optimal) ?? scale
   const change = markerChange(marker)
   const valueText = formatResult(def, latest, unit)
-  const points = marker.results.map((result) => ({ x: dayStart(result.day), y: shown(result.value) }))
+  // Each result with the tone of its own status: the chart lights the latest one, and whichever is under the finger.
+  const points = marker.results.map((result) => ({
+    x: dayStart(result.day),
+    y: shown(result.value),
+    tone: STATUS_LOOK[evaluateResult(def, result, settings.profile.sex).status].tone,
+  }))
   const spansYears = marker.results[0]?.day.slice(0, 4) !== latest.day.slice(0, 4)
   const rangeSource = evaluation.rangeSource === 'report' ? 'printed on your report' : 'a typical adult range'
 
@@ -186,7 +192,7 @@ function MarkerDetail({ marker, reportById, onUnit, onEdit, onDelete }: MarkerDe
               <span aria-hidden className="text-fg-3">
                 ·
               </span>
-              <ChangeMark delta={change.delta} text={change.text} trend={marker.trend} className="text-xs" />
+              <ChangeMark delta={change.delta} text={unitText ? `${change.text} ${unitText}` : change.text} trend={marker.trend} className="text-xs" />
               <span>since {formatDate(marker.previous.day, 'auto')}</span>
             </>
           ) : null}
@@ -244,15 +250,13 @@ function MarkerDetail({ marker, reportById, onUnit, onEdit, onDelete }: MarkerDe
         />
         <Card>
           {points.length > 1 ? (
-            <LineChart
+            <HistoryChart
               label={`${marker.name} over time${range ? ' against its reference range' : ''}`}
-              data={points}
-              points
-              curve="linear"
+              points={points}
               height={210}
-              yDomain={[scale.min, scale.max]}
-              band={band ? { ...band, tone: 'mint' } : undefined}
-              formatX={(x) => formatDate(x, spansYears ? 'monthShort' : 'short')}
+              domain={[scale.min, scale.max]}
+              band={band}
+              formatX={spansYears ? monthTick : undefined}
               formatY={number}
               unit={unitText || undefined}
             />

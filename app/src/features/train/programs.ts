@@ -48,6 +48,15 @@ export interface ProgramView {
   sessions: number
 }
 
+/**
+ * A program's name as it is shown. Names are set in capitals in places, where
+ * the letter x of `5 x 5` (as a program added before the library wrote it with
+ * a multiplication sign is still stored) reads as `5 X 5`: the sign is put in.
+ */
+export function programName(name: string): string {
+  return name.replace(/(\d)\s*[xX]\s*(?=\d)/g, '$1 × ')
+}
+
 const workingText = (sets: number, min: number | undefined, max: number | undefined): string => {
   const range = repRangeText(min, max)
   return range ? `${sets} × ${range}` : `${sets} ${sets === 1 ? 'set' : 'sets'}`
@@ -79,7 +88,7 @@ export function viewOfTemplate(template: ProgramTemplate, index?: ExerciseIndex,
     })
   }
   return {
-    name: template.name,
+    name: programName(template.name),
     description: template.description,
     level: template.level,
     goal: template.goal,
@@ -139,7 +148,7 @@ export function viewOfProgram(program: Program, routines: readonly Routine[], in
   }))
 
   return {
-    name: program.name,
+    name: programName(program.name),
     ...(program.description ? { description: program.description } : {}),
     ...(program.level ? { level: program.level } : {}),
     ...(program.goal ? { goal: program.goal } : {}),

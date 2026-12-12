@@ -28,6 +28,7 @@ import {
   addProgram,
   findAdded,
   LEVEL_LABELS,
+  programName,
   programSuits,
   removeProgram,
   viewOfProgram,
@@ -40,7 +41,7 @@ import { useTargetFormatters } from './useEntrySuggestion'
 import { useWorkoutStarter } from './useWorkoutStarter'
 
 /**
- * `/train/program/:id`: a program's schedule, sessions and who it suits. `:id`
+ * `/train/program/:id`: a program's schedule, routines and who it suits. `:id`
  * is a built-in template (`upper-lower-4`) or a stored program; a template
  * that has been added shows as the added program, with its progress.
  */
@@ -74,8 +75,8 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<CalendarRange />}
-          title="This program is gone"
-          body="It may have been removed. The built-in programs are on the Train tab."
+          title="This program is not here"
+          body="It may have been removed."
           action={
             <Button asChild>
               <Link to="/train?tab=programs">See programs</Link>
@@ -118,8 +119,8 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
   const confirmSwitch = async (): Promise<boolean> => {
     if (!other) return true
     return confirm({
-      title: `Switch from ${other.name}?`,
-      description: `${view.name} becomes the active program, from week 1. Your workouts stay; your place in ${other.name} is not kept.`,
+      title: `Switch from ${programName(other.name)}?`,
+      description: `${view.name} becomes the active program, from week 1. Your workouts stay; your place in ${programName(other.name)} is not kept.`,
       confirmLabel: 'Switch',
     })
   }
@@ -153,7 +154,7 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
   const remove = async (keepRoutines: boolean) => {
     if (!stored) return
     const ok = await confirm({
-      title: `Remove ${stored.name}?`,
+      title: `Remove ${view.name}?`,
       description: keepRoutines
         ? 'The program and its schedule go. Its routines stay as ordinary routines, and your workouts are untouched.'
         : 'The program, its routines and their folder go. Your workouts are untouched.',
@@ -184,12 +185,12 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
     ? [
         {
           key: 'skip',
-          label: 'Skip this session',
-          ...(nextDay ? { description: `${nextDay.name} is passed over without a workout.` } : {}),
+          label: 'Skip this workout',
+          ...(nextDay ? { description: `${nextDay.name} is passed over without being logged.` } : {}),
           icon: <SkipForward />,
-          onSelect: () => void programsRepo.advance().then(() => toast('Session skipped')),
+          onSelect: () => void programsRepo.advance().then(() => toast('Workout skipped')),
         },
-        { key: 'jump', label: 'Move to another session', icon: <ListOrdered />, onSelect: () => setJumping(true) },
+        { key: 'jump', label: 'Move to another workout', icon: <ListOrdered />, onSelect: () => setJumping(true) },
         { key: 'restart', label: 'Restart from week 1', icon: <RotateCcw />, onSelect: () => void activate('Back at week 1') },
         {
           key: 'stop',
@@ -215,7 +216,7 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
       disabled={!nextRoutine?.routineId}
       onClick={() => void starter.startProgramSession(nextDay?.name ?? view.name)}
     >
-      Start {nextDay?.name ?? 'next session'}
+      Start {nextDay?.name ?? 'next workout'}
     </Button>
   ) : stored ? (
     <Button variant="primary" block loading={busy} onClick={() => void activate(`${view.name} is the active program`)}>
@@ -255,7 +256,7 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
           <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4">
             <Figure value={view.daysPerWeek} label="Days a week" />
             <Figure value={view.weeks.length} label="Weeks" />
-            <Figure value={view.sessions} label="Sessions" />
+            <Figure value={view.sessions} label="Workouts" />
           </dl>
           {progress ? (
             <ProgressBar
@@ -277,7 +278,7 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
         <Schedule view={view} running={running} />
 
         <section>
-          <h2 className="eyebrow mb-3">Sessions</h2>
+          <h2 className="eyebrow mb-3">Routines</h2>
           <div className="flex flex-col gap-3">
             {view.routines.map((routine, index) => (
               <SessionCard key={routine.key} routine={routine} number={index + 1} initiallyOpen={index === 0} />
@@ -303,7 +304,7 @@ function Figure({ value, label }: { value: number; label: string }) {
 
 type SessionState = 'done' | 'next' | 'skipped' | 'ahead'
 
-/** Where a session of the schedule stands in the running program. Everything is `ahead` when it is not running. */
+/** Where a workout of the schedule stands in the running program. Everything is `ahead` when it is not running. */
 function sessionState(running: ActiveProgram | undefined, done: ReadonlySet<string>, weekIndex: number, dayIndex: number): SessionState {
   if (!running) return 'ahead'
   if (done.has(`${weekIndex}:${dayIndex}`)) return 'done'
@@ -324,7 +325,7 @@ interface ScheduleProps {
 
 /**
  * The whole program as a grid: a row per week, a cell per training day,
- * numbered by session. On the running program it is also the progress: done
+ * numbered by routine. On the running program it is also the progress: done
  * cells are filled, the next one is ringed in lime, skipped ones are dashed.
  */
 function Schedule({ view, running }: ScheduleProps) {
@@ -392,15 +393,15 @@ interface JumpSheetProps {
   onJump: (weekIndex: number, dayIndex: number) => void
 }
 
-/** Every session of the running program as a list, to continue from a chosen one. */
+/** Every workout of the running program as a list, to continue from a chosen one. */
 function JumpSheet({ open, onOpenChange, view, running, onJump }: JumpSheetProps) {
   const done = completedKeys(running)
   return (
     <Sheet
       open={open}
       onOpenChange={onOpenChange}
-      title="Move to a session"
-      description="The program continues from the one you choose. Nothing is logged for the sessions in between."
+      title="Move to a workout"
+      description="The program continues from the one you choose. Nothing is logged for the workouts in between."
       size="full"
       padded={false}
     >

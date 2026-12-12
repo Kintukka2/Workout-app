@@ -181,7 +181,7 @@ function RoutineDetail({ routine }: { routine: Routine }) {
         {programDay && lighter ? (
           <div className="flex items-start gap-3 rounded-md border border-line bg-surface-1 px-4 py-3">
             <StatusPill dot={false} className="mt-px">
-              {programDay.week.name ?? `Week ${programDay.weekIndex + 1}`}
+              {programDay.week.deload ? 'Deload' : (programDay.week.name ?? `Week ${programDay.weekIndex + 1}`)}
             </StatusPill>
             <p className="min-w-0 text-sm text-fg-2">{lighter} this week. The targets below already include it.</p>
           </div>

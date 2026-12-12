@@ -165,8 +165,8 @@ function SetFields({ set, exercise, sets, onChange, onDelete }: SetFieldsProps) 
           label={tracking === 'assisted_bodyweight' ? 'Target assistance' : tracking === 'weighted_bodyweight' ? 'Target added weight' : 'Target weight'}
           hint={
             weightDisplay === null
-              ? 'Auto: the engine sets it from your last session.'
-              : 'Used until there is a session to build on, and every time when progression is off.'
+              ? 'Auto: the engine sets it from your last workout.'
+              : 'Used until there is a workout to build on, and every time when progression is off.'
           }
           control={
             <Switch
@@ -249,7 +249,7 @@ function SetFields({ set, exercise, sets, onChange, onDelete }: SetFieldsProps) 
         decimals={2}
         max={2000}
         {...(last && last.topWeightKg > 0
-          ? { hint: `Last session's top set: ${formatNumber(round(toDisplayWeight(last.topWeightKg, unit), 2))} ${unitLabel(unit)}` }
+          ? { hint: `Top set last time: ${formatNumber(round(toDisplayWeight(last.topWeightKg, unit), 2))} ${unitLabel(unit)}` }
           : {})}
       />
     </div>

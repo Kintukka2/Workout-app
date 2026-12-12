@@ -1,7 +1,26 @@
 /**
  * Getting files out of the app and into it: the browser's download, the
  * system share sheet where it takes files, and reading a chosen file.
+ *
+ * In the Android package neither a download nor the web share sheet exists;
+ * `@/ui/files` writes to `Documents/SOMA/` and opens the system share sheet
+ * there. `saveExport` and `shareBlob` cover both.
  */
+import { saveBlob, savesToDocuments, shareSavedFile } from '@/ui/files'
+
+/**
+ * Save an export where the user will find it. Resolves to a sentence for the
+ * toast: `soma-backup.json is in Downloads`, or where it went in Documents.
+ */
+export async function saveExport(blob: Blob, fileName: string): Promise<string> {
+  const saved = await saveBlob(blob, fileName)
+  return savesToDocuments() ? `Saved to ${saved.location}` : `${fileName} is in Downloads`
+}
+
+/** True when `shareBlob` can offer this file to other apps. */
+export function canShareFile(blob: Blob, fileName: string): boolean {
+  return savesToDocuments() || shareableFile(blob, fileName) !== undefined
+}
 
 /** Save a Blob through the browser's download (it lands in Downloads on Android). */
 export function downloadBlob(blob: Blob, fileName: string): void {
@@ -56,6 +75,15 @@ export type ShareOutcome = { status: 'shared'; fileName: string } | { status: 'c
  * called from a tap. `cancelled` means the sheet was dismissed.
  */
 export async function shareBlob(blob: Blob, fileName: string, title: string): Promise<ShareOutcome> {
+  if (savesToDocuments()) {
+    // The Android package: write the file, then hand it to the system share sheet.
+    try {
+      const saved = await saveBlob(blob, fileName)
+      return (await shareSavedFile(saved, title)) ? { status: 'shared', fileName } : { status: 'cancelled' }
+    } catch {
+      return { status: 'unsupported' }
+    }
+  }
   const file = shareableFile(blob, fileName)
   if (!file) return { status: 'unsupported' }
   try {

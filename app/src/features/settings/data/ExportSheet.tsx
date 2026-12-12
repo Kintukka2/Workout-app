@@ -11,7 +11,7 @@ import { Sheet } from '@/ui/Sheet'
 import { Skeleton } from '@/ui/Skeleton'
 import { SwitchRow } from '@/ui/Switch'
 import { toast } from '@/ui/toast'
-import { downloadBlob, formatBytes, shareableFile, shareBlob, workoutsCsvFileName } from './files'
+import { canShareFile, formatBytes, saveExport, shareBlob, workoutsCsvFileName } from './files'
 import { userDataRows } from './backupStatus'
 
 export type ExportKind = 'backup' | 'csv'
@@ -112,10 +112,14 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
     onClose()
   }
 
-  const save = () => {
+  const save = async () => {
     if (!prepared) return
-    downloadBlob(prepared.blob, prepared.fileName)
-    void finish(kind === 'backup' ? 'Backup saved' : 'CSV saved', `${prepared.fileName} is in Downloads`)
+    try {
+      const where = await saveExport(prepared.blob, prepared.fileName)
+      void finish(kind === 'backup' ? 'Backup saved' : 'CSV saved', where)
+    } catch {
+      toast.error('The file could not be saved', { description: 'Nothing was changed. Try again, or share it instead.' })
+    }
   }
 
   const share = async () => {
@@ -134,7 +138,7 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
     }
   }
 
-  const shareable = prepared ? shareableFile(prepared.blob, prepared.fileName) !== undefined : false
+  const shareable = prepared ? canShareFile(prepared.blob, prepared.fileName) : false
   const photos = counts?.photos ?? 0
   const attachments = counts?.attachments ?? 0
   const title = shown === 'csv' ? 'Workouts as CSV' : 'Full backup'
@@ -157,7 +161,7 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
                 Share
               </Button>
             ) : null}
-            <Button variant="primary" className="min-w-0 flex-1" leading={<Download className="size-5" />} onClick={save}>
+            <Button variant="primary" className="min-w-0 flex-1" leading={<Download className="size-5" />} onClick={() => void save()}>
               Save file
             </Button>
           </div>

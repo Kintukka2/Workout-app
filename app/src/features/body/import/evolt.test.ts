@@ -27,8 +27,8 @@ describe('parseEvoltReportText', () => {
     expect(doc.source).toBe('evolt')
     expect(doc.day).toBe('2025-05-14')
     expect(doc.ts).toBe(dayAt('2025-05-14', 7, 42))
-    expect(doc.heightCm).toBe(168)
-    expect(doc.weightKg).toBe(64.2)
+    expect(doc.heightCm).toBe(167)
+    expect(doc.weightKg).toBe(63.9)
     expect(doc.report?.ageYears).toBe(34)
     expect(doc.report?.sex).toBe('female')
   })
@@ -36,18 +36,18 @@ describe('parseEvoltReportText', () => {
   it('reads the fifteen composition and metabolic values', () => {
     expect(doc).toMatchObject({
       leanBodyMassKg: 47.6,
-      skeletalMuscleMassKg: 26.4,
-      proteinKg: 9.9,
-      mineralKg: 3.3,
+      skeletalMuscleMassKg: 26.6,
+      proteinKg: 10.4,
+      mineralKg: 2.8,
       totalBodyWaterMl: 34_400,
-      fatMassKg: 16.6,
-      subcutaneousFatKg: 14.5,
-      visceralFatKg: 2.1,
-      visceralFatAreaCm2: 62,
-      bodyFatPct: 25.9,
-      visceralFatLevel: 6,
-      intracellularFluidMl: 21_500,
-      extracellularFluidMl: 12_900,
+      fatMassKg: 16.3,
+      subcutaneousFatKg: 13.7,
+      visceralFatKg: 2.6,
+      visceralFatAreaCm2: 77,
+      bodyFatPct: 25.5,
+      visceralFatLevel: 8,
+      intracellularFluidMl: 21_700,
+      extracellularFluidMl: 12_700,
       bmrKcal: 1398,
       teeKcal: 2153,
     })
@@ -57,13 +57,13 @@ describe('parseEvoltReportText', () => {
     expect(doc.referenceRanges).toEqual({
       leanBodyMassKg: { low: 43.1, high: 52.7 },
       skeletalMuscleMassKg: { low: 23.9, high: 29.2 },
-      proteinKg: { low: 8.6, high: 10.5 },
-      mineralKg: { low: 3, high: 3.6 },
-      totalBodyWaterMl: { low: 31_400, high: 38_400 },
+      proteinKg: { low: 9.3, high: 11.2 },
+      mineralKg: { low: 2.6, high: 3.2 },
+      totalBodyWaterMl: { low: 31_400, high: 38_500 },
       fatMassKg: { low: 10.1, high: 16.2 },
       visceralFatAreaCm2: { low: 40, high: 80 },
       bodyFatPct: { low: 18, high: 28 },
-      waistHipRatio: { low: 0.7, high: 0.8 },
+      waistHipRatio: { low: 0.73, high: 0.84 },
       abdominalCircumferenceCm: { high: 88 },
     })
   })
@@ -84,10 +84,10 @@ describe('parseEvoltReportText', () => {
 
   it('keeps the printed shares for cross-checks without storing them', () => {
     expect(parsed.printed).toEqual({
-      'share:subcutaneousFatKg': 22.6,
-      'share:visceralFatKg': 3.3,
+      'share:subcutaneousFatKg': 21.4,
+      'share:visceralFatKg': 4.1,
       'share:intracellularFluidMl': 63,
-      'share:extracellularFluidMl': 38,
+      'share:extracellularFluidMl': 37,
     })
   })
 
@@ -99,15 +99,15 @@ describe('parseEvoltReportText', () => {
 
   it('reads lean and fat mass of both arms, the torso and both legs', () => {
     expect(doc.segmentalLeanKg).toEqual({ leftArm: 2.21, rightArm: 2.36, torso: 20.84, leftLeg: 7.32, rightLeg: 7.25 })
-    expect(doc.segmentalFatKg).toEqual({ leftArm: 1.12, rightArm: 1.08, torso: 8.4, leftLeg: 3.02, rightLeg: 2.98 })
+    expect(doc.segmentalFatKg).toEqual({ leftArm: 1.12, rightArm: 1.09, torso: 8.31, leftLeg: 2.92, rightLeg: 2.86 })
     expect(doc.report?.segmentRanges?.lean).toEqual({
-      leftArm: { low: 2.3, high: 2.82 },
-      rightArm: { low: 2.3, high: 2.82 },
+      leftArm: { low: 2.3, high: 2.84 },
+      rightArm: { low: 2.3, high: 2.84 },
       torso: { low: 17.62, high: 21.54 },
       leftLeg: { low: 6.47, high: 7.91 },
       rightLeg: { low: 6.47, high: 7.91 },
     })
-    expect(doc.report?.segmentRanges?.fat?.torso).toEqual({ low: 4.9, high: 8.1 })
+    expect(doc.report?.segmentRanges?.fat?.torso).toEqual({ low: 4.91, high: 8.1 })
   })
 
   it('reads the balance marks', () => {
@@ -120,18 +120,18 @@ describe('parseEvoltReportText', () => {
 
   it('reads abdominal circumference with its limit, and the waist to hip ratio', () => {
     expect(doc.abdominalCircumferenceCm).toBe(78.4)
-    expect(doc.waistHipRatio).toBe(0.79)
+    expect(doc.waistHipRatio).toBe(0.77)
   })
 
   it('reads the calorie and macronutrient recommendations', () => {
     expect(doc.report?.nutrition).toEqual({
-      kcal: { min: 1750, max: 1850 },
-      proteinG: { min: 131, max: 139 },
-      proteinPct: 30,
-      carbsG: { min: 175, max: 185 },
-      carbsPct: 40,
-      fatG: { min: 58, max: 62 },
-      fatPct: 30,
+      kcal: { min: 1760, max: 1870 },
+      proteinG: { min: 111, max: 117 },
+      proteinPct: 25,
+      carbsG: { min: 221, max: 233 },
+      carbsPct: 50,
+      fatG: { min: 49, max: 52 },
+      fatPct: 25,
     })
   })
 
@@ -169,7 +169,7 @@ describe('parseEvoltReportText', () => {
   it('lists a value that is not printed as missing without shifting its neighbours', () => {
     const text = sampleText()
       .split('\n')
-      .map((line) => (line.includes('26.4 / Optimal') ? line.replace('26.4 / Optimal', ' '.repeat(14)).replace('[23.9 - 29.2]', ' '.repeat(13)) : line))
+      .map((line) => (line.includes('26.6 / Optimal') ? line.replace('26.6 / Optimal', ' '.repeat(14)).replace('[23.9 - 29.2]', ' '.repeat(13)) : line))
       .join('\n')
     const partial = parseEvoltReportText(text)
     expect(partial.missing).toEqual([
@@ -179,9 +179,9 @@ describe('parseEvoltReportText', () => {
       'referenceRanges.skeletalMuscleMassKg.high',
     ])
     expect(partial.doc.skeletalMuscleMassKg).toBeUndefined()
-    expect(partial.doc.subcutaneousFatKg).toBe(14.5)
-    expect(partial.doc.intracellularFluidMl).toBe(21_500)
-    expect(partial.doc.proteinKg).toBe(9.9)
+    expect(partial.doc.subcutaneousFatKg).toBe(13.7)
+    expect(partial.doc.intracellularFluidMl).toBe(21_700)
+    expect(partial.doc.proteinKg).toBe(10.4)
   })
 
   it('flags a status word that contradicts the printed range', () => {
@@ -216,7 +216,7 @@ describe('parseEvoltReportText', () => {
     expect(pounds.doc.weightKg).toBeCloseTo(64.18, 2)
     expect(pounds.doc.leanBodyMassKg).toBeCloseTo(21.59, 2)
     expect(pounds.doc.totalBodyWaterMl).toBe(15_600)
-    expect(pounds.doc.bodyFatPct).toBe(25.9)
+    expect(pounds.doc.bodyFatPct).toBe(25.5)
     expect(pounds.issues.map((issue) => issue.field)).toContain('weightKg')
   })
 

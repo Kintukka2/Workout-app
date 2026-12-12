@@ -11,6 +11,7 @@ import { IconTile } from '@/ui/IconTile'
 import { List, ListRow } from '@/ui/ListRow'
 import { Sheet } from '@/ui/Sheet'
 import { Skeleton, SkeletonGroup, SkeletonRow } from '@/ui/Skeleton'
+import { openBlob } from '@/ui/files'
 import { SwitchRow } from '@/ui/Switch'
 import { TextArea, TextField } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
@@ -61,10 +62,7 @@ export function ReportSheet({ reportId, onOpenChange }: ReportSheetProps) {
 
   const openOriginal = () => {
     if (!original) return
-    const url = URL.createObjectURL(original.blob)
-    window.open(url, '_blank', 'noopener')
-    // The tab has its own reference once it has loaded.
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    void openBlob(original.blob, original.name).catch(() => toast.error('The report could not be opened'))
   }
 
   return (

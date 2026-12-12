@@ -287,14 +287,14 @@ export function changeDecimals(field: Pick<FieldDef, 'unit' | 'decimals'>): numb
   return field.unit === 'ratio' || field.unit === 'gcm2' ? field.decimals : Math.min(field.decimals, 1)
 }
 
-/** A stored value as text, without its unit: `47.6`, `1,398`, `0.79`. */
+/** A stored value as text, without its unit: `47.6`, `1,398`, `0.77`. */
 export function formatField(field: Pick<FieldDef, 'unit' | 'decimals'>, stored: number | undefined, units: Units): string {
   if (stored === undefined) return formatNumber(undefined)
   const decimals = field.unit === 'kg' && units.weight === 'lb' ? Math.min(field.decimals, 1) : field.decimals
   return formatNumber(toDisplay(field.unit, stored, units), { decimals })
 }
 
-/** A stored value with its unit: `47.6 kg`, `25.9%`. */
+/** A stored value with its unit: `47.6 kg`, `25.5%`. */
 export function formatFieldWithUnit(field: Pick<FieldDef, 'unit' | 'decimals'>, stored: number | undefined, units: Units): string {
   const text = formatField(field, stored, units)
   if (stored === undefined) return text

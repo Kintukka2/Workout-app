@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Drawer } from 'vaul'
+import { useBackClose } from './backClose'
 import { cn } from './cn'
 import { IconButton } from './IconButton'
 
@@ -46,7 +47,7 @@ export interface SheetProps {
 
 /**
  * Bottom sheet. Drags with the finger, closes on a downward flick, an outside
- * tap or Escape. Use it for pickers, forms and anything modal; never build an
+ * tap, Escape or Android's Back gesture. Use it for pickers, forms and anything modal; never build an
  * ad-hoc overlay. Put `data-vaul-no-drag` on children that need horizontal
  * drags of their own (sliders, charts).
  */
@@ -72,6 +73,9 @@ export function Sheet({
   bodyClassName,
 }: SheetProps) {
   const Root = nested ? Drawer.NestedRoot : Drawer.Root
+  // Android's Back closes the sheet before it leaves the screen. A sheet that
+  // cannot be dismissed stays out of it.
+  useBackClose(open && dismissible, () => onOpenChange(false))
   const snapProps = snapPoints
     ? { snapPoints, activeSnapPoint, setActiveSnapPoint: onSnapPointChange, fadeFromIndex: snapPoints.length - 1 }
     : {}

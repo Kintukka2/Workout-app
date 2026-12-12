@@ -17,17 +17,17 @@ const scan: ScanDoc = {
   source: 'evolt',
   day: '2025-05-14',
   ts: dayAt('2025-05-14', 7, 42),
-  weightKg: 64.2,
-  heightCm: 168,
+  weightKg: 63.9,
+  heightCm: 167,
   leanBodyMassKg: 47.6,
-  fatMassKg: 16.6,
-  bodyFatPct: 25.9,
-  subcutaneousFatKg: 14.5,
-  visceralFatKg: 2.1,
+  fatMassKg: 16.3,
+  bodyFatPct: 25.5,
+  subcutaneousFatKg: 13.7,
+  visceralFatKg: 2.6,
   totalBodyWaterMl: 34_400,
-  intracellularFluidMl: 21_500,
-  extracellularFluidMl: 12_900,
-  visceralFatLevel: 6,
+  intracellularFluidMl: 21_700,
+  extracellularFluidMl: 12_700,
+  visceralFatLevel: 8,
   referenceRanges: { fatMassKg: { low: 10.1, high: 16.2 }, bodyFatPct: { low: 18, high: 28 }, abdominalCircumferenceCm: { high: 88 } },
   report: { flags: { leanBodyMassKg: 'optimal' } },
 }
@@ -40,8 +40,8 @@ describe('paths', () => {
   })
 
   it('writes without mutating and creates the containers on the way', () => {
-    const next = setAt(scan, 'report.nutrition.kcal.min', 1750)
-    expect(next.report?.nutrition?.kcal?.min).toBe(1750)
+    const next = setAt(scan, 'report.nutrition.kcal.min', 1760)
+    expect(next.report?.nutrition?.kcal?.min).toBe(1760)
     expect(next.report?.flags).toEqual({ leanBodyMassKg: 'optimal' })
     expect(scan.report?.nutrition).toBeUndefined()
   })
@@ -49,13 +49,13 @@ describe('paths', () => {
   it('removes a container that a cleared value leaves empty', () => {
     const cleared = setAt(setAt(scan, 'referenceRanges.fatMassKg.low', undefined), 'referenceRanges.fatMassKg.high', undefined)
     expect(cleared.referenceRanges).toEqual({ bodyFatPct: { low: 18, high: 28 }, abdominalCircumferenceCm: { high: 88 } })
-    expect(setAt({ source: 'manual', segmentalFatKg: { torso: 8 } } as ScanDoc, 'segmentalFatKg.torso', undefined)).toEqual({ source: 'manual' })
+    expect(setAt({ source: 'manual', segmentalFatKg: { torso: 6 } } as ScanDoc, 'segmentalFatKg.torso', undefined)).toEqual({ source: 'manual' })
   })
 
   it('sets one cell of a table row', () => {
     const doc = { source: 'dexa', dexa: { regions: [{ region: 'Arms', fatPct: 27 }, { region: 'Legs', fatPct: 29 }] } } as ScanDoc
-    const next = setAt(doc, 'dexa.regions.1.fatPct', 30)
-    expect(next.dexa?.regions).toEqual([{ region: 'Arms', fatPct: 27 }, { region: 'Legs', fatPct: 30 }])
+    const next = setAt(doc, 'dexa.regions.1.fatPct', 31)
+    expect(next.dexa?.regions).toEqual([{ region: 'Arms', fatPct: 27 }, { region: 'Legs', fatPct: 31 }])
     expect(doc.dexa?.regions?.[1].fatPct).toBe(29)
   })
 })
@@ -84,7 +84,7 @@ describe('field catalogue', () => {
     expect(fromDisplay('l', 34.4, metric)).toBe(34_400)
     expect(toDisplay('kg', 64.2, imperial)).toBeCloseTo(141.54, 2)
     expect(fromDisplay('kg', 141.54, imperial)).toBeCloseTo(64.2, 2)
-    expect(fromDisplay('cm', 66.14, imperial)).toBeCloseTo(168, 1)
+    expect(fromDisplay('cm', 65.75, imperial)).toBeCloseTo(167, 1)
     expect(toDisplay('pct', 25.9, imperial)).toBe(25.9)
   })
 
@@ -111,8 +111,8 @@ describe('reviewScan', () => {
   it('flags figures that contradict each other', () => {
     const fields = (doc: ScanDoc) => reviewScan(doc, undefined, '2025-06-01').map((issue) => issue.field)
     expect(fields({ ...scan, weightKg: 74.2 })).toEqual(['leanBodyMassKg', 'bodyFatPct'])
-    expect(fields({ ...scan, visceralFatKg: 4.1 })).toEqual(['subcutaneousFatKg'])
-    expect(fields({ ...scan, extracellularFluidMl: 15_900 })).toEqual(['intracellularFluidMl'])
+    expect(fields({ ...scan, visceralFatKg: 5.2 })).toEqual(['subcutaneousFatKg'])
+    expect(fields({ ...scan, extracellularFluidMl: 14_900 })).toEqual(['intracellularFluidMl'])
   })
 
   it('flags an implausible value and an upside-down range', () => {
@@ -135,7 +135,7 @@ describe('reviewScan', () => {
       { field: 'fatMassKg', level: 'check', message: 'The reference range was not read.' },
       { field: 'ts', level: 'missing', message: 'No time on the report. Noon is used.' },
     ])
-    const after = reviewScan({ ...scan, skeletalMuscleMassKg: 26.4 }, notes, '2025-06-01')
+    const after = reviewScan({ ...scan, skeletalMuscleMassKg: 26.6 }, notes, '2025-06-01')
     expect(after.map((issue) => issue.field)).toEqual(['skeletalMuscleMassKg', 'ts'])
     expect(after[0].message).toBe('The status word next to this value was not read.')
   })
@@ -169,7 +169,7 @@ describe('duplicates and empty scans', () => {
 
   it('knows a scan with nothing in it', () => {
     expect(isEmptyScan(blankScan('manual'))).toBe(true)
-    expect(isEmptyScan({ source: 'manual', heightCm: 180 })).toBe(true)
+    expect(isEmptyScan({ source: 'manual', heightCm: 174 })).toBe(true)
     expect(isEmptyScan({ source: 'manual', weightKg: 80 })).toBe(false)
     expect(isEmptyScan({ source: 'manual', segmentalLeanKg: { torso: 30 } })).toBe(false)
   })
@@ -194,7 +194,7 @@ describe('editing', () => {
   it('shows the sections a source has, plus any that hold data or were asked for', () => {
     expect(visibleSections(blankScan('manual'))).toEqual(['basics', 'composition', 'fat', 'water', 'energy', 'segments'])
     expect(visibleSections(blankScan('dexa'))).toEqual(['basics', 'composition', 'fat', 'energy', 'segments', 'android', 'bone'])
-    expect(visibleSections({ ...blankScan('manual'), report: { nutrition: { kcal: { min: 2000 } } } })).toContain('nutrition')
+    expect(visibleSections({ ...blankScan('manual'), report: { nutrition: { kcal: { min: 2050 } } } })).toContain('nutrition')
     expect(visibleSections(blankScan('manual'), ['bone'])).toContain('bone')
   })
 
@@ -217,7 +217,7 @@ describe('derived values', () => {
 
   it('bands an Evolt visceral fat level, which has no range', () => {
     expect(flagOf(scan, 'visceralFatLevel')).toBe('balanced')
-    expect(flagOf({ ...scan, visceralFatLevel: 3 }, 'visceralFatLevel')).toBe('optimal')
+    expect(flagOf({ ...scan, visceralFatLevel: 4 }, 'visceralFatLevel')).toBe('optimal')
     expect(flagOf({ ...scan, visceralFatLevel: 12 }, 'visceralFatLevel')).toBe('over')
     expect(flagOf({ ...scan, source: 'manual' }, 'visceralFatLevel')).toBeUndefined()
   })
@@ -244,21 +244,21 @@ describe('derived values', () => {
     expect(fatFreeMassKg(scan)).toBe(47.6)
     expect(fatFreeMassKg({ source: 'dexa', leanBodyMassKg: 42.91, dexa: { boneMineralContentKg: 2.31 } })).toBeCloseTo(45.22, 5)
     expect(fatFreeMassKg({ source: 'dexa', weightKg: 61.5, fatMassKg: 16.28, leanBodyMassKg: 42.91 })).toBeCloseTo(45.22, 5)
-    expect(fatFreeMassKg({ source: 'manual', weightKg: 80, bodyFatPct: 20 })).toBe(64)
-    expect(ffmiOf(scan)?.ffmi).toBeCloseTo(47.6 / 1.68 ** 2, 5)
-    expect(ffmiOf({ source: 'manual', leanBodyMassKg: 60 }, 180)?.ffmi).toBeCloseTo(18.52, 2)
+    expect(fatFreeMassKg({ source: 'manual', weightKg: 80, bodyFatPct: 25 })).toBe(60)
+    expect(ffmiOf(scan)?.ffmi).toBeCloseTo(47.6 / 1.67 ** 2, 5)
+    expect(ffmiOf({ source: 'manual', leanBodyMassKg: 60 }, 174)?.ffmi).toBeCloseTo(19.82, 2)
     expect(ffmiOf({ source: 'manual', leanBodyMassKg: 60 })).toBeUndefined()
-    expect(coreOf({ source: 'manual', weightKg: 80, bodyFatPct: 20 })).toMatchObject({ fatKg: 16, leanKg: 64 })
+    expect(coreOf({ source: 'manual', weightKg: 80, bodyFatPct: 25 })).toMatchObject({ fatKg: 20, leanKg: 60 })
   })
 
   it('words a change in the user\'s unit, as the comparison words it in kilograms', () => {
-    const before = { id: 'a', source: 'evolt', day: '2025-05-14', ts: 1, weightKg: 80, leanBodyMassKg: 64, fatMassKg: 16, createdAt: 0, updatedAt: 0 } as BodyScan
-    const after = { ...before, id: 'b', day: '2025-06-14', ts: 2, weightKg: 80.2, leanBodyMassKg: 65.2, fatMassKg: 15 }
+    const before = { id: 'a', source: 'evolt', day: '2025-05-14', ts: 1, weightKg: 84, leanBodyMassKg: 60, fatMassKg: 24, createdAt: 0, updatedAt: 0 } as BodyScan
+    const after = { ...before, id: 'b', day: '2025-06-14', ts: 2, weightKg: 84.2, leanBodyMassKg: 61.2, fatMassKg: 23 }
     const delta = compareScans(before, after)
     expect(changeSummary(delta, 'kg')).toBe(delta.summary)
     expect(changeSummary(delta, 'lb')).toBe('Gained 2.6 lb lean mass and lost 2.2 lb fat.')
     for (const [lean, fat] of [[1, 1], [-1, -1], [-1, 1], [-1, 0], [0, -1], [0, 1], [1, 0], [0, 0]]) {
-      const other = compareScans(before, { ...after, leanBodyMassKg: 64 + lean, fatMassKg: 16 + fat, weightKg: 80 + lean + fat })
+      const other = compareScans(before, { ...after, leanBodyMassKg: 60 + lean, fatMassKg: 24 + fat, weightKg: 84 + lean + fat })
       expect(changeSummary(other, 'kg'), other.kind).toBe(other.summary)
     }
     expect(formatBytes(574_000)).toBe('561 KB')

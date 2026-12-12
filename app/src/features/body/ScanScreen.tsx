@@ -24,6 +24,7 @@ import {
   confirm,
   toast,
 } from '@/ui'
+import { openBlob } from '@/ui/files'
 import { formatCount, formatDate, formatNumber, formatTime } from '@/ui/format'
 import type { Tone } from '@/ui/tone'
 import { BalanceRow } from './components/BalanceRow'
@@ -756,10 +757,7 @@ function RegionsSheet({ scan, units, open, onOpenChange }: { scan: StoredScan; u
 function Footer({ scan, original }: { scan: StoredScan; original: Attachment | undefined }) {
   const openOriginal = () => {
     if (!original) return
-    const url = URL.createObjectURL(original.blob)
-    const link = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener', download: original.name })
-    link.click()
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    void openBlob(original.blob, original.name).catch(() => toast.error('The report could not be opened'))
   }
   return (
     <section className="flex flex-col gap-3">

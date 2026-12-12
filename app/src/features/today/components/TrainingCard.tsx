@@ -299,7 +299,7 @@ function Done({ workout, next, settings }: { workout: TodayWorkout; next: NextSe
   return (
     <Card variant="raised" padding="lg">
       <CardHead
-        eyebrow={`Today · finished ${formatTime(workout.endedAt)}`}
+        eyebrow={`Today · finished ${formatTime(workout.endedAt, settings.timeFormat === '12h')}`}
         trailing={
           <StatusPill tone="mint" size="sm" icon={<Check aria-hidden strokeWidth={3} />}>
             Done
@@ -368,7 +368,7 @@ function Resume({ exercises, settings }: { exercises: ReadonlyMap<string, Exerci
   return (
     <Card variant="raised" padding="lg">
       <CardHead
-        eyebrow={startedAt ? `In progress · started ${formatTime(startedAt)}` : 'In progress'}
+        eyebrow={startedAt ? `In progress · started ${formatTime(startedAt, settings.timeFormat === '12h')}` : 'In progress'}
         trailing={
           <StatusPill tone="accent" size="sm">
             Live

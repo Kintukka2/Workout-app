@@ -26,7 +26,7 @@ describe('parseDexaReportText', () => {
 
   it('reads date, device, height, age and sex', () => {
     expect(doc.source).toBe('dexa')
-    expect(doc.device).toBe('Lunar Prodigy')
+    expect(doc.device).toBe('Lunar iDXA')
     expect(doc.day).toBe('2025-06-18')
     expect(doc.ts).toBe(dayAt('2025-06-18', 12))
     expect(doc.heightCm).toBe(165)
@@ -48,12 +48,12 @@ describe('parseDexaReportText', () => {
   it('reads visceral fat as area, mass and volume, with the healthy limit', () => {
     expect(doc.visceralFatAreaCm2).toBe(61)
     expect(doc.visceralFatKg).toBe(0.292)
-    expect(doc.report?.visceralFatVolumeCm3).toBe(310)
+    expect(doc.report?.visceralFatVolumeCm3).toBe(311)
     expect(doc.referenceRanges).toEqual({ visceralFatAreaCm2: { high: 100 } })
   })
 
   it('reads android and gynoid fat, their ratio, resting metabolic rate and the muscle index', () => {
-    expect(doc.dexa).toMatchObject({ androidFatPct: 27.4, gynoidFatPct: 33.3, agRatio: 0.82, rsmi: 7.21 })
+    expect(doc.dexa).toMatchObject({ androidFatPct: 27.1, gynoidFatPct: 33.4, agRatio: 0.81, rsmi: 7.21 })
     expect(doc.bmrKcal).toBe(1402)
   })
 
@@ -77,22 +77,22 @@ describe('parseDexaReportText', () => {
     ])
     expect(regions.find((row) => row.region === 'Leg Left')).toEqual({
       region: 'Leg Left',
-      fatPct: 29.4,
-      totalMassKg: 10.9,
-      fatMassKg: 3.09,
+      fatPct: 31.1,
+      totalMassKg: 11.2,
+      fatMassKg: 3.35,
       leanMassKg: 7.42,
-      bmcKg: 0.425,
+      bmcKg: 0.44,
     })
   })
 
   it('fills the five segments from the regions', () => {
-    expect(doc.segmentalLeanKg).toEqual({ leftArm: 2.27, rightArm: 2.38, torso: 20.12, leftLeg: 7.42, rightLeg: 7.56 })
-    expect(doc.segmentalFatKg).toEqual({ leftArm: 0.87, rightArm: 0.85, torso: 7.48, leftLeg: 3.09, rightLeg: 3.15 })
+    expect(doc.segmentalLeanKg).toEqual({ leftArm: 2.39, rightArm: 2.36, torso: 20.08, leftLeg: 7.42, rightLeg: 7.46 })
+    expect(doc.segmentalFatKg).toEqual({ leftArm: 0.83, rightArm: 0.78, torso: 7.33, leftLeg: 3.35, rightLeg: 3.28 })
   })
 
   it('reads bone density of the total body and the lumbar spine', () => {
     expect(doc.dexa).toMatchObject({ boneDensityGCm2: 1.142, tScore: 0.6, zScore: 0.4 })
-    expect(doc.report?.spine).toEqual({ bmdGCm2: 1.208, tScore: 0.3, zScore: 0.5 })
+    expect(doc.report?.spine).toEqual({ bmdGCm2: 1.208, tScore: 0.3, zScore: 0.1 })
   })
 
   it('reads the densitometry layout: bone density by region, scores on the total row', () => {
@@ -131,8 +131,8 @@ describe('parseDexaReportText', () => {
       leanBodyMassKg: 42.91,
       fatMassKg: 16.28,
       visceralFatAreaCm2: 61,
-      dexa: { androidFatPct: 27.4, gynoidFatPct: 33.3, agRatio: 0.82, rsmi: 7.21, boneDensityGCm2: 1.142 },
-      report: { ageYears: 35, spine: { bmdGCm2: 1.208, zScore: 0.5 } },
+      dexa: { androidFatPct: 27.1, gynoidFatPct: 33.4, agRatio: 0.81, rsmi: 7.21, boneDensityGCm2: 1.142 },
+      report: { ageYears: 35, spine: { bmdGCm2: 1.208, zScore: 0.1 } },
     })
     expect(cover.doc.dexa?.regions).toBeUndefined()
     expect(cover.doc.segmentalLeanKg).toBeUndefined()
@@ -167,7 +167,7 @@ describe('parseDexaReportText', () => {
   })
 
   it('reads slash dates month first when the written date says so', () => {
-    const american = parseDexaReportText(dexaText({ coverDate: '4th July 2025', measured: '7/04/2025', born: '2/14/1990' }))
+    const american = parseDexaReportText(dexaText({ coverDate: '4th July 2025', measured: '7/04/2025', born: '1/22/1990' }))
     expect(american.doc.day).toBe('2025-07-04')
     expect(american.doc.report?.ageYears).toBe(35)
     expect(american.issues).toEqual([])

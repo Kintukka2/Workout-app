@@ -15,7 +15,7 @@ export interface Cell {
   line: number
 }
 
-/** A number as reports print it: `47.6`, `-1.4`, `4,650`. */
+/** A number as reports print it: `47.6`, `-1.2`, `4,750`. */
 export const NUMBER = String.raw`-?\d[\d,]*(?:\.\d+)?`
 
 /** A value cell: a number, an optional unit, an optional status word after a slash. */
@@ -24,7 +24,7 @@ export const VALUE = new RegExp(String.raw`^(${NUMBER})\s*(%|kcal|cm2|cm|kg|lbs?
 /** A bracketed or parenthesised annotation: `[43.1 - 52.7]`, `[ 22.6% ]`, `(Less than 88 cm)`. */
 export const NOTE = /^(\[.*\]|\(.*\))$/
 
-/** Read a printed number. A comma groups thousands (`4,650`). */
+/** Read a printed number. A comma groups thousands (`4,750`). */
 export function toNumber(text: string | undefined): number | undefined {
   if (text === undefined) return undefined
   const cleaned = text.trim().replace(/,(?=\d{3}(?:\D|$))/g, '')
@@ -35,7 +35,7 @@ export function toNumber(text: string | undefined): number | undefined {
 
 /**
  * Split a line into cells. A bracketed annotation that follows a value with
- * one space or none (`8.4 / High [4.9 - 8.1]`) becomes a cell of its own.
+ * one space or none (`8.31 / High [4.91 - 8.1]`) becomes a cell of its own.
  */
 export function cellsOf(line: string, lineIndex: number): Cell[] {
   const cells: Cell[] = []

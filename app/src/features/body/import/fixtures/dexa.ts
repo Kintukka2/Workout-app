@@ -30,7 +30,7 @@ export interface DexaSample {
 export const DEXA_SAMPLE: DexaSample = {
   coverDate: 'Wednesday 18th June 2025',
   measured: '18/06/2025',
-  born: '14/02/1990',
+  born: '22/01/1990',
   heightCm: '165.0',
   scaleWeightKg: '61.2',
   cover: {
@@ -39,9 +39,9 @@ export const DEXA_SAMPLE: DexaSample = {
     lean: ['Total Lean Mass', '42.91'],
     fatMass: '16.28',
     vatArea: '61',
-    android: '27.4',
-    gynoid: '33.3',
-    ratio: '0.82',
+    android: '27.1',
+    gynoid: '33.4',
+    ratio: '0.81',
     rsmi: '7.21',
   },
 }
@@ -75,19 +75,19 @@ Fat carried at the hips.
 Android : Gynoid Ratio                                            ${cover.ratio}
 The first divided by the second. Guide: women <0.8, men <1.0.
 Relative Skeletal Muscle Index (RSMI) ${cover.rsmi}kg/m2
-Limb muscle for your height. Guide: men >7.26kg/m2, women >5.45kg/m2.
+Limb muscle for your height. Guide: men >7.0kg/m2, women >5.5kg/m2.
 \f      BONE MINERAL DENSITY (BMD)
 Total Body BMD                                                    1.142g/cm2
 Bone density of the whole skeleton.
 Lumbar Spine BMD                                                  1.208g/cm2
-                                                                  Z-Score 0.5
+                                                                  Z-Score 0.1
 Bone density of the lower spine.
 `
 }
 
 function clientHeader(sample: DexaSample): string {
   return `                                                   Example Clinic
-            Lunar Prodigy                          1 Example Street, Sampletown
+            Lunar iDXA                             1 Example Street, Sampletown
 Client                        Sex          Ethnicity     Birth Date       Height        Weight       Measured
 Sample, Alex                  Female                     ${sample.born}      ${sample.heightCm} cm      ${sample.scaleWeightKg} kg      ${sample.measured}
 `
@@ -119,7 +119,7 @@ Body Composition History (Region: Total)
                     Measure      Age       Tissue                Total Mass     Tissue       Fat       Lean      BMC     Fat Free
                     d Date     (years)     (%Fat)     Centile       (kg)          (g)        (g)        (g)      (g)       (g)
                     18/06/20
-                                35.3        27.5        41          61.5        59,190     16,280     42,910    2,310    45,220
+                                35.4        27.5        43          61.5        59,190     16,280     42,910    2,310    45,220
                     25
                                                         Page: 1 of 3
 \f${clientHeader(sample)}
@@ -147,21 +147,21 @@ BODY COMPOSITION: Total Body (Enhanced Analysis)
 
 Fat Mass Ratios:
  Trunk Fat Mass/Total Fat Mass      Legs Fat Mass/Total Fat Mass      Limbs Fat Mass/Trunk Fat Mass
-             0.46                               0.38                               1.06
+             0.45                               0.41                               1.12
 
 Estimated Visceral Adipose Tissue
               Volume                              Mass                              Area
-              310 cm³                             292 g                             61 cm²
+              311 cm³                             292 g                             61 cm²
 
 Estimated Subcutaneous Adipose Tissue
               Volume                              Mass                              Area
-              905 cm³                             853 g                             178 cm²
+              907 cm³                             853 g                             175 cm²
 
 Android : Gynoid
                          Region                Tissue % Fat
-                        Android                      27.4
-                         Gynoid                      33.3
-                       A/G Ratio                     0.82
+                        Android                      27.1
+                         Gynoid                      33.4
+                       A/G Ratio                     0.81
 
 Resting Metabolic Rate (RMR)
 1,402 cal/day                      Harris-Benedict
@@ -186,11 +186,11 @@ Total Body         Total                    ${sample.measured}              1.14
 
 Bone Mineral Density (Region: AP Spine)
 Site               Region                 Measure date        BMD (g/cm²) T-score Z-score       (baseline)   (previous)
-AP Spine           L1                                               1.101    -0.2     0.1         baseline            -
-AP Spine           L2                                               1.188     0.1     0.4         baseline            -
-AP Spine           L3                                               1.250     0.5     0.7         baseline            -
-AP Spine           L4                                               1.262     0.6     0.8         baseline            -
-AP Spine           L1-L4                      ${sample.measured}            1.208     0.3     0.5        baseline             -
+AP Spine           L1                                               1.101    -0.4    -0.6         baseline            -
+AP Spine           L2                                               1.188     0.1    -0.1         baseline            -
+AP Spine           L3                                               1.250     0.6     0.4         baseline            -
+AP Spine           L4                                               1.262     1.1     1.2         baseline            -
+AP Spine           L1-L4                      ${sample.measured}            1.208     0.3     0.1        baseline             -
                                                         Page: 3 of 3
 `
 }
@@ -213,7 +213,7 @@ function densitometryPage(sample: DexaSample): string {
 
                                                                                Densitometry Trend: Total
                                                Measured Date               (years)         (g/cm²)      Previous (%)
-                                               ${sample.measured}                     35.3           1.142                  -
+                                               ${sample.measured}                     35.4           1.142                  -
 `
 }
 

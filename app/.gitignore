@@ -37,3 +37,6 @@ src/data/library/exercises.json
 
 # Live preview build (scripts/build-preview.mjs)
 dist-preview
+
+# Screenshots written by the browser check scripts
+e2e/.shots

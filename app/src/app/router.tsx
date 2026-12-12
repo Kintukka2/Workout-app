@@ -7,7 +7,7 @@
  * To add a screen, add a route in your feature's `routes.tsx`. Do not edit
  * this file unless you are adding a new feature folder.
  */
-import { createBrowserRouter, type RouteObject, type RouterNavigateOptions, type To } from 'react-router'
+import { createBrowserRouter, createMemoryRouter, type RouteObject, type RouterNavigateOptions, type To } from 'react-router'
 import { routes as body } from '@/features/body/routes'
 import { routes as exercises } from '@/features/exercises/routes'
 import { routes as fuel } from '@/features/fuel/routes'
@@ -41,7 +41,13 @@ export const featureRoutes: RouteObject[] = [
   ...settings,
 ]
 
-export const router = createBrowserRouter([
+/*
+ * The live preview (vite.preview.config.ts) runs inside a frame whose address
+ * must not change, so there the history is kept in memory.
+ */
+const createRouter = import.meta.env.VITE_SOMA_PREVIEW ? createMemoryRouter : createBrowserRouter
+
+export const router = createRouter([
   {
     id: 'shell',
     Component: AppShell,

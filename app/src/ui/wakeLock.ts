@@ -15,7 +15,15 @@ let holders = 0
 let listening = false
 
 function supported(): boolean {
-  return typeof navigator !== 'undefined' && 'wakeLock' in navigator
+  if (typeof navigator === 'undefined' || !('wakeLock' in navigator)) return false
+  // Inside a frame the feature can be switched off by policy. Asking anyway
+  // would be refused and logged as an error on every workout.
+  const policy = (document as Document & { featurePolicy?: { allowsFeature(name: string): boolean } }).featurePolicy
+  try {
+    return policy ? policy.allowsFeature('screen-wake-lock') : true
+  } catch {
+    return true
+  }
 }
 
 async function acquire(): Promise<void> {

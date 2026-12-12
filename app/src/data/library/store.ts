@@ -63,12 +63,36 @@ function rebuild(): void {
 // `import.meta.glob` keeps the build working whether or not the generated file exists.
 const generated = import.meta.glob<Exercise[]>('./exercises.json', { import: 'default' })
 
+/**
+ * Media paths are stored from the site root (`/media/ex/x.webp`). A build that
+ * is served from a folder (`base: './'`, as the live preview is) needs them
+ * relative to the page instead.
+ */
+function withBase(exercises: Exercise[]): Exercise[] {
+  const base = import.meta.env.BASE_URL
+  if (!base || base === '/') return exercises
+  const fix = (path: string) => (path.startsWith('/') ? base + path.slice(1) : path)
+  return exercises.map((exercise) => {
+    const media = exercise.media
+    if (!media) return exercise
+    return {
+      ...exercise,
+      media: {
+        ...media,
+        ...(media.thumb ? { thumb: fix(media.thumb) } : {}),
+        ...(media.anim ? { anim: fix(media.anim) } : {}),
+        ...(media.frames ? { frames: media.frames.map(fix) } : {}),
+      },
+    }
+  })
+}
+
 async function loadBuiltIn(): Promise<{ exercises: Exercise[]; source: LibrarySnapshot['source'] }> {
   const load = generated['./exercises.json']
   if (load) {
     try {
       const exercises = await load()
-      if (Array.isArray(exercises) && exercises.length > 0) return { exercises, source: 'generated' }
+      if (Array.isArray(exercises) && exercises.length > 0) return { exercises: withBase(exercises), source: 'generated' }
     } catch {
       // Fall through to the staple list.
     }

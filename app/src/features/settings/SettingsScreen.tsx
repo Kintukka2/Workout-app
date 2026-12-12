@@ -1,4 +1,4 @@
-import { Calculator, Database, Info, Ruler, SlidersHorizontal, Smartphone, UserRound, Vibrate } from 'lucide-react'
+import { Calculator, Database, Info, ListChecks, Ruler, SlidersHorizontal, Smartphone, UserRound, Vibrate } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useSettings } from '@/data/hooks'
 import type { Settings } from '@/data/types'
@@ -82,6 +82,7 @@ export function Component() {
 
         <Group eyebrow="You" inset="leading">
           <ListRow to="/settings/profile" size="lg" leading={tile(<UserRound />)} title="Profile" subtitle={profileSummary(settings)} />
+          <ListRow to="/onboarding" size="lg" leading={tile(<ListChecks />)} title="Set-up" subtitle="Go through the first questions again" />
         </Group>
 
         <Group eyebrow="Preferences" inset="leading">

@@ -35,7 +35,8 @@ function readStored(): boolean {
   }
 }
 
-let enabled = typeof localStorage === 'undefined' ? true : readStored()
+// Reading `localStorage` can itself throw (a sandboxed frame), so the check lives inside readStored().
+let enabled = readStored()
 
 function supported(): boolean {
   return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'

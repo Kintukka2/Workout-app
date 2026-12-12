@@ -15,6 +15,7 @@
  */
 import type { Day, NutritionGoal, NutritionTargets } from '@/data/types'
 import { weekday } from '@/domain/dates'
+import { targetsForDay, uniqueWeekdays, type DaySplit, type DayType, type MacroSet } from '@/domain/dayTargets'
 import {
   GOAL_PROTEIN_G_PER_KG,
   KCAL_PER_G_CARBS,
@@ -26,13 +27,9 @@ import {
 } from '@/domain/nutrition'
 import { clamp, round } from '@/domain/units'
 
-/** Energy and the three macros of one day. */
-export interface MacroSet {
-  kcal: number
-  proteinG: number
-  carbsG: number
-  fatG: number
-}
+// The split between training and rest days is shared with Today: see @/domain/dayTargets.
+export { dayTypeOf, splitTargets } from '@/domain/dayTargets'
+export type { DaySplit, DayType, DayTypeTargets, MacroSet } from '@/domain/dayTargets'
 
 export type GoalKind = 'cut' | 'maintain' | 'gain'
 
@@ -46,13 +43,6 @@ export const GOAL_KIND_LABELS: Record<GoalKind, { name: string; summary: string 
 
 /** Where the maintenance estimate behind a set of targets came from. */
 export type TdeeSource = 'adaptive' | 'formula' | 'manual'
-
-export interface DaySplit {
-  /** How much more energy a training day gets than a rest day, kcal. */
-  differenceKcal: number
-  /** Planned training days, 0 Sunday to 6 Saturday. A day with a logged workout also counts. */
-  trainingWeekdays: number[]
-}
 
 /** The inputs a set of targets was worked out from. */
 export interface TargetsPlan {
@@ -198,54 +188,6 @@ export function planOf(targets: FuelTargets, weightKg: number | undefined): Targ
 
 export const SPLIT_DIFFERENCE_LIMITS = { min: 100, max: 800, step: 50, initial: 300 } as const
 
-export type DayType = 'training' | 'rest'
-
-export interface DayTypeTargets {
-  training: MacroSet
-  rest: MacroSet
-}
-
-function uniqueWeekdays(weekdays: readonly number[]): number[] {
-  return [...new Set(weekdays.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))].sort((a, b) => a - b)
-}
-
-/**
- * Training-day and rest-day targets around a base day. Training days get
- * `differenceKcal` more than rest days, shared out so the weekly total stays
- * what seven base days would be. The difference is carbohydrate; protein and
- * fat are the same on both. With no training days, or seven, there is nothing
- * to contrast and both are the base.
- */
-export function splitTargets(base: MacroSet, split: DaySplit): DayTypeTargets {
-  const days = uniqueWeekdays(split.trainingWeekdays).length
-  if (days === 0 || days === 7 || !(split.differenceKcal > 0)) return { training: { ...base }, rest: { ...base } }
-  // Rest days cannot give up more carbohydrate than the base has.
-  const maxBelow = base.carbsG * KCAL_PER_G_CARBS
-  const below = Math.min((split.differenceKcal * days) / 7, maxBelow)
-  const above = (below * (7 - days)) / days
-  return {
-    training: {
-      ...base,
-      kcal: Math.round((base.kcal + above) / 10) * 10,
-      carbsG: Math.round(base.carbsG + above / KCAL_PER_G_CARBS),
-    },
-    rest: {
-      ...base,
-      kcal: Math.round((base.kcal - below) / 10) * 10,
-      carbsG: Math.round(base.carbsG - below / KCAL_PER_G_CARBS),
-    },
-  }
-}
-
-/**
- * Whether a day is a training day under a split: a planned training weekday,
- * or any day with a logged workout. `undefined` when there is no split.
- */
-export function dayTypeOf(day: Day, split: DaySplit | undefined, workoutDays: ReadonlySet<Day>): DayType | undefined {
-  if (!split) return undefined
-  return workoutDays.has(day) || split.trainingWeekdays.includes(weekday(day)) ? 'training' : 'rest'
-}
-
 /** The targets of one particular day: the stored row, adjusted for the kind of day when the plan has a split. */
 export interface DayTargets extends MacroSet {
   fiberG?: number
@@ -262,13 +204,9 @@ export function dayTargets(
   workoutDays: ReadonlySet<Day> = new Set(),
 ): DayTargets | undefined {
   if (!row) return undefined
-  const base: MacroSet = { kcal: row.kcal, proteinG: row.proteinG, carbsG: row.carbsG, fatG: row.fatG }
-  const type = dayTypeOf(day, row.plan?.split, workoutDays)
-  const set = type && row.plan?.split ? splitTargets(base, row.plan.split)[type] : base
-  const out: DayTargets = { ...set, row }
+  const out: DayTargets = { ...targetsForDay(row, day, workoutDays), row }
   if (row.fiberG !== undefined) out.fiberG = row.fiberG
   if (row.waterMl !== undefined) out.waterMl = row.waterMl
-  if (type) out.dayType = type
   return out
 }
 

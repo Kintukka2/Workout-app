@@ -36,7 +36,8 @@ function readStored(): boolean {
   }
 }
 
-let enabled = typeof localStorage === 'undefined' ? true : readStored()
+// Reading `localStorage` can itself throw (a sandboxed frame), so the check lives inside readStored().
+let enabled = readStored()
 let volume = 0.5
 let ctx: AudioContext | null = null
 let master: GainNode | null = null

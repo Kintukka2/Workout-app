@@ -5,7 +5,7 @@
  * The first page is a form. Numbered labels sit above their values in three
  * columns, so a value is found by position: it is the first value below its
  * label, inside the label's column. Each value may carry a status word after a
- * slash (`16.6 / High`) and a reference range, a share or a limit in brackets
+ * slash (`16.3 / High`) and a reference range, a share or a limit in brackets
  * beside it. The segmental block prints a lean and a fat value for each arm,
  * the torso and each leg, read left to right.
  *

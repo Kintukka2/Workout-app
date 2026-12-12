@@ -2,6 +2,7 @@ import * as AlertPrimitive from '@radix-ui/react-alert-dialog'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { useSyncExternalStore, type ReactNode } from 'react'
+import { useBackClose } from './backClose'
 import { Button } from './Button'
 import { cn } from './cn'
 import { confirmStore } from './confirm'
@@ -34,6 +35,7 @@ export interface DialogProps {
  * or more than a few lines, use a `Sheet` instead.
  */
 export function Dialog({ open, onOpenChange, title, description, children, footer, hideClose, className }: DialogProps) {
+  useBackClose(open, () => onOpenChange(false))
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
@@ -100,6 +102,8 @@ export function ConfirmDialog({
   onConfirm,
   loading,
 }: ConfirmDialogProps) {
+  // Back answers "no", except while the confirmed action is still running.
+  useBackClose(open && !loading, () => onOpenChange(false))
   return (
     <AlertPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AlertPrimitive.Portal>

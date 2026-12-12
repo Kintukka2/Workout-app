@@ -30,6 +30,7 @@ import {
 import type { BodyScan, DailyCheckin, Day, Exercise, MuscleId, NutritionDay, Routine, Settings } from '@/data/types'
 import { compareScans, type ScanDelta } from '@/domain/bodycomp'
 import { addDays, dayEnd } from '@/domain/dates'
+import { targetsForDay, type SplitTargetsRow } from '@/domain/dayTargets'
 import { computeReadiness, type Readiness } from '@/domain/readiness'
 import type { MuscleRecovery } from '@/domain/recovery'
 import type { WeekStreak } from '@/domain/streaks'
@@ -105,12 +106,22 @@ export function useTodayData(settings: Settings): TodayData {
   const weeks = useWeeklyVolume(13)
   const records = useRecentRecords(40)
 
-  const nutrition = useNutritionDay(today)
+  const storedNutrition = useNutritionDay(today)
   const intake = useDailyIntake({ from: addDays(today, -7), to: yesterday })
   const bodyEntries = useBodyEntries({ from: addDays(today, -WEIGHT_DAYS), to: today })
   const scans = useScans()
   const markers = useLatestBiomarkers()
   const checkins = useCheckins({ from: addDays(today, -37), to: today })
+
+  // The stored targets are a base day. Under a training/rest split today's own
+  // numbers differ, and Today has to show what Fuel shows (@/domain/dayTargets).
+  const nutrition = useMemo(() => {
+    const targets = storedNutrition?.targets
+    if (!storedNutrition || !targets) return storedNutrition
+    const workoutDays = new Set((workouts ?? []).map((w) => w.day))
+    const { kcal, proteinG, carbsG, fatG } = targetsForDay(targets as SplitTargetsRow, today, workoutDays)
+    return { ...storedNutrition, targets: { ...targets, kcal, proteinG, carbsG, fatG } }
+  }, [storedNutrition, workouts, today])
 
   const { weekStartsOn } = settings
   const target = settings.profile.trainingDaysPerWeek

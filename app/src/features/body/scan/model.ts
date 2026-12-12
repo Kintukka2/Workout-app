@@ -29,7 +29,7 @@ export const BALANCE_LABELS: Record<BalanceVerdict, string> = {
   unbalanced: 'Unbalanced',
 }
 
-/** A recommended span, e.g. 2,100 to 2,200 kcal. */
+/** A recommended span, e.g. 1,760 to 1,870 kcal. */
 export interface Span {
   min?: number
   max?: number

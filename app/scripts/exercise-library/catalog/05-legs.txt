@@ -1,0 +1,171 @@
+# Legs: squats, presses, lunges, hinges, glutes, hamstrings, hips, calves
+# Format and flags: see 01-chest.txt
+
+# --- squats
+Squat (Barbell) | q,gl / ham,add,lb | Cp L2 pop=100 | r:squat | Back Squat; Barbell Squat; Barbell Back Squat; High Bar Squat; Low Bar Squat; Full Squat; Squat
+Front Squat (Barbell) | q,gl / abs,lb | Cp L2 pop=78 | r:front-squat | Front Squat; Barbell Front Squat
+Pause Squat (Barbell) | q,gl / ham,add,lb | Cp L3 | r:pause-squat | Paused Squat
+Box Squat (Barbell) | q,gl / ham,lb | Cp L2 | r:barbell-box-squat | Barbell Box Squat
+Heel Elevated Squat (Barbell) | q / gl,lb | Cp L2 | r:heel-elevated-squat | Heels Elevated Squat; Cyclist Squat (Barbell)
+Overhead Squat (Barbell) | q,gl / fd,abs,lb | Cp L3 | r:overhead-squat | Overhead Squat
+Zercher Squat (Barbell) | q,gl / abs,lb,bi | Cp L3 | r:zercher-squat | Zercher Squat
+Squat (Smith Machine) | q,gl / ham | Cp L1 pop=68 | r:smith-machine-squat | Smith Machine Squat; Smith Squat
+Front Squat (Smith Machine) | q,gl / abs | Cp L1 | r:smith-machine-front-squat | Smith Machine Front Squat
+Squat (Dumbbell) | q,gl / ham | Cp L1 | r:db-squat | Dumbbell Squat
+Goblet Squat (Dumbbell) | q,gl / abs | Cp L1 pop=78 | r:db-goblet-squat | Goblet Squat; Dumbbell Goblet Squat
+Goblet Squat (Kettlebell) | q,gl / abs | Cp L1 pop=66 | r:goblet-squat | Kettlebell Goblet Squat; Kettlebell Squat
+Front Squat (Dumbbell) | q,gl / abs | Cp L2 | r:dumbbell-front-squat | Dumbbell Front Squat
+Sumo Squat (Dumbbell) | q,gl / add | Cp L1 | r:db-sumo-squat | Sumo Squat; Dumbbell Sumo Squat; Plie Squat (Dumbbell)
+Sumo Deadlift (Kettlebell) | gl,q / add,ham,lb | Cl L1 | r:kettlebell-sumo-deadlift | Kettlebell Sumo Deadlift
+Squat (Bodyweight) | q,gl / ham | Cp L1 pop=70 | r:bodyweight-squat | Air Squat; Bodyweight Squat
+Squat (Band) | q,gl / abd | Cp L1 | r:banded-squat | Banded Squat; Band Squat
+Squat (Suspension) | q,gl / ham | Cp L1 | r:trx-squat | TRX Squat
+Wall Squat (Stability Ball) | q,gl / ham | Cp L1 | r:stability-ball-wall-squat | Stability Ball Wall Squat; Ball Wall Squat
+Squat (Machine) | q,gl / ham | Cp L1 | - | Machine Squat; V Squat; Squat Machine
+Hack Squat (Machine) | q / gl | Cp L1 pop=84 | r:hack-squat | Hack Squat; Machine Hack Squat
+Pendulum Squat (Machine) | q / gl | Cp L2 | - | Pendulum Squat
+Belt Squat (Machine) | q,gl / add | Cp L1 | - | Belt Squat; Hip Belt Squat
+Jump Squat | q,gl / cal,ham | Cp L1 cat=plyometric | r:jump-squat | Squat Jump; Bodyweight Jump Squat
+Pistol Squat | q,gl / ham,abs | Cp L3 uni | r:pistol-squat | Single Leg Squat; One Leg Squat
+Assisted Pistol Squat (Suspension) | q,gl / ham | Cp L2 uni | r:trx-pistol-squat | Assisted Pistol Squats; TRX Pistol Squat
+Shrimp Squat | q,gl / ham | Cp L3 uni | r:shrimp-squat | Skater Squat
+Cossack Squat | q,add / gl,ham | Cp L2 uni | r:cossack-squat | Lateral Squat; Side to Side Squat
+Sissy Squat | q / | Ip L3 t=wbw | r:sissy-squat | Sissy Squat (Weighted)
+Reverse Nordic Curl | q / abs | Ip L3 | r:reverse-nordic-curl | Reverse Nordic; Kneeling Leg Extension
+Wall Sit | q / gl | Cs L1 hold | r:wall-sit | Wall Squat Hold
+
+# --- leg press and extension
+Leg Press (Machine) | q,gl / ham | Cp L1 pop=95 | r:leg-press | Leg Press; 45 Degree Leg Press; Sled Leg Press; Incline Leg Press
+Horizontal Leg Press (Machine) | q,gl / ham | Cp L1 pop=62 | r:horizontal-leg-press | Leg Press Horizontal (Machine); Seated Leg Press (Machine); Seated Leg Press; Horizontal Leg Press
+Single Leg Press (Machine) | q,gl / ham | Cp L2 uni | r:single-leg-press | Single Leg Press; Leg Press (Single Leg); One Leg Press
+Leg Extension (Machine) | q / | Ip L1 pop=92 | r:leg-extension | Leg Extension; Leg Extensions; Quad Extension
+Single Leg Extension (Machine) | q / | Ip L1 uni | r:single-leg-extension | Single Leg Extensions; Leg Extension (Single Leg); One Leg Extension
+
+# --- lunges, split squats, step-ups
+Lunge (Dumbbell) | q,gl / ham | Cp L1 uni pop=76 | r:db-lunge | Dumbbell Lunge; Forward Lunge (Dumbbell); Dumbbell Lunges
+Lunge (Barbell) | q,gl / ham | Cp L2 uni | r:barbell-lunge | Barbell Lunge
+Lunge (Bodyweight) | q,gl / ham | Cp L1 uni | r:lunge | Lunge; Forward Lunge; Bodyweight Lunge
+Lunge (Suspension) | q,gl / ham | Cp L1 uni | r:trx-lunge | TRX Lunge
+Walking Lunge (Dumbbell) | q,gl / ham | Cp L2 uni pop=72 | m:db-lunge | Dumbbell Walking Lunge; Walking Lunges (Dumbbell)
+Walking Lunge (Bodyweight) | q,gl / ham | Cp L1 uni | r:walking-lunge | Walking Lunge; Walking Lunges
+Reverse Lunge (Dumbbell) | q,gl / ham | Cp L1 uni pop=66 | r:reverse-lunge | Dumbbell Reverse Lunge; Rear Lunge (Dumbbell)
+Reverse Lunge (Barbell) | q,gl / ham | Cp L2 uni | r:barbell-reverse-lunge | Barbell Reverse Lunge
+Reverse Lunge (Smith Machine) | q,gl / ham | Cp L1 uni | r:smith-machine-reverse-lunge | Smith Machine Reverse Lunge; Smith Machine Lunge
+Reverse Lunge (Bodyweight) | q,gl / ham | Cp L1 uni | r:bodyweight-reverse-lunge | Reverse Lunge; Bodyweight Reverse Lunge
+Lateral Lunge (Bodyweight) | q,gl / add | Cp L1 uni | r:side-lunge | Lateral Lunge; Side Lunge
+Curtsy Lunge (Dumbbell) | gl,q / abd,add | Cp L2 uni | - | Curtsy Lunge; Curtsey Lunge
+Jumping Lunge | q,gl / cal,ham | Cp L2 uni cat=plyometric | r:plyo-lunge | Plyo Lunge; Split Jump; Jump Lunge
+Bulgarian Split Squat (Dumbbell) | q,gl / ham,add | Cp L2 uni pop=88 | r:bulgarian-split-squat | Bulgarian Split Squat; Rear Foot Elevated Split Squat; RFESS; Dumbbell Bulgarian Split Squat
+Bulgarian Split Squat (Barbell) | q,gl / ham,add | Cp L3 uni | r:barbell-bulgarian-split-squat | Barbell Bulgarian Split Squat
+Bulgarian Split Squat (Smith Machine) | q,gl / ham,add | Cp L2 uni | r:smith-machine-bulgarian-split | Smith Machine Bulgarian Split Squat
+Split Squat (Dumbbell) | q,gl / ham | Cp L1 uni pop=60 | r:dumbbell-split-squat | Dumbbell Split Squat; Static Lunge (Dumbbell)
+Split Squat (Smith Machine) | q,gl / ham | Cp L1 uni | r:smith-machine-split-squat | Smith Machine Split Squat
+Split Squat (Bodyweight) | q,gl / ham | Cp L1 uni | r:split-squat | Split Squat; Static Lunge
+Step Up (Dumbbell) | q,gl / ham,cal | Cp L1 uni pop=60 | r:db-step-up-to-balance | Dumbbell Step Up; Dumbbell Step-Up; Weighted Step Up
+Step Up (Bodyweight) | q,gl / ham,cal | Cp L1 uni | r:step-ups | Step Up; Step-up; Step Ups; Box Step Up
+Box Jump | q,gl / cal,ham | Cp L2 cat=plyometric | r:box-jump | Box Jumps
+Sled Push | q,gl / cal,ham,abs | Cp L2 eq=other t=wd | r:sled-push | Prowler Push; Sled Drive
+
+# --- hip hinges
+Romanian Deadlift (Barbell) | ham,gl / lb,fa | Cl L2 pop=92 | r:romanian-deadlift | RDL; Barbell RDL; Barbell Romanian Deadlift; Romanian Deadlift
+Romanian Deadlift (Dumbbell) | ham,gl / lb,fa | Cl L1 pop=80 | r:dumbbell-romanian-deadlift | Dumbbell RDL; Dumbbell Romanian Deadlift
+Romanian Deadlift (Smith Machine) | ham,gl / lb | Cl L1 | r:smith-machine-rdl | Smith Machine Romanian Deadlift; Smith Machine RDL
+Kickstand Romanian Deadlift (Dumbbell) | ham,gl / lb | Cl L2 uni | r:db-kickstand-deadlift | B-Stance Romanian Deadlift; Kickstand RDL; B-Stance RDL; Dumbbell Kickstand Deadlift
+Single Leg Romanian Deadlift (Dumbbell) | ham,gl / lb | Cl L2 uni pop=60 | r:single-leg-romanian-deadlift | Single Leg RDL; Single Leg Deadlift; Single Leg Romanian Deadlift
+Single Leg Romanian Deadlift (Kettlebell) | ham,gl / lb | Cl L2 uni | r:kettlebell-single-leg-deadlift | Kettlebell Single Leg Deadlift; Single Leg Deadlift (Kettlebell)
+Stiff Leg Deadlift (Barbell) | ham,gl / lb | Cl L2 pop=62 | r:stiff-leg-deadlift | Straight Leg Deadlift; Stiff-Legged Deadlift; SLDL
+Stiff Leg Deadlift (Dumbbell) | ham,gl / lb | Cl L1 | f:Stiff-Legged_Dumbbell_Deadlift | Dumbbell Stiff Leg Deadlift; Straight Leg Deadlift (Dumbbell)
+Sumo Deadlift (Barbell) | gl,q / add,ham,lb,tr | Cl L2 pop=72 | r:sumo-deadlift | Sumo Deadlift; Barbell Sumo Deadlift
+Good Morning (Barbell) | ham,lb / gl | Cl L2 pop=60 | r:good-morning | Good Morning; Barbell Good Morning
+Good Morning (Smith Machine) | ham,lb / gl | Cl L1 | r:smith-machine-good-morning | Smith Machine Good Morning
+Good Morning (Band) | ham,gl / lb | Cl L1 | r:banded-good-morning | Banded Good Morning; Band Good Morning
+Pull Through (Cable) | gl,ham / lb | Cl L1 pop=60 | r:cable-pull-through | Cable Pull Through; Cable Pull-Through
+Pull Through (Band) | gl,ham / lb | Cl L1 | r:band-pull-through | Band Pull Through; Band Pull-Through
+Kettlebell Swing | gl,ham / lb,abs | Cl L2 eq=kettlebell pop=74 | r:kettlebell-swing | Swing (Kettlebell); Russian Kettlebell Swing; KB Swing
+Single Arm Kettlebell Swing | gl,ham / lb,abs,obl | Cl L2 eq=kettlebell uni | r:one-arm-kettlebell-swing | One Arm Kettlebell Swing
+Swing (Dumbbell) | gl,ham / lb,abs | Cl L2 uni | r:one-arm-dumbbell-swing | Dumbbell Swing; One-Arm Dumbbell Swing
+
+# --- glutes
+Hip Thrust (Barbell) | gl / ham | Cp L2 pop=90 | r:hip-thrust | Barbell Hip Thrust; Hip Thruster
+Hip Thrust (Machine) | gl / ham | Cp L1 pop=66 | r:plate-loaded-glute-drive | Glute Drive Machine; Hip Thrust Machine; Glute Drive; Plate-Loaded Glute Drive
+Hip Thrust (Smith Machine) | gl / ham | Cp L1 | r:smith-machine-hip-thrust | Smith Machine Hip Thrust
+Hip Thrust (Dumbbell) | gl / ham | Cp L1 | r:dumbbell-hip-thrust | Dumbbell Hip Thrust
+Hip Thrust (Band) | gl / ham,abd | Cp L1 | r:banded-hip-thrust | Banded Hip Thrust
+Hip Thrust (Bodyweight) | gl / ham | Cp L1 | - | Hip Thrust; Bodyweight Hip Thrust
+Single Leg Hip Thrust | gl / ham | Cp L2 uni | r:single-leg-hip-thrust | Single-Leg Hip Thrust; One Leg Hip Thrust
+Glute Bridge | gl / ham | Ip L1 pop=66 | r:glute-bridge | Hip Bridge; Glute Bridges; Bodyweight Glute Bridge
+Glute Bridge (Barbell) | gl / ham | Cp L1 | r:barbell-glute-bridge | Barbell Glute Bridge; Partial Glute Bridge (Barbell)
+Glute Bridge (Band) | gl / ham,abd | Ip L1 | r:banded-glute-bridge | Banded Glute Bridge
+Hip Bridge (Stability Ball) | gl / ham,abs | Ip L1 | r:stability-ball-hip-bridge | Stability Ball Hip Bridge; Physioball Hip Bridge
+Single Leg Glute Bridge | gl / ham | Ip L1 uni | r:single-leg-glute-bridge | Single Leg Bridge; One Leg Glute Bridge
+Glute Kickback (Cable) | gl / ham | Ip L1 uni pop=72 | r:cable-kickback | Cable Kickback; Standing Cable Glute Kickbacks; Cable Glute Kickback; Glute Kickback
+Glute Kickback (Machine) | gl / ham | Ip L1 uni | - | Rear Kick (Machine); Glute Kickback Machine; Donkey Kick (Machine)
+Glute Kickback (Bodyweight) | gl / ham | Ip L1 uni | r:glute-kickback | Glute Kickback on Floor; Donkey Kick; Donkey Kicks
+
+# --- hamstrings
+Lying Leg Curl (Machine) | ham / cal | Il L1 pop=88 | r:leg-curl | Leg Curl; Prone Leg Curl; Lying Hamstring Curl; Lying Leg Curl
+Seated Leg Curl (Machine) | ham / cal | Il L1 pop=88 | r:seated-leg-curl | Seated Leg Curl; Seated Hamstring Curl
+Single Leg Lying Leg Curl (Machine) | ham / cal | Il L1 uni | r:single-leg-lying-leg-curl | Single Leg Curl; One Leg Lying Curl
+Standing Leg Curl (Machine) | ham / cal | Il L1 uni | f:Standing_Leg_Curl | Standing Leg Curls; Standing Leg Curl; Standing Hamstring Curl
+Standing Leg Curl (Band) | ham / cal | Il L1 uni | r:banded-standing-curl | Banded Standing Leg Curl; Band Leg Curl
+Leg Curl (Stability Ball) | ham / gl,cal | Il L2 | r:ball-leg-curl | Stability Ball Leg Curl; Swiss Ball Hamstring Curl; Ball Leg Curl
+Leg Curl (Suspension) | ham / gl,cal | Il L2 | r:trx-hamstring-curl | TRX Hamstring Curl
+Nordic Hamstring Curl | ham / gl,cal | Il L3 pop=60 | r:nordic-hamstring-curl | Nordic Hamstrings Curls; Nordic Curl; Nordic Ham Curl
+Glute Ham Raise | ham,gl / cal,lb | Cl L3 | f:Glute_Ham_Raise | GHR; Glute-Ham Raise; GHD Raise
+
+# --- hips
+Hip Abduction (Machine) | abd / gl | Ip L1 pop=76 | r:hip-abduction | Hip Abductor (Machine); Hip Abduction; Seated Hip Abduction; Abductor Machine
+Hip Adduction (Machine) | add / | Il L1 pop=72 | r:hip-adduction | Hip Adductor (Machine); Hip Adduction; Seated Hip Adduction; Adductor Machine
+Hip Abduction (Cable) | abd / gl | Ip L1 uni | - | Cable Hip Abduction; Standing Cable Hip Abduction
+Hip Adduction (Cable) | add / | Il L1 uni | f:Cable_Hip_Adduction | Cable Hip Adduction; Standing Cable Hip Adduction
+Seated Hip Abduction (Band) | abd / gl | Ip L1 | r:banded-seated-hip-abduction | Banded Seated Hip Abduction
+Standing Hip Abduction (Band) | abd / gl | Ip L1 uni | r:banded-standing-hip-abduction | Banded Standing Hip Abduction
+Side Lying Hip Abduction | abd / gl | Ip L1 uni | r:side-lying-hip-abduction | Lateral Leg Raises; Side Leg Raise; Side Lying Leg Raise
+Side Lying Hip Adduction | add / | Il L1 uni | r:side-lying-hip-adduction | Side Lying Adduction; Inner Thigh Leg Raise
+Clamshell | abd / gl | Ip L1 uni | r:clamshells | Clamshells; Side Lying Clam; Clam
+Clamshell (Band) | abd / gl | Ip L1 uni | r:banded-clamshell | Banded Clamshell
+Fire Hydrant | abd,gl / | Ip L1 uni | r:fire-hydrant | Fire Hydrants
+Lateral Band Walk | abd / gl,q | Ip L1 eq=band | r:banded-lateral-walk | Lateral Band Walks; Banded Side Step; Banded Lateral Walk; Band Side Walk
+Copenhagen Plank | add / obl,abs | Is L3 hold uni | r:copenhagen-plank | Copenhagen Adductor Plank; Adductor Side Plank
+Terminal Knee Extension (Band) | q / | Ip L1 uni | r:banded-terminal-knee-extension | TKE; Banded Terminal Knee Extension
+
+# --- calves
+Standing Calf Raise (Machine) | cal / | Ip L1 pop=86 | r:standing-calf-raise | Machine Calf Raise; Calf Raise (Machine); Standing Machine Calf Raise
+Seated Calf Raise (Machine) | cal / | Ip L1 pop=84 | r:seated-calf-raise | Seated Calf Raise; Seated Calf Raise (Plate Loaded); Machine Seated Calf Raise
+Calf Press on Leg Press | cal / | Ip L1 eq=machine pop=76 | f:Calf_Press_On_The_Leg_Press_Machine | Calf Press (Machine); Calf Press on Seated Leg Press; Leg Press Calf Raise; Calf Raise on Leg Press; Calf Extension (Machine); Calf Press
+Standing Calf Raise (Smith Machine) | cal / | Ip L1 | r:smith-machine-calf-raise | Standing Calf Raise (Smith); Smith Machine Calf Raise
+Standing Calf Raise (Barbell) | cal / | Ip L2 | r:barbell-calf-raise | Barbell Calf Raise
+Standing Calf Raise (Dumbbell) | cal / | Ip L1 | r:dumbbell-calf-raise | Dumbbell Calf Raise
+Standing Calf Raise (Bodyweight) | cal / | Ip L1 pop=60 | r:bodyweight-calf-raise | Standing Calf Raise; Bodyweight Calf Raise; Calf Raise; Calf Raises
+Single Leg Standing Calf Raise | cal / | Ip L1 uni | r:single-leg-calf-raise | Single Leg Calf Raise; One Leg Calf Raise; Single Leg Standing Calf Raise (Dumbbell)
+Donkey Calf Raise (Machine) | cal / | Ip L1 | r:plate-loaded-donkey-calf-raise | Donkey Calf Raise; Plate-Loaded Donkey Calf Raise
+Tibialis Raise (Kettlebell) | cal / | Ip L1 uni | r:kettlebell-tibialis-raise | Tibialis Raise; Tib Raise; Kettlebell Tibialis Raise
+
+# --- further variants
+Sumo Squat (Barbell) | q,gl / add | Cp L2 | - | Barbell Sumo Squat; Wide Stance Squat (Barbell)
+Hack Squat (Barbell) | q / gl,fa | Cp L3 | - | Barbell Hack Squat; Behind the Back Deadlift
+Landmine Squat (Barbell) | q,gl / abs | Cp L1 | - | Landmine Goblet Squat; Landmine Squat
+Front Squat (Kettlebell) | q,gl / abs,obl | Cp L2 uni | r:one-arm-kettlebell-front-squat | Kettlebell Front Squat; Racked Kettlebell Squat
+Box Squat (Bodyweight) | q,gl / ham | Cp L1 | r:box-squat | Sit to Stand; Chair Squat; Bodyweight Box Squat
+Single Leg Box Squat | q,gl / ham | Cp L2 uni | r:single-leg-box-squat | Single Leg Sit to Stand; One Leg Box Squat
+Split Squat Hold | q,gl / ham | Cs L1 hold uni | r:isometric-split-squat | Isometric Split Squat; Split Squat Iso Hold
+Close Stance Leg Press (Machine) | q / gl | Cp L1 | r:close-stance-leg-press | Narrow Stance Leg Press; Close-Stance Leg Press
+High Foot Leg Press (Machine) | gl,ham / q | Cp L1 | r:high-foot-leg-press | High Feet Leg Press; High-Foot Leg Press
+Wide Stance Leg Press (Machine) | q,add / gl | Cp L1 | r:wide-stance-leg-press | Wide-Stance Leg Press; Sumo Leg Press
+Walking Lunge (Barbell) | q,gl / ham | Cp L2 uni | m:barbell-lunge | Barbell Walking Lunge
+Lateral Lunge (Dumbbell) | q,gl / add | Cp L2 uni | - | Dumbbell Side Lunge; Dumbbell Lateral Lunge
+Reverse Lunge (Kettlebell) | q,gl / ham | Cp L1 uni | r:kettlebell-reverse-lunge | Kettlebell Reverse Lunge
+Goblet Lunge (Kettlebell) | q,gl / ham | Cp L1 uni | r:kettlebell-goblet-lunge | Kettlebell Goblet Lunge
+Bulgarian Split Squat (Kettlebell) | q,gl / ham,add | Cp L2 uni | r:kettlebell-bulgarian-split-squat | Kettlebell Bulgarian Split Squat
+Lateral Box Jump | q,gl / cal,abd | Cp L2 cat=plyometric | - | Side Box Jump
+Broad Jump | q,gl / ham,cal | Cp L2 cat=plyometric | - | Standing Long Jump; Standing Broad Jump
+Tuck Jump | q,gl / cal,abs | Cp L2 cat=plyometric | - | Knee Tuck Jump
+Romanian Deadlift (Band) | ham,gl / lb | Cl L1 | r:banded-romanian-deadlift | Banded Romanian Deadlift; Band RDL
+Frog Pump | gl / add | Ip L1 | - | Frog Pumps; Frog Pumps (Dumbbell)
+Fire Hydrant (Band) | abd,gl / | Ip L1 uni | r:banded-fire-hydrant | Banded Fire Hydrant
+Sumo Walk (Band) | abd,gl / q | Ip L1 eq=band | r:banded-sumo-walk | Monster Walk; Banded Sumo Walk
+Standing Hip Abduction (Bodyweight) | abd / gl | Ip L1 uni | r:standing-hip-abduction | Standing Leg Abduction; Standing Side Leg Raise
+Hack Squat Calf Raise (Machine) | cal / | Ip L1 | r:hack-squat-calf-raise | Calf Raise on Hack Squat
+Seated Calf Raise (Dumbbell) | cal / | Ip L1 | - | Dumbbell Seated Calf Raise
+Hip Thrust (Kettlebell) | gl / ham | Cp L1 | r:kettlebell-hip-thrust | Kettlebell Hip Thrust
+Tibialis Raise (Bodyweight) | cal / | Ip L1 | - | Wall Tibialis Raise; Wall Tib Raise; Toe Raise

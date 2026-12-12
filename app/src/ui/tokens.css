@@ -1,0 +1,281 @@
+/*
+ * SOMA design tokens: "Obsidian HUD".
+ *
+ * Everything visual is decided here once. Components reference these through
+ * Tailwind utilities (`bg-surface-2`, `text-fg-2`, `rounded-lg`, `text-4xl`)
+ * or `var(--color-accent)` in SVG. The default Tailwind palette is removed on
+ * purpose: there is no `red-500`, only semantic colour.
+ */
+
+/* `static` keeps every variable in the output, used by a utility or not:
+   SVG and hand-written CSS read them through `var()`. */
+@theme static {
+  /* ── Colour ──────────────────────────────────────────────────────────── */
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+
+  /* Ground and surface steps. Elevation is a step up, never a shadow. */
+  --color-ground: #000000;
+  --color-surface-1: #0b0c0e;
+  --color-surface-2: #111315;
+  --color-surface-3: #181b1e;
+  --color-surface-4: #202428;
+
+  /* Hairlines: white at 7% and 12%. */
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.12);
+
+  /* Ink. `fg-3` is below 4.5:1 on surfaces: use it for placeholders,
+     disabled states and decoration, never for text that must be read. */
+  --color-fg: #f4f5f2;
+  --color-fg-2: #a4a8a1;
+  --color-fg-3: #6c706b;
+
+  /* The single accent, and the dark ink used on it and on any bright fill. */
+  --color-accent: #c8ff2e;
+  --color-ink: #0a0b08;
+
+  /* Data hues. They encode meaning and nothing else. */
+  --color-cyan: #5ce1e6; /* recovery, water */
+  --color-violet: #9b8cff; /* sleep */
+  --color-amber: #ffb547; /* energy, nutrition */
+  --color-coral: #ff5a52; /* heart, alerts */
+  --color-mint: #3dffa8; /* in range, positive change */
+
+  /* ── Type ────────────────────────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans--font-feature-settings: 'tnum' 1, 'calt' 1, 'cv11' 1, 'ss03' 1;
+  --font-display: 'Barlow Condensed', 'Inter Variable', 'Arial Narrow', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-dot: 'Doto', 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Familiar names, system values. Up to `xl` is UI text (Inter); `2xl` and
+     above are display sizes meant for `font-display`. */
+  --text-*: initial;
+  --text-micro: 0.625rem; /* 10 mono ticks */
+  --text-micro--line-height: 0.875rem;
+  --text-label: 0.6875rem; /* 11 mono eyebrows, units */
+  --text-label--line-height: 0.875rem;
+  --text-xs: 0.75rem; /* 12 */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem; /* 13 secondary text */
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.9375rem; /* 15 body, rows */
+  --text-base--line-height: 1.375rem;
+  --text-md: 1rem; /* 16 inputs, buttons */
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.125rem; /* 18 card titles */
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.375rem; /* 22 sheet titles */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem; /* 28 */
+  --text-2xl--line-height: 1.75rem;
+  --text-2xl--letter-spacing: -0.005em;
+  --text-3xl: 2.25rem; /* 36 */
+  --text-3xl--line-height: 2.25rem;
+  --text-3xl--letter-spacing: -0.01em;
+  --text-4xl: 3rem; /* 48 */
+  --text-4xl--line-height: 2.75rem;
+  --text-4xl--letter-spacing: -0.015em;
+  --text-5xl: 4rem; /* 64 */
+  --text-5xl--line-height: 3.5rem;
+  --text-5xl--letter-spacing: -0.02em;
+  --text-6xl: 5.5rem; /* 88 */
+  --text-6xl--line-height: 4.75rem;
+  --text-6xl--letter-spacing: -0.025em;
+
+  --tracking-*: initial;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-hud: 0.09em; /* mono caps */
+
+  /* ── Shape ───────────────────────────────────────────────────────────── */
+  --radius-*: initial;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --spacing: 0.25rem; /* 4pt grid */
+  --spacing-gutter: 1.25rem; /* 20px page gutter: `px-gutter` */
+
+  /* ── Depth ───────────────────────────────────────────────────────────── */
+  --shadow-*: initial;
+  --shadow-glow: 0 0 28px -4px rgb(200 255 46 / 0.45);
+  --shadow-glow-sm: 0 0 14px -2px rgb(200 255 46 / 0.4);
+  --shadow-float: 0 18px 40px -12px rgb(0 0 0 / 0.9), 0 2px 10px rgb(0 0 0 / 0.6);
+
+  --inset-shadow-*: initial;
+  --inset-shadow-hl: inset 0 1px 0 rgb(255 255 255 / 0.05); /* card top highlight */
+  --inset-shadow-hl-strong: inset 0 1px 0 rgb(255 255 255 / 0.1);
+
+  --blur-*: initial;
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 28px;
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); /* signature curve */
+  --ease-in: cubic-bezier(0.3, 0, 1, 1); /* exits */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1); /* entrances */
+  /* Spring, stiffness 420 / damping 38 / mass 1, sampled over 400ms. */
+  --ease-spring: linear(
+    0,
+    0.0653 5%,
+    0.2044 10%,
+    0.3617 15%,
+    0.5094 20%,
+    0.6354 25%,
+    0.7366 30%,
+    0.8145 35%,
+    0.8725 40%,
+    0.9144 45%,
+    0.9439 50%,
+    0.9642 55%,
+    0.9779 60%,
+    0.9868 65%,
+    0.9926 70%,
+    0.9961 75%,
+    0.9982 80%,
+    0.9994 85%,
+    1 90%,
+    1.0003 95%,
+    1
+  );
+
+  --animate-*: initial;
+  --animate-spin: spin 0.9s linear infinite;
+  --animate-fade-in: fade-in var(--dur-base) var(--ease-out) both;
+  --animate-rise-in: rise-in var(--dur-slow) var(--ease-emph) both;
+  --animate-scale-in: scale-in var(--dur-base) var(--ease-emph) both;
+  --animate-fade-out: fade-out 140ms var(--ease-in) both;
+  --animate-scale-out: scale-out 140ms var(--ease-in) both;
+  --animate-shimmer: shimmer 1.7s linear infinite;
+  --animate-draw: draw var(--dur-draw) var(--ease-out) both;
+  --animate-grow-y: grow-y var(--dur-draw) var(--ease-emph) both;
+  --animate-grow-x: grow-x var(--dur-draw) var(--ease-emph) both;
+  --animate-pop: pop 0.36s var(--ease-spring) both;
+  --animate-shake: shake 0.32s var(--ease-in-out) both;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes scale-out {
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 180% 0;
+    }
+    to {
+      background-position: -80% 0;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes shake {
+    20% {
+      transform: translateX(-6px);
+    }
+    45% {
+      transform: translateX(5px);
+    }
+    70% {
+      transform: translateX(-3px);
+    }
+    90% {
+      transform: translateX(1px);
+    }
+  }
+}
+
+:root {
+  /* Durations: quick for feedback, base for fades, slow for arrivals. */
+  --dur-quick: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-spring: 400ms;
+  --dur-draw: 700ms;
+  --stagger: 24ms;
+
+  /* Safe areas. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Height of whatever is docked to the bottom edge (mini-bar + tab bar),
+     written by AppShell. Scroll areas pad their end by this much. */
+  --dock-h: 0px;
+
+  /* Layers. */
+  --z-header: 20;
+  --z-dock: 40;
+  --z-fab: 45;
+  --z-overlay: 60;
+  --z-dialog: 70;
+  --z-toast: 80;
+  --z-tooltip: 90;
+
+  /* Tints of the accent and the data hues, for soft fills. */
+  --tint-accent: rgb(200 255 46 / 0.12);
+  --tint-cyan: rgb(92 225 230 / 0.13);
+  --tint-violet: rgb(155 140 255 / 0.15);
+  --tint-amber: rgb(255 181 71 / 0.13);
+  --tint-coral: rgb(255 90 82 / 0.14);
+  --tint-mint: rgb(61 255 168 / 0.12);
+}

@@ -1,0 +1,76 @@
+# Core: planks and holds, crunches, leg raises, rotation, loaded carries of the trunk
+# Format and flags: see 01-chest.txt
+! cat=core
+
+# --- planks and holds
+Plank | abs / obl,lb | Cs L1 hold pop=90 | r:plank | Front Plank; Forearm Plank; Elbow Plank; Planks
+High Plank | abs / obl,fd | Cs L1 hold | r:high-plank | Straight Arm Plank; Push Up Plank
+Side Plank | obl / abs,abd | Cs L1 hold uni pop=68 | r:side-plank | Side Bridge; Side Planks
+Reverse Plank | lb,gl / ham,rd | Cs L2 hold | r:reverse-plank |
+Hollow Hold | abs / obl | Cs L2 hold | r:hollow-body-hold | Hollow Body Hold; Hollow Rock
+L-Sit | abs / q,tri | Cs L3 hold | r:l-sit | L-Sit Hold; L Sit
+Human Flag | obl,lat / fd,abs | Cs L3 hold | r:human-flag | Flag
+Dead Bug | abs / obl | Cl L1 | r:dead-bug | Dead Bugs
+Bird Dog | lb,abs / gl | Cs L1 | r:bird-dog | Bird-Dog; Quadruped Arm Leg Raise
+Bear Crawl | abs,fd / q,tri | Cp L2 t=dur | r:bear-crawl | Bear Crawls
+Mountain Climber | abs / q,fd | Cp L1 t=reps | r:mountain-climbers | Mountain Climbers
+
+# --- crunches and sit-ups
+Crunch | abs / obl | Il L1 t=wbw pop=80 | r:crunches | Crunches; Ab Crunch; Crunch (Weighted); Floor Crunch
+Decline Crunch | abs / obl | Il L2 t=wbw | r:decline-crunch | Decline Crunch (Weighted); Decline Sit Up; Decline Sit-Up
+Bicycle Crunch | abs,obl / | Il L1 pop=62 | r:bicycle-crunch | Bicycle Crunches; Bicycle Crunch Raised Legs; Bicycle Kicks
+Reverse Crunch | abs / | Il L1 | r:reverse-crunches | Reverse Crunches
+Cross Body Crunch | obl,abs / | Il L1 | r:cross-body-crunch | Cross-Body Crunch; Elbow to Knee
+Oblique Crunch | obl / abs | Il L1 uni | f:Oblique_Crunches_-_On_The_Floor | Oblique Crunches; Side Crunch
+Heel Touches | obl,abs / | Il L1 | r:heel-touches | Heel Taps; Alternate Heel Touchers; Heel Touch
+Sit Up | abs / | Il L1 t=wbw pop=72 | r:sit-ups | Sit-Up; Situp; Sit Ups; Sit Up (Weighted)
+Jackknife Sit Up | abs / | Il L2 | r:jackknife-sit-up | Jackknife Sit-Up; Jack Knife
+V Up | abs / | Il L2 | r:v-ups | V-Up; V Ups; V-Sit Up
+Cable Crunch | abs / obl | Il L1 eq=cable pop=84 | r:cable-crunch | Kneeling Cable Crunch; Rope Crunch; Crunch (Cable); Cable Crunches
+Crunch (Machine) | abs / | Il L1 pop=62 | r:machine-seated-crunch | Ab Crunch Machine; Machine Crunch; Seated Crunch (Machine); Ab Machine
+Crunch (Stability Ball) | abs / obl | Il L1 t=wbw | f:Exercise_Ball_Crunch | Stability Ball Crunch; Exercise Ball Crunch; Swiss Ball Crunch
+Ab Wheel Rollout | abs / lat,obl | Cl L2 eq=other t=bw pop=66 | r:ab-wheel-rollout | Ab Wheel; Ab Roller; Ab Rollout; Wheel Rollout
+Ab Rollout (Barbell) | abs / lat,obl | Cl L3 t=bw | r:barbell-ab-rollout | Barbell Ab Rollout; Barbell Rollout
+Knee Tuck (Stability Ball) | abs / fd | Cl L2 | r:stability-ball-knee-tuck | Stability Ball Knee Tuck; Stability Ball Jackknife; Ball Tuck
+Pike (Stability Ball) | abs / fd | Cl L3 | r:ball-pike | Ball Pike; Stability Ball Pike
+
+# --- leg raises
+Lying Leg Raise | abs / | Il L1 pop=66 | r:lying-leg-raise | Flat Leg Raise; Leg Raise; Lying Leg Raises; Leg Raises
+Lying Knee Raise | abs / | Il L1 | - | Flat Knee Raise; Lying Knee Tuck
+Seated Knee Tuck | abs / | Il L1 | r:bench-leg-pull-in | Seated Leg Tucks; Bench Leg Pull-In; Seated Knee Tucks
+Flutter Kicks | abs / | Il L1 | r:flutter-kicks | Flutter Kick
+Scissor Kicks | abs / | Il L1 | r:scissor-kicks | Ab Scissors; Scissor Kick
+Windshield Wipers | obl / abs | Il L3 | r:supine-windshield-wipers | Supine Windshield Wipers; Lying Windshield Wipers
+Hanging Leg Raise | abs / fa | Il L2 pop=80 | r:hanging-leg-raise m:dead-hang.main,hanging-l-sit.main | Hanging Leg Raises; Hanging Straight Leg Raise
+Hanging Knee Raise | abs / fa | Il L1 pop=72 | r:hanging-knee-raise | Hanging Knee Raises; Hanging Knee Tuck
+Toes to Bar | abs / lat,fa | Cl L3 | r:toes-to-bar m:hanging-pike | Toes To Bar; T2B
+Captain's Chair Leg Raise | abs / | Il L2 | r:captains-chair-leg-raise | Leg Raise Parallel Bars; Vertical Leg Raise; Leg Raise (Captain's Chair)
+Captain's Chair Knee Raise | abs / | Il L1 pop=62 | r:captains-chair-knee-raise | Knee Raise (Captain's Chair); Knee Raise Parallel Bars; Vertical Knee Raise; Knee Raise (Captains Chair)
+Dragon Flag | abs / obl,lb | Cl L3 | r:dragon-flag | Dragon Flags; Dragonfly
+
+# --- rotation and anti-rotation
+Russian Twist | obl,abs / | Il L1 t=wbw pop=66 | r:russian-twist | Russian Twist (Bodyweight); Russian Twist (Weighted); Russian Twists
+Wood Chop (Cable) | obl / abs,fd | Cl L1 uni | f:Standing_Cable_Wood_Chop | Cable Twist; Cable Woodchopper; Cable Twist (Up to down); Cable Twist (Down to up); Cable Wood Chop; Woodchopper
+Pallof Press (Cable) | obl,abs / | Cs L1 uni | r:cable-pallof-press | Cable Core Pallof Press; Cable Core Palloff Press; Cable Pallof Press
+Pallof Press (Band) | obl,abs / | Cs L1 uni | r:banded-pallof-press | Banded Pallof Press; Band Pallof Press
+Torso Rotation (Machine) | obl / abs | Il L1 | - | Torso Rotation; Seated Torso Rotation; Rotary Torso
+Landmine 180 (Barbell) | obl / abs,fd | Cl L2 | f:Landmine_180s | Landmine 180; Landmine Twist; Landmine Rotation; Landmine 180s
+Side Bend (Dumbbell) | obl / | Il L1 uni | r:dumbbell-side-bend | Dumbbell Side Bend; Side Bend
+Side Bend (Cable) | obl / | Il L1 uni | - | Cable Side Bend
+Windmill (Kettlebell) | obl / fd,ham,gl | Cl L3 uni | r:kettlebell-windmills | Kettlebell Windmill
+Turkish Get Up (Kettlebell) | abs,fd / gl,obl,q | Cp L3 uni | r:kettlebell-turkish-get-ups | Kettlebell Turkish Get Up; Turkish Get-Up; TGU
+Ball Slam (Medicine Ball) | abs / lat,fd | Cp L1 | r:medicine-ball-slam | Ball Slams; Medicine Ball Slam; Slam Ball
+Rotational Throw (Medicine Ball) | obl / abs,gl | Cp L2 uni | r:medicine-ball-side-throw | Medicine Ball Side Throw; Side Throw
+
+# --- further variants
+V-Sit Hold | abs / q | Cs L2 hold | r:v-sit | V-Sit; Boat Pose; Boat Hold
+Bear Plank | abs / q,fd | Cs L1 hold | r:bear-plank-hold | Bear Hold; Bear Plank Hold
+Plank (Suspension) | abs / obl,fd | Cs L2 hold | r:trx-plank | TRX Plank; Suspended Plank
+Plank Up-Down | abs,tri / fd,ch | Cp L2 | - | Plank Pushup; Up-Down Plank; Commando Plank
+Shoulder Tap | abs / obl,fd | Cs L1 t=reps | - | Shoulder Taps; Plank Shoulder Tap
+Leg Raise Hold | abs / | Is L1 hold | r:six-inch-hold | Six Inch Hold; Six Inches
+Hanging L-Sit | abs / fa,lat,q | Cs L3 hold | r:hanging-l-sit | L-Hang; Hanging L Sit
+Knees to Elbows | abs / lat,fa | Cl L2 | - | Knees To Elbows; K2E
+Toe Touch Crunch | abs / | Il L1 | - | Toe Touch; Toe Touches; Vertical Leg Crunch
+Cocoon Crunch | abs / | Il L2 | r:cocoons | Cocoons; Cocoon
+Side Plank Leg Raise | obl,abd / abs | Cs L2 uni | r:side-plank-leg-lift | Side Plank with Leg Lift; Star Side Plank

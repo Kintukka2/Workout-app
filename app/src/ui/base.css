@@ -1,0 +1,493 @@
+/*
+ * Base element styles and the handful of utilities the kit leans on.
+ * Dark only. The page itself never scrolls: screens own their scroll areas.
+ */
+
+@layer base {
+  html {
+    height: 100%;
+    background: var(--color-ground);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--color-ground);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-feature-settings: var(--font-sans--font-feature-settings);
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  #root {
+    height: 100%;
+    isolation: isolate;
+  }
+
+  /* No scrollbars anywhere: content scrolls, chrome does not show. */
+  * {
+    scrollbar-width: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Focus is visible for keyboards and switch access, silent for touch. */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  a,
+  button,
+  [role='button'],
+  [role='tab'],
+  [role='switch'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='slider'],
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href] {
+    cursor: pointer;
+  }
+
+  /* 16px keeps mobile browsers from zooming a focused field. */
+  input,
+  textarea,
+  select {
+    font-size: var(--text-md);
+    user-select: text;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-fg-3);
+    opacity: 1;
+  }
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    appearance: none;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+  }
+
+  ::selection {
+    background: rgb(200 255 46 / 0.28);
+    color: var(--color-fg);
+  }
+
+  svg text {
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+/* ── Type roles ─────────────────────────────────────────────────────────── */
+
+/* Mono micro-label: READINESS, VOLUME · 7D. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--color-fg-2);
+  font-feature-settings: 'zero' 0, 'calt' 0;
+}
+
+/* Mono tick / annotation, one size down. */
+@utility tick {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-2);
+  font-feature-settings: 'zero' 0, 'calt' 0;
+}
+
+/* Display numerals and headings. Pair with a display size (`text-4xl`). */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-feature-settings: 'tnum' 0, 'lnum' 1;
+  font-variant-numeric: normal;
+}
+
+/* Barlow Condensed heading in caps: screen and card titles. */
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Dot-matrix showpiece numerals: a score, a count. Digits only, and sparingly. */
+@utility dot {
+  font-family: var(--font-dot);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-feature-settings: normal;
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────────── */
+
+/* The faint highlight along the top edge of every card. */
+@utility hl {
+  box-shadow: var(--inset-shadow-hl);
+}
+@utility hl-strong {
+  box-shadow: var(--inset-shadow-hl-strong);
+}
+
+/* Frosted chrome: floating nav, sticky bars. */
+@utility glass {
+  background: rgb(17 19 21 / 0.72);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+}
+
+/* HUD dotted hairline, horizontal. */
+@utility dotted-x {
+  background-image: radial-gradient(circle, var(--color-line-strong) 0.75px, transparent 1px);
+  background-size: 6px 1.5px;
+  background-repeat: repeat-x;
+  height: 1.5px;
+}
+
+/* ── Touch ──────────────────────────────────────────────────────────────── */
+
+/* Press feedback: scale to 0.97 at once, spring back on release. */
+@utility press {
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(0.97);
+    transition-duration: 70ms, var(--dur-base), var(--dur-base), var(--dur-base), var(--dur-base), var(--dur-base);
+  }
+}
+
+/* Extends a small control's hit area to 48px without changing its look. */
+@utility hit {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 48px);
+    height: max(100%, 48px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+
+@utility pt-safe {
+  padding-top: var(--safe-top);
+}
+@utility pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+/* End padding that clears the bottom dock (tab bar, mini-bar) and safe area. */
+@utility pb-dock {
+  padding-bottom: calc(max(var(--dock-h), var(--safe-bottom)) + 1.5rem);
+}
+
+/* Vertical scroll area with contained overscroll. */
+@utility scroll-y {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@utility scroll-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Children arrive one after another, 24ms apart. Set `--i` on each child, or
+   let the first twelve stagger by position. */
+@utility stagger {
+  & > * {
+    animation: rise-in var(--dur-slow) var(--ease-emph) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  & > :nth-child(2) {
+    --i: 1;
+  }
+  & > :nth-child(3) {
+    --i: 2;
+  }
+  & > :nth-child(4) {
+    --i: 3;
+  }
+  & > :nth-child(5) {
+    --i: 4;
+  }
+  & > :nth-child(6) {
+    --i: 5;
+  }
+  & > :nth-child(7) {
+    --i: 6;
+  }
+  & > :nth-child(8) {
+    --i: 7;
+  }
+  & > :nth-child(9) {
+    --i: 8;
+  }
+  & > :nth-child(10) {
+    --i: 9;
+  }
+  & > :nth-child(11) {
+    --i: 10;
+  }
+  & > :nth-child(n + 12) {
+    --i: 11;
+  }
+}
+
+/* ── Screen chrome: the header hairline fades in as the body scrolls ───── */
+
+@keyframes header-rule {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.screen {
+  timeline-scope: --screen-scroll;
+}
+.screen-body {
+  scroll-timeline: --screen-scroll block;
+}
+.screen-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--color-line-strong);
+  opacity: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .screen-header::after {
+    animation: header-rule linear both;
+    animation-timeline: --screen-scroll;
+    animation-range: 0 28px;
+    /* A scroll-linked animation has no clock, so reduced motion keeps it. */
+    animation-duration: auto !important;
+  }
+}
+
+/* ── Page transitions ───────────────────────────────────────────────────── */
+
+/*
+ * Navigations run as document view transitions (started by the router, see
+ * src/app/router.tsx). Three regions are captured on their own:
+ *
+ *   page      the routed screen: slides or cross-fades by direction
+ *   minibar   the active-workout bar: glides to its new position
+ *   nav       the tab bar: stays put between tabs, leaves and returns otherwise
+ *
+ * Everything else (the root) switches at once, with no cross-fade.
+ * The direction is `html[data-nav]`: forward, back or tab.
+ */
+
+.vt-page {
+  view-transition-name: page;
+}
+.vt-minibar {
+  view-transition-name: minibar;
+}
+.vt-nav {
+  view-transition-name: nav;
+}
+[data-sonner-toaster] {
+  view-transition-name: toasts;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@keyframes page-out-forward {
+  to {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+@keyframes page-out-back {
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes nav-out {
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+/* Root: show the new state straight away. */
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Page: exits are quicker than entrances. */
+::view-transition-group(page) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: page-out 90ms var(--ease-in) both;
+}
+::view-transition-new(page) {
+  animation: page-in 220ms var(--ease-out) 50ms both;
+}
+html[data-nav='forward']::view-transition-old(page) {
+  animation: page-out-forward 110ms var(--ease-in) both;
+}
+html[data-nav='forward']::view-transition-new(page) {
+  animation: page-in-forward 320ms var(--ease-emph) 60ms both;
+}
+html[data-nav='back']::view-transition-old(page) {
+  animation: page-out-back 110ms var(--ease-in) both;
+}
+html[data-nav='back']::view-transition-new(page) {
+  animation: page-in-back 320ms var(--ease-emph) 60ms both;
+}
+
+/* Tab bar and mini-bar: a part that is on both sides does not flicker. */
+::view-transition-old(nav):not(:only-child),
+::view-transition-old(minibar):not(:only-child),
+::view-transition-old(toasts):not(:only-child) {
+  display: none;
+}
+::view-transition-new(nav):not(:only-child),
+::view-transition-new(minibar):not(:only-child),
+::view-transition-new(toasts):not(:only-child) {
+  animation: none;
+}
+::view-transition-group(nav),
+::view-transition-group(toasts) {
+  animation: none;
+}
+::view-transition-old(nav):only-child,
+::view-transition-old(minibar):only-child {
+  animation: nav-out 160ms var(--ease-in) both;
+}
+::view-transition-new(nav):only-child,
+::view-transition-new(minibar):only-child {
+  animation: nav-in 340ms var(--ease-emph) 60ms both;
+}
+
+/* ── Dock: the strip under the mini-bar and tab bar disappears with them ── */
+
+.dock:not(:has(> :not(.dock-foot):not(:empty))) > .dock-foot {
+  display: none;
+}
+
+/* ── Sonner toasts ──────────────────────────────────────────────────────── */
+
+[data-sonner-toaster] {
+  --width: min(calc(100vw - 2rem), 26rem) !important;
+}
+
+/* ── vaul: content recedes behind an open sheet ─────────────────────────── */
+
+[data-vaul-drawer-wrapper] {
+  transform-origin: 50% 0;
+  background: var(--color-ground);
+}

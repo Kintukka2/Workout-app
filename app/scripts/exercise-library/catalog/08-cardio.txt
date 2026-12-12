@@ -1,0 +1,26 @@
+# Cardio and conditioning
+# Format and flags: see 01-chest.txt. Tracking defaults to distance and duration.
+! cat=cardio
+
+Running | q,cal / ham,gl | L1 pop=70 | r:running | Run; Outdoor Run; Jogging
+Running (Treadmill) | q,cal / ham,gl | L1 pop=72 | r:treadmill-running | Treadmill; Treadmill Run; Treadmill Running
+Incline Walk (Treadmill) | gl,cal / q,ham | L1 pop=66 | r:incline-treadmill-walk | Incline Treadmill Walk; Treadmill Walk; Walking (Treadmill); Incline Walking
+Walking | q,cal / gl,ham | L1 pop=60 | r:walking | Walk; Outdoor Walk
+Hiking | q,gl / cal,ham | L1 | m:walking | Hike; Trail Walking
+Cycling | q / gl,ham,cal | L1 eq=other pop=62 | r:cycling | Outdoor Cycling; Biking; Bike Ride
+Stationary Bike | q / gl,ham,cal | L1 eq=cardio_machine pop=68 | r:stationary-bike | Cycling (Indoor); Spinning; Exercise Bike; Indoor Cycling; Recumbent Bike; Spin Bike
+Air Bike | q,fd / gl,ham,tri,lat | L2 eq=cardio_machine | r:air-bike | Assault Bike; Fan Bike; Echo Bike
+Elliptical | q,gl / ham,cal | L1 eq=cardio_machine pop=64 | r:elliptical-trainer | Elliptical Machine; Elliptical Trainer; Cross Trainer
+Rowing Machine | lat,q / ham,gl,bi,ub,lb | L1 eq=cardio_machine pop=70 | r:rowing-machine | Rowing (Machine); Rower; Indoor Rowing; Erg; Rowing
+Stair Climber | gl,q / cal,ham | L1 eq=cardio_machine t=dur pop=62 | r:stair-climber | Stair Machine (Floors); Stair Machine (Steps); StairMaster; Stepmill; Stair Stepper; Step Mill
+Ski Erg | lat,abs / tri,gl,ham | L2 eq=cardio_machine | r:ski-erg | SkiErg; Ski Ergometer
+Swimming | lat,fd / tri,abs,q | L1 eq=other | - | Swim; Lap Swimming
+Jump Rope | cal / q,fa | L1 eq=other t=dur pop=60 | r:jump-rope | Skipping; Skipping Rope; Rope Jumping
+Jumping Jack | cal,sd / q,abd | L1 t=reps | r:jumping-jacks | Jumping Jacks; Star Jump
+High Knees | q / cal,abs | L1 t=dur | r:high-knees | High Knee Skips; High Knee Run
+Butt Kicks | ham / cal | L1 t=dur | r:heel-flicks | Heel Flicks; Butt Kickers
+Burpee | q,ch / abs,fd,tri,gl | Cp L2 t=reps pop=60 | r:burpees | Burpees
+Battle Ropes | fd / abs,fa,lat | L2 eq=other t=dur | r:battle-ropes | Battling Ropes; Battle Rope Waves; Battle Rope
+Sprint | q,ham / gl,cal | L2 t=dd | m:running | Sprints; Sprinting; Wind Sprints
+Double Under | cal / fa,fd | L3 eq=other t=reps | - | Double Unders
+Battle Rope Slam | fd,lat / abs,fa | L2 eq=other t=dur | r:battle-rope-double-slam | Battle Rope Double Slam; Rope Slams

@@ -1,0 +1,5 @@
+/* Single stylesheet entry, imported once from `src/main.tsx`. */
+@import './fonts.css';
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';

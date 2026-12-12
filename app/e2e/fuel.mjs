@@ -206,16 +206,38 @@ const entriesOn = (slot, offset = 0) => data(async ({ nutritionRepo }, { toDay, 
  * Takes the numeral itself or anything that contains one (the first is read).
  */
 async function readNumber(locator) {
-  return locator.first().evaluate((el) => {
-    const host = el.matches('number-flow-react') ? el : el.querySelector('number-flow-react')
-    if (!host?.shadowRoot) return Number.NaN
-    let text = ''
-    for (const node of host.shadowRoot.querySelectorAll('.digit, .symbol')) {
-      if (node.classList.contains('digit')) text += node.style.getPropertyValue('--current').trim()
-      else text += node.querySelector('.symbol__value:not([inert])')?.textContent ?? ''
-    }
-    return Number(text.replace(/,/g, '').replace('\u2212', '-'))
-  })
+  const read = () =>
+    locator.first().evaluate((el) => {
+      const host = el.matches('number-flow-react') ? el : el.querySelector('number-flow-react')
+      if (!host?.shadowRoot) return Number.NaN
+      let text = ''
+      for (const node of host.shadowRoot.querySelectorAll('.digit, .symbol')) {
+        if (node.classList.contains('digit')) text += node.style.getPropertyValue('--current').trim()
+        else text += node.querySelector('.symbol__value:not([inert])')?.textContent ?? ''
+      }
+      return Number(text.replace(/,/g, '').replace('\u2212', '-'))
+    })
+  // Two readings that agree: a numeral that has only just mounted, or is
+  // between two values, is read again rather than believed.
+  let last = await read()
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(120)
+    const next = await read()
+    if (next === last && !Number.isNaN(next)) return next
+    last = next
+  }
+  return last
+}
+
+/** Wait for a rolling numeral to show `expected`; gives back what it shows in the end. */
+async function numberBecomes(locator, expected, timeout = 5000) {
+  const until = Date.now() + timeout
+  let value = await readNumber(locator)
+  while (value !== expected && Date.now() < until) {
+    await page.waitForTimeout(150)
+    value = await readNumber(locator)
+  }
+  return value
 }
 
 /** A finger dragging from one point to another, then lifting. */
@@ -359,7 +381,8 @@ async function add() {
   await foodRow('Chicken breast, cooked').locator('button').first().tap()
   await settle(800)
   await shot('07-portion-sheet')
-  check('the portion sheet starts at one serving', (await readNumber(sheet().locator('dl dd').first())) === 248)
+  const opening = await numberBecomes(sheet().locator('dl dd').first(), 248)
+  check('the portion sheet starts at one serving', opening === 248, `${opening}`)
 
   await sheet().getByRole('button', { name: 'Grams' }).tap()
   await settle(300)
@@ -369,7 +392,7 @@ async function add() {
   await settle(700)
   await shot('08-portion-pad')
   // 180 g at 165 kcal per 100 g, shown in the sheet behind the pad.
-  const live = await readNumber(page.locator('[role="dialog"]').first().locator('dl dd').first())
+  const live = await numberBecomes(page.locator('[role="dialog"]').first().locator('dl dd').first(), 297)
   check('macros follow the typed amount', live === 297, `${live}`)
   await page.getByRole('button', { name: 'Add', exact: true }).tap()
   await settle(900)
@@ -378,13 +401,17 @@ async function add() {
   let now = await footer()
   check('the footer counts the meal', now.kcal === start.kcal + 297 && now.foods === start.foods + 1, now.text)
 
-  // One tap on the plus logs the usual portion.
-  await page.getByLabel('Search foods').fill('')
-  await settle(500)
+  // One tap on the plus logs the usual portion. Found by search: which foods
+  // are among the recent ones depends on the hour the demo data was seeded.
+  await page.getByLabel('Search foods').fill('white rice')
+  await settle(700)
   await foodRow('White rice, cooked').locator('button[aria-label^="Add"]').tap()
   await settle(900)
   now = await footer()
   check('one tap adds the usual portion', now.foods === start.foods + 2 && now.kcal === start.kcal + 297 + 208, now.text)
+  await page.getByLabel('Search foods').fill('')
+  await settle(700)
+  check('what was just logged leads the recent foods', (await page.locator('[data-fuel="recent"] [data-food-row]').first().getAttribute('data-food-row')) === 'White rice, cooked')
   check('the last portion is remembered', (await foodRow('Chicken breast, cooked').innerText()).includes('180 g'))
 
   // Quick add: energy and macros without a food.

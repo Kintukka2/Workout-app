@@ -55,7 +55,13 @@ export function ExerciseLibrary({ stickyTop = 0 }: ExerciseLibraryProps) {
   const [query, setQuery] = useState(remembered.query)
   const [filters, setFilters] = useState<LibraryFilters>(remembered.filters)
   const [sort, setSort] = useUiPref<LibrarySort>('exercises.sort', 'popular')
-  const [creating, setCreating] = useState<string | null>(null)
+  const [creating, setCreating] = useState(false)
+  /** The name the new exercise starts with: what was searched for, when that found nothing. */
+  const [draftName, setDraftName] = useState('')
+  const startCreating = (name: string) => {
+    setDraftName(name)
+    setCreating(true)
+  }
 
   useEffect(() => {
     remembered = { query, filters }
@@ -91,7 +97,7 @@ export function ExerciseLibrary({ stickyTop = 0 }: ExerciseLibraryProps) {
   const create = async (input: CustomExerciseInput) => {
     try {
       const exercise = await exercisesRepo.createCustom(input)
-      setCreating(null)
+      setCreating(false)
       toast.success('Exercise created')
       void navigate(`/exercises/${exercise.id}`)
     } catch {
@@ -114,7 +120,7 @@ export function ExerciseLibrary({ stickyTop = 0 }: ExerciseLibraryProps) {
               if (event.key === 'Enter') event.currentTarget.blur()
             }}
           />
-          <IconButton label="New exercise" variant="soft" size="lg" className="size-12" onClick={() => setCreating('')}>
+          <IconButton label="New exercise" variant="soft" size="lg" className="size-12" onClick={() => startCreating('')}>
             <Plus />
           </IconButton>
         </div>
@@ -150,7 +156,7 @@ export function ExerciseLibrary({ stickyTop = 0 }: ExerciseLibraryProps) {
             }
             action={
               searching ? (
-                <Button leading={<Plus className="size-4" />} onClick={() => setCreating(query.trim())}>
+                <Button leading={<Plus className="size-4" />} onClick={() => startCreating(query.trim())}>
                   Create “{query.trim()}”
                 </Button>
               ) : (
@@ -188,8 +194,8 @@ export function ExerciseLibrary({ stickyTop = 0 }: ExerciseLibraryProps) {
         )}
       </div>
 
-      <Sheet open={creating !== null} onOpenChange={(open) => !open && setCreating(null)} title="New exercise" size="full">
-        {creating !== null ? <CustomExerciseForm initial={{ name: creating }} submitLabel="Create exercise" onSubmit={create} nested /> : null}
+      <Sheet open={creating} onOpenChange={setCreating} title="New exercise" size="full">
+        <CustomExerciseForm initial={{ name: draftName }} submitLabel="Create exercise" onSubmit={create} nested />
       </Sheet>
     </div>
   )

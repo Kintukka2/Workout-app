@@ -245,7 +245,7 @@ function RoutineDetail({ routine }: { routine: Routine }) {
       </div>
 
       <ActionSheet open={menuOpen} onOpenChange={setMenuOpen} title={routine.name} actions={actions} />
-      <MoveSheet routine={moving ? routine : null} folders={folders ?? []} onClose={() => setMoving(false)} />
+      <MoveSheet open={moving} onOpenChange={setMoving} routine={routine} folders={folders ?? []} />
     </Screen>
   )
 }

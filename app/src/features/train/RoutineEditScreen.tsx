@@ -355,8 +355,9 @@ function Editor({ routine, folderId }: { routine: Routine | null; folderId: stri
         />
       ) : null}
       <SupersetSheet
-        entryId={panelOpen && panel?.kind === 'superset' ? panel.entryId : null}
-        onClose={closePanel}
+        open={panelOpen && panel?.kind === 'superset'}
+        onOpenChange={setPanelOpen}
+        entryId={panel?.kind === 'superset' ? panel.entryId : undefined}
         exercises={draft.exercises}
         onChange={(partnerIds) =>
           panel && setDraft((current) => ({ ...current, exercises: setSupersetPartners(current.exercises, panel.entryId, partnerIds, newId) }))

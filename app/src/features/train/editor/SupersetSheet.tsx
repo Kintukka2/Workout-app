@@ -9,16 +9,17 @@ import { Sheet } from '@/ui/Sheet'
 import { supersetLetters } from '../supersets'
 
 export interface SupersetSheetProps {
-  /** The entry whose superset is being edited. `null` closes the sheet. */
-  entryId: string | null
-  onClose: () => void
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** The entry whose superset is being edited. */
+  entryId: string | undefined
   exercises: readonly RoutineExercise[]
   /** Called with the ids that should alternate with the entry: none dissolves its superset. */
   onChange: (partnerIds: string[]) => void
 }
 
 /** Choose which other exercises of the routine are done back to back with one of them. */
-export function SupersetSheet({ entryId, onClose, exercises, onChange }: SupersetSheetProps) {
+export function SupersetSheet({ open, onOpenChange, entryId, exercises, onChange }: SupersetSheetProps) {
   const index = useExerciseMap()
   const entry = exercises.find((item) => item.id === entryId)
   const letters = supersetLetters(exercises)
@@ -33,13 +34,13 @@ export function SupersetSheet({ entryId, onClose, exercises, onChange }: Superse
 
   return (
     <Sheet
-      open={entry !== undefined}
-      onOpenChange={(open) => !open && onClose()}
+      open={open && entry !== undefined}
+      onOpenChange={onOpenChange}
       title="Superset"
       description={entry ? `Done back to back with ${index.get(entry.exerciseId)?.name ?? 'this exercise'}, resting after the last.` : undefined}
       padded={false}
       footer={
-        <Button block onClick={onClose}>
+        <Button block onClick={() => onOpenChange(false)}>
           Done
         </Button>
       }

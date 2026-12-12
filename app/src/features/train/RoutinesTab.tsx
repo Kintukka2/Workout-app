@@ -29,6 +29,7 @@ import { RoutineCard } from './RoutineCard'
 import { typicalDurationSec } from './routineMath'
 import { FolderNameSheet, MoveSheet, ReorderSheet, type RoutineGroup } from './RoutineSheets'
 import { useLastKnown } from './useLastKnown'
+import { useSheetItem } from './useSheetItem'
 
 export interface RoutinesTabProps {
   /** Routines in display order; `undefined` while loading. */
@@ -53,10 +54,11 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
   const navigate = useNavigate()
   const folders = useLastKnown('folders', useFolders())
 
-  const [menuRoutine, setMenuRoutine] = useState<Routine | null>(null)
-  const [movingRoutine, setMovingRoutine] = useState<Routine | null>(null)
-  const [menuFolder, setMenuFolder] = useState<Folder | null>(null)
-  const [namingFolder, setNamingFolder] = useState<{ folder?: Folder } | null>(null)
+  const routineMenu = useSheetItem<Routine>()
+  const moving = useSheetItem<Routine>()
+  const folderMenu = useSheetItem<Folder>()
+  /** The folder being renamed, or `{}` for a new one. */
+  const naming = useSheetItem<{ folder?: Folder }>()
   const [reordering, setReordering] = useState(false)
 
   const groups = useMemo<RoutineGroup[] | undefined>(() => {
@@ -105,13 +107,13 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
     },
     { key: 'edit', label: 'Edit', icon: <Pencil />, onSelect: () => void navigate(`/train/routine/${routine.id}/edit`) },
     { key: 'duplicate', label: 'Duplicate', icon: <Copy />, onSelect: () => void duplicateRoutine(routine) },
-    { key: 'move', label: 'Move to folder', icon: <FolderInput />, onSelect: () => setMovingRoutine(routine) },
+    { key: 'move', label: 'Move to folder', icon: <FolderInput />, onSelect: () => moving.show(routine) },
     { key: 'delete', label: 'Delete', icon: <Trash2 />, danger: true, onSelect: () => void deleteRoutine(routine) },
   ]
 
   const folderActions = (folder: Folder): SheetAction[] => [
     { key: 'new', label: 'New routine here', icon: <Plus />, onSelect: () => newRoutine(folder) },
-    { key: 'rename', label: 'Rename', icon: <FolderPen />, onSelect: () => setNamingFolder({ folder }) },
+    { key: 'rename', label: 'Rename', icon: <FolderPen />, onSelect: () => naming.show({ folder }) },
     {
       key: 'delete',
       label: 'Delete folder',
@@ -127,7 +129,7 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
       key={routine.id}
       routine={routine}
       typicalSec={typical.get(routine.id)}
-      onMenu={setMenuRoutine}
+      onMenu={routineMenu.show}
       onStart={onStart}
       starting={startingId === routine.id}
     />
@@ -143,7 +145,7 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
         <Button size="sm" leading={<Plus className="size-4" />} onClick={() => newRoutine()}>
           Routine
         </Button>
-        <Button size="sm" variant="ghost" leading={<FolderPlus className="size-4" />} onClick={() => setNamingFolder({})}>
+        <Button size="sm" variant="ghost" leading={<FolderPlus className="size-4" />} onClick={() => naming.show({})}>
           Folder
         </Button>
         <span className="flex-1" />
@@ -181,7 +183,7 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
             key={folder.id}
             folder={folder}
             count={group.routines.length}
-            onMenu={() => setMenuFolder(folder)}
+            onMenu={() => folderMenu.show(folder)}
             onNewRoutine={() => newRoutine(folder)}
           >
             {group.routines.map(card)}
@@ -190,23 +192,19 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
       })}
 
       <ActionSheet
-        open={menuRoutine !== null}
-        onOpenChange={(open) => !open && setMenuRoutine(null)}
-        title={menuRoutine?.name ?? 'Routine'}
-        actions={menuRoutine ? routineActions(menuRoutine) : []}
+        open={routineMenu.open}
+        onOpenChange={routineMenu.setOpen}
+        title={routineMenu.item?.name ?? 'Routine'}
+        actions={routineMenu.item ? routineActions(routineMenu.item) : []}
       />
       <ActionSheet
-        open={menuFolder !== null}
-        onOpenChange={(open) => !open && setMenuFolder(null)}
-        title={menuFolder?.name ?? 'Folder'}
-        actions={menuFolder ? folderActions(menuFolder) : []}
+        open={folderMenu.open}
+        onOpenChange={folderMenu.setOpen}
+        title={folderMenu.item?.name ?? 'Folder'}
+        actions={folderMenu.item ? folderActions(folderMenu.item) : []}
       />
-      <MoveSheet routine={movingRoutine} folders={folders} onClose={() => setMovingRoutine(null)} />
-      <FolderNameSheet
-        open={namingFolder !== null}
-        onOpenChange={(open) => !open && setNamingFolder(null)}
-        folder={namingFolder?.folder}
-      />
+      <MoveSheet open={moving.open} onOpenChange={moving.setOpen} routine={moving.item} folders={folders} />
+      <FolderNameSheet open={naming.open} onOpenChange={naming.setOpen} folder={naming.item?.folder} />
       <ReorderSheet open={reordering} onOpenChange={setReordering} groups={groups} />
     </div>
   )

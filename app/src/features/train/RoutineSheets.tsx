@@ -29,7 +29,14 @@ export interface FolderNameSheetProps {
 export function FolderNameSheet({ open, onOpenChange, folder, onSaved }: FolderNameSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title={folder ? 'Rename folder' : 'New folder'}>
-      {open ? <FolderNameForm folder={folder} onDone={(id) => { onOpenChange(false); if (id) onSaved?.(id) }} /> : null}
+      {/* Mounted with the sheet, so each opening starts from the folder's current name. */}
+      <FolderNameForm
+        folder={folder}
+        onDone={(id) => {
+          onOpenChange(false)
+          if (id) onSaved?.(id)
+        }}
+      />
     </Sheet>
   )
 }
@@ -86,17 +93,18 @@ function FolderNameForm({ folder, onDone }: { folder: Folder | undefined; onDone
 // --- move ------------------------------------------------------------------------
 
 export interface MoveSheetProps {
-  /** The routine to move. `null` closes the sheet. */
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** The routine to move. */
   routine: Routine | null
   folders: readonly Folder[]
-  onClose: () => void
 }
 
 /** Choose the folder a routine lives in, or make a new one for it. */
-export function MoveSheet({ routine, folders, onClose }: MoveSheetProps) {
+export function MoveSheet({ open, onOpenChange, routine, folders }: MoveSheetProps) {
   return (
-    <Sheet open={routine !== null} onOpenChange={(open) => !open && onClose()} title="Move to folder" description={routine?.name} padded={false}>
-      {routine ? <MoveList routine={routine} folders={folders} onClose={onClose} /> : null}
+    <Sheet open={open && routine !== null} onOpenChange={onOpenChange} title="Move to folder" description={routine?.name} padded={false}>
+      {routine ? <MoveList routine={routine} folders={folders} onClose={() => onOpenChange(false)} /> : null}
     </Sheet>
   )
 }
@@ -204,7 +212,8 @@ export interface ReorderSheetProps {
 export function ReorderSheet({ open, onOpenChange, groups }: ReorderSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title="Reorder" description="Drag by the grip. Changes save as you go." size="full">
-      {open ? <ReorderLists initial={groups} /> : null}
+      {/* Mounted with the sheet: it takes the order as it is when the sheet opens. */}
+      <ReorderLists initial={groups} />
     </Sheet>
   )
 }

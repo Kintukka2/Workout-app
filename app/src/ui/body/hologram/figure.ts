@@ -1,0 +1,427 @@
+/**
+ * The procedural body behind BodyHologram.
+ *
+ * The figure is an implicit surface built from round cones (capsules with two
+ * radii) and ellipsoids. Each primitive has its own softness and they are
+ * summed as soft objects:
+ *
+ *   S(p) = Σ exp(-dᵢ(p) / kᵢ)      surface where S = 1, inside where S > 1
+ *
+ * dᵢ is the distance to primitive i and kᵢ how far it melts into its
+ * neighbours. The sum is symmetric, so there is no blend order to get wrong,
+ * and a primitive more than a few k away contributes nothing, which lets the
+ * sampler skip most of the body at any one point.
+ *
+ * Only the body's left half (x ≥ 0) is modelled; the field is evaluated at
+ * |x|. Units are metres, y is up, the figure faces +z and stands on y = 0.
+ * Numbers in, numbers out: no DOM and no three.js, so it runs in a unit test.
+ */
+import type { SegmentId } from '../geometry'
+
+/** Order of the data segments. A point's region code is its index here plus one; 0 is head and neck. */
+export const SEGMENT_IDS: readonly SegmentId[] = ['right_arm', 'left_arm', 'torso', 'right_leg', 'left_leg']
+
+/** Number of region codes: head and neck, then the five segments. */
+export const REGION_COUNT = 6
+
+export const PART_NONE = 0
+export const PART_TORSO = 1
+export const PART_ARM = 2
+export const PART_LEG = 3
+
+/** Region code of a point on a primitive of `part` at lateral position `x`. The body's left is +x. */
+export function regionOf(part: number, x: number): number {
+  if (part === PART_TORSO) return 3
+  if (part === PART_ARM) return x < 0 ? 1 : 2
+  if (part === PART_LEG) return x < 0 ? 4 : 5
+  return 0
+}
+
+/** Multipliers on the figure's radii. 1 is the reference athletic build. */
+export interface HologramBuild {
+  /** Shoulder breadth and upper chest. */
+  shoulders?: number
+  /** Waist girth, and a share of the hips. */
+  waist?: number
+  /** Girth of arms and legs. */
+  limbs?: number
+}
+
+export const BUILD_MIN = 0.8
+export const BUILD_MAX = 1.2
+
+const clampBuild = (value: number | undefined) => {
+  if (value == null || !Number.isFinite(value)) return 1
+  return Math.round(Math.min(BUILD_MAX, Math.max(BUILD_MIN, value)) * 100) / 100
+}
+
+/** Defaults filled in, clamped to 0.8–1.2 and rounded to 0.01 so equal builds share one point cloud. */
+export function normalizeBuild(build?: HologramBuild | null): Required<HologramBuild> {
+  return { shoulders: clampBuild(build?.shoulders), waist: clampBuild(build?.waist), limbs: clampBuild(build?.limbs) }
+}
+
+export function buildKey(build?: HologramBuild | null): string {
+  const b = normalizeBuild(build)
+  return `${b.shoulders}/${b.waist}/${b.limbs}`
+}
+
+// ── Primitives ──────────────────────────────────────────────────────────────
+
+/*
+ * One primitive is a round cone along its local x axis, from 0 to `len`, with
+ * radius `ra` at the start and `rb` at the end (a sphere when `len` is 0).
+ * `M` takes a world offset from `o` into that local frame; a stretched frame
+ * gives ellipsoids and flattened sections. `lip` scales the local distance
+ * back so that it never overestimates the world distance.
+ */
+const O = 0 // origin, 3
+const M = 3 // world → local, 9, row major
+const LEN = 12
+const RA = 13
+const RB = 14
+const SIN = 15 // (ra - rb) / len
+const COS = 16
+const A2 = 17 // len² - (ra - rb)²
+const C2 = 18 // sign(ra - rb) · (ra - rb)²
+const LIP = 19
+const K = 20
+const INV_K = 21
+export const STRIDE = 22
+
+export interface Figure {
+  /** Number of primitives. */
+  count: number
+  /** `count` × STRIDE numbers. */
+  data: Float64Array
+  /** PART_* of each primitive. */
+  part: Uint8Array
+  /** Every primitive index, for evaluating without culling. */
+  all: Int32Array
+  /** Total height in metres. */
+  height: number
+}
+
+type V3 = readonly [number, number, number]
+
+const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
+const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+const mul = (a: V3, s: number): V3 => [a[0] * s, a[1] * s, a[2] * s]
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+const unit = (a: V3): V3 => mul(a, 1 / Math.hypot(a[0], a[1], a[2]))
+/** `a` plus `b` scaled: a point reached by walking `s` along `b`. */
+const along = (a: V3, b: V3, s: number): V3 => add(a, mul(b, s))
+
+/** Orthonormal frame whose first axis is `u` and whose second leans towards `hint`. */
+function frame(u: V3, hint: V3): [V3, V3, V3] {
+  const e0 = unit(u)
+  let v = sub(hint, mul(e0, dot(hint, e0)))
+  if (Math.hypot(v[0], v[1], v[2]) < 1e-6) v = Math.abs(e0[1]) < 0.9 ? cross(e0, [0, 1, 0]) : cross(e0, [1, 0, 0])
+  const e1 = unit(v)
+  return [e0, e1, cross(e0, e1)]
+}
+
+class Builder {
+  private rows: number[] = []
+  private parts: number[] = []
+
+  private push(part: number, k: number, o: V3, axes: [V3, V3, V3], scale: V3, len: number, ra: number, rb: number, lip: number) {
+    const rr = ra - rb
+    const sin = len > 0 ? rr / len : 0
+    this.rows.push(
+      o[0], o[1], o[2],
+      axes[0][0] * scale[0], axes[0][1] * scale[0], axes[0][2] * scale[0],
+      axes[1][0] * scale[1], axes[1][1] * scale[1], axes[1][2] * scale[1],
+      axes[2][0] * scale[2], axes[2][1] * scale[2], axes[2][2] * scale[2],
+      len, ra, rb, sin, Math.sqrt(Math.max(0, 1 - sin * sin)), len * len - rr * rr, Math.sign(rr) * rr * rr, lip, k, 1 / k,
+    )
+    this.parts.push(part)
+  }
+
+  /**
+   * Round cone from `a` (radius `ra`) to `b` (radius `rb`). `flat` squashes the
+   * cross-section along a direction: 0.7 leaves 70% of the radius there.
+   */
+  cone(part: number, k: number, a: V3, b: V3, ra: number, rb: number, flat?: { along: V3; ratio: number }) {
+    const axis = sub(b, a)
+    const len = Math.hypot(axis[0], axis[1], axis[2])
+    // A cone whose larger end swallows the smaller one is just a sphere.
+    if (len <= Math.abs(ra - rb) + 1e-9) {
+      const big = ra >= rb ? a : b
+      this.push(part, k, big, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [1, 1, 1], 0, Math.max(ra, rb), Math.max(ra, rb), 1)
+      return
+    }
+    const ratio = flat?.ratio ?? 1
+    const axes = frame(axis, flat?.along ?? [0, 0, 1])
+    this.push(part, k, a, axes, [1, 1 / ratio, 1], len, ra, rb, Math.min(1, ratio))
+  }
+
+  /** Ellipsoid at `c` with `radii` along `u`, then towards `v`, then across both. Axis-aligned by default. */
+  blob(part: number, k: number, c: V3, radii: V3, u: V3 = [1, 0, 0], v: V3 = [0, 1, 0]) {
+    const axes = frame(u, v)
+    this.push(part, k, c, axes, [1 / radii[0], 1 / radii[1], 1 / radii[2]], 0, 1, 1, Math.min(radii[0], radii[1], radii[2]))
+  }
+
+  build(height: number): Figure {
+    const count = this.parts.length
+    return {
+      count,
+      data: Float64Array.from(this.rows),
+      part: Uint8Array.from(this.parts),
+      all: Int32Array.from({ length: count }, (_, i) => i),
+      height,
+    }
+  }
+}
+
+/** Standing height of the reference figure, metres. */
+export const FIGURE_HEIGHT = 1.8
+
+/**
+ * The body in a relaxed stand: feet under the hips, arms hanging a little away
+ * from the trunk, palms turned in. Proportions are those of an athletic adult
+ * 1.80 m tall; `build` scales shoulder breadth, waist and limb girth.
+ */
+export function createFigure(build?: HologramBuild | null): Figure {
+  const { shoulders: S, waist: W, limbs: L } = normalizeBuild(build)
+  const b = new Builder()
+
+  // How strongly each build factor reaches the neighbouring parts.
+  const chest = 1 + 0.55 * (S - 1)
+  const ribs = 1 + 0.7 * (W - 1)
+  const hips = 1 + 0.45 * (W - 1)
+  const belly = 1 + 0.5 * (W - 1)
+  const ends = 1 + 0.3 * (L - 1) // hands and feet follow the limbs only a little
+  const seat = 1 + 0.35 * (L - 1) + 0.25 * (W - 1)
+
+  const Z: V3 = [0, 0, 1]
+
+  // ── Trunk ────────────────────────────────────────────────────────────────
+  b.blob(PART_TORSO, 0.014, [0, 0.975, -0.004], [0.163 * hips, 0.125, 0.104 * belly])
+  b.cone(PART_TORSO, 0.014, [0, 1.02, 0.002], [0, 1.15, 0], 0.143 * hips, 0.131 * W, { along: Z, ratio: 0.7 * belly })
+  b.cone(PART_TORSO, 0.014, [0, 1.15, 0], [0, 1.33, -0.014], 0.133 * ribs, 0.151 * chest, { along: Z, ratio: 0.72 })
+  // Chest and upper back give the trunk its depth in profile.
+  b.blob(PART_TORSO, 0.011, [0.074 * chest, 1.318, 0.058], [0.086 * chest, 0.064, 0.045], [0.95, 0, -0.3], [0, 1, 0])
+  b.blob(PART_TORSO, 0.012, [0.086 * chest, 1.3, -0.082], [0.09 * chest, 0.125, 0.044], [0.96, 0, 0.27], [0, 1, 0])
+  // Shoulder girdle and the slope from the neck.
+  const shoulderX = 0.188 * S
+  b.cone(PART_TORSO, 0.012, [0, 1.438, -0.014], [shoulderX - 0.03, 1.436, -0.014], 0.05, 0.046)
+  b.cone(PART_TORSO, 0.011, [0.03, 1.53, -0.032], [shoulderX - 0.05, 1.468, -0.03], 0.036, 0.034)
+  b.blob(PART_TORSO, 0.012, [0.076, 0.952, -0.07], [0.086 * seat, 0.096, 0.072 * seat])
+
+  // ── Neck and head ────────────────────────────────────────────────────────
+  b.cone(PART_NONE, 0.009, [0, 1.46, -0.024], [0, 1.605, -0.002], 0.057, 0.05)
+  b.blob(PART_NONE, 0.008, [0, 1.71, -0.01], [0.0775, 0.092, 0.097])
+  b.cone(PART_NONE, 0.009, [0, 1.672, 0.03], [0, 1.602, 0.05], 0.06, 0.034, { along: [1, 0, 0], ratio: 0.92 })
+  b.cone(PART_NONE, 0.005, [0, 1.69, 0.082], [0, 1.66, 0.1], 0.01, 0.012)
+
+  // ── Leg ──────────────────────────────────────────────────────────────────
+  b.cone(PART_LEG, 0.011, [0.09, 0.9, 0], [0.099, 0.515, 0.014], 0.086 * L, 0.056 * L)
+  b.cone(PART_LEG, 0.009, [0.099, 0.5, 0.01], [0.106, 0.1, -0.012], 0.053 * L, 0.034 * L)
+  b.blob(PART_LEG, 0.009, [0.103, 0.36, -0.03], [0.05 * L, 0.115, 0.05 * L])
+  b.cone(PART_LEG, 0.007, [0.106, 0.085, -0.008], [0.112, 0.04, 0.09], 0.035 * ends, 0.03 * ends)
+  b.blob(PART_LEG, 0.007, [0.105, 0.04, -0.04], [0.035 * ends, 0.04, 0.045 * ends])
+  b.blob(PART_LEG, 0.006, [0.115, 0.02, 0.135], [0.062 * ends, 0.02, 0.05 * ends], [0.14, 0, 0.99], [0, 1, 0])
+
+  // ── Arm ──────────────────────────────────────────────────────────────────
+  const shoulder: V3 = [shoulderX, 1.437, -0.012]
+  const elbow: V3 = [shoulderX + 0.086, 1.135, -0.006]
+  const wrist: V3 = [shoulderX + 0.128, 0.885, 0.04]
+  b.blob(PART_ARM, 0.011, [shoulderX + 0.01, 1.42, -0.012], [0.08, 0.06 * (1 + 0.5 * (L - 1)), 0.064], [0.2, -0.98, 0], [1, 0, 0])
+  b.cone(PART_ARM, 0.009, along(shoulder, unit(sub(elbow, shoulder)), 0.05), elbow, 0.05 * L, 0.039 * L)
+  // The hand hangs with the thumb forward and the palm turned in towards the thigh.
+  const handDown = unit([0.06, -0.985, 0.16])
+  const [, handWide, palmIn] = frame(handDown, [-0.35, 0, 0.94])
+  b.cone(PART_ARM, 0.008, along(elbow, unit(sub(wrist, elbow)), 0.018), wrist, 0.0445 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 })
+  b.blob(PART_ARM, 0.005, along(wrist, handDown, 0.05), [0.052, 0.041 * ends, 0.015 * ends], handDown, handWide)
+  const curl = unit(add(handDown, mul(palmIn, 0.22)))
+  b.blob(PART_ARM, 0.004, add(along(wrist, handDown, 0.127), mul(palmIn, 0.008)), [0.054, 0.034 * ends, 0.0115 * ends], curl, handWide)
+  b.cone(
+    PART_ARM,
+    0.004,
+    add(along(wrist, handDown, 0.025), mul(handWide, 0.03)),
+    add(add(along(wrist, handDown, 0.095), mul(handWide, 0.055)), mul(palmIn, 0.004)),
+    0.0135 * ends,
+    0.0095 * ends,
+  )
+
+  return b.build(FIGURE_HEIGHT)
+}
+
+// ── Field ───────────────────────────────────────────────────────────────────
+
+/**
+ * Lower bound of the distance from a point to primitive `i` (negative inside).
+ * `x` must already be mirrored into the modelled half (x ≥ 0).
+ */
+export function primitiveDistance(data: Float64Array, i: number, x: number, y: number, z: number): number {
+  const p = i * STRIDE
+  const dx = x - data[p + O]
+  const dy = y - data[p + O + 1]
+  const dz = z - data[p + O + 2]
+  const s = data[p + M] * dx + data[p + M + 1] * dy + data[p + M + 2] * dz
+  const ly = data[p + M + 3] * dx + data[p + M + 4] * dy + data[p + M + 5] * dz
+  const lz = data[p + M + 6] * dx + data[p + M + 7] * dy + data[p + M + 8] * dz
+  const q = ly * ly + lz * lz
+  const len = data[p + LEN]
+  if (len === 0) return (Math.sqrt(q + s * s) - data[p + RA]) * data[p + LIP]
+  const t = s - len
+  const kq = data[p + C2] * q
+  const a2 = data[p + A2]
+  if (a2 * t * Math.abs(t) > kq) return (Math.sqrt(q + t * t) - data[p + RB]) * data[p + LIP]
+  if (a2 * s * Math.abs(s) < kq) return (Math.sqrt(q + s * s) - data[p + RA]) * data[p + LIP]
+  return (Math.sqrt(q) * data[p + COS] + s * data[p + SIN] - data[p + RA]) * data[p + LIP]
+}
+
+/** Softness of primitive `i`, metres. */
+export function primitiveSoftness(data: Float64Array, i: number): number {
+  return data[i * STRIDE + K]
+}
+
+/**
+ * S at a point: above 1 inside the body, below 1 outside. `list` restricts
+ * the sum to the first `n` primitive indices it holds.
+ */
+export function density(figure: Figure, x: number, y: number, z: number, list: Int32Array = figure.all, n: number = list.length): number {
+  const data = figure.data
+  const ax = Math.abs(x)
+  let sum = 0
+  for (let j = 0; j < n; j++) {
+    const i = list[j]
+    sum += Math.exp(-primitiveDistance(data, i, ax, y, z) * data[i * STRIDE + INV_K])
+  }
+  return sum
+}
+
+/** Slots of the array `sampleField` writes. */
+export const F_LOG = 0 // ln S: 0 on the surface, positive inside
+export const F_GX = 1 // gradient of ln S
+export const F_GY = 2
+export const F_GZ = 3
+export const F_PART = 4 // PART_* of the primitive that owns the point
+export const F_SOFT = 5 // softness around the point, metres: -F_SOFT · F_LOG estimates the distance
+export const FIELD_SIZE = 6
+
+/**
+ * The field with its gradient at a point, written into `out` (see the F_*
+ * slots). The gradient of ln S points into the body; its negative, normalised,
+ * is the surface normal. The gradient is analytic, so one call costs little
+ * more than `density`.
+ */
+export function sampleField(
+  figure: Figure,
+  x: number,
+  y: number,
+  z: number,
+  out: Float64Array,
+  list: Int32Array = figure.all,
+  n: number = list.length,
+): void {
+  const data = figure.data
+  const side = x < 0 ? -1 : 1
+  const ax = x * side
+  let sum = 0
+  let gx = 0
+  let gy = 0
+  let gz = 0
+  let soft = 0
+  let best = -1
+  let bestWeight = 0
+
+  for (let j = 0; j < n; j++) {
+    const i = list[j]
+    const p = i * STRIDE
+    const dx = ax - data[p + O]
+    const dy = y - data[p + O + 1]
+    const dz = z - data[p + O + 2]
+    const m0 = data[p + M]
+    const m1 = data[p + M + 1]
+    const m2 = data[p + M + 2]
+    const m3 = data[p + M + 3]
+    const m4 = data[p + M + 4]
+    const m5 = data[p + M + 5]
+    const m6 = data[p + M + 6]
+    const m7 = data[p + M + 7]
+    const m8 = data[p + M + 8]
+    const s = m0 * dx + m1 * dy + m2 * dz
+    const ly = m3 * dx + m4 * dy + m5 * dz
+    const lz = m6 * dx + m7 * dy + m8 * dz
+    const q = ly * ly + lz * lz
+    const len = data[p + LEN]
+
+    // Local distance and its unit gradient (n0 along the axis, n1 and n2 across).
+    let d: number
+    let n0: number
+    let n1: number
+    let n2: number
+    const t = s - len
+    const kq = data[p + C2] * q
+    const a2 = data[p + A2]
+    if (len === 0 || a2 * s * Math.abs(s) < kq) {
+      const r = Math.sqrt(q + s * s)
+      const inv = r > 1e-12 ? 1 / r : 0
+      d = r - data[p + RA]
+      n0 = s * inv
+      n1 = ly * inv
+      n2 = lz * inv
+    } else if (a2 * t * Math.abs(t) > kq) {
+      const r = Math.sqrt(q + t * t)
+      const inv = r > 1e-12 ? 1 / r : 0
+      d = r - data[p + RB]
+      n0 = t * inv
+      n1 = ly * inv
+      n2 = lz * inv
+    } else {
+      const r = Math.sqrt(q)
+      const cos = data[p + COS]
+      const inv = r > 1e-12 ? cos / r : 0
+      d = r * cos + s * data[p + SIN] - data[p + RA]
+      n0 = data[p + SIN]
+      n1 = ly * inv
+      n2 = lz * inv
+    }
+
+    const lip = data[p + LIP]
+    const invK = data[p + INV_K]
+    const weight = Math.exp(-d * lip * invK)
+    const c = weight * lip * invK
+    sum += weight
+    gx -= c * (m0 * n0 + m3 * n1 + m6 * n2)
+    gy -= c * (m1 * n0 + m4 * n1 + m7 * n2)
+    gz -= c * (m2 * n0 + m5 * n1 + m8 * n2)
+    soft += weight * data[p + K]
+    if (weight > bestWeight) {
+      bestWeight = weight
+      best = i
+    }
+  }
+
+  if (sum > 0) {
+    const inv = 1 / sum
+    out[F_LOG] = Math.log(sum)
+    out[F_GX] = gx * inv * side
+    out[F_GY] = gy * inv
+    out[F_GZ] = gz * inv
+    out[F_SOFT] = soft * inv
+  } else {
+    out[F_LOG] = -Infinity
+    out[F_GX] = 0
+    out[F_GY] = 0
+    out[F_GZ] = 0
+    out[F_SOFT] = 0
+  }
+  out[F_PART] = best < 0 ? PART_NONE : figure.part[best]
+}
+
+const scratch = new Float64Array(FIELD_SIZE)
+
+/**
+ * Signed distance estimate in metres: negative inside, zero on the surface.
+ * Close to the true distance near the surface; further away it is only a
+ * guide.
+ */
+export function distance(figure: Figure, x: number, y: number, z: number): number {
+  sampleField(figure, x, y, z, scratch)
+  if (scratch[F_LOG] === -Infinity) return Infinity
+  return -scratch[F_SOFT] * scratch[F_LOG]
+}

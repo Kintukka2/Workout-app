@@ -216,7 +216,7 @@ function ExerciseDetail({ exercise }: { exercise: Exercise }) {
       </Sheet>
 
       <Sheet open={editing} onOpenChange={setEditing} title="Edit exercise" size="full">
-        {editing ? <CustomExerciseForm initial={exercise} submitLabel="Save changes" onSubmit={saveEdit} nested /> : null}
+        <CustomExerciseForm initial={exercise} submitLabel="Save changes" onSubmit={saveEdit} nested />
       </Sheet>
     </Screen>
   )

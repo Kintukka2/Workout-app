@@ -100,6 +100,7 @@ interface ProgramDetailProps {
 
 function ProgramDetail({ view, stored, templateId, active, allPrograms }: ProgramDetailProps) {
   const navigate = useNavigate()
+  const { id: routeId } = useParams()
   const starter = useWorkoutStarter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -163,8 +164,10 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
     try {
       await removeProgram(stored, { keepRoutines })
       toast('Program removed')
-      // A template stays viewable; anything else has nothing left to show.
-      if (!templateId || !getProgramTemplate(templateId)) void navigate('/train?tab=programs', { replace: true })
+      // A built-in program stays on show under its template; anything else has nothing left to show.
+      const isTemplate = templateId !== undefined && getProgramTemplate(templateId) !== undefined
+      if (!isTemplate) void navigate('/train?tab=programs', { replace: true })
+      else if (routeId !== templateId) void navigate(`/train/program/${templateId}`, { replace: true })
     } catch {
       toast.error('Could not remove the program')
     }

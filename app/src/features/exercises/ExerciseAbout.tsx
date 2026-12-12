@@ -215,7 +215,8 @@ export function ExerciseAbout({ exercise, meta }: ExerciseAboutProps) {
 function NoteSheet({ open, onOpenChange, exerciseId, note }: { open: boolean; onOpenChange: (open: boolean) => void; exerciseId: string; note: string }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title="Pinned note" description="Shown with this exercise wherever it appears.">
-      {open ? <NoteForm exerciseId={exerciseId} note={note} onDone={() => onOpenChange(false)} /> : null}
+      {/* Mounted with the sheet, so each opening starts from the saved note. */}
+      <NoteForm exerciseId={exerciseId} note={note} onDone={() => onOpenChange(false)} />
     </Sheet>
   )
 }

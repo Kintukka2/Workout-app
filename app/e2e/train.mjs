@@ -429,6 +429,7 @@ async function buildRoutine(name, { customName }) {
 
   const cards = page.getByTestId('editor-exercise')
   check('the picked exercises are in the routine, in order', (await cards.count()) === 4 && /Bench Press \(Barbell\)/.test(await cards.first().innerText()), `${await cards.count()} cards`)
+  await toastsGone()
   await shot('editor-filled')
 
   // First exercise: the per-exercise defaults arrived with it.
@@ -687,6 +688,152 @@ async function addProgram({ switching }) {
   await app(async ({ useActiveWorkout }) => useActiveWorkout.getState().discard())
 }
 
+/** The smaller actions: folders, an existing routine edited, a custom exercise changed and removed, a program stopped. */
+async function housekeeping() {
+  // Folders: create, rename, delete.
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(400)
+  await page.getByRole('button', { name: 'Folder', exact: true }).tap()
+  await wait(600)
+  await page.getByLabel('Folder name').fill('Deload')
+  await shot('folder-new-sheet')
+  await page.getByRole('button', { name: 'Create folder' }).tap()
+  await wait(800)
+  const folder = page.getByRole('region', { name: 'Deload' })
+  check('a folder is created, empty', (await folder.count()) === 1 && (await folder.getByText('No routines in this folder.').isVisible()))
+  await page.getByRole('button', { name: 'Actions for the folder Deload' }).tap()
+  await wait(600)
+  await shot('folder-actions-sheet')
+  await page.getByRole('menuitem', { name: 'Rename' }).tap()
+  await wait(700)
+  await page.getByLabel('Folder name').fill('Easy weeks')
+  await page.getByRole('button', { name: 'Save name' }).tap()
+  await wait(800)
+  check('a folder is renamed', (await page.getByRole('region', { name: 'Easy weeks' }).count()) === 1)
+  await page.getByRole('button', { name: 'Actions for the folder Easy weeks' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Delete folder' }).tap()
+  await wait(600)
+  await page.getByRole('button', { name: 'Delete folder' }).tap()
+  await wait(800)
+  check('a folder is deleted', (await page.getByRole('region', { name: 'Easy weeks' }).count()) === 0)
+
+  // An existing routine: change its name and a set count, save, and see the routine screen follow.
+  await page.getByRole('region', { name: 'Extras' }).getByRole('link', { name: 'Open Arms and abs' }).tap()
+  await page.waitForURL(/\/train\/routine\/[^/]+$/)
+  await wait(900)
+  await page.getByRole('link', { name: 'Edit routine' }).tap()
+  await page.waitForURL('**/edit')
+  await wait(700)
+  await page.getByLabel('Name').fill('Arms, quickly')
+  await page.getByTestId('editor-exercise').first().tap()
+  await wait(600)
+  await page.getByRole('button', { name: 'Decrease Working sets' }).tap()
+  await wait(300)
+  await page.getByRole('button', { name: 'Save' }).tap()
+  await page.waitForURL(/\/train\/routine\/[^/]+$/)
+  await wait(1200)
+  check('an edited routine goes back to its screen with the changes', (await page.getByRole('heading', { name: 'Arms, quickly' }).isVisible()) && (await page.getByText(/2 × 10–12/).first().isVisible()))
+
+  // From the routine screen: duplicate (which opens the copy), then delete the copy.
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Duplicate' }).tap()
+  await wait(1200)
+  check('duplicating from the routine opens the copy', await page.getByRole('heading', { name: 'Arms, quickly copy' }).isVisible())
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Delete' }).tap()
+  await page.waitForURL('**/train')
+  await wait(800)
+  check('deleting from the routine returns to Train', pathname() === '/train' && (await page.getByRole('heading', { name: 'Arms, quickly copy' }).count()) === 0)
+  await toastsGone()
+
+  // A custom exercise: favourite, edit, hide and show, delete.
+  const customId = await app(async ({ exercisesRepo }) => (await exercisesRepo.listCustom()).find((exercise) => exercise.name === 'Kettlebell Hike Pass')?.id)
+  await open(`/exercises/${customId}`)
+  await page.getByRole('button', { name: 'Add to favourites' }).tap()
+  await wait(500)
+  check('an exercise is marked as a favourite', (await page.getByRole('button', { name: 'Remove from favourites' }).count()) === 1)
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await shot('exercise-actions-sheet')
+  await page.getByRole('menuitem', { name: 'Edit exercise' }).tap()
+  await wait(700)
+  await page.getByLabel('Name').fill('Kettlebell Hike')
+  await shot('exercise-edit-sheet')
+  await page.getByRole('button', { name: 'Save changes' }).tap()
+  await wait(900)
+  check('a custom exercise is renamed', await page.getByRole('heading', { name: 'Kettlebell Hike', exact: true }).isVisible())
+  await toastsGone()
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Hide from the library' }).tap()
+  await wait(700)
+  const hidden = await app(async ({ exercisesRepo }, id) => (await exercisesRepo.getMeta(id))?.hidden, customId)
+  check('an exercise is hidden', hidden === true)
+  await page.locator('[data-sonner-toast]').getByRole('button', { name: 'Undo' }).tap()
+  await wait(600)
+  const shown = await app(async ({ exercisesRepo }, id) => (await exercisesRepo.getMeta(id))?.hidden, customId)
+  check('and shown again by undo', shown === false)
+  await toastsGone()
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Delete exercise' }).tap()
+  await wait(600)
+  await page.getByRole('button', { name: 'Delete', exact: true }).tap()
+  await page.waitForURL('**/train')
+  await wait(800)
+  const gone = await app(async ({ exercisesRepo }, id) => !(await exercisesRepo.listCustom()).some((exercise) => exercise.id === id), customId)
+  check('an unused custom exercise is deleted', gone)
+
+  // Favourites get their own filter chip once there is one.
+  await app(async ({ exercisesRepo }) => exercisesRepo.setFavorite('barbell-squat', true))
+  await open('/train?tab=exercises')
+  await page.getByRole('button', { name: 'Favourites' }).tap()
+  await wait(500)
+  const favourites = await libraryRows().allInnerTexts()
+  check('the favourites chip narrows the library', favourites.length > 0 && favourites.length < 20 && favourites.some((text) => text.startsWith('Squat (Barbell)')), `${favourites.length} rows`)
+  await page.getByRole('button', { name: 'Favourites' }).tap()
+
+  // The running program: skip a session, stop it, start it again, remove it keeping its routines.
+  const programId = await app(async ({ programsRepo }) => (await programsRepo.getActive())?.programId)
+  await open(`/train/program/${programId}`)
+  const before = await app(async ({ programsRepo }) => (await programsRepo.getActive())?.dayIndex)
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Skip this session' }).tap()
+  await wait(800)
+  const after = await app(async ({ programsRepo }) => (await programsRepo.getActive())?.dayIndex)
+  check('a program session is skipped', after !== before, `${before} -> ${after}`)
+  await toastsGone()
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Stop the program' }).tap()
+  await wait(800)
+  check('a program is stopped but kept', (await page.getByRole('button', { name: 'Make it the active program' }).isVisible()) && (await page.getByText('Added', { exact: true }).isVisible()))
+  await toastsGone()
+  await shot('program-added-not-running')
+  await page.getByRole('button', { name: 'Make it the active program' }).tap()
+  await wait(900)
+  check('and made active again', await page.getByText('Active', { exact: true }).isVisible())
+  await toastsGone()
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Remove, keep its routines' }).tap()
+  await wait(600)
+  await page.getByRole('button', { name: 'Remove', exact: true }).tap()
+  await wait(1000)
+  const left = await app(async ({ programsRepo, routinesRepo }, id) => ({
+    program: Boolean(await programsRepo.get(id)),
+    running: Boolean(await programsRepo.getActive()),
+    routines: (await routinesRepo.list()).filter((routine) => routine.name.startsWith('Full Body')).length,
+  }), programId)
+  check('a program is removed and its routines kept', !left.program && !left.running && left.routines === 3, JSON.stringify(left))
+  check('the template is still on show, ready to add again', await page.getByRole('button', { name: 'Add program' }).isVisible())
+}
+
 // ── Pass 1: demo data ───────────────────────────────────────────────────────
 
 if (!ONLY || ONLY === 'demo') {
@@ -740,6 +887,8 @@ if (!ONLY || ONLY === 'demo') {
   check('the program can be moved to another session', position?.[0] === 1 && position?.[1] === 1, JSON.stringify(position))
   await toastsGone()
   await shotFull('program-moved')
+
+  await housekeeping()
 }
 
 // ── Pass 2: empty database ──────────────────────────────────────────────────

@@ -206,21 +206,23 @@ export function createFigure(build?: HologramBuild | null): Figure {
   b.cone(PART_TORSO, 0.014, [0, 1.02, 0.002], [0, 1.15, 0], 0.141 * hips, 0.129 * W, { along: Z, ratio: 0.7 * belly })
   b.cone(PART_TORSO, 0.014, [0, 1.15, 0], [0, 1.33, -0.014], 0.131 * ribs, 0.146 * chest, { along: Z, ratio: 0.73 })
   // Chest and upper back give the trunk its depth in profile.
-  b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.33, 0.06], [0.084 * chest, 0.07, 0.037], [0.95, 0, -0.3], Y)
+  b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.33, 0.057], [0.084 * chest, 0.07, 0.035], [0.95, 0, -0.3], Y)
   b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.315, -0.08], [0.078 * chest, 0.118, 0.044], [0.96, 0, 0.27], Y)
   // Shoulder girdle, and the slope of the trapezius from the neck.
   const shoulderX = 0.178 * S
   b.cone(PART_TORSO, 0.012, [0, 1.44, -0.014], [shoulderX - 0.028, 1.438, -0.014], 0.05, 0.045)
   b.cone(PART_TORSO, 0.011, [0.026, 1.542, -0.03], [shoulderX - 0.045, 1.474, -0.028], 0.04, 0.035)
   b.blob(PART_TORSO, 0.011, [0, 1.5, -0.044], [0.062, 0.062, 0.044])
+  b.blob(PART_TORSO, 0.011, [0, 1.452, 0.004], [0.085, 0.045, 0.058]) // collar: the trunk ends where the neck begins
   b.blob(PART_TORSO, 0.012, [0.074, 0.94, -0.064], [0.082 * seat, 0.096, 0.064 * seat])
 
   // ── Neck and head ────────────────────────────────────────────────────────
-  b.cone(PART_NONE, 0.009, [0, 1.47, -0.026], [0, 1.612, -0.006], 0.06, 0.053)
-  b.blob(PART_NONE, 0.008, [0, 1.715, -0.012], [0.078, 0.088, 0.097])
-  b.blob(PART_NONE, 0.008, [0, 1.655, 0.02], [0.066, 0.084, 0.07])
-  b.cone(PART_NONE, 0.007, [0, 1.63, 0.026], [0, 1.595, 0.052], 0.055, 0.034)
-  b.cone(PART_NONE, 0.004, [0, 1.69, 0.087], [0, 1.664, 0.099], 0.008, 0.011)
+  b.cone(PART_NONE, 0.009, [0, 1.5, -0.02], [0, 1.612, -0.005], 0.058, 0.054)
+  b.blob(PART_NONE, 0.008, [0, 1.716, -0.012], [0.079, 0.087, 0.098]) // cranium
+  b.blob(PART_NONE, 0.008, [0, 1.652, 0.02], [0.068, 0.08, 0.072]) // face
+  b.blob(PART_NONE, 0.007, [0.04, 1.618, 0.008], [0.024, 0.032, 0.042]) // angle of the jaw
+  b.blob(PART_NONE, 0.006, [0, 1.59, 0.058], [0.03, 0.022, 0.026]) // chin
+  b.cone(PART_NONE, 0.004, [0, 1.69, 0.087], [0, 1.664, 0.099], 0.008, 0.011) // nose
 
   // ── Leg ──────────────────────────────────────────────────────────────────
   const hip: V3 = [0.092, 0.905, 0]
@@ -242,10 +244,10 @@ export function createFigure(build?: HologramBuild | null): Figure {
     ankle[2] - dx * Math.sin(toeOut) + dz * Math.cos(toeOut),
   ]
   const footAxis: V3 = [Math.sin(toeOut), 0, Math.cos(toeOut)]
-  b.blob(PART_LEG, 0.007, foot(-0.002, 0.038, -0.026), [0.042 * ends, 0.038, 0.034 * ends], footAxis, Y) // heel
-  b.cone(PART_LEG, 0.007, foot(0, 0.028, -0.01), foot(0.006, 0.024, 0.13), 0.042 * ends, 0.046 * ends, { along: Y, ratio: 0.6 }) // sole
-  b.cone(PART_LEG, 0.007, foot(0, 0.092, 0.006), foot(0.004, 0.044, 0.09), 0.033 * ends, 0.027 * ends) // instep
-  b.blob(PART_LEG, 0.006, foot(0.008, 0.019, 0.158), [0.052 * ends, 0.019, 0.047 * ends], footAxis, Y) // toes
+  b.blob(PART_LEG, 0.007, foot(-0.002, 0.04, -0.03), [0.04 * ends, 0.036, 0.033 * ends], footAxis, Y) // heel
+  b.cone(PART_LEG, 0.007, foot(0, 0.034, -0.012), foot(0.006, 0.031, 0.125), 0.04 * ends, 0.046 * ends, { along: Y, ratio: 0.68 }) // sole
+  b.cone(PART_LEG, 0.007, foot(0, 0.094, 0.004), foot(0.004, 0.054, 0.085), 0.034 * ends, 0.03 * ends) // instep
+  b.blob(PART_LEG, 0.006, foot(0.008, 0.026, 0.15), [0.048 * ends, 0.022, 0.048 * ends], footAxis, Y) // toes
 
   // ── Arm ──────────────────────────────────────────────────────────────────
   const shoulder: V3 = [shoulderX, 1.437, -0.012]
@@ -261,16 +263,17 @@ export function createFigure(build?: HologramBuild | null): Figure {
   const handDown = unit([0.06, -0.985, 0.16])
   const [, handWide, palmIn] = frame(handDown, [-0.35, 0, 0.94])
   b.cone(PART_ARM, 0.008, along(elbow, foreArm, 0.018), wrist, 0.04 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 })
-  b.blob(PART_ARM, 0.005, along(wrist, handDown, 0.05), [0.052, 0.041 * ends, 0.015 * ends], handDown, handWide)
-  const curl = unit(add(handDown, mul(palmIn, 0.22)))
-  b.blob(PART_ARM, 0.004, add(along(wrist, handDown, 0.127), mul(palmIn, 0.008)), [0.054, 0.034 * ends, 0.0115 * ends], curl, handWide)
+  b.blob(PART_ARM, 0.005, along(wrist, handDown, 0.048), [0.05, 0.043 * ends, 0.0155 * ends], handDown, handWide) // palm
+  // Fingers as one slab, curling in a little; the thumb lies along its front edge.
+  const curl = unit(add(handDown, mul(palmIn, 0.3)))
+  b.blob(PART_ARM, 0.004, add(add(along(wrist, handDown, 0.128), mul(palmIn, 0.01)), mul(handWide, -0.004)), [0.05, 0.036 * ends, 0.012 * ends], curl, handWide)
   b.cone(
     PART_ARM,
     0.004,
-    add(along(wrist, handDown, 0.025), mul(handWide, 0.03)),
-    add(add(along(wrist, handDown, 0.095), mul(handWide, 0.055)), mul(palmIn, 0.004)),
-    0.0135 * ends,
-    0.0095 * ends,
+    add(add(along(wrist, handDown, 0.03), mul(handWide, 0.034)), mul(palmIn, -0.004)),
+    add(add(along(wrist, handDown, 0.105), mul(handWide, 0.062)), mul(palmIn, 0.012)),
+    0.0145 * ends,
+    0.0105 * ends,
   )
 
   return b.build(FIGURE_HEIGHT)
@@ -444,11 +447,15 @@ const scratch = new Float64Array(FIELD_SIZE)
 
 /**
  * Signed distance estimate in metres: negative inside, zero on the surface.
- * Close to the true distance near the surface; further away it is only a
- * guide.
+ * Close to the true distance near the surface; out of reach of every
+ * primitive's softness it is the distance to the nearest primitive, which
+ * never overestimates.
  */
 export function distance(figure: Figure, x: number, y: number, z: number): number {
   sampleField(figure, x, y, z, scratch)
-  if (scratch[F_LOG] === -Infinity) return Infinity
-  return -scratch[F_SOFT] * scratch[F_LOG]
+  if (scratch[F_LOG] !== -Infinity) return -scratch[F_SOFT] * scratch[F_LOG]
+  const ax = Math.abs(x)
+  let nearest = Infinity
+  for (let i = 0; i < figure.count; i++) nearest = Math.min(nearest, primitiveDistance(figure.data, i, ax, y, z))
+  return nearest
 }

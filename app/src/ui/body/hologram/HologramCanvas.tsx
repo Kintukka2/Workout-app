@@ -22,6 +22,8 @@ export interface HologramCanvasProps {
   label: string
   /** Called with the segment under a tap, or null when the tap missed every segment. */
   onPick: (segment: SegmentId | null) => void
+  /** Arrow up or down on the focused figure: move the selection by -1 or +1; 0 clears it. */
+  onStep: (delta: number) => void
   /** The first frame has been drawn. */
   onReady: () => void
   /** `unavailable`: no WebGL 2 context, or the shaders failed. `lost`: the context was taken away. */
@@ -84,6 +86,7 @@ export default function HologramCanvas(props: HologramCanvasProps) {
           interactive: now.interactive,
           still: now.still,
           onPick: (region) => latest.current.onPick(region > 0 ? SEGMENT_IDS[region - 1] : null),
+          onStep: (delta) => latest.current.onStep(delta),
           onReady: () => latest.current.onReady(),
           onLost: (reason) => latest.current.onFail(reason),
         })

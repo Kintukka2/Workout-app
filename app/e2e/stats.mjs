@@ -22,18 +22,19 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5184
- *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/stats
+ *   SHOTS     output folder, default e2e/.shots/stats
  *   DSF       device scale factor, default 1
  *   ONLY      comma-separated parts to run: demo, edit, empty, sparse (default all)
  */
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5184'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/stats'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/stats', import.meta.url))
 const DSF = Number(process.env.DSF ?? 1)
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : ['demo', 'edit', 'empty', 'sparse']
 const VIEWPORT = { width: 412, height: 915 }

@@ -15,7 +15,7 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5187
- *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/fuel
+ *   SHOTS     output folder, default e2e/.shots/fuel
  *   ONLY      comma-separated section ids to run (see `sections` at the end)
  *   SEED_HOUR seed the demo data as if it were this hour today (0-23), to check
  *             the flows on a day that already has meals and supplements logged
@@ -23,12 +23,13 @@
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 // The global Playwright cannot be reached by a bare ESM import.
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5187'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/fuel'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/fuel', import.meta.url))
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
 const SEED_HOUR = process.env.SEED_HOUR ? Number(process.env.SEED_HOUR) : null
 const VIEWPORT = { width: 412, height: 915 }

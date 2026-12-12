@@ -78,11 +78,19 @@ app/e2e/            browser check scripts
   `/exercises/:id` · `/workout` (active session) · `/workout/summary/:id` ·
   `/history` · `/history/:id` · `/stats` · `/stats/muscles` ·
   `/stats/exercise/:id` · `/stats/records` · `/stats/reports` · `/body` ·
-  `/body/scans` · `/body/scans/:id` · `/body/scans/compare` · `/body/weight` ·
-  `/body/measurements` · `/body/photos` · `/body/vitals` ·
-  `/body/vitals/:markerId` · `/body/recovery` · `/fuel` · `/fuel/add` ·
-  `/fuel/targets` · `/tools` · `/tools/:tool` · `/settings` ·
-  `/settings/:section` · `/onboarding`.
+  `/body/scans` · `/body/scans/:id` · `/body/scans/:id/edit` ·
+  `/body/scans/new` · `/body/scans/import` · `/body/scans/import/:draftId` ·
+  `/body/scans/compare` · `/body/weight` · `/body/measurements` ·
+  `/body/photos` · `/body/vitals` · `/body/vitals/:markerId` ·
+  `/body/vitals/import` · `/body/recovery` · `/fuel` · `/fuel/add` ·
+  `/fuel/targets` · `/fuel/trends` · `/tools` · `/tools/:tool` · `/settings` ·
+  `/settings/:section` · `/settings/data/import/:source` · `/onboarding`.
+- **Deep links.** `/workout?routine=<id>` · `?repeat=<workoutId>` ·
+  `?program=next` · `?start=empty` (each asks before replacing a running
+  workout) · `/train?tab=` · `/exercises/:id?tab=` ·
+  `/stats/muscles?muscle=<MuscleId>` · `/fuel?day=` ·
+  `/fuel/add?day=&meal=&scan=1&q=` · `/body/recovery?checkin` ·
+  `/tools/plates?kg=` · `/tools/one-rep-max?kg=&reps=`.
 - **Tabs.** Bottom navigation has five roots: Today `/`, Train `/train`, Stats
   `/stats`, Body `/body`, Fuel `/fuel`. Settings opens from the Today header.
   An active workout shows a persistent mini-bar above the nav on every screen.

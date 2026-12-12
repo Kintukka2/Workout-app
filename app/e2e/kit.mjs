@@ -12,7 +12,7 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5181
- *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/foundation-ui
+ *   SHOTS     output folder, default e2e/.shots/foundation-ui
  *   DSF       device scale factor, default 1
  *   ONLY      comma-separated section ids: capture just those gallery sections and stop
  *
@@ -23,11 +23,12 @@
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5181'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/foundation-ui'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/foundation-ui', import.meta.url))
 const DSF = Number(process.env.DSF ?? 1)
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
 const VIEWPORT = { width: 412, height: 915 }
@@ -245,13 +246,20 @@ if (!ONLY) {
 
   // ── Shell ─────────────────────────────────────────────────────────────────
 
+  // The shell is shown with the demo data set: an empty database would hand
+  // `/` over to the first-run flow.
+  await page.evaluate(async () => {
+    const { seedDemoData } = await import('/src/data/seed/index.ts')
+    await seedDemoData()
+  })
+
   const routes = [
     ['/', 'shell-today'],
     ['/train', 'shell-train'],
     ['/stats', 'shell-stats'],
     ['/body', 'shell-body'],
     ['/fuel', 'shell-fuel'],
-    ['/train/routine/demo', 'shell-pushed'],
+    ['/tools', 'shell-pushed'],
     ['/settings', 'shell-settings'],
     ['/nowhere/at-all', 'shell-not-found'],
   ]
@@ -281,14 +289,16 @@ if (!ONLY) {
   // Navigation end to end: tab, push, back, and the tab bar comes and goes.
   await open('/')
   check('tab bar on a tab root', await page.getByRole('navigation', { name: 'Main' }).isVisible())
-  await page.getByRole('link', { name: 'Train' }).tap()
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Train' }).tap()
   await page.waitForURL('**/train')
-  await page.getByRole('link', { name: /Routine/ }).first().tap()
-  await page.waitForURL('**/train/routine/demo')
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Today' }).tap()
+  await page.waitForURL(BASE_URL + '/')
+  await page.getByRole('link', { name: 'Settings' }).tap()
+  await page.waitForURL('**/settings')
   await page.waitForTimeout(600)
   check('no tab bar on a pushed screen', (await page.getByRole('navigation', { name: 'Main' }).count()) === 0)
-  await page.getByRole('button', { name: 'Back' }).tap()
-  await page.waitForURL('**/train')
+  await page.getByRole('link', { name: 'Back' }).or(page.getByRole('button', { name: 'Back' })).first().tap()
+  await page.waitForURL(BASE_URL + '/')
   await page.waitForTimeout(600)
   check('back returns to the tab', await page.getByRole('navigation', { name: 'Main' }).isVisible())
   await shot('shell-after-back')

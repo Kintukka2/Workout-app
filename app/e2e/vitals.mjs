@@ -15,7 +15,7 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5186
- *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/vitals
+ *   SHOTS     output folder, default e2e/.shots/vitals
  *   DSF       device scale factor, default 1
  *   ONLY      comma-separated step names: run just those (demo, empty, manual, import, recovery)
  *   PDF       path of a PDF to import instead of the generated one (local checks only)
@@ -23,11 +23,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5186'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/vitals'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/vitals', import.meta.url))
 const DSF = Number(process.env.DSF ?? 1)
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
 const VIEWPORT = { width: 412, height: 915 }

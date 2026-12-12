@@ -19,18 +19,19 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5189
- *   SHOTS     default /tmp/claude-0/s/464126820108/scratchpad/shots/settings
+ *   SHOTS     default e2e/.shots/settings
  *   ONLY      comma-separated stage names to run (sections, import, backup, demo); default all
  */
 import { mkdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { hevyCsv, HEVY_UNKNOWN, strongCsv, STRONG_UNKNOWN } from './settings-fixtures.mjs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5189'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/settings'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/settings', import.meta.url))
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
 const VIEWPORT = { width: 412, height: 915 }
 const runs = (stage) => !ONLY || ONLY.includes(stage)

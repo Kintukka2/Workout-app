@@ -125,7 +125,7 @@ export function Body() {
       <Demo label="BodyHologram · the same data in three dimensions. Drag to turn, tap a segment">
         <Card padding="lg" data-kit="hologram-segments">
           <div className="eyebrow mb-2">Lean mass by segment</div>
-          <BodyHologram label="Lean mass by segment" segments={LEAN} selected={scanned} onSelect={setScanned} />
+          <BodyHologram label="Lean mass by segment" segments={LEAN} selected={scanned} onSelect={setScanned} height={340} />
         </Card>
       </Demo>
 

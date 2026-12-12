@@ -47,6 +47,8 @@ export interface EngineOptions {
   still: boolean
   /** A tap landed on a region: 1 to 5 for a segment, 0 for the head or for empty space. */
   onPick: (region: number) => void
+  /** Arrow up or down on the focused canvas: move the selection by -1 or +1. Escape sends 0: clear it. */
+  onStep: (delta: number) => void
   /** The first frame is on screen. */
   onReady: () => void
   /** The canvas shows nothing useful any more: the shaders failed (`unavailable`) or the context was taken away (`lost`). */
@@ -72,9 +74,9 @@ const MAX_PIXEL_RATIO = 2
 
 // ── Points ──────────────────────────────────────────────────────────────────
 /** Neighbouring points are kept at least this many device pixels apart by choosing a level of detail. */
-const MIN_GAP = 2.45
+const MIN_GAP = 2.2
 /** Diameter of a point's core as a fraction of the gap to its neighbours. */
-const FILL = 0.6
+const FILL = 0.46
 
 // ── Touch ───────────────────────────────────────────────────────────────────
 const TAP_SLOP = 8 // pixels a press may move and still be a tap
@@ -127,6 +129,7 @@ export class HologramEngine {
   private interactive: boolean
   private still: boolean
   private readonly onPick: (region: number) => void
+  private readonly onStep: (delta: number) => void
   private readonly onReady: () => void
   private readonly onLost: (reason: 'unavailable' | 'lost') => void
 
@@ -173,6 +176,7 @@ export class HologramEngine {
     this.interactive = options.interactive
     this.still = options.still
     this.onPick = options.onPick
+    this.onStep = options.onStep
     this.onReady = options.onReady
     this.onLost = options.onLost
 
@@ -675,6 +679,11 @@ export class HologramEngine {
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
     if (!this.interactive) return
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'Escape') {
+      event.preventDefault()
+      this.onStep(event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0)
+      return
+    }
     let turn = 0
     if (event.key === 'ArrowLeft') turn = -KEY_TURN
     else if (event.key === 'ArrowRight') turn = KEY_TURN

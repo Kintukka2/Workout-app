@@ -37,8 +37,8 @@ export interface BodyHologramProps {
   /**
    * Data per segment. Sides are the body's own: `left_arm` is the person's left arm.
    * A segment that is left out stays unlit. Give any segment a `value` or a `detail`
-   * and all five are labelled around the figure; give only intensities and the
-   * figure stands alone.
+   * and all five are labelled around the figure, as in `BodySegments`; give only
+   * intensities and the figure stands alone.
    */
   segments?: Partial<Record<SegmentId, HologramSegment>>
   selected?: SegmentId | null
@@ -83,9 +83,10 @@ function subscribeReducedMotion(onChange: () => void): () => void {
 
 const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches
 
-/** Set once a context could not be created: later holograms go straight to the SVG. */
+/** Set once a WebGL 2 context could not be had: later holograms go straight to the SVG. */
 let webglMissing = typeof window === 'undefined' || !('WebGL2RenderingContext' in window)
 
+/** `loading`: the SVG stands in. `live`: the hologram is drawn. `fallback`: the SVG is all there will be. */
 type Phase = 'loading' | 'live' | 'fallback'
 
 /** How often a hologram that lost its context tries again, each time the app comes back to the foreground. */
@@ -97,9 +98,10 @@ const MAX_RETRIES = 2
  * segments of a body-composition scan glows with its data, and a tap selects
  * one. It takes the same props, so a screen can swap one for the other.
  *
- * While the WebGL part loads, where WebGL is not available and after a lost
- * context, the SVG `BodySegments` stands in. With reduced motion the hologram
- * is drawn still: no scan on arrival, no inertia, no fades.
+ * The figure of `BodySegments` stands in while the WebGL part loads, where
+ * WebGL is not available and after a lost context. With reduced motion the
+ * hologram is drawn still: no scan on arrival, no inertia, no fades; it still
+ * turns with the finger.
  */
 export function BodyHologram({
   segments,
@@ -114,7 +116,7 @@ export function BodyHologram({
 }: BodyHologramProps) {
   const still = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false)
   const [phase, setPhase] = useState<Phase>(webglMissing ? 'fallback' : 'loading')
-  // The SVG stays for a moment after the hologram is ready, to fade out over it.
+  // The SVG stays for a moment after the hologram's first frame, to fade out over it.
   const [standIn, setStandIn] = useState(true)
   const [attempt, setAttempt] = useState(0)
   const [Canvas, setCanvas] = useState<ComponentType<HologramCanvasProps> | null>(() => canvasModule)
@@ -161,47 +163,14 @@ export function BodyHologram({
     onSelect(next)
   }
 
-  const svgSegments: Partial<Record<SegmentId, SegmentDatum>> = {}
-  for (const id of SEGMENTS) {
-    const datum = segments?.[id]
-    if (datum) svgSegments[id] = { value: datum.value, detail: datum.detail, intensity: datum.intensity, tone: datum.tone }
-  }
-
-  const svg = (
-    <BodySegments
-      segments={svgSegments}
-      selected={selected}
-      onSelect={onSelect}
-      tone={tone}
-      height={height}
-      label={label}
-      // Standing alone, the figure keeps its place and the labels of the SVG are put away.
-      className={labelled ? undefined : '[&>div:first-child>div]:invisible [&>div:last-child]:hidden'}
-    />
-  )
-
-  // Read out by screen readers when the figure stands alone and nothing is written beside it.
-  const readout = labelled ? null : (
-    <ul className="sr-only">
-      {SEGMENTS.map((id) => {
-        const datum = segments?.[id]
-        return (
-          <li key={id}>
-            {NAMES[id]}: {datum ? formatPercent(Math.round(100 * Math.min(1, Math.max(0, datum.intensity ?? 0.5)))) : 'no data'}
-            {selected === id ? ', selected' : ''}
-          </li>
-        )
-      })}
-    </ul>
-  )
-
-  if (phase === 'fallback') {
-    return (
-      <div className={className} data-hologram="fallback">
-        {svg}
-        {readout}
-      </div>
-    )
+  /** Arrow keys on the figure walk through the segments; past either end nothing is selected. */
+  const step = (delta: number) => {
+    if (!onSelect) return
+    const index = (selected ? SEGMENTS.indexOf(selected) : -1) + delta
+    const next = delta === 0 || index < 0 || index >= SEGMENTS.length ? null : SEGMENTS[index]
+    if (next === selected) return
+    haptics.select()
+    onSelect(next)
   }
 
   const block = (id: SegmentId, align: 'left' | 'right' | 'center') => {
@@ -230,53 +199,85 @@ export function BodyHologram({
     )
   }
 
+  // The SVG figure with its own labels put away: the labels here are the same in every phase.
+  const svgSegments: Partial<Record<SegmentId, SegmentDatum>> = {}
+  for (const id of SEGMENTS) {
+    const datum = segments?.[id]
+    if (datum) svgSegments[id] = { value: null, intensity: datum.intensity, tone: datum.tone }
+  }
+
   return (
-    <div className={cn('relative', className)} data-hologram={phase}>
-      <div role="group" aria-label={label} className={cn(phase === 'loading' && 'invisible')}>
-        <div className="relative" style={{ height }}>
-          {Canvas ? (
-            <Canvas
-              key={attempt}
-              segments={segments}
+    <div role="group" aria-label={label} className={className} data-hologram={phase}>
+      <div className="@container relative" style={{ height }}>
+        {phase !== 'fallback' && Canvas ? (
+          <Canvas
+            key={attempt}
+            segments={segments}
+            selected={selected}
+            tone={tone}
+            build={build}
+            interactive={interactive}
+            still={still}
+            label={label}
+            onPick={select}
+            onStep={step}
+            onReady={() => setPhase('live')}
+            onFail={(reason) => {
+              // Without WebGL there is nothing to wait for; a lost context may come back.
+              if (reason === 'unavailable') webglMissing = true
+              setStandIn(true)
+              setPhase('fallback')
+            }}
+          />
+        ) : null}
+
+        {standIn ? (
+          <div
+            aria-hidden
+            className={cn('absolute inset-0', phase === 'live' && 'pointer-events-none animate-fade-out')}
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget) setStandIn(false)
+            }}
+          >
+            <BodySegments
+              segments={svgSegments}
               selected={selected}
+              onSelect={onSelect}
               tone={tone}
-              build={build}
-              interactive={interactive}
-              still={still}
+              height={height}
               label={label}
-              onPick={select}
-              onReady={() => setPhase('live')}
-              onFail={(reason) => {
-                // Without WebGL there is nothing to wait for; a lost context may come back.
-                if (reason === 'unavailable') webglMissing = true
-                setPhase('fallback')
-              }}
+              className="[&>div:first-child>div]:invisible [&>div:last-child]:hidden"
             />
-          ) : null}
-          {labelled ? (
-            // The labels lie over the canvas; only the buttons take touches, the rest falls through to the figure.
-            <div className="pointer-events-none relative grid h-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1">
-              <div className="flex flex-col justify-around py-6">{LEFT_COLUMN.map((id) => block(id, 'left'))}</div>
-              <div style={{ width: Math.round(height * ASPECT) }} />
-              <div className="flex flex-col justify-around py-6">{RIGHT_COLUMN.map((id) => block(id, 'right'))}</div>
-            </div>
-          ) : null}
-        </div>
-        {labelled ? <div className="mt-1 flex justify-center">{block('torso', 'center')}</div> : null}
-        {readout}
+          </div>
+        ) : null}
+
+        {labelled ? (
+          // The labels lie over the figure; only the buttons take touches, the rest falls through to it.
+          <div className="pointer-events-none relative grid h-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1">
+            <div className="flex flex-col justify-around py-6">{LEFT_COLUMN.map((id) => block(id, 'left'))}</div>
+            {/* The figure's own width, less when the labels would be squeezed under 6.5rem a side. */}
+            <div style={{ width: `min(${Math.round(height * ASPECT)}px, 100cqw - 13.5rem)` }} />
+            <div className="flex flex-col justify-around py-6">{RIGHT_COLUMN.map((id) => block(id, 'right'))}</div>
+          </div>
+        ) : null}
       </div>
 
-      {standIn ? (
-        <div
-          aria-hidden={phase === 'live' || undefined}
-          className={cn('absolute inset-0', phase === 'live' && 'pointer-events-none animate-fade-out')}
-          onAnimationEnd={(event) => {
-            if (event.target === event.currentTarget) setStandIn(false)
-          }}
-        >
-          {svg}
-        </div>
-      ) : null}
+      {labelled ? (
+        <div className="mt-1 flex justify-center">{block('torso', 'center')}</div>
+      ) : (
+        // Standing alone, the figure is read out instead.
+        <ul className="sr-only" aria-live="polite">
+          {SEGMENTS.map((id) => {
+            const datum = segments?.[id]
+            return (
+              <li key={id}>
+                {NAMES[id]}: {datum ? formatPercent(Math.round(100 * Math.min(1, Math.max(0, datum.intensity ?? 0.5)))) : 'no data'}
+                {selected === id ? ', selected' : ''}
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </div>
   )
 }

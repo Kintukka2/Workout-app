@@ -23,7 +23,7 @@ uniform mat3 normalMatrix;
 uniform vec4 uTint[${REGIONS}];   // rgb, brightness
 uniform vec2 uShape[${REGIONS}];  // point size factor, glow
 uniform float uPoint;             // diameter of a point's core, device pixels
-uniform float uScan;              // height the scan band has reached, metres
+uniform float uScan;              // height of the scan band, metres; everything above it is awake
 uniform float uBand;              // strength of the band, 0 when it is not running
 uniform vec3 uBandColor;
 uniform float uGhost;             // brightness of points the band has not reached yet
@@ -45,22 +45,25 @@ void main() {
   vec3 n = normalize(normalMatrix * normal);
   float facing = dot(n, normalize(-view.xyz));
   float rim = 1.0 - abs(facing);
-  float front = smoothstep(-0.25, 0.3, facing);
-  float light = mix(0.2, 1.0, front) * (0.34 + 1.1 * rim * rim * sqrt(rim));
+  rim *= rim;
+  float front = smoothstep(-0.3, 0.25, facing);
+  float light = mix(0.26, 1.0, front) * (0.5 + 1.0 * rim);
 
-  // The scan band on arrival: points wake as it passes.
-  float below = uScan - position.y;
-  float reached = smoothstep(0.0, 0.03, below);
-  float band = uBand * exp(-below * below / 0.0004);
-  float trail = uBand * reached * exp(-below / 0.2);
+  // The scan band travels down the body on arrival: points wake as it passes.
+  float passed = position.y - uScan;
+  float reached = smoothstep(0.0, 0.03, passed);
+  float band = uBand * exp(-passed * passed / 0.0004);
+  float trail = uBand * reached * exp(-passed / 0.2);
 
   float level = tint.a * mix(uGhost, 1.0, reached);
-  float grain = 0.72 + 0.56 * seed;
+  float grain = 0.78 + 0.44 * seed;
   float brightness = level * light * grain * (1.0 + 1.6 * trail) + band * 1.5;
   vec3 color = mix(tint.rgb, uBandColor, clamp(band + 0.45 * trail, 0.0, 1.0));
+  // Edges run a little hot.
+  color = mix(color, vec3(1.0), 0.22 * rim * front * min(1.0, level));
 
   float glow = max(shape.y * reached * (0.35 + 0.65 * front), band * 0.8);
-  float core = 0.5 * uPoint * shape.x * (0.86 + 0.28 * seed) * mix(0.82, 1.0, front) * (1.0 + 0.7 * band);
+  float core = 0.5 * uPoint * shape.x * (0.86 + 0.28 * seed) * mix(0.82, 1.0, front) * (1.0 + 0.2 * rim) * (1.0 + 0.7 * band);
   float sprite = core * (1.0 + 2.8 * min(1.0, glow * 4.0)) + 1.0;
 
   vColor = vec4(color, min(1.0, brightness) * uOpacity);
@@ -84,7 +87,7 @@ void main() {
   // A disc with a one pixel soft edge, and around it a halo that has faded out at the sprite's rim.
   float core = 1.0 - smoothstep(vRadius.x - 0.55, vRadius.x + 0.55, r);
   float halo = vGlow * exp(-4.5 * r * r / (vRadius.y * vRadius.y));
-  float alpha = vColor.a * (core + 0.22 * halo);
+  float alpha = vColor.a * (core + 0.07 * halo);
   if (alpha < 0.004) discard;
   outColor = vec4(vColor.rgb * alpha, alpha);
 }

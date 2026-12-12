@@ -15,16 +15,17 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5189
- *   SHOTS     default /tmp/claude-0/s/464126820108/scratchpad/shots/tools
+ *   SHOTS     default e2e/.shots/tools
  */
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5189'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/tools'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/tools', import.meta.url))
 const VIEWPORT = { width: 412, height: 915 }
 
 mkdirSync(SHOTS, { recursive: true })

@@ -696,6 +696,20 @@ async function demoData() {
   const bar = page.getByRole('link', { name: /Workout in progress/ })
   check('the mini-bar shows on other screens', await bar.isVisible())
   check('the mini-bar shows the rest', /Rest/.test(await bar.innerText()), await bar.innerText())
+  // The bar is the kit's frosted chrome, like the tab bar under it: its fill, not the blur, is what hides the page.
+  const frost = await bar.evaluate((element) => {
+    const probe = document.body.appendChild(document.createElement('div'))
+    probe.className = 'glass'
+    const read = (el) => ({ fill: getComputedStyle(el).backgroundColor, filter: getComputedStyle(el).backdropFilter })
+    const found = { bar: read(element), kit: read(probe) }
+    probe.remove()
+    return found
+  })
+  const fillAlpha = /^rgba\(.+,\s*([\d.]+)\)$/.exec(frost.bar.fill)
+  const through = fillAlpha ? 1 - Number(fillAlpha[1]) : frost.bar.fill.startsWith('rgb(') ? 0 : 1
+  console.log(`mini-bar: fill ${frost.bar.fill}, ${(through * 100).toFixed(1)}% of the page shows through without the blur`)
+  check("the mini-bar is the kit's glass", frost.bar.fill === frost.kit.fill && frost.bar.filter === frost.kit.filter && /blur\(/.test(frost.bar.filter), JSON.stringify(frost))
+  check('without the blur at most 5% of the page shows through the mini-bar', through <= 0.0501, `${(through * 100).toFixed(1)}%`)
   // While resting the bar still names the exercise and the set that are next, and the set is never the part that is cut.
   const resting = await miniBar()
   check('while resting the mini-bar names the next exercise on its first line', resting.title !== '' && resting.title !== 'Rest' && /\(.+\)$/.test(resting.title), JSON.stringify(resting))

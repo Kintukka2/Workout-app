@@ -58,13 +58,15 @@ function Bar() {
   const title = entry ? (exercise?.name ?? 'Next set') : resting ? 'Rest' : totals.plannedSets > 0 ? 'All sets done' : 'Workout'
   const fallback = totals.plannedSets > 0 ? 'Finish when you are ready' : 'Add an exercise'
 
+  // The bar is frosted chrome like the tab bar under it (`glass`, base.css): its fill hides the page whether
+  // or not the blur is drawn. The glass is on the link itself; nothing around it may be a backdrop root.
   return (
     <div className="px-3">
       <Link
         to="/workout"
         onClick={() => haptics.tap()}
         aria-label={`Workout in progress, ${formatDuration(elapsed, 'long')}. ${resting ? `Resting, ${formatTimer(rest.remainingSec)} left. ` : ''}Open`}
-        className="hl-strong press mx-auto flex h-14 max-w-md items-center gap-3 rounded-full border border-line-strong bg-surface-2/92 pr-4 pl-1.5 shadow-float backdrop-blur-lg backdrop-saturate-150"
+        className="glass hl-strong press mx-auto flex h-14 max-w-md items-center gap-3 rounded-full border border-line-strong pr-4 pl-1.5 shadow-float"
       >
         {resting ? (
           <Ring value={1 - rest.progress} tone="cyan" size={44} thickness={3.5} label="Rest left">

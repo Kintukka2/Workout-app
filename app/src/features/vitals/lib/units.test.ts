@@ -176,7 +176,7 @@ describe('formatting', () => {
     expect(formatValue(def('total_cholesterol'), 4.7)).toBe('4.7')
     expect(formatValue(def('total_cholesterol'), 4.7, { unit: 'mg/dL' })).toBe('182')
     expect(formatValue(def('hba1c'), 34, { unit: '%' })).toBe('5.3')
-    expect(formatValue(def('egfr'), 90, { comparator: '>' })).toBe('>90')
+    expect(formatValue(def('egfr'), 60, { comparator: '>' })).toBe('>60')
     expect(formatValue(def('sodium'), undefined)).toBe('–')
     expect(formatValue(undefined, 26)).toBe('26')
     expect(formatValue(undefined, 2.315)).toBe('2.315')
@@ -188,7 +188,7 @@ describe('formatting', () => {
     expect(formatResult(def('hematocrit'), result, '%')).toBe('45')
     expect(formatResult(def('hematocrit'), result)).toBe('45')
     expect(formatResult(def('cystatin_c'), { value: 0.845, rawValue: 0.845, rawUnit: 'mg/L' }, 'mg/L')).toBe('0.845')
-    expect(formatResult(def('basophils'), { value: 0.1, comparator: '<' })).toBe('<0.10')
+    expect(formatResult(def('basophils'), { value: 0.2, comparator: '<' })).toBe('<0.20')
     expect(formatResult(undefined, { value: 26 })).toBe('26')
   })
 

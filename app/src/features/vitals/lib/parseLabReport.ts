@@ -785,7 +785,7 @@ export function parseLabReport(input: string | readonly string[] | readonly Repo
         return
       }
       if (notes) {
-        // "Fasting   3.0 - 5.4  mmol/L": a range by collection type.
+        // "Fasting   3.4 - 5.6  mmol/L": a range by collection type.
         const entry = legendMode ? /^\s*(.+?)\s{2,}(\d+(?:[.,]\d+)?)\s*(?:-|–|to)\s*(\d+(?:[.,]\d+)?)\s*(\S+)?\s*$/.exec(line) : undefined
         if (entry) {
           const low = readNumber(entry[2] as string, numerals)

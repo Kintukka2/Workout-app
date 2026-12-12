@@ -29,8 +29,8 @@ Requested:  03/03/2026    Collected:   ${collected}     Reported:   05/03/2026
 `
 
 const footer = `
-TESTS COMPLETED: FBE, ECU, LFT, TES, FER, CHO,  TG, B12, OHD, TFT,
-INCOMPLETE TESTS: GLS,`
+TESTS COMPLETED: HAE, CHE, LIV, AND, IRN, LIP,  TR, B12, VTD, THY,
+INCOMPLETE TESTS: GLU,`
 
 const immunity = `${header('IMMUNITY SCREEN', 'IMM')}
  SEROLOGY                         SPECIMEN: SERUM
@@ -60,64 +60,64 @@ const respiratory = `${header('RESPIRATORY PCR', 'RPC')}
    days if symptoms continue.
 ${footer}`
 
-const haematology = `${header('FULL BLOOD EXAMINATION', 'FBE')}
+const haematology = `${header('FULL BLOOD EXAMINATION', 'HAE')}
  HAEMATOLOGY                                     SPECIMEN: WHOLE BLOOD
 
    Date:                                04/03/26      (#Marks the current
    Coll. Time:                           08:05                  result)
    Lab Number:                          #00000001
  -------------------------------------------------------------------------
-  HAEMOGLOBIN                                151   (130 - 180)  g/L
-   RBC                                       5.02   (4.50 - 6.50)x10 12/L
-   HCT                                       0.45   (0.40 - 0.54)
-   MCV                                         90   (80 - 100)   fL
-   MCH                                       30.1   (27.0 - 32.0)pg
-   MCHC                                       334   (310 - 360)  g/L
-   RDW                                       12.9   (11.0 - 15.0)%
-  WCC                                        6.2   (4.0 - 11.0) x10 9/L
-   Neutrophils                                3.4   (2.0 - 8.0)  x10 9/L
-   Lymphocytes                                2.1   (1.0 - 4.0)  x10 9/L
-   Monocytes                                  0.5   (< 1.1)      x10 9/L
-   Eosinophils                                0.2   (< 0.7)      x10 9/L
-   Basophils                                < 0.1   (< 0.3)      x10 9/L
-  PLATELETS                                  262   (150 - 450)  x10 9/L
+  HAEMOGLOBIN                                151   (125 - 175)  g/L
+   RBC                                       5.02   (4.40 - 6.20)x10 12/L
+   HCT                                       0.45   (0.38 - 0.52)
+   MCV                                         90   (78 - 98)    fL
+   MCH                                       30.1   (26.5 - 33.0)pg
+   MCHC                                       334   (305 - 355)  g/L
+   RDW                                       12.9   (10.5 - 14.5)%
+  WCC                                        6.2   (3.8 - 10.8) x10 9/L
+   Neutrophils                                3.4   (1.8 - 7.6)  x10 9/L
+   Lymphocytes                                2.1   (0.9 - 3.8)  x10 9/L
+   Monocytes                                  0.5   (< 0.9)      x10 9/L
+   Eosinophils                                0.2   (< 0.6)      x10 9/L
+   Basophils                                < 0.2   (< 0.4)      x10 9/L
+  PLATELETS                                  262   (140 - 420)  x10 9/L
    MPV                                        9.8                fL
 
    #00000001 : Counts are within the expected limits.
 ${footer}`
 
-const chemistry = `${header('ELECTROLYTES AND LIVER FUNCTION', 'ECU')}
+const chemistry = `${header('ELECTROLYTES AND LIVER FUNCTION', 'CHE')}
  GENERAL CHEMISTRY                               SPECIMEN: SERUM
 
   Date:                                  04/03/26
   Time:                                      08:05
   Request:                                 00000001
  -------------------------------------------------------------------------
-  Sodium                                       140   (135 - 145)   mmol/L
-  Potassium                                    4.3   (3.5 - 5.2)   mmol/L
-  Chloride                                     103   (95 - 110)    mmol/L
-  Bicarbonate                                   26   (22 - 32)     mmol/L
-  Urea                                   *     8.4   (3.0 - 8.0)   mmol/L
-  Creatinine                                    96   (60 - 110)    umol/L
-  eGFR                                        > 90   (> 59) mL/min/1.73m2
-  Calcium                                     2.38   (2.10 - 2.60) mmol/L
-  Adj.Ca                                      2.31   (2.10 - 2.60) mmol/L
-  Magnesium                                   0.86   (0.70 - 1.10) mmol/L
-  Phosphate                                   1.12   (0.75 - 1.50) mmol/L
-  T.Protein                                     72   (60 - 80)     g/L
-  Albumin                                       46   (35 - 50)     g/L
-  Globulin                                      26   (23 - 39)     g/L
-  ALP                                           68   (30 - 110)    U/L
-  Bilirubin                                     11   (3 - 20)      umol/L
-  GGT                                           21   (5 - 50)      U/L
-  AST                                           27   (5 - 35)      U/L
-  ALT                                           31   (5 - 40)      U/L
+  Sodium                                       140   (134 - 146)   mmol/L
+  Potassium                                    4.3   (3.4 - 5.3)   mmol/L
+  Chloride                                     103   (96 - 109)    mmol/L
+  Bicarbonate                                   26   (21 - 31)     mmol/L
+  Urea                                   *     8.4   (2.8 - 7.8)   mmol/L
+  Creatinine                                    96   (58 - 108)    umol/L
+  eGFR                                        > 85   (> 60) mL/min/1.73m2
+  Calcium                                     2.38   (2.12 - 2.58) mmol/L
+  Adj.Ca                                      2.31   (2.12 - 2.58) mmol/L
+  Magnesium                                   0.91   (0.68 - 1.08) mmol/L
+  Phosphate                                   1.12   (0.78 - 1.48) mmol/L
+  T.Protein                                     72   (62 - 82)     g/L
+  Albumin                                       46   (36 - 51)     g/L
+  Globulin                                      26   (22 - 38)     g/L
+  ALP                                           68   (32 - 112)    U/L
+  Bilirubin                                     11   (2 - 21)      umol/L
+  GGT                                           21   (6 - 52)      U/L
+  AST                                           27   (6 - 36)      U/L
+  ALT                                           31   (6 - 42)      U/L
 
   00000001  ELECTROLYTES
   Urea is slightly above the interval.
 ${footer}`
 
-const androgens = `${header('TESTOSTERONE', 'TES')}
+const androgens = `${header('TESTOSTERONE', 'AND')}
  ENDOCRINOLOGY
   ANDROGEN STUDIES                                    SPECIMEN: SERUM
 
@@ -125,14 +125,14 @@ const androgens = `${header('TESTOSTERONE', 'TES')}
    Time:                                       08:05
    Lab Number:                              00000001
  --------------------------------------------------------------------------
-   Testosterone                                 18.4  nmol/L (8.0 - 30.0)
+   Testosterone                                 18.4  nmol/L (7.5 - 29.5)
 
    00000001  No abnormality.
 
    Method: immunoassay on an automated analyser.
 ${footer}`
 
-const thyroid = `${header('THYROID FUNCTION TEST', 'TFT')}
+const thyroid = `${header('THYROID FUNCTION TEST', 'THY')}
  ENDOCRINOLOGY
  THYROID FUNCTION TEST                           SPECIMEN: SERUM
 
@@ -140,24 +140,24 @@ const thyroid = `${header('THYROID FUNCTION TEST', 'TFT')}
   Coll. Time:                                  08:05
   Lab Number:                               00000001
  -------------------------------------------------------------------------
-  TSH                                           1.84 (0.40 - 4.00) mIU/L
+  TSH                                           1.84 (0.45 - 4.20) mIU/L
 
   00000001  Expected TSH level.
 ${footer}`
 
-const iron = `${header('IRON STUDIES', 'FER')}
+const iron = `${header('IRON STUDIES', 'IRN')}
  BIOCHEMISTRY
   IRON STUDIES                                       SPECIMEN: SERUM
 
   Date:                       17/09/25    04/03/26
   Lab Number:                 00000000     00000001
 ---------------------------------------------------------------------------
-  Ferritin                         84          121     (30 - 500)    ug/L
+  Ferritin                         84          121     (28 - 480)    ug/L
 
   00000001  Iron stores are adequate.
 ${footer}`
 
-const lipids = `${header('LIPID STUDIES', 'CHO')}
+const lipids = `${header('LIPID STUDIES', 'LIP')}
  BIOCHEMISTRY
    LIPID STUDIES                                  SPECIMEN: SERUM
 
@@ -165,9 +165,9 @@ const lipids = `${header('LIPID STUDIES', 'CHO')}
   Lab Number:                            00000001         (Fasting)
  --------------------------------------------------------------------------
   Fasting status                            Fasting
-  Total Chol.                                 4.7         (< 5.5)    mmol/L
+  Total Chol.                                 4.7         (< 5.2)    mmol/L
 
-  Triglyceride                                0.9         (< 2.0)    mmol/L
+  Triglyceride                                0.9         (< 1.9)    mmol/L
 
   00000001  HDL and LDL cholesterol were not requested with this sample.
 ${footer}`
@@ -185,30 +185,30 @@ const b12 = `${header('VITAMIN B12', 'B12')}
    00000001  B12 is sufficient.
 
     RANGES           B12      Folate (serum)   Folate (red cell)
-     Sufficient        > 220         > 10.0            > 900
-     Borderline    150 - 220      7.0 - 10.0       650 - 900
-            Low        < 150         < 7.0             < 650
+     Sufficient        > 230         > 11.0            > 950
+     Borderline    160 - 230      7.5 - 11.0       700 - 950
+            Low        < 160         < 7.5             < 700
 ${footer}`
 
-const vitaminD = `${header('VITAMIN D', 'OHD')}
+const vitaminD = `${header('VITAMIN D', 'VTD')}
  ENDOCRINOLOGY
   VITAMIN D                                    SPECIMEN: SERUM
                             25-hydroxy
    Date      Req. No.       Vitamin D
  --------------------------------------------------------------------------
-  04/03/26  00000001             96             (50 - 140)    nmol/L
+  04/03/26  00000001             96             (55 - 150)    nmol/L
 
    00000001  No abnormality.
 
    Interpretation:
-   Mild deficiency      <50 nmol/L
-   Marked deficiency    <30 nmol/L
+   Mild deficiency      <55 nmol/L
+   Marked deficiency    <25 nmol/L
 
-   COMMENT: A level of 50 nmol/L or more at the end of winter is taken as
-   sufficient. It may need to be 10-20 nmol/L higher at the end of summer.
+   COMMENT: A level of 55 nmol/L or more at the end of winter is taken as
+   sufficient. It may need to be 15-25 nmol/L higher at the end of summer.
 ${footer}`
 
-const glucoseFirst = `${header('GLUCOSE', 'GLS', '04/03/2026')}
+const glucoseFirst = `${header('GLUCOSE', 'GLU', '04/03/2026')}
  BIOCHEMISTRY
    GLUCOSE
 
@@ -221,15 +221,15 @@ const glucoseFirst = `${header('GLUCOSE', 'GLS', '04/03/2026')}
     higher. A repeat in a preserved tube is suggested.
 
     Glucose Reference Ranges
-    Random                   3.0 - 7.7  mmol/L
-    Fasting                  3.0 - 5.4  mmol/L
-    1 hour after a meal      3.0 - 11.0 mmol/L
-    2 hours after a meal     3.0 - 7.7  mmol/L
+    Random                   3.4 - 7.9  mmol/L
+    Fasting                  3.4 - 5.6  mmol/L
+    1 hour after a meal      3.4 - 10.9 mmol/L
+    2 hours after a meal     3.4 - 7.9  mmol/L
     Tube legend:
     Fl-ox = fluoride oxalate tube, serum = plain tube
 ${footer}`
 
-const glucoseRepeat = `${header('GLUCOSE', 'GLS', '09/03/2026')}
+const glucoseRepeat = `${header('GLUCOSE', 'GLU', '09/03/2026')}
  BIOCHEMISTRY
    GLUCOSE
 
@@ -242,14 +242,14 @@ const glucoseRepeat = `${header('GLUCOSE', 'GLS', '09/03/2026')}
     00000002  Fasting glucose is within the interval.
 
     Glucose Reference Ranges
-    Random                   3.0 - 7.7  mmol/L
-    Fasting                  3.0 - 5.4  mmol/L
-    1 hour after a meal      3.0 - 11.0 mmol/L
-    2 hours after a meal     3.0 - 7.7  mmol/L
+    Random                   3.4 - 7.9  mmol/L
+    Fasting                  3.4 - 5.6  mmol/L
+    1 hour after a meal      3.4 - 10.9 mmol/L
+    2 hours after a meal     3.4 - 7.9  mmol/L
     Tube legend:
     Fl-ox = fluoride oxalate tube, serum = plain tube
 
-TESTS COMPLETED: GLS,`
+TESTS COMPLETED: GLU,`
 
 /** A multi-page fixed-width report, pages separated by form feeds. */
 export const AU_CUMULATIVE = [
@@ -321,7 +321,7 @@ export const UK_BRACKETS = `Sample collected: 12 Jan 2026 09:14
 Serum sodium              141 mmol/L    [133 - 146]
 Serum potassium           4.4 mmol/L    [3.5 - 5.3]
 Serum creatinine          82 umol/L     [59 - 104]
-eGFR (CKD-EPI)            >90 mL/min/1.73m2
+eGFR (CKD-EPI)            >60 mL/min/1.73m2
 Serum total bilirubin     9 umol/L      [0 - 21]
 Serum ALT                 27 U/L        [10 - 50]
 Serum ferritin            96 ug/L       [30 - 400]

@@ -27,41 +27,41 @@ describe('fixed-width cumulative report', () => {
   })
 
   it('reads value, range and unit when the range comes before the unit', () => {
-    expect(row(report, 'hemoglobin')).toMatchObject({ name: 'HAEMOGLOBIN', value: 151, unit: 'g/L', refLow: 130, refHigh: 180, day: '2026-03-04' })
-    expect(row(report, 'sodium')).toMatchObject({ value: 140, unit: 'mmol/L', refLow: 135, refHigh: 145 })
-    expect(row(report, 'creatinine')).toMatchObject({ value: 96, unit: 'µmol/L', refLow: 60, refHigh: 110 })
+    expect(row(report, 'hemoglobin')).toMatchObject({ name: 'HAEMOGLOBIN', value: 151, unit: 'g/L', refLow: 125, refHigh: 175, day: '2026-03-04' })
+    expect(row(report, 'sodium')).toMatchObject({ value: 140, unit: 'mmol/L', refLow: 134, refHigh: 146 })
+    expect(row(report, 'creatinine')).toMatchObject({ value: 96, unit: 'µmol/L', refLow: 58, refHigh: 108 })
   })
 
   it('reads value, unit and range when the unit comes first', () => {
-    expect(row(report, 'testosterone')).toMatchObject({ value: 18.4, unit: 'nmol/L', refLow: 8, refHigh: 30 })
-    expect(row(report, 'tsh')).toMatchObject({ value: 1.84, unit: 'mIU/L', refLow: 0.4, refHigh: 4 })
+    expect(row(report, 'testosterone')).toMatchObject({ value: 18.4, unit: 'nmol/L', refLow: 7.5, refHigh: 29.5 })
+    expect(row(report, 'tsh')).toMatchObject({ value: 1.84, unit: 'mIU/L', refLow: 0.45, refHigh: 4.2 })
   })
 
   it('separates a unit glued to the closing bracket of its range', () => {
-    expect(row(report, 'rbc')).toMatchObject({ value: 5.02, unit: '10^12/L', refLow: 4.5, refHigh: 6.5 })
-    expect(row(report, 'mch')).toMatchObject({ value: 30.1, unit: 'pg', refLow: 27, refHigh: 32 })
-    expect(row(report, 'rdw')).toMatchObject({ value: 12.9, unit: '%', refLow: 11, refHigh: 15 })
+    expect(row(report, 'rbc')).toMatchObject({ value: 5.02, unit: '10^12/L', refLow: 4.4, refHigh: 6.2 })
+    expect(row(report, 'mch')).toMatchObject({ value: 30.1, unit: 'pg', refLow: 26.5, refHigh: 33 })
+    expect(row(report, 'rdw')).toMatchObject({ value: 12.9, unit: '%', refLow: 10.5, refHigh: 14.5 })
   })
 
   it('restores powers of ten that lost their superscript', () => {
-    expect(row(report, 'wbc')).toMatchObject({ name: 'WCC', value: 6.2, unit: '10^9/L', refLow: 4, refHigh: 11 })
+    expect(row(report, 'wbc')).toMatchObject({ name: 'WCC', value: 6.2, unit: '10^9/L', refLow: 3.8, refHigh: 10.8 })
     expect(row(report, 'platelets')).toMatchObject({ value: 262, unit: '10^9/L' })
   })
 
   it('reads one-sided intervals and values given as a bound', () => {
     const monocytes = row(report, 'monocytes')
-    expect(monocytes).toMatchObject({ value: 0.5, refHigh: 1.1 })
+    expect(monocytes).toMatchObject({ value: 0.5, refHigh: 0.9 })
     expect(monocytes.refLow).toBeUndefined()
-    expect(row(report, 'basophils')).toMatchObject({ value: 0.1, comparator: '<', refHigh: 0.3 })
+    expect(row(report, 'basophils')).toMatchObject({ value: 0.2, comparator: '<', refHigh: 0.4 })
     const egfr = row(report, 'egfr')
-    expect(egfr).toMatchObject({ value: 90, comparator: '>', refLow: 59, unit: 'mL/min/1.73m²' })
+    expect(egfr).toMatchObject({ value: 85, comparator: '>', refLow: 60, unit: 'mL/min/1.73m²' })
     expect(egfr.refHigh).toBeUndefined()
-    expect(row(report, 'total_cholesterol')).toMatchObject({ name: 'Total Chol.', value: 4.7, refHigh: 5.5, unit: 'mmol/L' })
+    expect(row(report, 'total_cholesterol')).toMatchObject({ name: 'Total Chol.', value: 4.7, refHigh: 5.2, unit: 'mmol/L' })
   })
 
   it('keeps a row that has no range, and one that has no unit', () => {
     const hct = row(report, 'hematocrit')
-    expect(hct).toMatchObject({ value: 0.45, refLow: 0.4, refHigh: 0.54 })
+    expect(hct).toMatchObject({ value: 0.45, refLow: 0.38, refHigh: 0.52 })
     expect(hct.unit).toBeUndefined()
     const b12 = row(report, 'vitamin_b12')
     expect(b12).toMatchObject({ value: 388, unit: 'pmol/L' })
@@ -70,7 +70,7 @@ describe('fixed-width cumulative report', () => {
   })
 
   it('takes the flag printed in its own column', () => {
-    expect(row(report, 'urea')).toMatchObject({ value: 8.4, flag: 'abnormal', refLow: 3, refHigh: 8 })
+    expect(row(report, 'urea')).toMatchObject({ value: 8.4, flag: 'abnormal', refLow: 2.8, refHigh: 7.8 })
     expect(row(report, 'sodium').flag).toBeUndefined()
   })
 
@@ -80,11 +80,11 @@ describe('fixed-width cumulative report', () => {
       ['2025-09-17', 84, true],
       ['2026-03-04', 121, false],
     ])
-    expect(ferritin.every((r) => r.unit === 'µg/L' && r.refLow === 30 && r.refHigh === 500)).toBe(true)
+    expect(ferritin.every((r) => r.unit === 'µg/L' && r.refLow === 28 && r.refHigh === 480)).toBe(true)
   })
 
   it('reads a table turned on its side, with its unit line and a header over two lines', () => {
-    expect(row(report, 'vitamin_d')).toMatchObject({ name: '25-hydroxy Vitamin D', value: 96, unit: 'nmol/L', refLow: 50, refHigh: 140, day: '2026-03-04' })
+    expect(row(report, 'vitamin_d')).toMatchObject({ name: '25-hydroxy Vitamin D', value: 96, unit: 'nmol/L', refLow: 55, refHigh: 150, day: '2026-03-04' })
     const glucose = report.rows.filter((r) => r.markerId === 'glucose' && !r.duplicate)
     expect(glucose.map((r) => [r.day, r.value, r.flag])).toEqual([
       ['2026-03-04', 3.2, 'abnormal'],
@@ -94,7 +94,7 @@ describe('fixed-width cumulative report', () => {
   })
 
   it('takes the range of a sideways table from the legend for its collection type', () => {
-    expect(row(report, 'glucose', '2026-03-09')).toMatchObject({ refLow: 3, refHigh: 5.4 })
+    expect(row(report, 'glucose', '2026-03-09')).toMatchObject({ refLow: 3.4, refHigh: 5.6 })
   })
 
   it('marks a result printed on two pages once', () => {
@@ -114,7 +114,7 @@ describe('fixed-width cumulative report', () => {
   it('leaves tests the catalogue does not have unmatched, with everything else it read', () => {
     const unmatched = quantitative(report).filter((r) => !r.markerId && !r.sensitive)
     expect(unmatched.map((r) => r.name).sort()).toEqual(['Adj.Ca', 'Bicarbonate', 'Globulin', 'MPV'])
-    expect(named(report, 'Adj.Ca')).toMatchObject({ value: 2.31, unit: 'mmol/L', refLow: 2.1, refHigh: 2.6 })
+    expect(named(report, 'Adj.Ca')).toMatchObject({ value: 2.31, unit: 'mmol/L', refLow: 2.12, refHigh: 2.58 })
   })
 
   it('does not read comments, legends, footers or patient details as results', () => {
@@ -227,7 +227,7 @@ describe('value and unit together, range in square brackets', () => {
   it('reads the rows, with or without a range', () => {
     expect(quantitative(report)).toHaveLength(11)
     expect(row(report, 'sodium')).toMatchObject({ name: 'Serum sodium', value: 141, unit: 'mmol/L', refLow: 133, refHigh: 146 })
-    expect(row(report, 'egfr')).toMatchObject({ value: 90, comparator: '>', unit: 'mL/min/1.73m²' })
+    expect(row(report, 'egfr')).toMatchObject({ value: 60, comparator: '>', unit: 'mL/min/1.73m²' })
     expect(row(report, 'hba1c')).toMatchObject({ value: 36, unit: 'mmol/mol', refLow: 20, refHigh: 41 })
     expect(row(report, 'total_cholesterol')).toMatchObject({ value: 4.9 })
     expect(row(report, 'hdl_cholesterol')).toMatchObject({ value: 1.5 })

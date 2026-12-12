@@ -143,7 +143,7 @@ export function Component() {
           ) : (
             <p className="text-sm text-fg-2">
               {result.belowBar
-                ? `${bar ? `The ${bar.name.toLowerCase()} alone weighs ${formatWeight(barKg, unit)}` : 'Nothing to load'}. Choose a lighter bar or a higher target.`
+                ? `${bar ? `This bar alone weighs ${formatWeight(barKg, unit)}` : 'Nothing to load'}. Choose a lighter bar or a higher target.`
                 : usable.length === 0
                   ? 'There are no plate pairs in the inventory.'
                   : bar

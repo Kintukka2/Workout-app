@@ -98,7 +98,7 @@ describe('building results', () => {
   })
 
   it('stores nothing extra for a value already in the canonical unit', () => {
-    expect(catalogueResult(getBiomarker('sodium')!, { value: 140, unit: 'mmol/L', refLow: 135, refHigh: 145 })).toEqual({ markerId: 'sodium', value: 140, unit: 'mmol/L', refLow: 135, refHigh: 145 })
+    expect(catalogueResult(getBiomarker('sodium')!, { value: 140, unit: 'mmol/L', refLow: 134, refHigh: 146 })).toEqual({ markerId: 'sodium', value: 140, unit: 'mmol/L', refLow: 134, refHigh: 146 })
     expect(catalogueResult(getBiomarker('creatinine')!, { value: 96, unit: 'umol/L' })).toEqual({ markerId: 'creatinine', value: 96, unit: 'µmol/L' })
   })
 
@@ -107,12 +107,12 @@ describe('building results', () => {
   })
 
   it('keeps a bound and a note', () => {
-    expect(catalogueResult(getBiomarker('egfr')!, { value: 90, comparator: '>', refLow: 59, unit: 'mL/min/1.73m2', note: 'fasting' })).toEqual({
+    expect(catalogueResult(getBiomarker('egfr')!, { value: 85, comparator: '>', refLow: 60, unit: 'mL/min/1.73m2', note: 'fasting' })).toEqual({
       markerId: 'egfr',
-      value: 90,
+      value: 85,
       unit: 'mL/min/1.73m²',
       comparator: '>',
-      refLow: 59,
+      refLow: 60,
       note: 'fasting',
     })
   })
@@ -122,19 +122,19 @@ describe('building results', () => {
   })
 
   it('stores a custom marker as printed', () => {
-    expect(customResult({ name: 'Bicarbonate', value: 26, unit: 'mmol/L', refLow: 22, refHigh: 32 })).toEqual({
+    expect(customResult({ name: 'Bicarbonate', value: 26, unit: 'mmol/L', refLow: 21, refHigh: 31 })).toEqual({
       markerId: 'custom:bicarbonate',
       value: 26,
       unit: 'mmol/L',
       name: 'Bicarbonate',
-      refLow: 22,
-      refHigh: 32,
+      refLow: 21,
+      refHigh: 31,
     })
   })
 
   it('turns a review row into a result for its marker, or a custom one', () => {
     const rows = planImport(parsed)
-    expect(rowResult(find(rows, 'hematocrit'))).toEqual({ markerId: 'hematocrit', value: 45, unit: '%', rawValue: 0.45, rawUnit: 'L/L', refLow: 40, refHigh: 54 })
+    expect(rowResult(find(rows, 'hematocrit'))).toEqual({ markerId: 'hematocrit', value: 45, unit: '%', rawValue: 0.45, rawUnit: 'L/L', refLow: 38, refHigh: 52 })
     const custom = rows.find((r) => r.name === 'Globulin')!
     expect(rowResult(custom)).toMatchObject({ markerId: 'custom:globulin', value: 26, unit: 'g/L', name: 'Globulin' })
     expect(rowResult(rows.find((r) => r.kind === 'qualitative')!)).toBeUndefined()
@@ -159,11 +159,11 @@ describe('buildImport', () => {
     const rows = planImport(parsed).map((row) => ({ ...row, include: row.markerId === 'sodium' }))
     const planned = buildImport(rows, meta)
     expect(planned).toHaveLength(1)
-    expect(planned[0]?.results).toEqual([{ markerId: 'sodium', value: 140, unit: 'mmol/L', refLow: 135, refHigh: 145 }])
+    expect(planned[0]?.results).toEqual([{ markerId: 'sodium', value: 140, unit: 'mmol/L', refLow: 134, refHigh: 146 }])
   })
 
   it('uses the given day for rows that carry none', () => {
-    const report = parseLabReport('Sodium      140     mmol/L    135-145', { today: TODAY })
+    const report = parseLabReport('Sodium      140     mmol/L    134-146', { today: TODAY })
     const planned = buildImport(planImport(report), { day: '2026-05-01' })
     expect(planned.map((p) => p.report.day)).toEqual(['2026-05-01'])
     expect(planned[0]?.report.lab).toBeUndefined()

@@ -51,7 +51,7 @@ describe('results', () => {
   })
 
   it('updates a result in place and clears what was emptied', async () => {
-    const stored = await addResult({ ...sodium, refLow: 135, refHigh: 145, rawValue: 140, rawUnit: 'mEq/L' }, { day: '2026-03-04', lab: 'Example Lab' })
+    const stored = await addResult({ ...sodium, refLow: 134, refHigh: 146, rawValue: 140, rawUnit: 'mEq/L' }, { day: '2026-03-04', lab: 'Example Lab' })
     await updateResult(stored, { markerId: 'sodium', value: 141, unit: 'mmol/L' }, { day: '2026-03-04', lab: 'Example Lab' })
     const [after] = await labsRepo.resultsForMarker('sodium')
     expect(after).toMatchObject({ id: stored.id, value: 141 })
@@ -76,13 +76,13 @@ describe('results', () => {
   })
 
   it('deletes a result and puts it back', async () => {
-    const stored = await addResult({ ...sodium, refLow: 135, refHigh: 145 }, { day: '2026-03-04' })
+    const stored = await addResult({ ...sodium, refLow: 134, refHigh: 146 }, { day: '2026-03-04' })
     await addResult({ markerId: 'potassium', value: 4.3, unit: 'mmol/L' }, { day: '2026-03-04' })
     const undo = await deleteResult(stored)
     expect(await labsRepo.resultsForMarker('sodium')).toEqual([])
     expect(await labsRepo.listReports()).toHaveLength(1)
     await undo()
-    expect(await labsRepo.resultsForMarker('sodium')).toMatchObject([{ value: 140, refLow: 135, refHigh: 145, day: '2026-03-04' }])
+    expect(await labsRepo.resultsForMarker('sodium')).toMatchObject([{ value: 140, refLow: 134, refHigh: 146, day: '2026-03-04' }])
   })
 
   it('removes a report left empty by a delete, and restores both on undo', async () => {
@@ -125,7 +125,7 @@ describe('saveImport', () => {
   it('stores values in canonical units and keeps what was printed', async () => {
     await saveImport(planned)
     const [hct] = await labsRepo.resultsForMarker('hematocrit')
-    expect(hct).toMatchObject({ value: 45, unit: '%', rawValue: 0.45, rawUnit: 'L/L', refLow: 40, refHigh: 54 })
+    expect(hct).toMatchObject({ value: 45, unit: '%', rawValue: 0.45, rawUnit: 'L/L', refLow: 38, refHigh: 52 })
     const [tsh] = await labsRepo.resultsForMarker('tsh')
     expect(tsh).toMatchObject({ value: 1.84, unit: 'mU/L', rawUnit: 'mIU/L' })
   })

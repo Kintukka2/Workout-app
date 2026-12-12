@@ -7,3 +7,5 @@ www/
 *.keystore
 *.apk
 *.idsig
+# Output of build-apk.sh.
+build/

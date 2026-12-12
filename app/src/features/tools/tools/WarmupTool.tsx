@@ -145,7 +145,7 @@ export function Component() {
             </Card>
             <Note className="mt-2.5">
               Reps fall as the load climbs, so the ramp prepares without tiring. Weights are rounded to {formatWeight(incrementKg, unit)}
-              {bar ? ` and never go below the ${bar.name.toLowerCase()}.` : '.'}
+              {bar ? ' and never go below the empty bar.' : '.'}
             </Note>
           </Block>
         </>

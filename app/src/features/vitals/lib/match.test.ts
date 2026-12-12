@@ -53,7 +53,7 @@ describe('matchMarker', () => {
     expect(id('Bilirubin (direct)')).toBe('bilirubin_direct')
     expect(id('Calcium (ionised)')).toBe('calcium_ionized')
     expect(id('Neutrophils (Absolute)')).toBe('neutrophils')
-    expect(id('Hepatitis A antibody [HAVAB]')).toBeUndefined()
+    expect(id('Rubella IgG antibody [RUBG]')).toBeUndefined()
   })
 
   it('drops words that only say where the sample came from', () => {

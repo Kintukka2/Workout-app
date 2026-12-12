@@ -107,6 +107,20 @@ export const exercisesRepo = {
     return patchMeta(exerciseId, { note: note.trim() || undefined })
   },
 
+  /**
+   * The user's own defaults for an exercise: usual rest (seconds) and weight
+   * step (kg). Only the keys present are changed; a value of `undefined`, or
+   * one that is not positive, clears that default.
+   */
+  setDefaults(exerciseId: string, defaults: { restSec?: number; incrementKg?: number }): Promise<ExerciseMeta> {
+    const positive = (value: number | undefined): number | undefined =>
+      value !== undefined && Number.isFinite(value) && value > 0 ? value : undefined
+    const patch: Partial<Pick<ExerciseMeta, 'restSec' | 'incrementKg'>> = {}
+    if ('restSec' in defaults) patch.restSec = positive(defaults.restSec)
+    if ('incrementKg' in defaults) patch.incrementKg = positive(defaults.incrementKg)
+    return patchMeta(exerciseId, patch)
+  },
+
   /** Recount `useCount` and `lastUsedAt` for every exercise from the stored workouts. */
   async rebuildUsage(): Promise<void> {
     await db.transaction('rw', db.exerciseMeta, db.workouts, recountUsage)

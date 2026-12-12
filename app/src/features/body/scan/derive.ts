@@ -1,0 +1,152 @@
+/**
+ * What the screens work out from a scan: the status of a value against its
+ * range, the scan before it, fat-free mass, and the metrics worth charting.
+ */
+import { SCAN_METRICS, type BodyScan, type BodySegment, type ScanMetricKey, type ScanReferenceRange } from '@/data/types'
+import { ffmi, scanCore, type Ffmi, type ScanCore } from '@/domain/bodycomp'
+import { formatNumber } from '@/ui/format'
+import type { Tone } from '@/ui/tone'
+import { fieldById, rangePath, type FieldDef } from './fields'
+import { scanMethod, type ScanDoc, type ScanFlag, type ScanMethod, type StoredScan } from './model'
+import { getAt } from './paths'
+
+type AnyScan = ScanDoc | StoredScan
+
+/** Series colour of each method, the same in every chart, list and badge. */
+export const METHOD_TONE: Record<ScanMethod, Tone> = { bia: 'accent', dexa: 'violet' }
+
+const METRIC_INFO = new Map(SCAN_METRICS.map((metric) => [metric.key, metric]))
+
+/** Weight, lean mass, fat mass and body fat % of a scan that may not be stored yet, each derived from the others where missing. */
+export function coreOf(scan: AnyScan): ScanCore {
+  // `scanCore` reads only the four measurements, which a document has like a stored scan does.
+  return scanCore(scan as BodyScan)
+}
+
+/** Which direction is usually an improvement for a field, if either. */
+export function betterOf(fieldId: string): 'higher' | 'lower' | undefined {
+  if (fieldId.startsWith('segmentalLeanKg.')) return 'higher'
+  if (fieldId.startsWith('segmentalFatKg.')) return 'lower'
+  return METRIC_INFO.get(fieldId as ScanMetricKey)?.better
+}
+
+export function numberAt(scan: AnyScan, fieldId: string): number | undefined {
+  const value = getAt(scan, fieldId)
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+}
+
+export function rangeOf(scan: AnyScan, fieldId: string): ScanReferenceRange | undefined {
+  const range = getAt(scan, rangePath(fieldId)) as ScanReferenceRange | undefined
+  return range && (range.low !== undefined || range.high !== undefined) ? range : undefined
+}
+
+/**
+ * The status of a value: the word the report printed, or else where the
+ * value sits against its range. An Evolt visceral fat level has no range; its
+ * bands are the report's own (1-5 optimal, 6-9 balanced, 10 and up over).
+ */
+export function flagOf(scan: AnyScan, fieldId: string): ScanFlag | undefined {
+  const printed = scan.report?.flags?.[fieldId]
+  if (printed) return printed
+  const value = numberAt(scan, fieldId)
+  if (value === undefined) return undefined
+  const range = rangeOf(scan, fieldId)
+  if (!range) {
+    if (fieldId === 'visceralFatLevel' && scan.source === 'evolt') return value <= 5 ? 'optimal' : value <= 9 ? 'balanced' : 'over'
+    return undefined
+  }
+  if (range.low !== undefined && value < range.low) return 'under'
+  if (range.high !== undefined && value > range.high) return 'high'
+  return 'optimal'
+}
+
+/**
+ * Colour of a status. In range is mint. Out of range is amber, except where
+ * the direction has a clear reading: more lean mass than the range is a good
+ * thing, more fat than the range is not.
+ */
+export function flagTone(flag: ScanFlag, better?: 'higher' | 'lower'): Tone {
+  if (flag === 'optimal') return 'mint'
+  if (flag === 'balanced') return 'neutral'
+  if (flag === 'over') return 'coral'
+  if (flag === 'high') return better === 'higher' ? 'mint' : better === 'lower' ? 'coral' : 'amber'
+  return 'amber'
+}
+
+/** The scan before this one made with the same method. `scans` is newest first. */
+export function previousScan<T extends BodyScan>(scans: readonly T[], scan: Pick<BodyScan, 'id' | 'ts' | 'source'>): T | undefined {
+  const method = scanMethod(scan.source)
+  return scans.find((other) => other.id !== scan.id && other.ts < scan.ts && scanMethod(other.source) === method)
+}
+
+/**
+ * Fat-free mass, kg: everything that is not fat. An impedance scan's lean
+ * body mass already is that; a DEXA reports lean tissue and bone apart.
+ */
+export function fatFreeMassKg(scan: AnyScan): number | undefined {
+  const lean = scan.leanBodyMassKg
+  if (scan.source === 'dexa') {
+    const bone = scan.dexa?.boneMineralContentKg
+    if (lean !== undefined && bone !== undefined) return lean + bone
+    if (scan.weightKg !== undefined && scan.fatMassKg !== undefined) return scan.weightKg - scan.fatMassKg
+  }
+  if (lean !== undefined) return lean
+  if (scan.weightKg !== undefined && scan.fatMassKg !== undefined) return scan.weightKg - scan.fatMassKg
+  if (scan.weightKg !== undefined && scan.bodyFatPct !== undefined) return scan.weightKg * (1 - scan.bodyFatPct / 100)
+  return undefined
+}
+
+/** Fat-free mass index of a scan, with the height from the scan or the profile. */
+export function ffmiOf(scan: AnyScan, profileHeightCm?: number): Ffmi | undefined {
+  const mass = fatFreeMassKg(scan)
+  const height = scan.heightCm ?? profileHeightCm
+  if (mass === undefined || !height) return undefined
+  return ffmi(mass, height)
+}
+
+export interface TrendMetric {
+  key: ScanMetricKey
+  /** Chip label. */
+  label: string
+  field: FieldDef
+  better?: 'higher' | 'lower'
+}
+
+const TREND_KEYS: [ScanMetricKey, string][] = [
+  ['leanBodyMassKg', 'Lean mass'],
+  ['skeletalMuscleMassKg', 'Muscle'],
+  ['fatMassKg', 'Fat mass'],
+  ['bodyFatPct', 'Body fat'],
+  ['visceralFatAreaCm2', 'Visceral fat'],
+  ['totalBodyWaterMl', 'Water'],
+  ['bmrKcal', 'BMR'],
+  ['wellnessScore', 'Score'],
+  ['weightKg', 'Weight'],
+  ['abdominalCircumferenceCm', 'Abdomen'],
+  ['bioAge', 'Bio age'],
+]
+
+/** The metrics the scans screen can chart, in switch order. */
+export const TREND_METRICS: readonly TrendMetric[] = TREND_KEYS.flatMap(([key, label]) => {
+  const field = fieldById(key)
+  return field ? [{ key, label, field, better: METRIC_INFO.get(key)?.better }] : []
+})
+
+/** Map between the data layer's segment names and the body figure's. */
+export const FIGURE_SEGMENT: Record<BodySegment, 'right_arm' | 'left_arm' | 'torso' | 'right_leg' | 'left_leg'> = {
+  rightArm: 'right_arm',
+  leftArm: 'left_arm',
+  torso: 'torso',
+  rightLeg: 'right_leg',
+  leftLeg: 'left_leg',
+}
+
+/** True when a scan has lean or fat mass for at least one body segment. */
+export function hasSegments(scan: AnyScan): boolean {
+  return Object.keys(scan.segmentalLeanKg ?? {}).length > 0 || Object.keys(scan.segmentalFatKg ?? {}).length > 0
+}
+
+/** A file size for people: `574 KB`, `2.1 MB`. */
+export function formatBytes(bytes: number): string {
+  return bytes < 1_048_576 ? `${formatNumber(Math.max(1, bytes / 1024), { maxDecimals: 0 })} KB` : `${formatNumber(bytes / 1_048_576, { maxDecimals: 1 })} MB`
+}

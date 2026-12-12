@@ -1,0 +1,725 @@
+/**
+ * Browser check for the Train tab: routines, programs, the exercise library,
+ * the exercise screen and the shared exercise picker.
+ *
+ *   npm run dev -- --port 5183          (in another terminal)
+ *   node e2e/train.mjs
+ *
+ * Runs the main flows twice, on the demo data set and on an empty database,
+ * at 412x915 with touch input: browse and search the library, open an
+ * exercise, create a custom exercise, build a routine with the picker, edit
+ * its sets and a progression rule, start it (landing on /workout), add a
+ * program. Screenshots every state and exits 1 when a check fails or one of
+ * these screens logs an error.
+ *
+ * Environment:
+ *   BASE_URL  default http://127.0.0.1:5183
+ *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/train
+ *   DSF       device scale factor, default 1
+ *   ONLY      `demo` or `empty` to run one of the two passes
+ */
+import { mkdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+
+const { chromium } = createRequire(import.meta.url)('playwright')
+
+const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5183'
+const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/train'
+const DSF = Number(process.env.DSF ?? 1)
+const ONLY = process.env.ONLY
+const VIEWPORT = { width: 412, height: 915 }
+
+mkdirSync(SHOTS, { recursive: true })
+
+const browser = await chromium.launch()
+const context = await browser.newContext({
+  viewport: VIEWPORT,
+  deviceScaleFactor: DSF,
+  hasTouch: true,
+  isMobile: true,
+  colorScheme: 'dark',
+  reducedMotion: 'no-preference',
+})
+const page = await context.newPage()
+page.setDefaultTimeout(30_000)
+const cdp = await context.newCDPSession(page)
+
+const problems = []
+// /workout belongs to another feature and may still be under construction: its errors are not this script's to judge.
+const onOwnScreen = () => !new URL(page.url()).pathname.startsWith('/workout')
+page.on('console', (message) => {
+  if (message.type() === 'error' && onOwnScreen()) problems.push(`console.error on ${new URL(page.url()).pathname}: ${message.text()}`)
+})
+page.on('pageerror', (error) => {
+  if (onOwnScreen()) problems.push(`pageerror on ${new URL(page.url()).pathname}: ${error.message}`)
+})
+
+const saved = []
+let prefix = ''
+async function shot(name, options = {}) {
+  // A tab that Radix focuses by script on the very first tap of a page shows a
+  // focus ring that a finger arriving through the app never produces.
+  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur())
+  const file = path.join(SHOTS, `${prefix}${name}.png`)
+  await page.screenshot({ path: file, ...options })
+  saved.push(file)
+}
+
+/** Screenshot of the whole screen, however long it scrolls. */
+async function shotFull(name) {
+  const height = await page.evaluate(() => {
+    const body = document.querySelector('.screen-body')
+    const footer = body.nextElementSibling
+    return Math.ceil(body.scrollHeight + body.getBoundingClientRect().top + (footer ? footer.getBoundingClientRect().height : 0) + 8)
+  })
+  await page.setViewportSize({ width: VIEWPORT.width, height: Math.min(Math.max(height, VIEWPORT.height), 9000) })
+  await page.waitForTimeout(500)
+  await shot(name)
+  await page.setViewportSize(VIEWPORT)
+  await page.waitForTimeout(250)
+}
+
+let passed = 0
+function check(name, ok, detail = '') {
+  if (ok) passed += 1
+  else problems.push(`check failed: ${prefix}${name}${detail ? ` (${detail})` : ''}`)
+}
+
+async function open(route, settle = 1100) {
+  await page.goto(BASE_URL + route, { waitUntil: 'networkidle' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(settle)
+}
+
+const pathname = () => new URL(page.url()).pathname
+const wait = (ms) => page.waitForTimeout(ms)
+const dismiss = async () => {
+  await page.keyboard.press('Escape')
+  await wait(450)
+}
+
+/** A finger dragging from one point to another. */
+async function drag(x0, y0, x1, y1, steps = 14) {
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] })
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t }] })
+    await wait(16)
+  }
+  await wait(60)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
+/** Replace all data. Retries when Vite reloads the page after optimising a dependency it had not seen. */
+async function seed(kind) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await page.goto(BASE_URL + '/_kit', { waitUntil: 'networkidle' })
+      await wait(300)
+      await page.evaluate(async (which) => {
+        const seeding = await import('/src/data/seed/index.ts')
+        const repos = await import('/src/data/repos/index.ts')
+        await seeding.clearAllData()
+        if (which === 'demo') await seeding.seedDemoData()
+        await repos.settingsRepo.completeOnboarding()
+      }, kind)
+      return
+    } catch (error) {
+      if (attempt >= 4 || !/context was destroyed|navigation/i.test(String(error))) throw error
+      await wait(1500)
+    }
+  }
+}
+
+/** Read or change app state from the page: the modules the app itself runs. */
+const app = (fn, arg) =>
+  page.evaluate(
+    async ({ source, arg }) => {
+      const [repos, state, db] = await Promise.all([
+        import('/src/data/repos/index.ts'),
+        import('/src/state/index.ts'),
+        import('/src/data/db.ts'),
+      ])
+      return new Function('ctx', 'arg', `return (${source})(ctx, arg)`)({ ...repos, ...state, ...db }, arg)
+    },
+    { source: fn.toString(), arg },
+  )
+
+const tab = (name) => page.getByRole('tab', { name, exact: true })
+const libraryRows = () => page.locator('[data-testid="library-list"] a')
+const pickerRows = () => page.locator('[data-testid="picker-list"] button[aria-pressed]')
+const heroTitle = () => page.locator('h2.heading').first()
+
+// ── Flows shared by both passes ─────────────────────────────────────────────
+
+/** Browse, search, filter and sort the library on /train. */
+async function browseLibrary() {
+  await open('/train?tab=exercises')
+  await libraryRows().first().waitFor()
+  await wait(400)
+  await shot('library')
+
+  const countLabel = await page.locator('[data-testid="library-list"]').locator('xpath=preceding-sibling::div[1]').innerText()
+  const total = Number((countLabel.match(/([\d,]+)\s+exercises/i)?.[1] ?? '0').replace(/,/g, ''))
+  check('the library lists the whole catalogue', total >= 600, countLabel)
+  const rendered = await libraryRows().count()
+  check('the library list is virtualised', rendered > 5 && rendered < 60, `${rendered} rows in the DOM for ${total} exercises`)
+
+  // Scrolling far down still shows rows: the window follows the scroll position.
+  await page.evaluate(() => (document.querySelector('.screen-body').scrollTop = 12_000))
+  await wait(500)
+  const deepRows = await libraryRows().count()
+  const firstVisible = await page.evaluate(() => {
+    const viewportHeight = window.innerHeight
+    return [...document.querySelectorAll('[data-testid="library-list"] a')].some((row) => {
+      const box = row.getBoundingClientRect()
+      return box.top >= 0 && box.bottom <= viewportHeight
+    })
+  })
+  check('rows are drawn deep in the list', deepRows > 5 && firstVisible, `${deepRows} rows`)
+  await shot('library-scrolled')
+  await page.evaluate(() => (document.querySelector('.screen-body').scrollTop = 0))
+  await wait(300)
+
+  // Search forgives a typo and narrows by words.
+  await page.getByLabel('Search exercises').fill('bemch press')
+  await wait(450)
+  const typoFirst = await libraryRows().first().innerText()
+  check('search forgives a typo', /bench press/i.test(typoFirst), typoFirst.split('\n')[0])
+  await page.getByLabel('Search exercises').fill('cable chest')
+  await wait(450)
+  const cableRows = await libraryRows().allInnerTexts()
+  check('search narrows by muscle and equipment words', cableRows.length > 0 && cableRows.every((text) => /cable/i.test(text)), `${cableRows.length} results`)
+  await shot('library-search')
+  await page.getByRole('button', { name: 'Clear search' }).tap()
+  await wait(300)
+
+  // Filter chips: legs on a barbell.
+  await page.getByRole('button', { name: 'Legs', exact: true }).tap()
+  await page.getByRole('button', { name: 'Barbell', exact: true }).tap()
+  await wait(450)
+  const filtered = await libraryRows().allInnerTexts()
+  check(
+    'filter chips combine muscle group and equipment',
+    filtered.length > 0 && filtered.every((text) => /barbell/i.test(text) && /(quads|hamstrings|glutes|calves|adductors|abductors)/i.test(text)),
+    `${filtered.length} rows`,
+  )
+  await shot('library-filtered')
+  await page.getByRole('button', { name: 'Legs', exact: true }).tap()
+  await page.getByRole('button', { name: 'Barbell', exact: true }).tap()
+
+  // Sort A to Z puts letter headers in.
+  await page.getByRole('radio', { name: 'A–Z' }).tap()
+  await wait(450)
+  const names = (await libraryRows().allInnerTexts()).map((text) => text.split('\n')[0])
+  const sorted = [...names].sort((a, b) => a.localeCompare(b))
+  check('A–Z sorts by name', names.length > 5 && names.join('|') === sorted.join('|'), names.slice(0, 3).join(', '))
+  await shot('library-az')
+  await page.getByRole('radio', { name: 'Recent' }).tap()
+  await wait(450)
+  await shot('library-recent')
+  await page.getByRole('radio', { name: 'Popular' }).tap()
+  await wait(300)
+}
+
+/** Open an exercise with two stills and walk its tabs. */
+async function exerciseScreen({ hasHistory }) {
+  await open('/train?tab=exercises')
+  await page.getByLabel('Search exercises').fill('bench press barbell')
+  await wait(450)
+  await libraryRows().first().tap()
+  await page.waitForURL('**/exercises/barbell-bench-press')
+  await wait(1400)
+  check('an exercise opens from the library', pathname() === '/exercises/barbell-bench-press')
+
+  // The two stills cross-fade in a loop.
+  const stills = page.locator('button[aria-label*="start and end position"] img')
+  check('the exercise shows two stills', (await stills.count()) === 2)
+  const opacities = () => stills.evaluateAll((nodes) => nodes.map((node) => Number(getComputedStyle(node).opacity) > 0.5))
+  const before = await opacities()
+  await shot('exercise-about')
+  await wait(2400)
+  const after = await opacities()
+  check('the stills alternate', before.join() !== after.join(), `${before} -> ${after}`)
+  await shotFull('exercise-about-full')
+
+  // A pinned note.
+  await page.getByRole('button', { name: /Pinned note/ }).tap()
+  await wait(600)
+  await page.getByLabel('Note', { exact: true }).fill('Elbows tucked. Pause on the chest.')
+  await shot('exercise-note-sheet')
+  await page.getByRole('button', { name: 'Save note' }).tap()
+  await wait(700)
+  check('the pinned note is saved', await page.getByText('Elbows tucked. Pause on the chest.').isVisible())
+
+  // Per-exercise defaults: rest 3:00 and a 1.25 kg step.
+  await page.getByRole('button', { name: /Rest between sets/ }).tap()
+  await wait(600)
+  await page.getByRole('button', { name: '3:00', exact: true }).tap()
+  await wait(300)
+  await shot('exercise-rest-sheet')
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  await page.getByRole('button', { name: /Weight step/ }).tap()
+  await wait(600)
+  await page.getByRole('button', { name: '1.25 kg', exact: true }).tap()
+  await wait(300)
+  await shot('exercise-step-sheet')
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  const defaults = await app(async ({ exercisesRepo }) => exercisesRepo.getMeta('barbell-bench-press'))
+  check('the exercise keeps its own rest and weight step', defaults?.restSec === 180 && defaults?.incrementKg === 1.25, JSON.stringify(defaults))
+
+  await tab('History').tap()
+  await wait(900)
+  check('the tab is kept in the address', page.url().endsWith('?tab=history'))
+  const sessions = await page.locator('a[href^="/history/"]').count()
+  check(hasHistory ? 'history lists past sessions' : 'history is empty without sessions', hasHistory ? sessions > 3 : sessions === 0, `${sessions} sessions`)
+  await shot('exercise-history')
+
+  await tab('Charts').tap()
+  await wait(1500)
+  const charts = await page.locator('[role="tabpanel"] svg').count()
+  check(hasHistory ? 'charts are drawn' : 'charts are empty without sessions', hasHistory ? charts >= 3 : await page.getByText('No sessions to chart').isVisible())
+  await shotFull('exercise-charts')
+  if (hasHistory) {
+    await page.getByRole('radio', { name: 'All' }).tap()
+    await wait(1200)
+    await shot('exercise-charts-all')
+  }
+
+  await tab('Records').tap()
+  await wait(900)
+  if (hasHistory) {
+    check('records show the rep-max table', (await page.locator('table tbody tr').count()) === 12)
+    check('the strength level is labelled an estimate', await page.getByText('Estimate', { exact: true }).first().isVisible())
+  } else {
+    check('records are empty without sessions', await page.getByText('No records yet').isVisible())
+  }
+  await shotFull('exercise-records')
+
+  // An exercise without stills shows the body map instead.
+  await open('/exercises/cable-triceps-rope-pushdown')
+  check('an exercise without media shows the body map', (await page.locator('img').count()) === 0 && (await page.getByRole('group', { name: /Muscles worked/ }).isVisible()))
+  await shot('exercise-no-media')
+}
+
+/** Create a custom exercise from the library. */
+async function customExercise(name) {
+  await open('/train?tab=exercises')
+  await page.getByRole('button', { name: 'New exercise' }).tap()
+  await wait(700)
+  await page.getByRole('button', { name: 'Create exercise' }).tap()
+  await wait(300)
+  check('the form asks for what is missing', await page.getByText('Give the exercise a name.').isVisible())
+  await page.getByLabel('Name').fill(name)
+  await page.getByRole('button', { name: 'Equipment', exact: true }).tap()
+  await wait(700)
+  await page.getByRole('option', { name: 'Kettlebell' }).tap()
+  await wait(600)
+  await page.getByLabel('Primary muscles').tap()
+  await wait(700)
+  await page.getByRole('checkbox', { name: 'Glutes' }).tap()
+  await page.getByRole('checkbox', { name: 'Hamstrings' }).tap()
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  await page.getByLabel('Secondary muscles').tap()
+  await wait(700)
+  await page.getByRole('checkbox', { name: 'Lower back' }).tap()
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  await shot('custom-exercise-form')
+  await page.getByRole('button', { name: 'Create exercise' }).tap()
+  await page.waitForURL('**/exercises/custom_*')
+  await wait(1000)
+  check('a custom exercise is created and opened', pathname().startsWith('/exercises/custom_') && (await page.getByRole('heading', { name }).isVisible()))
+  await shot('custom-exercise')
+}
+
+/** Build a routine with the picker, edit sets and progression, save and start it. */
+async function buildRoutine(name, { customName }) {
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(400)
+  await page.getByRole('button', { name: 'Routine', exact: true }).tap()
+  await page.waitForURL('**/train/routine/new/edit')
+  await wait(700)
+  await shot('editor-empty')
+
+  // Saving without a name is refused.
+  await page.getByRole('button', { name: 'Save' }).tap()
+  await wait(300)
+  check('a routine needs a name', await page.getByText('Give the routine a name.').isVisible())
+  await page.getByLabel('Name').fill(name)
+
+  // The picker: search, filter, multi-select in order, a custom exercise created inside it.
+  await page.getByRole('button', { name: 'Add exercises' }).first().tap()
+  await pickerRows().first().waitFor()
+  await wait(500)
+  await shot('picker')
+  const pickerRendered = await pickerRows().count()
+  check('the picker list is virtualised', pickerRendered > 5 && pickerRendered < 60, `${pickerRendered} rows`)
+
+  await page.getByLabel('Search exercises').fill('bench press barbell')
+  await wait(400)
+  await pickerRows().first().tap()
+  await page.getByLabel('Search exercises').fill('')
+  await wait(300)
+  await page.getByRole('dialog').getByRole('button', { name: 'Back', exact: true }).tap()
+  await page.getByRole('dialog').getByRole('button', { name: 'Cable', exact: true }).tap()
+  await wait(400)
+  await shot('picker-filtered')
+  await pickerRows().nth(0).tap()
+  await pickerRows().nth(1).tap()
+  await wait(300)
+  // The count on the button is a rolling number, which has no plain text; the chip beside the filters carries the same count.
+  const chosen = async () => (await page.getByRole('dialog').getByRole('button', { name: /^Selected/ }).innerText()).replace(/\s+/g, ' ')
+  check('the picker counts what is chosen', (await chosen()) === 'Selected 3' && (await page.getByTestId('picker-add').isVisible()), await chosen())
+  await shot('picker-selected')
+
+  // Inline creation: the new exercise comes back chosen.
+  await page.getByRole('dialog').getByRole('button', { name: 'New', exact: true }).tap()
+  await wait(500)
+  await page.getByLabel('Name').last().fill(customName)
+  await page.getByRole('button', { name: 'Equipment', exact: true }).tap()
+  await wait(700)
+  await page.getByRole('option', { name: 'Dumbbell' }).tap()
+  await wait(600)
+  await page.getByLabel('Primary muscles').tap()
+  await wait(700)
+  await page.getByRole('checkbox', { name: 'Forearms' }).tap()
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  await shot('picker-create')
+  await page.getByRole('button', { name: 'Create exercise' }).tap()
+  await wait(900)
+  check('an exercise created in the picker comes back chosen', (await chosen()) === 'Selected 4', await chosen())
+  await shot('picker-created')
+  await page.getByTestId('picker-add').tap()
+  await wait(800)
+
+  const cards = page.getByTestId('editor-exercise')
+  check('the picked exercises are in the routine, in order', (await cards.count()) === 4 && /Bench Press \(Barbell\)/.test(await cards.first().innerText()), `${await cards.count()} cards`)
+  await shot('editor-filled')
+
+  // First exercise: the per-exercise defaults arrived with it.
+  await cards.first().tap()
+  await wait(700)
+  const detailsText = await page.getByTestId('editor-details').first().innerText()
+  check('the exercise brought its own rest', /Rest\s*3:00/.test(detailsText.replace(/\n/g, ' ')), detailsText.slice(0, 80))
+  check('the exercise brought its own weight step', /add 1\.25 kg/.test(detailsText))
+
+  // Sets: one more working set, a wider rep range on all of them, a target weight and RPE.
+  await page.getByRole('button', { name: 'Increase Working sets' }).tap()
+  await wait(300)
+  await page.getByRole('row', { name: 'Edit set 1' }).tap()
+  await wait(700)
+  await page.getByRole('button', { name: 'Increase Highest reps' }).tap()
+  await page.getByRole('button', { name: 'Increase Highest reps' }).tap()
+  await page.getByRole('switch', { name: 'Set a target weight' }).tap()
+  await page.getByRole('switch', { name: 'Set a target RPE' }).tap()
+  await wait(400)
+  await shot('editor-set-sheet')
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  const table = await page.getByRole('table', { name: 'Planned sets' }).innerText()
+  check('a set edit reaches every working set', (table.match(/6–12/g) ?? []).length === 4, table.replace(/\n/g, ' '))
+
+  // Progression: linear with a 5 kg step, explained and previewed.
+  await page.getByRole('button', { name: /^Progression/ }).tap()
+  await wait(700)
+  await page.getByRole('radio', { name: 'Linear' }).tap()
+  await wait(300)
+  await page.getByRole('dialog').getByRole('button', { name: '5', exact: true }).tap()
+  await wait(400)
+  const sheetText = await page.getByRole('dialog').innerText()
+  check('the rule is explained in one line', /Add 5 kg after every session where each set reaches 6\./.test(sheetText))
+  check('the next session is previewed', /Next session/i.test(sheetText))
+  await shot('editor-progression-sheet')
+  await page.getByRole('dialog').locator('.scroll-y').evaluate((node) => (node.scrollTop = node.scrollHeight))
+  await wait(300)
+  await shot('editor-progression-preview')
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+
+  // Rest and superset.
+  await page.getByRole('button', { name: /^Rest/ }).tap()
+  await wait(700)
+  await page.getByRole('button', { name: '2:30', exact: true }).tap()
+  await shot('editor-rest-sheet')
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  await cards.first().tap() // collapse
+  await wait(500)
+  await cards.nth(1).tap()
+  await wait(700)
+  await page.getByTestId('editor-details').nth(1).getByRole('button', { name: /^Superset/ }).tap()
+  await wait(700)
+  await page.getByRole('checkbox').nth(1).tap()
+  await wait(300)
+  await shot('editor-superset-sheet')
+  await page.getByRole('button', { name: 'Done' }).tap()
+  await wait(600)
+  check('two exercises are paired as a superset', (await page.getByText('Superset A').count()) === 2)
+  await shotFull('editor-expanded')
+
+  // Reorder: drag the last card's grip up past the one above it.
+  await cards.nth(1).tap() // collapse
+  await wait(500)
+  const orderBefore = await cards.allInnerTexts()
+  const grip = page.getByRole('button', { name: 'Reorder' }).last()
+  const gripBox = await grip.boundingBox()
+  await drag(gripBox.x + gripBox.width / 2, gripBox.y + gripBox.height / 2, gripBox.x + gripBox.width / 2, gripBox.y - 70)
+  await wait(600)
+  const orderAfter = await cards.allInnerTexts()
+  check('dragging the grip reorders exercises', orderBefore.join('|') !== orderAfter.join('|') && orderBefore[3] === orderAfter[2])
+
+  // Remove one, with undo.
+  await cards.last().tap()
+  await wait(600)
+  await page.getByTestId('editor-details').last().getByRole('button', { name: 'Remove from routine' }).tap()
+  await wait(500)
+  check('an exercise can be removed', (await cards.count()) === 3)
+  await page.locator('[data-sonner-toast]').getByRole('button', { name: 'Undo' }).tap()
+  await wait(500)
+  check('and brought back', (await cards.count()) === 4)
+
+  await page.getByRole('button', { name: 'Save' }).tap()
+  await page.waitForURL(/\/train\/routine\/(?!new)[^/]+$/)
+  await wait(1500)
+  check('saving opens the routine', await page.getByRole('heading', { name }).isVisible())
+  await shot('routine')
+  await shotFull('routine-full')
+
+  const stored = await app(async ({ routinesRepo }, routineName) => (await routinesRepo.list()).find((routine) => routine.name === routineName), name)
+  const bench = stored?.exercises.find((entry) => entry.exerciseId === 'barbell-bench-press')
+  check('the routine is stored with its edits', stored?.exercises.length === 4 && bench?.sets.length === 4 && bench?.restSec === 150 && bench?.progression?.kind === 'linear' && bench?.progression?.incrementKg === 5, JSON.stringify(bench?.progression))
+  check('the first working set carries its targets', bench?.sets[0]?.repsMin === 6 && bench?.sets[0]?.repsMax === 12 && bench?.sets[0]?.targetRpe === 8 && bench?.sets[0]?.targetWeightKg > 0)
+
+  // Start it.
+  await page.getByRole('button', { name: /^Start/ }).tap()
+  await page.waitForURL('**/workout', { timeout: 30_000 })
+  await wait(1200)
+  const active = await app(async ({ useActiveWorkout }) => {
+    const workout = useActiveWorkout.getState().workout
+    return workout ? { name: workout.name, exercises: workout.exercises.length, routineId: workout.routineId } : null
+  })
+  check('starting the routine lands on /workout with it loaded', pathname() === '/workout' && active?.name === name && active?.exercises === 4, JSON.stringify(active))
+  await shot('workout-started')
+
+  // The Train tab now offers to resume, and asks before replacing.
+  await open('/train')
+  check('the lead card offers to resume the workout', await page.getByRole('button', { name: 'Resume workout' }).isVisible())
+  await shot('train-in-progress')
+  await page.getByRole('button', { name: /^Start /, exact: false }).first().tap()
+  await wait(600)
+  check('starting another workout asks first', await page.getByText('Replace the workout in progress?').isVisible())
+  await shot('train-replace-confirm')
+  await page.getByRole('button', { name: 'Keep it' }).tap()
+  await wait(400)
+  await app(async ({ useActiveWorkout }) => useActiveWorkout.getState().discard())
+  await wait(300)
+  return stored?.id
+}
+
+/** Routine actions on the Routines tab: duplicate, move, reorder, delete. */
+async function routineActions(name) {
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(500)
+
+  await page.getByRole('button', { name: `Actions for ${name}` }).tap()
+  await wait(600)
+  await shot('routine-actions-sheet')
+  await page.getByRole('menuitem', { name: 'Duplicate' }).tap()
+  await wait(900)
+  check('a routine is duplicated', await page.getByRole('heading', { name: `${name} copy` }).isVisible())
+
+  // Move the copy into a new folder.
+  await page.getByRole('button', { name: `Actions for ${name} copy` }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Move to folder' }).tap()
+  await wait(700)
+  await page.getByRole('option', { name: 'New folder' }).tap()
+  await wait(400)
+  await page.getByLabel('New folder').fill('Travel')
+  await shot('routine-move-sheet')
+  await page.getByRole('button', { name: 'Move', exact: true }).tap()
+  await wait(900)
+  const folder = page.getByRole('region', { name: 'Travel' })
+  check('the routine moves into a new folder', (await folder.getByRole('heading', { name: `${name} copy` }).count()) === 1)
+
+  // Collapse and expand the folder.
+  await folder.getByRole('button', { name: /Travel/ }).first().tap()
+  await wait(600)
+  check('a folder collapses', (await folder.getByRole('button', { name: /Travel/ }).first().getAttribute('aria-expanded')) === 'false')
+  await folder.getByRole('button', { name: /Travel/ }).first().tap()
+  await wait(600)
+
+  // Reorder sheet.
+  await page.getByRole('button', { name: 'Reorder routines and folders' }).tap()
+  await wait(700)
+  await shot('routine-reorder-sheet')
+  await dismiss()
+
+  // Delete the copy, then undo.
+  await page.getByRole('button', { name: `Actions for ${name} copy` }).tap()
+  await wait(600)
+  await page.getByRole('menuitem', { name: 'Delete' }).tap()
+  await wait(700)
+  check('a routine is deleted', (await page.getByRole('heading', { name: `${name} copy` }).count()) === 0)
+  await page.locator('[data-sonner-toast]').getByRole('button', { name: 'Undo' }).tap()
+  await wait(700)
+  check('and restored by undo', (await page.getByRole('heading', { name: `${name} copy` }).count()) === 1)
+  await shotFull('train-routines-organised')
+}
+
+/** Add a built-in program and see it become the next thing to do. */
+async function addProgram({ switching }) {
+  await open('/train?tab=programs')
+  await wait(400)
+  await shotFull('train-programs')
+  check('the built-in programs are listed', (await page.locator('a[href^="/train/program/"]').count()) >= 4)
+  await page.locator('a[href="/train/program/full-body-3"]').tap()
+  await page.waitForURL('**/train/program/full-body-3')
+  await wait(1000)
+  await shotFull('program-template')
+  check('the program shows who it suits and its schedule', (await page.getByText('Who it suits').isVisible()) && (await page.getByRole('table', { name: 'Program schedule' }).isVisible()))
+
+  await page.getByRole('button', { name: 'Add program' }).tap()
+  if (switching) {
+    await wait(600)
+    check('switching programs asks first', await page.getByText(/^Switch from /).isVisible())
+    await shot('program-switch-confirm')
+    await page.getByRole('button', { name: 'Switch' }).tap()
+  }
+  await page.getByRole('button', { name: 'Start Full Body A' }).waitFor()
+  await wait(900)
+  check('the added program is active', await page.getByText('Active', { exact: true }).isVisible())
+  await shotFull('program-active')
+
+  const state = await app(async ({ programsRepo, routinesRepo, foldersRepo }) => {
+    const active = await programsRepo.getActive()
+    const folders = await foldersRepo.list()
+    const folder = folders.find((item) => item.name.startsWith('Full Body'))
+    const routines = (await routinesRepo.list()).filter((routine) => routine.programId === active?.programId)
+    return { active: Boolean(active), inFolder: routines.length === 3 && routines.every((routine) => routine.folderId === folder?.id) }
+  })
+  check('its routines are gathered in a folder and it is running', state.active && state.inFolder, JSON.stringify(state))
+
+  await open('/train')
+  await wait(400)
+  check('the lead card suggests the first day of the program', /Full Body A/i.test(await heroTitle().innerText()))
+  await tab('Routines').tap()
+  await wait(400)
+  await shot('train-program-next-up')
+
+  // Start the program day.
+  await page.getByRole('button', { name: 'Start Full Body A' }).first().tap()
+  await page.waitForURL('**/workout', { timeout: 30_000 })
+  await wait(800)
+  const program = await app(async ({ useActiveWorkout }) => useActiveWorkout.getState().workout?.program ?? null)
+  check('the program day starts as a program session', pathname() === '/workout' && program?.weekIndex === 0 && program?.dayIndex === 0)
+  await app(async ({ useActiveWorkout }) => useActiveWorkout.getState().discard())
+}
+
+// ── Pass 1: demo data ───────────────────────────────────────────────────────
+
+if (!ONLY || ONLY === 'demo') {
+  prefix = 'demo-'
+  await seed('demo')
+
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(500)
+  check('the lead card suggests the next program day', /upper|lower/i.test(await heroTitle().innerText()), await heroTitle().innerText())
+  check('folders and routines are listed', (await page.getByRole('region').count()) >= 2 && (await page.getByRole('link', { name: /^Open / }).count()) >= 6)
+  await shot('train')
+  await shotFull('train-routines')
+
+  // A routine of the demo program.
+  await page.getByRole('region', { name: 'Upper / Lower' }).getByRole('link', { name: 'Open Upper A' }).tap()
+  await page.waitForURL(/\/train\/routine\/[^/]+$/)
+  await wait(1500)
+  check('a routine shows its exercises with next-session targets', (await page.locator('a[href^="/exercises/"]').count()) === 7 && (await page.getByText(/^(Add weight|Add reps|Repeat|Lighter)$/i).count()) >= 5)
+  check('and its recent sessions', (await page.locator('a[href^="/history/"]').count()) >= 3)
+  await shotFull('routine-demo')
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await shot('routine-demo-actions')
+  await dismiss()
+
+  await browseLibrary()
+  await exerciseScreen({ hasHistory: true })
+  await customExercise('Kettlebell Hike Pass')
+  const routineId = await buildRoutine('Push day', { customName: 'Plate Pinch Hold' })
+  check('the new routine has an id', typeof routineId === 'string')
+  await routineActions('Push day')
+  await addProgram({ switching: true })
+
+  // The stored program reads the same through its own id.
+  const programId = await app(async ({ programsRepo }) => (await programsRepo.getActive())?.programId)
+  await open(`/train/program/${programId}`)
+  check('a program opens by its own id too', await page.getByRole('heading', { name: 'Full Body' }).isVisible())
+  await page.getByRole('button', { name: 'More actions' }).tap()
+  await wait(600)
+  await shot('program-actions-sheet')
+  await dismiss()
+}
+
+// ── Pass 2: empty database ──────────────────────────────────────────────────
+
+if (!ONLY || ONLY === 'empty') {
+  prefix = 'empty-'
+  await seed('empty')
+
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(500)
+  check('with no routines the lead card is a quick start', /empty workout/i.test(await heroTitle().innerText()))
+  check('and the routines tab says what routines are for', await page.getByText('No routines yet').isVisible())
+  await shot('train')
+
+  // Quick start: an empty workout.
+  await page.getByRole('button', { name: 'Start empty workout' }).tap()
+  await page.waitForURL('**/workout', { timeout: 30_000 })
+  await wait(800)
+  const empty = await app(async ({ useActiveWorkout }) => useActiveWorkout.getState().workout?.exercises.length ?? null)
+  check('quick start begins an empty workout on /workout', pathname() === '/workout' && empty === 0)
+  await app(async ({ useActiveWorkout }) => useActiveWorkout.getState().discard())
+
+  // Screens for things that do not exist say so.
+  await open('/train/routine/nothing-here')
+  check('a missing routine says so', await page.getByText('This routine is gone').isVisible())
+  await shot('routine-missing')
+  await open('/train/program/nothing-here')
+  check('a missing program says so', await page.getByText('This program is gone').isVisible())
+  await open('/exercises/nothing-here')
+  check('a missing exercise says so', await page.getByText('This exercise is not in the library').isVisible())
+  await shot('exercise-missing')
+
+  await browseLibrary()
+  await exerciseScreen({ hasHistory: false })
+  await customExercise('Sandbag Bear Hug Carry')
+  await buildRoutine('First routine', { customName: 'Towel Grip Hang' })
+
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(500)
+  check('the lead card now suggests the routine', /first routine/i.test(await heroTitle().innerText()))
+  await shotFull('train-with-routine')
+
+  await addProgram({ switching: false })
+}
+
+await browser.close()
+
+console.log(`${saved.length} screenshots in ${SHOTS}`)
+console.log(`${passed} checks passed.`)
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):`)
+  for (const problem of problems) console.error('  ' + problem)
+  process.exit(1)
+}
+console.log('No console errors.')

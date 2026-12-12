@@ -52,6 +52,7 @@ export {
   type ImportResult,
   type ResolvedExerciseName,
 } from './importPlan'
+export { countDataRows, totalDataRows, type DataRowCounts } from './overview'
 export { isStrongCsv, parseStrongCsv } from './strong'
 
 /** Which app a CSV export came from, judged by its header row. `undefined` when it is neither. */

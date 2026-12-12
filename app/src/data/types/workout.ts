@@ -118,6 +118,8 @@ export interface Workout extends Timestamps {
   deload?: boolean
   exercises: WorkoutExercise[]
   note?: string
+  /** How hard the whole session felt, 1 (very easy) to 10 (all out). Rated on the finish summary. */
+  effort?: number
   /** Distinct exercise ids in the workout. Indexed (multi-entry) for history look-ups. */
   exerciseIds: string[]
   totals: WorkoutTotals

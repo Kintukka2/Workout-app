@@ -40,4 +40,17 @@ export interface ExerciseMeta {
   lastUsedAt?: Ts
   /** Number of workouts the exercise appeared in. */
   useCount?: number
+  /**
+   * The user's usual rest after a working set of this exercise, seconds. The
+   * routine editor copies it into a routine entry's `restSec` when the
+   * exercise is added. Absent: the settings default applies.
+   */
+  restSec?: number
+  /**
+   * The user's weight step for this exercise, kg (a pair of 1.25 kg plates, a
+   * machine's pin spacing). The routine editor writes it into the entry's
+   * progression rule when the exercise is added. Absent: the step of its
+   * equipment applies (`resolveIncrementKg`).
+   */
+  incrementKg?: number
 }

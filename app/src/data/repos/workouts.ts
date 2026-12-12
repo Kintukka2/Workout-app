@@ -55,7 +55,7 @@ export interface WorkoutListOptions extends DayRange {
 }
 
 export type WorkoutPatch = Partial<
-  Pick<Workout, 'name' | 'note' | 'startedAt' | 'endedAt' | 'exercises' | 'routineId' | 'bodyweightKg' | 'deload'>
+  Pick<Workout, 'name' | 'note' | 'effort' | 'startedAt' | 'endedAt' | 'exercises' | 'routineId' | 'bodyweightKg' | 'deload'>
 >
 
 const WORKOUT_TABLES = [db.workouts, db.records, db.exerciseMeta, db.routines, db.programs, db.activeProgram]

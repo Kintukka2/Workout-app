@@ -1,0 +1,81 @@
+import { Ellipsis, Play } from 'lucide-react'
+import { Link } from 'react-router'
+import type { Routine } from '@/data/types'
+import { MuscleFigure } from '@/features/exercises/ExercisePicker'
+import { Card } from '@/ui/Card'
+import { formatDuration, formatRelativeTime } from '@/ui/format'
+import { haptics } from '@/ui/haptics'
+import { IconButton } from '@/ui/IconButton'
+import { useRoutineFacts } from './useRoutineFacts'
+
+export interface RoutineCardProps {
+  routine: Routine
+  /** Typical length from past sessions, seconds, when known. */
+  typicalSec?: number
+  onMenu: (routine: Routine) => void
+  onStart: (routine: Routine) => void
+  /** Shows a spinner on the start button. */
+  starting?: boolean
+}
+
+/**
+ * A routine in the list: its exercises, the muscles it trains as a figure,
+ * and how big, how long and how recent it is. The card opens the routine;
+ * the two buttons start it or open its actions.
+ */
+export function RoutineCard({ routine, typicalSec, onMenu, onStart, starting }: RoutineCardProps) {
+  const facts = useRoutineFacts(routine, typicalSec)
+  const names = facts?.names ?? []
+  const shown = names.slice(0, 4)
+  const more = names.length - shown.length
+
+  return (
+    <Card
+      padding="none"
+      className="transition-[scale,background-color] duration-(--dur-spring) ease-spring has-[>a:active]:scale-[0.985] has-[>a:active]:bg-surface-2"
+    >
+      {/* The card is the link; the buttons sit above it. */}
+      <Link
+        to={`/train/routine/${routine.id}`}
+        aria-label={`Open ${routine.name}`}
+        className="absolute inset-0 rounded-[inherit] outline-offset-[-2px]"
+        onClick={() => haptics.tap()}
+      />
+      <div className="pointer-events-none relative flex items-start gap-3 px-4 pt-4">
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-md font-semibold text-fg">{routine.name}</h3>
+          <p className="mt-1 line-clamp-2 min-h-9 text-sm text-fg-2">
+            {names.length === 0 ? 'No exercises yet' : shown.join(', ')}
+            {more > 0 ? <span className="text-fg-3"> +{more}</span> : null}
+          </p>
+        </div>
+        <MuscleFigure levels={facts?.levels} height={66} className="mt-0.5" />
+      </div>
+      <div className="pointer-events-none relative flex items-center gap-3 pt-1.5 pr-3 pb-2.5 pl-4">
+        <p className="tick min-w-0 flex-1 truncate">
+          {facts ? (
+            <>
+              {facts.exercises} ex · {facts.sets.working} sets
+              {facts.sets.working > 0 ? <> · {formatDuration(facts.durationSec)}</> : null}
+              <span className="text-fg-3"> · </span>
+              {routine.lastPerformedAt ? formatRelativeTime(routine.lastPerformedAt) : 'new'}
+            </>
+          ) : null}
+        </p>
+        <IconButton label={`Actions for ${routine.name}`} size="sm" className="pointer-events-auto text-fg-2" onClick={() => onMenu(routine)}>
+          <Ellipsis />
+        </IconButton>
+        <IconButton
+          label={`Start ${routine.name}`}
+          size="sm"
+          variant="soft"
+          className="pointer-events-auto"
+          disabled={starting || routine.exercises.length === 0}
+          onClick={() => onStart(routine)}
+        >
+          <Play className="translate-x-px fill-current" />
+        </IconButton>
+      </div>
+    </Card>
+  )
+}

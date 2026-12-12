@@ -1,8 +1,7 @@
 /**
- * Routes of the `history` feature. The shell imports this array
- * (src/app/router.tsx). Each screen is lazy: its module exports `Component`.
- *
- * These are placeholders. Replace this folder with the real feature.
+ * Routes of the `history` feature: past workouts as a list and a calendar,
+ * and one workout in full. The shell imports this array (src/app/router.tsx).
+ * Each screen is lazy: its module exports `Component`.
  */
 import type { RouteObject } from 'react-router'
 

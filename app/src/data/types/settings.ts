@@ -113,6 +113,9 @@ export interface EquipmentPrefs {
 
 export type E1rmFormulaId = 'epley' | 'brzycki'
 
+/** Clock style for times of day. Pass `settings.timeFormat === '12h'` as `hour12` to `formatTime()`. */
+export type TimeFormat = '24h' | '12h'
+
 /** The single settings row (`id` is always `'settings'`). Read with `useSettings()`. */
 export interface Settings extends Timestamps {
   id: 'settings'
@@ -133,6 +136,12 @@ export interface Settings extends Timestamps {
   defaultProgression: ProgressionRule
   /** Set when the first-run flow is completed. Absent means onboarding is still due. */
   onboardedAt?: Ts
+  /** Clock style for times of day. Absent means 24-hour. */
+  timeFormat?: TimeFormat
+  /** Offer the RPE field while logging sets. Absent means on; only `false` hides it. */
+  showRpe?: boolean
+  /** Reduce motion whatever the system setting says. Absent or false follows the system. */
+  reducedMotion?: boolean
 }
 
 /** Patch accepted by `settingsRepo.update()`. Nested groups are merged key by key; arrays and the rule are replaced. */
@@ -148,4 +157,7 @@ export interface SettingsPatch {
   e1rmFormula?: E1rmFormulaId
   defaultProgression?: ProgressionRule
   onboardedAt?: Ts
+  timeFormat?: TimeFormat
+  showRpe?: boolean
+  reducedMotion?: boolean
 }

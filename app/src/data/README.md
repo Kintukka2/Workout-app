@@ -349,14 +349,14 @@ documented there).
 
 | Type | Stored in | What to know |
 | --- | --- | --- |
-| `Settings` | `settings`, one row | `units`, `profile`, `restTimer`, `equipment`, `haptics`, `sound`, `weekStartsOn`, `keepAwake`, `e1rmFormula`, `defaultProgression`, `onboardedAt` (absent until onboarding is done) |
+| `Settings` | `settings`, one row | `units`, `profile`, `restTimer`, `equipment`, `haptics`, `sound`, `weekStartsOn`, `keepAwake`, `e1rmFormula`, `defaultProgression`, `onboardedAt` (absent until onboarding is done). Optional, set in Settings: `timeFormat` (`24h` when absent; pass `settings.timeFormat === '12h'` as `hour12` to `formatTime()`), `showRpe` (offer RPE while logging; only `false` hides it), `reducedMotion` (the in-app switch; the system setting is honoured either way) |
 | `Exercise` | built-in: `library/exercises.json`; custom: `exercises` | `tracking` decides which set fields are used. `primary` muscles count a full set, `secondary` half |
-| `ExerciseMeta` | `exerciseMeta` | Per-exercise user state: `favorite`, `hidden`, `note`, `lastUsedAt`, `useCount` |
+| `ExerciseMeta` | `exerciseMeta` | Per-exercise user state: `favorite`, `hidden`, `note`, `lastUsedAt`, `useCount`, and the user's own defaults `restSec` and `incrementKg` (copied into a routine entry when the exercise is added in the routine editor) |
 | `Routine` > `RoutineExercise` > `SetTemplate` | `routines` | Planned sets: `type`, `repsMin`, `repsMax`, `targetWeightKg`, `targetRpe`, `durationSec`, `distanceM`, `restSec`. Each exercise may set `restSec`, `supersetId`, `note` and its own `progression` rule |
 | `Folder` | `folders` | `name`, `order`, `collapsed` |
 | `Program` > `ProgramWeek` > `ProgramDay` | `programs` | A day points at a routine. A week may set `deload`, `intensity` (multiplier on suggested weights) and `setDelta` |
 | `ActiveProgram` | `activeProgram`, one row | Position of the next session (`weekIndex`, `dayIndex`), `cycle`, `completed` |
-| `Workout` > `WorkoutExercise` > `WorkoutSet` | `workouts` | Finished sessions only. The repository derives `day`, `durationSec`, `exerciseIds`, `totals`, the `prs` flags on sets and `sessionVolumePR` |
+| `Workout` > `WorkoutExercise` > `WorkoutSet` | `workouts` | Finished sessions only. The repository derives `day`, `durationSec`, `exerciseIds`, `totals`, the `prs` flags on sets and `sessionVolumePR`. `note` and `effort` (session effort, 1-10) are optional and set on the finish summary |
 | `ExerciseHistoryEntry` | computed | One past session of one exercise: `sets`, `topWeightKg`, `bestE1rmKg`, `volumeKg`, `reps`, `deload` |
 | `PersonalRecord` | `records` | A cache derived from workouts. One row per exercise and record type, and one `reps` row per weight |
 | `BodyEntry` | `bodyEntries` | Any mix of `weightKg`, `bodyFatPct` and `measurementsCm` (the 14 `MEASUREMENT_SITES`) |
@@ -551,6 +551,7 @@ getMeta(exerciseId: string): Promise<ExerciseMeta | undefined>
 setFavorite(exerciseId: string, favorite: boolean): Promise<ExerciseMeta>
 setHidden(exerciseId: string, hidden: boolean): Promise<ExerciseMeta>  // hide from pickers and lists
 setNote(exerciseId: string, note: string): Promise<ExerciseMeta>  // personal cue; empty string clears it
+setDefaults(exerciseId: string, defaults: { restSec?: number; incrementKg?: number }): Promise<ExerciseMeta>  // usual rest and weight step; undefined clears one
 rebuildUsage(): Promise<void>  // recount useCount and lastUsedAt from workouts
 ```
 
@@ -610,7 +611,7 @@ count(): Promise<number>
 latest(): Promise<Workout | undefined>
 days(range?: DayRange): Promise<Day[]>  // one entry per workout, oldest first
 saveFinished(input: FinishedWorkoutInput): Promise<SavedWorkout>  // { workout, records }; what finish() calls. Use directly to log a past workout
-update(id: string, patch: WorkoutPatch): Promise<Workout>  // name, note, startedAt, endedAt, exercises, routineId, bodyweightKg, deload
+update(id: string, patch: WorkoutPatch): Promise<Workout>  // name, note, effort, startedAt, endedAt, exercises, routineId, bodyweightKg, deload
 remove(id: string): Promise<void>
 bulkImport(workouts: readonly Workout[]): Promise<number>  // imports and restore; rebuilds records and usage afterwards
 exerciseHistory(exerciseId: string, options?: { limit?: number; before?: Ts }): Promise<ExerciseHistoryEntry[]>  // newest first
@@ -1406,6 +1407,46 @@ toPastSessions(history: readonly ExerciseHistoryEntry[]): PastSession[]  // inpu
 toPerformancePoints(history: readonly ExerciseHistoryEntry[], measure?: 'bestE1rmKg' | 'topWeightKg' | 'volumeKg' | 'reps', options?: { includeDeloads?: boolean }): PerformancePoint[]  // oldest first, for charts and detectPlateau()
 ```
 
+### `@/domain/trainingStats`
+
+The numbers behind the Stats tab and the workout history, built on `volume`,
+`e1rm`, `records` and `standards`. Import from the module; it is not
+re-exported from `@/domain`. A stats period is a rolling window that ends
+today, cut into equal buckets that also end today, so a chart's bars add up to
+the period's headline number.
+
+```ts
+statsWindow(period: StatsPeriod, today: Day, firstDay?: Day): StatsWindow  // range, previous range, weeks to average over, chart buckets
+workoutsInRange<T extends Pick<Workout, 'day'>>(workouts: readonly T[], range: DayRange): T[]
+trainingTotals(workouts: readonly Pick<Workout, 'day' | 'durationSec' | 'totals'>[]): TrainingTotals  // from the stored totals
+bucketTotals(workouts, buckets: readonly StatsBucket[]): TrainingTotals[]  // one per bucket; they add up to the period
+changeFrom(current: number, previous: number): Change  // { delta, percent? }; no percent when there is nothing to compare with
+muscleVolumes(workouts, index: ExerciseIndex, weeks: number): MuscleVolume[]  // sets, sets per week (one decimal) and band status per muscle
+muscleContributors(workouts, index: ExerciseIndex, muscle: MuscleId): MuscleContributor[]  // the exercises behind a muscle's sets; they add up to muscleSets()
+muscleTrend(workouts, index: ExerciseIndex, muscle: MuscleId, buckets: readonly StatsBucket[]): number[]
+muscleShare(exercise: Pick<Exercise, 'primary' | 'secondary'>, muscle: MuscleId): number  // 1, 0.5 or 0
+exerciseTotals(workouts, index?: ExerciseIndex): ExerciseTotals[]  // sessions, sets, reps, volume per exercise, most sets first
+bestSet(sets: readonly WorkoutSet[], tracking?: TrackingType, formula?: E1rmFormula): WorkoutSet | undefined  // the set that represents a session
+workoutRecordEvents(workout, options?: RecordEventOptions): RecordFlagEvent[]  // one per stored record flag: as many as totals.prs
+recordEvents(workouts, options?: RecordEventOptions): RecordFlagEvent[]  // newest first
+groupRecordEvents(events: readonly RecordFlagEvent[]): RecordGroup[]  // per exercise and workout, leading with the record that matters most
+strengthProfile(input: { records: readonly PersonalRecord[]; index: ExerciseIndex; sex: Sex; bodyweightKg: number }): StrengthProfile  // rating per standard lift and overall; estimates
+exerciseMeasures(tracking: TrackingType): ExerciseMeasure[]  // what can be charted for an exercise; the first is the headline
+measureValue(entry: ExerciseHistoryEntry, measure: ExerciseMeasure): number
+measureSeries(history: readonly ExerciseHistoryEntry[], measure: ExerciseMeasure, options?: { includeDeloads?: boolean }): MeasurePoint[]  // oldest first
+repMaxes(history: readonly ExerciseHistoryEntry[], options?: { formula?: E1rmFormula; maxReps?: number }): RepMaxEntry[]  // lifted (with set and date) beside predicted
+sessionBests(history: readonly ExerciseHistoryEntry[], tracking?: TrackingType, formula?: E1rmFormula): SessionBest[]
+groupByMonth<T>(workouts: readonly T[]): MonthGroup<T>[]  // keeps the order given
+searchWorkouts<T>(workouts: readonly T[], query: string, exerciseName: (id: string) => string | undefined): T[]  // every word in the name, or in one exercise
+```
+
+`StatsPeriod`: `7d`, `4w`, `12w`, `1y` (52 weeks), `all`; `STATS_PERIODS` and
+`STATS_PERIOD_LABELS` list and name them. `StatsWindow.weeks` is the span to
+divide by for a weekly average: the period's length, cut short when training
+started inside it, never less than one. Sets per muscle group are shown as
+shares (`groupBalance()`), not counts: a set works several muscles, so counts
+per group add up to more than the sets that were done.
+
 ## Import and export
 
 `import { ... } from '@/data/io'`.
@@ -1486,6 +1527,13 @@ exportWorkoutsCsvBlob(options?: { range?: DayRange; weightUnit?: WeightUnit }): 
 exportWorkoutsCsv(options?: { range?: DayRange; weightUnit?: WeightUnit }): Promise<string>  // one row per set, oldest first, in the user's weight unit
 workoutsToCsv(workouts: readonly Workout[], options: WorkoutCsvOptions): string  // pure
 formatCsvDateTime(ts: Ts): string  // 2026-03-02 18:30:05, local time
+```
+
+What is stored
+
+```ts
+countDataRows(): Promise<DataRowCounts>  // rows per data table; cheap, and safe inside useLive()
+totalDataRows(counts: DataRowCounts): number
 ```
 
 PDF parsing of scan and lab reports is not here: it belongs to the body and

@@ -1,0 +1,24 @@
+/*
+ * The in-app "Reduce motion" switch (Settings > Feedback).
+ *
+ * `useApplyPreferences()` sets `data-motion="reduce"` on <html> while the
+ * switch is on. These rules then do what the `prefers-reduced-motion` block
+ * in src/ui/base.css does for the system setting: every CSS animation and
+ * transition ends at once and navigations stop sliding.
+ */
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='reduce']::view-transition-group(*),
+html[data-motion='reduce']::view-transition-old(*),
+html[data-motion='reduce']::view-transition-new(*) {
+  animation: none !important;
+}

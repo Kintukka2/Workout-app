@@ -155,7 +155,7 @@ export function Component() {
           <p className="mt-1 text-pretty text-sm text-fg-2">
             {work > 0
               ? bar && work <= barKg
-                ? `${formatWeight(work, unit)} is no heavier than the ${bar.name.toLowerCase()}. A few easy reps with it are warm-up enough.`
+                ? `${formatWeight(work, unit)} is no heavier than the empty bar. A few easy reps with it are warm-up enough.`
                 : 'This is light enough to start on after a general warm-up.'
               : 'The ramp is built from it: fewer reps as the weight climbs.'}
           </p>

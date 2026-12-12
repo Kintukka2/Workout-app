@@ -131,7 +131,7 @@ export function Component() {
             </div>
           </dl>
           <p className="mt-3.5 border-t border-line pt-3 text-xs leading-[1.5] text-fg-2">
-            On the {defaultBar ? defaultBar.name.toLowerCase() : 'bar'}, with every pair loaded. The plate calculator uses this inventory.
+            {defaultBar ? `${defaultBar.name} with every pair loaded.` : 'Every pair loaded, no bar.'} The plate calculator uses this inventory.
           </p>
         </Card>
 

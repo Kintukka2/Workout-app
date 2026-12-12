@@ -61,56 +61,57 @@ export default function HologramCanvas(props: HologramCanvasProps) {
     latest.current = props
   })
 
+  // The engine lives as long as the component. It takes its WebGL context at
+  // once, so a browser without one is found out before any points are computed.
+  useEffect(() => {
+    const element = host.current
+    if (!element) return
+    try {
+      const now = latest.current
+      palette.current = readPalette(element)
+      look.current = computeLook(now, palette.current)
+      engine.current = new HologramEngine({
+        host: element,
+        look: look.current,
+        line: palette.current.line,
+        label: now.label,
+        className: 'block size-full select-none outline-offset-[-2px]',
+        interactive: now.interactive,
+        still: now.still,
+        onPick: (region) => latest.current.onPick(region > 0 ? SEGMENT_IDS[region - 1] : null),
+        onStep: (delta) => latest.current.onStep(delta),
+        onReady: () => latest.current.onReady(),
+        onLost: (reason) => latest.current.onFail(reason),
+      })
+    } catch (error) {
+      if (!(error instanceof HologramUnavailable) && import.meta.env.DEV) console.error(error)
+      latest.current.onFail('unavailable')
+    }
+    return () => {
+      engine.current?.dispose()
+      engine.current = null
+    }
+  }, [])
+
+  // The points for the current build: computed in slices off the critical path, and cached.
   const key = buildKey(build)
   useEffect(() => {
+    if (!engine.current) return
     let cancelled = false
-
-    loadPointCloud(latest.current.build).then((cloud) => {
-      const element = host.current
-      if (cancelled || !element) return
-      if (engine.current) {
-        engine.current.setCloud(cloud)
-        return
-      }
-      try {
-        const now = latest.current
-        palette.current = readPalette(element)
-        look.current = computeLook(now, palette.current)
-        const created = new HologramEngine({
-          host: element,
-          cloud,
-          look: look.current,
-          line: palette.current.line,
-          label: now.label,
-          className: 'block size-full select-none outline-offset-[-2px]',
-          interactive: now.interactive,
-          still: now.still,
-          onPick: (region) => latest.current.onPick(region > 0 ? SEGMENT_IDS[region - 1] : null),
-          onStep: (delta) => latest.current.onStep(delta),
-          onReady: () => latest.current.onReady(),
-          onLost: (reason) => latest.current.onFail(reason),
-        })
-        engine.current = created
-        created.start()
-      } catch (error) {
-        if (!(error instanceof HologramUnavailable) && import.meta.env.DEV) console.error(error)
-        latest.current.onFail('unavailable')
-      }
-    })
-
+    loadPointCloud(latest.current.build).then(
+      (cloud) => {
+        if (!cancelled) engine.current?.setCloud(cloud)
+      },
+      // Should the points fail to compute, the SVG is a better sight than an empty canvas.
+      () => {
+        if (!cancelled) latest.current.onFail('unavailable')
+      },
+    )
     return () => {
       cancelled = true
     }
     // The build is read through `latest`; `key` is its identity.
   }, [key])
-
-  useEffect(
-    () => () => {
-      engine.current?.dispose()
-      engine.current = null
-    },
-    [],
-  )
 
   // Every render: recompute the look, and hand it over only when it changed.
   useEffect(() => {

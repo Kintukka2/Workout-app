@@ -33,7 +33,6 @@ import { pointsFragment, pointsVertex, ringFragment, ringVertex } from './shader
 export interface EngineOptions {
   /** Element the canvas fills. It must have a size. */
   host: HTMLElement
-  cloud: PointCloud
   look: HologramLook
   /** Colour of the ring's hairlines. */
   line: readonly [number, number, number]
@@ -121,7 +120,7 @@ export class HologramEngine {
   private readonly intersectionObserver: IntersectionObserver
   private readonly matrix = new Matrix4()
 
-  private cloud: PointCloud
+  private cloud: PointCloud | null = null
   private drawCount = 0
   private width = 0
   private height = 0
@@ -172,7 +171,6 @@ export class HologramEngine {
 
   constructor(options: EngineOptions) {
     this.host = options.host
-    this.cloud = options.cloud
     this.interactive = options.interactive
     this.still = options.still
     this.onPick = options.onPick
@@ -268,7 +266,6 @@ export class HologramEngine {
     this.points = new Points(this.geometry, this.material)
     this.points.frustumCulled = false
     this.points.renderOrder = 1
-    this.uploadCloud()
 
     // The figure turns about its own axis and tips about its middle.
     this.pivot.position.set(0, CENTER_Y, 0)
@@ -298,12 +295,31 @@ export class HologramEngine {
 
   // ── Public ────────────────────────────────────────────────────────────────
 
-  /** Puts the canvas on the page and draws the first frame. `onReady` or `onLost` follows. */
-  start(): void {
-    this.host.appendChild(this.canvas)
-    this.resizeObserver.observe(this.host)
-    this.intersectionObserver.observe(this.host)
-    this.resize()
+  /**
+   * Gives the engine its points. The first cloud puts the canvas on the page
+   * and draws the first frame (`onReady` or `onLost` follows); a later one, for
+   * another build, takes the place of the one before.
+   */
+  setCloud(cloud: PointCloud): void {
+    const first = this.cloud === null
+    this.cloud = cloud
+    const { positions, normals, regions, seeds } = cloud
+    // Dropping the old buffers first lets the same geometry object be refilled.
+    this.geometry.dispose()
+    this.geometry.setAttribute('position', new BufferAttribute(positions, 3))
+    this.geometry.setAttribute('normal', new BufferAttribute(normals, 3))
+    this.geometry.setAttribute('region', new BufferAttribute(regions, 1))
+    this.geometry.setAttribute('seed', new BufferAttribute(seeds, 1))
+    if (first) {
+      this.host.appendChild(this.canvas)
+      this.resizeObserver.observe(this.host)
+      this.intersectionObserver.observe(this.host)
+      window.addEventListener('resize', this.onWindowResize)
+      this.resize()
+    } else {
+      this.chooseDetail()
+      this.invalidate()
+    }
   }
 
   /** Moves to a new look, fading over a quarter of a second. */
@@ -319,14 +335,6 @@ export class HologramEngine {
       this.lookTo = look
       this.lookTime = 0
     }
-    this.invalidate()
-  }
-
-  /** Swaps in another point cloud (a different build). */
-  setCloud(cloud: PointCloud): void {
-    this.cloud = cloud
-    this.uploadCloud()
-    this.chooseDetail()
     this.invalidate()
   }
 
@@ -366,6 +374,7 @@ export class HologramEngine {
     this.resizeObserver.disconnect()
     this.intersectionObserver.disconnect()
     document.removeEventListener('visibilitychange', this.onVisibility)
+    window.removeEventListener('resize', this.onWindowResize)
     const canvas = this.canvas
     canvas.removeEventListener('pointerdown', this.onPointerDown)
     canvas.removeEventListener('pointermove', this.onPointerMove)
@@ -385,19 +394,9 @@ export class HologramEngine {
 
   // ── Geometry ──────────────────────────────────────────────────────────────
 
-  private uploadCloud(): void {
-    const { positions, normals, regions, seeds } = this.cloud
-    // Dropping the old buffers first lets the same geometry object be refilled.
-    this.geometry.dispose()
-    this.geometry.setAttribute('position', new BufferAttribute(positions, 3))
-    this.geometry.setAttribute('normal', new BufferAttribute(normals, 3))
-    this.geometry.setAttribute('region', new BufferAttribute(regions, 1))
-    this.geometry.setAttribute('seed', new BufferAttribute(seeds, 1))
-  }
-
   /** Picks how many points to draw and how large, from the size of the canvas in device pixels. */
   private chooseDetail(): void {
-    if (this.height === 0) return
+    if (this.height === 0 || !this.cloud) return
     const pixelsPerMetre = (this.height * this.renderer.getPixelRatio()) / this.viewHeight()
     const levels = this.cloud.levels
     let level = levels[0]
@@ -413,8 +412,13 @@ export class HologramEngine {
     return Math.max(VIEW_HEIGHT, (VIEW_WIDTH * this.height) / Math.max(1, this.width))
   }
 
+  /** The window's resize event also fires when the pixel ratio changes (zoom, another display). */
+  private readonly onWindowResize = (): void => {
+    this.resize()
+  }
+
   private resize(): void {
-    if (this.disposed) return
+    if (this.disposed || !this.cloud) return
     const width = this.host.clientWidth
     const height = this.host.clientHeight
     if (width === 0 || height === 0) return
@@ -501,7 +505,7 @@ export class HologramEngine {
   }
 
   private render(): void {
-    if (this.disposed || this.failed || this.width === 0) return
+    if (this.disposed || this.failed || this.width === 0 || !this.cloud) return
     this.turntable.rotation.y = this.yaw + this.introTurn()
     this.pivot.rotation.x = this.tilt
     this.renderer.render(this.scene, this.camera)
@@ -707,6 +711,7 @@ export class HologramEngine {
     const y = clientY - rect.top
     this.scene.updateMatrixWorld()
     const m = this.matrix.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse).multiply(this.points.matrixWorld).elements
+    if (!this.cloud) return 0
     const { positions, regions } = this.cloud
     const halfW = rect.width / 2
     const halfH = rect.height / 2

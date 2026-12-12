@@ -56,7 +56,7 @@ export function BottomNav() {
             />
             <span
               className={cn(
-                'font-mono text-[9.5px] leading-none font-medium tracking-hud uppercase transition-colors duration-(--dur-base)',
+                'font-mono text-micro leading-none font-medium tracking-[0.06em] uppercase transition-colors duration-(--dur-base)',
                 isActive ? 'text-fg' : 'text-fg-2',
               )}
             >

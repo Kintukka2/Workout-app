@@ -28,6 +28,7 @@ const twMerge = extendTailwindMerge({
         'grow-y',
         'grow-x',
         'pop',
+        'progress',
         'shake',
       ],
     },

@@ -84,7 +84,7 @@ export function WeekStrip({ value, onChange, week, weekStartsOn = 1, marks, toda
                 : undefined
             }
           >
-            <span className={cn('font-mono text-[9.5px] leading-none font-medium tracking-hud uppercase', selected ? 'text-ink/70' : 'text-fg-2')}>
+            <span className={cn('font-mono text-micro leading-none font-medium tracking-[0.06em] uppercase', selected ? 'text-ink/70' : 'text-fg-2')}>
               {format(date, 'EEE')}
             </span>
             <span className={cn('display text-xl leading-none', !selected && isToday && 'text-accent')}>{format(date, 'd')}</span>

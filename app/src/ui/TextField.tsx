@@ -134,7 +134,7 @@ export function SearchField({ value, onChange, label = 'Search', placeholder = '
   return (
     <div
       className={cn(
-        'hl flex h-11 w-full items-center gap-2.5 rounded-full border border-line bg-surface-2 pr-1.5 pl-4',
+        'hl flex h-12 w-full items-center gap-2.5 rounded-full border border-line bg-surface-2 pr-2 pl-4',
         'transition-[border-color] duration-(--dur-base) ease-out focus-within:border-line-strong',
         className,
       )}

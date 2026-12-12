@@ -32,7 +32,7 @@ export function Lists() {
       <Demo label="List · ListRow">
         <List inset="leading">
           <ListRow
-            to="/_kit"
+            to="/train/routine/demo"
             leading={
               <IconTile tone="accent">
                 <Dumbbell />

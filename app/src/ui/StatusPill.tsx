@@ -38,7 +38,7 @@ export function StatusPill({ children, tone = 'neutral', variant = 'soft', dot, 
       style={style}
       className={cn(
         'inline-flex shrink-0 items-center gap-1.5 rounded-full font-mono font-medium tracking-hud whitespace-nowrap uppercase',
-        size === 'sm' ? 'h-5 px-2 text-[9px]' : 'h-6 px-2.5 text-micro',
+        size === 'sm' ? 'h-5 px-1.5 text-micro' : 'h-6 px-2.5 text-micro',
         variant === 'outline' && 'border',
         '[&_svg]:size-3',
         className,

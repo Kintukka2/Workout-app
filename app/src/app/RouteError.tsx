@@ -61,7 +61,7 @@ export function RouteError() {
         }
       />
       {detail ? (
-        <p className="tick mt-2 max-w-full select-text truncate px-6 normal-case text-fg-3">{detail}</p>
+        <p className="tick mt-2 max-w-full truncate px-6 normal-case select-text">{detail}</p>
       ) : null}
     </div>
   )

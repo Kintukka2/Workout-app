@@ -160,6 +160,7 @@
   --animate-grow-y: grow-y var(--dur-draw) var(--ease-emph) both;
   --animate-grow-x: grow-x var(--dur-draw) var(--ease-emph) both;
   --animate-pop: pop 0.36s var(--ease-spring) both;
+  --animate-progress: progress 1.1s var(--ease-in-out) infinite;
   --animate-shake: shake 0.32s var(--ease-in-out) both;
 
   @keyframes spin {
@@ -219,6 +220,14 @@
   @keyframes grow-x {
     from {
       transform: scaleX(0);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(400%);
     }
   }
   @keyframes pop {

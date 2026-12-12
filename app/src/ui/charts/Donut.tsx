@@ -100,7 +100,7 @@ export function Donut({ segments, label, size = 168, thickness = 16, children, f
                   aria-pressed={activeKey === segment.key}
                   onClick={() => toggle(segment.key)}
                   className={cn(
-                    'flex min-h-11 w-full items-center gap-2 rounded-sm px-1.5 py-1 text-left transition-opacity duration-(--dur-base) ease-out active:bg-white/6',
+                    'flex min-h-12 w-full items-center gap-2 rounded-sm px-1.5 py-1 text-left transition-opacity duration-(--dur-base) ease-out active:bg-white/6',
                     dimmed && 'opacity-45',
                   )}
                 >

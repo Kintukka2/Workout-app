@@ -200,7 +200,7 @@ function Figure({ view, height, intensity, color, selected, onSelect, describe }
                 style={{
                   fill: plateFill(value, color),
                   stroke: isSelected ? 'var(--color-fg)' : 'transparent',
-                  strokeWidth: isSelected ? 0.7 : 2.2,
+                  strokeWidth: isSelected ? 0.7 : 3.4,
                   paintOrder: isSelected ? 'normal' : 'stroke',
                   transition: 'fill var(--dur-slow) var(--ease-out)',
                 }}

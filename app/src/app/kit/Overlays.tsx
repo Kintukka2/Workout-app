@@ -137,7 +137,7 @@ export function Overlays() {
         </List>
       </Sheet>
 
-      <Sheet open={snapSheet} onOpenChange={setSnapSheet} title="Exercise history" snapPoints={[0.45, 1]} scaleBackground padded={false}>
+      <Sheet open={snapSheet} onOpenChange={setSnapSheet} title="Exercise history" snapPoints={[0.45, 1]} scaleBackground>
         <List variant="plain">
           {Array.from({ length: 18 }, (_, i) => (
             <ListRow key={i} title={`${12 - (i % 12)} Dec`} subtitle="4 sets · best 82.5 kg × 6" trailing={`${1980 - i * 40} kg`} />

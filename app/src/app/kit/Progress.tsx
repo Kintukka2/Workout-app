@@ -37,10 +37,16 @@ const MONTH_MARKS: DayMarks = {
   '2026-12-15': 'planned',
 }
 
+/** Throws while rendering, to show the route error state. */
+function Crash(): never {
+  throw new Error('Thrown on purpose from the kit')
+}
+
 export function Progress() {
   const [readiness, setReadiness] = useState(87)
   const [day, setDay] = useState(TODAY)
   const [picked, setPicked] = useState<string | null>('2026-12-08')
+  const [crash, setCrash] = useState(false)
 
   return (
     <>
@@ -103,7 +109,7 @@ export function Progress() {
           <Card className="flex flex-col items-center">
             <Gauge value={readiness} label={`Readiness ${readiness} of 100`} size={236}>
               <span className="eyebrow">Readiness</span>
-              <span className="dot mt-1 text-6xl leading-none text-fg">{readiness}</span>
+              <span className="dot mt-1.5 text-5xl leading-none text-fg">{readiness}</span>
               <span className="tick mt-2">Primed</span>
             </Gauge>
             <Slider label="Readiness demo" min={0} max={100} value={readiness} onChange={setReadiness} className="mt-2" />
@@ -173,6 +179,12 @@ export function Progress() {
               }
             />
           </Card>
+        </Demo>
+        <Demo label="Error boundary">
+          <Button data-kit="crash" variant="danger" size="sm" className="self-start" onClick={() => setCrash(true)}>
+            Throw a render error
+          </Button>
+          {crash ? <Crash /> : null}
         </Demo>
         <Demo label="FAB">
           <Row>

@@ -82,7 +82,7 @@ export function SegmentedControl<T extends string>({
           className={cn(
             'relative flex min-w-0 items-center justify-center gap-1.5 rounded-full outline-offset-[-2px] transition-colors duration-(--dur-base) ease-out',
             'text-fg-2 data-[state=checked]:text-fg disabled:opacity-40',
-            size === 'sm' ? 'h-7 px-3 [&_svg]:size-3.5' : 'h-9 px-3 [&_svg]:size-4',
+            size === 'sm' ? 'h-7 min-w-12 px-3 [&_svg]:size-3.5' : 'h-9 min-w-12 px-3 [&_svg]:size-4',
             mono
               ? 'font-mono text-label font-medium tracking-hud uppercase'
               : size === 'sm'

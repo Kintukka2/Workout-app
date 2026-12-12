@@ -1,5 +1,5 @@
 import { Suspense, useLayoutEffect, useRef } from 'react'
-import { Outlet, useLocation, useNavigationType } from 'react-router'
+import { Outlet, useLocation, useNavigation, useNavigationType } from 'react-router'
 import { MiniBar } from '@/features/workout/MiniBar'
 import { prefersReducedMotion } from '@/ui/motion'
 import { BottomNav } from './BottomNav'
@@ -58,6 +58,7 @@ export function AppShell() {
 
   return (
     <div data-vaul-drawer-wrapper className="relative h-full overflow-hidden bg-ground">
+      <NavigationProgress />
       <div ref={pageRef} className="vt-page h-full">
         <Suspense fallback={null}>
           <Outlet />
@@ -75,6 +76,25 @@ export function AppShell() {
         ) : null}
         <div aria-hidden className="dock-foot h-[max(0.75rem,var(--safe-bottom))]" />
       </div>
+    </div>
+  )
+}
+
+/**
+ * A thin lime line across the top while a navigation is waiting on something
+ * (a screen's code that is not cached yet). It only becomes visible after
+ * 200ms, so ordinary navigations never flash it.
+ */
+function NavigationProgress() {
+  const navigation = useNavigation()
+  if (navigation.state === 'idle') return null
+  return (
+    <div
+      role="progressbar"
+      aria-label="Loading"
+      className="pointer-events-none absolute inset-x-0 top-0 z-(--z-toast) h-0.5 animate-fade-in overflow-hidden [animation-delay:200ms]"
+    >
+      <div className="h-full w-1/4 animate-progress rounded-full bg-accent" />
     </div>
   )
 }

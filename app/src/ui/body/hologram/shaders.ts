@@ -52,18 +52,19 @@ void main() {
   // The scan band travels down the body on arrival: points wake as it passes.
   float passed = position.y - uScan;
   float reached = smoothstep(0.0, 0.03, passed);
-  float band = uBand * exp(-passed * passed / 0.0004);
-  float trail = uBand * reached * exp(-passed / 0.2);
+  float band = uBand * exp(-passed * passed / 0.00011);
+  float trail = uBand * reached * exp(-passed / 0.16);
 
   float level = tint.a * mix(uGhost, 1.0, reached);
   float grain = 0.78 + 0.44 * seed;
-  float brightness = level * light * grain * (1.0 + 1.6 * trail) + band * 1.5;
-  vec3 color = mix(tint.rgb, uBandColor, clamp(band + 0.45 * trail, 0.0, 1.0));
+  float brightness = level * light * grain * (1.0 + 1.3 * trail) + band * 1.4;
+  vec3 color = mix(tint.rgb, uBandColor, clamp(band + 0.4 * trail, 0.0, 1.0));
   // Edges run a little hot.
   color = mix(color, vec3(1.0), 0.22 * rim * front * min(1.0, level));
 
-  float glow = max(shape.y * reached * (0.35 + 0.65 * front), band * 0.8);
-  float core = 0.5 * uPoint * shape.x * (0.86 + 0.28 * seed) * mix(0.82, 1.0, front) * (1.0 + 0.2 * rim) * (1.0 + 0.7 * band);
+  float glow = max(shape.y * reached * (0.35 + 0.65 * front), band * 0.6);
+  // What brightness cannot show any more goes into size.
+  float core = 0.5 * uPoint * shape.x * (0.86 + 0.28 * seed) * mix(0.82, 1.0, front) * sqrt(max(1.0, brightness)) * (1.0 + 0.35 * band);
   float sprite = core * (1.0 + 2.8 * min(1.0, glow * 4.0)) + 1.0;
 
   vColor = vec4(color, min(1.0, brightness) * uOpacity);

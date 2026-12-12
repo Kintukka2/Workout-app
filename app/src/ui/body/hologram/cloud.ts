@@ -448,8 +448,7 @@ export function* generatePointCloud(build?: HologramBuild | null, options: Point
   }
 
   const count = work.count
-  const { order: sequence, levels } = orderByDetail(work.positions, count, spacing)
-  yield 1
+  const { order: sequence, levels } = yield* orderByDetail(work.positions, count, spacing)
 
   const positions = new Float32Array(count * 3)
   const normals = new Float32Array(count * 3)
@@ -475,7 +474,7 @@ export function* generatePointCloud(build?: HologramBuild | null, options: Point
  * before them, and so on down to the full cloud. Drawing a prefix then gives
  * an even scatter at a lower density, for small or low-resolution canvases.
  */
-function orderByDetail(positions: Float32Array, count: number, spacing: number): { order: Int32Array; levels: CloudLevel[] } {
+function* orderByDetail(positions: Float32Array, count: number, spacing: number): Generator<number, { order: Int32Array; levels: CloudLevel[] }, void> {
   const order = new Int32Array(count)
   const taken = new Uint8Array(count)
   const levels: CloudLevel[] = []
@@ -543,6 +542,7 @@ function orderByDetail(positions: Float32Array, count: number, spacing: number):
       insert(i)
     }
     levels.push({ count: filled, spacing: radius })
+    yield 1
   }
 
   for (let i = 0; i < count; i++) if (!taken[i]) order[filled++] = i

@@ -202,33 +202,33 @@ export function createFigure(build?: HologramBuild | null): Figure {
   const Z: V3 = [0, 0, 1]
 
   // ── Trunk ────────────────────────────────────────────────────────────────
-  b.blob(PART_TORSO, 0.014, [0, 0.975, -0.004], [0.161 * hips, 0.125, 0.102 * belly])
-  b.cone(PART_TORSO, 0.014, [0, 1.02, 0.002], [0, 1.15, 0], 0.141 * hips, 0.129 * W, { along: Z, ratio: 0.7 * belly })
-  b.cone(PART_TORSO, 0.014, [0, 1.15, 0], [0, 1.33, -0.014], 0.131 * ribs, 0.146 * chest, { along: Z, ratio: 0.73 })
+  b.blob(PART_TORSO, 0.014, [0, 0.975, -0.004], [0.155 * hips, 0.125, 0.098 * belly])
+  b.cone(PART_TORSO, 0.014, [0, 1.02, 0], [0, 1.15, -0.002], 0.14 * hips, 0.134 * W, { along: Z, ratio: 0.65 * belly })
+  b.cone(PART_TORSO, 0.014, [0, 1.15, -0.002], [0, 1.33, -0.012], 0.135 * ribs, 0.15 * chest, { along: Z, ratio: 0.74 })
   // Chest and upper back give the trunk its depth in profile.
-  b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.33, 0.057], [0.084 * chest, 0.07, 0.035], [0.95, 0, -0.3], Y)
+  b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.335, 0.063], [0.088 * chest, 0.066, 0.031], [0.95, 0, -0.3], Y)
   b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.315, -0.08], [0.078 * chest, 0.118, 0.044], [0.96, 0, 0.27], Y)
   // Shoulder girdle, and the slope of the trapezius from the neck.
-  const shoulderX = 0.178 * S
+  const shoulderX = 0.182 * S
   b.cone(PART_TORSO, 0.012, [0, 1.44, -0.014], [shoulderX - 0.028, 1.438, -0.014], 0.05, 0.045)
   b.cone(PART_TORSO, 0.011, [0.026, 1.542, -0.03], [shoulderX - 0.045, 1.474, -0.028], 0.04, 0.035)
   b.blob(PART_TORSO, 0.011, [0, 1.5, -0.044], [0.062, 0.062, 0.044])
   b.blob(PART_TORSO, 0.011, [0, 1.452, 0.004], [0.085, 0.045, 0.058]) // collar: the trunk ends where the neck begins
-  b.blob(PART_TORSO, 0.012, [0.074, 0.94, -0.064], [0.082 * seat, 0.096, 0.064 * seat])
+  b.blob(PART_TORSO, 0.012, [0.072, 0.94, -0.06], [0.08 * seat, 0.096, 0.06 * seat])
 
   // ── Neck and head ────────────────────────────────────────────────────────
   b.cone(PART_NONE, 0.009, [0, 1.5, -0.02], [0, 1.612, -0.005], 0.058, 0.054)
   b.blob(PART_NONE, 0.008, [0, 1.716, -0.012], [0.079, 0.087, 0.098]) // cranium
   b.blob(PART_NONE, 0.008, [0, 1.652, 0.02], [0.068, 0.08, 0.072]) // face
-  b.blob(PART_NONE, 0.007, [0.04, 1.618, 0.008], [0.024, 0.032, 0.042]) // angle of the jaw
+  b.blob(PART_NONE, 0.007, [0.037, 1.62, 0.008], [0.022, 0.03, 0.04]) // angle of the jaw
   b.blob(PART_NONE, 0.006, [0, 1.59, 0.058], [0.03, 0.022, 0.026]) // chin
   b.cone(PART_NONE, 0.004, [0, 1.69, 0.087], [0, 1.664, 0.099], 0.008, 0.011) // nose
 
   // ── Leg ──────────────────────────────────────────────────────────────────
-  const hip: V3 = [0.092, 0.905, 0]
+  const hip: V3 = [0.09, 0.905, 0]
   const knee: V3 = [0.099, 0.512, 0.012]
   const ankle: V3 = [0.106, 0.1, -0.012]
-  b.cone(PART_LEG, 0.011, hip, knee, 0.087 * L, 0.053 * L)
+  b.cone(PART_LEG, 0.011, hip, knee, 0.085 * L, 0.053 * L)
   b.blob(PART_LEG, 0.01, [0.058, 0.755, 0.004], [0.043 * L, 0.14, 0.058 * L]) // adductors
   b.blob(PART_LEG, 0.01, [0.098, 0.735, 0.034], [0.054 * L, 0.17, 0.047 * L]) // quadriceps
   b.blob(PART_LEG, 0.01, [0.092, 0.71, -0.032], [0.054 * L, 0.18, 0.044 * L]) // hamstrings

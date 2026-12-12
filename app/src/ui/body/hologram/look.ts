@@ -77,14 +77,14 @@ export function computeLook(input: LookInput, palette: HologramPalette): Hologra
         palette.unlit[1] + (hue[1] - palette.unlit[1]) * amount,
         palette.unlit[2] + (hue[2] - palette.unlit[2]) * amount,
       ]
-      level = 0.58 + 0.62 * intensity
+      level = 0.55 * 2.4 ** intensity
       size = 1 + 0.45 * intensity
       glow = 0.08 + 0.35 * intensity
     }
 
     if (selected != null) {
       if (id === selected) {
-        level = Math.min(1.5, level * 1.3 + 0.12)
+        level = level * 1.25 + 0.15
         size *= 1.12
         glow = glow + 0.22
       } else {

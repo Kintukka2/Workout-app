@@ -73,15 +73,24 @@ const NAMES: Record<SegmentId, string> = {
 const LEFT_COLUMN: SegmentId[] = ['right_arm', 'right_leg']
 const RIGHT_COLUMN: SegmentId[] = ['left_arm', 'left_leg']
 
+/*
+ * Reduced motion comes from two places: the system setting, and the app's own
+ * switch, which Settings writes to the root element as `data-motion="reduce"`.
+ */
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 function subscribeReducedMotion(onChange: () => void): () => void {
   const query = window.matchMedia(REDUCED_MOTION)
   query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] })
+  return () => {
+    query.removeEventListener('change', onChange)
+    observer.disconnect()
+  }
 }
 
-const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches
+const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches || document.documentElement.dataset.motion === 'reduce'
 
 /** Set once a WebGL 2 context could not be had: later holograms go straight to the SVG. */
 let webglMissing = typeof window === 'undefined' || !('WebGL2RenderingContext' in window)

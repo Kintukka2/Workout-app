@@ -1,0 +1,63 @@
+# Mobility: stretches and warm-up drills
+# Format and flags: see 01-chest.txt. "hold" entries are timed; the rest count reps.
+! cat=mobility
+
+# --- spine and trunk
+Cat-Cow | lb,abs / | L1 t=reps | r:cat-cow | Cat Cow; Cat Camel
+Child's Pose | lb,lat / | L1 hold | r:childs-pose | Childs Pose
+Cobra Stretch | abs / lb | L1 hold | r:cobra-stretch | Cobra; Cobra Pose; Abdominal Stretch
+Sphinx Pose | lb / abs | L1 hold | r:sphinx-pose | Sphinx
+Downward Dog | ham,cal / lat,fd | L1 hold | r:downward-dog | Downward-Facing Dog; Down Dog
+Puppy Pose | lat / rd,ub | L1 hold | r:puppy-pose | Extended Puppy Pose
+Thread the Needle | ub,rd / obl | L1 hold uni | r:thread-the-needle | Thread The Needle Stretch
+Supine Spinal Twist | lb,obl / gl | L1 hold uni | r:supine-spinal-twist | Lying Spinal Twist; Supine Twist
+Seated Spinal Twist | lb,obl / gl | L1 hold uni | r:seated-spinal-twist | Seated Twist
+Standing Side Stretch | obl / lat | L1 hold uni | r:standing-side-bend | Standing Side Bend; Side Stretch
+World's Greatest Stretch | ham,gl / obl,add | L1 t=reps uni | r:worlds-greatest-stretch | Worlds Greatest Stretch; Spiderman Lunge with Rotation
+Inchworm | ham,abs / fd,ch | L1 t=reps | r:inchworm | Walkout; Inch Worm
+
+# --- hips
+90/90 Hip Stretch | gl / abd,add | L1 hold uni | r:90-90-hold | 90/90 Hold; 90/90 Stretch
+90/90 Hip Switch | gl / abd,add | L1 t=reps | r:90-90-switch | 90/90 Switch; Hip Switches
+Pigeon Stretch | gl / abd | L1 hold uni | r:pigeon-stretch | Pigeon Pose
+Figure Four Stretch | gl / abd | L1 hold uni | r:bench-figure-4-glute-stretch | Seated Figure 4 Stretch; Piriformis Stretch; Seated Glute Stretch
+Knee to Chest Stretch | gl / lb | L1 hold uni | r:knee-to-chest-stretch | Knee Hug; One Knee To Chest
+Kneeling Hip Flexor Stretch | q / | L1 hold uni | r:kneeling-hip-flexor-stretch | Hip Flexor Stretch; Half Kneeling Hip Flexor Stretch
+Couch Stretch | q / | L2 hold uni | r:bench-couch-stretch | Bench Couch Stretch; Rear Foot Elevated Hip Flexor Stretch
+Low Lunge | q / gl | L1 hold uni | r:low-lunge | Low Lunge Stretch; Runner's Lunge
+Lizard Stretch | add / gl,ham | L1 hold uni | r:lizard-stretch | Lizard Pose
+Butterfly Stretch | add / | L1 hold | r:butterfly-stretch | Butterfly; Seated Groin Stretch
+Frog Stretch | add / gl | L1 hold | r:frog-stretch | Frog Pose
+Standing Adductor Stretch | add / ham | L1 hold uni | r:standing-adductor-stretch | Side Lunge Stretch; Groin Stretch
+Seated Straddle Stretch | add,ham / lb | L1 hold | r:seated-straddle-stretch | Straddle Stretch; Pancake Stretch
+Happy Baby | add,gl / lb | L1 hold | r:happy-baby | Happy Baby Pose
+Deep Squat Hold | q,gl / add,cal | L1 hold | r:deep-squat-hold | Squat Hold; Deep Squat; Resting Squat
+Leg Swing | ham,gl / | L1 t=reps uni | r:leg-swing-front-to-back | Front-to-Back Leg Swing; Leg Swings
+Lateral Leg Swing | abd,add / | L1 t=reps uni | r:lateral-leg-swing | Side to Side Leg Swing
+
+# --- legs
+Seated Forward Fold | ham / lb | L1 hold | r:seated-forward-fold | Seated Hamstring Stretch; Sit and Reach; Seated Toe Touch
+Standing Forward Fold | ham / lb,cal | L1 hold | r:standing-forward-fold | Standing Hamstring Stretch; Standing Toe Touch
+Wall Hamstring Stretch | ham / cal | L1 hold uni | r:wall-hamstring-stretch | Doorway Hamstring Stretch
+Hamstring Stretch (Band) | ham / cal | L1 hold uni | r:banded-hamstring-stretch | Banded Hamstring Stretch; Lying Hamstring Stretch
+Standing Quad Stretch | q / | L1 hold uni | r:standing-quad-stretch | Quad Stretch
+Lying Quad Stretch | q / | L1 hold uni | r:lying-quad-stretch | Side Lying Quad Stretch
+Standing Calf Stretch | cal / | L1 hold uni | r:standing-calf-stretch | Calf Stretch
+
+# --- upper body
+Doorway Chest Stretch | ch / fd | L1 hold | r:doorway-chest-stretch | Chest Stretch; Pec Stretch
+Cross Body Shoulder Stretch | rd / ub | L1 hold uni | r:cross-body-shoulder-stretch | Shoulder Stretch; Rear Delt Stretch
+Overhead Triceps Stretch | tri / lat | L1 hold uni | r:overhead-triceps-stretch | Triceps Stretch
+Lat Stretch | lat / rd | L1 hold | r:bench-lat-stretch | Bench Lat Stretch; Kneeling Lat Stretch
+Wrist Stretch | fa / | L1 hold | r:kneeling-wrist-stretch | Kneeling Wrist Stretch; Forearm Stretch
+Neck Side Stretch | neck / tr | L1 hold uni | r:neck-side-stretch | Side Neck Stretch; Lateral Neck Stretch
+
+# --- warm-up drills
+Arm Circles | fd,sd / rd | L1 t=reps | - | Arm Circle; Shoulder Circles
+Hip Circles | gl,abd / add | L1 t=reps uni | - | Standing Hip Circles; Hip Circle
+Standing Torso Twist | obl / lb | L1 t=reps | r:torso-twists | Torso Twists; Trunk Rotations
+Shoulder Pass Through (Band) | fd,rd / ch,ub | L1 t=reps | - | Shoulder Dislocates; Band Pass Through; Band Dislocates
+Wall Slide | ub,rd / tr,fd | L1 t=reps | - | Wall Slides; Wall Angel; Scapular Wall Slide
+Upward Dog | abs / lb,ch | L1 hold | r:upward-dog | Upward-Facing Dog; Up Dog
+Reclined Butterfly | add / gl | L1 hold | r:reclined-butterfly | Supine Butterfly; Reclined Bound Angle
+Legs Up the Wall | ham / lb | L1 hold | r:legs-up-the-wall | Legs-Up-the-Wall Pose

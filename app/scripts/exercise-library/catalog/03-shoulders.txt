@@ -1,0 +1,73 @@
+# Shoulders: presses, raises, rear delts, upright rows, rotator cuff
+# Format and flags: see 01-chest.txt
+
+# --- presses
+Overhead Press (Barbell) | fd / sd,tri,tr | Cp L2 pop=96 | r:ohp | OHP; Military Press; Standing Military Press (Barbell); Strict Military Press (Barbell); Barbell Shoulder Press; Standing Barbell Press; Shoulder Press (Barbell); Strict Press; Barbell Overhead Press
+Seated Overhead Press (Barbell) | fd / sd,tri,tr | Cp L2 pop=60 | r:seated-barbell-overhead-press | Seated Barbell Shoulder Press; Seated Military Press; Seated Barbell Press
+Behind the Neck Press (Barbell) | fd,sd / tri,tr | Cp L3 | r:behind-the-neck-press | Behind-the-Neck Press; Behind the Neck Overhead Press
+Overhead Press (Dumbbell) | fd / sd,tri,tr | Cp L1 pop=72 | r:dumbbell-shoulder-press | Standing Dumbbell Press; Dumbbell Overhead Press; Standing Dumbbell Shoulder Press
+Seated Overhead Press (Dumbbell) | fd / sd,tri,tr | Cp L1 pop=90 | r:seated-db-press | Shoulder Press (Dumbbell); Dumbbell Shoulder Press; Seated Dumbbell Press; Seated Dumbbell Shoulder Press; Seated Shoulder Press (Dumbbell)
+Single Arm Overhead Press (Dumbbell) | fd / sd,tri,obl | Cp L2 uni | r:one-arm-dumbbell-shoulder-press | One Arm Dumbbell Shoulder Press; Single Arm Dumbbell Press
+Arnold Press (Dumbbell) | fd,sd / tri,tr | Cp L2 pop=72 | r:arnold-press | Arnold Press; Arnold Dumbbell Press
+Push Press (Dumbbell) | fd / tri,sd,q,gl | Cp L2 | r:dumbbell-push-press | Dumbbell Push Press
+Curl to Press (Dumbbell) | fd,bi / tri,sd | Cp L1 | r:dumbbell-curl-and-press | Dumbbell Curl and Press; Curl and Press
+Overhead Press (Kettlebell) | fd / sd,tri,obl | Cp L2 uni | r:one-arm-kettlebell-shoulder-press | Kettlebell Shoulder Press; Kettlebell Press; Kettlebell Overhead Press
+Shoulder Press (Machine) | fd / sd,tri | Cp L1 pop=82 | r:machine-shoulder-press | Seated Shoulder Press (Machine); Machine Shoulder Press; Shoulder Press (Plate Loaded); Shoulder Press (Machine Plates); Overhead Press (Machine)
+Overhead Press (Smith Machine) | fd / sd,tri,tr | Cp L1 | r:smith-machine-shoulder-press | Smith Machine Shoulder Press; Standing Smith Machine Press
+Seated Overhead Press (Smith Machine) | fd / sd,tri | Cp L1 pop=60 | r:seated-smith-machine-shoulder-press | Seated Smith Machine Shoulder Press; Seated Shoulder Press (Smith Machine)
+Overhead Press (Band) | fd / sd,tri | Cp L1 | r:banded-overhead-press | Banded Overhead Press; Band Shoulder Press
+Landmine Press (Barbell) | fd / ch,tri,abs | Cp L2 uni | r:landmine-press | Single Arm Landmine Press (Barbell); Landmine Press; Landmine Shoulder Press
+Handstand Push Up | fd / tri,sd,tr | Cp L3 | r:handstand-push-ups | Handstand Push-Up; HSPU
+Pike Push Up | fd / tri,sd | Cp L2 | r:pike-push-ups | Pike Pushup; Pike Push-Up
+Handstand Hold | fd / tri,tr,abs | Cs L3 hold | r:handstand-hold | Handstand; Wall Handstand
+
+# --- lateral and front raises
+Lateral Raise (Dumbbell) | sd / fd,tr | Ip L1 pop=96 | r:lateral-raise | Dumbbell Lateral Raise; Side Lateral Raise; Side Raise; Lateral Raises; Side Laterals
+Seated Lateral Raise (Dumbbell) | sd / fd,tr | Ip L1 | r:seated-dumbbell-lateral-raise | Seated Dumbbell Lateral Raise; Seated Side Lateral Raise
+Lateral Raise (Cable) | sd / fd,tr | Ip L2 uni pop=78 | r:cable-lateral-raise | Single Arm Lateral Raise (Cable); Cable Lateral Raise; One Arm Cable Lateral Raise
+Lateral Raise (Machine) | sd / fd,tr | Ip L1 pop=68 | r:plate-loaded-lateral-raise | Machine Lateral Raise; Lateral Raise Machine
+Front Raise (Dumbbell) | fd / sd | Ip L1 pop=64 | r:dumbbell-front-raise | Dumbbell Front Raise; Front Dumbbell Raise
+Front Raise (Barbell) | fd / sd | Ip L1 | r:barbell-front-raise | Barbell Front Raise
+Front Raise (Cable) | fd / sd | Ip L1 | r:straight-bar-cable-front-raise | Cable Front Raise; Straight Bar Cable Front Raise
+Front Raise (Plate) | fd / sd | Ip L1 | f:Front_Plate_Raise | Plate Front Raise; Front Plate Raise; Overhead Plate Raise
+Upright Row (Barbell) | sd,tr / fd,bi | Cl L2 pop=62 | r:upright-row | Barbell Upright Row
+Upright Row (Dumbbell) | sd,tr / fd,bi | Cl L1 | r:dumbbell-upright-row | Dumbbell Upright Row
+Upright Row (Cable) | sd,tr / fd,bi | Cl L1 | r:cable-upright-row | Cable Upright Row
+Upright Row (EZ Bar) | sd,tr / fd,bi | Cl L1 | r:ez-bar-upright-row | EZ Bar Upright Row
+Upright Row (Smith Machine) | sd,tr / fd,bi | Cl L1 | r:smith-machine-upright-row | Smith Machine Upright Row
+Halo (Kettlebell) | fd,sd / tr,tri,abs | Cp L1 | r:kettlebell-halo | Kettlebell Halo
+
+# --- rear delts and rotator cuff
+Reverse Fly (Dumbbell) | rd / ub,tr | Il L1 pop=74 | r:dumbbell-reverse-fly | Rear Delt Reverse Fly (Dumbbell); Rear Delt Fly; Bent Over Reverse Fly; Rear Delt Raise; Bent Over Lateral Raise; Dumbbell Reverse Fly
+Chest Supported Reverse Fly (Dumbbell) | rd / ub,tr | Il L1 | - | Incline Reverse Fly (Dumbbell); Prone Reverse Fly; Chest Supported Rear Delt Fly
+Reverse Fly (Cable) | rd / ub,tr | Il L2 pop=60 | r:cable-reverse-fly | Rear Delt Reverse Fly (Cable); Rear Delt Cable Fly; Cable Rear Delt Fly; Cable Reverse Fly
+Single Arm Reverse Fly (Cable) | rd / ub,tr | Il L2 uni | - | Reverse Fly Single Arm (Cable); Single Arm Rear Delt Fly (Cable); Cross Body Rear Delt Fly
+Reverse Fly (Machine) | rd / ub,tr | Il L1 pop=80 | r:machine-reverse-fly | Rear Delt Reverse Fly (Machine); Reverse Pec Deck; Rear Delt Fly (Machine); Reverse Machine Fly; Rear Delt Machine
+Face Pull (Cable) | rd,ub / tr | Cl L1 pop=86 | r:face-pull | Face Pull; Cable Face Pull; Rope Face Pull; Face Pulls
+Face Pull (Suspension) | rd,ub / tr | Cl L1 | r:trx-face-pull | TRX Face Pull
+Rear Delt Row (Barbell) | rd,ub / bi,tr | Cl L2 | r:barbell-rear-delt-row | Barbell Rear Delt Row; Wide Grip Row to Chest
+Band Pull Apart | rd,ub / tr | Il L1 eq=band | r:band-pull-apart | Band Pullaparts; Band Pull-Apart; Pull Apart (Band)
+Y Raise (Dumbbell) | tr,rd / sd,ub | Il L1 | - | Chest Supported Y Raise (Dumbbell); Incline Y Raise; Prone Y Raise
+Y Raise (Cable) | sd,tr / rd | Il L2 | - | Standing Y Raise (Cable); Cable Y Raise; Cable Y-Raise
+Y Raise (Suspension) | tr,rd / sd,ub | Il L2 | r:trx-y-fly | TRX Y-Fly; TRX Y Raise
+External Rotation (Cable) | rd / | Il L1 uni | r:cable-external-rotation | Cable External Rotation; Shoulder External Rotation (Cable)
+External Rotation (Band) | rd / | Il L1 uni | r:band-shoulder-external-rotation | Band External Rotation; Band Shoulder External Rotation
+Push Press (Barbell) | fd / tri,sd,q,gl | Cp L2 pop=60 | r:push-press | Push Press; Barbell Push Press
+
+# --- neck
+Neck Curl (Plate) | neck / | Il L1 | f:Lying_Face_Up_Plate_Neck_Resistance | Lying Neck Curls; Lying Neck Curls (Weighted); Neck Flexion; Neck Curl
+Neck Extension (Plate) | neck / tr | Il L1 | f:Lying_Face_Down_Plate_Neck_Resistance | Lying Neck Extension; Lying Neck Extension (Weighted); Neck Extension
+Isometric Neck Hold | neck / tr | Is L1 hold uni | r:isometric-neck-side | Isometric Neck Lateral Flexion; Neck Isometric
+Chin Tuck | neck / | Is L1 hold | r:chin-tuck-hold | Chin Tuck Hold; Neck Retraction
+
+# --- further variants
+Single Arm Front Raise (Cable) | fd / sd | Ip L1 uni | r:cable-front-raise | One Arm Cable Front Raise
+Front Raise (EZ Bar) | fd / sd | Ip L1 | r:ez-bar-front-raise | EZ Bar Front Raise
+Front Raise (Band) | fd / sd | Ip L1 | - | Band Front Raise; Banded Front Raise
+Lateral Raise (Band) | sd / fd,tr | Ip L1 | - | Band Lateral Raise; Banded Lateral Raise
+Side Lying Lateral Raise (Dumbbell) | sd / tr | Ip L2 uni | r:side-lying-lateral-raise | Lying Lateral Raise
+Double Overhead Press (Kettlebell) | fd / sd,tri,abs | Cp L2 | r:double-kettlebell-overhead-press | Double Kettlebell Overhead Press; Double Kettlebell Press
+Push Press (Kettlebell) | fd / tri,q,gl | Cp L2 uni | r:one-arm-kettlebell-push-press | Kettlebell Push Press
+Bottoms Up Press (Kettlebell) | fd / fa,tri,sd | Cp L3 uni | r:one-arm-kettlebell-bottoms-up-press | Bottoms-Up Kettlebell Press
+Around the World (Kettlebell) | fd,obl / abs,fa | Cp L1 | - | Kettlebell Around the World; Around the Body Pass
+Scapular Push Up | ub,ch / fd | Il L1 | - | Scap Push Up; Push Up Plus

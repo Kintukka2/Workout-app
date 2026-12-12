@@ -1,0 +1,105 @@
+# Back: deadlifts and hinges for the back, pull-ups, pulldowns, rows, shrugs, carries
+# Format and flags: see 01-chest.txt
+
+# --- deadlifts
+Deadlift (Barbell) | lb,gl / ham,q,tr,lat,fa | Cl L2 pop=98 | r:deadlift | Barbell Deadlift; Conventional Deadlift; Deadlift
+Deficit Deadlift (Barbell) | lb,gl / ham,q,tr,fa | Cl L3 | r:deficit-deadlift | Deficit Deadlift
+Pause Deadlift (Barbell) | lb,gl / ham,q,tr,fa | Cl L3 | r:pause-deadlift | Paused Deadlift
+Rack Pull (Barbell) | lb,tr / gl,ham,fa | Cl L2 pop=60 | r:rack-pull | Rack Pull; Block Pull; Rack Pulls
+Deadlift (Trap Bar) | q,gl / ham,lb,tr,fa | Cl L2 pop=68 | r:hex-bar-deadlift | Trap Bar Deadlift; Hex Bar Deadlift
+Deadlift (Dumbbell) | gl,lb / ham,q,tr,fa | Cl L1 | r:dumbbell-deadlift | Dumbbell Deadlift
+Deadlift (Kettlebell) | gl,lb / ham,q,fa | Cl L1 | r:kettlebell-deadlift | Kettlebell Deadlift
+Deadlift (Smith Machine) | lb,gl / ham,q,tr | Cl L2 | - | Smith Machine Deadlift
+Jefferson Curl (Dumbbell) | lb,ham / gl | Cl L3 | r:jefferson-curl | Jefferson Curl
+
+# --- back extensions
+Back Extension | lb / gl,ham | Il L1 t=wbw pop=68 | r:back-extension | Hyperextension; Back Extension (Hyperextension); Back Extension (Weighted Hyperextension); 45 Degree Back Extension; Roman Chair Back Extension; Hyperextensions
+Back Extension (Machine) | lb / gl,ham | Il L1 | r:machine-back-extension | Machine Back Extension; Lower Back Machine
+Reverse Hyperextension (Machine) | gl,lb / ham | Il L2 | f:Reverse_Hyperextension | Reverse Hyperextension; Reverse Hyper
+Superman | lb / gl | Il L1 | r:superman | Superman Hold; Superman Raise
+
+# --- pull-ups
+Pull Up | lat / bi,ub,rd,fa | Cl L2 t=wbw pop=96 | r:pull-up | Pull-Up; Pullup; Pull Ups; Overhand Pull Up; Pull Up (Weighted); Weighted Pull Up; Ring Pull Up
+Chin Up | lat,bi / ub,fa | Cl L2 t=wbw pop=88 | r:chin-ups | Chin-Up; Chinup; Chin Ups; Underhand Pull Up; Chin Up (Weighted); Weighted Chin Up
+Wide Grip Pull Up | lat / ub,bi,rd | Cl L2 t=wbw pop=60 | r:wide-grip-pull-ups | Wide Pull Up; Wide-Grip Pull-Up
+Neutral Grip Pull Up | lat,bi / ub,fa | Cl L2 t=wbw pop=60 | r:neutral-grip-pull-ups | Hammer Grip Pull Up; Parallel Grip Pull Up; Neutral-Grip Pull-Up
+Archer Pull Up | lat / bi,ub,fa | Cl L3 | r:archer-pull-ups | Archer Pull-Up
+Pull Up (Assisted) | lat / bi,ub,rd | Cl L1 pop=64 | r:assisted-pull-ups | Assisted Pull Up; Machine Assisted Pull Up; Assisted Pull-Up
+Chin Up (Assisted) | lat,bi / ub | Cl L1 | - | Assisted Chin Up; Machine Assisted Chin Up
+Pull Up (Band) | lat / bi,ub,rd | Cl L1 t=bw | r:band-assisted-pull-ups | Band Assisted Pull Up; Banded Pull Up
+Negative Pull Up | lat / bi,ub | Cl L1 | r:negative-pull-ups | Eccentric Pull Up; Negative Pull-Up
+Scapular Pull Up | lat,tr / fa | Il L1 | r:scapular-pull-ups | Scapular Pull Ups; Scap Pull Up
+Muscle Up | lat,tri / ch,bi,fd | Cl L3 | r:muscle-ups | Muscle-Up; Bar Muscle Up
+Dead Hang | fa / lat,tr | Is L1 hold | r:dead-hang | Hangs; Bar Hang; Passive Hang
+Flexed Arm Hang | bi,lat / fa,ub | Cs L2 hold | r:flexed-arm-hang | Chin Up Hold
+Front Lever | lat,abs / ub,rd | Cs L3 hold | r:front-lever | Front Lever Hold
+Rope Climb | lat,bi / fa,abs | Cl L3 eq=other t=reps | r:rope-climb |
+Inverted Row | ub,lat / bi,rd,abs | Cl L1 t=wbw pop=62 | r:inverted-row | Inverted Row (Bodyweight); Australian Pull Up; Body Row; Bodyweight Row
+Inverted Row (Suspension) | ub,lat / bi,rd,abs | Cl L1 | r:trx-row | TRX Row; Low Row (Suspension); Suspension Row
+
+# --- pulldowns
+Lat Pulldown (Cable) | lat / bi,ub,rd | Cl L1 pop=96 | r:lat-pulldown | Lat Pulldown; Lat Pull Down; Lat Pulldown - Wide Grip (Cable); Wide Grip Lat Pulldown; Front Lat Pulldown; Cable Pulldown
+Lat Pulldown (Machine) | lat / bi,ub,rd | Cl L1 pop=62 | - | Machine Lat Pulldown; Vertical Traction (Machine); Plate Loaded Lat Pulldown; Hammer Strength Lat Pulldown
+Close Grip Lat Pulldown (Cable) | lat / bi,ub | Cl L1 pop=66 | r:close-grip-lat-pulldown | Lat Pulldown - Close Grip (Cable); Close Grip Lat Pulldown; V-Bar Lat Pulldown; V Bar Pulldown; Neutral Grip Lat Pulldown
+Reverse Grip Lat Pulldown (Cable) | lat,bi / ub | Cl L1 pop=60 | r:reverse-grip-lat-pulldown | Lat Pulldown - Underhand (Cable); Underhand Lat Pulldown; Supinated Lat Pulldown; Reverse Grip Lat Pulldown
+Single Arm Lat Pulldown (Cable) | lat / bi,ub | Cl L2 uni | r:one-arm-lat-pulldown | Lat Pulldown (Single Arm); Single Arm Lat Pulldown; One Arm Lat Pulldown; Single Arm Cable Pulldowns
+Behind the Neck Lat Pulldown (Cable) | lat / ub,bi,rd | Cl L3 | r:behind-the-neck-lat-pulldown | Behind-the-Neck Lat Pulldown; Rear Lat Pulldown
+Lat Pulldown (Band) | lat / bi,ub | Cl L1 | - | Kneeling Pulldown (Band); Band Lat Pulldown; Banded Lat Pulldown
+Straight Arm Pulldown (Cable) | lat / tri,rd | Il L1 pop=64 | r:straight-arm-pulldown | Straight Arm Lat Pulldown (Cable); Rope Straight Arm Pulldown; Straight-Arm Pulldown; Stiff Arm Pulldown; Lat Pushdown; Cable Pullover
+Pullover (Machine) | lat / ch,tri | Il L1 | - | Machine Pullover; Lat Pullover (Machine); Pullover Machine
+
+# --- rows
+Bent Over Row (Barbell) | lat,ub / bi,rd,lb | Cl L2 pop=94 | r:barbell-row | Barbell Row; Bent-Over Barbell Row; Barbell Bent Over Row; BB Row
+Reverse Grip Bent Over Row (Barbell) | lat,ub / bi,lb | Cl L2 | r:reverse-grip-bent-over-row | Bent Over Row - Underhand (Barbell); Underhand Barbell Row; Yates Row; Supinated Barbell Row
+Pendlay Row (Barbell) | ub,lat / bi,rd,lb | Cl L2 | r:pendlay-row | Pendlay Row
+T-Bar Row | ub,lat / bi,rd,lb | Cl L2 eq=barbell pop=74 | r:t-bar-row | T Bar Row; Landmine Row; T-Bar Row (Barbell)
+T-Bar Row (Machine) | ub,lat / bi,rd | Cl L1 | f:Lying_T-Bar_Row | Chest Supported T Bar Row; Lying T-Bar Row; Chest Supported T-Bar Row
+Single Arm Landmine Row (Barbell) | lat,ub / bi,rd | Cl L2 uni | f:One-Arm_Long_Bar_Row | Meadows Rows (Barbell); Meadows Row; One Arm Landmine Row
+Seal Row (Barbell) | ub,lat / bi,rd | Cl L2 | r:bench-pull | Bench Pull; Prone Row (Barbell)
+Seal Row (Dumbbell) | ub,lat / bi,rd | Cl L2 | r:dumbbell-bench-pull | Dumbbell Bench Pull; Prone Row (Dumbbell)
+Bent Over Row (Dumbbell) | lat,ub / bi,rd,lb | Cl L2 pop=64 | r:bent-over-db-row | Dumbbell Bent Over Row; Two Arm Dumbbell Row; Bent-Over Dumbbell Row
+Single Arm Row (Dumbbell) | lat,ub / bi,rd | Cl L1 uni pop=90 | r:single-arm-db-row | Dumbbell Row; Bent Over One Arm Row (Dumbbell); One Arm Dumbbell Row; Single-Arm Dumbbell Row; Kroc Row
+Chest Supported Row (Dumbbell) | ub,lat / bi,rd | Cl L1 pop=68 | r:chest-supported-db-row | Incline Row (Dumbbell); Chest Supported Incline Row (Dumbbell); Incline Dumbbell Row; Chest-Supported Dumbbell Row
+Renegade Row (Dumbbell) | lat,ub / abs,obl,bi | Cl L2 uni | r:renegade-row | Renegade Row; Plank Row
+Bent Over Row (Kettlebell) | lat,ub / bi,rd,lb | Cl L2 | r:double-kettlebell-row | Double Kettlebell Row; Gorilla Row (Kettlebell); Two Arm Kettlebell Row
+Single Arm Row (Kettlebell) | lat,ub / bi,rd | Cl L1 uni | r:one-arm-kettlebell-row | One Arm Kettlebell Row; Kettlebell Row
+Bent Over Row (Smith Machine) | lat,ub / bi,rd,lb | Cl L1 | r:smith-machine-bent-over-row | Smith Machine Bent Over Row; Smith Machine Row
+Bent Over Row (Cable) | lat,ub / bi,rd,lb | Cl L2 | r:cable-bent-over-row | Cable Bent-Over Row; Standing Cable Row
+Bent Over Row (Band) | lat,ub / bi,rd | Cl L1 | - | Band Bent Over Row; Banded Row
+Standing Row (Band) | lat,ub / bi,rd | Cl L1 | r:banded-standing-row | Banded Standing Row; Band Row
+Seated Row (Cable) | lat,ub / bi,rd | Cl L1 pop=93 | r:seated-cable-row | Seated Cable Row; Seated Cable Row - V Grip (Cable); Cable Row; Low Row (Cable); Seated Row
+Wide Grip Seated Row (Cable) | ub / lat,rd,bi | Cl L1 | r:wide-grip-seated-cable-row | Seated Wide-Grip Row (Cable); Seated Cable Row - Bar Wide Grip; Seated Cable Row - Bar Grip; Wide Grip Cable Row
+Single Arm Seated Row (Cable) | lat,ub / bi,rd | Cl L1 uni | r:one-arm-seated-cable-row | Single Arm Cable Row; One-Arm Seated Cable Row; Single Arm Row (Cable)
+Seated Row (Machine) | ub,lat / bi,rd | Cl L1 pop=78 | r:chest-supported-machine-row | Machine Row; Chest Supported Row (Machine); Seated Machine Row; Chest-Supported Machine Row
+Iso-Lateral Row (Machine) | lat,ub / bi,rd | Cl L1 pop=60 | f:Leverage_Iso_Row | Iso-Lateral Low Row; Hammer Strength Row; Plate Loaded Row; Iso Lateral Row
+Iso-Lateral High Row (Machine) | lat,ub / bi,rd | Cl L1 | f:Leverage_High_Row | High Row (Machine); Hammer Strength High Row; Plate Loaded High Row
+
+# --- traps and carries
+Shrug (Barbell) | tr / fa | Il L1 pop=72 | r:shrug | Barbell Shrug; Barbell Shrugs
+Shrug (Dumbbell) | tr / fa | Il L1 pop=76 | r:db-shrug | Dumbbell Shrug; Dumbbell Shrugs
+Shrug (Smith Machine) | tr / fa | Il L1 | r:smith-machine-shrug | Smith Machine Shrug
+Shrug (Machine) | tr / fa | Il L1 | r:plate-loaded-shrug | Machine Shrug; Plate-Loaded Shrug; Shrug Machine
+Shrug (Cable) | tr / fa | Il L1 | f:Cable_Shrugs | Cable Shrug; Cable Shrugs
+Behind the Back Shrug (Barbell) | tr / ub,fa | Il L2 | r:behind-the-back-barbell-shrug | Behind the Back Barbell Shrug; Rear Shrug
+Farmer's Walk (Dumbbell) | fa,tr / abs,obl,gl | Cs L1 t=wd pop=60 | r:dumbbell-farmers-walk | Farmers Walk; Farmer's Carry; Farmer Carry; Farmers Carry; Farmer's Walk
+Farmer's Walk (Kettlebell) | fa,tr / abs,obl,gl | Cs L1 t=wd | r:kettlebell-farmers-walk | Kettlebell Farmer's Walk; Kettlebell Farmers Carry
+Suitcase Carry (Kettlebell) | obl,fa / tr,abs,gl | Cs L1 uni t=wd | r:suitcase-carry | Suitcase Carry; Suitcase Carry (Dumbbell); Single Arm Farmer's Walk
+
+# --- further variants
+Snatch Grip Deadlift (Barbell) | lb,gl / ham,tr,ub,q | Cl L3 | - | Snatch-Grip Deadlift; Wide Grip Deadlift
+Good Morning (Bodyweight) | ham,lb / gl | Cl L1 | r:bodyweight-good-morning | Bodyweight Good Morning
+Commando Pull Up | lat,bi / ub,obl,fa | Cl L3 | r:commando-pull-up | Commando Pull-Up
+Kipping Pull Up | lat / bi,abs,ub | Cl L3 | - | Kipping Pull-Up
+Ring Row | ub,lat / bi,rd,abs | Cl L1 eq=suspension | r:ring-row | Inverted Row (Rings)
+Ring Muscle Up | lat,tri / ch,bi,fd | Cl L3 eq=suspension | r:ring-muscle-up | Ring Muscle-Up
+Back Lever | lat,lb / fd,abs,gl | Cs L3 hold | r:back-lever | Back Lever Hold
+Pullover (Barbell) | lat,ch / tri | Il L2 | r:barbell-pullover | Barbell Pullover
+Bent Over Row (EZ Bar) | lat,ub / bi,rd,lb | Cl L2 | r:bent-over-ez-bar-row | EZ Bar Row
+Kneeling Row (Cable) | lat / ub,bi,rd | Cl L1 | r:kneeling-cable-row | Kneeling Cable Row; Half Kneeling Cable Row
+Single Arm Chest Supported Row (Dumbbell) | lat,ub / bi,rd | Cl L1 uni | r:single-arm-chest-supported-dumbbell-row | Single Arm Incline Row
+Rear Delt Row (Dumbbell) | rd,ub / bi,tr | Cl L1 | - | Dumbbell Rear Delt Row; Wide Elbow Dumbbell Row
+Chest Supported Shrug (Dumbbell) | tr / ub | Il L1 | r:chest-supported-dumbbell-shrug | Incline Shrug; Prone Shrug
+Farmer's Walk (Trap Bar) | fa,tr / abs,obl,gl | Cs L2 t=wd | - | Trap Bar Carry; Trap Bar Farmer's Walk
+Overhead Carry (Kettlebell) | fd,abs / tr,obl,tri | Cs L2 uni t=wd | r:kettlebell-overhead-carry | Waiter Walk; Kettlebell Overhead Carry
+Sled Pull | q,gl / ham,cal,lat | Cl L2 eq=other t=wd | - | Sled Drag; Backward Sled Drag
+Sandbag Carry | abs,gl / q,bi,lb | Cs L2 eq=other t=wd | r:sandbag-carry | Bear Hug Carry; Sandbag Walk

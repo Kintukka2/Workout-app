@@ -1,0 +1,174 @@
+/*
+ * Styles of the workout logger that utilities cannot express: the states of a
+ * set row and the few keyframes the logger owns. Colours, radii and timings
+ * all come from the design tokens (src/ui/tokens.css).
+ *
+ * Everything sits in the `components` layer, below utilities, so a utility
+ * class on the same element still wins.
+ */
+
+@layer components {
+  /* ── Set row ──────────────────────────────────────────────────────────────── */
+
+  .wk-row {
+    position: relative;
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+
+  /* The set to do next: a hairline cursor on the leading edge. */
+  .wk-row[data-next='true']::before {
+    content: '';
+    position: absolute;
+    inset-block: 10px;
+    left: 0;
+    width: 2px;
+    border-radius: 0 2px 2px 0;
+    background: var(--color-fg);
+  }
+
+  /* Done: the row settles into a faint wash of the accent. */
+  .wk-row[data-done='true'] {
+    background: color-mix(in oklab, var(--color-accent) 6.5%, transparent);
+  }
+
+  /* Ticking a set: one pass of light across the row, then it is still. */
+  @keyframes wk-sweep {
+    from {
+      transform: translateX(-100%);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  .wk-row[data-just='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--color-accent) 26%, transparent) 50%,
+      transparent 100%
+    );
+    animation: wk-sweep 460ms var(--ease-out) both;
+  }
+
+  /* ── Value cells ──────────────────────────────────────────────────────────── */
+
+  .wk-cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    width: 100%;
+    min-width: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-3);
+    box-shadow: var(--inset-shadow-hl);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    line-height: 1;
+    font-feature-settings: 'tnum' 0, 'lnum' 1;
+    color: var(--color-fg);
+    transition:
+      transform var(--dur-spring) var(--ease-spring),
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  /* The tap area reaches 48px without making the row taller. */
+  .wk-cell::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+  /*
+   * Three states, told apart by the box and never by dimness:
+   *   dashed outline  nothing typed. The number in it is the suggestion that ticking the set accepts.
+   *   filled          a value the user typed.
+   *   no box          the set is ticked (further down).
+   * A suggestion is something to read, so it never drops to the decoration
+   * grey: secondary on the sets still to come, primary on the set to do next,
+   * which is the number the bar is loaded from.
+   */
+  .wk-cell[data-empty='true'] {
+    border-style: dashed;
+    border-color: var(--color-line-strong);
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-fg-2);
+  }
+  /* A planned effort is a target to aim for, not a value that ticking fills in: it stays secondary on every row. */
+  .wk-row[data-next='true'] .wk-cell[data-empty='true']:not([data-field='rpe']) {
+    color: var(--color-fg);
+  }
+  /* Effort is the optional field of a row: a size down, and a fainter outline until it holds a value. */
+  .wk-cell[data-field='rpe'] {
+    font-size: var(--text-lg);
+  }
+  .wk-cell[data-field='rpe'][data-empty='true'] {
+    border-color: var(--color-line);
+  }
+  /* Pressed: the field dips and lights up, typed in or not. */
+  .wk-row .wk-cell:active {
+    transform: scale(0.97);
+    transition-duration: 70ms, var(--dur-base), var(--dur-base), var(--dur-base);
+    background: var(--color-surface-4);
+  }
+  /* A completed set drops the field chrome: the numbers stand on the row. */
+  .wk-row[data-done='true'] .wk-cell {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  /* The field the number pad is editing, whatever state it was in. */
+  .wk-row .wk-cell[data-active='true'] {
+    border-style: solid;
+    border-color: color-mix(in oklab, var(--color-accent) 70%, transparent);
+    background: var(--color-surface-3);
+    box-shadow: 0 0 0 3px rgb(200 255 46 / 0.14);
+  }
+
+  /* ── Stopwatch ────────────────────────────────────────────────────────────── */
+
+  /* The one loop in the logger: a dot that says the clock is running. */
+  @keyframes wk-live {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .wk-live {
+    animation: wk-live 1.2s var(--ease-in-out) infinite;
+  }
+
+  /* ── Rest dock ────────────────────────────────────────────────────────────── */
+
+  /* Rest over: the dock breathes out once. */
+  @keyframes wk-rest-done {
+    from {
+      box-shadow:
+        var(--inset-shadow-hl-strong),
+        0 0 0 0 rgb(92 225 230 / 0.5);
+    }
+    to {
+      box-shadow:
+        var(--inset-shadow-hl-strong),
+        0 0 0 14px rgb(92 225 230 / 0);
+    }
+  }
+  .wk-rest-done {
+    animation: wk-rest-done 700ms var(--ease-out) both;
+  }
+}

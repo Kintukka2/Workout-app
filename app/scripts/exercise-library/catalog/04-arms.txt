@@ -1,0 +1,83 @@
+# Arms: biceps, forearms, triceps
+# Format and flags: see 01-chest.txt
+
+# --- biceps
+Bicep Curl (Barbell) | bi / fa | Il L1 pop=88 | r:barbell-curl | Barbell Curl; Standing Barbell Curl; Biceps Curl (Barbell); Barbell Bicep Curl
+Bicep Curl (Dumbbell) | bi / fa | Il L1 pop=92 | r:bicep-curl | Dumbbell Curl; Dumbbell Bicep Curl; Standing Dumbbell Curl; Biceps Curl (Dumbbell); Alternating Dumbbell Curl
+Seated Bicep Curl (Dumbbell) | bi / fa | Il L1 | r:seated-dumbbell-curl | Seated Dumbbell Curl; Seated Curl (Dumbbell)
+Bicep Curl (EZ Bar) | bi / fa | Il L1 pop=82 | r:ez-bar-curl | EZ Bar Biceps Curl; EZ Bar Curl; EZ-Bar Curl; EZ Curl
+Bicep Curl (Cable) | bi / fa | Il L1 pop=78 | r:cable-curl | Cable Curl; Cable Bicep Curl; Cable Bicep Curls; Standing Cable Curl
+Single Arm Bicep Curl (Cable) | bi / fa | Il L1 uni | - | Single Arm Curl (Cable); One Arm Cable Curl; Single Arm Cable Curl
+Bayesian Curl (Cable) | bi / fa | Il L2 uni | - | Behind the Back Curl (Cable); Face Away Cable Curl; Bayesian Cable Curl
+Overhead Curl (Cable) | bi / fa | Il L2 | f:Overhead_Cable_Curl | High Cable Curl; Overhead Cable Curl; Double Biceps Cable Curl
+Bicep Curl (Machine) | bi / fa | Il L1 pop=60 | r:machine-bicep-curl | Machine Bicep Curl; Machine Curl
+Bicep Curl (Kettlebell) | bi / fa | Il L1 | r:kettlebell-curl | Kettlebell Curl
+Bicep Curl (Suspension) | bi / fa | Il L2 | r:trx-bicep-curl | TRX Bicep Curl
+Hammer Curl (Dumbbell) | bi,fa / | Il L1 pop=88 | r:hammer-curl | Dumbbell Hammer Curl; Hammer Curls; Neutral Grip Curl
+Cross Body Hammer Curl (Dumbbell) | bi,fa / | Il L1 | r:cross-body-hammer-curl | Cross Body Hammer Curl; Pinwheel Curl (Dumbbell); Cross-Body Curl
+Incline Hammer Curl (Dumbbell) | bi,fa / | Il L2 | r:incline-hammer-curl | Seated Incline Hammer Curl (Dumbbell); Incline Hammer Curl
+Hammer Curl (Cable) | bi,fa / | Il L1 pop=60 | r:cable-hammer-curl | Rope Hammer Curl; Rope Cable Curl; Cable Rope Hammer Curl; Cable Hammer Curl
+Incline Curl (Dumbbell) | bi / fa | Il L2 pop=72 | r:incline-db-curl | Seated Incline Curl (Dumbbell); Incline Dumbbell Curl; Seated Incline Dumbbell Curls; Incline Bicep Curl
+Preacher Curl (EZ Bar) | bi / fa | Il L1 pop=76 | r:preacher-curl | Preacher Curl; EZ Bar Preacher Curl
+Preacher Curl (Barbell) | bi / fa | Il L1 | r:barbell-preacher-curl | Barbell Preacher Curl
+Preacher Curl (Dumbbell) | bi / fa | Il L1 | r:db-preacher-curl | Dumbbell Preacher Curl
+Single Arm Preacher Curl (Dumbbell) | bi / fa | Il L1 uni | r:one-arm-dumbbell-preacher-curl | One Arm Dumbbell Preacher Curl
+Preacher Hammer Curl (Dumbbell) | bi,fa / | Il L1 | r:preacher-hammer-curl | Hammer Preacher Curl
+Preacher Curl (Machine) | bi / fa | Il L1 pop=68 | r:machine-preacher-curl | Machine Preacher Curl
+Preacher Curl (Cable) | bi / fa | Il L1 | - | Cable Preacher Curl; Cable Preacher Curls
+Concentration Curl (Dumbbell) | bi / fa | Il L1 uni pop=62 | r:concentration-curl | Concentration Curl; Seated Concentration Curl
+Spider Curl (Dumbbell) | bi / fa | Il L2 | r:spider-curl | Dumbbell Spider Curl; Prone Incline Curl
+Spider Curl (EZ Bar) | bi / fa | Il L2 | r:ez-bar-spider-curl | Spider Curl (Barbell); EZ Bar Spider Curl
+Drag Curl (Barbell) | bi / fa | Il L2 | r:drag-curl | Drag Curl; Barbell Drag Curl
+Zottman Curl (Dumbbell) | bi,fa / | Il L2 | r:zottman-curl | Zottman Curl
+Reverse Curl (Barbell) | fa,bi / | Il L1 | r:reverse-curl | Barbell Reverse Curl; Pronated Curl
+Reverse Curl (EZ Bar) | fa,bi / | Il L1 | r:ez-bar-reverse-curl | Reverse EZ-Bar Curl; EZ Bar Reverse Curl
+Reverse Curl (Dumbbell) | fa,bi / | Il L1 | r:db-reverse-curl | Dumbbell Reverse Curl
+Reverse Curl (Cable) | fa,bi / | Il L1 | - | Cable Reverse Curl
+
+# --- forearms and grip
+Wrist Curl (Barbell) | fa / | Il L1 | r:barbell-wrist-curl | Seated Wrist Curl (Barbell); Barbell Wrist Curl; Palms Up Wrist Curl (Barbell)
+Wrist Curl (Dumbbell) | fa / | Il L1 | r:wrist-curl | Seated Palms Up Wrist Curl (Dumbbell); Seated Palms Up Wrist Curl; Dumbbell Wrist Curl; Wrist Curls (Dumbbell)
+Wrist Curl (Cable) | fa / | Il L1 | r:cable-wrist-curl | Cable Wrist Curl; Wrist Curls (Cable); Seated Wrist Flexion (Cable)
+Behind the Back Wrist Curl (Barbell) | fa / | Il L1 | f:Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl | Behind the Back Bicep Wrist Curl (Barbell); Standing Behind the Back Wrist Curl
+Reverse Wrist Curl (Barbell) | fa / | Il L1 | f:Seated_Palms-Down_Barbell_Wrist_Curl | Seated Wrist Extension (Barbell); Wrist Extension (Barbell); Palms Down Wrist Curl (Barbell)
+Reverse Wrist Curl (Dumbbell) | fa / | Il L1 | r:db-reverse-wrist-curl | Wrist Extension (Dumbbell); Dumbbell Reverse Wrist Curl
+Wrist Roller | fa / fd | Il L1 eq=other | r:wrist-roller | Wrist Roll
+Plate Pinch | fa / | Is L1 eq=plate hold uni | r:plate-pinch | Plate Pinch Hold; Pinch Grip Hold
+
+# --- triceps
+Triceps Pushdown (Cable) | tri / | Ip L1 pop=92 | r:tricep-pushdown | Triceps Pushdown; Triceps Pushdown (Cable - Straight Bar); Tricep Pushdown; Cable Pushdown; Triceps Pressdown; Straight Bar Pushdown; Cable Tricep Pushdown
+Triceps Rope Pushdown (Cable) | tri / | Ip L1 pop=90 | f:Triceps_Pushdown_-_Rope_Attachment | Triceps Rope Pushdown; Rope Pushdown; Triceps Extension (Cable); Triceps Extension; Rope Tricep Pushdown; Tricep Rope Pushdown
+V-Bar Triceps Pushdown (Cable) | tri / | Ip L1 | r:v-bar-tricep-pushdown | V-Bar Pushdown; V Bar Tricep Pushdown
+Single Arm Triceps Pushdown (Cable) | tri / | Ip L1 uni | r:single-arm-tricep-pushdown | Single Arm Tricep Pushdown; One Arm Cable Pushdown; Tricep Cable Extension (Single Arm)
+Reverse Grip Triceps Pushdown (Cable) | tri / | Ip L1 | f:Reverse_Grip_Triceps_Pushdown | Reverse Grip Triceps Pushdown; Underhand Pushdown; Reverse Grip Pushdown
+Overhead Triceps Extension (Cable) | tri / | Ip L1 pop=78 | r:cable-overhead-tricep-extension | Cable Overhead Tricep Extension; Overhead Cable Tricep Extension; Overhead Rope Extension; Cable Overhead Triceps Extension
+Overhead Triceps Extension (Dumbbell) | tri / | Ip L1 pop=74 | r:overhead-tricep-extension | Triceps Extension (Dumbbell); Dumbbell Overhead Triceps Extension; Overhead Tricep Extension; Seated Triceps Press; French Press (Dumbbell)
+Single Arm Overhead Triceps Extension (Dumbbell) | tri / | Ip L1 uni | r:single-arm-dumbbell-overhead-tricep-extension | Single Arm Tricep Extension (Dumbbell); One Arm Overhead Dumbbell Extension
+Overhead Triceps Extension (EZ Bar) | tri / | Ip L2 | r:ez-bar-overhead-extension | French Press; EZ Bar Overhead Extension; EZ Bar French Press
+Overhead Triceps Extension (Barbell) | tri / | Ip L2 | r:barbell-overhead-extension | Triceps Extension (Barbell); Barbell Overhead Extension
+Overhead Triceps Extension (Kettlebell) | tri / | Ip L1 | r:kettlebell-overhead-tricep-extension | Kettlebell Overhead Tricep Extension
+Skullcrusher (EZ Bar) | tri / | Ip L2 pop=82 | r:ez-bar-lying-tricep-extension | Skull Crusher; Skullcrusher; Lying Triceps Extension; EZ Bar Skullcrusher; EZ-Bar Lying Triceps Extension
+Skullcrusher (Barbell) | tri / | Ip L2 pop=60 | r:skull-crusher | Barbell Skull Crusher; Lying Triceps Extension (Barbell)
+Skullcrusher (Dumbbell) | tri / | Ip L1 pop=60 | r:db-skull-crusher | Dumbbell Skull Crusher; Lying Triceps Extension (Dumbbell); Lying Dumbbell Tricep Extension
+JM Press (Barbell) | tri / ch,fd | Cp L3 | f:JM_Press | JM Press
+Triceps Kickback (Dumbbell) | tri / | Ip L1 pop=62 | r:tricep-kickback | Tricep Kickback; Dumbbell Kickback; Dumbbell Tricep Kickback
+Triceps Kickback (Cable) | tri / | Ip L1 uni | r:cable-tricep-kickback | Cable Tricep Kickback; Tricep Single Arm Kickback
+Triceps Extension (Machine) | tri / | Ip L1 | r:machine-triceps-extension | Machine Triceps Extension; Machine Tricep Extension
+Triceps Extension (Suspension) | tri / abs | Ip L2 | r:trx-tricep-extension | TRX Triceps Extension; TRX Tricep Extension
+Seated Dip (Machine) | tri / ch,fd | Cp L1 pop=60 | r:seated-dip-machine | Seated Dip Machine; Machine Dip; Tricep Dip (Machine); Triceps Press (Machine); Dip Machine
+Triceps Dip | tri,ch / fd | Cp L2 t=wbw pop=80 | m:dips | Tricep Dip; Triceps Dips; Triceps Dip (Weighted); Upright Dip
+Bench Dip | tri / ch,fd | Cp L1 t=wbw pop=62 | r:bench-dips | Bench Dips; Floor Triceps Dip; Chair Dip
+Close Grip Bench Press (Barbell) | tri,ch / fd | Cp L2 pop=74 | r:close-grip-bench-press | Bench Press - Close Grip (Barbell); Close-Grip Bench Press; CGBP; Narrow Grip Bench Press
+Close Grip Bench Press (Dumbbell) | tri,ch / fd | Cp L1 | r:close-grip-db-bench-press | Close-Grip Dumbbell Bench Press; Close Grip Dumbbell Press
+
+# --- further variants
+Close Grip Curl (Barbell) | bi / fa | Il L1 | r:close-grip-barbell-curl | Close-Grip Barbell Curl; Narrow Grip Curl
+Cheat Curl (Barbell) | bi / fa,lb | Cl L3 | r:cheat-curl | Cheat Curl
+Waiter Curl (Dumbbell) | bi / fa | Il L1 | - | Waiter Curl; Waiters Curl
+Bicep Curl (Band) | bi / fa | Il L1 | - | Band Bicep Curl; Banded Curl
+Hammer Curl (Band) | bi,fa / | Il L1 | - | Band Hammer Curl
+Triceps Pushdown (Band) | tri / | Ip L1 | - | Band Pushdown; Banded Triceps Pushdown; Triceps Extension (Band)
+Cross Body Triceps Extension (Cable) | tri / | Ip L2 uni | - | One-Arm Cable Cross Body Triceps Extension; Cross Body Tricep Extension; Cross Cable Triceps Extension
+Close Grip Bench Press (Smith Machine) | tri,ch / fd | Cp L1 | - | Smith Machine Close Grip Bench Press
+Hand Gripper | fa / | Il L1 eq=other t=reps | - | Gripper; Grip Trainer; Captains of Crush

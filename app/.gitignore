@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Generated exercise media (rebuilt by scripts/build-exercise-library; see src/data/library/README.md)
+public/media/ex/
+
+# Local build and test output
+dev-dist
+.vite
+coverage
+
+# Built-in exercise library generated from the RepDB dataset (licensed for in-app use, not for republishing).
+# Rebuild with: node scripts/build-exercise-library.mjs (see src/data/library/README.md)
+src/data/library/exercises.json
+
+# Live preview build (scripts/build-preview.mjs)
+dist-preview
+
+# Screenshots written by the browser check scripts
+e2e/.shots

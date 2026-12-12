@@ -1,0 +1,517 @@
+# Hand-written instructions and tips for upper-body exercises that have no
+# RepDB text. "@ Name" must match the catalogue name exactly.
+#   1. step      numbered lines are the instructions
+#   * tip        replaces the tips
+#   + tip        adds a tip to the ones that came from the source
+
+# ------------------------------------------------------------------ chest
+
+@ Reverse Grip Bench Press (Barbell)
+1. Lie on a flat bench and take the bar with an underhand grip, hands a little wider than your shoulders, thumbs wrapped around the bar.
+2. Have a spotter help you unrack, then hold the bar over your lower chest with straight arms.
+3. Lower the bar to the bottom of your chest, keeping your elbows tucked close to your sides.
+4. Press up and slightly back until your arms are straight.
+* Start much lighter than your regular bench press; the grip takes practice.
+* Use a spotter or safety bars, because the underhand grip is harder to hold if a rep fails.
+* Keep your wrists stacked over your elbows all the way down.
+
+@ Neutral Grip Bench Press (Dumbbell)
+1. Lie on a flat bench with a dumbbell in each hand, palms facing each other, and hold them over your chest with straight arms.
+2. Lower the dumbbells to the sides of your chest, keeping your elbows about 30 degrees from your body.
+3. Pause when your upper arms are level with the bench.
+4. Press the dumbbells back up until your arms are straight.
+* Keep your palms facing each other for the whole rep.
+* Pull your shoulder blades together and down before the first rep.
+* Lower under control and do not bounce out of the bottom.
+
+@ Hex Press (Dumbbell)
+1. Lie on a flat bench and press two dumbbells together over your chest, palms facing each other.
+2. Squeeze the dumbbells against each other as hard as you can.
+3. Lower them to your chest while keeping them pressed together.
+4. Press back up until your arms are straight, still squeezing.
+* The squeeze is the point of the exercise, so use lighter dumbbells than for a normal press.
+* Hexagonal dumbbells sit flat against each other and are easier to control.
+* Keep your elbows tucked rather than flared.
+
+@ Around the World (Dumbbell)
+1. Lie on a flat bench holding a light dumbbell in each hand at your hips, palms up, arms almost straight.
+2. Sweep both arms out to the sides in a wide arc, keeping them level with your body, until the dumbbells meet above your head.
+3. Reverse the arc to bring the dumbbells back to your hips.
+* Use light weights; the long lever makes this much harder than it looks.
+* Keep a slight bend in your elbows and move slowly through the whole arc.
+* Stop the arc where your shoulders stay comfortable.
+
+@ Incline Chest Press (Machine)
+1. Set the seat so the handles line up with your upper chest, then sit back with your shoulder blades against the pad.
+2. Grip the handles and plant your feet flat on the floor.
+3. Press up and forward until your arms are straight but not locked.
+4. Lower the handles slowly until your hands are level with your chest.
+* Keep your shoulder blades pinned back against the pad throughout.
+* Let the handles come back far enough to stretch your chest without your shoulders rolling forward.
+* Keep your wrists straight and in line with your forearms.
+
+@ Decline Chest Press (Machine)
+1. Set the seat so the handles sit level with your lower chest and lean back into the pad.
+2. Grip the handles with your elbows a little below shoulder height.
+3. Press forward and down until your arms are straight but not locked.
+4. Return slowly until your hands are beside your lower chest.
+* Keep your chest lifted and your shoulders down away from your ears.
+* Control the return; do not let the weight stack drop.
+
+@ Iso-Lateral Chest Press (Machine)
+1. Load both arms of the machine evenly and set the seat so the handles line up with the middle of your chest.
+2. Sit back with your shoulder blades against the pad and grip both handles.
+3. Press both handles forward until your arms are straight but not locked.
+4. Lower them slowly until your hands are level with your chest.
+* Each arm moves on its own, so press evenly and do not let your stronger side lead.
+* You can also work one arm at a time to even out a weaker side.
+* Keep your back against the pad for the whole set.
+
+@ Low to High Cable Fly
+1. Set both pulleys to the lowest position and take a handle in each hand.
+2. Step forward into a split stance with your arms down and slightly out to the sides, palms facing forward.
+3. With a slight bend in your elbows, sweep your hands up and together until they meet in front of your upper chest.
+4. Squeeze briefly, then lower your arms along the same path.
+* Think of scooping upward; the movement should finish at about chin height.
+* Keep the bend in your elbows fixed so the chest does the work, not the biceps.
+* Stay upright and avoid shrugging as your hands rise.
+
+@ Chest Fly (Cable)
+1. Set both pulleys to chest height and take a handle in each hand.
+2. Step forward into a split stance with your arms out to the sides and a slight bend in your elbows.
+3. Bring your hands together in front of your chest in a wide hugging arc.
+4. Squeeze your chest, then let your arms open slowly until you feel a stretch.
+* Keep the same elbow bend throughout; do not turn the fly into a press.
+* Keep your chest up and your shoulders back as your arms open.
+* The seated version on a bench or fly station follows the same path.
+
+@ Single Arm Chest Fly (Cable)
+1. Set one pulley to chest height and stand side-on to it holding the handle in the hand nearest the machine.
+2. Step away until the cable is taut, with your arm out to the side and your elbow slightly bent.
+3. Sweep your hand across your body until it passes the midline of your chest.
+4. Return slowly until you feel a stretch, then finish the set and switch sides.
+* Brace your trunk so your torso does not twist toward the working arm.
+* Reaching slightly past the midline gives a stronger squeeze than a two-arm fly allows.
+
+@ Feet Up Bench Press (Barbell)
+1. Lie on the bench, grip the bar slightly wider than your shoulders and lift your feet off the floor with your knees bent, or rest them on the bench.
+2. Unrack the bar and hold it over your chest with straight arms.
+3. Lower the bar to your mid-chest under control.
+4. Press back up without letting your hips or legs move.
+* Without leg drive you will lift less than usual, so reduce the weight.
+* Keep your shoulder blades squeezed together to stay stable on the bench.
+* Use safety bars or a spotter, because balance is harder with your feet up.
+
+@ Incline Chest Fly (Cable)
+1. Place an incline bench between two low pulleys and lie back holding a handle in each hand.
+2. Start with your arms extended above your upper chest and your elbows slightly bent.
+3. Open your arms out to the sides until you feel a stretch across your chest.
+4. Bring your hands back together above your upper chest and squeeze.
+* Set the bench to about 30 degrees to keep the work on the upper chest.
+* Keep your elbows at the same slight bend from start to finish.
+
+@ Chest Fly (Band)
+1. Anchor a band at chest height behind you and hold one end in each hand.
+2. Step forward until the band is taut, arms out to the sides with a slight bend in your elbows.
+3. Bring your hands together in front of your chest.
+4. Open your arms slowly until you feel a stretch.
+* Step further from the anchor to make the exercise harder.
+* Move at the same speed in both directions; do not let the band snap you back.
+
+@ Chest Press (Band)
+1. Anchor a band at chest height behind you, or loop it around your upper back, and hold one end in each hand beside your chest.
+2. Stand in a split stance with your elbows bent and your forearms parallel to the floor.
+3. Press both hands forward until your arms are straight.
+4. Return slowly until your hands are beside your chest.
+* Keep your ribs down and avoid leaning forward into the press.
+* A thicker band or a longer step from the anchor adds resistance.
+
+@ One Arm Push Up
+1. Start in a push-up position with your feet wider than your shoulders and one hand under your chest.
+2. Place your free hand behind your back or against your thigh.
+3. Lower your chest toward the floor, keeping your hips and shoulders as square as you can.
+4. Press back up until your arm is straight, then finish the set and switch arms.
+* A wider foot stance makes it easier to balance.
+* Build up with the hand elevated on a bench before trying it on the floor.
+* Keep your elbow close to your ribs on the way down.
+
+# ------------------------------------------------------------------- back
+
+@ Deadlift (Smith Machine)
+1. Set the bar at its lowest position and stand with your shins close to it, feet hip-width apart.
+2. Hinge at your hips and bend your knees to grip the bar just outside your legs.
+3. Flatten your back, brace your trunk and stand up by driving your feet into the floor.
+4. Finish tall with your hips fully extended, then lower the bar along the same path.
+* The bar path is fixed, so adjust where you stand until it travels close to your legs.
+* Keep your back flat and your chest up from the floor to lockout.
+* Do not lean back at the top.
+
+@ Reverse Hyperextension (Machine)
+1. Lie face down on the pad with your hips at its edge and hold the handles.
+2. Hook your ankles behind the roller or into the strap and let your legs hang.
+3. Raise your legs by squeezing your glutes until they are in line with your body.
+4. Lower them under control, letting them swing only slightly under the pad.
+* Lift with your glutes and hamstrings rather than by arching your lower back.
+* Keep the swing small; a controlled lowering protects your back.
+
+@ Chin Up (Assisted)
+1. Select the assistance weight, then kneel or stand on the platform and grip the bar underhand at shoulder width.
+2. Start with your arms straight and your shoulders pulled down.
+3. Pull yourself up until your chin clears the bar, driving your elbows down to your sides.
+4. Lower yourself slowly until your arms are straight again.
+* More weight on the stack means more help; reduce it as you get stronger.
+* Do not let the platform bounce you out of the bottom.
+* Keep your chest up and avoid swinging your legs.
+
+@ Lat Pulldown (Machine)
+1. Adjust the seat and thigh pad so your legs are held firmly, then reach up and grip the handles.
+2. Sit tall with your arms straight and your chest lifted.
+3. Pull the handles down to the level of your upper chest, driving your elbows toward your sides.
+4. Let the handles rise slowly until your arms are straight and your lats are stretched.
+* Start each rep by pulling your shoulder blades down.
+* Lean back only slightly and keep your torso still.
+* On a plate-loaded machine the arms move independently, so pull evenly.
+
+@ Lat Pulldown (Band)
+1. Anchor a band high above you, for example over a pull-up bar, and kneel facing it with one end in each hand.
+2. Start with your arms straight overhead and the band taut.
+3. Pull your elbows down and back until your hands are beside your shoulders.
+4. Return slowly until your arms are straight.
+* Squeeze your shoulder blades down and together at the bottom.
+* Kneel further from the anchor to increase tension.
+
+@ Pullover (Machine)
+1. Adjust the seat so your shoulders line up with the pivot of the machine and fasten the belt if there is one.
+2. Place your elbows on the pads and grip the bar or handles above your head.
+3. Drive your elbows down in an arc until the bar reaches your abdomen.
+4. Let the bar rise slowly until you feel a full stretch in your lats.
+* Push with your elbows against the pads rather than pulling with your hands.
+* Keep your back against the seat and your ribs down as your arms go overhead.
+
+@ T-Bar Row (Machine)
+1. Stand on the foot platform and lean your chest against the pad.
+2. Grip the handles and lift the bar off its rest with your arms straight.
+3. Pull the handles toward your lower chest, squeezing your shoulder blades together.
+4. Lower the weight until your arms are straight and your shoulder blades spread apart.
+* Keep your chest on the pad; if it lifts off, the weight is too heavy.
+* Lead with your elbows and pause briefly at the top.
+* Different grips change the emphasis: wide for the upper back, narrow for the lats.
+
+@ Single Arm Landmine Row (Barbell)
+1. Fix one end of a barbell in a landmine or a corner and load the other end.
+2. Stand beside the loaded end, hinge forward with a flat back and grip the bar sleeve with one hand.
+3. Rest your free forearm on your thigh for support.
+4. Row the bar toward your hip, keeping your elbow close to your body.
+5. Lower until your arm is straight, finish the set and switch sides.
+* Smaller plates give a longer range of motion.
+* Keep your shoulders square to the floor and avoid twisting to lift the bar.
+* For a Meadows row, stand at right angles to the bar and use an overhand grip on the end of the sleeve.
+
+@ Bent Over Row (Band)
+1. Stand on the middle of a band with your feet hip-width apart and hold one end in each hand.
+2. Hinge at your hips until your torso is about 45 degrees to the floor, back flat.
+3. Row your hands toward your lower ribs, squeezing your shoulder blades together.
+4. Lower slowly until your arms are straight.
+* Widen your stance or grip the band lower to add resistance.
+* Keep your neck in line with your spine.
+
+@ Iso-Lateral Row (Machine)
+1. Set the seat so the chest pad sits against your breastbone and the handles are at arm's length.
+2. Sit with your chest on the pad and grip both handles.
+3. Pull the handles back until your elbows pass your torso.
+4. Squeeze your shoulder blades together, then return until your arms are straight.
+* Each side moves on its own, so row evenly or work one arm at a time.
+* Keep your chest on the pad and do not rock backward.
+
+@ Iso-Lateral High Row (Machine)
+1. Set the seat so you have to reach up to grip the handles, and tuck your thighs under the pads.
+2. Sit with your chest against the pad and your arms straight.
+3. Pull the handles down and back until your hands are beside your chest.
+4. Return slowly until your arms are straight and your lats are stretched.
+* Drive your elbows down toward your hips to keep the work on your lats.
+* Stay against the chest pad instead of leaning back.
+
+@ Shrug (Cable)
+1. Attach a straight bar to a low pulley and stand close to it holding the bar at arm's length.
+2. Stand tall with your arms straight.
+3. Lift your shoulders straight up toward your ears as high as you can.
+4. Hold for a moment, then lower them fully.
+* Move your shoulders up and down only; do not roll them.
+* Keep your arms straight so your traps do the lifting.
+
+@ Snatch Grip Deadlift (Barbell)
+1. Stand with the bar over your mid-foot and grip it wide, hands near the collars.
+2. Drop your hips lower than in a regular deadlift, flatten your back and pull your shoulders down.
+3. Push the floor away and stand up, keeping the bar close to your legs.
+4. Lower the bar under control to the floor.
+* Use lifting straps or a hook grip; the wide grip is hard to hold.
+* The wide grip lengthens the pull, so use less weight than in your regular deadlift.
+* Keep your upper back tight the whole way.
+
+@ Kipping Pull Up
+1. Hang from the bar with a grip just outside shoulder width.
+2. Swing your body between a hollow position, feet in front, and an arched position, chest forward.
+3. As you swing back into the hollow, drive your hips up and pull your chin over the bar.
+4. Push away from the bar at the top and flow straight into the next swing.
+* Build several strict pull-ups first; the kip puts high forces on the shoulders.
+* Generate the swing from your shoulders and hips, not by bending your knees.
+
+@ Rear Delt Row (Dumbbell)
+1. Hold a dumbbell in each hand and hinge forward until your torso is nearly parallel to the floor.
+2. Let your arms hang with your palms facing your legs.
+3. Row the dumbbells toward your chest with your elbows flared out to the sides.
+4. Squeeze the back of your shoulders, then lower slowly.
+* Keep your elbows wide, about 70 to 90 degrees from your body, to target the rear delts.
+* Use lighter weights than for a normal row and avoid heaving with your back.
+
+@ Farmer's Walk (Trap Bar)
+1. Stand inside a loaded trap bar and grip the handles.
+2. Lift the bar as you would for a deadlift and stand tall.
+3. Walk forward with short, quick steps for the planned distance.
+4. Stop, then lower the bar with a flat back.
+* Keep your shoulders back and your trunk braced as you walk.
+* Take small steps so the bar does not swing.
+
+@ Sled Pull
+1. Attach a strap or harness to a loaded sled and hold it, or clip it to a belt.
+2. Face the sled, lean back slightly and bend your knees.
+3. Walk backward with short steps, pushing through the balls of your feet.
+4. Keep the strap taut until you cover the planned distance.
+* Stay low with your knees bent to keep the work on your quads.
+* Walking backward is gentle on the knees and makes a good warm-up.
+
+# -------------------------------------------------------------- shoulders
+
+@ Front Raise (Plate)
+1. Stand holding a weight plate with both hands at the 3 and 9 o'clock positions, arms straight down.
+2. Raise the plate in front of you until it reaches eye level.
+3. Pause, then lower it slowly to your thighs.
+* Keep a slight bend in your elbows and do not swing your torso.
+* Stop at eye level; lifting higher mostly works the traps.
+
+@ Chest Supported Reverse Fly (Dumbbell)
+1. Set an incline bench to about 30 to 45 degrees and lie face down with a dumbbell in each hand.
+2. Let your arms hang straight down with your palms facing each other.
+3. Raise your arms out to the sides until they are level with your shoulders.
+4. Lower slowly to the start.
+* Lead with your elbows and keep them slightly bent.
+* Use light dumbbells; the rear delts are small and easy to overpower with the traps.
+* Keep your chest on the bench throughout.
+
+@ Single Arm Reverse Fly (Cable)
+1. Set a pulley to shoulder height and stand side-on to it.
+2. Reach across your body with your far hand and grip the cable or a handle.
+3. With your arm almost straight, pull the cable across and out to your side until your hand is in line with your shoulder.
+4. Return slowly across your body, finish the set and switch sides.
+* Keep your shoulder down and avoid twisting your torso.
+* Let your arm travel fully across your body to stretch the rear delt at the start.
+
+@ Y Raise (Dumbbell)
+1. Lie face down on an incline bench set to about 30 to 45 degrees with a light dumbbell in each hand.
+2. Let your arms hang down, thumbs pointing forward.
+3. Raise your arms up and out at an angle so your body and arms form a Y.
+4. Pause at the top, then lower slowly.
+* Use very light weights; this targets the lower traps and they tire quickly.
+* Pull your shoulder blades down and back as your arms rise.
+
+@ Y Raise (Cable)
+1. Set two pulleys to the lowest position and hold the left cable in your right hand and the right cable in your left hand.
+2. Stand between the pulleys with the cables crossed in front of your hips.
+3. Raise your arms up and out until they form a Y overhead.
+4. Lower slowly along the same path.
+* Keep your arms nearly straight and your ribs down.
+* Choose a light weight and move smoothly; momentum takes the load off the shoulders.
+
+@ Neck Curl (Plate)
+1. Lie on your back on a bench with your head and neck just off the end.
+2. Hold a light plate against your forehead with a folded towel under it.
+3. Tuck your chin and curl your head up toward your chest.
+4. Lower your head slowly until it is just below the level of the bench.
+* Start with no weight to learn the movement.
+* Move slowly and stay within a comfortable range.
+* Stop if you feel any sharp pain or tingling.
+
+@ Neck Extension (Plate)
+1. Lie face down on a bench with your head and neck just off the end.
+2. Hold a light plate against the back of your head with both hands.
+3. Lower your chin toward your chest.
+4. Raise your head until your neck is in line with your spine or slightly above.
+* Start with no weight to learn the movement.
+* Keep the motion slow and controlled, with no jerking.
+
+@ Front Raise (Band)
+1. Stand on the middle of a band and hold one end in each hand in front of your thighs.
+2. Raise your arms straight in front of you to shoulder height.
+3. Pause, then lower slowly.
+* Keep your shoulders down and your torso still.
+* Stand with your feet wider on the band to add resistance.
+
+@ Lateral Raise (Band)
+1. Stand on the middle of a band and hold one end in each hand at your sides.
+2. Raise your arms out to the sides until they reach shoulder height.
+3. Pause, then lower slowly.
+* Lead with your elbows and keep them slightly bent.
+* The band is hardest at the top, so control the last part of the raise.
+
+@ Around the World (Kettlebell)
+1. Stand tall with your feet shoulder-width apart, holding a kettlebell in front of your hips.
+2. Pass the kettlebell around your body, switching hands behind your back and again in front.
+3. Complete the planned circles, then repeat in the other direction.
+* Keep your hips still and your trunk braced; only the arms move.
+* Start with a light kettlebell until the hand-offs feel smooth.
+
+@ Scapular Push Up
+1. Start in a high plank with your hands under your shoulders and your arms straight.
+2. Keeping your elbows locked, let your chest sink so your shoulder blades come together.
+3. Push the floor away to spread your shoulder blades apart and round your upper back slightly.
+* Your elbows stay straight the whole time; the movement is only at the shoulder blades.
+* Keep your hips level and your trunk braced.
+
+# ------------------------------------------------------------------- arms
+
+@ Single Arm Bicep Curl (Cable)
+1. Attach a single handle to a low pulley and hold it with one hand, palm facing forward.
+2. Stand tall with your elbow at your side.
+3. Curl the handle toward your shoulder without moving your upper arm.
+4. Lower slowly until your arm is straight, finish the set and switch sides.
+* Keep your elbow pinned to your side.
+* The cable keeps tension at the bottom, so use the full range.
+
+@ Bayesian Curl (Cable)
+1. Set a pulley to the lowest position, grip the handle with one hand and face away from the machine.
+2. Step forward into a split stance so your working arm is pulled slightly behind your body.
+3. Curl the handle forward and up, keeping your elbow behind or beside your torso.
+4. Lower slowly until your arm is straight and the biceps is stretched, then finish the set and switch sides.
+* Let your arm travel behind you at the bottom; that stretch is the point of the exercise.
+* Keep your shoulder still and avoid leaning forward to move the weight.
+
+@ Overhead Curl (Cable)
+1. Set two pulleys above shoulder height and hold a handle in each hand.
+2. Stand between them with your arms out to the sides, palms up, upper arms level with the floor.
+3. Curl both handles toward your ears.
+4. Straighten your arms slowly.
+* Keep your upper arms level and still; only your forearms move.
+* Squeeze your biceps hard when your hands are beside your head.
+
+@ Preacher Curl (Cable)
+1. Place a preacher bench in front of a low pulley and attach a straight or EZ bar.
+2. Sit with your upper arms resting on the pad and grip the bar underhand.
+3. Curl the bar toward your shoulders.
+4. Lower slowly until your arms are almost straight.
+* Keep your armpits snug against the top of the pad.
+* Do not lock your elbows hard at the bottom.
+
+@ Reverse Curl (Cable)
+1. Attach a straight bar to a low pulley and grip it overhand at shoulder width.
+2. Stand tall with your elbows at your sides.
+3. Curl the bar toward your shoulders, keeping your wrists straight.
+4. Lower slowly until your arms are straight.
+* Keep your palms facing down throughout.
+* Use less weight than for a regular curl; the forearms limit the load.
+
+@ Behind the Back Wrist Curl (Barbell)
+1. Stand holding a barbell behind your thighs with your palms facing away from you.
+2. Let the bar roll down toward your fingertips.
+3. Close your hands and curl your wrists up as far as they go.
+4. Lower slowly.
+* Keep your arms straight; only your wrists and fingers move.
+* Use a moderate weight and a full range.
+
+@ Reverse Wrist Curl (Barbell)
+1. Sit and rest your forearms on your thighs or a bench with your hands past the edge, palms down.
+2. Hold a light barbell with an overhand grip.
+3. Lower the bar by bending your wrists down.
+4. Raise your knuckles toward the ceiling as far as you can.
+* Keep your forearms flat on the support.
+* The wrist extensors are small, so start light.
+
+@ Triceps Rope Pushdown (Cable)
+1. Attach a rope to a high pulley and hold it with your palms facing each other.
+2. Stand tall with your elbows at your sides and your forearms about level with the floor.
+3. Push the rope down until your arms are straight, pulling the ends apart at the bottom.
+4. Let your hands rise slowly until your forearms are level again.
+* Keep your elbows pinned to your sides; only your forearms move.
+* Spreading the rope at the bottom gives a stronger squeeze.
+* Stand upright and avoid leaning over the rope to push with your bodyweight.
+
+@ Reverse Grip Triceps Pushdown (Cable)
+1. Attach a straight bar to a high pulley and grip it underhand at shoulder width.
+2. Stand tall with your elbows at your sides.
+3. Push the bar down until your arms are straight.
+4. Return slowly until your forearms are level with the floor.
+* Keep your wrists straight and your elbows still.
+* Use less weight than with an overhand grip.
+
+@ JM Press (Barbell)
+1. Lie on a bench and grip the bar at about shoulder width, holding it over your upper chest.
+2. Bend your elbows and let the bar travel down toward your chin or neck, with your elbows pointing forward.
+3. Stop when your forearms meet your biceps.
+4. Press the bar back up and slightly back until your arms are straight.
+* The lift is a cross between a close-grip bench press and a skullcrusher.
+* Use safety bars or a spotter, since the bar passes over your face and neck.
+* Start light to learn the bar path.
+
+@ Triceps Dip
+1. Grip the parallel bars and support yourself with straight arms.
+2. Keep your torso upright and your elbows pointing straight back.
+3. Lower yourself until your upper arms are about level with the floor.
+4. Press back up until your arms are straight.
+* Staying upright with your elbows tucked keeps the work on your triceps rather than your chest.
+* Lower only as far as your shoulders stay comfortable.
+* Add weight with a belt once bodyweight reps are easy.
+
+@ Waiter Curl (Dumbbell)
+1. Hold one dumbbell by its ends with both palms flat under the top plate, like a tray.
+2. Stand tall with your elbows at your sides.
+3. Curl the dumbbell up toward your chin, keeping the top of it level.
+4. Lower slowly until your arms are straight.
+* Keep the dumbbell flat as if it were carrying drinks.
+* Keep your elbows in front of your ribs.
+
+@ Bicep Curl (Band)
+1. Stand on the middle of a band and hold one end in each hand, palms facing forward.
+2. Keep your elbows at your sides.
+3. Curl your hands toward your shoulders.
+4. Lower slowly until your arms are straight.
+* Stand with your feet wider on the band to make it harder.
+* Resist the band on the way down.
+
+@ Hammer Curl (Band)
+1. Stand on the middle of a band and hold one end in each hand, palms facing each other.
+2. Keep your elbows at your sides.
+3. Curl your hands toward your shoulders without turning your wrists.
+4. Lower slowly until your arms are straight.
+* Keep your thumbs pointing up for the whole rep.
+* Keep your upper arms still.
+
+@ Triceps Pushdown (Band)
+1. Anchor a band high above you and hold one end in each hand.
+2. Stand tall with your elbows at your sides and bent to 90 degrees.
+3. Push your hands down until your arms are straight.
+4. Return slowly to 90 degrees.
+* Keep your elbows pinned to your sides.
+* Step back from the anchor to add tension.
+
+@ Cross Body Triceps Extension (Cable)
+1. Set a pulley to about shoulder height and stand side-on to it.
+2. Reach across your body with your far hand and grip the cable, elbow bent in front of your chest.
+3. Keeping your upper arm still, straighten your arm down and across toward your far hip.
+4. Return slowly, finish the set and switch sides.
+* Hold the cable ball or a single handle and keep your wrist straight.
+* Keep your elbow fixed in space so the triceps does all the work.
+
+@ Close Grip Bench Press (Smith Machine)
+1. Lie on a bench under the bar so it sits over your lower chest, and grip it at shoulder width.
+2. Unhook the bar and hold it with straight arms.
+3. Lower it to your lower chest, keeping your elbows close to your sides.
+4. Press back up until your arms are straight, then hook the bar.
+* Do not grip narrower than shoulder width; it strains the wrists.
+* Set the safety stops just below chest height.
+
+@ Hand Gripper
+1. Hold the gripper in one hand with one handle against your palm and the other under your fingers.
+2. Squeeze until the handles touch or as far as you can.
+3. Hold for a moment, then open slowly.
+4. Finish the set and switch hands.
+* Set the gripper deep in your palm before each squeeze.
+* Control the opening instead of letting it spring back.

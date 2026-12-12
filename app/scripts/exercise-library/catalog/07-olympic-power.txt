@@ -1,0 +1,37 @@
+# Olympic lifts, their accessories, kettlebell ballistics and full-body power work
+# Format and flags: see 01-chest.txt
+! cat=olympic
+
+Clean (Barbell) | q,gl / ham,tr,lb,fd | Cl L3 | r:clean | Clean; Squat Clean; Full Clean
+Power Clean (Barbell) | q,gl / ham,tr,lb,fd | Cl L3 pop=60 | m:clean | Power Clean; Barbell Power Clean
+Hang Clean (Barbell) | q,gl / ham,tr,lb,fd | Cl L3 | r:hang-clean | Hang Clean; Hang Squat Clean
+Hang Power Clean (Barbell) | q,gl / ham,tr,lb | Cl L2 | r:hang-power-clean | Hang Power Clean
+Clean and Jerk (Barbell) | q,gl / fd,tr,ham,lb,tri | Cp L3 | r:clean-and-jerk | Clean and Jerk; Clean & Jerk
+Clean and Press (Barbell) | fd,q / gl,tr,tri,lb | Cp L2 | m:clean-and-jerk | Clean and Press; Barbell Clean and Press
+Clean and Press (Dumbbell) | fd,q / gl,tr,tri | Cp L2 | r:dumbbell-clean-and-press | Dumbbell Clean and Press
+Clean Pull (Barbell) | gl,q / tr,ham,lb | Cl L2 | - | Clean Pull; Clean High Pull
+Snatch (Barbell) | q,gl / tr,fd,ham,lb | Cl L3 | r:snatch | Snatch; Squat Snatch; Full Snatch
+Power Snatch (Barbell) | q,gl / tr,fd,ham,lb | Cl L3 | - | Power Snatch
+Hang Snatch (Barbell) | q,gl / tr,fd,ham,lb | Cl L3 | r:hang-snatch | Hang Snatch
+Snatch Pull (Barbell) | gl,q / tr,ham,lb | Cl L2 | - | Snatch Pull; Snatch High Pull
+Split Jerk (Barbell) | fd,q / tri,gl,tr | Cp L3 | r:split-jerk | Split Jerk; Jerk
+Push Jerk (Barbell) | fd,q / tri,gl,tr | Cp L3 | r:push-jerk | Push Jerk; Power Jerk
+Snatch (Dumbbell) | gl,fd / q,ham,tr | Cl L2 uni | r:dumbbell-snatch | Dumbbell Snatch; Single Arm Dumbbell Snatch
+Snatch (Kettlebell) | gl,fd / ham,tr,lb | Cl L3 uni | - | Kettlebell Snatch; One Arm Kettlebell Snatch
+Clean (Kettlebell) | gl,ham / fd,tr,fa | Cl L2 uni | r:kettlebell-swing-clean | Kettlebell Clean; Kettlebell Swing Clean
+
+! cat=strength
+Thruster (Barbell) | q,fd / gl,tri | Cp L2 | r:thruster | Thruster; Barbell Thruster
+Thruster (Kettlebell) | q,fd / gl,tri | Cp L2 | - | Kettlebell Thruster
+Sumo High Pull (Kettlebell) | tr,sd / gl,q,add | Cl L2 | r:kettlebell-sumo-high-pull | Kettlebell High Pull; Kettlebell Sumo High Pull; Kettlebell Sumo Deadlift High Pull
+Wall Ball | q,gl / fd,abs | Cp L2 eq=medicine_ball | r:wall-ball | Wall Balls; Wall Ball Shot
+
+# --- further variants
+! cat=olympic
+Muscle Snatch (Barbell) | tr,sd / gl,ham,lb | Cl L2 | r:muscle-snatch | Muscle Snatch
+Jump Shrug (Barbell) | tr,gl / q,cal,ham | Cl L2 | - | Jump Shrug
+Deadlift High Pull (Barbell) | tr,gl / sd,ham,lb,q | Cl L2 | - | Deadlift High Pull; High Pull (Barbell)
+Sumo Deadlift High Pull (Barbell) | tr,gl / sd,q,add,ham | Cl L2 | - | Sumo Deadlift High Pull; SDHP
+! cat=strength
+Thruster (Dumbbell) | q,fd / gl,tri | Cp L2 | - | Dumbbell Thruster
+Double Clean and Press (Kettlebell) | fd,gl / q,ham,tri,tr | Cp L3 | r:double-kettlebell-clean-and-press | Double Kettlebell Clean and Press

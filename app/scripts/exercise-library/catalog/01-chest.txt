@@ -1,0 +1,97 @@
+# Chest
+#
+# Name | primary / secondary | flags | sources | aliases
+#
+# Flags:   Cp Cl Cs  compound push / pull / static     Ip Il Is  isolation
+#          L1 L2 L3  beginner / intermediate / advanced
+#          uni       one side at a time                hold      timed hold
+#          eq=<EquipmentId>   t=<tracking code>   cat=<category>   pop=<0-100>
+# Sources: r:<RepDB id>   text and both frames from that record
+#          m:<RepDB id>   frames only (m:<id>.<start|peak|main>,<id>.<key> picks frames)
+#          f:<free-exercise-db id>   photos, only used with --fedb-media
+#          nomedia        keep the text of r: but not its picture
+# Text for entries without r: lives in ../text/*.txt.
+
+# --- barbell
+Bench Press (Barbell) | ch / fd,tri | Cp L2 pop=100 | r:bench-press | Barbell Bench Press; Flat Bench Press; Bench Press; Flat Barbell Bench Press
+Incline Bench Press (Barbell) | ch / fd,tri | Cp L2 pop=88 | r:incline-bench-press | Incline Barbell Bench Press; Incline Bench; Incline Barbell Press
+Decline Bench Press (Barbell) | ch / tri,fd | Cp L2 pop=64 | r:decline-bench-press-barbell | Decline Barbell Bench Press; Decline Bench
+Wide Grip Bench Press (Barbell) | ch / fd,tri | Cp L2 | r:wide-grip-bench-press | Bench Press - Wide Grip (Barbell); Wide-Grip Bench Press
+Paused Bench Press (Barbell) | ch / fd,tri | Cp L3 | r:paused-bench-press | Pause Bench Press; Competition Bench Press
+Spoto Press (Barbell) | ch / fd,tri | Cp L3 | r:spoto-press |
+Floor Press (Barbell) | ch,tri / fd | Cp L2 | f:Floor_Press | Barbell Floor Press
+Reverse Grip Bench Press (Barbell) | ch / tri,fd | Cp L3 | - | Reverse-Grip Bench Press; Underhand Bench Press
+
+# --- dumbbell
+Bench Press (Dumbbell) | ch / fd,tri | Cp L1 pop=92 | r:db-bench-press | Dumbbell Bench Press; Flat Dumbbell Press; Dumbbell Press; Flat Dumbbell Bench Press
+Incline Bench Press (Dumbbell) | ch / fd,tri | Cp L1 pop=90 | r:incline-db-press | Incline Dumbbell Press; Incline Dumbbell Bench Press; Incline Press (Dumbbell)
+Decline Bench Press (Dumbbell) | ch / tri,fd | Cp L2 | r:decline-bench-press | Decline Dumbbell Bench Press; Decline Dumbbell Press
+Neutral Grip Bench Press (Dumbbell) | ch / tri,fd | Cp L1 | f:Dumbbell_Bench_Press_with_Neutral_Grip | Hammer Grip Bench Press (Dumbbell); Neutral Grip Dumbbell Press; Palms In Dumbbell Press
+Hex Press (Dumbbell) | ch / tri,fd | Cp L1 | - | Dumbbell Squeeze Press; Squeeze Press; Crush Press
+Single Arm Bench Press (Dumbbell) | ch / tri,fd,obl | Cp L2 uni | r:single-arm-dumbbell-bench-press | One Arm Dumbbell Bench Press; Single-Arm Dumbbell Bench Press
+Floor Press (Dumbbell) | ch,tri / fd | Cp L1 | r:dumbbell-floor-press | Dumbbell Floor Press
+Chest Fly (Dumbbell) | ch / fd | Ip L1 pop=80 | r:db-fly | Dumbbell Fly; Dumbbell Flye; Dumbbell Flyes; Flat Dumbbell Fly
+Incline Chest Fly (Dumbbell) | ch / fd | Ip L2 pop=62 | r:incline-dumbbell-fly | Incline Dumbbell Fly; Incline Fly; Incline Dumbbell Flyes
+Decline Chest Fly (Dumbbell) | ch / fd | Ip L2 | r:decline-db-fly | Decline Dumbbell Fly; Decline Fly
+Pullover (Dumbbell) | lat,ch / tri | Il L2 pop=60 | r:db-pullover | Dumbbell Pullover; Lat Pullover (Dumbbell)
+Around the World (Dumbbell) | ch / fd | Ip L2 | f:Around_The_Worlds | Around the World; Around The Worlds
+
+# --- kettlebell, plate
+Floor Press (Kettlebell) | ch,tri / fd | Cp L2 | r:kettlebell-floor-press | Kettlebell Floor Press
+Svend Press (Plate) | ch / fd,tri | Ip L1 | r:svend-press | Plate Squeeze (Svend Press); Svend Press; Plate Press; Plate Squeeze Press
+
+# --- machine
+Chest Press (Machine) | ch / fd,tri | Cp L1 pop=84 | r:chest-press-machine | Machine Chest Press; Seated Chest Press; Machine Bench Press; Seated Chest Press (Machine)
+Incline Chest Press (Machine) | ch / fd,tri | Cp L1 pop=64 | f:Leverage_Incline_Chest_Press | Machine Incline Chest Press; Incline Machine Press; Incline Press (Machine); Hammer Strength Incline Press
+Decline Chest Press (Machine) | ch / tri,fd | Cp L1 | f:Leverage_Decline_Chest_Press | Decline Bench Press (Machine); Machine Decline Press; Decline Machine Press
+Iso-Lateral Chest Press (Machine) | ch / fd,tri | Cp L1 | f:Leverage_Chest_Press | Hammer Strength Chest Press; Plate Loaded Chest Press; Iso Lateral Chest Press
+Chest Fly (Machine) | ch / fd | Ip L1 pop=70 | r:machine-chest-fly | Chest Fly; Machine Chest Fly; Machine Fly; Seated Machine Fly
+Pec Deck (Machine) | ch / fd | Ip L1 pop=78 | r:pec-deck | Butterfly (Pec Deck); Pec Deck; Pec Fly; Pec Deck Fly; Butterfly Machine
+Dip (Assisted) | ch,tri / fd | Cp L1 pop=60 | r:assisted-dips | Chest Dip (Assisted); Triceps Dip (Assisted); Assisted Dip; Machine Assisted Dip; Assisted Dips
+
+# --- cable
+Cable Crossover | ch / fd | Ip L2 eq=cable pop=82 | r:cable-fly | Cable Fly Crossovers; Cable Fly; Cable Crossovers; Decline Cable Fly; High Cable Fly
+Low to High Cable Fly | ch / fd | Ip L2 eq=cable pop=62 | f:Low_Cable_Crossover | Low Cable Fly Crossovers; Low To High Chest Fly; Low Cable Crossover; Low to High Cable Crossover; Low Cable Fly
+Chest Fly (Cable) | ch / fd | Ip L1 | - | Mid Cable Fly; Standing Cable Fly; Seated Chest Flys (Cable); Seated Cable Fly
+Single Arm Chest Fly (Cable) | ch / fd,obl | Ip L2 uni | f:Single-Arm_Cable_Crossover | Single Arm Cable Crossover; One Arm Cable Fly
+Chest Press (Cable) | ch / fd,tri | Cp L2 | r:cable-chest-press | Bench Press (Cable); Cable Chest Press; Standing Cable Chest Press; Seated Cable Press
+
+# --- smith machine
+Bench Press (Smith Machine) | ch / fd,tri | Cp L1 pop=62 | r:smith-machine-bench-press | Smith Machine Bench Press; Smith Bench Press
+Incline Bench Press (Smith Machine) | ch / fd,tri | Cp L1 pop=60 | r:smith-machine-incline-bench-press nomedia | Smith Machine Incline Bench Press; Incline Smith Press
+Decline Bench Press (Smith Machine) | ch / tri,fd | Cp L2 | r:smith-machine-decline-bench-press | Smith Machine Decline Bench Press
+
+# --- bodyweight
+Push Up | ch / tri,fd,abs | Cp L1 t=wbw pop=90 | r:push-up | Push-Up; Pushup; Press Up; Push Up (Weighted); Push Ups
+Incline Push Up | ch / tri,fd | Cp L1 | r:incline-push-ups | Incline Push Ups; Incline Push-Up; Hands Elevated Push Up
+Decline Push Up | ch,fd / tri | Cp L2 | r:decline-push-up | Decline Push-Up; Feet Elevated Push Up
+Knee Push Up | ch / tri,fd | Cp L1 | r:knee-push-ups | Push Up (Knees); Kneeling Push Up; Knee Push-Up; Modified Push Up
+Wall Push Up | ch / tri,fd | Cp L1 | r:wall-push-ups | Wall Push-Up
+Wide Push Up | ch / fd,tri | Cp L1 | r:wide-grip-push-ups | Wide Grip Push Up; Wide-Grip Push-Up
+Close Grip Push Up | tri,ch / fd | Cp L2 | r:close-grip-push-ups | Push Up - Close Grip; Narrow Push Up; Close-Grip Push-Up
+Diamond Push Up | tri,ch / fd | Cp L2 | r:diamond-push-ups | Diamond Push-Up; Triangle Push Up
+Deficit Push Up | ch / tri,fd | Cp L2 | r:deficit-push-ups | Deficit Push-Up; Deep Push Up
+Archer Push Up | ch / tri,fd,abs | Cp L3 | r:archer-push-ups | Archer Push-Up
+Clap Push Up | ch / tri,fd | Cp L3 cat=plyometric | r:clap-push-ups | Clap Push Ups; Plyo Push Up; Clapping Push Up; Plyometric Push Up
+Spiderman Push Up | ch / tri,obl,fd | Cp L2 | r:spiderman-push-up | Spiderman Push-Up
+Pseudo Planche Push Up | ch,fd / tri,abs | Cp L3 | r:pseudo-planche-push-ups | Pseudo Planche Push-Up; PPPU
+Push Up (Band) | ch / tri,fd | Cp L2 t=bw | r:banded-push-up | Banded Push Up; Band Resisted Push Up
+Ring Push Up | ch / tri,fd,abs | Cp L2 eq=suspension | r:ring-push-up | Ring Push-Up; Push Up (Rings)
+Chest Press (Suspension) | ch / tri,fd,abs | Cp L2 | r:trx-chest-press | TRX Chest Press; Push Up (Suspension); TRX Push Up
+Chest Dip | ch,tri / fd | Cp L2 t=wbw pop=84 | r:dips | Dip; Dips; Chest Dips; Parallel Bar Dip; Chest Dip (Weighted); Weighted Dip; Weighted Dips
+Ring Dip | ch,tri / fd | Cp L3 eq=suspension t=wbw | r:ring-dips | Ring Dips
+Straight Bar Dip | ch,tri / fd | Cp L3 | r:straight-bar-dips | Straight Bar Dips; Bar Dip
+Planche Lean | fd,ch / abs,tri | Cs L2 hold | r:planche-lean-floor | Planche Lean Hold
+Planche | fd,ch / abs,tri | Cs L3 hold | r:planche | Planche Hold; Full Planche
+Ring Support Hold | tri,ch / fd,abs | Cs L2 eq=suspension hold | r:ring-support-hold | Support Hold (Rings)
+
+# --- further variants
+Close Grip Incline Bench Press (Barbell) | tri,ch / fd | Cp L2 | r:close-grip-incline-bench | Close-Grip Incline Bench Press
+Feet Up Bench Press (Barbell) | ch / fd,tri | Cp L3 | - | Larsen Press; Feet-Up Bench Press
+Incline Chest Fly (Cable) | ch / fd | Ip L2 | - | Incline Cable Fly; Incline Cable Flye
+Chest Fly (Band) | ch / fd | Ip L1 | - | Band Chest Fly; Banded Chest Fly
+Chest Press (Band) | ch / fd,tri | Cp L1 | - | Band Chest Press; Banded Chest Press
+Single Arm Floor Press (Kettlebell) | ch,tri / fd,obl | Cp L2 uni | r:one-arm-kettlebell-floor-press | One Arm Kettlebell Floor Press
+Push Up (Stability Ball) | ch / tri,fd,abs | Cp L2 | r:stability-ball-push-up-hands-on-ball | Stability Ball Push Up; Hands on Ball Push Up
+Decline Push Up (Stability Ball) | ch,fd / tri,abs | Cp L2 | r:stability-ball-push-up | Feet on Ball Push Up
+One Arm Push Up | ch / tri,fd,obl | Cp L3 uni | - | Single Arm Push Up; One-Arm Push-Up

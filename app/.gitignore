@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated exercise media (rebuilt by scripts/build-exercise-library; see src/data/library/README.md)
+public/media/ex/
+
+# Local build and test output
+dev-dist
+.vite
+coverage

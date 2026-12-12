@@ -2,7 +2,7 @@
  * What the screens work out from a scan: the status of a value against its
  * range, the scan before it, fat-free mass, and the metrics worth charting.
  */
-import { SCAN_METRICS, type BodyScan, type BodySegment, type ScanMetricKey, type ScanReferenceRange } from '@/data/types'
+import { SCAN_METRICS, type BodyScan, type BodySegment, type ScanMetricKey, type ScanReferenceRange, type ScanSource } from '@/data/types'
 import { ffmi, scanCore, type Ffmi, type ScanCore, type ScanDelta } from '@/domain/bodycomp'
 import { formatNumber, formatRelativeDay, formatWeight, type WeightUnit } from '@/ui/format'
 import type { Tone } from '@/ui/tone'
@@ -12,10 +12,55 @@ import { getAt } from './paths'
 
 type AnyScan = ScanDoc | StoredScan
 
-/** Series colour of each method, the same in every chart, list and badge. */
-export const METHOD_TONE: Record<ScanMethod, Tone> = { bia: 'accent', dexa: 'violet' }
+/**
+ * How the two methods are told apart in every chart, list and badge: by the
+ * shape of the mark, a dot for impedance and a ring for DEXA. Not by hue: each
+ * data hue means something, and none of them means DEXA.
+ */
+export const METHOD_MARK: Record<ScanMethod, 'dot' | 'ring'> = { bia: 'dot', dexa: 'ring' }
+
+/**
+ * The method a screen follows: that of the newest scan. Its series is the
+ * highlighted one; the other method is drawn as context.
+ */
+export function leadMethod(scans: readonly Pick<BodyScan, 'source'>[]): ScanMethod {
+  return scans[0] ? scanMethod(scans[0].source) : 'bia'
+}
 
 const METRIC_INFO = new Map(SCAN_METRICS.map((metric) => [metric.key, metric]))
+
+/**
+ * What a measurement is called wherever scans are read: the report of one
+ * scan, the comparison of two, the trend chart. Plain words, the same on each
+ * of them. `code` is the abbreviation printed reports use, for a mono line
+ * under the name where there is room. (The editor keeps the report's formal
+ * names from `fields.ts`: that is where a printed report is copied from.)
+ */
+const READ_NAMES: Partial<Record<ScanMetricKey, { name: string; code?: string }>> = {
+  weightKg: { name: 'Weight' },
+  leanBodyMassKg: { name: 'Lean mass' },
+  subcutaneousFatKg: { name: 'Under the skin' },
+  visceralFatKg: { name: 'Around organs' },
+  waistHipRatio: { name: 'Waist-hip ratio', code: 'WHR' },
+  intracellularFluidMl: { name: 'Inside cells', code: 'ICF' },
+  extracellularFluidMl: { name: 'Outside cells', code: 'ECF' },
+  bmrKcal: { name: 'Basal rate', code: 'BMR' },
+  teeKcal: { name: 'Total expenditure', code: 'TEE' },
+  wellnessScore: { name: 'Score' },
+  bmi: { name: 'Body mass index', code: 'BMI' },
+}
+
+/** The same, where a source words it differently: a DEXA measures lean tissue apart from bone, and a resting rate. */
+const READ_NAMES_BY_SOURCE: Partial<Record<ScanSource, Partial<Record<ScanMetricKey, { name: string; code?: string }>>>> = {
+  dexa: { leanBodyMassKg: { name: 'Lean tissue' }, bmrKcal: { name: 'Resting rate', code: 'RMR' } },
+  evolt: { wellnessScore: { name: 'Bio-wellness index', code: 'BWI' } },
+}
+
+/** The reading name of a field, and the abbreviation reports print for it. Give the source when every scan in view shares it. */
+export function readName(fieldId: string, source?: ScanSource): { name: string; code?: string } {
+  const key = fieldId as ScanMetricKey
+  return (source ? READ_NAMES_BY_SOURCE[source]?.[key] : undefined) ?? READ_NAMES[key] ?? { name: fieldById(fieldId)?.label ?? fieldId }
+}
 
 /** Weight, lean mass, fat mass and body fat % of a scan that may not be stored yet, each derived from the others where missing. */
 export function coreOf(scan: AnyScan): ScanCore {
@@ -119,7 +164,7 @@ const TREND_KEYS: [ScanMetricKey, string][] = [
   ['bodyFatPct', 'Body fat'],
   ['visceralFatAreaCm2', 'Visceral fat'],
   ['totalBodyWaterMl', 'Water'],
-  ['bmrKcal', 'BMR'],
+  ['bmrKcal', 'Basal rate'],
   ['wellnessScore', 'Score'],
   ['weightKg', 'Weight'],
   ['abdominalCircumferenceCm', 'Abdomen'],

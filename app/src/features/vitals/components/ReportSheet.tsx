@@ -17,7 +17,7 @@ import { TextArea, TextField } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
 import { markerPath, SOURCE_LABELS, summarizeMarkers } from '../lib/markers'
 import { formatResult, prettyUnit } from '../lib/units'
-import { DayField } from './DayField'
+import { DayField } from '@/ui/DayField'
 import { FORM_ACTIONS, FORM_SCROLL, FORM_SHEET_BODY } from './ResultSheet'
 import { StatusBadge } from './StatusBadge'
 

@@ -2,9 +2,9 @@ import { useMemo } from 'react'
 import { useSettings } from '@/data/hooks'
 import { useExerciseMap } from '@/data/library'
 import type { MuscleId, Routine } from '@/data/types'
+import { estimateRoutineDuration, type RoutineDurationEstimate } from '@/domain/routineDuration'
 import {
   countSets,
-  estimateDurationSec,
   exerciseNames,
   groupLoads,
   muscleLevels,
@@ -16,10 +16,8 @@ import {
 export interface RoutineFacts {
   exercises: number
   sets: SetCounts
-  /** Typical length when known from past sessions, else the estimate from the plan. Seconds. */
-  durationSec: number
-  /** True when `durationSec` comes from past sessions rather than the plan. */
-  durationIsMeasured: boolean
+  /** How long it is likely to take, and whether that rests on its past sessions or on the plan. */
+  duration: RoutineDurationEstimate
   /** Working sets per muscle (primary 1, secondary 0.5). */
   muscleSets: Record<MuscleId, number>
   /** 0 to 1 per muscle, for a body figure. */
@@ -30,12 +28,19 @@ export interface RoutineFacts {
   names: string[]
 }
 
+const NO_SESSIONS: readonly number[] = []
+
 /**
  * Everything the cards and the detail screen say about a routine, computed
- * once. Pass `typicalSec` (see `typicalDurationSec`) when its past sessions
- * are at hand.
+ * once.
+ *
+ * @param pastDurationsSec how long its recent sessions took (`routineSessionDurations()`),
+ *   when they are at hand. Pass the same array while it has not changed.
  */
-export function useRoutineFacts(routine: Pick<Routine, 'exercises'> | undefined, typicalSec?: number): RoutineFacts | undefined {
+export function useRoutineFacts(
+  routine: Pick<Routine, 'exercises'> | undefined,
+  pastDurationsSec: readonly number[] = NO_SESSIONS,
+): RoutineFacts | undefined {
   const index = useExerciseMap()
   const settings = useSettings()
   const defaultRestSec = settings.restTimer.defaultSec
@@ -47,12 +52,11 @@ export function useRoutineFacts(routine: Pick<Routine, 'exercises'> | undefined,
     return {
       exercises: routine.exercises.length,
       sets: countSets(routine.exercises),
-      durationSec: typicalSec ?? estimateDurationSec(routine.exercises, { defaultRestSec, warmupRestSec }),
-      durationIsMeasured: typicalSec !== undefined,
+      duration: estimateRoutineDuration(routine.exercises, { defaultRestSec, warmupRestSec }, pastDurationsSec),
       muscleSets,
       levels: muscleLevels(muscleSets),
       groups: groupLoads(muscleSets),
       names: exerciseNames(routine, index),
     }
-  }, [routine, index, typicalSec, defaultRestSec, warmupRestSec])
+  }, [routine, index, pastDurationsSec, defaultRestSec, warmupRestSec])
 }

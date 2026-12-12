@@ -8,14 +8,16 @@
  */
 import { ChevronDown, Plus, TriangleAlert } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
+import { useSettings } from '@/data/hooks'
 import { BODY_SEGMENT_LABELS, SCAN_SOURCE_LABELS, SCAN_SOURCES, type BodySegment, type DexaRegion, type ScanSource, type UnitPrefs } from '@/data/types'
 import { round } from '@/domain/units'
-import { Chip, SegmentedControl, Select, SwitchRow, TextArea, TextField, cn, haptics } from '@/ui'
+import { Chip, DayField, SegmentedControl, Select, SwitchRow, TextArea, TextField, TimeField, cn, haptics } from '@/ui'
 import { hasRanges, setField, setMoment, timeOf, visibleSections } from '../scan/edit'
 import { fieldById, fieldsOf, fromDisplay, SECTION_LABELS, SECTION_ORDER, SEGMENT_ORDER, toDisplay, unitText, type FieldDef, type FieldSection } from '../scan/fields'
 import { SCAN_GOAL_LABELS, SCAN_GOALS, type BalanceVerdict, type ScanDoc, type ScanGoal, type ScanIssue } from '../scan/model'
 import { getAt } from '../scan/paths'
 import { issuesByField } from '../scan/review'
+import { CaptionUnit } from './parts'
 
 type Units = Pick<UnitPrefs, 'weight' | 'length'>
 
@@ -234,6 +236,7 @@ const REGION_COLUMNS: { key: keyof Omit<DexaRegion, 'region'>; label: string; fi
 // ── The form ───────────────────────────────────────────────────────────────
 
 export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorProps) {
+  const settings = useSettings()
   const byField = useMemo(() => issuesByField(issues), [issues])
   const [added, setAdded] = useState<FieldSection[]>([])
   const [ranges, setRanges] = useState(false)
@@ -258,15 +261,25 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
       {/* When and where from. */}
       <Section id="moment" title="Scan">
         <div className="grid grid-cols-2 gap-3 py-2.5" data-field="day" data-flagged={byField.has('day') ? true : undefined}>
-          <TextField
+          <DayField
             label="Date"
-            type="date"
+            title="Day of the scan"
             max={today}
-            value={doc.day ?? ''}
-            onChange={(day) => onChange(setMoment(doc, day || undefined, timeOf(doc)))}
+            weekStartsOn={settings.weekStartsOn}
+            value={doc.day}
+            onChange={(day) => onChange(setMoment(doc, day, timeOf(doc)))}
             error={byField.get('day')?.[0]?.message}
           />
-          <TextField label="Time" type="time" value={timeOf(doc)} onChange={(time) => onChange(setMoment(doc, doc.day, time))} hint={byField.get('ts')?.[0]?.message} />
+          {/* A time belongs to a day: it can be set once the scan has one. */}
+          <TimeField
+            label="Time"
+            title="Time of the scan"
+            hour12={settings.timeFormat === '12h'}
+            disabled={!doc.day}
+            value={timeOf(doc)}
+            onChange={(time) => onChange(setMoment(doc, doc.day, time))}
+            hint={byField.get('ts')?.[0]?.message}
+          />
         </div>
         <div className="grid grid-cols-2 gap-3 py-2.5">
           <Select<ScanSource>
@@ -421,7 +434,7 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
                       <div className="grid grid-cols-5 gap-1.5">
                         {REGION_COLUMNS.map((column) => (
                           <label key={column.key} className="min-w-0">
-                            <span className="tick mb-1 block text-fg-3">{column.label}</span>
+                            <span className="tick mb-1 block">{column.label}</span>
                             <NumberInput
                               field={column.field}
                               stored={region[column.key]}
@@ -437,11 +450,13 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
                   ))}
                   {boneRegions.length > 0 ? (
                     <div>
-                      <div className="tick mb-1.5">Bone density by region, g/cm²</div>
+                      <div className="tick mb-1.5">
+                        Bone density by region, <CaptionUnit>g/cm²</CaptionUnit>
+                      </div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {boneRegions.map((region, index) => (
                           <label key={region.region} className="min-w-0">
-                            <span className="tick mb-1 block truncate text-fg-3">{region.region}</span>
+                            <span className="tick mb-1 block truncate">{region.region}</span>
                             <NumberInput
                               field={{ unit: 'gcm2', min: 0 }}
                               stored={region.bmdGCm2}

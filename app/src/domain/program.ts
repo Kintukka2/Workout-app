@@ -4,6 +4,16 @@
  */
 import type { ActiveProgram, Program } from '@/data/types'
 
+/**
+ * A program's name as it is shown. Sets by reps written with the letter x
+ * (`5 x 5 Strength`, `5x5`) are set with the multiplication sign:
+ * `5 × 5 Strength`. Stored names are left as they are, so use this wherever a
+ * program or template name is put on screen.
+ */
+export function programTitle(name: string): string {
+  return name.replace(/(\d)\s*[xX×]\s*(?=\d)/g, '$1 × ')
+}
+
 export interface ProgramPosition {
   weekIndex: number
   dayIndex: number

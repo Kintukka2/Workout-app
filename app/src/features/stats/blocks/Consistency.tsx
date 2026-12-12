@@ -16,6 +16,9 @@ export const HEATMAP_WEEKS = 20
  * How regularly training happens: the weekly streak, the share of the weekly
  * target hit over twelve weeks, and a dot for every day of the last months.
  * It keeps its own time span, whatever period the dashboard is set to.
+ *
+ * Drawn in greys: the dots are a texture to read rhythm from, and lime is
+ * kept for the bar the headline card points at.
  */
 export const ConsistencyBlock = memo(function ConsistencyBlock({ data }: { data: StatsData }) {
   const training = useTrainingStreak()
@@ -46,6 +49,7 @@ export const ConsistencyBlock = memo(function ConsistencyBlock({ data }: { data:
         to={data.today}
         weeks={HEATMAP_WEEKS}
         weekStartsOn={data.settings.weekStartsOn}
+        tone="neutral"
         formatValue={(sets) => formatCount(sets, 'set')}
         scale={false}
       />
@@ -54,7 +58,7 @@ export const ConsistencyBlock = memo(function ConsistencyBlock({ data }: { data:
         <div className="flex min-w-0 items-center gap-2" data-stat="this-week" data-value={thisWeek}>
           <span aria-hidden className="flex gap-[3px]">
             {Array.from({ length: Math.max(target, thisWeek) }, (_, i) => (
-              <span key={i} className={cn('h-2 w-3.5 rounded-[2px]', i < thisWeek ? 'bg-accent' : 'bg-white/10')} />
+              <span key={i} className={cn('h-2 w-3.5 rounded-[2px]', i < thisWeek ? 'bg-fg' : 'bg-white/10')} />
             ))}
           </span>
           <span className="tick truncate">
@@ -62,10 +66,10 @@ export const ConsistencyBlock = memo(function ConsistencyBlock({ data }: { data:
           </span>
         </div>
         <div aria-hidden className="flex shrink-0 items-center gap-1.5">
-          <span className="tick mr-0.5">Less</span>
+          <span className="tick mr-0.5">Fewer sets</span>
           <span className="size-2 rounded-full bg-white/7" />
           {LEVELS.map((level) => (
-            <span key={level} className="size-2 rounded-full" style={{ background: toneVar.accent, opacity: level }} />
+            <span key={level} className="size-2 rounded-full" style={{ background: toneVar.neutral, opacity: level }} />
           ))}
           <span className="tick ml-0.5">More</span>
         </div>
@@ -73,7 +77,7 @@ export const ConsistencyBlock = memo(function ConsistencyBlock({ data }: { data:
 
       {empty ? (
         <BlockHint icon={<CalendarDays />} className="mt-4 border-t border-line pt-4">
-          Every dot is a day, and it lights up when you train. A week with {formatCount(target, 'session')} keeps the streak going.
+          Every dot is a day, and it lights up when you train. A week with {formatCount(target, 'training day')} keeps the streak going.
         </BlockHint>
       ) : null}
     </Card>

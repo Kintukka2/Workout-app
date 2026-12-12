@@ -11,7 +11,7 @@ import { Num } from '@/ui/Num'
 import { NumberPad } from '@/ui/NumberPad'
 import { StatusPill } from '@/ui/StatusPill'
 import { Stepper } from '@/ui/Stepper'
-import { Barbell } from '../components/Barbell'
+import { Barbell } from '@/ui/Barbell'
 import { Block, Note, ToolFrame } from '../components/ToolFrame'
 import { defaultWeightKg, useQueryNumber, useToolPref, weightStep } from '../components/toolState'
 

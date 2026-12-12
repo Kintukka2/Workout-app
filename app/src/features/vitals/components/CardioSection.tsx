@@ -21,7 +21,7 @@ import { SwipeRow } from '@/ui/SwipeRow'
 import { TextField } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
 import { cardioTotals, formatPace } from '../lib/recovery'
-import { DayField } from './DayField'
+import { DayField } from '@/ui/DayField'
 import { FORM_ACTIONS, FORM_SCROLL, FORM_SHEET_BODY } from './ResultSheet'
 
 const ACTIVITY_ICON: Record<CardioActivity, LucideIcon> = {

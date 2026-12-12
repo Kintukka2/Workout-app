@@ -11,8 +11,8 @@ import { fromDisplayWeight, round, toDisplayWeight } from '@/domain/units'
 import { useUiPref } from '@/state'
 import { Button, Card, EmptyState, IconButton, NumberPad, Screen, SectionHeader, SegmentedControl, Skeleton, SkeletonGroup, SkeletonRow, Stat, SwipeRow, haptics, toast, useScreenScroll, useToday } from '@/ui'
 import { formatCount, formatDate, formatNumber, formatRelativeDay } from '@/ui/format'
-import { Change, Fact } from './components/parts'
-import { TrendChart } from './components/TrendChart'
+import { CaptionUnit, Change, Fact } from './components/parts'
+import { monthTick, TrendChart } from './components/TrendChart'
 import { WeightPad } from './components/WeightPad'
 
 type Range = '1m' | '3m' | '6m' | '1y' | 'all'
@@ -128,7 +128,7 @@ export function Component() {
                 label={`Body weight, ${RANGES.find((r) => r.value === range)?.label} range: scale readings and their smoothed trend`}
                 unit={unit}
                 formatY={(value) => formatNumber(value, { decimals: 1 })}
-                formatX={(x) => formatDate(x, days && days <= 180 ? 'short' : 'monthShort')}
+                formatX={days && days <= 180 ? (x) => formatDate(x, 'short') : monthTick}
                 formatReadoutX={(x) => formatDate(x, 'medium')}
                 target={goal ? { value: show(goal.targetValue), label: `Goal ${formatNumber(show(goal.targetValue), { maxDecimals: 1 })}` } : undefined}
                 series={[
@@ -175,7 +175,7 @@ function GoalFact({ goal, trend, rate, today, unit, onPress }: { goal: Goal | un
   else if (Math.abs(goal.targetValue - trend) < 0.1) sub = 'Reached'
   else {
     const eta = rate !== undefined ? projectTargetDay(trend, goal.targetValue, rate, today) : undefined
-    sub = `${formatNumber(Math.abs(show(goal.targetValue - trend)), { decimals: 1 })} to go${eta ? ` · ${formatDate(eta, 'auto')}` : ''}`
+    sub = `${formatNumber(Math.abs(show(goal.targetValue - trend)), { decimals: 1 })} ${unit} to go${eta ? ` · ${formatDate(eta, 'auto')}` : ''}`
   }
   return (
     <button
@@ -308,7 +308,7 @@ function Log({ weights, points, unit, onEdit }: { weights: BodyEntry[]; points: 
           return (
             <div key={item.key} className="absolute inset-x-0 top-0" style={{ height: item.size, transform: `translateY(${item.start - offset}px)` }}>
               {row.kind === 'month' ? (
-                <div className="tick flex h-full items-end pb-1.5 text-fg-3">{row.label}</div>
+                <div className="tick flex h-full items-end pb-1.5">{row.label}</div>
               ) : (
                 <SwipeRow onDelete={() => remove(row.entry)} className="border-b border-line">
                   <button
@@ -323,6 +323,7 @@ function Log({ weights, points, unit, onEdit }: { weights: BodyEntry[]; points: 
                       <span className="block truncate text-base font-medium text-fg">{formatDate(row.entry.day, 'weekday')}</span>
                       <span className="tick mt-0.5 block">
                         Trend {row.trend !== undefined ? formatNumber(toDisplayWeight(row.trend, unit), { decimals: 1 }) : '–'}
+                        {row.trend !== undefined ? <CaptionUnit className="ml-1">{unit}</CaptionUnit> : null}
                       </span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end">
@@ -331,7 +332,7 @@ function Log({ weights, points, unit, onEdit }: { weights: BodyEntry[]; points: 
                         <span className="unit ml-1">{unit}</span>
                       </span>
                       <span className="mt-0.5 text-xs">
-                        <Change value={row.change !== undefined ? toDisplayWeight(row.change, unit) : undefined} />
+                        <Change value={row.change !== undefined ? toDisplayWeight(row.change, unit) : undefined} unit={` ${unit}`} />
                       </span>
                     </span>
                   </button>

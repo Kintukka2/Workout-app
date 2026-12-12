@@ -15,7 +15,7 @@ import { useToday } from '@/ui/useToday'
 import { catalogueResult, customResult } from '../lib/importPlan'
 import { addResult, updateResult } from '../lib/store'
 import { displayUnit, formatRange, formatResult, fromCanonical, prettyUnit, rangeInUnit, sameUnit, unitsFor } from '../lib/units'
-import { DayField } from './DayField'
+import { DayField } from '@/ui/DayField'
 import { choiceFor, type MarkerChoice } from '../lib/markers'
 import { MarkerPicker } from './MarkerPicker'
 

@@ -44,8 +44,8 @@ export interface HologramLook {
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 
 /** Brightness of an unlit region, and of the head. */
-const UNLIT_LEVEL = 0.55
-const HEAD_LEVEL = 0.5
+const UNLIT_LEVEL = 0.62
+const HEAD_LEVEL = 0.55
 /** What a selection does to the regions that are not selected. */
 const DIMMED = 0.42
 
@@ -77,7 +77,8 @@ export function computeLook(input: LookInput, palette: HologramPalette): Hologra
         palette.unlit[1] + (hue[1] - palette.unlit[1]) * amount,
         palette.unlit[2] + (hue[2] - palette.unlit[2]) * amount,
       ]
-      level = 0.55 * 2.4 ** intensity
+      // Brightness is read as a ratio, so it rises by a constant factor: a little over double from zero to one.
+      level = UNLIT_LEVEL * 2.2 ** intensity
       size = 1 + 0.45 * intensity
       glow = 0.08 + 0.35 * intensity
     }

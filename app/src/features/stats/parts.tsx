@@ -4,10 +4,12 @@
 import { Trophy } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { MUSCLES, type MuscleId, type RecordType } from '@/data/types'
+import { durationParts } from '@/domain/dates'
+import { STRENGTH_LEVELS } from '@/domain/standards'
 import { STATS_PERIOD_LABELS, STATS_PERIODS, type MuscleVolume, type StatsPeriod } from '@/domain/trainingStats'
 import { WEEKLY_SET_TARGET } from '@/domain/volume'
-import { cn, formatNumber, SegmentedControl, Skeleton, SkeletonGroup, Stat, StatusPill, toneVar, type StatDelta } from '@/ui'
-import { bandScaleMax, RECORD_SHORT, VOLUME_STATUS_TEXT } from './text'
+import { cn, Delta, formatNumber, Num, SegmentedControl, Skeleton, SkeletonGroup, StatusPill, toneVar, type StatDelta } from '@/ui'
+import { bandScaleMax, formatSets, RECORD_SHORT, VOLUME_STATUS_TEXT } from './text'
 
 // ── Period ─────────────────────────────────────────────────────────────────
 
@@ -24,17 +26,53 @@ export function PeriodSwitch({ value, onChange }: { value: StatsPeriod; onChange
 
 // ── Numbers ────────────────────────────────────────────────────────────────
 
+const VALUE_SIZE = { sm: 'text-2xl', md: 'text-3xl', xl: 'text-5xl' }
+
+/**
+ * A length of time with its numbers in the display face and its units small
+ * beside them: `11 h 48 min`. Hours and minutes, never decimal hours.
+ */
+export function Duration({
+  seconds,
+  smallest = 'min',
+  animated = true,
+  className,
+}: {
+  seconds: number
+  /** `min` for workouts and totals, `s` for a set or a hold. */
+  smallest?: 'min' | 's'
+  /** Roll the numbers when they change. Switch it off in long lists. */
+  animated?: boolean
+  /** Type of the numbers: `display text-2xl leading-none text-fg`. */
+  className?: string
+}) {
+  return (
+    <span className="inline-flex items-baseline gap-x-1.5 whitespace-nowrap">
+      {durationParts(seconds, smallest).map((part) => (
+        <span key={part.unit} className="inline-flex items-baseline gap-x-1">
+          {animated ? <Num value={part.value} className={className} /> : <span className={className}>{formatNumber(part.value)}</span>}
+          <span className="unit">{part.unit}</span>
+        </span>
+      ))}
+    </span>
+  )
+}
+
 export interface KpiProps {
   /** Machine name of the number, written to `data-stat`. */
   name: string
   /** The exact value behind the rounded display, in storage units, written to `data-value`. */
   raw: number
-  label: string
-  value: number
+  label: ReactNode
+  /** The number shown. Leave it out when `seconds` is given. */
+  value?: number
+  /** A length of time, shown as hours and minutes instead of `value`. */
+  seconds?: number
   unit?: string
+  /** Exact number of decimals. Default 0. */
   decimals?: number
   delta?: StatDelta
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: keyof typeof VALUE_SIZE
   className?: string
 }
 
@@ -43,10 +81,16 @@ export interface KpiProps {
  * browser checks compare numbers with the domain functions instead of parsing
  * formatted text.
  */
-export function Kpi({ name, raw, label, value, unit, decimals, delta, size = 'sm', className }: KpiProps) {
+export function Kpi({ name, raw, label, value, seconds, unit, decimals = 0, delta, size = 'sm', className }: KpiProps) {
+  const type = cn('display leading-none text-fg', VALUE_SIZE[size])
   return (
     <div data-stat={name} data-value={raw} className={cn('min-w-0', className)}>
-      <Stat label={label} value={value} unit={unit} delta={delta} size={size} format={{ maxDecimals: decimals ?? 0 }} />
+      <div className="eyebrow truncate">{label}</div>
+      <div className="mt-1.5 flex items-baseline gap-1.5">
+        {seconds !== undefined ? <Duration seconds={seconds} className={type} /> : <Num value={value} decimals={decimals} className={type} />}
+        {unit ? <span className="unit shrink-0">{unit}</span> : null}
+      </div>
+      {delta ? <Delta {...delta} className="mt-2" /> : null}
     </div>
   )
 }
@@ -80,12 +124,49 @@ export function StatsSkeleton({ blocks = 4 }: { blocks?: number }) {
 
 // ── Records ────────────────────────────────────────────────────────────────
 
-/** Marks a record: a trophy and the kind of record it is. */
+/**
+ * Marks a record: a trophy and the kind of record it is. Off-white, not lime:
+ * a history holds hundreds of them, and the trophy already says what it is.
+ */
 export function RecordPill({ type, className }: { type: RecordType; className?: string }) {
   return (
-    <StatusPill tone="accent" size="sm" icon={<Trophy />} className={className}>
+    <StatusPill tone="neutral" size="sm" icon={<Trophy />} className={className}>
       {RECORD_SHORT[type]}
     </StatusPill>
+  )
+}
+
+// ── Strength level ─────────────────────────────────────────────────────────
+
+const RANKED_LEVELS = STRENGTH_LEVELS.filter((level) => level !== 'untrained')
+
+/**
+ * A 0 to 100 strength score as five segments, one per level from beginner to
+ * elite. A segment fills as the score crosses its 20 points. Off-white: the
+ * level is a standing, not the point of the screen.
+ */
+export function LevelMeter({ score, label, className }: { score: number; label: string; className?: string }) {
+  return (
+    <div
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(score)}
+      className={cn('flex gap-[3px]', className)}
+    >
+      {RANKED_LEVELS.map((level, i) => {
+        const fill = Math.min(1, Math.max(0, (score - i * 20) / 20))
+        return (
+          <span key={level} className="relative h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-white/10">
+            <span
+              className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-fg transition-transform duration-(--dur-spring) ease-spring"
+              style={{ transform: `scaleX(${fill})` }}
+            />
+          </span>
+        )
+      })}
+    </div>
   )
 }
 
@@ -164,12 +245,12 @@ export function MuscleBandRows({ muscles, max, selected, onSelect, rowHeight = 2
                   />
                 ) : null}
               </span>
-              <span className="text-right font-mono text-xs font-medium text-fg tabular-nums" style={{ width: VALUE }}>
-                {formatNumber(row.weeklySets, { maxDecimals: 1 })}
+              <span data-col="weekly-sets" className="text-right font-mono text-xs font-medium text-fg tabular-nums" style={{ width: VALUE }}>
+                {formatSets(row.weeklySets)}
               </span>
             </>
           )
-          const label = `${MUSCLES[row.muscle].name}: ${formatNumber(row.weeklySets, { maxDecimals: 1 })} sets a week, ${status.label.toLowerCase()}`
+          const label = `${MUSCLES[row.muscle].name}: ${formatSets(row.weeklySets)} sets a week, ${status.label.toLowerCase()}`
           return (
             <li key={row.muscle}>
               {onSelect ? (
@@ -207,17 +288,26 @@ export function MuscleBandRows({ muscles, max, selected, onSelect, rowHeight = 2
   )
 }
 
-/** Counts of muscles by standing, with the dot colours explained: the legend of the band rows. */
+/**
+ * Counts of muscles by standing, with the dot colours explained: the legend
+ * of the band rows. Muscles with no sets are counted last, when there are any.
+ */
 export function BandLegend({ muscles, className }: { muscles: readonly MuscleVolume[]; className?: string }) {
   const count = (status: MuscleVolume['status']) => muscles.filter((m) => m.status === status).length
-  const items = (['in_range', 'low', 'high'] as const).map((status) => ({ status, n: count(status), ...VOLUME_STATUS_TEXT[status] }))
+  const items = (['in_range', 'low', 'high', 'none'] as const)
+    .map((status) => ({ status, n: count(status), ...VOLUME_STATUS_TEXT[status] }))
+    .filter((item) => item.status !== 'none' || item.n > 0)
   return (
     <ul className={cn('flex flex-wrap gap-x-4 gap-y-1.5', className)}>
       {items.map((item) => (
         <li key={item.status} className="flex items-center gap-1.5" data-band-count={item.status} data-value={item.n}>
-          <span aria-hidden className="size-2 rounded-full" style={{ background: toneVar[item.tone] }} />
+          <span
+            aria-hidden
+            className={cn('size-2 rounded-full', item.status === 'none' && 'border border-fg-3')}
+            style={item.status === 'none' ? undefined : { background: toneVar[item.tone] }}
+          />
           <span className="tick">{item.label}</span>
-          <span className="font-mono text-micro font-medium text-fg">{formatNumber(item.n)}</span>
+          <span className="font-mono text-micro font-medium text-fg tabular-nums">{formatNumber(item.n)}</span>
         </li>
       ))}
     </ul>
@@ -233,4 +323,3 @@ export function CardEyebrow({ children, trailing, className }: { children: React
     </div>
   )
 }
-

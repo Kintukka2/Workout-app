@@ -92,8 +92,8 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<ScanSearch />}
-          title="This scan is gone"
-          body="It may have been deleted."
+          title="This scan is not here"
+          body="It may have been deleted, or it was never saved on this device."
           action={
             <Button asChild>
               <Link to="/body/scans">All scans</Link>

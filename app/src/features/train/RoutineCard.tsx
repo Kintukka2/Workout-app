@@ -1,17 +1,18 @@
 import { Ellipsis, Play } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Routine } from '@/data/types'
+import { formatDurationEstimate } from '@/domain/routineDuration'
 import { MuscleFigure } from '@/features/exercises/ExercisePicker'
 import { Card } from '@/ui/Card'
-import { formatDuration, formatRelativeTime } from '@/ui/format'
+import { formatRelativeTime } from '@/ui/format'
 import { haptics } from '@/ui/haptics'
 import { IconButton } from '@/ui/IconButton'
 import { useRoutineFacts } from './useRoutineFacts'
 
 export interface RoutineCardProps {
   routine: Routine
-  /** Typical length from past sessions, seconds, when known. */
-  typicalSec?: number
+  /** How long its recent workouts took, newest first, when they are at hand. */
+  past?: readonly number[] | undefined
   onMenu: (routine: Routine) => void
   onStart: (routine: Routine) => void
   /** Shows a spinner on the start button. */
@@ -23,8 +24,8 @@ export interface RoutineCardProps {
  * and how big, how long and how recent it is. The card opens the routine;
  * the two buttons start it or open its actions.
  */
-export function RoutineCard({ routine, typicalSec, onMenu, onStart, starting }: RoutineCardProps) {
-  const facts = useRoutineFacts(routine, typicalSec)
+export function RoutineCard({ routine, past, onMenu, onStart, starting }: RoutineCardProps) {
+  const facts = useRoutineFacts(routine, past)
   const names = facts?.names ?? []
   const shown = names.slice(0, 4)
   const more = names.length - shown.length
@@ -56,7 +57,8 @@ export function RoutineCard({ routine, typicalSec, onMenu, onStart, starting }: 
           {facts ? (
             <>
               {facts.exercises} ex · {facts.sets.working} sets
-              {facts.sets.working > 0 ? <> · {formatDuration(facts.durationSec)}</> : null}
+              {/* The estimate keeps its own case: `min` is a unit. */}
+              {facts.sets.working > 0 ? <> · <span className="normal-case">{formatDurationEstimate(facts.duration.seconds)}</span></> : null}
               <span className="text-fg-3"> · </span>
               {routine.lastPerformedAt ? formatRelativeTime(routine.lastPerformedAt) : 'new'}
             </>

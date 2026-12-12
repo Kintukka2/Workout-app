@@ -35,6 +35,8 @@ export interface TrendSeries {
   line?: boolean
   /** A dot on every point. Default false. */
   dots?: boolean
+  /** Draw the dots as rings: a second way, besides colour, to tell two series apart. */
+  hollow?: boolean
   dashed?: boolean
 }
 
@@ -48,7 +50,12 @@ export interface TrendChartProps {
   curve?: 'smooth' | 'linear'
   unit?: string
   formatY?: (y: number) => string
-  formatX?: (x: number) => string
+  /**
+   * An axis label. `previous` is the moment of the label drawn before it
+   * (none for the first), so a label can leave out what the one before
+   * already said: see `monthTick`.
+   */
+  formatX?: (x: number, previous?: number) => string
   /** The date in the readout and the table, when the axis labels are too short for it. Default `formatX`. */
   formatReadoutX?: (x: number) => string
   /** Shaded reference range. */
@@ -65,6 +72,19 @@ export interface TrendChartProps {
 }
 
 const colorOf = (series: TrendSeries): string => (series.muted ? MUTED_LINE : toneVar[series.tone ?? 'accent'])
+
+/**
+ * A month label for a long time axis: `MAR`, `MAY`, with the year on the first
+ * label and wherever it changes (`MAR 2026`, `JAN 2027`). A two-digit year
+ * after a month reads as a day of the month, so the year is given in full and
+ * once. Pass it as `formatX`.
+ */
+export function monthTick(x: number, previous?: number): string {
+  const date = new Date(x)
+  // `month` is "March 2026": the name is cut to the three letters every other date in the app uses.
+  const month = formatDate(x, 'month').slice(0, 3)
+  return previous !== undefined && new Date(previous).getFullYear() === date.getFullYear() ? month : `${month} ${date.getFullYear()}`
+}
 
 export function TrendChart({
   series,
@@ -87,10 +107,10 @@ export function TrendChart({
   const [frameRef, width] = useWidth<HTMLDivElement>()
   const main = series.find((s) => !s.muted && s.data.length > 0) ?? series[0]
 
-  const fmtX = formatX ?? ((x: number) => formatDate(x, 'short'))
+  const fmtX: (x: number, previous?: number) => string = formatX ?? ((x: number) => formatDate(x, 'short'))
   const fmtY = formatY ?? ((y: number) => formatNumber(y, { maxDecimals: Math.abs(y) < 100 ? 1 : 0 }))
   const fmtValue = (y: number) => (!unit ? fmtY(y) : unit === '%' ? `${fmtY(y)}%` : `${fmtY(y)} ${unit}`)
-  const fmtAt = formatReadoutX ?? fmtX
+  const fmtAt = formatReadoutX ?? ((x: number) => fmtX(x))
 
   const model = useMemo(() => {
     const ys = series.flatMap((s) => s.data.map((p) => p.y))
@@ -159,30 +179,33 @@ export function TrendChart({
   // X labels: as many as fit without touching, always the first and the last.
   const xLabels = useMemo(() => {
     if (xs.length === 0 || plotW <= 0) return []
-    const labels = xs.map((value) => fmtX(value))
-    const widest = Math.max(...labels.map(tickWidth)) + 14
-    const count = Math.min(Math.max(2, Math.floor(plotW / widest)), xs.length)
     const last = xs.length - 1
+    // How many fit is judged with each label in its short form (as if the one before it were its own moment).
+    const widest = Math.max(...xs.map((value) => tickWidth(fmtX(value, value)))) + 14
+    const count = Math.min(Math.max(2, Math.floor(plotW / widest)), xs.length)
     const candidates = new Set<number>()
     for (let k = 0; k < count; k++) candidates.add(Math.round((k * last) / Math.max(1, count - 1)))
-    const spanOf = (i: number): [number, number] => {
-      const w = tickWidth(labels[i])
+    const spanOf = (i: number, text: string): [number, number] => {
+      const w = tickWidth(text)
       const px = x(xs[i])
       if (i === 0) return [px, px + w]
       if (i === last) return [px - w, px]
       return [px - w / 2, px + w / 2]
     }
-    const lastSpan = spanOf(last)
-    const kept: number[] = []
+    // The last label is always drawn: its room is kept clear in its longest form.
+    const lastSpan = spanOf(last, fmtX(xs[last]))
+    const kept: { i: number; text: string }[] = []
     let edge = -Infinity
     for (const i of [...candidates].sort((a, b) => a - b)) {
-      const [from, to] = spanOf(i)
+      const before = kept[kept.length - 1]
+      const text = fmtX(xs[i], before ? xs[before.i] : undefined)
+      const [from, to] = spanOf(i, text)
       if (from < edge + 8) continue
       if (i !== last && last !== 0 && to > lastSpan[0] - 8) continue
-      kept.push(i)
+      kept.push({ i, text })
       edge = to
     }
-    return kept.map((i) => ({ i, text: labels[i] }))
+    return kept
     // fmtX and x derive from values that are already dependencies.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [xs, plotW, margin.left, formatX])
@@ -269,12 +292,13 @@ export function TrendChart({
                           key={p.x}
                           cx={x(p.x)}
                           cy={y(p.y)}
-                          r={s.line === false ? 2 : 3.5}
+                          r={s.line === false ? 2 : s.hollow ? 3.25 : 3.5}
                           className={dotCount <= 60 ? 'animate-pop' : 'animate-fade-in'}
                           style={{
-                            fill: color,
-                            stroke: s.line === false ? undefined : 'var(--color-surface-1)',
-                            strokeWidth: s.line === false ? 0 : 2,
+                            // A ring is the surface inside a stroke of the series colour; a dot is the colour inside a rim of surface.
+                            fill: s.hollow ? 'var(--color-surface-1)' : color,
+                            stroke: s.hollow ? color : s.line === false ? undefined : 'var(--color-surface-1)',
+                            strokeWidth: s.hollow ? 1.5 : s.line === false ? 0 : 2,
                             transformBox: 'fill-box',
                             transformOrigin: 'center',
                             animationDelay: dotCount <= 60 ? `${250 + i * 30}ms` : undefined,
@@ -309,7 +333,12 @@ export function TrendChart({
                 })}
               </g>
             ) : rest ? (
-              <circle cx={x(rest.x)} cy={y(rest.y)} r={5} style={{ fill: mainColor, stroke: 'var(--color-ground)', strokeWidth: 2.5 }} />
+              <circle
+                cx={x(rest.x)}
+                cy={y(rest.y)}
+                r={main?.hollow ? 4.5 : 5}
+                style={main?.hollow ? { fill: 'var(--color-surface-1)', stroke: mainColor, strokeWidth: 2 } : { fill: mainColor, stroke: 'var(--color-ground)', strokeWidth: 2.5 }}
+              />
             ) : null}
           </svg>
         ) : null}

@@ -6,18 +6,45 @@ import type { ReactNode } from 'react'
 import { SCAN_SOURCE_LABELS, type ScanSource } from '@/data/types'
 import { cn, StatusPill } from '@/ui'
 import { formatNumber } from '@/ui/format'
-import { toneVar } from '@/ui/tone'
-import { flagTone, METHOD_TONE } from '../scan/derive'
-import { SCAN_FLAG_LABELS, scanMethod, type ScanFlag } from '../scan/model'
+import { flagTone, METHOD_MARK } from '../scan/derive'
+import { SCAN_FLAG_LABELS, scanMethod, type ScanFlag, type ScanMethod } from '../scan/model'
 
-/** Where a scan came from: a dot in its method's series colour, then the name in mono caps. */
+/**
+ * The mark of a method: a dot for impedance, a ring for DEXA. `lead` draws it
+ * in lime, for the method a chart highlights; otherwise it is neutral.
+ */
+export function MethodMark({ method, lead = false, className }: { method: ScanMethod; lead?: boolean; className?: string }) {
+  const ring = METHOD_MARK[method] === 'ring'
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'box-border block size-[7px] shrink-0 rounded-full',
+        ring ? cn('border-[1.5px]', lead ? 'border-accent' : 'border-fg-2') : lead ? 'bg-accent' : 'bg-fg-2',
+        className,
+      )}
+    />
+  )
+}
+
+/** Where a scan came from: the mark of its method, then the name in mono caps. */
 export function SourceBadge({ source, className }: { source: ScanSource; className?: string }) {
   return (
     <span className={cn('tick inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap', className)}>
-      <span aria-hidden className="size-1.5 rounded-full" style={{ background: toneVar[METHOD_TONE[scanMethod(source)]] }} />
+      <MethodMark method={scanMethod(source)} />
       {SCAN_SOURCE_LABELS[source]}
     </span>
   )
+}
+
+/**
+ * The unit of a figure inside a mono caption (`tick`, `eyebrow`). Captions are
+ * upper-cased and a unit never is: it is set in the `unit` face at the
+ * caption's own size, with the caption's upper-casing switched off (the `unit`
+ * class does not upper-case, but it would inherit it from the caption).
+ */
+export function CaptionUnit({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={cn('unit text-[length:inherit] leading-[inherit] normal-case', className)}>{children}</span>
 }
 
 /** The status of a value against its range. The word always says it; the colour only supports it. */

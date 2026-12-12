@@ -1,4 +1,4 @@
-import { ArrowLeftRight, EllipsisVertical, FileText, Flame, Pencil, ScanSearch, Table2, Trash2, Utensils } from 'lucide-react'
+import { ArrowLeftRight, Ellipsis, FileText, Flame, Pencil, ScanSearch, Table2, Trash2, Utensils } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useAttachments, useScan, useScans, useSettings } from '@/data/hooks'
@@ -31,7 +31,7 @@ import { BalanceRow } from './components/BalanceRow'
 import { Change, DotNumber, Fact, FlagPill, SourceBadge, SplitBar } from './components/parts'
 import { RangeRow } from './components/RangeRow'
 import { SegmentFigure } from './components/SegmentFigure'
-import { changeSummary, ffmiOf, flagOf, formatBytes, hasSegments, numberAt, previousScan, rangeOf } from './scan/derive'
+import { changeSummary, ffmiOf, flagOf, formatBytes, hasSegments, numberAt, previousScan, rangeOf, readName } from './scan/derive'
 import { formatField, formatFieldWithUnit, toDisplay, unitText } from './scan/fields'
 import { asStored, BALANCE_LABELS, SCAN_GOAL_LABELS, type ScanNutrition, type Span, type StoredScan } from './scan/model'
 import { scanSegments, type Tissue } from './scan/segments'
@@ -67,8 +67,8 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<ScanSearch />}
-          title="This scan is gone"
-          body="It may have been deleted. The other scans are still on the timeline."
+          title="This scan is not here"
+          body="It may have been deleted, or it was never saved on this device."
           action={
             <Button asChild>
               <Link to="/body/scans">All scans</Link>
@@ -107,7 +107,7 @@ export function Component() {
       back="/body/scans"
       actions={
         <IconButton label="Scan options" onClick={() => setMenu(true)}>
-          <EllipsisVertical />
+          <Ellipsis />
         </IconButton>
       }
     >
@@ -211,7 +211,7 @@ function Hero({ scan, units }: { scan: StoredScan; units: Units }) {
       <div className="dotted-x mt-5" />
       <div className="mt-5 grid grid-cols-3 gap-3">
         <Fact label="Weight" value={mass(core.weightKg)} unit={unit} />
-        <Fact label={scan.source === 'dexa' ? 'Lean tissue' : 'Lean mass'} value={mass(core.leanKg)} unit={unit} />
+        <Fact label={readName('leanBodyMassKg', scan.source).name} value={mass(core.leanKg)} unit={unit} />
         <Fact label="Fat mass" value={mass(core.fatKg)} unit={unit} />
       </div>
     </Card>
@@ -269,7 +269,7 @@ function Composition({ scan, units }: { scan: StoredScan; units: Units }) {
       <Card padding="md">
         <Rows>
           {present.map((id) => (
-            <RangeRow key={id} scan={scan} fieldId={id} units={units} label={id === 'leanBodyMassKg' && scan.source === 'dexa' ? 'Lean tissue' : undefined} />
+            <RangeRow key={id} scan={scan} fieldId={id} units={units} />
           ))}
         </Rows>
       </Card>
@@ -295,18 +295,18 @@ function FatDistribution({ scan, units }: { scan: StoredScan; units: Units }) {
             <div className="py-3.5">
               <div className="flex justify-between gap-3 text-sm">
                 <span className="text-fg-2">
-                  Under the skin <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(kg, under, units)}</span>
+                  {readName('subcutaneousFatKg').name} <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(kg, under, units)}</span>
                 </span>
                 <span className="text-fg-2">
-                  Around organs <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(kg, visceral, units)}</span>
+                  {readName('visceralFatKg').name} <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(kg, visceral, units)}</span>
                 </span>
               </div>
               <SplitBar
                 className="mt-2.5"
                 label={`Subcutaneous ${formatFieldWithUnit(kg, under, units)}, visceral ${formatFieldWithUnit(kg, visceral, units)}`}
                 parts={[
-                  { key: 'subcutaneous', value: under, color: 'rgb(255 255 255 / 0.28)' },
-                  { key: 'visceral', value: visceral, color: 'var(--color-amber)' },
+                  { key: 'subcutaneous', value: under, color: 'rgb(255 255 255 / 0.2)' },
+                  { key: 'visceral', value: visceral, color: 'var(--color-fg)' },
                 ]}
               />
             </div>
@@ -421,10 +421,10 @@ function Fluids({ scan, units }: { scan: StoredScan; units: Units }) {
             <div className="py-3.5">
               <div className="flex justify-between gap-3 text-sm">
                 <span className="text-fg-2">
-                  Inside cells <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(litres, inside, units)}</span>
+                  {readName('intracellularFluidMl').name} <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(litres, inside, units)}</span>
                 </span>
                 <span className="text-fg-2">
-                  Outside <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(litres, outside, units)}</span>
+                  {readName('extracellularFluidMl').name} <span className="ml-1 font-semibold text-fg tabular-nums">{formatFieldWithUnit(litres, outside, units)}</span>
                 </span>
               </div>
               <SplitBar
@@ -493,7 +493,7 @@ function Metabolism({ scan, profileHeightCm, sex }: { scan: StoredScan; profileH
               <span className="tick mt-1.5">of {scale ?? 10}</span>
             </Gauge>
             <div className="min-w-0 flex-1">
-              <div className="eyebrow">{scan.source === 'evolt' ? 'Bio-wellness index' : 'Score'}</div>
+              <div className="eyebrow">{readName('wellnessScore', scan.source).name}</div>
               {band ? (
                 <StatusPill size="sm" tone={band.tone} className="mt-2.5">
                   {band.label}
@@ -509,7 +509,7 @@ function Metabolism({ scan, profileHeightCm, sex }: { scan: StoredScan; profileH
               label={
                 <span className="flex items-center gap-1.5">
                   <Flame className="size-3 text-amber" aria-hidden />
-                  {scan.source === 'dexa' ? 'Resting rate' : 'Basal rate'}
+                  {readName('bmrKcal', scan.source).name}
                 </span>
               }
               value={formatNumber(bmrKcal)}
@@ -524,7 +524,7 @@ function Metabolism({ scan, profileHeightCm, sex }: { scan: StoredScan; profileH
               label={
                 <span className="flex items-center gap-1.5">
                   <Flame className="size-3 text-amber" aria-hidden />
-                  Total expenditure
+                  {readName('teeKcal', scan.source).name}
                 </span>
               }
               value={formatNumber(teeKcal)}
@@ -556,7 +556,7 @@ function Metabolism({ scan, profileHeightCm, sex }: { scan: StoredScan; profileH
         {index ? (
           <Card padding="md">
             <Fact
-              label="FFMI"
+              label="Fat-free mass index"
               value={formatNumber(index.normalized, { decimals: 1 })}
               sub={sex ? `${FFMI_CATEGORY_LABELS[ffmiCategory(index.normalized, sex)]}, a rough guide` : 'Fat-free mass over height squared'}
             />
@@ -569,21 +569,24 @@ function Metabolism({ scan, profileHeightCm, sex }: { scan: StoredScan; profileH
 
 // ── Recommendations ────────────────────────────────────────────────────────
 
-const span = (value: Span | undefined, unit: string): string | undefined => {
+/** A recommended span without its unit: `1,760–1,870`, or the one number when both ends agree. */
+const span = (value: Span | undefined): string | undefined => {
   if (!value || (value.min === undefined && value.max === undefined)) return undefined
-  if (value.min !== undefined && value.max !== undefined && value.min !== value.max) return `${formatNumber(value.min)}–${formatNumber(value.max)} ${unit}`
-  return `${formatNumber(value.min ?? value.max)} ${unit}`
+  if (value.min !== undefined && value.max !== undefined && value.min !== value.max) return `${formatNumber(value.min)}–${formatNumber(value.max)}`
+  return formatNumber(value.min ?? value.max)
 }
+
+/** One hue, three strengths: macronutrients are all nutrition, so they share amber and differ by step. */
+const amberStep = (strength: number): string => `color-mix(in oklab, var(--color-amber) ${strength}%, var(--color-surface-3))`
 
 function Recommendations({ scan, nutrition }: { scan: StoredScan; nutrition: ScanNutrition }) {
   const report = scan.report
-  // The same hues the macros carry elsewhere: protein, carbohydrate, fat.
   const macros = [
-    { key: 'protein', label: 'Protein', grams: nutrition.proteinG, share: nutrition.proteinPct, color: 'var(--color-accent)' },
-    { key: 'carbs', label: 'Carbohydrate', grams: nutrition.carbsG, share: nutrition.carbsPct, color: 'var(--color-amber)' },
-    { key: 'fat', label: 'Fat', grams: nutrition.fatG, share: nutrition.fatPct, color: 'var(--color-violet)' },
+    { key: 'protein', label: 'Protein', grams: nutrition.proteinG, share: nutrition.proteinPct, color: amberStep(100) },
+    { key: 'carbs', label: 'Carbohydrate', grams: nutrition.carbsG, share: nutrition.carbsPct, color: amberStep(64) },
+    { key: 'fat', label: 'Fat', grams: nutrition.fatG, share: nutrition.fatPct, color: amberStep(38) },
   ].filter((macro) => macro.grams || macro.share !== undefined)
-  const energy = span(nutrition.kcal, 'kcal')
+  const energy = span(nutrition.kcal)
   if (!energy && macros.length === 0) return null
   return (
     <section>
@@ -596,7 +599,10 @@ function Recommendations({ scan, nutrition }: { scan: StoredScan; nutrition: Sca
             </IconTile>
             <div className="min-w-0">
               <div className="tick">Energy per day</div>
-              <div className="display mt-0.5 text-2xl leading-none text-fg">{energy}</div>
+              <div className="mt-0.5 flex items-baseline gap-1.5">
+                <span className="display text-2xl leading-none text-fg">{energy}</span>
+                <span className="unit">kcal</span>
+              </div>
             </div>
           </div>
         ) : null}
@@ -614,7 +620,7 @@ function Recommendations({ scan, nutrition }: { scan: StoredScan; nutrition: Sca
                 <li key={macro.key} className="flex items-center gap-2.5 text-sm">
                   <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: macro.color }} />
                   <span className="min-w-0 flex-1 truncate text-fg-2">{macro.label}</span>
-                  <span className="font-semibold text-fg tabular-nums">{span(macro.grams, 'g') ?? '–'}</span>
+                  <span className="font-semibold text-fg tabular-nums">{span(macro.grams) ? `${span(macro.grams)} g` : '–'}</span>
                   <span className="w-10 text-right text-fg-2 tabular-nums">{macro.share !== undefined ? `${formatNumber(macro.share)}%` : ''}</span>
                 </li>
               ))}

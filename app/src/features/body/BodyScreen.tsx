@@ -38,14 +38,14 @@ import {
 import { Sparkline } from '@/ui/charts'
 import { formatCount, formatDate, formatNumber, formatRelativeDay } from '@/ui/format'
 import { BalanceRow } from './components/BalanceRow'
-import { Change, DotNumber, Fact, SourceBadge, SplitBar } from './components/parts'
+import { CaptionUnit, Change, DotNumber, Fact, SourceBadge, SplitBar } from './components/parts'
 import { MiniFigure, SegmentFigure } from './components/SegmentFigure'
 import { TrendChart } from './components/TrendChart'
 import { useObjectUrl } from './components/useObjectUrl'
 import { WeightPad } from './components/WeightPad'
-import { hasSegments, numberAt, previousScan, relativeDay, TREND_METRICS, type TrendMetric } from './scan/derive'
+import { hasSegments, leadMethod, numberAt, previousScan, relativeDay, TREND_METRICS, type TrendMetric } from './scan/derive'
 import { changeDecimals, formatField, toDisplay, unitText } from './scan/fields'
-import { asStored, scanMethod } from './scan/model'
+import { asStored, SCAN_METHOD_LABELS, scanMethod } from './scan/model'
 import { scanSegments, type Tissue } from './scan/segments'
 
 type Units = Pick<UnitPrefs, 'weight' | 'length'>
@@ -212,7 +212,7 @@ function CompositionHero({ scan, scans, units }: { scan: BodyScan; scans: BodySc
         {core.leanKg !== undefined && core.fatKg !== undefined ? (
           <div className="mt-5">
             <SplitBar
-              label={`Lean ${formatNumber(core.leanKg, { decimals: 1 })} kg, fat ${formatNumber(core.fatKg, { decimals: 1 })} kg`}
+              label={`Lean ${formatNumber(show(core.leanKg), { decimals: 1 })} ${massUnit}, fat ${formatNumber(show(core.fatKg), { decimals: 1 })} ${massUnit}`}
               parts={[
                 { key: 'lean', value: core.leanKg, color: 'var(--color-accent)' },
                 ...(bone ? [{ key: 'bone', value: bone, color: 'var(--color-fg-2)' }] : []),
@@ -221,15 +221,15 @@ function CompositionHero({ scan, scans, units }: { scan: BodyScan; scans: BodySc
             />
             <div className="mt-2 flex justify-between gap-3">
               <span className="tick">
-                Lean {formatNumber(show(core.leanKg), { decimals: 1 })} {massUnit}
+                Lean {formatNumber(show(core.leanKg), { decimals: 1 })} <CaptionUnit>{massUnit}</CaptionUnit>
               </span>
               {bone ? (
                 <span className="tick">
-                  Bone {formatNumber(show(bone), { decimals: 1 })} {massUnit}
+                  Bone {formatNumber(show(bone), { decimals: 1 })} <CaptionUnit>{massUnit}</CaptionUnit>
                 </span>
               ) : null}
               <span className="tick">
-                Fat {formatNumber(show(core.fatKg), { decimals: 1 })} {massUnit}
+                Fat {formatNumber(show(core.fatKg), { decimals: 1 })} <CaptionUnit>{massUnit}</CaptionUnit>
               </span>
             </div>
           </div>
@@ -244,7 +244,7 @@ function CompositionHero({ scan, scans, units }: { scan: BodyScan; scans: BodySc
             value={show(core.weightKg)}
             unit={massUnit}
             format={{ decimals: 1 }}
-            delta={delta?.weightKg !== undefined ? { value: show(delta.weightKg) ?? 0, good: 'neutral' } : undefined}
+            delta={delta?.weightKg !== undefined ? { value: show(delta.weightKg) ?? 0, unit: ` ${massUnit}`, good: 'neutral' } : undefined}
           />
           <Stat
             size="sm"
@@ -252,7 +252,7 @@ function CompositionHero({ scan, scans, units }: { scan: BodyScan; scans: BodySc
             value={show(core.leanKg)}
             unit={massUnit}
             format={{ decimals: 1 }}
-            delta={delta?.leanKg !== undefined ? { value: show(delta.leanKg) ?? 0, good: 'up' } : undefined}
+            delta={delta?.leanKg !== undefined ? { value: show(delta.leanKg) ?? 0, unit: ` ${massUnit}`, good: 'up' } : undefined}
           />
           <Stat
             size="sm"
@@ -260,7 +260,7 @@ function CompositionHero({ scan, scans, units }: { scan: BodyScan; scans: BodySc
             value={show(third.value)}
             unit={massUnit}
             format={{ decimals: 1 }}
-            delta={third.change !== undefined ? { value: show(third.change) ?? 0, good: third.good } : undefined}
+            delta={third.change !== undefined ? { value: show(third.change) ?? 0, unit: ` ${massUnit}`, good: third.good } : undefined}
           />
         </div>
       </Link>
@@ -378,8 +378,10 @@ function SegmentsCard({ scan, units }: { scan: BodyScan; units: Units }) {
 
 function TrendTiles({ scans, units }: { scans: BodyScan[]; units: Units }) {
   // Trends follow the method of the latest scan: the two methods are not on one scale.
-  const method = scanMethod(scans[0].source)
+  const method = leadMethod(scans)
   const series = useMemo(() => scans.filter((scan) => scanMethod(scan.source) === method).reverse(), [scans, method])
+  // With scans of both methods the heading says which ones these are, so its count does not argue with the list below.
+  const counted = series.length === scans.length ? formatCount(series.length, 'scan') : `${series.length} ${SCAN_METHOD_LABELS[method]} ${series.length === 1 ? 'scan' : 'scans'}`
   const tiles = useMemo(() => {
     const out: { metric: TrendMetric; values: number[] }[] = []
     for (const metric of TREND_METRICS) {
@@ -394,13 +396,15 @@ function TrendTiles({ scans, units }: { scans: BodyScan[]; units: Units }) {
 
   return (
     <section>
-      <SectionHeader eyebrow={`Trends · ${series.length} scans`} action="Chart" to="/body/scans" />
+      <SectionHeader eyebrow={`Trends · ${counted}`} action="Chart" to="/body/scans" />
       <div className="grid grid-cols-2 gap-3">
         {tiles.map(({ metric, values }) => {
           const last = values[values.length - 1]
           const change = last - values[values.length - 2]
           const unit = unitText(metric.field.unit, units)
           const shownChange = toDisplay(metric.field.unit, change, units)
+          // A change in a percentage is in points; an index or a score has no unit to repeat.
+          const changeUnit = unit === '%' ? ' pt' : unit ? ` ${unit}` : ''
           return (
             <Card key={metric.key} asChild interactive padding="md">
               <Link to={`/body/scans?metric=${metric.key}`} onClick={() => haptics.tap()} className="block">
@@ -410,10 +414,11 @@ function TrendTiles({ scans, units }: { scans: BodyScan[]; units: Units }) {
                   {unit ? <span className="unit">{unit}</span> : null}
                 </div>
                 <div className="mt-1.5 text-xs">
-                  <Change value={shownChange} decimals={changeDecimals(metric.field)} better={metric.better} />
+                  <Change value={shownChange} unit={changeUnit} decimals={changeDecimals(metric.field)} better={metric.better} />
                   <span className="ml-1 text-fg-2">since last</span>
                 </div>
-                <Sparkline className="mt-2" data={values} height={32} tone="accent" area />
+                {/* The line is context; only its last point, the figure above, is lit. */}
+                <Sparkline className="mt-2" data={values} height={32} area />
               </Link>
             </Card>
           )
@@ -545,7 +550,8 @@ function MeasurementsCard({ entries, units }: { entries: BodyEntry[]; units: Uni
               key={row.label}
               label={row.label}
               value={formatField({ unit: 'cm', decimals: 1 }, row.last?.value, units)}
-              sub={row.change !== undefined ? <Change value={toDisplay('cm', row.change, units)} decimals={1} /> : unitText('cm', units)}
+              unit={unitText('cm', units)}
+              sub={row.change !== undefined ? <Change value={toDisplay('cm', row.change, units)} unit={` ${unitText('cm', units)}`} decimals={1} /> : undefined}
             />
           ))}
         </Link>
@@ -655,7 +661,7 @@ function HealthLinks({ today }: { today: string }) {
             </IconTile>
             <span className="mt-3 text-base font-semibold text-fg">Vitals</span>
             <span className="mt-0.5 text-sm text-fg-2">
-              {markers && markers.size > 0 ? `${formatCount(markers.size, 'marker')}${lastReport ? ` · ${formatDate(lastReport.day, 'monthShort')}` : ''}` : 'Biomarkers and lab reports'}
+              {markers && markers.size > 0 ? `${formatCount(markers.size, 'marker')}${lastReport ? ` · ${formatDate(lastReport.day, 'auto')}` : ''}` : 'Biomarkers and lab reports'}
             </span>
           </Link>
         </Card>

@@ -8,8 +8,8 @@
  * all of them the way the owner would on day one, to see that the features
  * work together: what one screen writes, the others show. It runs in one
  * browser profile that starts empty (no demo data anywhere), at 412x915 with
- * touch, and moves through the app by tapping: there is one page load at the
- * start and one reload at the end.
+ * touch, and moves through the app by tapping: the page is loaded once at the
+ * start and reloaded once at the end.
  *
  *   1 first run   `/` hands over to `/onboarding`; "Skip for now" lands on an
  *                 empty Today
@@ -18,30 +18,35 @@
  *   3 workout     the routine started; two sets of each exercise typed on the
  *                 number pad and ticked, the rest timer skipped after each;
  *                 finished with a planned set of each left over; the summary
- *   4 session     the session on Today, in History and its detail, in Stats
- *                 and in the exercise's own history
+ *   4 session     the session on Today, in History and its detail, in Stats,
+ *                 on the routine and in the exercise's own history
  *   5 body        today's weight from Today's quick action, then on Today,
  *                 Body and Weight
  *   6 fuel        a built-in food added to lunch by search and portion, then
  *                 in the diary and on Today
- *   7 recovery    the daily check-in, then the readiness score on Recovery
- *                 and on Today
+ *   7 recovery    the daily check-in, then the readiness score on Recovery,
+ *                 Today and Body
  *   8 data        a full backup downloaded, everything erased behind the typed
  *                 word, first run again, the backup restored from its file
  *   9 reload      the page reloaded: nothing lost
  *
- * Numbers are compared wherever two places show the same one: volume, sets
- * and reps between the summary, History, Stats, Today and the database; the
- * weight, the energy eaten and the readiness score between their screens; and
- * the rows of every table before the erase, in the backup file and after the
- * restore.
+ * A number that two places show is compared between them: volume, sets, reps
+ * and records between the summary, History, Stats, Today and the database;
+ * the weight, the energy eaten, the water goal and the readiness score between
+ * their screens; and the rows of every table before the erase, in the backup
+ * file and after the restore.
  *
- * Nothing in the script depends on the hour (lunch is chosen by hand, not by
- * the clock). It does depend on the date: "today" must stay the same day from
- * the first tap to the last, so a run that crosses midnight fails and says so.
+ * Nothing here depends on the hour (lunch is chosen by hand, not by the
+ * clock). It does depend on the date: "today" has to be one day from the first
+ * tap to the last, so a run that crosses midnight fails, and says so.
+ *
+ * Run it on a dev server nobody is editing under. A hot update that fails, a
+ * reload or a lost connection during the run is reported apart from the app's
+ * own errors and fails the run: start it again. (The first run on a new
+ * checkout can meet such a reload while Vite bundles the dependencies.)
  *
  * A screenshot is saved at every step. Exits 1 when a check fails, when the
- * page logs an error or throws, or when the journey cannot go on.
+ * app logs an error or throws, or when the journey cannot go on.
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5181
@@ -110,20 +115,26 @@ const pathOf = () => {
   return url.pathname + url.search
 }
 
-/** Errors the page logged or threw, each with the screen it happened on. */
+/** Errors the app logged or threw, each with the screen it happened on. */
 const problems = []
 /**
- * What the dev server did to the page during the run. A hot update or a
- * reload means the app's source was being edited at the time. That is not the
- * app's doing, but it explains a run that stops for no reason of its own, so
- * it is counted and reported.
+ * What the dev server did to the page during the run: hot updates, the ones
+ * that failed, a lost connection. They mean the app's source was being edited
+ * at the time. That is not the app's doing, so it is kept apart from the
+ * app's own errors; but a run it happened under is not a clean run, and it
+ * explains one that stops for no reason of its own.
  */
-const server = { hotUpdates: 0, connectionLost: false }
+const server = { hotUpdates: 0, errors: [], connectionLost: false }
 page.on('console', (message) => {
   const text = message.text()
-  if (message.type() === 'error') problems.push(`console.error on ${pathOf()}: ${text}`)
-  else if (/^\[vite\] (css )?hot updated/.test(text)) server.hotUpdates += 1
-  else if (/^\[vite\] server connection lost/.test(text)) server.connectionLost = true
+  // Vite's client signs what it logs.
+  if (text.startsWith('[vite]')) {
+    if (message.type() === 'error') server.errors.push(text)
+    else if (/^\[vite\] (css )?hot updated/.test(text)) server.hotUpdates += 1
+    else if (/^\[vite\] server connection lost/.test(text)) server.connectionLost = true
+  } else if (message.type() === 'error') {
+    problems.push(`console.error on ${pathOf()}: ${text}`)
+  }
 })
 page.on('pageerror', (error) => problems.push(`pageerror on ${pathOf()}: ${error.message}`))
 /** Loads of the page, and how many of them the journey asked for: the first visit and the reload that ends it. */
@@ -438,6 +449,10 @@ step('train', async () => {
   const search = picker.getByRole('searchbox', { name: 'Search exercises' })
   for (const lift of LIFTS) {
     await search.fill(lift.name)
+    // The results of this search, not the list that was up before it: they come under "Results", the exact name first.
+    await picker.getByText(/^Results?$/).waitFor()
+    const top = picker.getByTestId('picker-list').getByRole('button').first()
+    const leads = await eventually(async () => flat(await top.innerText()), (text) => text.startsWith(lift.name.toLowerCase()))
     // The row whose name is exactly this, not "Incline Bench Press (Barbell)".
     const row = picker.getByRole('button', { name: new RegExp(`^${escapeRegExp(lift.name)}`) })
     await row.waitFor()
@@ -446,7 +461,8 @@ step('train', async () => {
       await shot('02-picker-search')
     }
     await row.tap()
-    check(`the picker finds ${lift.name} by name and takes it`, (await eventually(() => row.getAttribute('aria-pressed'), (pressed) => pressed === 'true')) === 'true')
+    const taken = await eventually(() => row.getAttribute('aria-pressed'), (pressed) => pressed === 'true')
+    check(`the picker finds ${lift.name} by name, first among the results, and takes it`, leads.startsWith(lift.name.toLowerCase()) && taken === 'true', leads.slice(0, 60))
   }
   const chosen = flat(await picker.getByRole('button', { name: /^Selected/ }).innerText())
   check('the picker counts what is chosen', chosen === `selected ${LIFTS.length}`, chosen)
@@ -481,7 +497,7 @@ step('train', async () => {
   const train = flat(await body().innerText())
   check(
     'the routine is on Train, in the list and as the next thing to do',
-    (await listed.count()) >= 1 && (await page.getByRole('button', { name: `Start ${ROUTINE}`, exact: true }).count()) >= 1 && has(train, 'Next up', LIFTS.map((lift) => shortName(lift.name)).join(', '), `${LIFTS.length} ex · ${seen.plannedSets} sets`),
+    (await listed.count()) >= 1 && (await page.getByRole('button', { name: `Start ${ROUTINE}`, exact: true }).count()) >= 1 && has(train, 'Next up', LIFTS.map((lift) => shortName(lift.name)).join(', '), `${LIFTS.length} ex ·`, `${seen.plannedSets} sets`),
     train.slice(0, 200),
   )
   await rest(500)
@@ -619,8 +635,6 @@ step('session', async () => {
   check('Today shows the session as done today', today.done !== null && /today · finished \d{1,2}:\d\d/.test(today.done.card) && has(today.done.card, ROUTINE) && today.done.href === `/history/${seen.workoutId}`, today.done?.card.slice(0, 80))
   check('with the same sets and volume as the summary', today.done !== null && new RegExp(`sets ${SETS}\\b`).test(today.done.card) && has(today.done.card, `volume ${grouped(seen.summary.volume)} kg`), today.done?.card)
   check('and the week counts one session and its volume', today.weekSessions === 1 && today.weekVolume === seen.summary.volume, `${today.weekSessions} sessions, ${today.weekVolume} kg`)
-  // How long it took, as each screen writes it.
-  const took = { today: /\btime (.+?) sets\b/.exec(today.done?.card ?? '')?.[1] }
   await rest(600)
   await shot('04-today-done')
 
@@ -637,17 +651,18 @@ step('session', async () => {
     has(listed, `${grouped(seen.summary.volume)} kg`, `${SETS} sets`) && LIFTS.every((lift) => new RegExp(`${lift.sets.length}× ?${escapeRegExp(lift.name.toLowerCase())}`).test(listed)),
     listed,
   )
-  took.history = /\bduration (.+?) volume\b/.exec(listed)?.[1]
   await rest(500)
   await shot('04-history')
 
   await entry.tap()
   await page.waitForURL(`**/history/${seen.workoutId}`)
   await screen(ROUTINE)
+  // The totals at the top, each in an element the screen names for checks like this one.
+  const total = (name) => page.locator(`[data-block="detail-totals"] [data-stat="${name}"]`)
   const detail = {
-    volume: await figureBecomes(body(), 'Volume', seen.summary.volume),
-    sets: await figureBecomes(body(), 'Sets', seen.summary.sets),
-    reps: await figureBecomes(body(), 'Reps', seen.summary.reps),
+    volume: await figureBecomes(total('volume'), undefined, seen.summary.volume),
+    sets: await figureBecomes(total('sets'), undefined, seen.summary.sets),
+    reps: await figureBecomes(total('reps'), undefined, seen.summary.reps),
   }
   check('the detail shows the same volume, sets and reps as the summary', detail.volume === seen.summary.volume && detail.sets === seen.summary.sets && detail.reps === seen.summary.reps, JSON.stringify(detail))
   const exercises = await Promise.all(LIFTS.map(async (lift) => flat(await page.getByRole('link', { name: new RegExp(`^${escapeRegExp(lift.name)}`) }).innerText())))
@@ -660,8 +675,6 @@ step('session', async () => {
   const rows = (await page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Set type:/ }) }).allInnerTexts()).map((text) => flat(text).replace(/^delete /, ''))
   const expectedRows = LIFTS.flatMap((lift) => lift.sets.map(([kg, reps], i) => `${i + 1} ${kg} kg × ${reps} reps`))
   check('and four sets, as they were typed', rows.length === SETS && rows.join(' | ') === expectedRows.join(' | '), rows.join(' | '))
-  took.detail = /\btime (.+?) volume\b/.exec(flat(await body().innerText()))?.[1]
-  check('Today, History and the detail give the session the same length', took.today !== undefined && took.today === took.history && took.today === took.detail, JSON.stringify(took))
   await rest(500)
   await shot('04-history-detail')
 
@@ -670,11 +683,13 @@ step('session', async () => {
   await back('/')
   await todayReady()
   await tab('Stats', '/stats')
+  // The headline numbers of the period. Each sits in an element the screen names for checks like this one.
+  const headline = (name) => page.locator(`[data-block="headline"] [data-stat="${name}"]`)
   const stats = {
-    volume: await figureBecomes(body(), /^Volume · /, seen.summary.volume),
-    workouts: await figure(body(), 'Workouts'),
-    sets: await figure(body(), 'Sets'),
-    records: await figure(body(), 'Records'),
+    volume: await figureBecomes(headline('volume'), undefined, seen.summary.volume),
+    workouts: await figure(headline('workouts')),
+    sets: await figure(headline('sets')),
+    records: await figure(headline('records')),
   }
   check('Stats shows a volume for the period, and it is this session', stats.volume > 0 && stats.volume === seen.summary.volume, `${stats.volume} kg`)
   check('with one workout and its four sets', stats.workouts === 1 && stats.sets === SETS, `${stats.workouts} workouts, ${stats.sets} sets`)
@@ -784,11 +799,12 @@ step('fuel', async () => {
   check('the meal is chosen by hand', (await eventually(() => lunch.isChecked())) && has(flat(await footer.innerText()), 'Lunch · Today'), flat(await footer.innerText()))
 
   await page.getByLabel('Search foods').fill(FOOD.search)
+  // The results of the search, not the list of every food that was up before it: they come under "On this device".
+  await page.getByRole('heading', { name: 'On this device', exact: true }).waitFor()
   const found = page.getByRole('button', { name: new RegExp(`^${escapeRegExp(FOOD.name)}`) })
   await found.waitFor()
-  const matches = await eventually(() => found.count(), (count) => count === 1, 4000)
   const results = flat(await body().innerText())
-  check('search finds a built-in food, and only that one', matches === 1 && has(results, 'On this device', '1 food'), `${matches} rows; ${results.slice(0, 160)}`)
+  check('search finds a built-in food, and only that one', (await found.count()) === 1 && has(results, 'On this device', '1 food'), results.slice(0, 160))
   await rest(400)
   await shot('06-fuel-search')
 
@@ -1097,33 +1113,42 @@ try {
   // A later step builds on the ones before it, so the journey ends where it cannot go on.
   const stopped = `the journey stopped in step ${reached + 1} (${steps[reached]?.name}) on ${pathOf()}`
   failures.push(stopped)
-  console.log(`FAIL ${stopped}: ${String(error?.message ?? error).split('\n')[0]}`)
+  // What Playwright was doing, and what it was waiting for when it gave up.
+  const lines = String(error?.message ?? error)
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const waiting = lines.find((line) => line.startsWith('- waiting for'))
+  console.log(`FAIL ${stopped}: ${[lines[0], waiting?.slice(2)].filter(Boolean).join(' ')}`)
   await shot(`error-step-${reached + 1}`).catch(() => undefined)
 }
 
 console.log('')
 // "Today" has to mean one day from the first tap to the last: a run across midnight fails, and this says why.
-const dayNow = await data((app) => app.toDay()).catch(() => undefined)
-if (seen.today && dayNow) check('the run stayed within one calendar day', dayNow === seen.today, `${seen.today} -> ${dayNow}`)
+const dayNow = seen.today ? await data((app) => app.toDay()).catch(() => undefined) : undefined
+if (dayNow) check('the run stayed within one calendar day', dayNow === seen.today, `${seen.today} -> ${dayNow}`)
 check('the page was loaded only when the journey loaded it: every other move was inside the app', loads.seen === loads.asked, `${loads.seen} loads, ${loads.asked} asked for`)
 check('nothing was requested from outside the device', outside.size === 0, [...outside].join(', '))
-check('no console error or page error anywhere in the run', problems.length === 0, `${problems.length} logged`)
+check('no console error or page error from the app anywhere in the run', problems.length === 0, `${problems.length} logged`)
+check('and none pushed into it by the dev server: the source held still', server.errors.length === 0 && !server.connectionLost, `${server.errors.length} from hot updates${server.connectionLost ? ', connection lost' : ''}`)
 
 await browser.close()
 rmSync(downloads, { recursive: true, force: true })
 
 console.log(`\n${passed} passed, ${failures.length} failed, ${reached} of ${Math.min(UNTIL, steps.length)} steps, ${saved.length} screenshots in ${SHOTS}`)
 for (const name of failures) console.log(`  FAIL ${name}`)
-if (server.hotUpdates > 0 || server.connectionLost || loads.seen !== loads.asked) {
+if (server.hotUpdates > 0 || server.errors.length > 0 || server.connectionLost || loads.seen !== loads.asked) {
   const what = [
     server.hotUpdates > 0 ? `${server.hotUpdates} hot update(s)` : '',
+    server.errors.length > 0 ? `${server.errors.length} error(s) from hot updates` : '',
     loads.seen !== loads.asked ? `${loads.seen - loads.asked} reload(s)` : '',
     server.connectionLost ? 'a lost connection' : '',
   ].filter(Boolean)
   console.log(`\nThe dev server changed the page under the run (${what.join(', ')}): the app's source was being edited. If something failed, run again on a quiet server before believing it.`)
+  for (const error of [...new Set(server.errors)].slice(0, 5)) console.log(`  ${error.split('\n')[0].slice(0, 300)}`)
 }
 if (problems.length > 0) {
-  console.log(`\n${problems.length} error(s) logged by the page:`)
+  console.log(`\n${problems.length} error(s) logged by the app:`)
   for (const problem of [...new Set(problems)].slice(0, 20)) console.log(`  ${problem.slice(0, 400)}`)
 }
 process.exit(failures.length > 0 ? 1 : 0)

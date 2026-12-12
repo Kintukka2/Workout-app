@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { Program } from '@/data/types'
-import { isValidPosition, nextPosition, programProgress, programSessionCount, sessionsBefore } from './program'
+import { isValidPosition, nextPosition, programProgress, programSessionCount, programTitle, sessionsBefore } from './program'
 
 function program(daysPerWeek: number[]): Pick<Program, 'weeks'> {
   return {
@@ -67,5 +67,22 @@ describe('program positions', () => {
     expect(programProgress(p, { weekIndex: 0, dayIndex: 0 })).toEqual({ done: 0, total: 8, fraction: 0, week: 1, weeks: 3 })
     expect(programProgress(p, { weekIndex: 2, dayIndex: 1 })).toEqual({ done: 7, total: 8, fraction: 0.875, week: 3, weeks: 3 })
     expect(programProgress(program([]), { weekIndex: 0, dayIndex: 0 })).toEqual({ done: 0, total: 0, fraction: 0, week: 0, weeks: 0 })
+  })
+})
+
+describe('program names', () => {
+  it('sets sets-by-reps with the multiplication sign', () => {
+    expect(programTitle('5 x 5 Strength')).toBe('5 × 5 Strength')
+    expect(programTitle('5x5')).toBe('5 × 5')
+    expect(programTitle('German 10X10')).toBe('German 10 × 10')
+    expect(programTitle('3 x 10 x 2')).toBe('3 × 10 × 2')
+  })
+
+  it('leaves every other name alone', () => {
+    expect(programTitle('5 × 5 Strength')).toBe('5 × 5 Strength')
+    expect(programTitle('Upper / Lower')).toBe('Upper / Lower')
+    expect(programTitle('Max effort 2x')).toBe('Max effort 2x')
+    expect(programTitle('Texas Method')).toBe('Texas Method')
+    expect(programTitle('')).toBe('')
   })
 })

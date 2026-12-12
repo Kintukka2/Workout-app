@@ -1,26 +1,27 @@
 /**
  * Wording and number formatting shared by the stats screens: how a set, a
  * record, a period and a chart bucket are written out.
+ *
+ * Number rules, the same on every stats screen:
+ * - A value that was typed (a load, a rep count) prints as it was typed.
+ * - A value that was worked out prints with one fixed precision, so a column
+ *   of them lines up: sets credited to a muscle and estimated 1RMs carry one
+ *   decimal, volumes none.
+ * - A volume is never shortened in text (`11,700 kg`, not `11.7K kg`); only
+ *   chart axes are compact.
+ * - Time is hours and minutes, never decimal hours (`describeDuration()`).
  */
 import type { RecordType, TrackingType, UnitPrefs, WeightUnit, WorkoutSet } from '@/data/types'
-import { diffDays } from '@/domain/dates'
+import { describeDuration, diffDays } from '@/domain/dates'
+import type { StandardLift, StrengthLevel } from '@/domain/standards'
 import type { Change, ExerciseMeasure, MuscleVolume, StatsBucket, StatsWindow } from '@/domain/trainingStats'
 import { STATS_PERIOD_LABELS } from '@/domain/trainingStats'
 import type { VolumeStatus } from '@/domain/volume'
-import {
-  convertWeight,
-  formatCompact,
-  formatDate,
-  formatDayRange,
-  formatDistance,
-  formatDuration,
-  formatNumber,
-  formatWeight,
-} from '@/ui/format'
+import { convertWeight, formatDate, formatDayRange, formatDistance, formatDuration, formatNumber, formatWeight } from '@/ui/format'
 import type { StatDelta } from '@/ui/Stat'
 import type { Tone } from '@/ui/tone'
 
-/** `100 kg × 5`, `+10 kg × 8`, `12 reps`, `1m 15s`: one set, in the user's units. */
+/** `100 kg × 5`, `+10 kg × 8`, `12 reps`, `1 min 15 s`: one set, in the user's units. */
 export function formatSet(
   set: Pick<WorkoutSet, 'weightKg' | 'reps' | 'durationSec' | 'distanceM'>,
   tracking: TrackingType,
@@ -40,7 +41,7 @@ export function formatSet(
     case 'reps_only':
       return repsText
     case 'duration':
-      return formatDuration(set.durationSec ?? 0, 'full')
+      return describeDuration(set.durationSec ?? 0, 's')
     case 'distance_duration':
       return `${formatDistance(set.distanceM ?? 0, units.distance)} · ${formatDuration(set.durationSec ?? 0, 'clock')}`
     case 'weight_distance':
@@ -54,12 +55,22 @@ export const RECORD_SHORT: Record<RecordType, string> = {
   weight: 'Weight',
   volume: 'Set volume',
   reps: 'Reps',
-  session_volume: 'Session volume',
+  session_volume: 'Workout volume',
   duration: 'Time',
   distance: 'Distance',
 }
 
-/** A record's value in the user's units: `112.5 kg`, `12 reps`, `1m 15s`, `5.2 km`. */
+/** An estimated one-rep max: always one decimal, so a column of them lines up. `104.5 kg`, `98.0 kg`. */
+export function formatE1rm(kg: number, unit: WeightUnit): string {
+  return formatWeight(kg, unit, { decimals: 1 })
+}
+
+/** Sets credited to a muscle (a helper counts half) or averaged per week: always one decimal. */
+export function formatSets(sets: number): string {
+  return formatNumber(sets, { decimals: 1 })
+}
+
+/** A record's value in the user's units: `112.5 kg`, `12 reps`, `1 min 15 s`, `5.2 km`. */
 export function formatRecordValue(
   type: RecordType,
   value: number,
@@ -69,14 +80,14 @@ export function formatRecordValue(
     case 'weight':
       return formatWeight(value, units.weight)
     case 'e1rm':
-      return formatWeight(value, units.weight, { maxDecimals: 1 })
+      return formatE1rm(value, units.weight)
     case 'volume':
     case 'session_volume':
-      return formatWeight(value, units.weight, { maxDecimals: 0 })
+      return formatVolume(value, units.weight)
     case 'reps':
       return `${formatNumber(value)} ${value === 1 ? 'rep' : 'reps'}`
     case 'duration':
-      return formatDuration(value, 'full')
+      return describeDuration(value, 's')
     case 'distance':
       return formatDistance(value, units.distance)
   }
@@ -96,15 +107,18 @@ export function formatRecordDetail(
   return undefined
 }
 
-/** A training volume as a number in the user's unit (for `Stat` and `Num`). */
+/** A training volume as a number in the user's unit (for `Num`). */
 export function volumeIn(kg: number, unit: WeightUnit): number {
   return Math.round(convertWeight(kg, unit))
 }
 
-/** `153,185 kg`, or `1.2M kg` once it no longer fits. */
-export function formatVolume(kg: number, unit: WeightUnit, compact = false): string {
+/**
+ * `153,185 kg`: a volume in full, whatever its size, so a column of volumes
+ * compares by its digits. Only past ten million does it turn to `12.3M kg`.
+ */
+export function formatVolume(kg: number, unit: WeightUnit): string {
   const value = convertWeight(kg, unit)
-  return `${compact || value >= 1e7 ? formatCompact(value) : formatNumber(value)} ${unit}`
+  return `${value >= 1e7 ? `${formatNumber(value / 1e6, { decimals: 1 })}M` : formatNumber(value)} ${unit}`
 }
 
 /** `7D`, `4W`, `ALL`: the code that follows a block's eyebrow. */
@@ -153,26 +167,30 @@ export const VOLUME_STATUS_TEXT: Record<VolumeStatus, { label: string; tone: Ton
 }
 
 export const MEASURE_TEXT: Record<ExerciseMeasure, { title: string; chart: string; kind: 'weight' | 'reps' | 'time' | 'distance' }> = {
-  e1rm: { title: 'Estimated 1RM', chart: 'Estimated one-rep max per session', kind: 'weight' },
-  topWeight: { title: 'Top set weight', chart: 'Heaviest working set per session', kind: 'weight' },
-  volume: { title: 'Volume per session', chart: 'Volume per session', kind: 'weight' },
-  bestReps: { title: 'Best set', chart: 'Most reps in one set, per session', kind: 'reps' },
-  totalReps: { title: 'Reps per session', chart: 'Total reps per session', kind: 'reps' },
-  longestHold: { title: 'Longest hold', chart: 'Longest hold per session', kind: 'time' },
-  totalTime: { title: 'Time per session', chart: 'Total time per session', kind: 'time' },
-  distance: { title: 'Distance per session', chart: 'Distance per session', kind: 'distance' },
+  e1rm: { title: 'Estimated 1RM', chart: 'Estimated one-rep max per workout', kind: 'weight' },
+  topWeight: { title: 'Top set weight', chart: 'Heaviest working set per workout', kind: 'weight' },
+  volume: { title: 'Volume per workout', chart: 'Volume per workout', kind: 'weight' },
+  bestReps: { title: 'Best set', chart: 'Most reps in one set, per workout', kind: 'reps' },
+  totalReps: { title: 'Reps per workout', chart: 'Total reps per workout', kind: 'reps' },
+  longestHold: { title: 'Longest hold', chart: 'Longest hold per workout', kind: 'time' },
+  totalTime: { title: 'Time per workout', chart: 'Total time per workout', kind: 'time' },
+  distance: { title: 'Distance per workout', chart: 'Distance per workout', kind: 'distance' },
 }
 
 /**
  * A change against the previous period as a `Stat` delta: a percentage for
  * amounts, a plain difference for counts. Nothing when there is no previous
  * period to compare with.
+ *
+ * Always neutral: more volume or fewer workouts than the period before is a
+ * fact, not a verdict. There is no goal here for the direction to be good or
+ * bad against, so the arrow says which way and the colour says nothing.
  */
 export function deltaOf(change: Change | undefined, as: 'percent' | 'count', label?: string): StatDelta | undefined {
   if (!change) return undefined
-  if (as === 'count') return { value: change.delta, ...(label ? { label } : {}) }
+  if (as === 'count') return { value: change.delta, good: 'neutral', ...(label ? { label } : {}) }
   if (change.percent === undefined) return undefined
-  return { value: change.percent, unit: '%', decimals: Math.abs(change.percent) < 10 ? 1 : 0, ...(label ? { label } : {}) }
+  return { value: change.percent, unit: '%', decimals: Math.abs(change.percent) < 10 ? 1 : 0, good: 'neutral', ...(label ? { label } : {}) }
 }
 
 /** Top of the scale for weekly sets: the band with room above it, widened for anything beyond. */
@@ -181,14 +199,17 @@ export function bandScaleMax(muscles: readonly MuscleVolume[]): number {
   return Math.max(24, Math.ceil((top * 1.08) / 4) * 4)
 }
 
-/** A duration without its empty parts: `45s`, `1m 20s`, `2m`, `1h 30m`. Chart axes and bar caps. */
-export function formatSpan(seconds: number): string {
-  const total = Math.max(0, Math.round(seconds))
-  const h = Math.floor(total / 3600)
-  const m = Math.floor((total % 3600) / 60)
-  const s = total % 60
-  const parts = [h > 0 ? `${h}h` : '', m > 0 ? `${m}m` : '', s > 0 && h === 0 ? `${s}s` : ''].filter(Boolean)
-  return parts.length > 0 ? parts.join(' ') : '0s'
+/**
+ * The muscles to name on the dashboard: those furthest under the target
+ * band, lowest first. Muscles with no sets at all are left out (the small
+ * ones nobody trains directly would fill the list for good); they are counted
+ * beside it instead. When nothing is under the band, the lowest rows are
+ * shown as they stand.
+ */
+export function furthestUnderBand(muscles: readonly MuscleVolume[], limit = 5): { rows: MuscleVolume[]; under: boolean } {
+  const trained = muscles.filter((m) => m.sets > 0).sort((a, b) => a.weeklySets - b.weeklySets)
+  const under = trained.filter((m) => m.status === 'low')
+  return under.length > 0 ? { rows: under.slice(0, limit), under: true } : { rows: trained.slice(0, limit), under: false }
 }
 
 /**
@@ -201,9 +222,28 @@ export function airyLabel(label: string, bars: number): string {
   return bars > 12 ? `${label}   ` : label
 }
 
-/** A recovery time in round terms: `under an hour`, `14h`, `2d`. The model is not finer than that. */
+/** A recovery time in round terms: `under an hour`, `14 h`, `2 days`. The model is not finer than that. */
 export function formatHoursAhead(hours: number): string {
   if (hours < 1) return 'under an hour'
-  if (hours < 48) return `${Math.round(hours)}h`
-  return `${Math.round(hours / 24)}d`
+  if (hours < 48) return `${Math.round(hours)} h`
+  return `${Math.round(hours / 24)} days`
+}
+
+/** The five lifts with a standard, in the words a column heading has room for. */
+export const LIFT_SHORT: Record<StandardLift, string> = {
+  squat: 'Squat',
+  bench: 'Bench',
+  deadlift: 'Deadlift',
+  ohp: 'Overhead',
+  row: 'Row',
+}
+
+/** Strength levels in three or four letters, for a line under a meter. */
+export const LEVEL_SHORT: Record<StrengthLevel, string> = {
+  untrained: 'Untr',
+  beginner: 'Beg',
+  novice: 'Nov',
+  intermediate: 'Int',
+  advanced: 'Adv',
+  elite: 'Elite',
 }

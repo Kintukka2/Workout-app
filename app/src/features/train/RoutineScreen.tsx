@@ -1,10 +1,11 @@
 import { ClipboardList, Copy, Ellipsis, FolderInput, Pencil, Play, Plus, Trash2, Trophy } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useFolders, useNextProgramSession, useRoutine, useSettings, useWorkouts } from '@/data/hooks'
 import { useExercise } from '@/data/library'
 import type { Routine, RoutineExercise, Workout } from '@/data/types'
 import { MUSCLES } from '@/data/types'
+import { durationEstimateParts, routineSessionDurations } from '@/domain/routineDuration'
 import { ExerciseThumb } from '@/features/exercises/ExercisePicker'
 import { BodyMap } from '@/ui/body'
 import { Button } from '@/ui/Button'
@@ -24,14 +25,14 @@ import { ActionSheet, type SheetAction } from './ActionSheet'
 import { weekNote } from './programs'
 import { ACTION_LABELS, isStepUp } from './progressionText'
 import { deleteRoutine, duplicateRoutine } from './routineActions'
-import { entryPlanText, muscleLoads, typicalDurationSec } from './routineMath'
+import { entryPlanText, muscleLoads } from './routineMath'
 import { MoveSheet } from './RoutineSheets'
 import { supersetLetters } from './supersets'
 import { useEntrySuggestion, useTargetFormatters, type WeekModifiers } from './useEntrySuggestion'
 import { useRoutineFacts } from './useRoutineFacts'
 import { useWorkoutStarter } from './useWorkoutStarter'
 
-/** `/train/routine/:id`: what a routine holds, what it trains and how its last sessions went. */
+/** `/train/routine/:id`: what a routine holds, what it trains and how its last workouts went. */
 export function Component() {
   const { id } = useParams()
   const routine = useRoutine(id)
@@ -58,11 +59,11 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<ClipboardList />}
-          title="This routine is gone"
-          body="It may have been deleted. Your workouts from it are still in the history."
+          title="This routine is not here"
+          body="It may have been deleted."
           action={
             <Button asChild>
-              <Link to="/train">Back to Train</Link>
+              <Link to="/train?tab=routines">See routines</Link>
             </Button>
           }
         />
@@ -82,8 +83,8 @@ function RoutineDetail({ routine }: { routine: Routine }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [moving, setMoving] = useState(false)
 
-  const typical = sessions ? typicalDurationSec(sessions, routine.id) : undefined
-  const facts = useRoutineFacts(routine, typical)
+  const past = useMemo(() => (sessions ? routineSessionDurations(sessions, routine.id) : undefined), [sessions, routine.id])
+  const facts = useRoutineFacts(routine, past)
   const folder = folders?.find((item) => item.id === routine.folderId)
 
   // When this routine is the running program's next day, it starts as that day,
@@ -163,10 +164,14 @@ function RoutineDetail({ routine }: { routine: Routine }) {
     >
       <div className="stagger flex flex-col gap-4 pb-2">
         <Card padding="none">
-          <dl className="grid grid-cols-4 divide-x divide-line">
+          {/* Four equal columns, unless a long estimate needs more of the row than its quarter. */}
+          <dl className="grid grid-cols-[minmax(min-content,1fr)_minmax(0,1fr)_minmax(min-content,1fr)_minmax(0,1fr)] divide-x divide-line">
             <Fact label="Exercises" value={formatNumber(routine.exercises.length)} />
             <Fact label="Sets" value={formatNumber(facts?.sets.working ?? 0)} />
-            <Fact label={facts?.durationIsMeasured ? 'Usually' : 'About'} value={facts && facts.sets.working > 0 ? formatDuration(facts.durationSec) : '–'} />
+            <Fact
+              label={facts?.duration.basis === 'history' ? 'Usually' : 'Time'}
+              value={facts && facts.sets.working > 0 ? <Estimate seconds={facts.duration.seconds} /> : '–'}
+            />
             <Fact label="Last" value={routine.lastPerformedAt ? formatRelativeTime(routine.lastPerformedAt).replace(' ago', '') : 'Never'} />
           </dl>
         </Card>
@@ -231,7 +236,7 @@ function RoutineDetail({ routine }: { routine: Routine }) {
             </Card>
 
             <section>
-              <SectionHeader eyebrow="Exercises" trailing={<span className="tick">Next session</span>} />
+              <SectionHeader eyebrow="Exercises" trailing={<span className="tick">Next workout</span>} />
               <List inset="leading">
                 {routine.exercises.map((entry) => (
                   <ExerciseTargetRow key={entry.id} entry={entry} letter={letters.get(entry.id)} modifiers={modifiers} />
@@ -241,7 +246,7 @@ function RoutineDetail({ routine }: { routine: Routine }) {
           </>
         )}
 
-        <RecentSessions sessions={sessions} />
+        <RecentWorkouts sessions={sessions} />
       </div>
 
       <ActionSheet open={menuOpen} onOpenChange={setMenuOpen} title={routine.name} actions={actions} />
@@ -250,12 +255,30 @@ function RoutineDetail({ routine }: { routine: Routine }) {
   )
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col-reverse px-3 py-3.5 first:pl-4 last:pr-4">
       <dt className="tick mt-1.5 truncate">{label}</dt>
       <dd className="display truncate text-2xl leading-none text-fg">{value}</dd>
     </div>
+  )
+}
+
+/** An estimated length in display type, its units set small beside the numbers: `≈ 58 min`, `≈ 1 h 35 min`. */
+function Estimate({ seconds }: { seconds: number }) {
+  const { hours, minutes } = durationEstimateParts(seconds)
+  return (
+    <span data-estimate>
+      ≈ {hours > 0 ? hours : minutes}
+      <span className="unit ml-1">{hours > 0 ? 'h' : 'min'}</span>
+      {hours > 0 && minutes > 0 ? (
+        <>
+          {' '}
+          {minutes}
+          <span className="unit ml-1">min</span>
+        </>
+      ) : null}
+    </span>
   )
 }
 
@@ -325,7 +348,7 @@ function ExerciseTargetRow({ entry, letter, modifiers }: ExerciseTargetRowProps)
   )
 }
 
-function RecentSessions({ sessions }: { sessions: Workout[] | undefined }) {
+function RecentWorkouts({ sessions }: { sessions: Workout[] | undefined }) {
   const { units } = useSettings()
   if (sessions === undefined) return null
   const volumes = [...sessions].reverse().map((session) => session.totals.volumeKg)
@@ -334,12 +357,12 @@ function RecentSessions({ sessions }: { sessions: Workout[] | undefined }) {
   return (
     <section>
       <SectionHeader
-        eyebrow="Recent sessions"
-        trailing={showTrend ? <Sparkline data={volumes} width={88} height={24} label="Volume of recent sessions, oldest first" /> : undefined}
+        eyebrow="Recent workouts"
+        trailing={showTrend ? <Sparkline data={volumes} width={88} height={24} label="Volume of recent workouts, oldest first" /> : undefined}
       />
       {sessions.length === 0 ? (
         <p className="rounded-lg border border-dashed border-line-strong px-4 py-4 text-sm text-pretty text-fg-2">
-          Not performed yet. The first session sets the weights the next ones build on.
+          Not done yet. The first workout sets the weights the next ones build on.
         </p>
       ) : (
         <List>
@@ -356,14 +379,20 @@ function RecentSessions({ sessions }: { sessions: Workout[] | undefined }) {
                 .filter((part) => part !== undefined)
                 .join(' · ')}
               trailing={
-                session.totals.prs > 0 ? (
-                  <StatusPill tone="mint" size="sm" icon={<Trophy />}>
-                    {session.totals.prs}
-                  </StatusPill>
-                ) : session.deload ? (
-                  <StatusPill size="sm" dot={false}>
-                    Lighter
-                  </StatusPill>
+                session.deload || session.totals.prs > 0 ? (
+                  <span className="flex items-center gap-1.5">
+                    {session.deload ? (
+                      <StatusPill size="sm" dot={false}>
+                        Deload
+                      </StatusPill>
+                    ) : null}
+                    {/* A record is lime wherever it shows. */}
+                    {session.totals.prs > 0 ? (
+                      <StatusPill tone="accent" size="sm" icon={<Trophy />}>
+                        <span aria-label={formatCount(session.totals.prs, 'record')}>{formatNumber(session.totals.prs)}</span>
+                      </StatusPill>
+                    ) : null}
+                  </span>
                 ) : undefined
               }
             />

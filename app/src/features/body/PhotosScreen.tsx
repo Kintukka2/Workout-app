@@ -5,8 +5,9 @@ import { usePhotos, useSettings } from '@/data/hooks'
 import { bodyRepo, photosRepo } from '@/data/repos'
 import { PHOTO_POSES, type Day, type PhotoPose, type ProgressPhoto } from '@/data/types'
 import { dayAt } from '@/domain/dates'
-import { Button, Card, Chip, ChipRow, EmptyState, Screen, SectionHeader, SegmentedControl, Sheet, Skeleton, SkeletonGroup, TextField, cn, haptics, toast, useToday } from '@/ui'
+import { Button, Card, Chip, ChipRow, DayField, EmptyState, Screen, SectionHeader, SegmentedControl, Sheet, Skeleton, SkeletonGroup, cn, haptics, toast, useToday } from '@/ui'
 import { formatCount, formatDate, formatWeight } from '@/ui/format'
+import { CaptionUnit } from './components/parts'
 import { useObjectUrl } from './components/useObjectUrl'
 import { preparePhoto } from './components/photoImage'
 
@@ -103,7 +104,11 @@ function DaySection({ day, photos, onOpen }: { day: Day; photos: ProgressPhoto[]
     <div style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 220px' }}>
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <span className="eyebrow">{formatDate(day, 'medium')}</span>
-        {weight !== undefined ? <span className="tick">{formatWeight(weight, unit, { maxDecimals: 1 })}</span> : null}
+        {weight !== undefined ? (
+          <span className="tick">
+            {formatWeight(weight, unit, { maxDecimals: 1, unit: false })} <CaptionUnit>{unit}</CaptionUnit>
+          </span>
+        ) : null}
       </div>
       <div className="grid grid-cols-3 gap-1.5">
         {photos.map((photo) => (
@@ -306,6 +311,7 @@ function PickTile({ photo, selected, disabled, onPick }: { photo: ProgressPhoto;
 // ── Add ────────────────────────────────────────────────────────────────────
 
 function AddSheet({ open, onOpenChange, today }: { open: boolean; onOpenChange: (open: boolean) => void; today: Day }) {
+  const { weekStartsOn } = useSettings()
   const [pose, setPose] = useState<PhotoPose>('front')
   const [day, setDay] = useState<Day>(today)
   const [busy, setBusy] = useState(false)
@@ -348,7 +354,7 @@ function AddSheet({ open, onOpenChange, today }: { open: boolean; onOpenChange: 
           <div className="mb-1.5 text-sm font-medium text-fg-2">Pose</div>
           <SegmentedControl label="Pose" value={pose} onChange={setPose} options={POSE_OPTIONS} />
         </div>
-        <TextField label="Date" type="date" value={day} max={today} onChange={(value) => value && setDay(value)} />
+        <DayField label="Date" title="Day of the photo" value={day} onChange={setDay} nested weekStartsOn={weekStartsOn} />
         <div className="grid grid-cols-2 gap-3">
           <Button variant="primary" loading={busy} leading={<Camera className="size-5" />} onClick={() => camera.current?.click()}>
             Camera

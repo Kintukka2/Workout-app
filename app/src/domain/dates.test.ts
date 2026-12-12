@@ -8,7 +8,9 @@ import {
   dayEnd,
   dayStart,
   dayToDate,
+  describeDuration,
   diffDays,
+  durationParts,
   eachDay,
   endOfMonth,
   endOfWeek,
@@ -115,5 +117,39 @@ describe('dates', () => {
     expect(secondsBetween(5000, 1000)).toBe(0)
     expect(splitDuration(3725)).toEqual({ hours: 1, minutes: 2, seconds: 5 })
     expect(splitDuration(-4)).toEqual({ hours: 0, minutes: 0, seconds: 0 })
+  })
+
+  it('writes the time a workout took, and totals, in hours and minutes', () => {
+    expect(describeDuration(137_520)).toBe('38 h 12 min')
+    expect(describeDuration(18_900)).toBe('5 h 15 min')
+    expect(describeDuration(2760)).toBe('46 min')
+    // An empty part after a larger one is left out, and minutes are rounded.
+    expect(describeDuration(18_000)).toBe('5 h')
+    expect(describeDuration(3599)).toBe('1 h')
+    expect(describeDuration(3629)).toBe('1 h')
+    expect(describeDuration(3631)).toBe('1 h 1 min')
+    // Under a minute is still a minute; nothing at all is nothing.
+    expect(describeDuration(20)).toBe('1 min')
+    expect(describeDuration(0)).toBe('0 min')
+    expect(describeDuration(-5)).toBe('0 min')
+    expect(describeDuration(Number.NaN)).toBe('0 min')
+    expect(durationParts(137_520)).toEqual([
+      { value: 38, unit: 'h' },
+      { value: 12, unit: 'min' },
+    ])
+    expect(durationParts(2760)).toEqual([{ value: 46, unit: 'min' }])
+  })
+
+  it('keeps the seconds of a set or a hold until the hour', () => {
+    expect(describeDuration(45, 's')).toBe('45 s')
+    expect(describeDuration(75, 's')).toBe('1 min 15 s')
+    expect(describeDuration(120, 's')).toBe('2 min')
+    expect(describeDuration(0, 's')).toBe('0 s')
+    expect(describeDuration(3599, 's')).toBe('59 min 59 s')
+    expect(describeDuration(3725, 's')).toBe('1 h 2 min')
+    expect(durationParts(75, 's')).toEqual([
+      { value: 1, unit: 'min' },
+      { value: 15, unit: 's' },
+    ])
   })
 })

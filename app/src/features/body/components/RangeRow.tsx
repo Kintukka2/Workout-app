@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import type { UnitPrefs } from '@/data/types'
 import { RangeBar, type RangeZone } from '@/ui/charts'
 import { formatNumber } from '@/ui/format'
-import { betterOf, flagOf, numberAt, rangeOf } from '../scan/derive'
+import { betterOf, flagOf, numberAt, rangeOf, readName } from '../scan/derive'
 import { fieldById, toDisplay, unitText } from '../scan/fields'
 import type { ScanDoc, StoredScan } from '../scan/model'
 import { FlagPill } from './parts'
@@ -55,6 +55,7 @@ export function RangeRow({ scan, fieldId, units, label, extra }: { scan: ScanDoc
   const value = show(stored)
   const unit = unitText(field.unit, units)
   const fmt = (v: number) => formatNumber(v, { maxDecimals: field.decimals })
+  const name = label ?? readName(fieldId, scan.source).name
 
   const levels = !range && fieldId === 'visceralFatLevel' && scan.source === 'evolt'
   const scale = levels
@@ -69,7 +70,7 @@ export function RangeRow({ scan, fieldId, units, label, extra }: { scan: ScanDoc
   return (
     <div className="py-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="min-w-0 truncate text-sm text-fg-2">{label ?? field.label}</span>
+        <span className="min-w-0 truncate text-sm text-fg-2">{name}</span>
         <span className="flex shrink-0 items-baseline gap-2">
           {flag ? <FlagPill flag={flag} better={better} className="translate-y-[-1px]" /> : null}
           <span className="text-base font-semibold text-fg tabular-nums">
@@ -82,7 +83,7 @@ export function RangeRow({ scan, fieldId, units, label, extra }: { scan: ScanDoc
       {scale ? (
         <RangeBar
           className="mt-2"
-          label={label ?? field.label}
+          label={name}
           value={value * zoom}
           zones={scale.zones.map((zone) => ({ ...zone, to: zone.to * zoom }))}
           min={scale.min * zoom}

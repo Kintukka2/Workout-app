@@ -1086,7 +1086,16 @@ isInRange(day: Day, range: DayRange): boolean
 ageFromBirthYear(birthYear: number, now?: Ts): number
 secondsBetween(from: Ts, to: Ts): number  // never negative
 splitDuration(totalSec: number): { hours: number; minutes: number; seconds: number }
+durationParts(totalSec: number, smallest?: 'min' | 's'): DurationPart[]  // { value, unit } with unit h, min or s: the numbers a duration is written with
+describeDuration(totalSec: number, smallest?: 'min' | 's'): string  // "38 h 12 min", "46 min"; with 's', "1 min 15 s"
 ```
+
+`describeDuration()` is how a length of time is written out: hours and minutes,
+never decimal hours, and a zero part after a larger one is dropped (`5 h`).
+The default is for the time a workout took and for totals (whole minutes; under
+a minute counts as one). `'s'` is for one set or hold and keeps the seconds
+until the hour. Use `durationParts()` where the numbers and their units are
+set in different type.
 
 Constants: `MS_PER_SECOND`, `MS_PER_MINUTE`, `MS_PER_HOUR`, `MS_PER_DAY`. Day
 arithmetic works on calendar fields, so it is right across daylight-saving
@@ -1391,6 +1400,7 @@ over the catalogue's.
 ### `@/domain/program`
 
 ```ts
+programTitle(name: string): string  // a program's name as shown: "5 x 5 Strength" reads "5 × 5 Strength"
 programSessionCount(program: Pick<Program, 'weeks'>): number
 isValidPosition(program: Pick<Program, 'weeks'>, position: ProgramPosition): boolean
 nextPosition(program: Pick<Program, 'weeks'>, position: ProgramPosition): ProgramPosition & { wrapped: boolean }  // wrapped: back at the start

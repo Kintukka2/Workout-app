@@ -85,9 +85,9 @@ export default function HologramCanvas(props: HologramCanvasProps) {
         onLost: () => latest.current.onFail('lost'),
       })
     } catch (error) {
-      // No context is an expected case. Anything else, rejected shaders included, should be seen while developing.
-      const expected = error instanceof HologramUnavailable && error.message === 'WebGL 2 is not available'
-      if (!expected && import.meta.env.DEV) console.error(error)
+      // No context is an ordinary case. Anything else, rejected shaders included, should be seen while developing.
+      const ordinary = error instanceof HologramUnavailable && error.cause === 'context'
+      if (!ordinary && import.meta.env.DEV) console.error(error)
       latest.current.onFail('unavailable')
     }
     return () => {

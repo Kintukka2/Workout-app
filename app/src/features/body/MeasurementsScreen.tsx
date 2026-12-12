@@ -8,11 +8,11 @@ import { navyBodyFatPct, waistToHeight } from '@/domain/bodycomp'
 import { dayStart, isDay } from '@/domain/dates'
 import { measurementSeries, type DayValue } from '@/domain/trend'
 import { fromDisplayLength, round, toDisplayLength } from '@/domain/units'
-import { Button, Card, EmptyState, List, Screen, SectionHeader, Sheet, Skeleton, SkeletonGroup, SkeletonRow, TextField, haptics, toast, useToday } from '@/ui'
+import { Button, Card, DayField, EmptyState, List, Screen, SectionHeader, Sheet, Skeleton, SkeletonGroup, SkeletonRow, TextField, haptics, toast, useToday } from '@/ui'
 import { Sparkline } from '@/ui/charts'
 import { formatDate, formatLength, formatNumber, formatRelativeDay } from '@/ui/format'
-import { Change, Fact } from './components/parts'
-import { TrendChart, type TrendSeries } from './components/TrendChart'
+import { CaptionUnit, Change, Fact } from './components/parts'
+import { monthTick, TrendChart, type TrendSeries } from './components/TrendChart'
 
 /** A place the tape goes: one site, or a left and right pair shown together. */
 interface Spot {
@@ -109,7 +109,7 @@ export function Component() {
       )}
 
       <SpotSheet spot={open} series={series} unit={unit} onClose={() => setOpen(null)} />
-      <MeasureForm open={adding} onOpenChange={setAdding} entries={measured} unit={unit} today={today} />
+      <MeasureForm open={adding} onOpenChange={setAdding} entries={measured} unit={unit} today={today} weekStartsOn={settings.weekStartsOn} />
     </Screen>
   )
 }
@@ -158,13 +158,14 @@ function SpotRow({ spot: s, series, unit, onOpen }: { spot: Spot; series: Map<Me
               <span key={site} className="whitespace-nowrap">
                 {sideOf(site) ? <span className="tick mr-1">{sideOf(site)}</span> : null}
                 <span className="font-medium text-fg tabular-nums">{formatLength(last.value, unit, { decimals: 1 })}</span>
-                {before ? <Change value={toDisplayLength(last.value - before.value, unit)} className="ml-1.5 text-xs" /> : null}
+                {before ? <Change value={toDisplayLength(last.value - before.value, unit)} unit={` ${unit}`} className="ml-1.5 text-xs" /> : null}
               </span>
             )
           })}
         </span>
       </span>
-      {points.length > 1 ? <Sparkline width={72} data={points.map((point) => point.value)} height={30} tone="accent" /> : null}
+      {/* The line is context; only its last point, the figure beside it, is lit. */}
+      {points.length > 1 ? <Sparkline width={72} data={points.map((point) => point.value)} height={30} /> : null}
     </button>
   )
 }
@@ -178,12 +179,13 @@ function SpotSheet({ spot: s, series, unit, onClose }: { spot: Spot | null; seri
 
   const chart = useMemo<TrendSeries[]>(() => {
     if (!current) return []
-    const tones = ['accent', 'violet'] as const
+    // One side leads in lime; the other is drawn in neutral, with rings for dots, so the two differ by more than colour.
     return current.sites
       .map((site, index) => ({
         id: site,
         label: current.sites.length > 1 ? (MEASUREMENT_SITE_INFO[site].side === 'left' ? 'Left' : 'Right') : current.label,
-        tone: tones[index],
+        tone: index === 0 ? ('accent' as const) : ('neutral' as const),
+        hollow: index > 0,
         dots: true,
         data: (series.get(site) ?? []).map((point) => ({ x: dayStart(point.day), y: round(toDisplayLength(point.value, unit), 1) })),
       }))
@@ -202,7 +204,7 @@ function SpotSheet({ spot: s, series, unit, onClose }: { spot: Spot | null; seri
       {current ? (
         <>
           {chart.some((line) => line.data.length > 1) ? (
-            <TrendChart height={210} curve="linear" label={`${current.label} over time`} unit={unit} formatY={(value) => formatNumber(value, { decimals: 1 })} formatX={(x) => formatDate(x, 'monthShort')} formatReadoutX={(x) => formatDate(x, 'medium')} series={chart} />
+            <TrendChart height={210} curve="linear" label={`${current.label} over time`} unit={unit} formatY={(value) => formatNumber(value, { decimals: 1 })} formatX={monthTick} formatReadoutX={(x) => formatDate(x, 'medium')} series={chart} />
           ) : (
             <p className="text-sm text-fg-2">One measurement so far. The chart appears from the second.</p>
           )}
@@ -212,7 +214,8 @@ function SpotSheet({ spot: s, series, unit, onClose }: { spot: Spot | null; seri
                 <th className="py-2 text-left font-medium">Date</th>
                 {current.sites.map((site) => (
                   <th key={site} className="py-2 pl-3 text-right font-medium">
-                    {current.sites.length > 1 ? (MEASUREMENT_SITE_INFO[site].side === 'left' ? 'Left' : 'Right') : unit}
+                    {/* A column of one site is headed by its unit, which keeps its case. */}
+                    {current.sites.length > 1 ? MEASUREMENT_SITE_INFO[site].side === 'left' ? 'Left' : 'Right' : <CaptionUnit>{unit}</CaptionUnit>}
                   </th>
                 ))}
               </tr>
@@ -252,7 +255,21 @@ function typedFor(entries: readonly BodyEntry[], day: Day, unit: LengthUnit): Pa
 }
 
 /** The form for one day's measurements. A day that already has some opens with them filled in. */
-function MeasureForm({ open, onOpenChange, entries, unit, today }: { open: boolean; onOpenChange: (open: boolean) => void; entries: BodyEntry[]; unit: LengthUnit; today: Day }) {
+function MeasureForm({
+  open,
+  onOpenChange,
+  entries,
+  unit,
+  today,
+  weekStartsOn,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  entries: BodyEntry[]
+  unit: LengthUnit
+  today: Day
+  weekStartsOn: 0 | 1
+}) {
   const [day, setDay] = useState<Day>(today)
   const [typed, setTyped] = useState<Partial<Record<MeasurementSite, string>>>({})
   const [wasOpen, setWasOpen] = useState(false)
@@ -343,7 +360,7 @@ function MeasureForm({ open, onOpenChange, entries, unit, today }: { open: boole
       }
     >
       <div className="flex flex-col gap-6 pb-2">
-        <TextField label="Date" type="date" value={day} max={today} onChange={(value) => value && changeDay(value)} />
+        <DayField label="Date" title="Day of the measurements" value={day} onChange={changeDay} nested weekStartsOn={weekStartsOn} />
         {GROUPS.map((group) => (
           <fieldset key={group.title} className="flex flex-col gap-4">
             <legend className="eyebrow mb-3">{group.title}</legend>

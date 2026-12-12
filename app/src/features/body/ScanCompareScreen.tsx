@@ -2,15 +2,15 @@ import { ArrowLeftRight, TriangleAlert } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useScans, useSettings } from '@/data/hooks'
-import { SCAN_METRICS, SCAN_SOURCE_LABELS, type BodyScan, type UnitPrefs } from '@/data/types'
+import { SCAN_METRICS, SCAN_SOURCE_LABELS, type BodyScan, type ScanMetricInfo, type UnitPrefs } from '@/data/types'
 import { compareScans, FFMI_CATEGORY_LABELS, ffmiCategory, scanCore, type CompositionChange, type ScanDelta } from '@/domain/bodycomp'
 import { Button, Card, EmptyState, Screen, SectionHeader, SegmentedControl, Select, Skeleton, SkeletonGroup, StatusPill } from '@/ui'
 import { formatCount, formatDate, formatNumber } from '@/ui/format'
 import type { Tone } from '@/ui/tone'
-import { Change, Fact } from './components/parts'
+import { CaptionUnit, Change, Fact } from './components/parts'
 import { SegmentFigure } from './components/SegmentFigure'
-import { changeSummary, ffmiOf, numberAt, previousScan } from './scan/derive'
-import { changeDecimals, fieldById, formatField, toDisplay, unitText } from './scan/fields'
+import { changeSummary, ffmiOf, numberAt, previousScan, readName } from './scan/derive'
+import { changeDecimals, formatField, SECTION_LABELS, toDisplay, unitText, VALUE_FIELDS, type FieldDef, type FieldSection } from './scan/fields'
 import { scanMethod } from './scan/model'
 import { changeSegments, type Tissue } from './scan/segments'
 
@@ -175,7 +175,7 @@ function LeanVersusFat({ delta, units }: { delta: ScanDelta; units: Units }) {
                 </div>
                 {row.rate !== undefined ? (
                   <div className="tick mt-1.5">
-                    {formatNumber(show(row.rate), { decimals: 2, sign: true })} {unit} per week
+                    {formatNumber(show(row.rate), { decimals: 2, sign: true })} <CaptionUnit>{unit}</CaptionUnit> per week
                   </div>
                 ) : null}
               </div>
@@ -257,15 +257,26 @@ function Ffmi({ a, b, profileHeightCm, sex }: { a: BodyScan; b: BodyScan; profil
   )
 }
 
+const METRIC_BY_KEY = new Map<string, ScanMetricInfo>(SCAN_METRICS.map((metric) => [metric.key, metric]))
+
+/**
+ * Every measurement both scans can be compared on, under the headings and in
+ * the order the report of one scan uses, with the same names.
+ */
 function DeltaTable({ a, b, units }: { a: BodyScan; b: BodyScan; units: Units }) {
-  const rows = SCAN_METRICS.flatMap((metric) => {
-    const field = fieldById(metric.key)
-    const before = numberAt(a, metric.key)
-    const after = numberAt(b, metric.key)
-    if (!field || metric.key === 'heightCm' || (before === undefined && after === undefined)) return []
-    return [{ metric, field, before, after }]
-  })
-  if (rows.length === 0) return null
+  // A name that depends on the source is used only when both scans share the source.
+  const source = a.source === b.source ? a.source : undefined
+  const groups = new Map<FieldSection, { metric: ScanMetricInfo; field: FieldDef; before: number | undefined; after: number | undefined }[]>()
+  for (const field of VALUE_FIELDS) {
+    const metric = METRIC_BY_KEY.get(field.id)
+    const before = numberAt(a, field.id)
+    const after = numberAt(b, field.id)
+    if (!metric || metric.key === 'heightCm' || (before === undefined && after === undefined)) continue
+    // Weight leads the composition, as it does on the report.
+    const section = field.section === 'basics' ? 'composition' : field.section
+    groups.set(section, [...(groups.get(section) ?? []), { metric, field, before, after }])
+  }
+  if (groups.size === 0) return null
   const cell = 'py-2.5 pl-2 text-right tabular-nums whitespace-nowrap'
   return (
     <section>
@@ -274,31 +285,40 @@ function DeltaTable({ a, b, units }: { a: BodyScan; b: BodyScan; units: Units })
         <table className="w-full text-sm">
           <thead>
             <tr className="tick">
-              <th className="py-2.5 text-left font-medium">Metric</th>
+              <th className="py-2.5 text-left font-medium">Measurement</th>
               <th className={`${cell} font-medium`}>{formatDate(a.day, 'short')}</th>
               <th className={`${cell} font-medium`}>{formatDate(b.day, 'short')}</th>
               <th className={`${cell} font-medium`}>Change</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line border-t border-line">
-            {rows.map(({ metric, field, before, after }) => {
-              const unit = unitText(field.unit, units)
-              const change = before !== undefined && after !== undefined ? toDisplay(field.unit, after - before, units) : undefined
-              return (
-                <tr key={metric.key}>
-                  <th scope="row" className="w-full max-w-0 py-2.5 text-left font-normal text-fg-2">
-                    <span className="block truncate">{metric.short}</span>
-                    {unit ? <span className="unit block text-fg-3">{unit}</span> : null}
-                  </th>
-                  <td className={`${cell} text-fg-2`}>{formatField(field, before, units)}</td>
-                  <td className={`${cell} font-medium text-fg`}>{formatField(field, after, units)}</td>
-                  <td className={cell}>
-                    <Change value={change} decimals={changeDecimals(field)} better={metric.better} />
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
+          {[...groups].map(([section, rows]) => (
+            <tbody key={section} className="divide-y divide-line border-t border-line" data-section={section}>
+              <tr>
+                <th colSpan={4} scope="rowgroup" className="eyebrow pt-4 pb-2 text-left font-medium text-fg">
+                  {SECTION_LABELS[section]}
+                </th>
+              </tr>
+              {rows.map(({ metric, field, before, after }) => {
+                const unit = unitText(field.unit, units)
+                const { name, code } = readName(metric.key, source)
+                const change = before !== undefined && after !== undefined ? toDisplay(field.unit, after - before, units) : undefined
+                return (
+                  <tr key={metric.key} data-metric={metric.key}>
+                    <th scope="row" className="w-full max-w-0 py-2.5 text-left font-normal text-fg-2">
+                      <span className="block truncate">{name}</span>
+                      {/* The unit, and the abbreviation a printed report uses for the same thing. */}
+                      {unit || code ? <span className="unit block truncate">{[code, unit].filter(Boolean).join(' · ')}</span> : null}
+                    </th>
+                    <td className={`${cell} text-fg-2`}>{formatField(field, before, units)}</td>
+                    <td className={`${cell} font-medium text-fg`}>{formatField(field, after, units)}</td>
+                    <td className={cell}>
+                      <Change value={change} decimals={changeDecimals(field)} better={metric.better} />
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          ))}
         </table>
       </Card>
     </section>

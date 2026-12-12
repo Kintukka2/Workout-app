@@ -7,10 +7,9 @@ import { scanCore } from '@/domain/bodycomp'
 import { useUiPref } from '@/state'
 import { Button, Card, Chip, ChipRow, EmptyState, IconButton, IconTile, List, ListRow, Screen, Sheet, SkeletonGroup, SkeletonRow, Skeleton, haptics } from '@/ui'
 import { formatCount, formatDate, formatNumber } from '@/ui/format'
-import { toneVar } from '@/ui/tone'
-import { Change, SourceBadge } from './components/parts'
-import { TrendChart, type TrendSeries } from './components/TrendChart'
-import { METHOD_TONE, numberAt, previousScan, TREND_METRICS, type TrendMetric } from './scan/derive'
+import { Change, MethodMark, SourceBadge } from './components/parts'
+import { monthTick, TrendChart, type TrendSeries } from './components/TrendChart'
+import { leadMethod, METHOD_MARK, numberAt, previousScan, readName, TREND_METRICS, type TrendMetric } from './scan/derive'
 import { changeDecimals, formatField, toDisplay, unitText } from './scan/fields'
 import { METHOD_NOTE, SCAN_METHOD_LABELS, scanMethod, type ScanMethod } from './scan/model'
 
@@ -31,13 +30,16 @@ export function Component() {
   const metrics = useMemo(() => TREND_METRICS.filter((metric) => (scans ?? []).some((scan) => numberAt(scan, metric.key) !== undefined)), [scans])
   const metric: TrendMetric | undefined = metrics.find((m) => m.key === (picked ?? stored)) ?? metrics[0]
 
+  // The method of the newest scan is the highlighted series; the other is context. Each keeps the shape of its mark.
+  const lead = leadMethod(scans ?? [])
   const series = useMemo<TrendSeries[]>(() => {
     if (!scans || !metric) return []
-    return METHODS.map((method) => ({
+    return [lead, ...METHODS.filter((method) => method !== lead)].map((method) => ({
       id: method,
       label: SCAN_METHOD_LABELS[method],
-      tone: METHOD_TONE[method],
+      tone: method === lead ? ('accent' as const) : ('neutral' as const),
       dots: true,
+      hollow: METHOD_MARK[method] === 'ring',
       data: scans
         .filter((scan) => scanMethod(scan.source) === method)
         .map((scan) => ({ x: scan.ts, y: numberAt(scan, metric.key) }))
@@ -45,7 +47,7 @@ export function Component() {
         .map((point) => ({ x: point.x, y: toDisplay(metric.field.unit, point.y, units) }))
         .reverse(),
     })).filter((s) => s.data.length > 0)
-  }, [scans, metric, units])
+  }, [scans, metric, units, lead])
 
   const choose = (key: string) => {
     setPicked(key)
@@ -99,6 +101,8 @@ export function Component() {
   const beforeValue = before && metric ? numberAt(before, metric.key) : undefined
   const bothMethods = METHODS.every((method) => scans.some((scan) => scanMethod(scan.source) === method))
   const unit = metric ? unitText(metric.field.unit, units) : ''
+  // A change in a percentage is in points; an index or a score has no unit to repeat.
+  const changeUnit = unit === '%' ? ' pt' : unit ? ` ${unit}` : ''
 
   return (
     <Screen
@@ -134,7 +138,7 @@ export function Component() {
             <Card padding="md">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="eyebrow truncate">{metric.field.label}</div>
+                  <div className="eyebrow truncate">{readName(metric.key, focus?.source).name}</div>
                   <div className="mt-2 flex items-baseline gap-1.5">
                     <span className="display text-4xl leading-none text-fg">{formatField(metric.field, focusValue, units)}</span>
                     {unit ? <span className="unit">{unit}</span> : null}
@@ -150,8 +154,8 @@ export function Component() {
               <div className="mt-2 min-h-4 text-xs">
                 {focusValue !== undefined && beforeValue !== undefined && before ? (
                   <>
-                    <Change value={toDisplay(metric.field.unit, focusValue - beforeValue, units)} decimals={changeDecimals(metric.field)} better={metric.better} />
-                    <span className="ml-1 text-fg-2">since {formatDate(before.day, 'short')}</span>
+                    <Change value={toDisplay(metric.field.unit, focusValue - beforeValue, units)} unit={changeUnit} decimals={changeDecimals(metric.field)} better={metric.better} />
+                    <span className="ml-1 text-fg-2">since {formatDate(before.day, 'auto')}</span>
                   </>
                 ) : (
                   <span className="text-fg-2">First scan with this value</span>
@@ -162,21 +166,31 @@ export function Component() {
                 className="mt-1"
                 height={220}
                 curve="linear"
-                label={`${metric.field.label} across ${formatCount(withMetric.length, 'scan')}`}
+                label={`${readName(metric.key).name} across ${formatCount(withMetric.length, 'scan')}`}
                 unit={unit}
                 formatY={(value) => formatNumber(value, { maxDecimals: Math.min(metric.field.decimals, 1) })}
-                formatX={(x) => formatDate(x, 'monthShort')}
+                formatX={monthTick}
                 formatReadoutX={(x) => formatDate(x, 'medium')}
                 series={series}
-                legend={series.length > 1}
+                legend={false}
                 onScrub={setScrubbed}
               />
+              {series.length > 1 ? (
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5" aria-label="Methods">
+                  {series.map((s) => (
+                    <li key={s.id} className="tick flex items-center gap-1.5">
+                      <MethodMark method={s.id as ScanMethod} lead={s.id === lead} />
+                      {s.label}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {bothMethods ? <p className="mt-3 text-xs text-pretty text-fg-2">{METHOD_NOTE}</p> : null}
             </Card>
           </>
         ) : null}
 
-        <Timeline scans={scans} metric={metric} />
+        <Timeline scans={scans} metric={metric} lead={lead} />
       </div>
 
       <Sheet open={adding} onOpenChange={setAdding} title="Add a scan">
@@ -216,9 +230,10 @@ export function Component() {
 }
 
 /** Scans on a rail, newest first, a year heading where the year changes. */
-function Timeline({ scans, metric }: { scans: BodyScan[]; metric: TrendMetric | undefined }) {
+function Timeline({ scans, metric, lead }: { scans: BodyScan[]; metric: TrendMetric | undefined; lead: ScanMethod }) {
   const { units } = useSettings()
   // A year heading goes above the first scan of each year.
+  const unit = metric ? unitText(metric.field.unit, units) : ''
   const firstOfYear = new Set(scans.filter((scan, index) => index === 0 || scan.day.slice(0, 4) !== scans[index - 1].day.slice(0, 4)).map((scan) => scan.id))
   return (
     <section aria-label="Timeline">
@@ -233,17 +248,16 @@ function Timeline({ scans, metric }: { scans: BodyScan[]; metric: TrendMetric | 
           const heading = firstOfYear.has(scan.id) ? scan.day.slice(0, 4) : null
           return (
             <li key={scan.id}>
-              {heading ? <div className="tick relative ml-6 pt-2 pb-1 text-fg-3">{heading}</div> : null}
+              {heading ? <div className="tick relative ml-6 pt-2 pb-1">{heading}</div> : null}
               <Link
                 to={`/body/scans/${scan.id}`}
                 onClick={() => haptics.tap()}
                 className="relative flex min-h-16 items-center gap-3 rounded-md py-2.5 pr-1 pl-6 transition-colors duration-(--dur-base) ease-out active:bg-white/5"
               >
-                <span
-                  aria-hidden
-                  className="absolute top-1/2 left-0 size-[11px] -translate-y-1/2 rounded-full border-2 border-ground"
-                  style={{ background: toneVar[METHOD_TONE[scanMethod(scan.source)]] }}
-                />
+                {/* On the rail: the mark of the scan's method, lime for the method the chart highlights. */}
+                <span aria-hidden className="absolute top-1/2 left-0 grid size-[11px] -translate-y-1/2 place-items-center rounded-full bg-ground">
+                  <MethodMark method={scanMethod(scan.source)} lead={scanMethod(scan.source) === lead} />
+                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-base font-medium text-fg">{formatDate(scan.day, 'weekday')}</span>
                   <span className="mt-1 flex items-center gap-2">
@@ -262,7 +276,8 @@ function Timeline({ scans, metric }: { scans: BodyScan[]; metric: TrendMetric | 
                   <span className="flex shrink-0 flex-col items-end">
                     <span className="text-base font-semibold text-fg tabular-nums">
                       {formatField(metric.field, value, units)}
-                      {value !== undefined && unitText(metric.field.unit, units) === '%' ? '%' : null}
+                      {value !== undefined && unit === '%' ? '%' : null}
+                      {value !== undefined && unit && unit !== '%' ? <span className="unit ml-1">{unit}</span> : null}
                     </span>
                     <span className="mt-0.5 text-xs">
                       {value !== undefined && beforeValue !== undefined ? (

@@ -4,18 +4,18 @@ import { Link } from 'react-router'
 import type { ProgramSession } from '@/data/repos'
 import type { Routine, Workout } from '@/data/types'
 import { programProgress } from '@/domain/program'
+import { formatDurationEstimate, routineSessionDurations } from '@/domain/routineDuration'
 import { MuscleFigure } from '@/features/exercises/ExercisePicker'
 import { useActiveWorkout, useElapsedSec, useIsWorkoutActive, useWorkoutTotals } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
-import { formatCount, formatDuration, formatRelativeTime, formatTimer } from '@/ui/format'
+import { formatCount, formatRelativeTime, formatTimer } from '@/ui/format'
 import { IconButton } from '@/ui/IconButton'
 import { ProgressBar } from '@/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
 import { suggestNextRoutine } from './nextUp'
-import { weekNote } from './programs'
-import { typicalDurationSec } from './routineMath'
+import { programName, weekNote } from './programs'
 import { useRoutineFacts } from './useRoutineFacts'
 import type { WorkoutStarter } from './useWorkoutStarter'
 
@@ -27,6 +27,12 @@ export interface NextUpCardProps {
   /** The running program's next session: `null` when no program is running, `undefined` while loading. */
   session: ProgramSession | null | undefined
   starter: WorkoutStarter
+  /**
+   * One line instead of the card: what is next and its start button. For the
+   * tabs whose subject is a library to browse, where the card would push the
+   * list off the screen.
+   */
+  compact?: boolean
 }
 
 /**
@@ -35,16 +41,28 @@ export interface NextUpCardProps {
  * program, the routine whose turn it is, or a quick start when there are no
  * routines yet.
  */
-export function NextUpCard({ routines, workouts, session, starter }: NextUpCardProps) {
+export function NextUpCard({ routines, workouts, session, starter, compact = false }: NextUpCardProps) {
   const active = useIsWorkoutActive()
   const rotation = useMemo(
     () => (routines && workouts ? suggestNextRoutine(routines, workouts) : undefined),
     [routines, workouts],
   )
+  const nextRoutine = session?.routine ?? rotation?.routine
+  const past = useMemo(
+    () => (workouts && nextRoutine ? routineSessionDurations(workouts, nextRoutine.id) : undefined),
+    [workouts, nextRoutine],
+  )
 
-  if (active) return <InProgress starter={starter} />
+  if (active) return <InProgress starter={starter} compact={compact} />
 
   if (routines === undefined || workouts === undefined || session === undefined) {
+    if (compact) {
+      return (
+        <SkeletonGroup label="Loading the next workout">
+          <Skeleton className="h-14 rounded-full" />
+        </SkeletonGroup>
+      )
+    }
     return (
       <Card variant="hero" padding="lg">
         <SkeletonGroup label="Loading the next workout">
@@ -58,13 +76,18 @@ export function NextUpCard({ routines, workouts, session, starter }: NextUpCardP
   }
 
   if (session?.routine) {
+    const name = session.day.name || session.routine.name
+    const start = () => void starter.startProgramSession(name)
+    if (compact) {
+      return <CompactBar eyebrow="Next up" title={name} action="Start" actionLabel={`Start ${name}`} loading={starter.starting === 'program'} disabled={session.routine.exercises.length === 0} onAction={start} />
+    }
     const progress = programProgress(session.program, session.active)
     const light = session.week.deload || (session.week.intensity ?? 1) < 1
     return (
       <RoutineHero
         routine={session.routine}
-        name={session.day.name || session.routine.name}
-        typicalSec={typicalDurationSec(workouts, session.routine.id)}
+        name={name}
+        past={past}
         pill={
           <StatusPill dot={false}>
             Week {progress.week} · Day {session.dayIndex + 1}
@@ -76,24 +99,28 @@ export function NextUpCard({ routines, workouts, session, starter }: NextUpCardP
             size="xs"
             value={progress.done}
             max={Math.max(1, progress.total)}
-            label={session.program.name}
+            label={programName(session.program.name)}
             valueLabel={`${progress.done} / ${progress.total}`}
             className="mt-5"
           />
         }
         starting={starter.starting === 'program'}
-        onStart={(name) => void starter.startProgramSession(name)}
+        onStart={start}
       />
     )
   }
 
   if (rotation) {
     const { routine, reason, after } = rotation
+    const start = () => void starter.startRoutine(routine.id, routine.name)
+    if (compact) {
+      return <CompactBar eyebrow="Next up" title={routine.name} action="Start" actionLabel={`Start ${routine.name}`} loading={starter.starting === routine.id} disabled={routine.exercises.length === 0} onAction={start} />
+    }
     return (
       <RoutineHero
         routine={routine}
         name={routine.name}
-        typicalSec={typicalDurationSec(workouts, routine.id)}
+        past={past}
         pill={
           <span className="tick truncate">
             {reason === 'first' || !routine.lastPerformedAt
@@ -104,9 +131,13 @@ export function NextUpCard({ routines, workouts, session, starter }: NextUpCardP
           </span>
         }
         starting={starter.starting === routine.id}
-        onStart={(name) => void starter.startRoutine(routine.id, name)}
+        onStart={start}
       />
     )
+  }
+
+  if (compact) {
+    return <CompactBar eyebrow="Quick start" title="Empty workout" action="Start" actionLabel="Start empty workout" loading={starter.starting === 'empty'} onAction={() => void starter.startEmpty()} />
   }
 
   return (
@@ -130,22 +161,58 @@ export function NextUpCard({ routines, workouts, session, starter }: NextUpCardP
   )
 }
 
+interface CompactBarProps {
+  /** What the line is: `Next up`, `In progress`. */
+  eyebrow: string
+  /** The workout it is about. */
+  title: string
+  /** Label of the button. */
+  action: string
+  /** Its accessible name, which says what it starts. */
+  actionLabel: string
+  loading?: boolean
+  disabled?: boolean
+  onAction: () => void
+}
+
+/** The lead card folded down to one line: the same lime action, a fifth of the height. */
+function CompactBar({ eyebrow, title, action, actionLabel, loading, disabled, onAction }: CompactBarProps) {
+  return (
+    <Card variant="hero" padding="none" data-next-up="compact" className="flex h-14 items-center gap-3 pr-2.5 pl-5">
+      <span className="eyebrow shrink-0">{eyebrow}</span>
+      <h2 className="heading min-w-0 flex-1 truncate text-lg leading-6">{title}</h2>
+      <Button
+        variant="primary"
+        size="sm"
+        aria-label={actionLabel}
+        leading={<Play className="size-3.5 fill-current" />}
+        loading={loading}
+        disabled={disabled}
+        onClick={onAction}
+      >
+        {action}
+      </Button>
+    </Card>
+  )
+}
+
 interface RoutineHeroProps {
   routine: Routine
   name: string
-  typicalSec: number | undefined
+  /** How long its recent sessions took, newest first. */
+  past: readonly number[] | undefined
   /** End of the eyebrow line: where this sits in the program or the rotation. */
   pill: ReactNode
   note?: string | undefined
   footer?: ReactNode
   starting: boolean
-  onStart: (name: string) => void
+  onStart: () => void
 }
 
-function RoutineHero({ routine, name, typicalSec, pill, note, footer, starting, onStart }: RoutineHeroProps) {
-  const facts = useRoutineFacts(routine, typicalSec)
+function RoutineHero({ routine, name, past, pill, note, footer, starting, onStart }: RoutineHeroProps) {
+  const facts = useRoutineFacts(routine, past)
   return (
-    <Card variant="hero" padding="lg">
+    <Card variant="hero" padding="lg" data-next-up="card">
       <div className="flex items-center justify-between gap-3">
         <span className="eyebrow shrink-0">Next up</span>
         {pill}
@@ -156,7 +223,7 @@ function RoutineHero({ routine, name, typicalSec, pill, note, footer, starting, 
           {facts ? (
             <p className="mt-2 text-sm text-fg-2">
               {formatCount(facts.exercises, 'exercise')} · {formatCount(facts.sets.working, 'set')}
-              {facts.sets.working > 0 ? <> · {formatDuration(facts.durationSec)}</> : null}
+              {facts.sets.working > 0 ? <> · {formatDurationEstimate(facts.duration.seconds)}</> : null}
             </p>
           ) : null}
           {facts && facts.groups.length > 0 ? (
@@ -179,7 +246,7 @@ function RoutineHero({ routine, name, typicalSec, pill, note, footer, starting, 
           leading={<Play className="size-[18px] fill-current" />}
           loading={starting}
           disabled={routine.exercises.length === 0}
-          onClick={() => onStart(name)}
+          onClick={onStart}
         >
           Start {name}
         </Button>
@@ -193,12 +260,15 @@ function RoutineHero({ routine, name, typicalSec, pill, note, footer, starting, 
   )
 }
 
-function InProgress({ starter }: { starter: WorkoutStarter }) {
+function InProgress({ starter, compact }: { starter: WorkoutStarter; compact: boolean }) {
   const name = useActiveWorkout((state) => state.workout?.name ?? 'Workout')
   const elapsed = useElapsedSec()
   const totals = useWorkoutTotals()
+  if (compact) {
+    return <CompactBar eyebrow="In progress" title={name} action="Resume" actionLabel="Resume workout" onAction={starter.resume} />
+  }
   return (
-    <Card variant="hero" padding="lg">
+    <Card variant="hero" padding="lg" data-next-up="card">
       <div className="flex items-center justify-between gap-3">
         <span className="eyebrow">In progress</span>
         <StatusPill tone="accent">{formatTimer(elapsed)}</StatusPill>

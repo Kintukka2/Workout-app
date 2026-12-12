@@ -1,18 +1,10 @@
 /**
- * Numbers and short texts derived from a routine: how many sets it has, how
- * long it should take, which muscles it trains and how its targets read on
- * one line. Pure; the screens pass in settings and the exercise index.
+ * Numbers and short texts derived from a routine: how many sets it has, which
+ * muscles it trains and how its targets read on one line. Pure; the screens
+ * pass in the exercise index. How long a routine takes is worked out in
+ * `@/domain/routineDuration`, which Today shares.
  */
-import type {
-  Exercise,
-  MuscleGroupId,
-  MuscleId,
-  Routine,
-  RoutineExercise,
-  SetTemplate,
-  TrackingType,
-  Workout,
-} from '@/data/types'
+import type { Exercise, MuscleGroupId, MuscleId, Routine, RoutineExercise, SetTemplate, TrackingType } from '@/data/types'
 import { MUSCLE_GROUP_IDS, MUSCLE_IDS, MUSCLES } from '@/data/types'
 
 const isWarmup = (set: Pick<SetTemplate, 'type'>): boolean => set.type === 'warmup'
@@ -33,80 +25,6 @@ export function countSets(exercises: readonly Pick<RoutineExercise, 'sets'>[]): 
     }
   }
   return { working, warmups }
-}
-
-// --- duration ----------------------------------------------------------------
-
-export interface DurationPrefs {
-  /** Rest after a working set when neither the set nor the exercise says, seconds. */
-  defaultRestSec: number
-  /** Rest after a warm-up set, seconds. */
-  warmupRestSec: number
-}
-
-/** Seconds a rep takes, plus getting into position. */
-const SECONDS_PER_REP = 3.5
-const SETUP_SEC = 12
-/** Time to move between exercises and load the next one. */
-const CHANGEOVER_SEC = 75
-/** Pause between the exercises of a superset. */
-const SUPERSET_GAP_SEC = 15
-
-function workSeconds(set: SetTemplate): number {
-  if (set.durationSec !== undefined && set.durationSec > 0) return set.durationSec + SETUP_SEC
-  const min = set.repsMin ?? set.repsMax
-  const max = set.repsMax ?? set.repsMin
-  const reps = min !== undefined && max !== undefined ? (min + max) / 2 : 10
-  return reps * SECONDS_PER_REP + SETUP_SEC
-}
-
-/**
- * How long a routine should take from the plan alone: time under the bar plus
- * the planned rests, with a changeover between exercises. Exercises in a
- * superset share one rest per round.
- */
-export function estimateDurationSec(exercises: readonly RoutineExercise[], prefs: DurationPrefs): number {
-  let total = 0
-  exercises.forEach((entry, index) => {
-    if (entry.sets.length === 0) return
-    const next = exercises[index + 1]
-    // Every member of a superset but its last rests only for the walk to the next one.
-    const leadsIntoPartner = entry.supersetId !== undefined && next?.supersetId === entry.supersetId
-    entry.sets.forEach((set, setIndex) => {
-      total += workSeconds(set)
-      const isLastSet = setIndex === entry.sets.length - 1
-      if (leadsIntoPartner) {
-        total += SUPERSET_GAP_SEC
-      } else if (!isLastSet) {
-        total += set.restSec ?? (isWarmup(set) ? prefs.warmupRestSec : (entry.restSec ?? prefs.defaultRestSec))
-      }
-    })
-    if (!leadsIntoPartner && index < exercises.length - 1) total += CHANGEOVER_SEC
-  })
-  return Math.round(total)
-}
-
-const median = (values: readonly number[]): number => {
-  const sorted = [...values].sort((a, b) => a - b)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1 ? (sorted[middle] as number) : ((sorted[middle - 1] as number) + (sorted[middle] as number)) / 2
-}
-
-/**
- * How long a routine usually takes, from its recent sessions: the median of
- * the last five (lighter sessions left out). `undefined` with fewer than two
- * to go on, when the plan-based estimate is the better guess.
- */
-export function typicalDurationSec(
-  workouts: readonly Pick<Workout, 'routineId' | 'durationSec' | 'deload' | 'startedAt'>[],
-  routineId: string,
-): number | undefined {
-  const durations = workouts
-    .filter((workout) => workout.routineId === routineId && !workout.deload && workout.durationSec > 0)
-    .sort((a, b) => b.startedAt - a.startedAt)
-    .slice(0, 5)
-    .map((workout) => workout.durationSec)
-  return durations.length >= 2 ? Math.round(median(durations)) : undefined
 }
 
 // --- muscles -----------------------------------------------------------------

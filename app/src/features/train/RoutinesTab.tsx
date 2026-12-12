@@ -17,6 +17,7 @@ import { useNavigate } from 'react-router'
 import { useFolders } from '@/data/hooks'
 import { foldersRepo } from '@/data/repos'
 import type { Folder, Routine, Workout } from '@/data/types'
+import { routineSessionDurations } from '@/domain/routineDuration'
 import { Button } from '@/ui/Button'
 import { cn } from '@/ui/cn'
 import { EmptyState } from '@/ui/EmptyState'
@@ -26,7 +27,6 @@ import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { ActionSheet, type SheetAction } from './ActionSheet'
 import { deleteFolder, deleteRoutine, duplicateRoutine } from './routineActions'
 import { RoutineCard } from './RoutineCard'
-import { typicalDurationSec } from './routineMath'
 import { FolderNameSheet, MoveSheet, ReorderSheet, type RoutineGroup } from './RoutineSheets'
 import { useLastKnown } from './useLastKnown'
 import { useSheetItem } from './useSheetItem'
@@ -34,7 +34,7 @@ import { useSheetItem } from './useSheetItem'
 export interface RoutinesTabProps {
   /** Routines in display order; `undefined` while loading. */
   routines: Routine[] | undefined
-  /** Recent finished workouts, for typical lengths. */
+  /** Recent finished workouts, for the usual length of each routine. */
   workouts: Workout[] | undefined
   /**
    * Starts a routine. The screen decides how: the routine that is the running
@@ -72,13 +72,11 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
     ]
   }, [routines, folders])
 
-  const typical = useMemo(() => {
-    const map = new Map<string, number>()
+  // How long each routine's recent workouts took: what its usual length is judged by.
+  const past = useMemo(() => {
+    const map = new Map<string, number[]>()
     if (!routines || !workouts) return map
-    for (const routine of routines) {
-      const seconds = typicalDurationSec(workouts, routine.id)
-      if (seconds !== undefined) map.set(routine.id, seconds)
-    }
+    for (const routine of routines) map.set(routine.id, routineSessionDurations(workouts, routine.id))
     return map
   }, [routines, workouts])
 
@@ -128,7 +126,7 @@ export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowseP
     <RoutineCard
       key={routine.id}
       routine={routine}
-      typicalSec={typical.get(routine.id)}
+      past={past.get(routine.id)}
       onMenu={routineMenu.show}
       onStart={onStart}
       starting={startingId === routine.id}

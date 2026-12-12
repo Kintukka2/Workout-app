@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { RoutineExercise, SetTemplate } from '@/data/types'
-import { at, makeExercise, makeRoutine, makeRoutineExercise, makeSetTemplate, makeWorkout } from '@/test/factories'
+import type { SetTemplate } from '@/data/types'
+import { makeExercise, makeRoutine, makeRoutineExercise, makeSetTemplate } from '@/test/factories'
 import {
   countSets,
   entryPlanText,
-  estimateDurationSec,
   exerciseNames,
   groupLoads,
   muscleLevels,
@@ -13,7 +12,6 @@ import {
   routineMuscleSets,
   setTargetText,
   shortExerciseName,
-  typicalDurationSec,
   workingSetsText,
 } from './routineMath'
 
@@ -24,7 +22,6 @@ const fmt = {
 }
 
 const warmup = (overrides: Partial<SetTemplate> = {}): SetTemplate => makeSetTemplate({ type: 'warmup', repsMin: undefined, repsMax: undefined, ...overrides })
-const prefs = { defaultRestSec: 120, warmupRestSec: 60 }
 
 describe('countSets', () => {
   it('counts warm-ups apart from everything else', () => {
@@ -37,70 +34,6 @@ describe('countSets', () => {
 
   it('is zero for an empty routine', () => {
     expect(countSets([])).toEqual({ working: 0, warmups: 0 })
-  })
-})
-
-describe('estimateDurationSec', () => {
-  // One set of 8-12 reps: 10 reps * 3.5 s + 12 s of setup.
-  const work = 47
-
-  it('adds work, the rest between sets and a changeover between exercises', () => {
-    const one = [makeRoutineExercise('a', 3)]
-    expect(estimateDurationSec(one, prefs)).toBe(3 * work + 2 * 120)
-    const two = [makeRoutineExercise('a', 3), makeRoutineExercise('b', 3)]
-    expect(estimateDurationSec(two, prefs)).toBe(2 * (3 * work + 2 * 120) + 75)
-  })
-
-  it('uses the rest of the set, then of the exercise, then the default, and the warm-up rest for warm-ups', () => {
-    const entry: RoutineExercise = makeRoutineExercise('a', 0, {
-      restSec: 180,
-      sets: [warmup(), makeSetTemplate({ restSec: 30 }), makeSetTemplate(), makeSetTemplate()],
-    })
-    // warm-up (10 reps assumed) rests 60, set 1 rests its own 30, set 2 rests the exercise's 180, the last set none.
-    expect(estimateDurationSec([entry], prefs)).toBe(4 * work + 60 + 30 + 180)
-  })
-
-  it('lets the members of a superset share one rest per round', () => {
-    const paired = [makeRoutineExercise('a', 3, { supersetId: 's' }), makeRoutineExercise('b', 3, { supersetId: 's' })]
-    const apart = [makeRoutineExercise('a', 3), makeRoutineExercise('b', 3)]
-    // In the pair, the first member only walks over (15 s) after each set and there is no changeover between the two.
-    expect(estimateDurationSec(paired, prefs)).toBe(3 * (work + 15) + 3 * work + 2 * 120)
-    expect(estimateDurationSec(paired, prefs)).toBeLessThan(estimateDurationSec(apart, prefs))
-  })
-
-  it('counts a timed set by its planned time', () => {
-    const plank = makeRoutineExercise('plank', 0, { sets: [makeSetTemplate({ repsMin: undefined, repsMax: undefined, durationSec: 60 })] })
-    expect(estimateDurationSec([plank], prefs)).toBe(60 + 12)
-  })
-
-  it('is zero without sets', () => {
-    expect(estimateDurationSec([], prefs)).toBe(0)
-    expect(estimateDurationSec([makeRoutineExercise('a', 0)], prefs)).toBe(0)
-  })
-})
-
-describe('typicalDurationSec', () => {
-  const session = (routineId: string, day: number, durationSec: number, deload = false) =>
-    makeWorkout([], { routineId, startedAt: at(2026, 3, day), durationSec, ...(deload ? { deload: true } : {}) })
-
-  it('is the median of the last five ordinary sessions of the routine', () => {
-    const workouts = [
-      session('r', 1, 9000), // older than the last five: ignored
-      session('r', 2, 3000),
-      session('r', 3, 3600),
-      session('r', 4, 3300),
-      session('r', 5, 4200),
-      session('r', 6, 3900),
-      session('other', 7, 600),
-      session('r', 8, 1800, true), // a lighter session: ignored
-    ]
-    expect(typicalDurationSec(workouts, 'r')).toBe(3600)
-  })
-
-  it('needs two sessions to go on', () => {
-    expect(typicalDurationSec([session('r', 1, 3000)], 'r')).toBeUndefined()
-    expect(typicalDurationSec([], 'r')).toBeUndefined()
-    expect(typicalDurationSec([session('r', 1, 3000), session('r', 2, 3600)], 'r')).toBe(3300)
   })
 })
 

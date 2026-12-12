@@ -1,12 +1,18 @@
-import type { PlateStack } from '@/domain/plates'
-import type { WeightUnit } from '@/data/types'
-import { formatWeight } from '@/ui/format'
+import { formatWeight, type WeightUnit } from './format'
+
+/** Plates of one size on one side of the bar. The shape `calculatePlates()` in `@/domain/plates` returns. */
+export interface BarbellPlates {
+  weightKg: number
+  /** Plates of this size on one side. */
+  count: number
+}
 
 export interface BarbellProps {
   /** Plates on one side, heaviest first, as `calculatePlates()` returns them. */
-  perSide: readonly PlateStack[]
+  perSide: readonly BarbellPlates[]
   /** Heaviest plate in the inventory, kg. Sizes are drawn relative to it, so a 10 looks like a 10 whatever else is loaded. */
   maxPlateKg: number
+  /** Unit the plates are numbered in. */
   unit: WeightUnit
   /** Draw the bar without sleeves and plates dimmed: a dumbbell handle or machine has no bar to show. */
   noBar?: boolean
@@ -39,7 +45,7 @@ interface DrawnPlate {
   ratio: number
 }
 
-function layout(perSide: readonly PlateStack[], maxPlateKg: number): { plates: DrawnPlate[]; extent: number } {
+function layout(perSide: readonly BarbellPlates[], maxPlateKg: number): { plates: DrawnPlate[]; extent: number } {
   const max = Math.max(maxPlateKg, ...perSide.map((stack) => stack.weightKg), 0.001)
   const raw: Omit<DrawnPlate, 'offset'>[] = []
   for (const stack of perSide) {

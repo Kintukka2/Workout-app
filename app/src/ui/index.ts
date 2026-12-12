@@ -68,6 +68,8 @@ export { Select } from './Select'
 export type { SelectOption, SelectProps } from './Select'
 export { Calendar, WeekStrip } from './Calendar'
 export type { CalendarProps, DayMark, DayMarks, WeekStripProps } from './Calendar'
+export { DayField, TimeField } from './DayField'
+export type { DayFieldProps, TimeFieldProps } from './DayField'
 
 // Data display
 export { Delta, Stat } from './Stat'
@@ -86,6 +88,8 @@ export { StatusPill } from './StatusPill'
 export type { StatusPillProps } from './StatusPill'
 export { IconTile } from './IconTile'
 export type { IconTileProps } from './IconTile'
+export { Barbell } from './Barbell'
+export type { BarbellPlates, BarbellProps } from './Barbell'
 
 // States
 export { Skeleton, SkeletonGroup, SkeletonRow, SkeletonText } from './Skeleton'

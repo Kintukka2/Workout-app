@@ -396,6 +396,20 @@ or a 0 to 1 lime fill.
 <Calendar value={day} onChange={setDay} marks={{ '2026-12-05': 1, '2026-12-08': 0.6 }} />
 ```
 
+**`DayField`** — `value` (day, or empty) · `onChange` · `label` · `title` (sheet
+title) · `placeholder` · `hint` · `error` · `min` · `max` (default today; `null`
+for no limit) · `weekStartsOn` · `nested` · `disabled`. A date as a form field:
+it shows the day as the app writes dates and opens a `Calendar` sheet.
+**`TimeField`** — `value` (`HH:MM`, or empty) · `onChange` · `label` · `title` ·
+`hour12` · `placeholder` · `hint` · `error` · `nested` · `disabled`. Hour and
+minute steppers in a sheet; tap a number to type it. Use these two, never
+`<input type="date">` or `type="time"`, which draw the browser's own control.
+
+```tsx
+<DayField label="Date" value={day} onChange={setDay} weekStartsOn={settings.weekStartsOn} />
+<TimeField label="Time" value={time} onChange={setTime} hour12={settings.timeFormat === '12h'} />
+```
+
 ### Data display
 
 **`Stat`** — `label` · `value` (a number rolls; a string is shown as is) · `unit` ·
@@ -447,6 +461,15 @@ For static numbers in lists use `formatNumber()`.
 
 **`IconTile`** — `tone` · `variant` soft | solid | line · `size` sm | md | lg ·
 `shape` square | circle. Decorative; hidden from screen readers.
+
+**`Barbell`** — `perSide` `{ weightKg, count }[]` (one side, heaviest first, as
+`calculatePlates()` returns it) · `maxPlateKg` (heaviest plate owned, so sizes
+stay in proportion) · `unit` · `noBar` · `label` (required). The loaded bar
+drawn with both sides: every plate at its size, numbered in the display unit.
+
+```tsx
+<Barbell perSide={result.perSide} maxPlateKg={25} unit="kg" label="100 kg: each side 1 × 25 kg, 1 × 15 kg" />
+```
 
 ### States
 

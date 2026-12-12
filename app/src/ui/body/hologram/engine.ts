@@ -41,11 +41,18 @@ export interface EngineOptions {
   onLost: () => void
 }
 
-/** Thrown by the constructor when the browser will not give out a WebGL 2 context, or rejects the shaders. */
+/**
+ * Thrown by the constructor when the hologram cannot be drawn here: the
+ * browser gives out no WebGL 2 context (`context`, an ordinary case with its
+ * own fallback), or its driver rejects the shaders (`shaders`, worth a look).
+ */
 export class HologramUnavailable extends Error {
-  constructor(reason: string) {
-    super(reason)
+  readonly cause: 'context' | 'shaders'
+
+  constructor(cause: 'context' | 'shaders', detail = '') {
+    super(cause === 'context' ? 'WebGL 2 is not available' : `the hologram shaders were rejected: ${detail}`)
     this.name = 'HologramUnavailable'
+    this.cause = cause
   }
 }
 
@@ -97,7 +104,7 @@ function compile(gl: WebGL2RenderingContext, vertexSource: string, fragmentSourc
   ] as const
   for (const [type, source] of shaders) {
     const shader = gl.createShader(type)
-    if (!shader) throw new HologramUnavailable('a shader could not be created')
+    if (!shader) throw new HologramUnavailable('shaders', 'a shader could not be created')
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
     gl.attachShader(program, shader)
@@ -109,7 +116,7 @@ function compile(gl: WebGL2RenderingContext, vertexSource: string, fragmentSourc
   if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {
     const log = gl.getProgramInfoLog(program) ?? ''
     gl.deleteProgram(program)
-    throw new HologramUnavailable(`the shaders did not link: ${log}`)
+    throw new HologramUnavailable('shaders', log)
   }
   return program
 }
@@ -226,7 +233,7 @@ export class HologramEngine {
       preserveDrawingBuffer: false,
       powerPreference: 'low-power',
     })
-    if (!gl) throw new HologramUnavailable('WebGL 2 is not available')
+    if (!gl) throw new HologramUnavailable('context')
     this.gl = gl
 
     try {

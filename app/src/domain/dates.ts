@@ -160,3 +160,43 @@ export function splitDuration(totalSec: number): { hours: number; minutes: numbe
   const s = Math.max(0, Math.round(totalSec))
   return { hours: Math.floor(s / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60 }
 }
+
+/** One number of a written duration and the unit it is read in. */
+export interface DurationPart {
+  value: number
+  unit: 'h' | 'min' | 's'
+}
+
+/**
+ * A length of time as the numbers it is written with: hours and minutes,
+ * never decimal hours. At most two parts, the largest first, and a part that
+ * is zero after a larger one is left out (`5 h`, not `5 h 0 min`).
+ *
+ * - `min` (the default) is for the time a workout took and for totals: whole
+ *   minutes, and anything under a minute counts as one.
+ * - `s` is for a single set or hold: seconds are kept until the hour.
+ *
+ * For layouts that set numbers and units in different type; plain text comes
+ * from `describeDuration()`.
+ */
+export function durationParts(totalSec: number, smallest: 'min' | 's' = 'min'): DurationPart[] {
+  const seconds = Number.isFinite(totalSec) ? Math.max(0, Math.round(totalSec)) : 0
+  const wholeMinutes = seconds === 0 ? 0 : Math.max(1, Math.round(seconds / 60))
+  if (smallest === 's' && seconds < 3600) {
+    const minutes = Math.floor(seconds / 60)
+    const rest = seconds % 60
+    if (minutes === 0) return [{ value: rest, unit: 's' }]
+    return rest === 0 ? [{ value: minutes, unit: 'min' }] : [{ value: minutes, unit: 'min' }, { value: rest, unit: 's' }]
+  }
+  const hours = Math.floor(wholeMinutes / 60)
+  const minutes = wholeMinutes % 60
+  if (hours === 0) return [{ value: minutes, unit: 'min' }]
+  return minutes === 0 ? [{ value: hours, unit: 'h' }] : [{ value: hours, unit: 'h' }, { value: minutes, unit: 'min' }]
+}
+
+/** A length of time as text: `38 h 12 min`, `46 min`, `5 h`; with `s`, `1 min 15 s` and `45 s`. */
+export function describeDuration(totalSec: number, smallest: 'min' | 's' = 'min'): string {
+  return durationParts(totalSec, smallest)
+    .map((part) => `${part.value} ${part.unit}`)
+    .join(' ')
+}

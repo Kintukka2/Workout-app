@@ -3,13 +3,11 @@ import { MUSCLE_IDS, type Exercise, type MuscleId, type Routine } from '@/data/t
 import type { MuscleRecovery } from '@/domain/recovery'
 import { makeExercise, makeRoutine, makeRoutineExercise, makeSetTemplate, resetFactoryIds } from '@/test/factories'
 import {
-  estimateDuration,
   formatSetTarget,
   nextInRotation,
   planToday,
   plannedSets,
   previewExercises,
-  roundedMinutes,
   routineMuscles,
   targetMuscles,
   weekAdjustment,
@@ -136,42 +134,6 @@ describe('routine contents', () => {
   it('falls back to what is trained directly when nothing reaches three sets', () => {
     const light = makeRoutine([makeRoutineExercise('curl', 2)])
     expect(targetMuscles(light, index).map((m) => m.muscle)).toEqual(['biceps'])
-  })
-})
-
-describe('estimateDuration', () => {
-  const prefs = { defaultRestSec: 120, warmupRestSec: 60 }
-
-  it('adds up sets, rests and changeovers when there is no history', () => {
-    const routine = makeRoutine([makeRoutineExercise('bench', 3), makeRoutineExercise('row', 3, { restSec: 90 })])
-    // bench: 75 + 3 x (45 + 120); row: 75 + 3 x (45 + 90), less the rest after the last set.
-    expect(estimateDuration(routine, prefs)).toEqual({ seconds: 75 + 495 + 75 + 405 - 90, basis: 'plan' })
-  })
-
-  it('uses timed sets, warm-up rests and no rest before a drop set', () => {
-    const routine = makeRoutine([
-      makeRoutineExercise('bench', 0, {
-        sets: [makeSetTemplate({ type: 'warmup' }), makeSetTemplate({ durationSec: 60, restSec: 30 }), makeSetTemplate({ type: 'drop' })],
-      }),
-    ])
-    // 75 + (30 + 60) + (60 + 30) + (45 + 0)
-    expect(estimateDuration(routine, prefs).seconds).toBe(300)
-  })
-
-  it('prefers the median of recent sessions of the routine', () => {
-    const routine = makeRoutine([makeRoutineExercise('bench', 3)])
-    expect(estimateDuration(routine, prefs, [3600, 4200, 3000])).toEqual({ seconds: 3600, basis: 'history' })
-    expect(estimateDuration(routine, prefs, [3600, 4000])).toEqual({ seconds: 3800, basis: 'history' })
-    // Only the latest five count, and one session is not a pattern.
-    expect(estimateDuration(routine, prefs, [3000, 3000, 3000, 3000, 3000, 9000, 9000]).seconds).toBe(3000)
-    expect(estimateDuration(routine, prefs, [3600]).basis).toBe('plan')
-  })
-
-  it('is zero for an empty routine and rounds to five minutes for display', () => {
-    expect(estimateDuration(makeRoutine([]), prefs)).toEqual({ seconds: 0, basis: 'plan' })
-    expect(roundedMinutes(3720)).toBe(60)
-    expect(roundedMinutes(3800)).toBe(65)
-    expect(roundedMinutes(40)).toBe(5)
   })
 })
 

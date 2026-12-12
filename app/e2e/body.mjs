@@ -439,6 +439,18 @@ if (runs('import')) {
   await open(`/body/scans/${imported.evolt.id}`)
   check('scan: recommendations are rendered', (await count('text=The report recommends')) > 0)
   check('scan: the original report is offered', (await count('text=Original report')) > 0)
+  // A range on a scale under one unit: the waist-hip ratio of the report, 0.77 against 0.73 to 0.84. The bar shares
+  // its width out by the size of each zone (0.6 : 1 : 0.6 of the range) and puts the marker where the value is.
+  const ratioBar = await page.locator('[role="img"][aria-label^="Waist-hip ratio: 0.77"]').evaluate((bar) => {
+    const track = bar.querySelector('.h-5')
+    const box = track.getBoundingClientRect()
+    const zones = [...track.firstElementChild.children].map((zone) => zone.getBoundingClientRect().width / box.width)
+    const marker = track.lastElementChild.getBoundingClientRect()
+    return { zones, marker: (marker.left + marker.width / 2 - box.left) / box.width, bounds: bar.innerText.replace(/\s+/g, ' ').trim() }
+  })
+  const near = (a, b) => Math.abs(a - b) < 0.02
+  check('scan: a range under one unit is drawn to scale', ratioBar.zones.length === 3 && near(ratioBar.zones[0], 0.273) && near(ratioBar.zones[1], 0.455) && near(ratioBar.zones[2], 0.273), ratioBar.zones.map((zone) => zone.toFixed(3)).join(' '))
+  check('scan: with its marker where the value is and its real bounds under it', near(ratioBar.marker, 0.438) && ratioBar.bounds === '0.73 0.84', `${ratioBar.marker.toFixed(3)} · ${ratioBar.bounds}`)
   await fullShot('import-scan-evolt')
   await open(`/body/scans/${imported.dexa.id}`)
   await fullShot('import-scan-dexa')

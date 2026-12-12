@@ -13,6 +13,7 @@ export interface StatDelta {
   label?: string
   /** Which direction is good. Sets the colour: mint for good, coral for bad. Default `up`. */
   good?: 'up' | 'down' | 'neutral'
+  /** Exact number of decimals, so a column of changes lines up. Without it: up to one, trailing zeros dropped. */
   decimals?: number
 }
 
@@ -81,7 +82,7 @@ export function Delta({ value, unit, label, good = 'up', decimals, className }: 
     <div className={cn('flex min-w-0 items-center gap-1 text-xs', className)}>
       <span className={cn('flex shrink-0 items-center gap-0.5 font-medium', tone)}>
         <Icon aria-hidden className="size-3.5" strokeWidth={2.25} />
-        {formatNumber(Math.abs(value), { maxDecimals: decimals ?? 1 })}
+        {formatNumber(Math.abs(value), decimals === undefined ? { maxDecimals: 1 } : { decimals })}
         {unit}
         <span className="sr-only">{direction === 'up' ? ' up' : direction === 'down' ? ' down' : ' no change'}</span>
       </span>

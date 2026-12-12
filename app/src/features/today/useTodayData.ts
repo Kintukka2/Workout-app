@@ -32,6 +32,7 @@ import { compareScans, type ScanDelta } from '@/domain/bodycomp'
 import { addDays, dayEnd } from '@/domain/dates'
 import { targetsForDay, type SplitTargetsRow } from '@/domain/dayTargets'
 import { computeReadiness, type Readiness } from '@/domain/readiness'
+import { estimateRoutineDuration, routineSessionDurations } from '@/domain/routineDuration'
 import type { MuscleRecovery } from '@/domain/recovery'
 import type { WeekStreak } from '@/domain/streaks'
 import { weightTrend, type WeightTrend } from '@/domain/trend'
@@ -43,7 +44,7 @@ import { liftName, mainLifts } from './insights/lifts'
 import { brokenRecords } from './insights/records'
 import { flagMarkers } from './insights/rules'
 import type { Insight } from './insights/types'
-import { estimateDuration, planToday, type DurationEstimate, type ProgramContext, type TodayPlan } from './plan'
+import { planToday, type DurationEstimate, type ProgramContext, type TodayPlan } from './plan'
 import { weekSummary, type WeekSummary } from './week'
 
 /** Days of workouts kept in memory for trends: half a year of sessions. */
@@ -171,8 +172,8 @@ export function useTodayData(settings: Settings): TodayData {
   const nextRoutine = plan && 'next' in plan ? plan.next?.routine : undefined
   const duration = useMemo(() => {
     if (!nextRoutine || !workouts) return undefined
-    const past = workouts.filter((w) => w.routineId === nextRoutine.id).map((w) => w.durationSec)
-    return estimateDuration(nextRoutine, { defaultRestSec, warmupRestSec }, past)
+    // The same estimate, from the same sessions, as the routine's card on Train.
+    return estimateRoutineDuration(nextRoutine.exercises, { defaultRestSec, warmupRestSec }, routineSessionDurations(workouts, nextRoutine.id))
   }, [nextRoutine, workouts, defaultRestSec, warmupRestSec])
 
   const weight = useMemo(() => (bodyEntries ? weightTrend(bodyEntries) : undefined), [bodyEntries])

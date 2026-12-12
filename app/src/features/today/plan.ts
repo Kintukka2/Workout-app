@@ -201,75 +201,8 @@ export function targetMuscles(routine: Pick<Routine, 'exercises'>, index: Exerci
 
 // ── How long it takes ──────────────────────────────────────────────────────
 
-export interface DurationPrefs {
-  /** Rest after a working set when neither the set nor the exercise sets one, seconds. */
-  defaultRestSec: number
-  /** Rest after a warm-up set, seconds. */
-  warmupRestSec: number
-}
-
-/** Seconds under the bar for a set that is not timed. */
-const WORK_SEC = { warmup: 30, working: 45 }
-/** Changing station, loading the bar. */
-const SETUP_SEC = 75
-
-function entrySeconds(entry: RoutineExercise, prefs: DurationPrefs): number {
-  let total = SETUP_SEC
-  for (const set of entry.sets) {
-    const warmup = set.type === 'warmup'
-    const work = set.durationSec ?? (warmup ? WORK_SEC.warmup : WORK_SEC.working)
-    // A drop set follows straight on from the set before it.
-    const rest = set.type === 'drop' ? 0 : (set.restSec ?? (warmup ? prefs.warmupRestSec : (entry.restSec ?? prefs.defaultRestSec)))
-    total += work + rest
-  }
-  return total
-}
-
-const median = (values: readonly number[]): number => {
-  const sorted = [...values].sort((a, b) => a - b)
-  const mid = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1 ? (sorted[mid] as number) : ((sorted[mid - 1] as number) + (sorted[mid] as number)) / 2
-}
-
-export interface DurationEstimate {
-  seconds: number
-  /** `history`: the median of recent sessions of this routine. `plan`: sets, rests and changeovers added up. */
-  basis: 'history' | 'plan'
-}
-
-/**
- * How long a routine is likely to take. Two or more past sessions of the
- * routine beat any model, so their median is used (the latest five); without
- * them the planned sets, their rests and a changeover per exercise are added
- * up. Supersets are counted as if done one after the other, which
- * overestimates them a little.
- *
- * @param pastDurationsSec durations of earlier sessions of this routine, newest first
- */
-export function estimateDuration(
-  routine: Pick<Routine, 'exercises'>,
-  prefs: DurationPrefs,
-  pastDurationsSec: readonly number[] = [],
-): DurationEstimate {
-  const past = pastDurationsSec.filter((seconds) => seconds > 0).slice(0, 5)
-  if (past.length >= 2) return { seconds: Math.round(median(past)), basis: 'history' }
-  if (routine.exercises.length === 0) return { seconds: 0, basis: 'plan' }
-  const planned = routine.exercises.reduce((sum, entry) => sum + entrySeconds(entry, prefs), 0)
-  // No rest is taken after the very last set.
-  const lastEntry = routine.exercises[routine.exercises.length - 1] as RoutineExercise
-  const lastSet = lastEntry.sets[lastEntry.sets.length - 1]
-  const trailing = lastSet
-    ? lastSet.type === 'drop'
-      ? 0
-      : (lastSet.restSec ?? (lastSet.type === 'warmup' ? prefs.warmupRestSec : (lastEntry.restSec ?? prefs.defaultRestSec)))
-    : 0
-  return { seconds: Math.max(0, Math.round(planned - trailing)), basis: 'plan' }
-}
-
-/** Minutes rounded to the nearest five, never under five: an estimate should not look exact. */
-export function roundedMinutes(seconds: number): number {
-  return Math.max(5, Math.round(seconds / 300) * 5)
-}
+// One estimate for the whole app: Today and Train both read `@/domain/routineDuration`.
+export type { RoutineDurationEstimate as DurationEstimate } from '@/domain/routineDuration'
 
 // ── The plan ───────────────────────────────────────────────────────────────
 

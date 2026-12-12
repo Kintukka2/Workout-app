@@ -6,6 +6,7 @@ import { MUSCLES } from '@/data/types'
 import { describeDuration, durationParts } from '@/domain/dates'
 import { programTitle } from '@/domain/program'
 import type { MuscleRecovery } from '@/domain/recovery'
+import { formatDurationEstimate } from '@/domain/routineDuration'
 import { useActiveWorkout, useElapsedSec, useNextSet, useWorkoutTotals } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
@@ -19,7 +20,6 @@ import { toast } from '@/ui/toast'
 import {
   plannedSets,
   previewExercises,
-  roundedMinutes,
   targetMuscles,
   weekAdjustment,
   type DurationEstimate,
@@ -94,8 +94,9 @@ const startNext = (next: NextSession): Promise<boolean> => {
 
 const sessionName = (next: NextSession): string => next.program?.dayName || next.routine.name
 
+/** `58 min`, `1 h 35 min`: the estimate without its "about" sign, which each place sets itself. */
 function durationText(duration: DurationEstimate | undefined): string | undefined {
-  return duration && duration.seconds > 0 ? `${roundedMinutes(duration.seconds)} min` : undefined
+  return duration && duration.seconds > 0 ? formatDurationEstimate(duration.seconds).replace(/^≈\s*/, '') : undefined
 }
 
 // ── Train ──────────────────────────────────────────────────────────────────

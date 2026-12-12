@@ -161,6 +161,8 @@
   line-height: var(--text-label--line-height);
   font-weight: 500;
   letter-spacing: 0.03em;
+  /* Holds inside an eyebrow or tick too, which would otherwise uppercase it. */
+  text-transform: none;
   color: var(--color-fg-2);
   font-feature-settings: 'zero' 0, 'calt' 0;
 }

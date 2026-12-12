@@ -46,6 +46,7 @@ import { WeightPad } from './components/WeightPad'
 import { hasSegments, leadMethod, numberAt, previousScan, relativeDay, TREND_METRICS, type TrendMetric } from './scan/derive'
 import { changeDecimals, changeUnitText, formatField, toDisplay, unitText } from './scan/fields'
 import { asStored, SCAN_METHOD_LABELS, scanMethod } from './scan/model'
+import { hologramBuild } from './scan/build'
 import { scanSegments, type Tissue } from './scan/segments'
 
 type Units = Pick<UnitPrefs, 'weight' | 'length'>
@@ -329,6 +330,7 @@ function QuickActions({ onWeigh }: { onWeigh: () => void }) {
 // ── Segments ───────────────────────────────────────────────────────────────
 
 function SegmentsCard({ scan, units }: { scan: BodyScan; units: Units }) {
+  const profileHeightCm = useSettings().profile.heightCm
   const [tissue, setTissue] = useState<Tissue>('lean')
   const available = { lean: Object.keys(scan.segmentalLeanKg ?? {}).length > 0, fat: Object.keys(scan.segmentalFatKg ?? {}).length > 0 }
   const shown: Tissue = available[tissue] ? tissue : available.lean ? 'lean' : 'fat'
@@ -355,7 +357,11 @@ function SegmentsCard({ scan, units }: { scan: BodyScan; units: Units }) {
         }
       />
       <Card padding="md">
-        <SegmentFigure label={`${shown === 'lean' ? 'Lean' : 'Fat'} mass by segment`} segments={scanSegments(scan, shown, units)} />
+        <SegmentFigure
+          label={`${shown === 'lean' ? 'Lean' : 'Fat'} mass by segment`}
+          segments={scanSegments(scan, shown, units)}
+          build={hologramBuild(scan, profileHeightCm)}
+        />
         {symmetry.arms || symmetry.legs ? (
           <>
             <div className="dotted-x mt-4" />

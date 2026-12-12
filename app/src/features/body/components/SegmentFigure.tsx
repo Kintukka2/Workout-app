@@ -2,21 +2,29 @@
  * The five-segment body figure, with its values around it or on its own.
  * The data for it is built in `../scan/segments`.
  */
-import { BODY_SEGMENTS as FIGURE_PATHS, BODY_VIEW_BOX, BodySegments, type SegmentDatum, type SegmentId } from '@/ui/body'
+import { BODY_SEGMENTS as FIGURE_PATHS, BODY_VIEW_BOX, BodyHologram, type HologramBuild, type SegmentDatum, type SegmentId } from '@/ui/body'
 import { toneVar } from '@/ui/tone'
 
+/**
+ * The figure as a hologram that turns under a finger, each segment lit by its
+ * value. Where WebGL is not available it is the flat figure, with the same
+ * labels (`BodyHologram` falls back by itself).
+ */
 export function SegmentFigure({
   segments,
   label,
-  height = 250,
+  height = 300,
   className,
+  build,
 }: {
   segments: Partial<Record<SegmentId, SegmentDatum>>
   label: string
   height?: number
   className?: string
+  /** The person's build, from the scan (`../scan/build`). */
+  build?: HologramBuild
 }) {
-  return <BodySegments segments={segments} label={label} height={height} className={className} />
+  return <BodyHologram segments={segments} label={label} height={height} className={className} {...(build ? { build } : {})} />
 }
 
 /**

@@ -34,6 +34,7 @@ import { SegmentFigure } from './components/SegmentFigure'
 import { changeSummary, ffmiOf, flagOf, formatBytes, hasSegments, numberAt, previousScan, rangeOf, readName } from './scan/derive'
 import { formatField, formatFieldWithUnit, toDisplay, unitText } from './scan/fields'
 import { asStored, BALANCE_LABELS, SCAN_GOAL_LABELS, type ScanNutrition, type Span, type StoredScan } from './scan/model'
+import { hologramBuild } from './scan/build'
 import { scanSegments, type Tissue } from './scan/segments'
 
 type Units = Pick<UnitPrefs, 'weight' | 'length'>
@@ -342,6 +343,7 @@ function FatDistribution({ scan, units }: { scan: StoredScan; units: Units }) {
 // ── Segments ───────────────────────────────────────────────────────────────
 
 function Segments({ scan, units }: { scan: StoredScan; units: Units }) {
+  const profileHeightCm = useSettings().profile.heightCm
   const [tissue, setTissue] = useState<Tissue>('lean')
   const available = { lean: Object.keys(scan.segmentalLeanKg ?? {}).length > 0, fat: Object.keys(scan.segmentalFatKg ?? {}).length > 0 }
   const shown: Tissue = available[tissue] ? tissue : available.lean ? 'lean' : 'fat'
@@ -367,7 +369,11 @@ function Segments({ scan, units }: { scan: StoredScan; units: Units }) {
         }
       />
       <Card padding="md">
-        <SegmentFigure label={`${shown === 'lean' ? 'Lean' : 'Fat'} mass by segment`} segments={scanSegments(scan, shown, units)} />
+        <SegmentFigure
+          label={`${shown === 'lean' ? 'Lean' : 'Fat'} mass by segment`}
+          segments={scanSegments(scan, shown, units)}
+          build={hologramBuild(scan, profileHeightCm)}
+        />
         {balance ? (
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             {balance.upperLower ? (

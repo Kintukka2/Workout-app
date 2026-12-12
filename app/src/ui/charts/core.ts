@@ -20,6 +20,33 @@ import { haptics } from '../haptics'
 /** Mono tick label on SVG `<text>`. */
 export const TICK_CLASS = 'fill-fg-2 font-mono text-[10px] font-medium tracking-[0.04em] uppercase'
 
+/** The same mono label without the upper-casing, for text that carries a unit (see `capsKeepingUnits`). */
+export const LABEL_CLASS = 'fill-fg-2 font-mono text-[10px] font-medium tracking-[0.04em]'
+
+const UNIT_WORDS = new Set(
+  'kg g mg mcg lb oz ml L l dl dL km m cm mm in ft mi kcal kJ cal bpm ms min h s fL pg ng U IU mU mIU mmol nmol pmol mol'.split(' '),
+)
+
+/**
+ * Upper-case a band or target label the way the mono ticks are, but leave a
+ * unit that follows a number as it is written: `Target 2,950 kcal` becomes
+ * `TARGET 2,950 kcal`, and `30 – 400 µg/L` keeps its micro sign. Case carries
+ * meaning in units; a word such as `sets` is not a unit and is upper-cased.
+ */
+export function capsKeepingUnits(text: string): string {
+  let out = ''
+  let last = 0
+  for (const match of text.matchAll(/(\d[\d.,]*\s?)([A-Za-zµ][A-Za-z0-9µ/²³·.^-]*)/g)) {
+    const token = match[2] as string
+    const isUnit = UNIT_WORDS.has(token) || token.includes('/') || token.includes('µ')
+    if (!isUnit) continue
+    const start = (match.index ?? 0) + (match[1] as string).length
+    out += text.slice(last, start).toUpperCase() + token
+    last = start + token.length
+  }
+  return out + text.slice(last).toUpperCase()
+}
+
 /** Dotted grid line. */
 export const GRID_PROPS = {
   stroke: 'var(--color-line-strong)',

@@ -261,10 +261,12 @@ export function computeReadiness(input: ReadinessInput): Readiness | undefined {
 
   const worst = contributors.reduce((a, b) => (b.impact < a.impact ? b : a))
   const best = contributors.reduce((a, b) => (b.impact > a.impact ? b : a))
+  // Names go into a sentence in lower case, except an abbreviation such as HRV.
+  const inSentence = (name: string): string => (name === name.toUpperCase() ? name : name.toLowerCase())
   let summary: string
-  if (contributors.length === 1) summary = `Based on ${(contributors[0] as ReadinessContributor).name.toLowerCase()} alone.`
-  else if (worst.score < 50) summary = `Held back mostly by ${worst.name.toLowerCase()}.`
-  else if (best.score >= 80) summary = `Helped most by ${best.name.toLowerCase()}.`
+  if (contributors.length === 1) summary = `Based on ${inSentence((contributors[0] as ReadinessContributor).name)} alone.`
+  else if (worst.score < 50) summary = `Held back mostly by ${inSentence(worst.name)}.`
+  else if (best.score >= 80) summary = `Helped most by ${inSentence(best.name)}.`
   else summary = 'Nothing stands out today.'
 
   return { day, score, level, contributors, coverage: totalWeight, summary }

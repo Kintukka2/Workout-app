@@ -241,7 +241,8 @@ if (runs('demo')) {
   await fullShot('demo-scan-evolt')
   await page.getByRole('radio', { name: 'Fat' }).tap()
   await page.waitForTimeout(700)
-  await page.locator('[aria-label="Fat mass by segment"]').scrollIntoViewIfNeeded()
+  // The figure is a labelled group that holds the drawing and its values.
+  await page.getByRole('group', { name: 'Fat mass by segment' }).scrollIntoViewIfNeeded()
   await page.waitForTimeout(300)
   await shot('demo-scan-segments-fat')
   await page.getByRole('button', { name: 'Scan options' }).tap()

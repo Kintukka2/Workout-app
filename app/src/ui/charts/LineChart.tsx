@@ -3,7 +3,7 @@ import { area as d3area, curveLinear, curveMonotoneX, curveStepAfter, line as d3
 import { useId, useMemo } from 'react'
 import { formatDate, formatNumber } from '../format'
 import { toneTint, toneVar, type Tone } from '../tone'
-import { AXIS_PROPS, GRID_PROPS, MUTED_LINE, TICK_CLASS, compactTick, gutterFor, tickWidth, useScrub, useWidth } from './core'
+import { AXIS_PROPS, GRID_PROPS, MUTED_LINE, LABEL_CLASS, TICK_CLASS, capsKeepingUnits, compactTick, gutterFor, tickWidth, useScrub, useWidth } from './core'
 import { ChartFrame, DataTable, Legend, Readout } from './parts'
 
 export interface LinePoint {
@@ -277,8 +277,8 @@ export function LineChart({
                   style={{ fill: band.tone && band.tone !== 'neutral' ? toneTint[band.tone] : 'rgb(255 255 255 / 0.05)' }}
                 />
                 {band.label ? (
-                  <text x={margin.left + 8} y={y(band.to) + 13} className={TICK_CLASS}>
-                    {band.label}
+                  <text x={margin.left + 8} y={y(band.to) + 13} className={LABEL_CLASS}>
+                    {capsKeepingUnits(band.label)}
                   </text>
                 ) : null}
               </g>
@@ -309,8 +309,8 @@ export function LineChart({
                   strokeDasharray="6 4"
                 />
                 {target.label ? (
-                  <text x={margin.left + plotW} y={y(target.value) - 6} textAnchor="end" className={TICK_CLASS}>
-                    {target.label}
+                  <text x={margin.left + plotW} y={y(target.value) - 6} textAnchor="end" className={LABEL_CLASS}>
+                    {capsKeepingUnits(target.label)}
                   </text>
                 ) : null}
               </g>

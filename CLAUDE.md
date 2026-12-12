@@ -1,9 +1,10 @@
 # SOMA — project guide
 
 SOMA is a personal, all-in-one training, body and health app for one person on a
-Google Pixel. It is a local-first web app (installable PWA, later wrapped as an
-Android APK). There are no accounts, no servers and no analytics; all data lives
-in IndexedDB on the device.
+Google Pixel. It is a local-first web app: it installs from Chrome as a
+standalone app, and the same build is wrapped as an Android package (`mobile/`).
+There are no accounts, no servers and no analytics; all data lives in IndexedDB
+on the device.
 
 The repository also holds earlier market research (`reports/`, `research_notes/`,
 `research_data/`). The app lives in `app/`.
@@ -12,58 +13,62 @@ The repository also holds earlier market research (`reports/`, `research_notes/`
 
 - **This repository is public.** Never commit personal data, health documents,
   uploaded reference images, or anything derived from them that identifies a
-  person. Test fixtures must be synthetic.
-- **No new dependencies.** Everything needed is installed. If something is truly
-  missing, implement it or report it; do not run `npm install <pkg>`.
+  person. Test fixtures must be synthetic: invented values, never values or text
+  taken from a real report, even when a parser is being tuned on one.
+- **No new dependencies without a reason that survives a second look.** What is
+  installed covers charts (hand-drawn SVG, `d3-*` for maths), motion, sheets,
+  drag and drop, PDF text, CSV, zip and WebGL (written directly; no 3D library is
+  used). If something is truly missing, say so before adding it.
 - **Library versions are recent** (React 19, react-router 8, Vite 8, TypeScript 7,
-  Tailwind 4, motion 15, Dexie 4, vitest 5, three 0.187, pdfjs-dist 6). Read the
-  package's own README and type definitions in `node_modules` before using an API
-  from memory.
-- **Stay in your lane.** Each folder has one owner (table below). Do not edit
-  another owner's files. Changes to shared code (`src/ui`, `src/data`,
-  `src/domain`, `src/app`) are additive only and must not change existing
-  exports' behaviour.
-- **Do not commit or push.** The coordinator commits.
+  Tailwind 4, motion 15, Dexie 4, vitest 5, pdfjs-dist 6). Read the package's own
+  README and type definitions in `node_modules` before using an API from memory.
+- **Layers.** A feature imports from `@/ui`, `@/data`, `@/domain` and `@/state`,
+  never from another feature (the one exception is the exercise picker) and
+  never from `@/app`. `@/ui` does not import `@/data`. A rule two features must
+  agree on is a pure function in `@/domain` with a unit test, used by both.
+- **The exercise library is licensed for use inside the app, not for
+  republishing.** `src/data/library/exercises.json` and `public/media/ex/` are
+  generated and git-ignored. Do not commit them or anything built from them.
 - Target is Chrome on Android (Pixel). Modern CSS and web APIs are welcome, but
-  every screen must also render in desktop Chromium, which the tests use.
+  every screen must also render in desktop Chromium, which the checks use.
 
 ## Commands (run inside `app/`)
 
-- `npm run dev -- --port <your port>` — dev server (each worker uses its own port)
-- `npm run typecheck` — TypeScript, whole project. You own errors in your folders;
-  ignore errors in folders other workers are editing.
-- `npm run test` — vitest unit tests (`src/**/*.test.ts`)
-- Browser checks: plain Node scripts in `app/e2e/*.mjs` using the globally
-  installed `playwright` (`import { chromium } from 'playwright'`; never install
-  Playwright). Viewport 412x915, `deviceScaleFactor: 1` for your own review, touch
-  enabled. Save screenshots outside the repo, under
-  `/tmp/claude-0/s/464126820108/scratchpad/shots/<feature>/`.
+- `npm run dev -- --port 5181` — dev server
+- `npm run typecheck` · `npm run lint` · `npm run test` — TypeScript, oxlint,
+  vitest (`src/**/*.test.ts`)
+- `npm run build` — the installable web app, in `dist/`
+- `node scripts/build-preview.mjs` — the self-contained preview, in `dist-preview/`
+- `../mobile/build-apk.sh [debug|release]` — the Android package
+- Browser checks: plain Node scripts in `app/e2e/*.mjs` on the globally installed
+  Playwright, loaded with `createRequire(import.meta.url)('playwright')` (a bare
+  import fails here; never install Playwright). Viewport 412x915,
+  `deviceScaleFactor: 1`, touch. `BASE_URL` points at the dev server and `SHOTS`
+  at a screenshot folder (default `e2e/.shots/<name>`, git-ignored). `preview.mjs`
+  and `native.mjs` serve their own builds instead.
 
-## Structure and ownership
+## Structure
 
 ```
 app/src/
-  app/          shell: router, AppShell, bottom nav, providers          (foundation-ui)
-  ui/           design system: tokens, primitives, charts kit, haptics  (foundation-ui)
-  data/         Dexie db, types, repositories, hooks, import/export     (foundation-data)
-  domain/       pure logic: progression, e1RM, volume, readiness, ...   (foundation-data)
-  state/        zustand stores (active workout, ui)                     (foundation-data)
+  app/          shell: router, AppShell, bottom nav, providers, Android wiring
+  ui/           design system: tokens, primitives, charts kit, body visuals, haptics
+  data/         Dexie db, types, repositories, hooks, import/export, demo data
+  domain/       pure logic: progression, e1RM, volume, readiness, nutrition, ...
+  state/        zustand stores (active workout, ui)
   features/
-    today/      dashboard                                               (today)
-    onboarding/ first-run flow                                          (today)
-    train/      routines, folders, programs                             (train)
-    exercises/  library, detail, ExercisePicker                         (train)
-    workout/    active session logger, finish summary                   (workout)
-    history/    past workouts list, calendar, workout detail            (stats)
-    stats/      training analytics                                      (stats)
-    body/       composition: scans, weight, measurements, photos        (body)
-    vitals/     biomarkers, recovery check-ins, sleep, readiness        (vitals)
-    fuel/       nutrition, water, supplements                           (fuel)
-    tools/      calculators and timers                                  (settings)
-    settings/   profile, preferences, data import/export, about         (settings)
-app/public/media/   exercise media (generated; not hand-edited)
-app/scripts/        data pipelines and build helpers
+    today/      dashboard                      onboarding/  first-run flow
+    train/      routines, folders, programs    exercises/   library, detail, ExercisePicker
+    workout/    active logger, summary         history/     past workouts
+    stats/      training analytics             body/        scans, weight, measurements, photos
+    vitals/     biomarkers, recovery           fuel/        nutrition, water, supplements
+    tools/      calculators and timers         settings/    profile, preferences, data, about
+  preview/      start-up of the preview build
+app/public/media/   exercise media (generated; not committed)
+app/scripts/        exercise library pipeline, icons, body geometry, preview build
 app/e2e/            browser check scripts
+app/preview/        the preview's two pages
+mobile/             Capacitor project that wraps app/dist-style output as an APK
 ```
 
 ## Architecture contract
@@ -113,6 +118,24 @@ app/e2e/            browser check scripts
 - **Feedback.** `haptics.tap() / select() / success() / warning() / error()`
   from `@/ui/haptics` on every meaningful touch. Toasts via `toast` from
   `@/ui/toast`.
+- **Three builds, one source.** `vite build` is the web app with its service
+  worker; `vite build --mode native` is what goes into the Android package (no
+  service worker); `vite.preview.config.ts` is the preview (one script, in-memory
+  history, sample data, runs in a sandboxed frame). Code that differs between
+  them asks `isNative()` (`@/ui/native`) or `import.meta.env.VITE_SOMA_PREVIEW`.
+- **Platform.** The web code never imports Capacitor. `@/ui/native` is the only
+  file that talks to the injected bridge. Anything that leaves the app as a file
+  goes through `saveBlob` / `openBlob` in `@/ui/files`. Android's Back gesture
+  closes the top overlay through `@/ui/backClose` (`Sheet` and `Dialog` register
+  themselves). The shell publishes platform facts for screens to read in
+  `@/ui/platformStatus`. Shell wiring for the package (Back, the rest-over
+  notification, the daily backup file) is in `@/app/native`.
+- **Rules that screens share** live in `@/domain`: `dayTargets` (training-day
+  and rest-day nutrition targets), `routineDuration` (one estimate of how long a
+  routine takes), `setLabels` (how sets are named: "Set 3", "Warm-up 1"),
+  `defaultWaterGoalMl` in `nutrition`. Do not re-derive these in a feature.
+- **A scan is a weigh-in.** `scansRepo.add` records the scan's weight for its
+  day when the day has none.
 
 ## Design language — "Obsidian HUD"
 
@@ -149,25 +172,33 @@ matters.
   Use the chart primitives in `@/ui/charts`; do not pull in a chart library.
 - **Copy.** Short, exact, lower-key. Label what the control does. Mono
   eyebrows in caps (`READINESS`, `VOLUME · 7D`). No exclamation marks, no
-  hype, no emoji.
+  hype, no emoji. The thing you log is a "workout", its template a "routine";
+  a lighter one is tagged DELOAD. Units keep their case (wrap them in the
+  `unit` class inside a caps label). Negative numbers use the minus sign
+  (U+2212). One precision per column. A missing item reads "This <thing> is
+  not here" with one neutral button back to its list.
+- **Lime discipline.** Lime is one thing per screen: the primary action, or
+  the one highlighted series. Selected and "on" states (switches, sliders,
+  tabs, chips, days) are neutral off-white. A record is lime. A change is
+  mint or coral only when its direction is good or bad against a goal or a
+  reference; otherwise it is neutral.
 - **States.** Every screen has designed empty, loading and error states. An
   empty state says what the screen is for and offers the first action.
 
-## Definition of done for a feature
+## Definition of done for a change
 
-1. Typecheck is clean for the files you own; unit tests pass.
-2. A browser script exercises the main flow at 412x915 and saves screenshots;
-   you looked at them and fixed what was off (spacing, overflow, truncation,
-   contrast, tap targets).
-3. Works with an empty database and with the demo data set
-   (`seedDemoData()` from `@/data/seed`).
-4. No console errors. Lists of 500+ items stay smooth (virtualise).
-5. Your hand-back lists what you built, what you verified, and what is left.
+1. `npm run typecheck`, `npm run lint` and `npm run test` are clean.
+2. The area's browser check passes at 412x915 with no console errors, on demo
+   data (`seedDemoData()` from `@/data/seed`) and on an empty database, and you
+   looked at its screenshots (spacing, overflow, truncation, contrast, tap
+   targets). `e2e/journey.mjs` passes when the change touches more than one area.
+3. Lists of 500+ items stay smooth (virtualise).
+4. What you report says what you built, what you verified, and what is left.
 
-## Notes for feature workers
+## Notes
 
-- Read `app/src/ui/README.md` and `app/src/data/README.md` before writing code.
-  They are the API you build against.
+- `app/src/ui/README.md` and `app/src/data/README.md` are the API the features
+  are written against. Read them before writing code, and update them with it.
 - To start a workout from another feature, call the active-workout store action
   documented in the data README, then navigate to `/workout`.
 - Exercise media are stills (a thumbnail and one or two frames), not animations.
@@ -175,8 +206,11 @@ matters.
 - The About screen carries the credit "Exercise data by RepDB (repdb.co)".
 - The built-in exercise library and its images are generated, not committed:
   `node scripts/build-exercise-library.mjs` (see `src/data/library/README.md`).
-- Dev server ports: workout 5182, train 5183, stats 5184, body 5185, vitals 5186,
-  fuel 5187, today 5188, settings 5189.
-- Private reference documents used to tune importers live outside the
-  repository. Never copy them, their text or any value from them into the
-  repository, a fixture, a test or a hand-back. Fixtures use invented values.
+- Nothing has been run on a real phone from this repository's checks: they use
+  desktop Chromium at phone size, and `e2e/native.mjs` checks the Android
+  package's web side against a stand-in for the native bridge.
+- The Android package's id (`app.soma.personal`), its origin
+  (`https://localhost`) and its signing key must not change once installed:
+  the app's data is stored per package and per origin, and an update only
+  installs over a copy signed with the same key. The key is not in this
+  repository.

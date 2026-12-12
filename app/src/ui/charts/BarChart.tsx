@@ -2,7 +2,7 @@ import { scaleLinear } from 'd3-scale'
 import { useMemo } from 'react'
 import { formatNumber } from '../format'
 import { toneVar, type Tone } from '../tone'
-import { AXIS_PROPS, GRID_PROPS, MUTED, TICK_CLASS, compactTick, gutterFor, tickWidth, useScrub, useWidth } from './core'
+import { AXIS_PROPS, GRID_PROPS, MUTED, LABEL_CLASS, TICK_CLASS, capsKeepingUnits, compactTick, gutterFor, tickWidth, useScrub, useWidth } from './core'
 import { ChartFrame, DataTable, Legend, Readout } from './parts'
 import type { ChartTarget } from './LineChart'
 
@@ -218,8 +218,8 @@ export function BarChart({
                   strokeDasharray="6 4"
                 />
                 {target.label ? (
-                  <text x={margin.left + plotW} y={y(target.value) - 6} textAnchor="end" className={TICK_CLASS}>
-                    {target.label}
+                  <text x={margin.left + plotW} y={y(target.value) - 6} textAnchor="end" className={LABEL_CLASS}>
+                    {capsKeepingUnits(target.label)}
                   </text>
                 ) : null}
               </g>

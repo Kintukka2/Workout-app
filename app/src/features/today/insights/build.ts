@@ -1,7 +1,7 @@
 /**
  * The Today feed: run every rule, then rank. Pure.
  */
-import type { BodyScan, DailyCheckin, Day, NutritionGoal, PersonalRecord, Ts } from '@/data/types'
+import type { BodyScan, DailyCheckin, Day, NutritionGoal, Ts } from '@/data/types'
 import type { ScanDelta } from '@/domain/bodycomp'
 import { deloadAdvice } from '@/domain/plateau'
 import type { WeekStreak } from '@/domain/streaks'
@@ -21,6 +21,7 @@ import {
   streakInsights,
   volumeInsights,
   weightRateInsight,
+  type BrokenRecord,
   type IntakeDay,
   type LiftSeries,
   type MarkerFlag,
@@ -79,8 +80,12 @@ export interface InsightInput {
   recentReadiness: readonly number[]
   /** The running program's next session falls in a planned lighter week. */
   deloadPlanned: boolean
-  /** Recently set records, any order. */
-  records: readonly PersonalRecord[]
+  /**
+   * Records broken lately, any order, as the data layer counts them
+   * (`brokenRecords()`): the first workout with an exercise is a baseline,
+   * not a record.
+   */
+  records: readonly BrokenRecord[]
   exerciseName: (id: string) => string
   streak?: WeekStreak
   trainedToday: boolean

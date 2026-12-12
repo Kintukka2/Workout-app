@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { nutritionRepo } from '@/data/repos'
 import type { Day, NutritionDay, Settings, VolumeUnit } from '@/data/types'
+import { defaultWaterGoalMl } from '@/domain/nutrition'
 import { fromDisplayVolume, toDisplayEnergy, toDisplayVolume } from '@/domain/units'
 import { Card } from '@/ui/Card'
 import { formatEnergy, formatGrams, formatNumber, formatVolume, unitLabel } from '@/ui/format'
@@ -12,9 +13,6 @@ import { Num } from '@/ui/Num'
 import { Ring } from '@/ui/Ring'
 import { toast } from '@/ui/toast'
 import { CardHead, CardLink, cardPress, CardSkeleton, Meter } from './parts'
-
-/** Water target used for the bar until the owner sets one, ml. */
-const DEFAULT_WATER_ML = 2500
 
 /** One tap of the water button: a glass, in the unit the owner reads. */
 function glassMl(unit: VolumeUnit): number {
@@ -38,6 +36,12 @@ function volumePair(ml: number, targetMl: number, unit: VolumeUnit): { value: st
 
 export interface FuelCardProps {
   nutrition: NutritionDay | undefined
+  /**
+   * The latest known body weight, kg: `undefined` loading, `null` none. Until
+   * a target sets a water goal, the goal follows from it
+   * (`defaultWaterGoalMl()`), as it does in the Fuel diary.
+   */
+  weightKg: number | null | undefined
   today: Day
   settings: Settings
 }
@@ -46,15 +50,16 @@ export interface FuelCardProps {
  * Today's intake against the targets in force: energy as a ring, protein and
  * water as bars, and a glass of water logged in one tap.
  */
-export function FuelCard({ nutrition, today, settings }: FuelCardProps) {
+export function FuelCard({ nutrition, weightKg, today, settings }: FuelCardProps) {
   const [adding, setAdding] = useState(false)
-  if (!nutrition) return <CardSkeleton height={196} label="Loading today's intake" />
+  // The weight decides the water goal: wait for it, so the goal does not change under the eye.
+  if (!nutrition || weightKg === undefined) return <CardSkeleton height={196} label="Loading today's intake" />
 
   const { energy: energyUnit, volume: volumeUnit } = settings.units
   const { totals, targets, waterMl } = nutrition
   const glass = glassMl(volumeUnit)
   const glassLabel = formatVolume(glass, volumeUnit, { maxDecimals: 0 })
-  const waterTarget = targets?.waterMl ?? DEFAULT_WATER_ML
+  const waterTarget = targets?.waterMl ?? defaultWaterGoalMl(weightKg)
   const water = volumePair(waterMl, waterTarget, volumeUnit)
   const logged = nutrition.entries.length > 0
 

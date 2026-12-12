@@ -282,6 +282,16 @@ export function unitText(unit: FieldUnit, units: Units): string {
   return UNIT_TEXT[unit]
 }
 
+/**
+ * The unit of a change in a field, ready to follow the number: ` kg`, ` cm`.
+ * A change in a percentage is in points (` pt`); an index, a ratio or a score
+ * has no unit to repeat, and gives an empty string.
+ */
+export function changeUnitText(unit: FieldUnit, units: Units): string {
+  const text = unitText(unit, units)
+  return text === '%' ? ' pt' : text ? ` ${text}` : ''
+}
+
 /** Decimals for a change in a field: one is enough for most, ratios and densities need their own. */
 export function changeDecimals(field: Pick<FieldDef, 'unit' | 'decimals'>): number {
   return field.unit === 'ratio' || field.unit === 'gcm2' ? field.decimals : Math.min(field.decimals, 1)

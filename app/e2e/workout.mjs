@@ -407,9 +407,9 @@ async function demoData() {
   await type(['8', '7', 'Decimal point', '5'])
   await dismiss()
 
-  // A typed value is a filled field beside the outlined suggestions.
+  // A typed value is a filled field; the set after it, which only follows it, is still an outlined suggestion.
   const typed = await look(cell(benchRow, 'weightKg'))
-  const stillSuggested = await look(cell(benchRow, 'reps'))
+  const stillSuggested = await look(cell(benchNext, 'weightKg'))
   console.log(`contrast, typed value: ${typed.contrast}:1 (${typed.text} on ${typed.behind})`)
   check('a typed value is told from a suggestion by its filled box', typed.filled && typed.border === 'solid' && typed.text === '#f4f5f2' && typed.contrast >= 7 && !stillSuggested.filled && stillSuggested.border === 'dashed', JSON.stringify([typed, stillSuggested]))
   await shot('07c-typed-and-suggested')
@@ -739,6 +739,21 @@ async function demoData() {
   check('the workout is saved', stored?.name === 'Upper A' && stored.totals.sets === expected, `${stored?.totals.sets} of ${expected}`)
   check('the session is over', (await activeWorkout()) === null)
   check('the summary shows the volume', stored.totals.volumeKg > 0 && (await page.getByText('Volume', { exact: true }).first().isVisible()))
+  // The showpiece number is in dot-matrix, which has no comma: its thousands are set apart by a narrow gap.
+  const headline = await page.locator('[data-summary-stat="Volume"]').evaluate((block) => {
+    const number = block.querySelector('number-flow-react')
+    const group = number?.shadowRoot?.querySelector('[part~="group"]')
+    const digit = number?.shadowRoot?.querySelector('[part~="digit"]')
+    return {
+      value: Number(block.dataset.value),
+      face: number ? getComputedStyle(number).fontFamily : '',
+      gap: group ? Math.round(group.getBoundingClientRect().width * 10) / 10 : null,
+      drawn: group ? getComputedStyle(group).visibility !== 'hidden' : null,
+      digit: digit ? Math.round(digit.getBoundingClientRect().width * 10) / 10 : 0,
+    }
+  })
+  check('the headline is the stored volume, in dot-matrix', headline.value === Math.round(stored.totals.volumeKg) && /Doto/.test(headline.face), JSON.stringify(headline))
+  check('and sets its thousands apart with a narrow gap', headline.value >= 1000 && headline.gap !== null && headline.drawn === false && headline.gap > 4 && headline.gap < headline.digit, JSON.stringify(headline))
   check('the summary offers to update the routine', await page.getByRole('heading', { name: 'Update Upper A?' }).isVisible())
   await shot('25-summary')
 
@@ -794,6 +809,14 @@ async function demoData() {
   await page.locator('[data-workout-summary]').waitFor()
   await settle(2000)
   check('the summary compares with the last session', await page.getByText(/^Against /).isVisible())
+  // One way of writing each value, in the headline numbers and in the comparison.
+  const written = (locator) => locator.evaluate((element) => `${element.dataset.value} ${element.dataset.unit ?? ''}`.trim())
+  const timeAbove = await written(page.locator('[data-summary-stat="Time"]'))
+  const timeBelow = await written(page.locator('[data-compare="Time"]'))
+  check('the length of the workout reads the same in both places', /^\d+ (sec|min)$/.test(timeAbove) && timeAbove === timeBelow && (await page.locator('[data-compare="Time"]').innerText()).replace(/\s+/g, ' ').includes(timeAbove), `${timeAbove} above, ${timeBelow} below`)
+  const volumeAbove = await page.locator('[data-summary-stat="Volume"]').getAttribute('data-value')
+  const volumeBelow = (await page.locator('[data-compare="Volume"]').getAttribute('data-value')).replace(/,/g, '')
+  check('and so does its volume', volumeAbove !== null && volumeAbove === volumeBelow, `${volumeAbove} above, ${volumeBelow} below`)
   await page.getByText(/^Against /).scrollIntoViewIfNeeded()
   await shot('28-summary-comparison')
 
@@ -887,11 +910,17 @@ async function emptyDatabase() {
   const stepped = (await cell(rows(ownBench).nth(0), 'weightKg').innerText()).trim()
   check('and steps its weight by its own step', stepped === '61.25', stepped)
   await shot('32c-own-defaults')
+  await key('Next').tap()
+  await pad('Reps · Set 1').waitFor()
+  await settle(300)
+  await type(['8'])
   await dismiss()
   // The rest timer runs for it.
   await rows(ownBench).nth(0).getByRole('checkbox').tap()
   await settle(600)
-  check('and rests for that long', (await withApp((app) => app.useActiveWorkout.getState().rest?.totalSec)) === 195)
+  const ownRest = await withApp((app) => app.useActiveWorkout.getState().rest?.totalSec)
+  check('and rests for that long', ownRest === 195, String(ownRest))
+  await withApp((app) => app.useActiveWorkout.getState().skipRest())
   await withApp((app) => app.useActiveWorkout.getState().removeExercise(app.useActiveWorkout.getState().workout.exercises.find((e) => e.exerciseId === 'barbell-bench-press').id))
   await settle(500)
 

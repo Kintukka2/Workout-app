@@ -185,12 +185,16 @@ export const MEASURE_TEXT: Record<ExerciseMeasure, { title: string; chart: strin
  * Always neutral: more volume or fewer workouts than the period before is a
  * fact, not a verdict. There is no goal here for the direction to be good or
  * bad against, so the arrow says which way and the colour says nothing.
+ *
+ * Percentages are whole numbers, every one of them, so the changes on a card
+ * share a precision; a change under half a percent reads as none.
  */
 export function deltaOf(change: Change | undefined, as: 'percent' | 'count', label?: string): StatDelta | undefined {
   if (!change) return undefined
   if (as === 'count') return { value: change.delta, good: 'neutral', ...(label ? { label } : {}) }
   if (change.percent === undefined) return undefined
-  return { value: change.percent, unit: '%', decimals: Math.abs(change.percent) < 10 ? 1 : 0, good: 'neutral', ...(label ? { label } : {}) }
+  // `|| 0`: rounding a small negative gives minus zero, which is no change.
+  return { value: Math.round(change.percent) || 0, unit: '%', decimals: 0, good: 'neutral', ...(label ? { label } : {}) }
 }
 
 /** Top of the scale for weekly sets: the band with room above it, widened for anything beyond. */

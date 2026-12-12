@@ -135,8 +135,10 @@ export function TrendCards({ checkins, today }: TrendCardsProps) {
             showValue={false}
             formatY={(value) => formatNumber(value, { maxDecimals: 2 })}
             unit="h"
-            target={{ value: 8, label: '8 h' }}
+            target={{ value: 8 }}
           />
+          {/* Named under the chart, as the baselines of the other two are: a label on the line is drawn in capitals ("8 H") and under the last bar. */}
+          <Legend className="mt-2" items={[{ label: 'Usual guide', muted: true, dashed: true, mark: 'line', value: '8 h' }]} />
         </TrendCard>
       ) : null}
 

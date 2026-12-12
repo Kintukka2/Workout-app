@@ -16,7 +16,7 @@
  *   65+ a main lift that has stalled
  *   66  a streak milestone
  *   62+ sleep averaging under 6.5 hours
- *   58  records set this week
+ *   58  records broken this week
  *   55+ a muscle under the weekly set band
  *   50+ a main lift progressing
  *   45  pushing far ahead of pulling
@@ -49,6 +49,7 @@ import {
   type WeekVolume,
 } from '@/domain/volume'
 import { formatDate, formatEnergy, formatNumber, formatWeight, type EnergyUnit, type WeightUnit } from '@/ui/format'
+import { RECORD_NEWS_DAYS } from './records'
 import type { Insight } from './types'
 
 const plural = (count: number, one: string, many = `${one}s`): string => (count === 1 ? one : many)
@@ -333,31 +334,40 @@ export function balanceInsight(weeks: readonly WeekVolume[]): Insight | undefine
 
 // ── Records ────────────────────────────────────────────────────────────────
 
+/** A record that was broken, as the feed reads it. The events of `brokenRecords()` fit as they are. */
+export type BrokenRecord = Pick<PersonalRecord, 'exerciseId' | 'type' | 'value' | 'day' | 'ts'>
+
 /**
- * Weight and estimated-1RM records set in the last seven days (today
+ * Weight and estimated-1RM records broken in the last seven days (today
  * included), counted per exercise.
+ *
+ * @param records records as the data layer counts them: one per record flag
+ *   stored on a workout (`brokenRecords()`). Not rows of the records cache,
+ *   which also holds the bests of an exercise's first workout: that workout
+ *   sets the baseline and breaks nothing, so it must not be announced.
  */
 export function recordsInsight(
-  records: readonly PersonalRecord[],
+  records: readonly BrokenRecord[],
   options: { today: Day; unit: WeightUnit; exerciseName: (id: string) => string },
 ): Insight | undefined {
-  const from = addDays(options.today, -6)
+  const from = addDays(options.today, -(RECORD_NEWS_DAYS - 1))
   const recent = records.filter((r) => (r.type === 'e1rm' || r.type === 'weight') && r.day >= from && r.day <= options.today)
-  // One line per exercise: the e1RM record if there is one, else the weight record.
-  const byExercise = new Map<string, PersonalRecord>()
+  // One line per exercise: its e1RM record if there is one, else its weight record; of several of a kind, the highest.
+  const byExercise = new Map<string, BrokenRecord>()
   for (const record of recent) {
     const current = byExercise.get(record.exerciseId)
-    if (!current || (current.type !== 'e1rm' && record.type === 'e1rm')) byExercise.set(record.exerciseId, record)
+    const better = !current || (record.type === 'e1rm' && current.type !== 'e1rm') || (record.type === current.type && record.value > current.value)
+    if (better) byExercise.set(record.exerciseId, record)
   }
   if (byExercise.size === 0) return undefined
   const rows = [...byExercise.values()].sort((a, b) => b.ts - a.ts)
-  const describe = (record: PersonalRecord): string => {
+  const describe = (record: BrokenRecord): string => {
     const value = formatWeight(record.value, options.unit, { maxDecimals: 1 })
     return `${options.exerciseName(record.exerciseId)} ${value}${record.type === 'e1rm' ? ' e1RM' : ''}`
   }
   const shown = rows.slice(0, 3).map(describe)
   const more = rows.length - shown.length
-  const first = rows[0] as PersonalRecord
+  const first = rows[0] as BrokenRecord
   return {
     id: 'records',
     kind: 'records',

@@ -62,11 +62,6 @@ export function RangeRow({ scan, fieldId, units, label, extra }: { scan: ScanDoc
     ? { zones: LEVEL_ZONES, min: 1 }
     : zonesFor(range?.low !== undefined ? show(range.low) : undefined, range?.high !== undefined ? show(range.high) : undefined, value, better)
 
-  // The bar shares its width out by the size of each zone, which only works for scales wider than
-  // one unit. A ratio (0.7 to 0.9) is drawn a hundred times larger and labelled with its real values.
-  const span = scale ? scale.zones[scale.zones.length - 1].to - scale.min : 0
-  const zoom = scale && span < 10 ? 10 ** Math.ceil(Math.log10(10 / span)) : 1
-
   return (
     <div className="py-3.5">
       <div className="flex items-baseline justify-between gap-3">
@@ -81,16 +76,7 @@ export function RangeRow({ scan, fieldId, units, label, extra }: { scan: ScanDoc
         </span>
       </div>
       {scale ? (
-        <RangeBar
-          className="mt-2"
-          label={name}
-          value={value * zoom}
-          zones={scale.zones.map((zone) => ({ ...zone, to: zone.to * zoom }))}
-          min={scale.min * zoom}
-          showLabels={false}
-          formatValue={(v) => fmt(v / zoom)}
-          unit={unit}
-        />
+        <RangeBar className="mt-2" label={name} value={value} zones={scale.zones} min={scale.min} showLabels={false} formatValue={fmt} unit={unit} />
       ) : null}
       {extra ? <div className="mt-1.5 text-xs text-fg-2">{extra}</div> : null}
     </div>

@@ -478,6 +478,13 @@ export function Component() {
               const exercise = index.get(entry.exerciseId)
               const tracking = exercise?.tracking ?? 'weight_reps'
               const volume = exerciseVolume(entry.sets, tracking)
+              // The numbers of a card read as columns: each takes the width of the longest in its column, and so does its unit.
+              const columns = new Map(
+                FIELDS[tracking].map((field) => {
+                  const parts = entry.sets.map((set) => fieldParts(fieldText(set, field, tracking, units)))
+                  return [field, { number: Math.max(0, ...parts.map((part) => part[0].length)), unit: Math.max(0, ...parts.map((part) => part[1].length)) }]
+                }),
+              )
               let number = 0
               return (
                 <Card key={entry.id} padding="none" data-entry={entry.id} data-exercise={entry.exerciseId}>
@@ -547,7 +554,7 @@ export function Component() {
                                         padOpen && editing?.setId === set.id && editing.field === field && 'bg-white/12',
                                       )}
                                     >
-                                      {fieldText(set, field, tracking, units)}
+                                      <FieldCell text={fieldText(set, field, tracking, units)} widths={columns.get(field)} />
                                     </button>
                                   </span>
                                 ))}
@@ -697,8 +704,10 @@ function fieldText(set: WorkoutSet, field: Field, tracking: TrackingType, units:
   switch (field) {
     case 'weight': {
       if (set.weightKg === undefined) return tracking === 'weight_reps' || tracking === 'weight_distance' ? `– ${units.weight}` : 'Body weight'
-      const sign = tracking === 'weighted_bodyweight' && set.weightKg > 0 ? '+' : tracking === 'assisted_bodyweight' && set.weightKg > 0 ? '−' : ''
-      return `${sign}${formatWeight(set.weightKg, units.weight)}`
+      // Assistance is named, as on the workout card (`6 reps · 20 kg assist`), not written as a negative load: the
+      // mono face of these rows draws a minus sign like a hyphen.
+      if (tracking === 'assisted_bodyweight' && set.weightKg > 0) return `${formatWeight(set.weightKg, units.weight)} assist`
+      return `${tracking === 'weighted_bodyweight' && set.weightKg > 0 ? '+' : ''}${formatWeight(set.weightKg, units.weight)}`
     }
     case 'reps':
       return set.reps === undefined ? '– reps' : formatCount(set.reps, 'rep')
@@ -710,6 +719,35 @@ function fieldText(set: WorkoutSet, field: Field, tracking: TrackingType, units:
         ? `${formatNumber(set.distanceM)} m`
         : `${formatNumber(toDisplayDistance(set.distanceM, units.distance), { maxDecimals: 2 })} ${units.distance}`
   }
+}
+
+/** What a set's field shows, as its number and what follows it: `72.5` and `kg`, `1` and `min 15 s`, `Body` and `weight`. */
+function fieldParts(text: string): [number: string, unit: string] {
+  const cut = text.indexOf(' ')
+  return cut < 0 ? [text, ''] : [text.slice(0, cut), text.slice(cut + 1)]
+}
+
+/**
+ * A set's field in its column. The face is monospaced, so a slot as many characters wide as the longest number in the
+ * card ends every number at one edge, and the units start together after it.
+ */
+function FieldCell({ text, widths }: { text: string; widths: { number: number; unit: number } | undefined }) {
+  const [number, unit] = fieldParts(text)
+  return (
+    <>
+      <span className="inline-block text-right" style={{ minWidth: `${widths?.number ?? 0}ch` }} data-set-number>
+        {number}
+      </span>
+      {unit ? (
+        <>
+          {' '}
+          <span className="inline-block" style={{ minWidth: `${widths?.unit ?? 0}ch` }}>
+            {unit}
+          </span>
+        </>
+      ) : null}
+    </>
+  )
 }
 
 /** One total of the workout. A length of time (`seconds`) is written in hours and minutes, each number with its unit. */

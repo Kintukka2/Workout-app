@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useExerciseMap, useNextProgramSession, useRoutines } from '@/data/hooks'
 import type { Routine } from '@/data/types'
+import { programTitle } from '@/domain/program'
 import { useActiveWorkout } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
@@ -58,7 +59,7 @@ export function StartScreen() {
   }
   const store = useActiveWorkout.getState()
   const startEmpty = () => start('empty', () => store.startEmpty({ name: emptyWorkoutName() }), 'The workout could not be started')
-  const startProgram = () => start('program', () => store.startProgramSession(), 'The program session could not be started')
+  const startProgram = () => start('program', () => store.startProgramSession(), 'The next workout of the program could not be started')
   const startRoutine = (routine: Routine) =>
     start(routine.id, () => store.startFromRoutine(routine.id), `${routine.name} could not be started`)
 
@@ -78,15 +79,16 @@ export function StartScreen() {
               <span className="eyebrow truncate">
                 Next in program · Week {session.weekIndex + 1} · Day {session.dayIndex + 1}
               </span>
+              {/* The same plain pill a deload gets in History and on the routine. */}
               {session.week.deload ? (
-                <StatusPill tone="cyan" size="sm">
+                <StatusPill size="sm" dot={false}>
                   Deload
                 </StatusPill>
               ) : null}
             </div>
             <h2 className="heading mt-3 text-3xl text-fg">{session.day.name || programRoutine.name}</h2>
             <p className="mt-2 line-clamp-2 text-pretty text-sm text-fg-2">
-              {session.program.name} · {names(programRoutine)}
+              {programTitle(session.program.name)} · {names(programRoutine)}
             </p>
             <Button
               variant="primary"

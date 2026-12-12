@@ -110,7 +110,7 @@ export { sound } from './sound'
 export { useWakeLock, wakeLock } from './wakeLock'
 export { useToday } from './useToday'
 export { requestScrollTop, useScreenScroll, useScrollRestoration } from './scroll'
-export { SERIES_TONES, TONES, toneBg, toneText, toneTint, toneVar } from './tone'
+export { SERIES_TONES, TONES, toneBg, toneSolid, toneText, toneTint, toneVar } from './tone'
 export type { Tone } from './tone'
 export {
   duration,
@@ -121,9 +121,11 @@ export {
   PRESS_SCALE,
   pressable,
   scaleIn,
+  scrollBehavior,
   spring,
   STAGGER,
   staggerChildren,
   transition,
+  usePrefersReducedMotion,
 } from './motion'
 export * from './format'

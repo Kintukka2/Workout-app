@@ -52,6 +52,23 @@ export const toneBg: Record<Tone, string> = {
 }
 
 /**
+ * Fill of a control that is on or selected: a switch that is on, the rule
+ * under the active tab, a ticked option. Neutral is off-white, the same as a
+ * selected chip or day, because a state is not an accent: lime stays with the
+ * primary action. A hue is for a control that sets what the hue encodes.
+ * Whatever sits on the fill is `ink`.
+ */
+export const toneSolid: Record<Tone, string> = {
+  neutral: 'var(--color-fg)',
+  accent: 'var(--color-accent)',
+  cyan: 'var(--color-cyan)',
+  violet: 'var(--color-violet)',
+  amber: 'var(--color-amber)',
+  coral: 'var(--color-coral)',
+  mint: 'var(--color-mint)',
+}
+
+/**
  * Series order for charts with several series. The order is the colour-vision
  * safeguard: adjacent pairs were checked with the dataviz palette validator
  * (worst adjacent ΔE 19 under protanopia and deuteranopia, 23 with normal

@@ -16,6 +16,11 @@ export interface SliderProps {
   label: string
   /** Text for screen readers: `(v) => `${v} of 10``. */
   formatValue?: (value: number) => string
+  /**
+   * Colour of the filled part of the track and its ticks. Default `neutral`,
+   * so a slider never competes with the screen's one lime action. Pass a data
+   * hue when the scale measures what the hue encodes (violet for sleep).
+   */
   tone?: Tone
   /** Tick ruler under the track. A number sets how many ticks; `true` draws one per step (up to 41). */
   ticks?: boolean | number
@@ -26,7 +31,7 @@ export interface SliderProps {
 /**
  * Pick a value on a scale by dragging. A tick ruler can sit under the track;
  * each step gives a light haptic. Works inside sheets (it opts out of their
- * drag).
+ * drag). The thumb is off-white whatever the tone.
  */
 export function Slider({
   value,
@@ -37,7 +42,7 @@ export function Slider({
   step = 1,
   label,
   formatValue,
-  tone = 'accent',
+  tone = 'neutral',
   ticks,
   disabled,
   className,

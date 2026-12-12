@@ -242,8 +242,10 @@ const fill = Math.round(mean(solid))
 const bareContrast = contrast(fill + highest(bareThrough), fill + lowest(bareThrough))
 check('without the blur, the pattern cannot be read through the bar', bareContrast <= 1.1, `contrast ${bareContrast.toFixed(2)}, ${highest(bareThrough) - lowest(bareThrough)} levels`)
 
-// The labels against the brightest thing the bar can sit on: a white screen.
-const label = { x: nav.rect.x + nav.rect.width * 0.7 + 14, y: nav.rect.y + 40, width: 48, height: 16 }
+// The labels against the brightest thing the bar can sit on: a white screen. Measured on the label
+// of the last tab, which is not the active one here: its ink is the dimmer of the two.
+const slot = (nav.rect.width - 12) / 5
+const label = { x: nav.rect.x + 6 + slot * 4.5 - 20, y: nav.rect.y + 39, width: 40, height: 16 }
 await placePattern({ x: 0, y: nav.rect.y - 80, width: VIEWPORT.width, height: 200 })
 const onWhite = await withCss('#dock-probe { background: #fff !important; }', () => levels(label))
 const labelContrast = contrast(highest(onWhite), lowest(onWhite))

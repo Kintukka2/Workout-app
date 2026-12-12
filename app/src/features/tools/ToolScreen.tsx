@@ -27,7 +27,6 @@ export function Component() {
       <EmptyState
         size="page"
         icon={<Wrench />}
-        eyebrow={segment ? `/tools/${segment}` : undefined}
         title="This tool is not here"
         body="There is no tool at this address, so the link is old or mistyped."
         action={

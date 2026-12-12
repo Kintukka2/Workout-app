@@ -101,18 +101,21 @@ export function Hero({ workout, unit, fresh, counted, hour12 }: HeroProps) {
         {formatDate(workout.startedAt, 'weekday')} · {formatTime(workout.startedAt, hour12)} – {formatTime(workout.endedAt, hour12)}
       </p>
 
-      <div className="mt-6">
+      {/* The numbers roll, so they have no text of their own: the values are also given as data, for the checks. */}
+      <div className="mt-6" data-summary-stat={headline.label} data-value={headline.value} data-unit={headline.unit}>
         <div className="eyebrow">{headline.label}</div>
         <div className="mt-2 flex items-baseline gap-2">
-          {/* The showpiece number of the screen, in dot-matrix. The face has digits only: thousands are set apart by a gap. */}
-          <Num value={show(headline.value)} className="dot wk-dot-grouped text-5xl leading-none text-fg" />
+          {/* The showpiece number of the screen, in dot-matrix. The `dot` face sets its thousands apart with a gap, as a comma would. */}
+          <Num value={show(headline.value)} className="dot text-5xl leading-none text-fg" />
           {headline.unit ? <span className="unit">{headline.unit}</span> : null}
         </div>
       </div>
 
       <div className="mt-6 grid grid-cols-3 gap-3 border-t border-line pt-4">
         {rest.map((stat) => (
-          <Stat key={stat.label} size="sm" label={stat.label} value={show(stat.value)} unit={stat.unit} />
+          <div key={stat.label} data-summary-stat={stat.label} data-value={stat.value} data-unit={stat.unit}>
+            <Stat size="sm" label={stat.label} value={show(stat.value)} unit={stat.unit} />
+          </div>
         ))}
       </div>
     </Card>
@@ -409,7 +412,7 @@ export function RoutineSection({ workout, library, offer, onOfferDone }: Routine
 
 function CompareRow({ label, value, unit, change, good, deltaUnit, decimals }: { label: string; value: string; unit?: string; change: Change; good?: 'up' | 'neutral'; deltaUnit?: string; decimals?: number }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5">
+    <div className="flex items-center justify-between gap-3 py-2.5" data-compare={label} data-value={value} data-unit={unit}>
       <span className="eyebrow w-20 shrink-0">{label}</span>
       <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
         <span className="display text-xl leading-none text-fg">{value}</span>

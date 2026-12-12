@@ -7,6 +7,7 @@
  */
 import { createContext, useContext, useLayoutEffect, type RefObject } from 'react'
 import { useLocation, useNavigationType } from 'react-router'
+import { scrollBehavior } from './motion'
 
 const positions = new Map<string, number>()
 
@@ -74,7 +75,7 @@ export function useScrollRestoration(ref: RefObject<HTMLElement | null>, options
     }
 
     const onScroll = () => positions.set(key, el.scrollTop)
-    const onScrollTop = () => el.scrollTo({ top: 0, behavior: 'smooth' })
+    const onScrollTop = () => el.scrollTo({ top: 0, behavior: scrollBehavior() })
     el.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener(SCROLL_TOP_EVENT, onScrollTop)
 

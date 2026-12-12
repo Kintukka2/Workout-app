@@ -242,6 +242,23 @@ export function Charts() {
           />
         </Card>
       </Demo>
+
+      <Demo label="RangeBar on a scale under one unit (a ratio)">
+        <Card className="flex flex-col gap-5">
+          <RangeBar label="Waist to hip ratio" value={0.86} low={0.7} high={1.1} />
+          <RangeBar
+            label="Waist to height ratio"
+            value={0.47}
+            min={0.34}
+            zones={[
+              { to: 0.4, label: 'Slim', tone: 'amber' },
+              { to: 0.5, label: 'Healthy', tone: 'mint' },
+              { to: 0.6, label: 'Raised', tone: 'amber' },
+              { to: 0.7, label: 'High', tone: 'coral' },
+            ]}
+          />
+        </Card>
+      </Demo>
     </KitSection>
   )
 }

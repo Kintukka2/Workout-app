@@ -1,14 +1,9 @@
 import { cn } from '../cn'
 import { formatNumber } from '../format'
-import { toneVar, type Tone } from '../tone'
+import { toneVar } from '../tone'
+import { rangeDecimals, rangeScale, type RangeZone } from './rangeScale'
 
-export interface RangeZone {
-  /** Upper bound of the zone. The last zone's `to` is the end of the scale. */
-  to: number
-  /** Name of the zone: "Low", "Optimal", "High". */
-  label: string
-  tone: Tone
-}
+export type { RangeZone } from './rangeScale'
 
 export interface RangeBarProps {
   value: number
@@ -38,7 +33,8 @@ export interface RangeBarProps {
 /**
  * Where a value sits between low, optimal and high: biomarkers, body fat,
  * blood pressure. The zone that holds the value is lit and named; the marker
- * springs to its place.
+ * springs to its place. Works for a scale of any size, a ratio from 0.70 to
+ * 1.10 as well as a weight from 70 to 110 (the maths is in `rangeScale.ts`).
  */
 export function RangeBar({
   value,
@@ -54,45 +50,19 @@ export function RangeBar({
   label,
   className,
 }: RangeBarProps) {
-  const fmt = formatValue ?? ((v: number) => formatNumber(v, { maxDecimals: Math.abs(v) < 10 ? 1 : 0 }))
-
-  const span = high != null && low != null ? high - low : 0
-  const start = min ?? (low != null ? Math.min(value, low - span * 0.5) : 0)
-  const resolved: RangeZone[] =
-    zones ??
-    (low != null && high != null
-      ? [
-          { to: low, label: 'Low', tone: 'amber' },
-          { to: high, label: 'Optimal', tone: 'mint' },
-          { to: max ?? Math.max(value, high + span * 0.5), label: 'High', tone: 'coral' },
-        ]
-      : [])
-  const end = max ?? resolved[resolved.length - 1]?.to ?? 1
-  const total = end - start || 1
-
-  const bounds = resolved.map((zone, i) => ({
-    zone,
-    from: i === 0 ? start : resolved[i - 1].to,
-    to: i === resolved.length - 1 ? end : zone.to,
-  }))
-  const activeIndex = Math.max(
-    0,
-    bounds.findIndex((b, i) => value < b.to || i === bounds.length - 1),
-  )
+  const { start, end, bounds, activeIndex, position } = rangeScale({ value, low, high, zones, min, max })
+  const fmt = formatValue ?? ((v: number) => formatNumber(v, { maxDecimals: rangeDecimals(v, end - start) }))
   const active = bounds[activeIndex]
-  const position = Math.min(1, Math.max(0, (value - start) / total))
   const description = `${label}: ${fmt(value)}${unit ? ` ${unit}` : ''}, ${active?.zone.label ?? ''}`
+  // Grow factors as percentages: they add up to 100, so the zones always fill the bar.
+  const grow = (share: number) => ({ flexGrow: share * 100, flexBasis: 0 })
 
   return (
     <div role="img" aria-label={description} className={className}>
       {showLabels ? (
         <div aria-hidden className="mb-1.5 flex gap-0.5">
           {bounds.map((b, i) => (
-            <span
-              key={b.zone.label}
-              className={cn('tick min-w-0 truncate', i === activeIndex && 'text-fg')}
-              style={{ flexGrow: b.to - b.from, flexBasis: 0 }}
-            >
+            <span key={i} className={cn('tick min-w-0 truncate', i === activeIndex && 'text-fg')} style={grow(b.share)}>
               {b.zone.label}
             </span>
           ))}
@@ -103,11 +73,10 @@ export function RangeBar({
         <div className="absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 gap-0.5">
           {bounds.map((b, i) => (
             <span
-              key={b.zone.label}
+              key={i}
               className="h-full min-w-0 rounded-[2px] first:rounded-l-full last:rounded-r-full"
               style={{
-                flexGrow: b.to - b.from,
-                flexBasis: 0,
+                ...grow(b.share),
                 background: toneVar[b.zone.tone],
                 opacity: i === activeIndex ? 1 : 0.28,
                 transition: 'opacity var(--dur-base) var(--ease-out)',
@@ -125,8 +94,8 @@ export function RangeBar({
 
       {showScale && bounds.length > 1 ? (
         <div aria-hidden className="relative mt-1 h-3.5">
-          {bounds.slice(0, -1).map((b) => (
-            <span key={b.to} className="tick absolute -translate-x-1/2" style={{ left: `${((b.to - start) / total) * 100}%` }}>
+          {bounds.slice(0, -1).map((b, i) => (
+            <span key={i} className="tick absolute -translate-x-1/2" style={{ left: `${b.end * 100}%` }}>
               {fmt(b.to)}
             </span>
           ))}

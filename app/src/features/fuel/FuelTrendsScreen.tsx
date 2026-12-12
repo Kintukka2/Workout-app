@@ -10,7 +10,7 @@ import { useUiPref } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
 import { EmptyState } from '@/ui/EmptyState'
-import { formatDate, formatEnergy, formatNumber, formatWeight, unitLabel } from '@/ui/format'
+import { formatDate, formatEnergy, formatGrams, formatNumber, formatWeight, unitLabel } from '@/ui/format'
 import { Screen } from '@/ui/Screen'
 import { SegmentedControl } from '@/ui/SegmentedControl'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
@@ -141,7 +141,7 @@ export function Component() {
               label={`Energy · ${tag}`}
               value={model.average ? energyValue(model.average.kcal, units.energy) : null}
               unit={`${eUnit} a day`}
-              delta={targetDelta(model.average?.kcal, model.average?.targetKcal)}
+              delta={targetDelta(model.average?.kcal, model.average?.targetKcal, (kcal) => formatEnergy(kcal, units.energy))}
             />
             <DayPanelsChart
               className="mt-2"
@@ -170,7 +170,7 @@ export function Component() {
               label={`Protein · ${tag}`}
               value={model.average ? Math.round(model.average.proteinG) : null}
               unit="g a day"
-              delta={targetDelta(model.average?.proteinG, model.proteinTargetMean)}
+              delta={targetDelta(model.average?.proteinG, model.proteinTargetMean, (grams) => formatGrams(grams, { maxDecimals: 0 }))}
             />
             <DayPanelsChart
               className="mt-2"
@@ -272,10 +272,13 @@ function balancePanels(model: Model, energyUnitLabel: string, weightUnitLabel: s
   return panels
 }
 
-/** The average against the average target, as a percentage change. No colour: over or under is not good or bad by itself. */
-function targetDelta(value: number | undefined, target: number | undefined): StatDelta | undefined {
+/**
+ * The average against the average target, as a percentage change, naming the target with its unit (`formatTarget`).
+ * No colour: over or under is not good or bad by itself.
+ */
+function targetDelta(value: number | undefined, target: number | undefined, formatTarget: (target: number) => string): StatDelta | undefined {
   if (value === undefined || target === undefined || !(target > 0)) return undefined
-  return { value: ((value - target) / target) * 100, unit: '%', label: `vs target of ${formatNumber(target)}`, good: 'neutral', decimals: 0 }
+  return { value: ((value - target) / target) * 100, unit: '%', label: `vs target of ${formatTarget(target)}`, good: 'neutral', decimals: 0 }
 }
 
 function onTargetText({ on, of }: { on: number; of: number }): string {

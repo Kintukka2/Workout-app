@@ -156,7 +156,6 @@ const toastsGone = () =>
 
 const tab = (name) => page.getByRole('tab', { name, exact: true })
 const libraryRows = () => page.locator('[data-testid="library-list"] a')
-const scrollTop = () => page.evaluate(() => Math.round(document.querySelector('.screen-body').scrollTop))
 /** Where the tab list is on screen: at 0 it is pinned to the top. */
 const tabListTop = () => page.evaluate(() => Math.round(document.querySelector('[role="tablist"]').getBoundingClientRect().top))
 /** Library rows that show in full between the top of the screen and the bottom navigation, and where the first one starts. */
@@ -169,6 +168,171 @@ const rowsInView = () =>
   })
 const pickerRows = () => page.locator('[data-testid="picker-list"] button[aria-pressed]')
 const heroTitle = () => page.locator('h2.heading').first()
+
+// ── Flows of the demo pass ──────────────────────────────────────────────────
+
+/** The lead card: whole on Routines, one line on the other two tabs; and the tab list, which pins. */
+async function leadCard() {
+  await open('/train')
+  await tab('Routines').tap()
+  await wait(900)
+  const resting = await tabListTop()
+  check('on Routines the lead card is whole', (await page.locator('[data-next-up="card"]').count()) === 1 && (await page.getByRole('button', { name: 'Start empty workout' }).isVisible()))
+
+  await tab('Exercises').tap()
+  await libraryRows().first().waitFor()
+  await wait(900)
+  const folded = await tabListTop()
+  check('choosing Exercises folds it to a line and brings the tab list up', (await page.locator('[data-next-up="compact"]').count()) === 1 && folded < 200 && folded < resting - 200, `${resting} -> ${folded}`)
+  check('the line keeps the lime start', await page.getByRole('button', { name: /^Start (Upper|Lower)/ }).evaluate((button) => getComputedStyle(button).backgroundColor === 'rgb(200, 255, 46)'))
+  check('and drops the second start button', (await page.getByRole('button', { name: 'Start empty workout' }).count()) === 0)
+  await shot('train-exercises-folded')
+  await tab('Programs').tap()
+  await wait(700)
+  check('Programs keeps it folded', (await tabListTop()) === folded, String(await tabListTop()))
+  await shot('train-programs-folded')
+
+  // From the pinned tab list a tab opens at its top, with the list still pinned.
+  await tab('Exercises').tap()
+  await libraryRows().first().waitFor()
+  await page.evaluate(() => (document.querySelector('.screen-body').scrollTop = 6000))
+  await wait(500)
+  check('the tab list pins once the screen is scrolled', (await tabListTop()) === 0)
+  const panelTop = () => page.evaluate(() => Math.round(document.querySelector('[role="tabpanel"][data-state="active"]').getBoundingClientRect().top))
+  await tab('Routines').tap()
+  await wait(900)
+  check('a tab chosen from the pinned list opens at its top, still pinned', (await tabListTop()) === 0 && (await panelTop()) >= 40 && (await panelTop()) <= 60, `tab list at ${await tabListTop()}, panel at ${await panelTop()}`)
+  await shot('train-routines-from-pinned')
+  await tab('Exercises').tap()
+  await libraryRows().first().waitFor()
+  await wait(900)
+  const fromPinned = await rowsInView()
+  check('and so does the library, with more of it in view', (await tabListTop()) === 0 && fromPinned.whole >= 8, JSON.stringify(fromPinned))
+  await page.evaluate(() => (document.querySelector('.screen-body').scrollTop = 0))
+  await tab('Routines').tap()
+  await wait(900)
+  check('back on Routines at the top, the whole card is there again', (await page.locator('[data-next-up="card"]').count()) === 1 && (await tabListTop()) === resting, String(await tabListTop()))
+}
+
+/** The four tiles at the head of a routine: is any value or label cut, and how many rows do they take? */
+function routineTiles() {
+  return page.evaluate(() => {
+    const strip = document.querySelector('[data-routine-facts]')
+    const card = strip.parentElement.getBoundingClientRect()
+    const range = document.createRange()
+    const right = (node) => {
+      range.selectNodeContents(node)
+      return range.getBoundingClientRect().right
+    }
+    const tiles = [...strip.querySelectorAll('[data-fact]')].map((tile) => {
+      const box = tile.getBoundingClientRect()
+      const value = tile.querySelector('dd')
+      const label = tile.querySelector('dt')
+      const edge = box.right - parseFloat(getComputedStyle(tile).paddingRight) + 0.5
+      return {
+        label: label.textContent,
+        value: value.textContent,
+        top: Math.round(box.top),
+        cut: right(value) > edge || right(label) > edge || box.right > card.right + 0.5 || value.scrollWidth > value.clientWidth || label.scrollWidth > label.clientWidth,
+      }
+    })
+    return { rows: new Set(tiles.map((tile) => tile.top)).size, cut: tiles.filter((tile) => tile.cut).map((tile) => tile.label), values: tiles.map((tile) => `${tile.label} ${tile.value}`).join(' | ') }
+  })
+}
+
+/** Routines that stretch the header tiles and the card's meta line: the longest of everything, and one just done. */
+async function longRoutines() {
+  const ids = await app(async ({ routinesRepo, workoutsRepo, newId }) => {
+    const set = () => ({ id: newId(), type: 'normal', repsMin: 8, repsMax: 12 })
+    const entry = (exerciseId) => ({ id: newId(), exerciseId, sets: [set(), set(), set(), set()] })
+    const pool = ['barbell-bench-press', 'barbell-bent-over-row', 'barbell-squat', 'barbell-overhead-press', 'barbell-deadlift', 'pull-up']
+    const workouts = []
+    const session = async (routineId, startedAt, minutes) => {
+      const saved = await workoutsRepo.saveFinished({
+        name: 'Past',
+        startedAt,
+        endedAt: startedAt + minutes * 60_000,
+        routineId,
+        exercises: [{ id: newId(), exerciseId: 'barbell-bench-press', sets: [{ id: newId(), type: 'normal', done: true, weightKg: 60, reps: 8 }] }],
+      })
+      workouts.push(saved.workout.id)
+    }
+    const now = Date.now()
+    const day = 86_400_000
+    // 24 exercises, 96 sets, hours of plan, last done in another year.
+    const everything = await routinesRepo.create({ name: 'Everything', exercises: Array.from({ length: 24 }, (_, i) => entry(pool[i % pool.length])) })
+    await session(everything.id, new Date(new Date().getFullYear() - 1, 8, 30, 7).getTime(), 200)
+    // Usually well over 90 minutes, done 13 days ago.
+    const long = await routinesRepo.create({ name: 'Long day', exercises: Array.from({ length: 12 }, (_, i) => entry(pool[i % pool.length])) })
+    await session(long.id, now - 20 * day, 165)
+    await session(long.id, now - 13 * day, 165)
+    // Done within the hour.
+    const fresh = await routinesRepo.create({ name: 'Just done', exercises: [entry(pool[0]), entry(pool[1])] })
+    await session(fresh.id, now - 40 * 60_000, 30)
+    const never = await routinesRepo.create({ name: 'Not yet', exercises: [entry(pool[0])] })
+    return { routines: { everything: everything.id, long: long.id, fresh: fresh.id, never: never.id }, workouts }
+  })
+
+  // The header of a routine: nothing is cut, on this phone and on a narrower one.
+  const upper = await app(async ({ routinesRepo }) => (await routinesRepo.list()).find((routine) => routine.name === 'Upper A')?.id)
+  for (const [name, id] of Object.entries({ 'Upper A': upper, ...ids.routines })) {
+    await open(`/train/routine/${id}`, 700)
+    await page.locator('[data-routine-facts]').waitFor()
+    for (const width of [VIEWPORT.width, 360]) {
+      await page.setViewportSize({ width, height: VIEWPORT.height })
+      await wait(350)
+      const tiles = await routineTiles()
+      check(`the header of ${name} cuts nothing at ${width} px`, tiles.cut.length === 0, `${tiles.values}; cut: ${tiles.cut.join(', ')}`)
+      if (name === 'Upper A') check(`and is ${width === 360 ? 'two rows of two' : 'one row of four'} at ${width} px`, tiles.rows === (width === 360 ? 2 : 1), String(tiles.rows))
+      if (name === 'fresh' && width === VIEWPORT.width) check('a routine done within the hour says Now, in full', /Last Now$/.test(tiles.values), tiles.values)
+      if (name === 'everything' && width === VIEWPORT.width) {
+        check('the longest values read in full', /Exercises 24 \| Sets 96 \| Time ≈ \d h( \d+ min)? \| Last 30 Sep \d{4}$/.test(tiles.values.replace(/(\d)(h|min|Sep)/g, '$1 $2')), tiles.values)
+        await shot('routine-tiles-longest')
+      }
+      if (name === 'fresh') await shot(`routine-tiles-now-${width}`)
+    }
+    await page.setViewportSize(VIEWPORT)
+    await wait(250)
+  }
+
+  // The meta line of a routine card: each part shows whole or not at all, and the count of exercises is the first to give way.
+  for (const width of [VIEWPORT.width, 360]) {
+    await page.setViewportSize({ width, height: VIEWPORT.height })
+    await open('/train?tab=routines', 900)
+    const lines = await page.evaluate(() =>
+      [...document.querySelectorAll('[data-routine-meta]')].map((line) => {
+        const box = line.getBoundingClientRect()
+        // The parts are laid out from the end, so the last in the markup is the first on screen.
+        const parts = [...line.querySelector('[aria-hidden]').children].reverse().map((part) => {
+          const rect = part.getBoundingClientRect()
+          const shown = rect.top < box.bottom - 1
+          return { text: part.textContent, shown, cut: shown && (rect.right > box.right + 0.5 || rect.left < box.left - 0.5) }
+        })
+        const shown = parts.filter((part) => part.shown).map((part) => part.text).join('')
+        return { said: line.querySelector('.sr-only').textContent, shown, dropped: parts.filter((part) => !part.shown).map((part) => part.text).join(''), cut: parts.some((part) => part.cut) }
+      }),
+    )
+    check(`no part of a routine card's meta line is cut at ${width} px`, lines.length >= 8 && lines.every((line) => !line.cut && !/^ · | · $/.test(line.shown)), JSON.stringify(lines.filter((line) => line.cut || /^ · | · $/.test(line.shown))))
+    check(`and what gives way at ${width} px is the count of exercises first, then the sets`, lines.every((line) => /^(|\d+ ex · (\d+ sets? · )?)$/.test(line.dropped)), JSON.stringify(lines.map((line) => line.dropped)))
+    if (width === VIEWPORT.width) {
+      const short = lines.filter((line) => /≈ \d+ min/.test(line.said))
+      check('at this width a routine of up to 90 minutes shows every part', short.length >= 6 && short.every((line) => line.dropped === '' && line.shown === line.said), JSON.stringify(short.filter((line) => line.dropped !== '')))
+      check('and a longer one still shows its sets, its length and when it was last done', lines.filter((line) => / h /.test(line.said)).every((line) => /^\d+ sets · ≈ \d h( \d+ min)? · /.test(line.shown)), JSON.stringify(lines.filter((line) => / h /.test(line.said))))
+      check('a card writes when it was last done in the short form', lines.some((line) => / · Now$/.test(line.shown)) && lines.some((line) => / · \d+ d ago$/.test(line.shown)) && lines.every((line) => !/Yesterday|Just now/.test(line.said)), JSON.stringify(lines.map((line) => line.shown)))
+      await page.evaluate(() => document.querySelector('a[aria-label="Open Everything"]')?.scrollIntoView({ block: 'center' }))
+      await wait(300)
+      await shot('train-long-routines')
+    }
+  }
+  await page.setViewportSize(VIEWPORT)
+  await wait(250)
+
+  // Leave the data as it was found.
+  await app(async ({ routinesRepo, workoutsRepo }, made) => {
+    for (const id of made.workouts) await workoutsRepo.remove(id)
+    for (const id of Object.values(made.routines)) await routinesRepo.remove(id)
+  }, ids)
+}
 
 // ── Flows shared by both passes ─────────────────────────────────────────────
 
@@ -282,6 +446,9 @@ async function exerciseScreen({ hasHistory }) {
   await page.waitForURL('**/exercises/barbell-bench-press')
   await wait(1400)
   check('an exercise opens from the library', pathname() === '/exercises/barbell-bench-press')
+  // The same heading as on its page in Stats: the library's full name under its primary muscle and equipment.
+  const heading = (await page.locator('.screen-header').innerText()).replace(/\s*\n\s*/g, ' | ')
+  check('the exercise is headed by its full name under muscle and equipment', /^Chest · Barbell \| Bench Press \(Barbell\)$/i.test(heading), heading)
 
   // The two stills cross-fade in a loop.
   const stills = page.locator('button[aria-label*="start and end position"] img')
@@ -325,15 +492,24 @@ async function exerciseScreen({ hasHistory }) {
   await wait(900)
   check('the tab is kept in the address', page.url().endsWith('?tab=history'))
   const sessions = await page.locator('a[href^="/history/"]').count()
-  check(hasHistory ? 'history lists past sessions' : 'history is empty without sessions', hasHistory ? sessions > 3 : sessions === 0, `${sessions} sessions`)
+  check(hasHistory ? 'history lists past workouts' : 'history is empty without workouts', hasHistory ? sessions > 3 : sessions === 0, `${sessions} workouts`)
   await shot('exercise-history')
 
   await tab('Charts').tap()
   await wait(1500)
   const charts = await page.locator('[role="tabpanel"] svg').count()
-  check(hasHistory ? 'charts are drawn' : 'charts are empty without sessions', hasHistory ? charts >= 3 : await page.getByText('No workouts to chart').isVisible())
+  check(hasHistory ? 'charts are drawn' : 'charts are empty without workouts', hasHistory ? charts >= 3 : await page.getByText('No workouts to chart').isVisible())
   await shotFull('exercise-charts')
   if (hasHistory) {
+    const ranges = (await page.getByRole('radiogroup', { name: 'Chart range' }).getByRole('radio').allInnerTexts()).join(' · ')
+    check('the charts offer the same ranges as Stats', /^12W · 6M · 1Y · ALL$/i.test(ranges), ranges)
+    const strokes = await page.locator('[role="tabpanel"] [aria-label$="per workout"]').evaluateAll((charts) =>
+      charts.map((chart) => [...chart.querySelectorAll('svg path')].map((path) => getComputedStyle(path).stroke).filter((stroke) => stroke !== 'none')),
+    )
+    const lime = (list) => list.includes('rgb(200, 255, 46)')
+    check('the first chart is lime and the others are not', strokes.length >= 3 && lime(strokes[0]) && strokes.slice(1).every((list) => !lime(list)), JSON.stringify(strokes.map((list) => [...new Set(list)])))
+    const plateau = page.locator('[role="tabpanel"] span.uppercase', { hasText: /^Plateau$/i })
+    if ((await plateau.count()) > 0) check('a plateau pill is amber', (await plateau.first().evaluate((pill) => getComputedStyle(pill).color)) === 'rgb(255, 181, 71)')
     await page.getByRole('radio', { name: 'All' }).tap()
     await wait(1200)
     await shot('exercise-charts-all')
@@ -345,7 +521,7 @@ async function exerciseScreen({ hasHistory }) {
     check('records show the rep-max table', (await page.locator('table tbody tr').count()) === 12)
     check('the strength level is labelled an estimate', await page.getByText('Estimate', { exact: true }).first().isVisible())
   } else {
-    check('records are empty without sessions', await page.getByText('No records yet').isVisible())
+    check('records are empty without workouts', await page.getByText('No records yet').isVisible())
   }
   await shotFull('exercise-records')
 
@@ -667,6 +843,9 @@ async function addProgram({ switching }) {
   await wait(400)
   await shotFull('train-programs')
   check('the built-in programs are listed', (await page.locator('a[href^="/train/program/"]').count()) >= 4)
+  // Names are set in capitals here: the sign in "5 × 5" has to survive that.
+  const fives = page.locator('a[href="/train/program/strength-5x5"] h3')
+  check('a program name keeps its multiplication sign in capitals', (await fives.textContent()) === '5 × 5 Strength' && (await fives.innerText()) === '5 × 5 STRENGTH', await fives.innerText())
   await page.locator('a[href="/train/program/full-body-3"]').tap()
   await page.waitForURL('**/train/program/full-body-3')
   await wait(1000)
@@ -870,18 +1049,33 @@ if (!ONLY || ONLY === 'demo') {
   await shot('train')
   await shotFull('train-routines')
 
+  // One estimate of a routine's length, written one way, wherever it shows.
+  const estimateIn = (text) => text.match(/≈ (\d+) min/)?.[1]
+  const heroName = (await heroTitle().textContent()).trim()
+  const heroEstimate = estimateIn(await page.locator('[data-next-up="card"]').innerText())
+  const cardEstimate = estimateIn(await page.locator(`div:has(> a[aria-label="Open ${heroName}"]) [data-routine-meta]`).innerText())
+  check('the lead card and the routine card give the same estimate, as ≈ N min', heroEstimate !== undefined && heroEstimate === cardEstimate, `${heroName}: ${heroEstimate} and ${cardEstimate}`)
+
   // A routine of the demo program.
-  await page.getByRole('region', { name: 'Upper / Lower' }).getByRole('link', { name: 'Open Upper A' }).tap()
+  await page.getByRole('region', { name: 'Upper / Lower' }).getByRole('link', { name: `Open ${heroName}` }).tap()
   await page.waitForURL(/\/train\/routine\/[^/]+$/)
   await wait(1500)
-  check('a routine shows its exercises with next-session targets', (await page.locator('a[href^="/exercises/"]').count()) === 7 && (await page.getByText(/^(Add weight|Add reps|Repeat|Deload)$/i).count()) >= 5)
+  check('a routine shows its exercises with next-workout targets', (await page.locator('a[href^="/exercises/"]').count()) >= 6 && (await page.getByText(/^(Add weight|Add reps|Repeat|Deload)$/i).count()) >= 5)
   check('and its recent workouts', (await page.locator('a[href^="/history/"]').count()) >= 3)
+  const screenEstimate = (await page.locator('[data-estimate]').textContent()).replace(/\D/g, '')
+  check('the routine screen gives that estimate too', screenEstimate === heroEstimate && /^Usually/i.test(await page.locator('[data-fact="Usually"]').innerText()), `${screenEstimate} and ${heroEstimate}`)
+  // Deload is the word, and a record is lime.
+  const pills = await page.locator('a[href^="/history/"] span.uppercase').evaluateAll((nodes) => nodes.map((pill) => ({ text: pill.textContent.trim(), colour: getComputedStyle(pill).color, record: pill.querySelector('svg') !== null })))
+  check('a lighter workout is labelled Deload', pills.some((pill) => pill.text === 'Deload') && !pills.some((pill) => /lighter/i.test(pill.text)), JSON.stringify(pills.map((pill) => pill.text)))
+  check('records are lime here as everywhere', pills.some((pill) => pill.record) && pills.filter((pill) => pill.record).every((pill) => pill.colour === 'rgb(200, 255, 46)'), JSON.stringify(pills.filter((pill) => pill.record)))
   await shotFull('routine-demo')
   await page.getByRole('button', { name: 'More actions' }).tap()
   await wait(600)
   await shot('routine-demo-actions')
   await dismiss()
 
+  await leadCard()
+  await longRoutines()
   await browseLibrary()
   await exerciseScreen({ hasHistory: true })
   await customExercise('Kettlebell Hike Pass')

@@ -139,7 +139,8 @@ export function Select<T extends string>({
                     <span className="mt-0.5 block truncate text-sm text-fg-2">{option.description}</span>
                   ) : null}
                 </span>
-                {isSelected ? <Check aria-hidden className="size-5 shrink-0 text-accent" strokeWidth={2.5} /> : null}
+                {/* The chosen option is a selected state: off-white, like a selected chip. */}
+                {isSelected ? <Check aria-hidden className="size-5 shrink-0 text-fg" strokeWidth={2.5} /> : null}
               </button>
             )
           })}

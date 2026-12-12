@@ -11,6 +11,7 @@
  * The same values exist in CSS as `--ease-*` and `--dur-*` (tokens.css).
  */
 import type { Transition, Variants } from 'motion/react'
+import { useSyncExternalStore } from 'react'
 
 /** Springs. `touch` is the default for anything pressed, dragged or toggled. */
 export const spring = {
@@ -96,7 +97,71 @@ export function staggerChildren(count = 12, delay = 0): Variants {
   }
 }
 
-/** True when the user asked the system for less motion. */
+// ── Reduced motion ─────────────────────────────────────────────────────────
+
+/*
+ * There are two ways to ask for less motion, and both count: the system
+ * setting (`prefers-reduced-motion`) and the app's own switch in Settings,
+ * which writes `data-motion="reduce"` on <html>.
+ *
+ * CSS animations and transitions follow both without help (base.css and the
+ * Settings stylesheet), and `motion/react` follows the shell's `MotionConfig`.
+ * Anything else that moves on its own (the Web Animations API, a canvas, a
+ * smooth scroll, a custom element) has to ask here.
+ */
+
+const REDUCE_QUERY = '(prefers-reduced-motion: reduce)'
+
+function systemReducesMotion(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(REDUCE_QUERY).matches
+}
+
+function appReducesMotion(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduce'
+}
+
+/** True when the user asked for less motion, in the system settings or with the app's own switch. */
 export function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return systemReducesMotion() || appReducesMotion()
+}
+
+// One watch on the two settings, shared by every component that asks: a screen can hold dozens of
+// rolling numbers, and they all want to know the same thing.
+const motionListeners = new Set<() => void>()
+let stopWatchingMotion: (() => void) | null = null
+
+function watchMotionPreference(): () => void {
+  const notify = () => {
+    for (const listener of motionListeners) listener()
+  }
+  const query = typeof window.matchMedia === 'function' ? window.matchMedia(REDUCE_QUERY) : null
+  query?.addEventListener('change', notify)
+  const observer = new MutationObserver(notify)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] })
+  return () => {
+    query?.removeEventListener('change', notify)
+    observer.disconnect()
+  }
+}
+
+function subscribeToMotionPreference(onChange: () => void): () => void {
+  motionListeners.add(onChange)
+  stopWatchingMotion ??= watchMotionPreference()
+  return () => {
+    motionListeners.delete(onChange)
+    if (motionListeners.size === 0) {
+      stopWatchingMotion?.()
+      stopWatchingMotion = null
+    }
+  }
+}
+
+/** `prefersReducedMotion()` for components: renders again when either setting changes. */
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion, () => false)
+}
+
+/** `behavior` for `scrollTo()` and `scrollIntoView()`: smooth, or at once under reduced motion. */
+export function scrollBehavior(): ScrollBehavior {
+  return prefersReducedMotion() ? 'auto' : 'smooth'
 }

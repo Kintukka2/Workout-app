@@ -288,7 +288,6 @@ export function Component() {
                 before={stats.previousBalance}
                 label={window.period === 'all' ? 'All time' : `Last ${name}`}
                 beforeLabel={`${name} before`}
-                lead="neutral"
               />
             </Card>
           </section>

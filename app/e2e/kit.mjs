@@ -6,9 +6,11 @@
  *
  * Screenshots every section of the `/_kit` gallery, the overlays it can open
  * and the shell (five tabs, a pushed screen, not-found) at 412x915, and checks
- * the interactions that are easy to break: keypad entry, chart scrubbing,
- * swipe to delete with undo, reordering, muscle selection, navigation and
- * back. Exits 1 when a check fails or the page logs an error.
+ * the interactions that are easy to break: keypad entry, a sheet riding up on
+ * the keyboard, toasts leaving on time, chart scrubbing, swipe to delete with
+ * undo, reordering, muscle selection, a title too long for its header,
+ * navigation and back. Exits 1 when a check fails or the page logs an error.
+ * The dock (tab bar and mini-bar) has its own script, `e2e/dock.mjs`.
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5181
@@ -98,22 +100,29 @@ const section = (id) => page.locator(`[data-kit-section="${id}"]`)
 await open('/_kit')
 
 // The gallery scrolls inside the screen body. Grow the viewport to the full
-// content height so every section can be captured without scrolling.
+// content height so a section can be captured whole. A screenshot cannot be
+// taller than about 16,000 pixels, and the gallery is: sections past that
+// line are scrolled up to the top of the screen body first.
 const fullHeight = await page.evaluate(() => {
   const body = document.querySelector('.screen-body')
   return Math.ceil(body.scrollHeight + body.getBoundingClientRect().top + 8)
 })
-await page.setViewportSize({ width: VIEWPORT.width, height: Math.min(fullHeight, 16000) })
+const tall = Math.min(fullHeight, 16000)
+await page.setViewportSize({ width: VIEWPORT.width, height: tall })
 await page.waitForTimeout(700)
 
 const sections = await page.$$eval('[data-kit-section]', (nodes) => nodes.map((node) => node.getAttribute('data-kit-section')))
 for (const id of sections) {
   if (ONLY && !ONLY.includes(id)) continue
-  const box = await section(id).boundingBox()
+  let box = await section(id).boundingBox()
   if (!box) continue
-  await shot(`kit-${id}`, {
-    clip: { x: 0, y: Math.max(0, box.y - 8), width: VIEWPORT.width, height: Math.min(box.height + 16, 15000) },
-  })
+  if (box.y + box.height + 8 > tall) {
+    await section(id).evaluate((node) => node.scrollIntoView({ block: 'start' }))
+    await page.waitForTimeout(400)
+    box = await section(id).boundingBox()
+  }
+  const y = Math.max(0, box.y - 8)
+  await shot(`kit-${id}`, { clip: { x: 0, y, width: VIEWPORT.width, height: Math.min(box.height + 16, tall - y) } })
 }
 
 if (!ONLY) {
@@ -124,6 +133,7 @@ if (!ONLY) {
 
   const overlays = [
     ['open-sheet', 'overlay-sheet'],
+    ['open-form-sheet', 'overlay-sheet-fields'],
     ['open-dialog', 'overlay-dialog'],
     ['open-confirm', 'overlay-confirm'],
     ['open-numberpad', 'overlay-numberpad'],
@@ -136,6 +146,34 @@ if (!ONLY) {
     await shot(name)
     await dismiss()
   }
+
+  // A field in a sheet with the on-screen keyboard up. A headless browser has no keyboard, so its
+  // effect is acted out: the visual viewport loses its lower 320px while the field has focus, which
+  // is what Chrome on Android reports. The sheet has to end where the keyboard begins, with the
+  // field above that line.
+  await page.locator('[data-kit="open-form-sheet"]').tap()
+  await page.waitForTimeout(700)
+  await page.getByRole('dialog', { name: 'Routine details' }).locator('textarea').focus()
+  const KEYBOARD = 320
+  await page.evaluate((keyboard) => {
+    Object.defineProperty(window.visualViewport, 'height', { configurable: true, get: () => window.innerHeight - keyboard })
+    window.visualViewport.dispatchEvent(new Event('resize'))
+  }, KEYBOARD)
+  await page.waitForTimeout(400)
+  const typing = await page.evaluate(() => {
+    const sheet = document.querySelector('[data-vaul-drawer][data-state="open"]').getBoundingClientRect()
+    const field = document.activeElement.getBoundingClientRect()
+    return { sheetTop: sheet.top, sheetBottom: sheet.bottom, fieldTop: field.top, fieldBottom: field.bottom, tag: document.activeElement.tagName }
+  })
+  const keyboardLine = VIEWPORT.height - KEYBOARD
+  check('a sheet rides up on the keyboard', typing.sheetBottom <= keyboardLine + 1 && typing.sheetTop >= 0, JSON.stringify(typing))
+  check('the field being typed in stays above the keyboard', typing.tag === 'TEXTAREA' && typing.fieldTop >= 0 && typing.fieldBottom <= keyboardLine, JSON.stringify(typing))
+  await shot('overlay-sheet-keyboard', { clip: { x: 0, y: 0, width: VIEWPORT.width, height: keyboardLine } })
+  await page.evaluate(() => {
+    delete window.visualViewport.height
+    window.visualViewport.dispatchEvent(new Event('resize'))
+  })
+  await dismiss()
 
   // The keypad in use: type a weight, step it up, move on to reps.
   const padTrigger = page.locator('[data-kit="open-numberpad"]')
@@ -153,6 +191,18 @@ if (!ONLY) {
   await shot('overlay-numberpad-reps')
   await dismiss()
 
+  // Rolling numbers stand still under the app's own reduce-motion switch (Settings marks <html>).
+  const rolling = () => page.$$eval('number-flow-react', (nodes) => nodes.map((node) => node.animated))
+  const rollsAtRest = await rolling()
+  await page.evaluate(() => (document.documentElement.dataset.motion = 'reduce'))
+  await page.waitForTimeout(200)
+  const rollsReduced = await rolling()
+  await page.evaluate(() => delete document.documentElement.dataset.motion)
+  await page.waitForTimeout(200)
+  check('numbers roll by default', rollsAtRest.length > 0 && rollsAtRest.every(Boolean), `${rollsAtRest.filter(Boolean).length} of ${rollsAtRest.length}`)
+  check('numbers stand still under the reduce-motion switch', rollsReduced.length > 0 && rollsReduced.every((on) => !on), `${rollsReduced.filter(Boolean).length} of ${rollsReduced.length} still roll`)
+  check('and roll again once it is off', (await rolling()).every(Boolean))
+
   // Select opens its options in a sheet.
   const select = page.locator('button[aria-haspopup="dialog"]').first()
   await select.scrollIntoViewIfNeeded()
@@ -169,6 +219,28 @@ if (!ONLY) {
   await page.waitForTimeout(600)
   check('toast appears', await page.locator('[data-sonner-toast]').first().isVisible())
   await shot('overlay-toast')
+
+  // A finger does not hover. After a tap a phone leaves the mouse "over" the toast, with no event
+  // to say it left; that must not hold the toast open over the header. Acted out with the events a
+  // touch makes. A real mouse resting on a toast does hold it.
+  const hover = (fromTouch) =>
+    page.evaluate((touch) => {
+      const toastNode = document.querySelector('[data-sonner-toast]')
+      const init = { bubbles: true, cancelable: true, composed: true, clientX: 120, clientY: 40, sourceCapabilities: new InputDeviceCapabilities({ firesTouchEvents: touch }) }
+      toastNode.dispatchEvent(new MouseEvent('mouseover', init))
+      toastNode.dispatchEvent(new MouseEvent('mousemove', init))
+    }, fromTouch)
+  await hover(true)
+  await page.waitForTimeout(4200)
+  check('a toast a finger touched still leaves on time', (await page.locator('[data-sonner-toast]').count()) === 0)
+  await toastButton.tap()
+  await page.waitForTimeout(600)
+  await hover(false)
+  await page.waitForTimeout(4200)
+  check('a toast under a resting mouse stays to be read', (await page.locator('[data-sonner-toast]').count()) === 1)
+  await page.evaluate(() => document.querySelector('[data-sonner-toast]').dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.body })))
+  await page.waitForTimeout(4200)
+  check('and leaves once the mouse does', (await page.locator('[data-sonner-toast]').count()) === 0)
 
   // ── Interactions ──────────────────────────────────────────────────────────
 
@@ -266,6 +338,39 @@ if (!ONLY) {
   for (const [route, name] of routes) {
     await open(route)
     await shot(name)
+  }
+
+  // A title too long for the header is cut with an ellipsis on its one line, clear of the back
+  // button and the actions. The longest exercise name in the library is the hardest case there is.
+  const longest = await page.evaluate(async () => {
+    const { loadExercises } = await import('/src/data/library/index.ts')
+    const all = await loadExercises()
+    const pick = all.reduce((a, b) => (b.name.length > a.name.length ? b : a), all[0])
+    return pick ? { id: pick.id, name: pick.name } : null
+  })
+  if (longest) {
+    await open(`/exercises/${longest.id}`)
+    const header = await page.evaluate(() => {
+      const h1 = document.querySelector('.screen-header h1')
+      const style = getComputedStyle(h1)
+      const box = h1.getBoundingClientRect()
+      const back = document.querySelector('.screen-header [aria-label="Back"]').getBoundingClientRect()
+      const actions = [...document.querySelectorAll('.screen-header button, .screen-header a')].map((node) => node.getBoundingClientRect()).filter((r) => r.left > box.left)
+      return {
+        lines: Math.round(box.height / parseFloat(style.lineHeight)),
+        ellipsis: style.textOverflow,
+        cut: h1.scrollWidth > h1.clientWidth,
+        clearOfBack: box.left >= back.right,
+        clearOfActions: actions.every((r) => r.left >= box.right - 0.5),
+      }
+    })
+    check(
+      'a long screen title is cut with an ellipsis on one line',
+      header.lines === 1 && header.ellipsis === 'ellipsis' && header.clearOfBack && header.clearOfActions,
+      `${longest.name.length} characters: ${JSON.stringify(header)}`,
+    )
+    check('the longest exercise name does overflow the header', header.cut, longest.name)
+    await shot('shell-long-title', { clip: { x: 0, y: 0, width: VIEWPORT.width, height: 120 } })
   }
 
   // A screen that throws shows the error state, and the app recovers from it.

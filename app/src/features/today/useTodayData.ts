@@ -16,11 +16,11 @@ import {
   useExerciseMap,
   useInsightsReady,
   useLatestBiomarkers,
+  useLatestWeight,
   useMuscleRecovery,
   useNextProgramSession,
   useNutritionDay,
   useReadiness,
-  useRecentRecords,
   useRoutines,
   useScans,
   useTrainingStreak,
@@ -40,6 +40,7 @@ import { useIsWorkoutActive } from '@/state'
 import { useToday } from '@/ui/useToday'
 import { buildInsights } from './insights/build'
 import { liftName, mainLifts } from './insights/lifts'
+import { brokenRecords } from './insights/records'
 import { flagMarkers } from './insights/rules'
 import type { Insight } from './insights/types'
 import { estimateDuration, planToday, type DurationEstimate, type ProgramContext, type TodayPlan } from './plan'
@@ -71,6 +72,8 @@ export interface TodayData {
   streak: WeekStreak | undefined
 
   nutrition: NutritionDay | undefined
+  /** The latest body weight ever logged, for the water goal when no target sets one: `null` when there is none. */
+  latestWeightKg: number | null | undefined
 
   /** The weight trend over the last 90 days. */
   weight: WeightTrend | undefined
@@ -104,7 +107,7 @@ export function useTodayData(settings: Settings): TodayData {
 
   const workouts = useWorkouts({ from: addDays(today, -HISTORY_DAYS) })
   const weeks = useWeeklyVolume(13)
-  const records = useRecentRecords(40)
+  const latestWeightKg = useLatestWeight()
 
   const storedNutrition = useNutritionDay(today)
   const intake = useDailyIntake({ from: addDays(today, -7), to: yesterday })
@@ -185,6 +188,11 @@ export function useTodayData(settings: Settings): TodayData {
   const sex = settings.profile.sex
   const units = settings.units
   const streak = training?.streak
+
+  // Records as everything else counts them: the flags stored on the week's workouts. Not the records cache, which
+  // also holds the bests of an exercise's first workout, and a first workout is a baseline, not a record.
+  const formula = settings.e1rmFormula
+  const records = useMemo(() => (workouts ? brokenRecords(workouts, exercises, { today, formula }) : undefined), [workouts, exercises, today, formula])
 
   const insights = useMemo(() => {
     if (
@@ -289,6 +297,7 @@ export function useTodayData(settings: Settings): TodayData {
     week,
     streak,
     nutrition,
+    latestWeightKg,
     weight,
     scan,
     insights,

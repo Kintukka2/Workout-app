@@ -1,4 +1,5 @@
 import { Mark, Wordmark } from '@/ui/Logo'
+import { Num } from '@/ui/Num'
 import { Demo, KitSection, Row } from './parts'
 
 const SURFACES = [
@@ -84,6 +85,17 @@ export function Foundations() {
         <div className="flex items-baseline gap-3">
           <span className="dot text-6xl leading-none text-accent">87</span>
           <span className="dot text-4xl leading-none">02:30</span>
+        </div>
+      </Demo>
+
+      <Demo label="Dot matrix in the thousands: set with Num, a gap where the comma would stand">
+        <div className="flex items-baseline gap-2">
+          <Num value={21953} className="dot text-5xl leading-none text-fg" />
+          <span className="unit">kg</span>
+        </div>
+        <div className="flex items-baseline gap-6">
+          <Num value={2188} className="dot text-4xl leading-none text-fg" />
+          <Num value={1284650} className="dot text-3xl leading-none text-fg-2" />
         </div>
       </Demo>
 

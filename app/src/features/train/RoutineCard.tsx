@@ -4,9 +4,10 @@ import type { Routine } from '@/data/types'
 import { formatDurationEstimate } from '@/domain/routineDuration'
 import { MuscleFigure } from '@/features/exercises/ExercisePicker'
 import { Card } from '@/ui/Card'
-import { formatRelativeTime } from '@/ui/format'
+import { formatCount } from '@/ui/format'
 import { haptics } from '@/ui/haptics'
 import { IconButton } from '@/ui/IconButton'
+import { lastDoneText } from './lastDone'
 import { useRoutineFacts } from './useRoutineFacts'
 
 export interface RoutineCardProps {
@@ -29,6 +30,13 @@ export function RoutineCard({ routine, past, onMenu, onStart, starting }: Routin
   const names = facts?.names ?? []
   const shown = names.slice(0, 4)
   const more = names.length - shown.length
+
+  // The meta line, part by part.
+  const count = `${facts?.exercises ?? 0} ex`
+  const sets = formatCount(facts?.sets.working ?? 0, 'set')
+  const estimate = facts && facts.sets.working > 0 ? formatDurationEstimate(facts.duration.seconds) : undefined
+  const last = routine.lastPerformedAt ? lastDoneText(routine.lastPerformedAt) : 'new'
+  const meta = [count, sets, estimate, last].filter((part) => part !== undefined)
 
   return (
     <Card
@@ -53,14 +61,32 @@ export function RoutineCard({ routine, past, onMenu, onStart, starting }: Routin
         <MuscleFigure levels={facts?.levels} height={66} className="mt-0.5" />
       </div>
       <div className="pointer-events-none relative flex items-center gap-3 pt-1.5 pr-3 pb-2.5 pl-4">
-        <p className="tick min-w-0 flex-1 truncate">
+        {/*
+          How big, how long, how recent. Each part shows whole or not at all: when they do not all fit
+          beside the buttons, the least needed gives way first (the count of exercises, which are named
+          above; then the sets). They are laid out from the end, most needed first, so the ones that
+          do not fit fall to a second line, which is not shown; they still read left to right.
+        */}
+        <p className="tick relative h-[1lh] min-w-0 flex-1" data-routine-meta>
           {facts ? (
             <>
-              {facts.exercises} ex · {facts.sets.working} sets
-              {/* The estimate keeps its own case: `min` is a unit. */}
-              {facts.sets.working > 0 ? <> · <span className="normal-case">{formatDurationEstimate(facts.duration.seconds)}</span></> : null}
-              <span className="text-fg-3"> · </span>
-              {routine.lastPerformedAt ? formatRelativeTime(routine.lastPerformedAt) : 'new'}
+              <span className="sr-only">{meta.join(' · ')}</span>
+              <span aria-hidden className="flex h-full flex-row-reverse flex-wrap justify-end overflow-hidden whitespace-pre">
+                <span>
+                  {' · '}
+                  {last}
+                </span>
+                {/* The estimate keeps its own case: `min` is a unit. */}
+                {estimate ? <span className="normal-case">{estimate}</span> : null}
+                <span>
+                  {sets}
+                  {estimate ? ' · ' : null}
+                </span>
+                <span>
+                  {count}
+                  {' · '}
+                </span>
+              </span>
             </>
           ) : null}
         </p>

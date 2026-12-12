@@ -11,7 +11,8 @@ import { useState, type ReactNode } from 'react'
 import { DataTable } from '@/ui/charts/parts'
 import { cn } from '@/ui/cn'
 import { haptics } from '@/ui/haptics'
-import { toneVar, type Tone } from '@/ui/tone'
+import type { Tone } from '@/ui/tone'
+import { shareColor } from './shareColor'
 
 export interface ShareRingPart {
   key: string
@@ -19,11 +20,6 @@ export interface ShareRingPart {
   value: number
   /** How strong the hue is drawn, 0 to 100. Give the parts clearly different steps. */
   strength: number
-}
-
-/** The colour of a part: the hue mixed into the control surface by its strength. */
-export function shareColor(tone: Tone, strength: number): string {
-  return `color-mix(in oklab, ${toneVar[tone]} ${strength}%, var(--color-surface-3))`
 }
 
 export interface ShareRingProps {

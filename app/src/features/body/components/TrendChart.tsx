@@ -60,8 +60,8 @@ export interface TrendChartProps {
   formatReadoutX?: (x: number) => string
   /** Shaded reference range. */
   band?: { from: number; to: number; label?: string; tone?: Tone }
-  /** Dashed reference line with its name. */
-  target?: { value: number; label?: string }
+  /** Dashed reference line with its name: `Goal 81`. A `unit` is set after the name in its own case (axis labels are capitals). */
+  target?: { value: number; label?: string; unit?: string }
   /** Label the last point of the first series while nothing is scrubbed. Default true. */
   highlightLast?: boolean
   /** Default: shown for two or more series. */
@@ -72,19 +72,6 @@ export interface TrendChartProps {
 }
 
 const colorOf = (series: TrendSeries): string => (series.muted ? MUTED_LINE : toneVar[series.tone ?? 'accent'])
-
-/**
- * A month label for a long time axis: `MAR`, `MAY`, with the year on the first
- * label and wherever it changes (`MAR 2026`, `JAN 2027`). A two-digit year
- * after a month reads as a day of the month, so the year is given in full and
- * once. Pass it as `formatX`.
- */
-export function monthTick(x: number, previous?: number): string {
-  const date = new Date(x)
-  // `month` is "March 2026": the name is cut to the three letters every other date in the app uses.
-  const month = formatDate(x, 'month').slice(0, 3)
-  return previous !== undefined && new Date(previous).getFullYear() === date.getFullYear() ? month : `${month} ${date.getFullYear()}`
-}
 
 export function TrendChart({
   series,
@@ -260,6 +247,7 @@ export function TrendChart({
                 {target.label ? (
                   <text x={margin.left + plotW} y={y(target.value) - 6} textAnchor="end" className={TICK_CLASS}>
                     {target.label}
+                    {target.unit ? <tspan className="normal-case"> {target.unit}</tspan> : null}
                   </text>
                 ) : null}
               </g>

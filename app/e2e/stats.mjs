@@ -566,7 +566,8 @@ async function demoRun() {
     heights[code] = await screenHeight()
   }
   console.log(`dashboard height with demo data: ${PERIODS.map(([code]) => `${code} ${heights[code]}px`).join(', ')}`)
-  check('stats: the dashboard is under 3,000 px at every period (it was 4,616)', Object.values(heights).every((h) => h > 0 && h < 3000), JSON.stringify(heights))
+  // Before the polish pass the dashboard was 4,616 px of equal cards. It is held to under 2,800 px, about three screens.
+  check('stats: the dashboard stays under 2,800 px at every period', Object.values(heights).every((h) => h > 0 && h < 2800), JSON.stringify(heights))
   check(
     'stats: one headline card, then five blocks, each under one label',
     (await page.locator('[data-screen="stats"] > [data-block="headline"]').count()) === 1 && (await page.locator('[data-screen="stats"] > section').count()) === 5,
@@ -970,6 +971,19 @@ async function editRun(x) {
   const shownMuscles = await page.$$eval('[data-block="detail-muscles"] [data-muscle]', (nodes) => nodes.map((node) => [node.dataset.muscle, Number(node.dataset.value)]))
   check('detail: muscles are muscleSets() of the workout', shownMuscles.length > 0 && shownMuscles.every(([muscle, sets]) => near(sets, w.muscles[muscle])))
   check('detail: record badges on sets', (await page.locator('[data-set-records]').count()) > 0)
+  // What was typed is printed as typed (72.5, 110), so a set list cannot share a precision; it shares its edges instead.
+  const ragged = await page.$$eval('[data-entry]', (cards) =>
+    cards.flatMap((card) => {
+      const edges = new Map()
+      for (const cell of card.querySelectorAll('button[data-field] [data-set-number]')) {
+        const field = cell.closest('button').dataset.field
+        edges.set(field, [...(edges.get(field) ?? []), Math.round(cell.getBoundingClientRect().right * 2) / 2])
+      }
+      return [...edges].filter(([, list]) => new Set(list).size > 1).map(([field, list]) => `${card.dataset.exercise} ${field}: ${[...new Set(list)].join(' / ')}`)
+    }),
+  )
+  const setNumbers = await page.locator('[data-entry] [data-set-number]').count()
+  check('detail: the numbers of an exercise end at one edge, column by column', setNumbers > 0 && ragged.length === 0, ragged.slice(0, 3).join('; ') || `${setNumbers} numbers`)
   await sane('detail')
   await formatting('detail')
   await shot('demo-detail')
@@ -1168,7 +1182,8 @@ async function emptyRun() {
   check('empty stats: offers the first action', await page.getByRole('button', { name: 'Start a workout' }).isVisible())
   const emptyHeight = await screenHeight()
   console.log(`dashboard height with no data: ${emptyHeight}px`)
-  check('empty stats: under 1,800 px (it was 2,957)', emptyHeight > 0 && emptyHeight < 1800, `${emptyHeight}px`)
+  // It was 2,957 px of explainer cards. Held to under 1,500 px.
+  check('empty stats: stays under 1,500 px', emptyHeight > 0 && emptyHeight < 1500, `${emptyHeight}px`)
   // The first action starts a workout.
   await page.getByRole('button', { name: 'Start a workout' }).tap()
   await page.waitForURL('**/workout')

@@ -43,7 +43,7 @@ export function MusclesBlock({ stats }: { stats: PeriodStats }) {
           <BodyMap label="Sets per muscle in this period: brighter is more" intensity={intensity} height={176} viewLabels={false} className="shrink-0" />
 
           <div className="min-w-0 flex-1">
-            <div className="tick">{under ? 'Furthest under band' : 'Fewest sets · none under band'}</div>
+            <div className="tick">{under ? 'Furthest under band' : 'Fewest sets'}</div>
             <ul className="mt-2.5 flex flex-col gap-2.5">
               {rows.map((row) => (
                 <li key={row.muscle} data-muscle={row.muscle} data-status={row.status} data-value={row.weeklySets}>

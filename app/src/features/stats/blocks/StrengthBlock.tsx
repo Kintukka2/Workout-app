@@ -6,7 +6,7 @@ import { STANDARD_LIFT_LABELS, STANDARD_LIFTS, STRENGTH_LEVEL_LABELS, STRENGTH_S
 import { strengthProfile } from '@/domain/trainingStats'
 import { Button, Card, convertWeight, formatNumber, formatWeight, haptics, Num, StatusPill } from '@/ui'
 import type { StatsData } from '../data'
-import { BlockHint, CardEyebrow, LevelMeter } from '../parts'
+import { BlockHint, LevelMeter } from '../parts'
 import { LEVEL_SHORT, LIFT_SHORT } from '../text'
 
 /**
@@ -34,8 +34,7 @@ export const StrengthBlock = memo(function StrengthBlock({ data }: { data: Stats
   if (!sex || !bodyweightKg) {
     return (
       <Card data-block="strength" data-state="needs-profile">
-        <CardEyebrow>Strength level · estimate</CardEyebrow>
-        <BlockHint icon={<Dumbbell />} className="mt-2">
+        <BlockHint icon={<Dumbbell />}>
           Rates your squat, bench press, deadlift, overhead press and row against lifters of your sex and body weight.
           {!sex && !bodyweightKg ? ' Add both to see your level.' : !sex ? ' Add your sex in the profile to see your level.' : ' Log your body weight to see your level.'}
         </BlockHint>
@@ -59,8 +58,7 @@ export const StrengthBlock = memo(function StrengthBlock({ data }: { data: Stats
   if (rated.length === 0) {
     return (
       <Card data-block="strength" data-state="no-lifts">
-        <CardEyebrow>Strength level · estimate</CardEyebrow>
-        <BlockHint icon={<Dumbbell />} className="mt-2">
+        <BlockHint icon={<Dumbbell />}>
           Log a barbell squat, bench press, deadlift, overhead press or row and it is rated here, from untrained to elite, for
           your sex and body weight.
         </BlockHint>
@@ -88,7 +86,7 @@ export const StrengthBlock = memo(function StrengthBlock({ data }: { data: Stats
       </p>
 
       <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-3">
-        <span className="tick">Best estimated 1RM</span>
+        <span className="tick">Best estimated 1RM · tap a lift</span>
         <span className="unit">{unit}</span>
       </div>
       <ul className="mt-2 grid grid-cols-5 gap-1.5">

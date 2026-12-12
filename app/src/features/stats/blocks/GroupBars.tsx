@@ -10,11 +10,6 @@ export interface GroupBarsProps {
   /** Names of the two stretches, for the key: `December`, `November`. */
   label: string
   beforeLabel?: string
-  /**
-   * Colour of the largest bar. `accent` (default) where the bars are the point
-   * of the screen; `neutral` where something else already carries the lime.
-   */
-  lead?: 'accent' | 'neutral'
 }
 
 /**
@@ -23,14 +18,16 @@ export interface GroupBarsProps {
  * counts: a set works several muscles, so sets per group would add up to more
  * than the sets that were done. Bars on one baseline compare more exactly
  * than a radar when the question is "how much", and every share is printed.
+ *
+ * The largest share leads in off-white, not lime: on the screens that show
+ * these bars the lime belongs to the days trained or to the lit body.
  */
-export function GroupBars({ balance, before, label, beforeLabel, lead = 'accent' }: GroupBarsProps) {
+export function GroupBars({ balance, before, label, beforeLabel }: GroupBarsProps) {
   const rows = balance
     .map((group) => ({ id: group.group, share: group.share, before: before?.find((b) => b.group === group.group)?.share }))
     .sort((a, b) => b.share - a.share)
   const top = Math.max(0.01, ...rows.map((r) => Math.max(r.share, r.before ?? 0)))
   const at = (share: number) => `${(share / top) * 100}%`
-  const leadColor = lead === 'accent' ? 'var(--color-accent)' : 'var(--color-fg)'
 
   return (
     <div data-block="group-bars">
@@ -49,7 +46,7 @@ export function GroupBars({ balance, before, label, beforeLabel, lead = 'accent'
                 className="absolute top-1/2 left-0 h-2 origin-left -translate-y-1/2 animate-grow-x rounded-r-[4px] transition-[width] duration-(--dur-spring) ease-spring"
                 style={{
                   width: at(row.share),
-                  background: i === 0 ? leadColor : 'rgb(255 255 255 / 0.2)',
+                  background: i === 0 ? 'var(--color-fg)' : 'rgb(255 255 255 / 0.2)',
                   animationDelay: `${i * 24}ms`,
                 }}
               />

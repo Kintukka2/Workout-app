@@ -181,12 +181,20 @@
   letter-spacing: 0.02em;
 }
 
-/* Dot-matrix showpiece numerals: a score, a count. Digits only, and sparingly. */
+/* Dot-matrix showpiece numerals: a score, a count. Digits only, and sparingly.
+   The face draws no usable comma, so a number in the thousands is set with
+   `Num` (`<Num value={21953} className="dot text-5xl" />`): its separator
+   keeps its place in the number, and in what a screen reader is told, but is
+   narrowed to a gap and not drawn. */
 @utility dot {
   font-family: var(--font-dot);
   font-weight: 700;
   letter-spacing: 0.02em;
   font-feature-settings: normal;
+  &::part(group) {
+    width: 0.22em;
+    visibility: hidden;
+  }
 }
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */

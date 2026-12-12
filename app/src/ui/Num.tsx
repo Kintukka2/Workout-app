@@ -1,5 +1,6 @@
 import NumberFlow, { type Format } from '@number-flow/react'
 import { cn } from './cn'
+import { usePrefersReducedMotion } from './motion'
 
 export interface NumProps {
   /** The number to show. `null` or `undefined` renders an en dash. */
@@ -16,7 +17,11 @@ export interface NumProps {
   group?: boolean
   prefix?: string
   suffix?: string
-  /** Roll the digits when the value changes. Default true; reduced motion is honoured either way. */
+  /**
+   * Roll the digits when the value changes. Default true. Under reduced
+   * motion (the system setting or the app's own switch) the number changes at
+   * once whatever this says.
+   */
   animated?: boolean
   /** Any other `Intl.NumberFormat` options, merged over the ones above. */
   format?: Format
@@ -48,6 +53,10 @@ export function Num({
   format,
   className,
 }: NumProps) {
+  // The digits roll with the Web Animations API inside a custom element, out of reach of the
+  // stylesheet rules that stop everything else. NumberFlow follows the system setting by itself;
+  // the app's switch has to be handed to it.
+  const still = usePrefersReducedMotion()
   if (value == null || !Number.isFinite(value)) {
     return <span className={className}>–</span>
   }
@@ -69,8 +78,8 @@ export function Num({
       format={options}
       prefix={prefix}
       suffix={suffix}
-      animated={animated}
-      willChange
+      animated={animated && !still}
+      willChange={!still}
       transformTiming={{ duration: 520, easing: SPRING_EASING }}
       spinTiming={{ duration: 520, easing: SPRING_EASING }}
       opacityTiming={{ duration: 240, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}

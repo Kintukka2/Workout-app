@@ -150,8 +150,11 @@ describe('small formatters', () => {
     expect(deltaOf(undefined, 'percent')).toBeUndefined()
     expect(deltaOf({ delta: 5 }, 'percent')).toBeUndefined()
     expect(deltaOf({ delta: 5 }, 'count')).toEqual({ value: 5, good: 'neutral' })
-    expect(deltaOf({ delta: -3, percent: -7.24 }, 'percent', 'vs last')).toEqual({ value: -7.24, unit: '%', decimals: 1, good: 'neutral', label: 'vs last' })
-    expect(deltaOf({ delta: 30, percent: 33.3 }, 'percent')).toEqual({ value: 33.3, unit: '%', decimals: 0, good: 'neutral' })
+    expect(deltaOf({ delta: -3, percent: -7.24 }, 'percent', 'vs last')).toEqual({ value: -7, unit: '%', decimals: 0, good: 'neutral', label: 'vs last' })
+    expect(deltaOf({ delta: 30, percent: 33.3 }, 'percent')).toEqual({ value: 33, unit: '%', decimals: 0, good: 'neutral' })
+    // Every percentage has the same precision, and a change under half a percent is none.
+    expect(deltaOf({ delta: 1, percent: 0.4 }, 'percent')?.value).toBe(0)
+    expect(deltaOf({ delta: -1, percent: -0.4 }, 'percent')?.value).toBe(0)
   })
 
   it('never colours a change against the period before: there is no goal to judge it by', () => {

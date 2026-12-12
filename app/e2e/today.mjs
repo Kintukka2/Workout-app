@@ -189,6 +189,8 @@ function seedDemo(page, shape) {
       if (shape === 'low-readiness') {
         await data.checkinsRepo.save({ sleepHours: 4.5, sleepQuality: 1, energy: 1, soreness: 5, stress: 5, mood: 2, restingHr: 64, hrvMs: 38 })
       } else if (shape === 'partial-checkin') {
+        // The demo data has a check-in for today once its morning hour has passed: start from none, so two fields are all there is.
+        await data.checkinsRepo.remove(today)
         await data.checkinsRepo.save({ sleepHours: 6.25, soreness: 3 })
       } else {
         await data.checkinsRepo.save({ sleepHours: 7.5, sleepQuality: 4, energy: 4, soreness: 2, stress: 2, mood: 4, restingHr: 52, hrvMs: 68 })
@@ -387,7 +389,7 @@ async function readinessTags(page) {
   const written = (points) => (points > 0 ? `+${points}` : points < 0 ? `−${-points}` : '0')
   check(
     'each readiness tag says what it did to the score, in signed points',
-    tags.length >= 1 && tags.every((tag) => tag.value === written(tag.points) && tag.unit === 'pts' && tag.arrows === 0),
+    tags.length >= 1 && tags.every((tag) => tag.value === written(tag.points) && tag.unit === (Math.abs(tag.points) === 1 ? 'pt' : 'pts') && tag.arrows === 0),
     tags.map((tag) => `${tag.name} ${tag.value} ${tag.unit}`).join(' · '),
   )
   check(
@@ -397,7 +399,7 @@ async function readinessTags(page) {
   )
   check(
     'a screen reader hears the same: adds, takes off, or leaves the score where it is',
-    tags.every((tag) => (tag.points > 0 ? /adds \d+ points/ : tag.points < 0 ? /takes \d+ points off/ : /leaves the score/).test(tag.spoken)),
+    tags.every((tag) => (tag.points > 0 ? /adds (1 point\b|(?!1 )\d+ points)/ : tag.points < 0 ? /takes (1 point|(?!1 )\d+ points) off/ : /leaves the score/).test(tag.spoken)),
     tags.map((tag) => tag.spoken.trim()).join(' | '),
   )
   return tags
@@ -792,7 +794,8 @@ scenarios.variants = async () => {
   })
 
   await variant('lighter-week', 'today-lighter-week', async (page, text) => {
-    check('a program\'s lighter week carries the DELOAD pill and its sets are previewed as they will be done', /DELOAD/.test(text) && !/LIGHTER WEEK/i.test(text) && /This week: weights at 90%, one set fewer per exercise\./.test(text) && /13 sets in all/.test(text))
+    const pills = await page.locator('span.uppercase.rounded-full').allInnerTexts()
+    check('a program\'s lighter week carries the DELOAD pill and its sets are previewed as they will be done', pills.includes('DELOAD') && !pills.some((pill) => /lighter/i.test(pill)) && /This week: weights at 90%, one set fewer per exercise\./.test(text) && /13 sets in all/.test(text), pills.join(' · '))
     await formatting(page, 'today deload week')
   })
 
@@ -828,7 +831,7 @@ scenarios.session = async () => {
   const start = page.getByRole('button', { name: /^Start (Upper|Lower) [AB]$/ })
   check('a training day offers Start in the first screen', (await start.count()) === 1 && (await start.boundingBox()).y + 56 < VIEWPORT.height - 80)
   const text = await page.locator('.screen-body').innerText()
-  check('the workout is previewed with its duration and the freshness of its muscles', /≈ \d+ min/.test(text) && /MUSCLES · FRESHNESS/i.test(text) && /sets in all/.test(text))
+  check('the workout is previewed with its duration and the freshness of its muscles', /≈\s*\d+ min/.test(text) && /MUSCLES · FRESHNESS/i.test(text) && /sets in all/.test(text), (text.match(/≈[\s\S]{0,12}/) ?? [''])[0])
   await formatting(page, 'today training day')
   await shot(page, 'today-training-day')
   await fullShot(page, 'today-training-day-full')

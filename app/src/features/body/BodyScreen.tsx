@@ -44,7 +44,7 @@ import { TrendChart } from './components/TrendChart'
 import { useObjectUrl } from './components/useObjectUrl'
 import { WeightPad } from './components/WeightPad'
 import { hasSegments, leadMethod, numberAt, previousScan, relativeDay, TREND_METRICS, type TrendMetric } from './scan/derive'
-import { changeDecimals, formatField, toDisplay, unitText } from './scan/fields'
+import { changeDecimals, changeUnitText, formatField, toDisplay, unitText } from './scan/fields'
 import { asStored, SCAN_METHOD_LABELS, scanMethod } from './scan/model'
 import { scanSegments, type Tissue } from './scan/segments'
 
@@ -403,8 +403,6 @@ function TrendTiles({ scans, units }: { scans: BodyScan[]; units: Units }) {
           const change = last - values[values.length - 2]
           const unit = unitText(metric.field.unit, units)
           const shownChange = toDisplay(metric.field.unit, change, units)
-          // A change in a percentage is in points; an index or a score has no unit to repeat.
-          const changeUnit = unit === '%' ? ' pt' : unit ? ` ${unit}` : ''
           return (
             <Card key={metric.key} asChild interactive padding="md">
               <Link to={`/body/scans?metric=${metric.key}`} onClick={() => haptics.tap()} className="block">
@@ -414,7 +412,7 @@ function TrendTiles({ scans, units }: { scans: BodyScan[]; units: Units }) {
                   {unit ? <span className="unit">{unit}</span> : null}
                 </div>
                 <div className="mt-1.5 text-xs">
-                  <Change value={shownChange} unit={changeUnit} decimals={changeDecimals(metric.field)} better={metric.better} />
+                  <Change value={shownChange} unit={changeUnitText(metric.field.unit, units)} decimals={changeDecimals(metric.field)} better={metric.better} />
                   <span className="ml-1 text-fg-2">since last</span>
                 </div>
                 {/* The line is context; only its last point, the figure above, is lit. */}
@@ -499,7 +497,7 @@ function WeightCard({ entries, today, units, onWeigh }: { entries: BodyEntry[]; 
             label={`Body weight over the last 90 days, trend ${formatNumber(trend.trendKg !== undefined ? show(trend.trendKg) : undefined, { decimals: 1 })} ${unit}`}
             unit={unit}
             formatY={(value) => formatNumber(value, { decimals: 1 })}
-            target={goal ? { value: show(goal.targetValue), label: `Goal ${formatNumber(show(goal.targetValue), { maxDecimals: 1 })}` } : undefined}
+            target={goal ? { value: show(goal.targetValue), label: `Goal ${formatNumber(show(goal.targetValue), { maxDecimals: 1 })}`, unit } : undefined}
             series={[
               { id: 'trend', label: 'Trend', data: points.map((point) => ({ x: dayStart(point.day), y: show(point.trend) })) },
               { id: 'scale', label: 'Scale', muted: true, line: false, dots: true, data: points.map((point) => ({ x: dayStart(point.day), y: show(point.value) })) },

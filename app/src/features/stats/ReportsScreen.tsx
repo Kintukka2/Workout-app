@@ -92,7 +92,10 @@ export function Component() {
   const name = mode === 'month' ? formatDate(range.from, 'month') : formatDayRange(range.from, range.to)
   const partial = before.to !== beforeWhole.to
   const beforeName = partial ? formatDayRange(before.from, before.to) : mode === 'month' ? formatDate(before.from, 'month').split(' ')[0] : 'the week before'
-  const shortName = mode === 'month' ? formatDate(range.from, 'month').split(' ')[0] : 'This week'
+  // What the stretch is called on its cards: the month by its name, the week by where it stands. Only the week
+  // that holds today is "this week"; an earlier one is named by the day it starts on.
+  const shortName = mode === 'month' ? formatDate(range.from, 'month').split(' ')[0] : isCurrent ? 'This week' : `Week of ${formatDate(range.from, 'short')}`
+  const inWords = mode === 'month' ? `in ${name}` : isCurrent ? 'this week' : `in the week of ${formatDate(range.from, 'short')}`
   const empty = data.ready && workouts.length === 0
   const { totals } = report
 
@@ -105,6 +108,7 @@ export function Component() {
   const daysInRange = elapsed
   const target = settings.profile.trainingDaysPerWeek
   const weekDays = mode === 'week' ? eachDay(range.from, range.to) : []
+  const trainedToday = isCurrent && (report.setsByDay.get(today) ?? 0) > 0
 
   return (
     <Screen
@@ -165,14 +169,14 @@ export function Component() {
                   <>
                     <div className="mt-3 flex items-center justify-between gap-3">
                       <span className="eyebrow">Sets · per day</span>
-                      {isCurrent ? (
+                      {trainedToday ? (
                         <span className="flex items-center gap-1.5">
                           <span aria-hidden className="size-2 rounded-[2px] bg-accent" />
                           <span className="tick">Today</span>
                         </span>
                       ) : null}
                     </div>
-                    {/* The lime bar is today, in the week still running. A finished week has no day to single out. */}
+                    {/* The lime bar is today, and the key says so. A day without training, or a week gone by, has no bar to single out. */}
                     <BarChart
                       key={range.from}
                       label={`Working sets per day, ${formatDayRange(range.from, range.to)}`}
@@ -182,7 +186,7 @@ export function Component() {
                         value: report.setsByDay.get(d) ?? 0,
                       }))}
                       unit="sets"
-                      highlight={isCurrent ? weekDays.indexOf(today) : false}
+                      highlight={trainedToday ? weekDays.indexOf(today) : false}
                       height={150}
                     />
                   </>
@@ -216,7 +220,7 @@ export function Component() {
           {totals.workouts === 0 ? (
             <Card data-block="report-empty">
               <BlockHint icon={<ClipboardList />}>
-                No training in {mode === 'month' ? name : 'this week'}. Step back to a {mode} with workouts in it.
+                No training {inWords}. Step back to a {mode} with workouts in it.
               </BlockHint>
             </Card>
           ) : (
@@ -242,7 +246,7 @@ export function Component() {
                   <GroupBars
                     balance={report.balance}
                     before={report.previousBalance}
-                    label={mode === 'month' ? shortName : 'This week'}
+                    label={shortName}
                     beforeLabel={partial ? beforeName : mode === 'month' ? beforeName : 'Week before'}
                   />
                 </Card>
@@ -255,7 +259,7 @@ export function Component() {
                   index={index}
                   units={units}
                   today={today}
-                  none={`No records in ${mode === 'month' ? name : 'this week'}.`}
+                  none={`No records ${inWords}.`}
                 />
               </section>
 

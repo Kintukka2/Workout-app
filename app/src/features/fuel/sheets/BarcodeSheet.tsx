@@ -1,5 +1,5 @@
 import { CameraOff, Flashlight, FlashlightOff, PackagePlus, RotateCcw, ScanBarcode } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Food } from '@/data/types'
 import { Button } from '@/ui/Button'
@@ -7,6 +7,7 @@ import { cn } from '@/ui/cn'
 import { Divider } from '@/ui/Divider'
 import { haptics } from '@/ui/haptics'
 import { IconButton } from '@/ui/IconButton'
+import { usePrefersReducedMotion } from '@/ui/motion'
 import { Sheet } from '@/ui/Sheet'
 import { Spinner } from '@/ui/Spinner'
 import { TextField } from '@/ui/TextField'
@@ -57,7 +58,8 @@ function BarcodeSheetBody({ open, onOpenChange, initialCode, onFood, onProduct, 
   const [typed, setTyped] = useState(initialCode ?? '')
   const [camera, setCamera] = useState<CameraState>(() => (canScanBarcodes() ? 'starting' : 'unsupported'))
   const [torch, setTorchOn] = useState<'none' | 'off' | 'on'>('none')
-  const reduced = useReducedMotion()
+  // The system setting or the app's own switch: motion's hook only knows the first.
+  const reduced = usePrefersReducedMotion()
   // The video element arrives a moment after the sheet opens (it is rendered through a portal).
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [videoMounted, setVideoMounted] = useState(false)

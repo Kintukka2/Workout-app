@@ -1,10 +1,10 @@
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { AnimatePresence, motion, type PanInfo } from 'motion/react'
 import { useState } from 'react'
 import type { Day } from '@/data/types'
 import { addDays, startOfWeek } from '@/domain/dates'
 import { WeekStrip, type DayMarks } from '@/ui/Calendar'
 import { haptics } from '@/ui/haptics'
-import { duration, ease } from '@/ui/motion'
+import { duration, ease, usePrefersReducedMotion } from '@/ui/motion'
 
 export interface WeekNavProps {
   day: Day
@@ -23,7 +23,8 @@ const SWIPE_VELOCITY = 420
  * sideways to move a week back or forward, landing on the same weekday.
  */
 export function WeekNav({ day, today, onChange, weekStartsOn, marks }: WeekNavProps) {
-  const reduced = useReducedMotion()
+  // The system setting or the app's own switch: motion's hook only knows the first.
+  const reduced = usePrefersReducedMotion()
   const week = startOfWeek(day, weekStartsOn)
   // Which way the last change travelled, so the new week arrives from that side.
   const [last, setLast] = useState({ week, direction: 0 })

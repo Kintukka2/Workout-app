@@ -13,7 +13,7 @@ import { Card } from '@/ui/Card'
 import { Sparkline } from '@/ui/charts'
 import { cn } from '@/ui/cn'
 import { EmptyState } from '@/ui/EmptyState'
-import { formatCount, formatDate, formatDuration, formatNumber, formatRelativeTime, formatWeight } from '@/ui/format'
+import { formatCount, formatDate, formatDuration, formatNumber, formatWeight } from '@/ui/format'
 import { haptics } from '@/ui/haptics'
 import { IconButton } from '@/ui/IconButton'
 import { List, ListRow } from '@/ui/ListRow'
@@ -22,6 +22,7 @@ import { SectionHeader } from '@/ui/SectionHeader'
 import { Skeleton, SkeletonGroup, SkeletonRow } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
 import { ActionSheet, type SheetAction } from './ActionSheet'
+import { lastDoneParts } from './lastDone'
 import { weekNote } from './programs'
 import { ACTION_LABELS, isStepUp } from './progressionText'
 import { deleteRoutine, duplicateRoutine } from './routineActions'
@@ -163,17 +164,28 @@ function RoutineDetail({ routine }: { routine: Routine }) {
       }
     >
       <div className="stagger flex flex-col gap-4 pb-2">
-        <Card padding="none">
-          {/* Four equal columns, unless a long estimate needs more of the row than its quarter. */}
-          <dl className="grid grid-cols-[minmax(min-content,1fr)_minmax(0,1fr)_minmax(min-content,1fr)_minmax(0,1fr)] divide-x divide-line">
-            <Fact label="Exercises" value={formatNumber(routine.exercises.length)} />
-            <Fact label="Sets" value={formatNumber(facts?.sets.working ?? 0)} />
-            <Fact
-              label={facts?.duration.basis === 'history' ? 'Usually' : 'Time'}
-              value={facts && facts.sets.working > 0 ? <Estimate seconds={facts.duration.seconds} /> : '–'}
-            />
-            <Fact label="Last" value={routine.lastPerformedAt ? formatRelativeTime(routine.lastPerformedAt).replace(' ago', '') : 'Never'} />
-          </dl>
+        <Card padding="none" className="@container">
+          {/*
+            Four tiles, and no value in them is ever cut. They share the row equally while they fit; a tile
+            that needs more than its quarter takes it from the others; and when the four cannot stand side
+            by side (a narrow phone, or the rare routine that is long in every way) the second pair moves
+            under the first. Each pair is drawn with a hairline above and before it, and the whole is
+            shifted a pixel up and left: the lines at the card's own edge fall outside it, so only the ones
+            between tiles show, however the pairs are laid out.
+          */}
+          <div className="-mt-px -ml-px flex w-[calc(100%+1px)] flex-wrap" data-routine-facts>
+            <dl className={PAIR}>
+              <Fact label="Exercises" value={formatNumber(routine.exercises.length)} />
+              <Fact label="Sets" value={formatNumber(facts?.sets.working ?? 0)} />
+            </dl>
+            <dl className={PAIR}>
+              <Fact
+                label={facts?.duration.basis === 'history' ? 'Usually' : 'Time'}
+                value={facts && facts.sets.working > 0 ? <Estimate seconds={facts.duration.seconds} /> : '–'}
+              />
+              <Fact label="Last" value={<Parts {...lastDoneParts(routine.lastPerformedAt)} />} />
+            </dl>
+          </div>
         </Card>
 
         {routine.note ? <p className="px-1 text-sm text-pretty text-fg-2">{routine.note}</p> : null}
@@ -255,12 +267,32 @@ function RoutineDetail({ routine }: { routine: Routine }) {
   )
 }
 
+/**
+ * Two tiles of the header. On a card too narrow for four in a row the pair always takes a row of its
+ * own, so every routine reads the same there; on a wider one it shares the row unless it cannot.
+ */
+const PAIR = 'flex min-w-max flex-[1_1_0] border-t border-l border-line @max-[339px]:basis-full'
+
+/** One tile of the header: a value over its label. It is never narrower than what it says. */
 function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col-reverse px-3 py-3.5 first:pl-4 last:pr-4">
-      <dt className="tick mt-1.5 truncate">{label}</dt>
-      <dd className="display truncate text-2xl leading-none text-fg">{value}</dd>
+    <div
+      className="flex min-w-max flex-[1_1_0] flex-col-reverse px-3 py-3.5 whitespace-nowrap not-first:border-l not-first:border-line first:pl-4 last:pr-4"
+      data-fact={label}
+    >
+      <dt className="tick mt-1.5">{label}</dt>
+      <dd className="display text-2xl leading-none text-fg">{value}</dd>
     </div>
+  )
+}
+
+/** A value in display type with what follows it set small: `5` `d ago`, `28` `Nov`. */
+function Parts({ value, unit }: { value: string; unit?: string }) {
+  return (
+    <>
+      {value}
+      {unit ? <span className="unit ml-1">{unit}</span> : null}
+    </>
   )
 }
 
@@ -269,13 +301,11 @@ function Estimate({ seconds }: { seconds: number }) {
   const { hours, minutes } = durationEstimateParts(seconds)
   return (
     <span data-estimate>
-      ≈ {hours > 0 ? hours : minutes}
-      <span className="unit ml-1">{hours > 0 ? 'h' : 'min'}</span>
+      ≈ <Parts value={String(hours > 0 ? hours : minutes)} unit={hours > 0 ? 'h' : 'min'} />
       {hours > 0 && minutes > 0 ? (
         <>
           {' '}
-          {minutes}
-          <span className="unit ml-1">min</span>
+          <Parts value={String(minutes)} unit="min" />
         </>
       ) : null}
     </span>

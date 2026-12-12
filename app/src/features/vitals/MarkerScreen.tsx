@@ -20,7 +20,7 @@ import { SegmentedControl } from '@/ui/SegmentedControl'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { SwipeRow } from '@/ui/SwipeRow'
 import { toast } from '@/ui/toast'
-import { HistoryChart, monthTick } from './components/HistoryChart'
+import { HistoryChart } from './components/HistoryChart'
 import { ReferenceBar } from './components/ReferenceBar'
 import { ResultSheet } from './components/ResultSheet'
 import { ChangeMark, StatusBadge } from './components/StatusBadge'
@@ -37,6 +37,7 @@ import {
   summarizeMarkers,
   type MarkerSummary,
 } from './lib/markers'
+import { monthTick } from './lib/monthTick'
 import { deleteResult } from './lib/store'
 import { decimalsFor, formatRange, formatResult, fromCanonical, prettyUnit, rangeInUnit, sameUnit } from './lib/units'
 

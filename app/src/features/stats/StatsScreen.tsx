@@ -91,7 +91,7 @@ export function Component() {
           </section>
 
           <section>
-            <SectionHeader eyebrow="Strength · all time" />
+            <SectionHeader eyebrow="Strength · all time" trailing={<span className="tick">Estimate</span>} />
             <StrengthBlock data={data} />
           </section>
 

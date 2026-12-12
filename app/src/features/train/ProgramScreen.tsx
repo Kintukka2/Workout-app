@@ -7,7 +7,7 @@ import { getProgramTemplate } from '@/data/library/programs'
 import { programsRepo } from '@/data/repos'
 import type { ActiveProgram, Program } from '@/data/types'
 import { TRAINING_GOAL_LABELS } from '@/data/types'
-import { programProgress } from '@/domain/program'
+import { programProgress, programTitle } from '@/domain/program'
 import { ExerciseThumb } from '@/features/exercises/ExercisePicker'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
@@ -28,7 +28,6 @@ import {
   addProgram,
   findAdded,
   LEVEL_LABELS,
-  programName,
   programSuits,
   removeProgram,
   viewOfProgram,
@@ -119,8 +118,8 @@ function ProgramDetail({ view, stored, templateId, active, allPrograms }: Progra
   const confirmSwitch = async (): Promise<boolean> => {
     if (!other) return true
     return confirm({
-      title: `Switch from ${programName(other.name)}?`,
-      description: `${view.name} becomes the active program, from week 1. Your workouts stay; your place in ${programName(other.name)} is not kept.`,
+      title: `Switch from ${programTitle(other.name)}?`,
+      description: `${view.name} becomes the active program, from week 1. Your workouts stay; your place in ${programTitle(other.name)} is not kept.`,
       confirmLabel: 'Switch',
     })
   }

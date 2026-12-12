@@ -16,19 +16,20 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5185
- *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/body
+ *   SHOTS     output folder, default e2e/.shots/body
  *   DSF       device scale factor, default 1
  *   ONLY      comma-separated parts to run: demo, import, units, empty
  */
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { pdfFromRuns, pdfFromText } from './body-pdf.mjs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5185'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/body'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/body', import.meta.url))
 const DSF = Number(process.env.DSF ?? 1)
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
 const VIEWPORT = { width: 412, height: 915 }
@@ -121,6 +122,20 @@ async function prepare(mode) {
 }
 
 const text = (selector) => page.locator(selector).first().innerText()
+/** The text of an element as it is drawn (upper-casing included), on one line. */
+const drawn = async (selector) => (await text(selector)).replace(/\s+/g, ' ').trim()
+/** Colours used inside an element: every fill, stroke, background and border that is actually painted. */
+const colours = (selector) =>
+  page.locator(selector).first().evaluate((root) => {
+    const found = new Set()
+    for (const el of [root, ...root.querySelectorAll('*')]) {
+      const style = getComputedStyle(el)
+      for (const value of [style.fill, style.stroke, style.backgroundColor, style.borderTopColor, style.color]) if (value && value !== 'none' && !value.includes('0, 0, 0, 0')) found.add(value)
+    }
+    return [...found]
+  })
+const VIOLET = 'rgb(155, 140, 255)'
+const LIME = 'rgb(200, 255, 46)'
 const count = (selector) => page.locator(selector).count()
 const scanCount = () => page.evaluate(async () => (await import('/src/data/db.ts')).db.scans.count())
 
@@ -147,6 +162,24 @@ if (runs('demo')) {
   check('body: hero shows the latest composition', (await count('text=Composition')) > 0)
   check('body: segment figure is drawn', (await count('[aria-label="Lean mass by segment"]')) > 0)
   check('body: links to vitals and recovery', (await count('a[href="/body/vitals"]')) === 1 && (await count('a[href="/body/recovery"]')) === 1)
+
+  // Units keep their case inside captions: "LEAN 70.7 kg", not "KG".
+  const hero = await drawn('a[aria-label="Open the latest scan"]')
+  check('body: the hero bar names lean and fat in kg, in the unit\'s own case', /LEAN [\d.]+ kg/.test(hero) && /FAT [\d.]+ kg/.test(hero) && !/\bKG\b/.test(hero), hero)
+  check('body: each change under the hero carries its unit', (hero.match(/[\d.]+ kg (?:up|down|no change)/g) ?? []).length === 3, hero)
+  // Every number has its unit: the measurements strip gives centimetres for each value and each change.
+  const strip = (await page.locator('a[href="/body/measurements"]').last().innerText()).replace(/\s+/g, ' ').trim()
+  check('body: tape measurements carry their unit', /^WAIST [\d.]+ cm [+−]?[\d.]+ cm CHEST [\d.]+ cm [+−]?[\d.]+ cm BICEPS [\d.]+ cm [+−]?[\d.]+ cm THIGHS [\d.]+ cm [+−]?[\d.]+ cm$/.test(strip), strip)
+  // The trend heading says which scans it counts, so it does not argue with the list of all ten under it.
+  const headings = await page.locator('.eyebrow').allInnerTexts()
+  check('body: the trend heading names the scans it counts', headings.includes('TRENDS · 9 BIOIMPEDANCE SCANS') && headings.includes('SCANS · 10'), headings.filter((heading) => /SCANS/.test(heading)).join(' / '))
+  // (The year follows only when the report is not from this year.)
+  check('body: the latest lab report is dated day first', /^Vitals 47 markers · \d{1,2} [A-Z][a-z]{2}( \d{4})?$/.test(await drawn('a[href="/body/vitals"]')), await drawn('a[href="/body/vitals"]'))
+  // Lime is not the default data colour: a trend line is context, and only its last point is lit.
+  const spark = page.locator('a[href^="/body/scans?metric="] svg').first()
+  const sparkLine = await spark.locator('path').last().evaluate((el) => getComputedStyle(el).stroke)
+  const sparkDot = await spark.locator('circle').evaluate((el) => getComputedStyle(el).fill)
+  check('body: trend lines are muted with a lime end dot', sparkLine !== LIME && sparkDot === LIME, `${sparkLine} / ${sparkDot}`)
   await fullShot('demo-body')
 
   await page.getByRole('button', { name: 'Add', exact: true }).tap()
@@ -171,6 +204,18 @@ if (runs('demo')) {
   await open('/body/scans')
   check('scans: ten demo scans on the timeline', (await count('ol > li')) === 10, String(await count('ol > li')))
   check('scans: both methods are separate series', (await text('ul.flex.flex-wrap')).toLowerCase().includes('dexa'))
+  // Dates that read one way: month ticks, with the year once and in full.
+  const ticks = (await page.locator('[role="group"][aria-label^="Lean mass across"] svg text').allTextContents()).filter((tick) => /[A-Za-z]{3}/.test(tick))
+  // The first label names the year; a later one does only where the year changes, which the demo scans cross at most once.
+  const dated = ticks.filter((tick) => / \d{4}$/.test(tick))
+  check(
+    'scans: the time axis gives months, and the year once in full',
+    /^[A-Z][a-z]{2} \d{4}$/.test(ticks[0] ?? '') && ticks.every((tick) => /^[A-Z][a-z]{2}( \d{4})?$/.test(tick)) && dated.length <= 2 && dated.length < ticks.length && new Set(dated.map((tick) => tick.slice(-4))).size === dated.length,
+    ticks.join(' · '),
+  )
+  // No data hue stands for a method: DEXA is a ring in the neutral ink, not violet.
+  check('scans: nothing on the screen is drawn in violet', !(await colours('.screen-body')).includes(VIOLET))
+  check('scans: every row of the timeline names its unit', (await page.locator('ol > li a').allInnerTexts()).every((row) => /[\d.]+\s?kg\n/.test(row + '\n')), (await page.locator('ol > li a').first().innerText()).replace(/\s+/g, ' '))
   await fullShot('demo-scans')
   await page.getByRole('button', { name: 'Body fat', exact: true }).tap()
   await page.waitForTimeout(900)
@@ -191,6 +236,8 @@ if (runs('demo')) {
   // One scan, rendered as a report.
   await open(`/body/scans/${ids.latest}`)
   check('scan: change since the previous scan', (await count('text=/^Since /')) > 0)
+  // The overflow icon lies flat, as it does on every other screen.
+  check('scan: the options icon is the horizontal one', (await page.getByRole('button', { name: 'Scan options' }).locator('svg.lucide-ellipsis').count()) === 1)
   await fullShot('demo-scan-evolt')
   await page.getByRole('radio', { name: 'Fat' }).tap()
   await page.waitForTimeout(700)
@@ -212,6 +259,12 @@ if (runs('demo')) {
   // Compare.
   await open('/body/scans/compare')
   check('compare: a delta table', (await count('table')) > 0)
+  // The same words as the report of one scan, under the same headings; the report's abbreviations only on the mono line.
+  const names = await page.locator('table:not(.sr-only) tbody th[scope="row"] > span:first-child').allInnerTexts()
+  check('compare: measurements are named in words', ['Inside cells', 'Outside cells', 'Basal rate', 'Total expenditure', 'Waist-hip ratio'].every((name) => names.includes(name)) && !names.some((name) => /^(ICF|ECF|BMR|TEE|WHR)$/.test(name)), names.join(', '))
+  const groups = await page.locator('table:not(.sr-only) tbody th[scope="rowgroup"]').allInnerTexts()
+  check('compare: under the headings of the scan report', groups.join(' / ') === 'COMPOSITION / FAT DISTRIBUTION / FLUIDS / METABOLISM AND SCORES', groups.join(' / '))
+  check('compare: a rate keeps the case of its unit', /[+−-][\d.]+ kg PER WEEK/.test(await drawn('.screen-body')), (await drawn('.screen-body')).match(/.{12}PER WEEK/)?.[0] ?? '')
   await fullShot('demo-compare')
   await open(`/body/scans/compare?a=${ids.dexa}&b=${ids.latest}`)
   check('compare: warns when the methods differ', (await count('text=different methods')) > 0)
@@ -436,6 +489,36 @@ if (runs('import')) {
   // Manual entry for other devices.
   await open('/body/scans/new')
   await fullShot('manual-new')
+  // Date and time are the app's own fields, not the browser's controls.
+  check('manual: no browser date or time control', (await count('input[type="date"], input[type="time"]')) === 0)
+  const dateField = page.getByRole('button', { name: /^Date / })
+  const timeField = page.getByRole('button', { name: /^Time / })
+  check('manual: the date reads the way the app writes dates', /^Date \d{1,2} [A-Z][a-z]{2} \d{4}$/.test((await dateField.getAttribute('aria-labelledby').then((ids) => page.evaluate((list) => list.split(' ').map((id) => document.getElementById(id)?.textContent).join(' '), ids))) ?? ''))
+  await dateField.tap()
+  await page.waitForTimeout(600)
+  await shot('manual-date-sheet')
+  check('manual: the date opens a calendar', (await page.getByRole('dialog', { name: 'Day of the scan' }).getByRole('grid').count()) === 1)
+  // The first of this month is never after today.
+  await page.getByRole('dialog', { name: 'Day of the scan' }).getByRole('gridcell').filter({ hasText: /^1$/ }).first().tap()
+  await page.waitForTimeout(600)
+  check('manual: a picked day shows in the field', /^1 [A-Z][a-z]{2} \d{4}$/.test(await dateField.locator('span').first().innerText()), await dateField.locator('span').first().innerText())
+  await timeField.tap()
+  await page.waitForTimeout(600)
+  const timeSheet = page.getByRole('dialog', { name: 'Time of the scan' })
+  await timeSheet.getByRole('button', { name: /^Hour: \d+\. Edit$/ }).tap()
+  await page.waitForTimeout(500)
+  await page.keyboard.type('7')
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(500)
+  await page.keyboard.type('42')
+  await page.waitForTimeout(300)
+  await shot('manual-time-sheet')
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(500)
+  await timeSheet.getByRole('button', { name: 'Increase Minute' }).tap()
+  await timeSheet.getByRole('button', { name: 'Done' }).tap()
+  await page.waitForTimeout(600)
+  check('manual: a typed and stepped time shows in the field', (await timeField.locator('span').first().innerText()) === '07:43', await timeField.locator('span').first().innerText())
   await page.getByLabel('Body weight', { exact: true }).fill('83.9')
   await page.getByLabel('Body fat', { exact: true }).fill('15.6')
   await page.getByLabel('Skeletal muscle mass', { exact: true }).fill('40.2')
@@ -446,6 +529,13 @@ if (runs('import')) {
   await page.waitForURL(/\/body\/scans\/[a-z0-9]+$/)
   await settle()
   check('manual: the scan is saved', (await scanCount()) === stored + 3)
+  const moment = await page.evaluate(async () => {
+    const { db } = await import('/src/data/db.ts')
+    const scan = (await db.scans.toArray()).find((row) => row.device === 'Bathroom scale')
+    const at = new Date(scan.ts)
+    return `${scan.day.slice(8)} ${at.getHours()}:${at.getMinutes()}`
+  })
+  check('manual: with the day and the time that were set', moment === '01 7:43', moment)
   await fullShot('manual-saved')
 
   // Edit it, then delete it.
@@ -505,6 +595,24 @@ if (runs('units')) {
   await open(`/body/scans/${id}/edit`)
   check('units: the editor shows pounds', (await page.getByLabel('Body weight', { exact: true }).inputValue()).startsWith('18'))
   await shot('units-edit')
+
+  // The time field follows the clock style: on the 12-hour clock it reads "8:15 am" and offers the half of the day.
+  await page.evaluate(async () => (await import('/src/data/repos/index.ts')).settingsRepo.update({ timeFormat: '12h' }))
+  await open(`/body/scans/${id}/edit`)
+  const clock = page.getByRole('button', { name: /^Time / })
+  const shownTime = () => clock.locator('span').first().innerText()
+  const morning = await shownTime()
+  check('units: the scan time reads on the 12-hour clock', /^\d{1,2}:\d{2} (am|pm)$/.test(morning), morning)
+  await clock.tap()
+  await page.waitForTimeout(600)
+  const halves = page.getByRole('dialog', { name: 'Time of the scan' }).getByRole('radiogroup', { name: 'Morning or afternoon' })
+  await halves.getByRole('radio', { checked: false }).tap()
+  await page.waitForTimeout(300)
+  await shot('units-time-sheet')
+  await page.getByRole('dialog', { name: 'Time of the scan' }).getByRole('button', { name: 'Done' }).tap()
+  await page.waitForTimeout(600)
+  const other = await shownTime()
+  check('units: the other half of the day moves the time twelve hours', other === morning.replace(/am|pm/, (half) => (half === 'am' ? 'pm' : 'am')), `${morning} -> ${other}`)
 }
 
 // ── Empty database ──────────────────────────────────────────────────────────
@@ -525,6 +633,10 @@ if (runs('empty')) {
   for (const [route, name] of screens) {
     await open(route)
     await fullShot(name)
+    if (name === 'empty-scan-missing') {
+      check('empty: a scan that is not there says so', (await count('text=This scan is not here')) === 1)
+      check('empty: and offers the way back to the scans, not in lime', await page.getByRole('link', { name: 'All scans' }).evaluate((el) => !getComputedStyle(el).backgroundColor.includes('200, 255, 46')))
+    }
   }
   check('empty: every screen offers a first action', true)
 

@@ -98,6 +98,37 @@ export function Surfaces() {
         </Button>
       </Demo>
 
+      <Demo label="Glass: floating chrome. The page shows through as a haze and cannot be read through it">
+        <div className="relative overflow-hidden rounded-lg border border-line bg-surface-1 p-4">
+          <div aria-hidden className="flex flex-col gap-2.5">
+            <div className="flex items-baseline justify-between">
+              <span className="eyebrow">Volume · 7D</span>
+              <span className="text-sm font-medium text-fg">History</span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="display text-5xl leading-none">21,953</span>
+              <span className="unit">kg</span>
+            </div>
+            <div className="h-1.5 w-2/3 rounded-full bg-accent" />
+            <p className="text-sm text-fg-2">10,586 kg behind last week's pace. Four sessions of four are done.</p>
+            <div className="flex items-baseline gap-2">
+              <span className="display text-5xl leading-none">84.3</span>
+              <span className="unit">kg</span>
+            </div>
+            <p className="text-sm text-fg-2">Body weight, yesterday. Up 0.07 kg a week since 22 October.</p>
+          </div>
+          <div className="glass hl-strong absolute inset-x-4 top-9 flex h-14 items-center justify-center rounded-full border border-line-strong shadow-float">
+            <span className="eyebrow">glass</span>
+          </div>
+          <div className="absolute inset-x-4 bottom-6 h-14">
+            <span aria-hidden className="glass-plate absolute inset-0 rounded-full" />
+            <div className="glass-backed hl-strong absolute inset-0 flex items-center justify-center rounded-full border border-line-strong shadow-float">
+              <span className="eyebrow">glass-plate + glass-backed</span>
+            </div>
+          </div>
+        </div>
+      </Demo>
+
       <Demo label="Card · interactive">
         <Card interactive padding="lg" role="button" tabIndex={0}>
           <div className="flex items-center gap-3">

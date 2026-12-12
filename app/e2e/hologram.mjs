@@ -17,7 +17,7 @@
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5190
- *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/hologram
+ *   SHOTS     output folder, default e2e/.shots/hologram
  *
  * WebGL in headless Chromium. This Chromium (158, Playwright's headless
  * shell) gives out WebGL 2 contexts without any flag: ANGLE on SwiftShader,
@@ -34,6 +34,7 @@
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -41,7 +42,7 @@ const { chromium } = require('playwright')
 const sharp = require('sharp')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5190'
-const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/hologram'
+const SHOTS = process.env.SHOTS ?? fileURLToPath(new URL('./.shots/hologram', import.meta.url))
 const VIEWPORT = { width: 412, height: 915 }
 const WEBGL_ARGS = ['--use-angle=vulkan']
 /** A drag across this many pixels turns the figure half way round (TURN_PER_PIXEL in engine.ts). */

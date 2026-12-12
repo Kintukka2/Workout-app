@@ -3,19 +3,20 @@ import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { ProgramSession } from '@/data/repos'
 import type { Routine, Workout } from '@/data/types'
-import { programProgress } from '@/domain/program'
+import { programProgress, programTitle } from '@/domain/program'
 import { formatDurationEstimate, routineSessionDurations } from '@/domain/routineDuration'
 import { MuscleFigure } from '@/features/exercises/ExercisePicker'
 import { useActiveWorkout, useElapsedSec, useIsWorkoutActive, useWorkoutTotals } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
-import { formatCount, formatRelativeTime, formatTimer } from '@/ui/format'
+import { formatCount, formatTimer } from '@/ui/format'
 import { IconButton } from '@/ui/IconButton'
 import { ProgressBar } from '@/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
+import { lastDoneText } from './lastDone'
 import { suggestNextRoutine } from './nextUp'
-import { programName, weekNote } from './programs'
+import { weekNote } from './programs'
 import { useRoutineFacts } from './useRoutineFacts'
 import type { WorkoutStarter } from './useWorkoutStarter'
 
@@ -99,7 +100,7 @@ export function NextUpCard({ routines, workouts, session, starter, compact = fal
             size="xs"
             value={progress.done}
             max={Math.max(1, progress.total)}
-            label={programName(session.program.name)}
+            label={programTitle(session.program.name)}
             valueLabel={`${progress.done} / ${progress.total}`}
             className="mt-5"
           />
@@ -126,7 +127,7 @@ export function NextUpCard({ routines, workouts, session, starter, compact = fal
             {reason === 'first' || !routine.lastPerformedAt
               ? 'Not done yet'
               : reason === 'longest_wait' || !after || after.id === routine.id
-                ? `Last ${formatRelativeTime(routine.lastPerformedAt)}`
+                ? lastDone(routine.lastPerformedAt)
                 : `After ${after.name}`}
           </span>
         }
@@ -159,6 +160,12 @@ export function NextUpCard({ routines, workouts, session, starter, compact = fal
       </Button>
     </Card>
   )
+}
+
+/** When the routine was last done, as the cards write it: `Last 5 d ago`, `Last 28 Nov`, `Just done`. */
+function lastDone(at: number): string {
+  const when = lastDoneText(at)
+  return when === 'Now' ? 'Just done' : `Last ${when}`
 }
 
 interface CompactBarProps {

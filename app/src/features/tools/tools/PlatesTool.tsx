@@ -138,6 +138,7 @@ export function Component() {
                 {result.perSide.map((stack) => (
                   <li key={stack.weightKg} className="flex items-baseline gap-1.5 rounded-sm border border-line-strong bg-surface-3 px-2.5 py-1.5">
                     <span className="display text-xl leading-none text-fg">{formatWeight(stack.weightKg, unit, { unit: false })}</span>
+                    <span className="unit">{unit}</span>
                     <span className="font-mono text-xs text-fg-2">× {stack.count}</span>
                   </li>
                 ))}

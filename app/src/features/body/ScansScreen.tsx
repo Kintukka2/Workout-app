@@ -8,9 +8,10 @@ import { useUiPref } from '@/state'
 import { Button, Card, Chip, ChipRow, EmptyState, IconButton, IconTile, List, ListRow, Screen, Sheet, SkeletonGroup, SkeletonRow, Skeleton, haptics } from '@/ui'
 import { formatCount, formatDate, formatNumber } from '@/ui/format'
 import { Change, MethodMark, SourceBadge } from './components/parts'
-import { monthTick, TrendChart, type TrendSeries } from './components/TrendChart'
+import { monthTick } from './components/monthTick'
+import { TrendChart, type TrendSeries } from './components/TrendChart'
 import { leadMethod, METHOD_MARK, numberAt, previousScan, readName, TREND_METRICS, type TrendMetric } from './scan/derive'
-import { changeDecimals, formatField, toDisplay, unitText } from './scan/fields'
+import { changeDecimals, changeUnitText, formatField, toDisplay, unitText } from './scan/fields'
 import { METHOD_NOTE, SCAN_METHOD_LABELS, scanMethod, type ScanMethod } from './scan/model'
 
 const METHODS: readonly ScanMethod[] = ['bia', 'dexa']
@@ -101,8 +102,7 @@ export function Component() {
   const beforeValue = before && metric ? numberAt(before, metric.key) : undefined
   const bothMethods = METHODS.every((method) => scans.some((scan) => scanMethod(scan.source) === method))
   const unit = metric ? unitText(metric.field.unit, units) : ''
-  // A change in a percentage is in points; an index or a score has no unit to repeat.
-  const changeUnit = unit === '%' ? ' pt' : unit ? ` ${unit}` : ''
+  const changeUnit = metric ? changeUnitText(metric.field.unit, units) : ''
 
   return (
     <Screen
@@ -232,8 +232,9 @@ export function Component() {
 /** Scans on a rail, newest first, a year heading where the year changes. */
 function Timeline({ scans, metric, lead }: { scans: BodyScan[]; metric: TrendMetric | undefined; lead: ScanMethod }) {
   const { units } = useSettings()
-  // A year heading goes above the first scan of each year.
   const unit = metric ? unitText(metric.field.unit, units) : ''
+  const changeUnit = metric ? changeUnitText(metric.field.unit, units) : ''
+  // A year heading goes above the first scan of each year.
   const firstOfYear = new Set(scans.filter((scan, index) => index === 0 || scan.day.slice(0, 4) !== scans[index - 1].day.slice(0, 4)).map((scan) => scan.id))
   return (
     <section aria-label="Timeline">
@@ -281,7 +282,7 @@ function Timeline({ scans, metric, lead }: { scans: BodyScan[]; metric: TrendMet
                     </span>
                     <span className="mt-0.5 text-xs">
                       {value !== undefined && beforeValue !== undefined ? (
-                        <Change value={toDisplay(metric.field.unit, value - beforeValue, units)} decimals={changeDecimals(metric.field)} better={metric.better} />
+                        <Change value={toDisplay(metric.field.unit, value - beforeValue, units)} unit={changeUnit} decimals={changeDecimals(metric.field)} better={metric.better} />
                       ) : (
                         <span className="text-fg-3">–</span>
                       )}

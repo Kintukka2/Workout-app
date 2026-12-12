@@ -12,7 +12,7 @@ import {
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
 import { cn } from '@/ui/cn'
-import { formatNumber, formatPercent } from '@/ui/format'
+import { formatCount, formatNumber, formatPercent } from '@/ui/format'
 import { Gauge } from '@/ui/Gauge'
 import { haptics } from '@/ui/haptics'
 import { Num } from '@/ui/Num'
@@ -55,7 +55,7 @@ function topContributors(readiness: Readiness): ReadinessContributor[] {
 
 /**
  * What one input did to the score, in points of it: `SLEEP +6 pts`,
- * `SORENESS −4 pts`. The sign and the unit say it; an arrow beside a name
+ * `SORENESS −4 pts`, `LOAD +1 pt`. The sign and the unit say it; an arrow beside a name
  * would read as the input itself going up or down. The recovery screen shows
  * the same whole points for every input. Mint adds to readiness, coral takes
  * from it. Set in the text face, where a minus sign is not mistaken for a hyphen.
@@ -69,10 +69,10 @@ function Contributor({ contributor }: { contributor: ReadinessContributor }) {
         <span className={cn('text-xs font-medium tabular-nums', points > 0 ? 'text-mint' : points < 0 ? 'text-coral' : 'text-fg-2')}>
           {formatNumber(points, { sign: true })}
         </span>
-        <span className="unit text-micro">pts</span>
+        <span className="unit text-micro">{Math.abs(points) === 1 ? 'pt' : 'pts'}</span>
       </span>
       <span className="sr-only">
-        {points > 0 ? ` adds ${points} points` : points < 0 ? ` takes ${-points} points off` : ' leaves the score where it is'}: {contributor.detail}
+        {points > 0 ? ` adds ${formatCount(points, 'point')}` : points < 0 ? ` takes ${formatCount(-points, 'point')} off` : ' leaves the score where it is'}: {contributor.detail}
       </span>
     </li>
   )

@@ -116,18 +116,24 @@ export interface Scrub {
 export function useScrub({ count, indexAt, onChange }: ScrubOptions): Scrub {
   const [active, setActive] = useState<number | null>(null)
   const pressed = useRef(false)
+  // The position as the handlers last left it. Several pointer events can
+  // arrive before React renders again, so the state is not the place to look.
+  const current = useRef<number | null>(null)
+  const notify = useRef(onChange)
+  useLayoutEffect(() => {
+    notify.current = onChange
+  })
 
-  const set = useCallback(
-    (next: number | null) => {
-      setActive((prev) => {
-        if (prev === next) return prev
-        if (next != null) haptics.select()
-        onChange?.(next)
-        return next
-      })
-    },
-    [onChange],
-  )
+  // The haptic and the caller's `onChange` are effects of the event, so they
+  // run here, in the handler, exactly once per change. They must not run in a
+  // state updater: React may call an updater twice, or again later.
+  const set = useCallback((next: number | null) => {
+    if (current.current === next) return
+    current.current = next
+    setActive(next)
+    if (next != null) haptics.select()
+    notify.current?.(next)
+  }, [])
 
   const locate = (event: PointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -162,9 +168,9 @@ export function useScrub({ count, indexAt, onChange }: ScrubOptions): Scrub {
       },
       onKeyDown: (event) => {
         if (count === 0) return
-        const current = active ?? count - 1
-        if (event.key === 'ArrowLeft') set(Math.max(0, active == null ? count - 1 : current - 1))
-        else if (event.key === 'ArrowRight') set(Math.min(count - 1, active == null ? count - 1 : current + 1))
+        const at = current.current
+        if (event.key === 'ArrowLeft') set(Math.max(0, at == null ? count - 1 : at - 1))
+        else if (event.key === 'ArrowRight') set(Math.min(count - 1, at == null ? count - 1 : at + 1))
         else if (event.key === 'Home') set(0)
         else if (event.key === 'End') set(count - 1)
         else if (event.key === 'Escape') set(null)

@@ -1,7 +1,8 @@
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
-import { useId, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 import { cn } from './cn'
 import { haptics, type HapticKind } from './haptics'
+import { toneSolid, type Tone } from './tone'
 
 export interface CheckboxProps {
   checked: boolean
@@ -12,6 +13,12 @@ export interface CheckboxProps {
   label?: string
   /** `square` for options, `circle` for completing something (a set, a task). */
   shape?: 'square' | 'circle'
+  /**
+   * Fill while checked. By default a `square` (an option that is selected) is
+   * off-white like every selected state, and a `circle` (something done) is
+   * lime, the mark of a completed set.
+   */
+  tone?: Tone
   size?: 'md' | 'lg'
   /** Haptic when it becomes checked. Default `select`; use `success` for completing a set. */
   haptic?: HapticKind
@@ -19,13 +26,17 @@ export interface CheckboxProps {
   className?: string
 }
 
-/** Checkbox with a check that draws itself in. Lime when checked. */
+/**
+ * Checkbox with a check that draws itself in. Two meanings, told apart by
+ * shape: a square selects an option, a circle marks something as done.
+ */
 export function Checkbox({
   checked,
   onChange,
   children,
   label,
   shape = 'square',
+  tone = shape === 'circle' ? 'accent' : 'neutral',
   size = 'md',
   haptic = 'select',
   disabled,
@@ -44,10 +55,11 @@ export function Checkbox({
         else haptics.tap()
         onChange(value)
       }}
+      style={{ '--checkbox-on': toneSolid[tone] } as CSSProperties}
       className={cn(
         'hit relative inline-grid shrink-0 place-items-center border-[1.5px] text-ink',
         'transition-[background-color,border-color,scale] duration-(--dur-spring) ease-spring active:scale-90',
-        'border-fg-3 data-[state=checked]:border-accent data-[state=checked]:bg-accent disabled:opacity-40',
+        'border-fg-3 data-[state=checked]:border-(--checkbox-on) data-[state=checked]:bg-(--checkbox-on) disabled:opacity-40',
         size === 'lg' ? 'size-8' : 'size-6',
         shape === 'circle' ? 'rounded-full' : size === 'lg' ? 'rounded-sm' : 'rounded-[7px]',
         !children && className,

@@ -104,12 +104,20 @@ async function withData(fn, arg) {
   }
 }
 
-async function seedDemo() {
+/**
+ * The demo data set. With `beforeHour` it is seeded as if the clock had not
+ * passed that hour today: the seed gives today its check-in from 07:30, and a
+ * step that makes the day's first check-in needs a day that has none yet.
+ */
+async function seedDemo(beforeHour = null) {
   await page.goto(`${BASE_URL}/body/vitals`, { waitUntil: 'networkidle' })
-  await withData(async () => {
+  await withData(async (hour) => {
     const { seedDemoData } = await import('/src/data/seed/index.ts')
-    await seedDemoData()
-  })
+    if (hour === null) return seedDemoData()
+    const early = new Date()
+    early.setHours(hour, 0, 0, 0)
+    return seedDemoData({ now: Math.min(Date.now(), early.getTime()) })
+  }, beforeHour)
 }
 
 async function seedEmpty() {
@@ -387,7 +395,7 @@ if (run('manual')) {
 // ── Recovery: check-in and cardio ───────────────────────────────────────────
 
 if (run('recovery')) {
-  await seedDemo()
+  await seedDemo(6)
   await open('/body/recovery')
   const gauge = page.getByRole('img', { name: /^Readiness/ })
   const before = await gauge.getAttribute('aria-label')

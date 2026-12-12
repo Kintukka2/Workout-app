@@ -35,7 +35,11 @@ Every component can also be imported from its own file (`@/ui/Button`).
 - **`text-base` is a font size.** The black ground is `bg-ground`; dark text on
   a bright fill is `text-ink`.
 - **Lime is one thing per screen**: the primary action, or the highlighted
-  series. Selected states (chips, days) are off-white, not lime.
+  series. A state is not an accent: what is selected or on is off-white (a
+  chip, a day, a switch, the rule under a tab, a ticked option), and a slider
+  fills in neutral grey. The one lime state is a `circle` checkbox, the mark of
+  something done. Controls take a `tone` for the rare case where the control
+  sets what a data hue encodes.
 - **Data hues mean something**: cyan recovery and water, violet sleep, amber
   energy and nutrition, coral heart and alerts, mint in range and positive.
   Never use one for decoration. Never put mint next to lime or cyan as a
@@ -50,6 +54,12 @@ Every component can also be imported from its own file (`@/ui/Button`).
 - **Navigation animates by itself.** Do not add `viewTransition` to links, and
   do not wrap screens in React's `<ViewTransition>`. To morph an element
   between two screens, give both `style={{ viewTransitionName: 'x' }}`.
+- **Nothing may wrap glass in a backdrop root.** `backdrop-filter` blurs only
+  what is painted behind the element inside its nearest backdrop root, and an
+  ancestor with `view-transition-name`, `filter`, `opacity` below 1, a mask or
+  a blend mode is one: the glass then has nothing to blur and is a plain
+  translucent fill. Put such properties on the glass element itself or on a
+  sibling, never on a wrapper around it.
 - **Never build an ad-hoc modal.** `Sheet` for anything modal, `ConfirmDialog`
   or `confirm()` to confirm, `toast` for feedback.
 - **Every touch gives a haptic.** The primitives already do; custom controls
@@ -87,7 +97,7 @@ available as `--tint-accent`, `--tint-cyan`, and so on.
 | `unit` | mono, 11px, case preserved: `kg`, `µg/L` |
 | `display` | Barlow Condensed 600 for numerals; add a size: `display text-4xl` |
 | `heading` | Barlow Condensed 600 caps for titles: `heading text-xl` |
-| `dot` | Doto dot-matrix, digits only, for one showpiece number |
+| `dot` | Doto dot-matrix, digits only, for one showpiece number. In the thousands set it with `Num` (`<Num value={21953} className="dot text-5xl" />`): the separator becomes a narrow gap |
 
 Sizes: `text-micro` 10 · `text-label` 11 · `text-xs` 12 · `text-sm` 13 ·
 `text-base` 15 · `text-md` 16 · `text-lg` 18 · `text-xl` 22, then display
@@ -99,9 +109,18 @@ sizes `text-2xl` 28 · `text-3xl` 36 · `text-4xl` 48 · `text-5xl` 64 ·
 - Radii: `rounded-xs` 6 · `rounded-sm` 10 · `rounded-md` 14 · `rounded-lg` 20 ·
   `rounded-xl` 28 · `rounded-full`.
 - 4pt grid. Page gutter is `px-gutter` (20px).
-- `hl`, `hl-strong`: the inner top highlight of a card. `glass`: frosted chrome.
-  `shadow-float` only for things that float (toasts, dragged rows);
-  `shadow-glow` for lime glow. No other shadows.
+- `hl`, `hl-strong`: the inner top highlight of a card. It is the inset layer
+  of the shadow stack, so it combines with `shadow-float` and `shadow-glow` on
+  the same element. `shadow-float` only for things that float (toasts, dragged
+  rows, the dock); `shadow-glow` for lime glow. No other shadows.
+- `glass`: frosted chrome for a bar that floats over scrolling content. The
+  page shows through as a soft haze and cannot be read through it, whether or
+  not the blur is drawn: the fill hides the page (5% gets through) and the
+  backdrop filter makes the haze. `glass-plate` + `glass-backed` are the same
+  for a bar that must be stricter still (under 3%): two siblings of one shape,
+  the plate first. The tab bar uses the pair. The recipes are the `--glass-*`
+  variables in `tokens.css`; "Reduce transparency" in the system settings
+  turns glass into a plain surface.
 - `dotted-x`: HUD dotted rule.
 
 **Touch and layout**
@@ -112,7 +131,8 @@ sizes `text-2xl` 28 · `text-3xl` 36 · `text-4xl` 48 · `text-5xl` 64 ·
   tab bar and the mini-bar. `scroll-y`, `scroll-x`: scroll areas with contained
   overscroll.
 - `stagger`: children rise in 24ms apart.
-- CSS variables: `--dock-h` (height of the bottom dock), `--safe-top/-bottom`,
+- CSS variables: `--dock-h` (height of the bottom dock), `--dock-foot` (the
+  strip under the lowest docked bar), `--safe-top/-bottom`,
   `--dur-quick/-base/-slow/-spring/-draw`, `--ease-out/-in/-emph/-spring`,
   `--z-header/-dock/-fab/-overlay/-dialog/-toast/-tooltip`.
 
@@ -124,7 +144,11 @@ sizes `text-2xl` 28 · `text-3xl` 36 · `text-4xl` 48 · `text-5xl` 64 ·
   `animate-shimmer`, `animate-spin`, `animate-progress` (indeterminate bar).
 - Easing: `ease-spring` is a real spring (stiffness 420, damping 38) usable in
   CSS transitions: `transition-[translate] duration-(--dur-spring) ease-spring`.
-- Reduced motion is handled globally; nothing extra to do.
+- Reduced motion is handled globally for CSS animations and transitions,
+  `motion/react`, page transitions and `Num`: both the system setting and the
+  switch in Settings. Anything else that moves by itself (the Web Animations
+  API, a canvas, `scrollTo({ behavior: 'smooth' })`) asks
+  `prefersReducedMotion()`, see [Helpers](#7-helpers).
 
 ---
 
@@ -165,16 +189,22 @@ position when you return to it, and tapping the active tab scrolls to the top.
 ### What the shell does for you
 
 - **Tab bar** on `/`, `/train`, `/stats`, `/body`, `/fuel`; hidden on pushed
-  screens.
+  screens. It is backed glass: content scrolls behind it as a haze.
 - **Mini-bar slot** above the tab bar on every screen, rendering
   `@/features/workout/MiniBar`. The bar should be one block about 56px tall with
   a 12px side margin, and return `null` when there is no workout and on
-  `/workout`.
+  `/workout`. Nothing around the slot is a backdrop root, so the bar can be
+  glass (`glass`) and will blur the page.
+- **Fade under the dock**: from the middle of the lowest docked bar to the
+  bottom edge the page fades to black, so nothing peeks out under a floating
+  pill.
 - **`--dock-h`** is the height of whatever is docked. `Screen`, `TabScreen` and
   `FAB` already use it. For your own bottom-anchored element:
   `bottom-[calc(max(var(--dock-h),var(--safe-bottom))+1rem)]`.
 - **Transitions**: forward slides in from the right, back from the left, tab
-  switches cross-fade. Direction is worked out from the URLs.
+  switches cross-fade. Direction is worked out from the URLs. The tab bar holds
+  still between tabs and keeps its glass throughout; into a pushed screen it
+  sinks away, and it rises again on the way back.
 - **Scroll restoration** on back and forward.
 - **Errors**: a screen that throws shows an error state inside the shell.
   Unknown URLs show not-found.
@@ -323,8 +353,8 @@ md · `block` · `mono` (mono caps, for codes such as 7D)
 ```
 
 **`Tabs`** — `value` · `onValueChange` · `tabs` `{ value, label, badge?,
-disabled? }[]` · `label` · `stretch` · `bleed`. **`TabPanel`** — `value` ·
-`keepMounted`
+disabled? }[]` · `label` · `stretch` · `bleed` · `tone` (the rule under the
+active tab; default off-white). **`TabPanel`** — `value` · `keepMounted`
 
 ```tsx
 <Tabs label="Train" value={tab} onValueChange={setTab} bleed
@@ -334,17 +364,26 @@ disabled? }[]` · `label` · `stretch` · `bleed`. **`TabPanel`** — `value` ·
 </Tabs>
 ```
 
-**`Switch`** — `checked` · `onChange` · `label` · `disabled`.
+**`Switch`** — `checked` · `onChange` · `label` · `tone` · `disabled`.
 **`SwitchRow`** — `title` · `subtitle` · `leading` · `checked` · `onChange` ·
-`disabled` (a labelled switch as a list row)
+`tone` · `disabled` (a labelled switch as a list row)
+
+On is an off-white track with a dark knob, off a dark track with a grey knob:
+the state reads without colour. `tone` colours the on state, for a switch that
+turns on what a data hue encodes (`tone="violet"` for a bedtime reminder).
 
 **`Slider`** — `value` · `onChange` · `onCommit` (on release; persist here) ·
-`min` · `max` · `step` · `label` · `formatValue` · `tone` · `ticks` (true or a
-count: tick ruler under the track) · `disabled`
+`min` · `max` · `step` · `label` · `formatValue` · `tone` (the filled track
+and its ticks; default neutral) · `ticks` (true or a count: tick ruler under
+the track) · `disabled`
 
 **`Checkbox`** — `checked` · `onChange` · `children` (visible label) or `label` ·
-`shape` square | circle (circle for completing a set or a task) · `size` md | lg ·
-`haptic` (use `success` for completing a set) · `disabled`
+`shape` square | circle · `tone` · `size` md | lg · `haptic` (use `success` for
+completing a set) · `disabled`
+
+The shape carries the meaning. A `square` selects an option and is off-white
+when ticked; a `circle` marks something as done (a set, a task) and is lime.
+`tone` overrides either.
 
 **`Stepper`** — `value` · `onChange` · `label` · `step` · `min` · `max` · `unit` ·
 `format` · `onValuePress` (tap the value, usually to open a `NumberPad`) · `size`
@@ -356,7 +395,9 @@ key) · `min` · `max` · `hint` · `onNext` · `nextLabel` · `onDone`
 
 The keypad for weight and reps. The value is selected when it opens: the first
 digit replaces it, plus and minus adjust it. `label` identifies the field, so
-change it when Next moves on.
+change it when Next moves on. The lime key is the one confirm: Done, or Next
+when `onNext` is given, in which case Done moves to the corner as a quiet text
+button.
 
 ```tsx
 const [field, setField] = useState<'weight' | 'reps' | null>(null)
@@ -429,7 +470,8 @@ sign?, compact?, group? }` · `align`
 **`Num`** — `value` · `decimals` · `maxDecimals` · `sign` · `compact` · `group` ·
 `prefix` · `suffix` · `animated` · `format` · `className`. A number that rolls to
 its new value. Style it like text: `<Num value={6480} className="display text-5xl" />`.
-For static numbers in lists use `formatNumber()`.
+For static numbers in lists use `formatNumber()`. Under reduced motion (the
+system setting or the switch in Settings) it changes at once.
 
 **`ProgressBar`** — `value` · `max` (default 1) · `tone` · `size` xs | sm | md ·
 `label` · `valueLabel` · `ariaLabel`
@@ -583,7 +625,12 @@ null) · `formatValue` · `legend`
 
 ```tsx
 <RangeBar label="Vitamin D" value={24} low={30} high={100} unit="ng/mL" />
+<RangeBar label="Waist to hip ratio" value={0.86} low={0.7} high={1.1} />
 ```
+
+The scale can be any size: a ratio from 0.70 to 1.10 lays out like a weight
+from 70 to 110, so there is no need to scale values up before passing them.
+Without `formatValue`, a scale under two units wide prints two decimals.
 
 **`Legend`** — `items` `{ label, tone?, muted?, value?, mark?: 'line' | 'block' |
 'dot', dashed? }[]`, for charts you compose yourself.
@@ -671,7 +718,10 @@ preference changes and once at start-up.
 **`toast`** (`toast.ts`) — `toast(message, options?)` · `toast.success` · `.error` ·
 `.warning` · `.info` · `.undo(message, onUndo)` · `.loading` · `.promise` ·
 `.dismiss`. Options: `description`, `action`, `duration`. Success, warning and
-error fire the matching haptic.
+error fire the matching haptic. Toasts drop in at the top, over a screen's
+header, and leave by themselves: 3.5 seconds, 5 for a warning, 6 for an error
+or an undo. A touch does not hold one open; a resting mouse does. Keep
+`.loading` and `.promise` for work that ends: they stay until it does.
 
 **`format`** (`format.ts`) — every formatter takes the stored SI value and an
 explicit display unit; missing values print as an en dash.
@@ -701,12 +751,27 @@ when the app returns to the foreground. Use it instead of `Date.now()` in render
 **`motion`** (`motion.ts`) — presets for `motion/react`: `spring.touch | soft |
 snap`, `duration`, `ease`, `transition.fade | enter | exit`, variants `fade`,
 `fadeUp`, `scaleIn`, `staggerChildren(count)`, `pressable`, `STAGGER`,
-`PRESS_SCALE`, `prefersReducedMotion()`.
+`PRESS_SCALE`.
 
 ```tsx
 <motion.ul variants={staggerChildren(items.length)} initial="hidden" animate="show">
   {items.map((item) => <motion.li key={item.id} variants={fadeUp}>…</motion.li>)}
 </motion.ul>
+```
+
+Reduced motion, also in `motion.ts`: `prefersReducedMotion()` is true when the
+system asks for less motion or the switch in Settings is on;
+`usePrefersReducedMotion()` is the same for a component and renders again when
+either changes; `scrollBehavior()` is the `behavior` for `scrollTo()`. Styles
+and `motion/react` need none of them. Use them for what the stylesheet cannot
+reach:
+
+```tsx
+const still = usePrefersReducedMotion()
+useEffect(() => {
+  if (!still) node.animate(keyframes, { duration: 400 })
+}, [still])
+list.scrollTo({ top: 0, behavior: scrollBehavior() })
 ```
 
 **`wakeLock`** (`wakeLock.ts`) — `useWakeLock(active)` keeps the screen on while
@@ -715,7 +780,9 @@ snap`, `duration`, `ease`, `transition.fade | enter | exit`, variants `fade`,
 **`cn(...classes)`** — joins class names; later Tailwind utilities win.
 
 **Tones** (`tone.ts`) — `Tone`, `TONES`, `SERIES_TONES`, and the lookups
-`toneVar` (CSS colour), `toneTint`, `toneText`, `toneBg` (class names).
+`toneVar` (CSS colour), `toneTint`, `toneText`, `toneBg` (class names) and
+`toneSolid` (the fill of a control that is on or selected: off-white for
+neutral, the hue otherwise; what sits on it is `ink`).
 
 ---
 
@@ -734,3 +801,26 @@ const context = await browser.newContext({ viewport: { width: 412, height: 915 }
 Screens scroll inside `.screen-body`, not the page: to capture a whole screen,
 grow the viewport to that element's `scrollHeight` (see the script). Touch drags
 are sent through CDP `Input.dispatchTouchEvent` (see `drag()` in the script).
+
+`e2e/dock.mjs` checks the tab bar and the mini-bar: that they are frosted,
+that they stay legible with the blur switched off, and that page transitions
+do not disturb them. It measures pixels, and is the place to look for how.
+
+**Screenshots at twice the density.** `deviceScaleFactor: 2` alone only
+emulates the density, and under an emulated density every backdrop blur keeps
+a band of sharp content along its lower edge: the screenshot shows text through
+glass that a phone does not. Start Chromium at the same density and the band
+is gone:
+
+```js
+const browser = await chromium.launch({ args: ['--force-device-scale-factor=2'] })
+const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true })
+```
+
+At `deviceScaleFactor: 1` there is nothing to match and no band.
+
+**What a headless browser cannot do, acted out.** There is no on-screen
+keyboard: `kit.mjs` shrinks `visualViewport` by hand while a field in a sheet
+has focus and checks that the sheet rides up. There is no finger that leaves a
+hover behind: it sends the mouse events a touch makes to a toast and checks
+that the toast still leaves on time.

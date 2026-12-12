@@ -28,8 +28,10 @@ export interface NumberPadProps {
   /** One line under the value: "Last time 80 kg × 8". */
   hint?: ReactNode
   /**
-   * Adds a Next key that moves to the following field (weight to reps, reps
-   * to the next set). Without it the last key is Done.
+   * Makes the confirm key a Next key that moves to the following field
+   * (weight to reps, reps to the next set). Done then moves to the corner as
+   * a quiet text button. Without `onNext` the confirm key is Done, and it is
+   * the only one.
    */
   onNext?: () => void
   nextLabel?: string
@@ -44,6 +46,9 @@ export interface NumberPadProps {
  *
  * When it opens, the current value is selected: the first digit replaces it,
  * while plus and minus adjust it.
+ *
+ * The lime key is the pad's one confirm: Done, or Next when there is a field
+ * to move on to.
  */
 export function NumberPad(props: NumberPadProps) {
   const { open, onOpenChange, label } = props
@@ -184,13 +189,16 @@ function Pad({
           </div>
           <div className="mt-2 min-h-4 text-xs text-fg-2">{hint}</div>
         </div>
-        <button
-          type="button"
-          onClick={done}
-          className="press hit relative -mr-1 rounded-full px-3 py-1.5 text-sm font-semibold text-accent active:bg-accent/12"
-        >
-          Done
-        </button>
+        {/* With a Next key the pad still needs a way to finish. It is the lesser action, so it is quiet. */}
+        {onNext ? (
+          <button
+            type="button"
+            onClick={done}
+            className="press hit relative -mr-1 rounded-full px-3 py-1.5 text-sm font-medium text-fg-2 active:bg-white/8"
+          >
+            Done
+          </button>
+        ) : null}
       </div>
 
       <div className="mt-4 grid grid-cols-4 gap-2" data-vaul-no-drag>

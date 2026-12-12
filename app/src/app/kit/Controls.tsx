@@ -30,6 +30,7 @@ export function Controls() {
   const [tab, setTab] = useState<TrainTab>('routines')
   const [haptic, setHaptic] = useState(true)
   const [sound, setSound] = useState(false)
+  const [reminder, setReminder] = useState(true)
   const [soreness, setSoreness] = useState(4)
   const [sleep, setSleep] = useState(7.5)
   const [reps, setReps] = useState(8)
@@ -82,7 +83,7 @@ export function Controls() {
           </Row>
         </Demo>
 
-        <Demo label="Tabs">
+        <Demo label="Tabs (the rule is off-white: a selected state, not an accent)">
           <Tabs
             label="Train sections"
             value={tab}
@@ -132,11 +133,35 @@ export function Controls() {
           <Row>
             <Switch label="On" checked onChange={() => {}} />
             <Switch label="Off" checked={false} onChange={() => {}} />
-            <Switch label="Disabled" checked disabled onChange={() => {}} />
+            <Switch label="On, disabled" checked disabled onChange={() => {}} />
+            <Switch label="Off, disabled" checked={false} disabled onChange={() => {}} />
           </Row>
         </Demo>
 
-        <Demo label="Slider">
+        <Demo label="Switch with a tone (only where the hue is what it turns on)">
+          <List>
+            <SwitchRow
+              title="Bedtime reminder"
+              subtitle="Violet is sleep"
+              tone="violet"
+              checked={reminder}
+              onChange={setReminder}
+              leading={
+                <IconTile tone="violet">
+                  <BedDouble />
+                </IconTile>
+              }
+            />
+          </List>
+          <Row>
+            <Switch label="Violet" tone="violet" checked onChange={() => {}} />
+            <Switch label="Cyan" tone="cyan" checked onChange={() => {}} />
+            <Switch label="Amber" tone="amber" checked onChange={() => {}} />
+            <Switch label="Accent" tone="accent" checked onChange={() => {}} />
+          </Row>
+        </Demo>
+
+        <Demo label="Slider (neutral by default; a tone for what the scale measures)">
           <Card>
             <div className="flex items-baseline justify-between">
               <span className="eyebrow">Soreness</span>
@@ -167,7 +192,7 @@ export function Controls() {
           <Stepper label="Weight" size="lg" value={82.5} onChange={() => {}} step={2.5} unit="kg" />
         </Demo>
 
-        <Demo label="Checkbox">
+        <Demo label="Checkbox, circle: something done (lime)">
           <Row className="gap-5">
             {done.map((checked, i) => (
               <Checkbox
@@ -180,8 +205,16 @@ export function Controls() {
                 onChange={(next) => setDone((d) => d.map((v, j) => (j === i ? next : v)))}
               />
             ))}
+          </Row>
+        </Demo>
+
+        <Demo label="Checkbox, square: an option selected (off-white)">
+          <Row className="gap-5">
             <Checkbox label="Unchecked" checked={false} onChange={() => {}} />
             <Checkbox label="Checked" checked onChange={() => {}} />
+            <Checkbox label="Checked, large" size="lg" checked onChange={() => {}} />
+            <Checkbox label="Checked, disabled" checked disabled onChange={() => {}} />
+            <Checkbox label="Checked, cyan" tone="cyan" checked onChange={() => {}} />
           </Row>
           <Checkbox checked={warm} onChange={setWarm}>
             Include warm-up sets

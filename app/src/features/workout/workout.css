@@ -1,8 +1,7 @@
 /*
- * Styles of the workout logger and its summary that utilities cannot express:
- * the states of a set row, the few keyframes the logger owns and the grouping
- * of a dot-matrix number. Colours, radii and timings all come from the design
- * tokens (src/ui/tokens.css).
+ * Styles of the workout logger that utilities cannot express: the states of a
+ * set row and the few keyframes the logger owns. Colours, radii and timings
+ * all come from the design tokens (src/ui/tokens.css).
  *
  * Everything sits in the `components` layer, below utilities, so a utility
  * class on the same element still wins.
@@ -136,19 +135,6 @@
     border-color: color-mix(in oklab, var(--color-accent) 70%, transparent);
     background: var(--color-surface-3);
     box-shadow: 0 0 0 3px rgb(200 255 46 / 0.14);
-  }
-
-  /* ── Dot-matrix numbers ───────────────────────────────────────────────────── */
-
-  /*
-   * The dot-matrix face has digits only. A number set in it marks its
-   * thousands with a narrow gap where the comma would stand: the separator
-   * keeps its place in the number (and in what a screen reader is told) but
-   * is not drawn.
-   */
-  .wk-dot-grouped::part(group) {
-    width: 0.16em;
-    visibility: hidden;
   }
 
   /* ── Stopwatch ────────────────────────────────────────────────────────────── */

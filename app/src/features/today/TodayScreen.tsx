@@ -65,7 +65,7 @@ function Today({ settings }: { settings: Settings }) {
         <TrainingCard plan={data.plan} duration={data.duration} recovery={data.recovery} exercises={data.exercises} settings={settings} />
         <QuickActions onLogWeight={() => setWeightPad(true)} />
         <WeekCard week={data.week} streak={data.streak} unit={settings.units.weight} />
-        <FuelCard nutrition={data.nutrition} today={today} settings={settings} />
+        <FuelCard nutrition={data.nutrition} weightKg={data.latestWeightKg} today={today} settings={settings} />
         <BodyCard
           weight={data.weight}
           scan={data.scan}

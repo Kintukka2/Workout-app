@@ -12,7 +12,8 @@ import { Button, Card, DayField, EmptyState, List, Screen, SectionHeader, Sheet,
 import { Sparkline } from '@/ui/charts'
 import { formatDate, formatLength, formatNumber, formatRelativeDay } from '@/ui/format'
 import { CaptionUnit, Change, Fact } from './components/parts'
-import { monthTick, TrendChart, type TrendSeries } from './components/TrendChart'
+import { monthTick } from './components/monthTick'
+import { TrendChart, type TrendSeries } from './components/TrendChart'
 
 /** A place the tape goes: one site, or a left and right pair shown together. */
 interface Spot {

@@ -8,6 +8,7 @@ import { List, ListRow } from '@/ui/ListRow'
 import { NumberPad } from '@/ui/NumberPad'
 import { Sheet } from '@/ui/Sheet'
 import { sound } from '@/ui/sound'
+import { TextArea, TextField } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
 import { Demo, KitSection, Row } from './parts'
 
@@ -16,6 +17,9 @@ type Field = 'weight' | 'reps'
 export function Overlays() {
   const [sheet, setSheet] = useState(false)
   const [snapSheet, setSnapSheet] = useState(false)
+  const [formSheet, setFormSheet] = useState(false)
+  const [routineName, setRoutineName] = useState('Upper A')
+  const [routineNote, setRoutineNote] = useState('')
   const [dialog, setDialog] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [pad, setPad] = useState<Field | null>(null)
@@ -30,6 +34,9 @@ export function Overlays() {
             Open sheet
           </Button>
           <Button onClick={() => setSnapSheet(true)}>Snap points</Button>
+          <Button data-kit="open-form-sheet" onClick={() => setFormSheet(true)}>
+            With fields
+          </Button>
         </Row>
       </Demo>
 
@@ -56,7 +63,7 @@ export function Overlays() {
         </Row>
       </Demo>
 
-      <Demo label="NumberPad">
+      <Demo label="NumberPad (one lime key: Next where a field follows, Done where none does)">
         <Card padding="none">
           <div className="grid grid-cols-2">
             <button
@@ -143,6 +150,23 @@ export function Overlays() {
             <ListRow key={i} title={`${12 - (i % 12)} Dec`} subtitle="4 sets · best 82.5 kg × 6" trailing={`${1980 - i * 40} kg`} />
           ))}
         </List>
+      </Sheet>
+
+      {/* Fields in a sheet: the sheet rides up on the keyboard, so the field being typed in stays in view. */}
+      <Sheet
+        open={formSheet}
+        onOpenChange={setFormSheet}
+        title="Routine details"
+        footer={
+          <Button variant="primary" block onClick={() => setFormSheet(false)}>
+            Save
+          </Button>
+        }
+      >
+        <div className="flex flex-col gap-4 pt-1">
+          <TextField label="Name" value={routineName} onChange={setRoutineName} placeholder="Upper A" />
+          <TextArea label="Note" value={routineNote} onChange={setRoutineNote} placeholder="Shown at the top of the workout." rows={3} />
+        </div>
       </Sheet>
 
       <Dialog

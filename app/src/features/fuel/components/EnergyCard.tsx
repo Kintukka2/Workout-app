@@ -8,6 +8,7 @@ import { formatEnergy, formatNumber } from '@/ui/format'
 import { Num } from '@/ui/Num'
 import { Ring } from '@/ui/Ring'
 import { StatusPill } from '@/ui/StatusPill'
+import { meterShape } from '../lib/meter'
 import type { DayTargets } from '../lib/plan'
 import { energyLabel, energyValue } from '../lib/units'
 
@@ -126,10 +127,7 @@ const AMBER = 'var(--color-amber)'
  * Over is not coloured as an alert: more protein than planned is no warning.
  */
 function MacroMeter({ label, value, target }: { label: string; value: number; target: number }) {
-  const over = Math.max(0, value - target)
-  const whole = Math.max(value, target, 1)
-  const reached = Math.min(value, target) / whole
-  const tick = target / whole
+  const { over, whole, reached, target: tick } = meterShape(value, target)
   return (
     <>
       <div

@@ -300,7 +300,7 @@
    *                  Fill 94.5%, lift 11: under 3% without the filter, haze
    *                  up to 14 levels with it. The tab bar uses this.
    *
-   * Keep lift times (1 - fill alpha) at or under 0.6. The filter works on
+   * Keep lift times (1 - fill alpha) at about 0.6 or under. The filter works on
    * 8-bit colour: one step of the page behind becomes that many steps of the
    * bar, and above about one the haze shows contour lines and colour fringes.
    *

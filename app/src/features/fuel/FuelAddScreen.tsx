@@ -382,6 +382,8 @@ function VirtualFoodList({ foods, renderRow }: { foods: readonly Food[]; renderR
     return () => observer.disconnect()
   }, [scrollRef])
 
+  // TanStack Virtual returns functions that cannot be memoised; nothing here memoises them.
+  // oxlint-disable-next-line react/incompatible-library
   const virtualizer = useVirtualizer({
     count: foods.length,
     getScrollElement: () => scrollRef.current,

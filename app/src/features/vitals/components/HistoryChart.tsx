@@ -197,16 +197,3 @@ export function HistoryChart({ points, label, domain, band, height = 210, format
     </div>
   )
 }
-
-/**
- * A month label for a history that runs over more than one year: `MAR`,
- * `SEP`, with the year on the first label and wherever it changes. A
- * two-digit year after a month reads as a day of the month, so the year is
- * given in full and once. Pass it as `formatX`.
- */
-export function monthTick(x: number, previous?: number): string {
-  const date = new Date(x)
-  // `month` is "March 2026": the name is cut to the three letters every other date in the app uses.
-  const month = formatDate(x, 'month').slice(0, 3)
-  return previous !== undefined && new Date(previous).getFullYear() === date.getFullYear() ? month : `${month} ${date.getFullYear()}`
-}

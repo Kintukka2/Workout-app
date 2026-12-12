@@ -2,7 +2,7 @@ import { ChartNoAxesColumn } from 'lucide-react'
 import type { WeightUnit } from '@/data/types'
 import { describeDuration } from '@/domain/dates'
 import { useUiPref } from '@/state'
-import { convertWeight, Num, SegmentedControl } from '@/ui'
+import { convertWeight, formatNumber, Num, SegmentedControl } from '@/ui'
 import { BarChart } from '@/ui/charts'
 import type { PeriodStats } from '../data'
 import { BlockHint, Duration } from '../parts'
@@ -15,6 +15,10 @@ const METRICS = [
   { value: 'sets', label: 'Sets', ariaLabel: 'Sets' },
   { value: 'time', label: 'Time', ariaLabel: 'Time' },
 ] as const
+
+/** Width of the plot at the narrowest screen the app is drawn for, and of one character of a bar's value, in pixels. */
+const PLOT_WIDTH = 290
+const TICK_CHAR_WIDTH = 6.6
 
 /**
  * The period as bars, inside the headline card: one per day, week or
@@ -46,6 +50,11 @@ export function VolumeBars({ stats, unit }: { stats: PeriodStats; unit: WeightUn
   // Bodyweight and timed work has no external load: workouts without a number to chart.
   const flat = hasData && data.every((bar) => bar.value === 0)
   const name = METRICS.find((m) => m.value === metric)?.ariaLabel ?? 'Volume'
+
+  // The lime bar carries its value in full while there is room over it. On a long series the number would run
+  // into the bars beside it, so there it is left to the finger: sliding along the bars reads each one.
+  const cap = metric === 'time' ? describeDuration(data[newest]?.value ?? 0) : formatNumber(data[newest]?.value ?? 0)
+  const capFits = cap.length * TICK_CHAR_WIDTH <= PLOT_WIDTH / Math.max(1, data.length) + 6
 
   return (
     <div data-block="volume-bars">
@@ -85,6 +94,7 @@ export function VolumeBars({ stats, unit }: { stats: PeriodStats; unit: WeightUn
           label={`${name} per ${bucketUnit(window)}`}
           data={data}
           highlight={newest}
+          showValue={capFits}
           height={148}
           // An axis in hours and minutes cannot be set in the caps of the chart ticks, so time is read off the bars.
           {...(metric === 'time' ? { formatY: (seconds: number) => describeDuration(seconds), showYAxis: false } : { unit: metric === 'volume' ? unit : 'sets' })}

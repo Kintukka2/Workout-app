@@ -4,13 +4,13 @@ import { useActiveProgram, usePrograms } from '@/data/hooks'
 import { PROGRAM_TEMPLATES } from '@/data/library/programs'
 import type { ActiveProgram, Program } from '@/data/types'
 import { TRAINING_GOAL_LABELS } from '@/data/types'
-import { programProgress, programSessionCount } from '@/domain/program'
+import { programProgress, programSessionCount, programTitle } from '@/domain/program'
 import { Card } from '@/ui/Card'
 import { haptics } from '@/ui/haptics'
 import { ProgressBar } from '@/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
-import { findAdded, LEVEL_LABELS, programName } from './programs'
+import { findAdded, LEVEL_LABELS } from './programs'
 import { useLastKnown } from './useLastKnown'
 
 /**
@@ -49,7 +49,7 @@ export function ProgramsTab() {
             <ProgramCard
               key={template.id}
               to={`/train/program/${template.id}`}
-              name={programName(template.name)}
+              name={programTitle(template.name)}
               description={template.description}
               tags={[LEVEL_LABELS[template.level], TRAINING_GOAL_LABELS[template.goal]]}
               daysPerWeek={template.daysPerWeek}
@@ -64,7 +64,7 @@ export function ProgramsTab() {
           <ProgramCard
             key={program.id}
             to={`/train/program/${program.id}`}
-            name={programName(program.name)}
+            name={programTitle(program.name)}
             description={program.description}
             tags={[program.level ? LEVEL_LABELS[program.level] : undefined, program.goal ? TRAINING_GOAL_LABELS[program.goal] : undefined].filter(
               (tag): tag is string => tag !== undefined,

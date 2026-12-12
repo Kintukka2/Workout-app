@@ -186,7 +186,7 @@ function ItemCard({ entry, units, today }: { entry: ResolvedItem; units: { weigh
   const summary = [
     core.weightKg !== undefined ? `${formatField(mass, core.weightKg, units)} ${units.weight}` : null,
     core.bodyFatPct !== undefined ? `${formatNumber(core.bodyFatPct, { decimals: 1 })}%` : null,
-    core.leanKg !== undefined ? `lean ${formatField(mass, core.leanKg, units)}` : null,
+    core.leanKg !== undefined ? `lean ${formatField(mass, core.leanKg, units)} ${units.weight}` : null,
   ].filter(Boolean)
 
   return (

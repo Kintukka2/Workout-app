@@ -378,9 +378,8 @@ function Resume({ exercises, settings }: { exercises: ReadonlyMap<string, Exerci
       <CardHead
         eyebrow={startedAt ? `In progress · started ${formatTime(startedAt, settings.timeFormat === '12h')}` : 'In progress'}
         trailing={
-          <StatusPill tone="accent" size="sm">
-            Live
-          </StatusPill>
+          // Off-white: the lime of this card is the button that resumes the workout.
+          <StatusPill size="sm">Live</StatusPill>
         }
       />
       <div className="mt-1.5 flex items-end justify-between gap-3">
@@ -401,7 +400,7 @@ function Resume({ exercises, settings }: { exercises: ReadonlyMap<string, Exerci
         <ProgressBar
           value={totals.plannedSets > 0 ? totals.sets : 0}
           max={Math.max(1, totals.plannedSets)}
-          tone="accent"
+          tone="neutral"
           size="xs"
           ariaLabel="Sets done"
           className="mt-2.5"

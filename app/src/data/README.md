@@ -351,7 +351,7 @@ documented there).
 | --- | --- | --- |
 | `Settings` | `settings`, one row | `units`, `profile`, `restTimer`, `equipment`, `haptics`, `sound`, `weekStartsOn`, `keepAwake`, `e1rmFormula`, `defaultProgression`, `onboardedAt` (absent until onboarding is done). Optional, set in Settings: `timeFormat` (`24h` when absent; pass `settings.timeFormat === '12h'` as `hour12` to `formatTime()`), `showRpe` (offer RPE while logging; only `false` hides it), `reducedMotion` (the in-app switch; the system setting is honoured either way) |
 | `Exercise` | built-in: `library/exercises.json`; custom: `exercises` | `tracking` decides which set fields are used. `primary` muscles count a full set, `secondary` half |
-| `ExerciseMeta` | `exerciseMeta` | Per-exercise user state: `favorite`, `hidden`, `note`, `lastUsedAt`, `useCount`, and the user's own defaults `restSec` and `incrementKg` (copied into a routine entry when the exercise is added in the routine editor) |
+| `ExerciseMeta` | `exerciseMeta` | Per-exercise user state: `favorite`, `hidden`, `note`, `lastUsedAt`, `useCount`, and the user's own defaults `restSec` and `incrementKg`. Both are copied into a routine entry when the exercise is added in the routine editor; `restSec` also goes into the entry of an exercise added to (or swapped into) the workout in progress, and the logger steps weights by `incrementKg` |
 | `Routine` > `RoutineExercise` > `SetTemplate` | `routines` | Planned sets: `type`, `repsMin`, `repsMax`, `targetWeightKg`, `targetRpe`, `durationSec`, `distanceM`, `restSec`. Each exercise may set `restSec`, `supersetId`, `note` and its own `progression` rule |
 | `Folder` | `folders` | `name`, `order`, `collapsed` |
 | `Program` > `ProgramWeek` > `ProgramDay` | `programs` | A day points at a routine. A week may set `deload`, `intensity` (multiplier on suggested weights) and `setDelta` |
@@ -938,10 +938,10 @@ setName(name: string): void
 setNote(note: string): void
 
 // exercises
-addExercises(exercises: readonly Exercise[]): Promise<string[]>  // targets from each exercise's last session; resolves to the new entry ids
+addExercises(exercises: readonly Exercise[]): Promise<string[]>  // targets from each exercise's last session, rest from its ExerciseMeta.restSec; resolves to the new entry ids
 removeExercise(id: string): void
 moveExercise(fromIndex: number, toIndex: number): void  // for drag and drop
-replaceExercise(id: string, exercise: Exercise): Promise<void>  // keeps position, set count and superset
+replaceExercise(id: string, exercise: Exercise): Promise<void>  // keeps position, set count and superset; the rest becomes the new exercise's ExerciseMeta.restSec when it has one
 setExerciseNote(id: string, note: string): void
 setExerciseRest(id: string, restSec: number | undefined): void  // undefined returns to the default
 
@@ -1406,6 +1406,41 @@ isValidPosition(program: Pick<Program, 'weeks'>, position: ProgramPosition): boo
 nextPosition(program: Pick<Program, 'weeks'>, position: ProgramPosition): ProgramPosition & { wrapped: boolean }  // wrapped: back at the start
 sessionsBefore(program: Pick<Program, 'weeks'>, position: ProgramPosition): number
 programProgress(program: Pick<Program, 'weeks'>, active: Pick<ActiveProgram, 'weekIndex' | 'dayIndex'>): ProgramProgress  // { done, total, fraction, week, weeks }
+```
+
+### `@/domain/routineDuration`
+
+How long a routine takes: one estimate, written one way, for every screen
+that shows one (Train uses it everywhere; Today should too).
+
+```ts
+estimateRoutineDuration(exercises: readonly RoutineDurationEntry[], prefs: RoutineDurationPrefs, pastDurationsSec?: readonly number[]): RoutineDurationEstimate  // { seconds, basis: 'history' | 'plan' }
+planRoutineDurationSec(exercises: readonly RoutineDurationEntry[], prefs: RoutineDurationPrefs): number  // the plan alone, for a routine being edited
+routineSessionDurations(workouts: readonly Pick<Workout, 'routineId' | 'durationSec' | 'deload' | 'startedAt'>[], routineId: string, now?: Ts): number[]  // the history to pass in: newest first, deloads left out, last 26 weeks
+formatDurationEstimate(seconds: number): string  // "≈ 58 min"; beyond 90 minutes "≈ 1 h 35 min", "≈ 2 h"
+durationEstimateParts(seconds: number): DurationEstimateParts  // { hours, minutes } for layouts that set numbers and units apart; hours is 0 up to 90 minutes
+```
+
+`RoutineDurationEntry` is what the estimate reads of a routine entry (`sets`,
+`restSec`, `supersetId`): pass `routine.exercises`. `RoutineDurationPrefs` is
+`{ defaultRestSec, warmupRestSec }`, from `settings.restTimer.defaultSec` and
+`.warmupSec`. `ROUTINE_HISTORY_DAYS` (182) is how far back
+`routineSessionDurations()` looks; query workouts from at least that far.
+
+With two or more past durations the estimate is the median of the latest five
+(`basis: 'history'`). Otherwise the plan is added up the way the logger's rest
+timer runs it: each set takes the middle of its rep range at 3.5 s a rep (or
+its planned time) plus 12 s to get into position, then its rest (the set's,
+else the entry's, else the default; the warm-up rest after a warm-up; none
+before a drop set). The exercises of a superset share one rest per round. The
+rest after an exercise's last set is spent changing over to the next one, so
+the longer of the two counts (75 s for the changeover), and nothing follows
+the last set of the routine.
+
+```ts
+const past = routineSessionDurations(workouts, routine.id)  // workouts: useWorkouts({ from: addDays(today, -ROUTINE_HISTORY_DAYS) })
+const { seconds, basis } = estimateRoutineDuration(routine.exercises, { defaultRestSec, warmupRestSec }, past)
+formatDurationEstimate(seconds)  // "≈ 61 min"
 ```
 
 ### `@/domain/history`

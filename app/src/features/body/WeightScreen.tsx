@@ -12,7 +12,8 @@ import { useUiPref } from '@/state'
 import { Button, Card, EmptyState, IconButton, NumberPad, Screen, SectionHeader, SegmentedControl, Skeleton, SkeletonGroup, SkeletonRow, Stat, SwipeRow, haptics, toast, useScreenScroll, useToday } from '@/ui'
 import { formatCount, formatDate, formatNumber, formatRelativeDay } from '@/ui/format'
 import { CaptionUnit, Change, Fact } from './components/parts'
-import { monthTick, TrendChart } from './components/TrendChart'
+import { monthTick } from './components/monthTick'
+import { TrendChart } from './components/TrendChart'
 import { WeightPad } from './components/WeightPad'
 
 type Range = '1m' | '3m' | '6m' | '1y' | 'all'
@@ -130,7 +131,7 @@ export function Component() {
                 formatY={(value) => formatNumber(value, { decimals: 1 })}
                 formatX={days && days <= 180 ? (x) => formatDate(x, 'short') : monthTick}
                 formatReadoutX={(x) => formatDate(x, 'medium')}
-                target={goal ? { value: show(goal.targetValue), label: `Goal ${formatNumber(show(goal.targetValue), { maxDecimals: 1 })}` } : undefined}
+                target={goal ? { value: show(goal.targetValue), label: `Goal ${formatNumber(show(goal.targetValue), { maxDecimals: 1 })}`, unit } : undefined}
                 series={[
                   { id: 'trend', label: 'Trend', data: points.map((point) => ({ x: dayStart(point.day), y: show(point.trend) })) },
                   { id: 'scale', label: 'Scale', muted: true, line: false, dots: true, data: points.map((point) => ({ x: dayStart(point.day), y: show(point.value) })) },

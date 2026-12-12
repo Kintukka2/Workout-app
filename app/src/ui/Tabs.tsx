@@ -2,6 +2,8 @@ import * as TabsPrimitive from '@radix-ui/react-tabs'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from './cn'
 import { haptics } from './haptics'
+import { scrollBehavior } from './motion'
+import { toneSolid, type Tone } from './tone'
 
 export interface TabDef<T extends string> {
   value: T
@@ -23,14 +25,16 @@ export interface TabsProps<T extends string> {
   stretch?: boolean
   /** Bleed the tab list to the screen edges (inside a padded screen body). */
   bleed?: boolean
+  /** Colour of the rule under the active tab. Default `neutral`: off-white, like every selected state. */
+  tone?: Tone
   className?: string
   listClassName?: string
 }
 
 /**
  * Tabs for switching between different content on one screen (Routines /
- * Programs / Exercises). A lime rule springs under the active tab. Wrap each
- * view in a `TabPanel` with the matching value.
+ * Programs / Exercises). An off-white rule springs under the active tab. Wrap
+ * each view in a `TabPanel` with the matching value.
  */
 export function Tabs<T extends string>({
   value,
@@ -40,6 +44,7 @@ export function Tabs<T extends string>({
   children,
   stretch,
   bleed,
+  tone = 'neutral',
   className,
   listClassName,
 }: TabsProps<T>) {
@@ -59,8 +64,8 @@ export function Tabs<T extends string>({
       // Keep the active tab in view when the list scrolls sideways.
       const overflowLeft = active.offsetLeft - list.scrollLeft
       const overflowRight = active.offsetLeft + active.offsetWidth - (list.scrollLeft + list.clientWidth)
-      if (overflowLeft < 0) list.scrollTo({ left: active.offsetLeft - 20, behavior: 'smooth' })
-      else if (overflowRight > 0) list.scrollTo({ left: list.scrollLeft + overflowRight + 20, behavior: 'smooth' })
+      if (overflowLeft < 0) list.scrollTo({ left: active.offsetLeft - 20, behavior: scrollBehavior() })
+      else if (overflowRight > 0) list.scrollTo({ left: list.scrollLeft + overflowRight + 20, behavior: scrollBehavior() })
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -111,11 +116,11 @@ export function Tabs<T extends string>({
         <span
           aria-hidden
           className={cn(
-            'pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-accent',
+            'pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full',
             'transition-[translate,width,opacity] duration-(--dur-spring) ease-spring',
             !indicator && 'opacity-0',
           )}
-          style={indicator ? { width: indicator.w, translate: `${indicator.x}px 0` } : undefined}
+          style={{ background: toneSolid[tone], ...(indicator ? { width: indicator.w, translate: `${indicator.x}px 0` } : null) }}
         />
       </TabsPrimitive.List>
       {children}

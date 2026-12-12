@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { SCAN_METRICS, type BodyScan } from '@/data/types'
 import { compareScans } from '@/domain/bodycomp'
 import { dayAt } from '@/domain/dates'
-import { betterOf, changeSummary, coreOf, fatFreeMassKg, ffmiOf, flagOf, flagTone, formatBytes, previousScan, TREND_METRICS } from './derive'
+import { betterOf, changeSummary, coreOf, fatFreeMassKg, ffmiOf, flagOf, flagTone, formatBytes, leadMethod, METHOD_MARK, previousScan, readName, TREND_METRICS } from './derive'
 import { blankScan, cleanScan, hasRanges, setField, setMoment, timeOf, visibleSections } from './edit'
-import { changeDecimals, fieldById, formatField, formatFieldWithUnit, fromDisplay, rangePath, SCAN_FIELDS, toDisplay, unitText, VALUE_FIELDS } from './fields'
+import { changeDecimals, changeUnitText, fieldById, formatField, formatFieldWithUnit, fromDisplay, rangePath, SCAN_FIELDS, toDisplay, unitText, VALUE_FIELDS } from './fields'
 import type { ScanDoc } from './model'
 import { getAt, setAt } from './paths'
 import { findDuplicate, isEmptyScan, issuesByField, reviewScan } from './review'
@@ -100,6 +100,25 @@ describe('field catalogue', () => {
     expect(unitText('ratio', metric)).toBe('')
     expect(changeDecimals(fieldById('waistHipRatio')!)).toBe(2)
     expect(changeDecimals(fieldById('segmentalLeanKg.torso')!)).toBe(1)
+  })
+})
+
+describe('the unit of a change', () => {
+  it('follows the user units, ready to stand after the number', () => {
+    expect(changeUnitText('kg', metric)).toBe(' kg')
+    expect(changeUnitText('kg', imperial)).toBe(' lb')
+    expect(changeUnitText('cm', imperial)).toBe(' in')
+    expect(changeUnitText('kcal', metric)).toBe(' kcal')
+  })
+
+  it('counts a change in a percentage in points', () => {
+    expect(changeUnitText('pct', metric)).toBe(' pt')
+  })
+
+  it('gives nothing for a value that has no unit', () => {
+    expect(changeUnitText('ratio', metric)).toBe('')
+    expect(changeUnitText('score', metric)).toBe('')
+    expect(changeUnitText('index', metric)).toBe('')
   })
 })
 
@@ -268,5 +287,46 @@ describe('derived values', () => {
   it('offers only metrics the catalogue knows for the trend chart', () => {
     expect(TREND_METRICS.map((metric) => metric.key)).toContain('leanBodyMassKg')
     for (const item of TREND_METRICS) expect(item.field.id).toBe(item.key)
+  })
+})
+
+describe('reading names', () => {
+  it('calls a measurement by plain words, with the report\'s abbreviation beside it', () => {
+    expect(readName('intracellularFluidMl')).toEqual({ name: 'Inside cells', code: 'ICF' })
+    expect(readName('extracellularFluidMl')).toEqual({ name: 'Outside cells', code: 'ECF' })
+    expect(readName('bmrKcal')).toEqual({ name: 'Basal rate', code: 'BMR' })
+    expect(readName('teeKcal')).toEqual({ name: 'Total expenditure', code: 'TEE' })
+    expect(readName('waistHipRatio')).toEqual({ name: 'Waist-hip ratio', code: 'WHR' })
+  })
+
+  it('never names a measurement by an abbreviation alone', () => {
+    for (const metric of SCAN_METRICS) expect(readName(metric.key).name, metric.key).not.toMatch(/^[A-Z]{2,4}$/)
+    for (const metric of TREND_METRICS) expect(metric.label, metric.key).not.toMatch(/^[A-Z]{2,4}$/)
+  })
+
+  it('uses the wording of a source when every scan in view shares it', () => {
+    expect(readName('leanBodyMassKg').name).toBe('Lean mass')
+    expect(readName('leanBodyMassKg', 'dexa').name).toBe('Lean tissue')
+    expect(readName('bmrKcal', 'dexa')).toEqual({ name: 'Resting rate', code: 'RMR' })
+    expect(readName('wellnessScore', 'evolt').name).toBe('Bio-wellness index')
+    expect(readName('wellnessScore', 'inbody').name).toBe('Score')
+  })
+
+  it('falls back to the catalogue for a field without a reading name', () => {
+    expect(readName('skeletalMuscleMassKg').name).toBe('Skeletal muscle mass')
+    expect(readName('dexa.boneDensityGCm2').name).toBe('Bone density, total body')
+    expect(readName('not.a.field').name).toBe('not.a.field')
+  })
+})
+
+describe('methods', () => {
+  it('follows the method of the newest scan', () => {
+    expect(leadMethod([{ source: 'dexa' }, { source: 'evolt' }])).toBe('dexa')
+    expect(leadMethod([{ source: 'inbody' }, { source: 'dexa' }])).toBe('bia')
+    expect(leadMethod([])).toBe('bia')
+  })
+
+  it('tells the methods apart by the shape of their mark', () => {
+    expect(METHOD_MARK.bia).not.toBe(METHOD_MARK.dexa)
   })
 })

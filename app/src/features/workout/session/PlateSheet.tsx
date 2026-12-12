@@ -4,6 +4,7 @@ import { useSettings } from '@/data/hooks'
 import type { EquipmentId, WeightUnit } from '@/data/types'
 import { calculatePlates } from '@/domain/plates'
 import { fromDisplayWeight, round, toDisplayWeight } from '@/domain/units'
+import { Barbell } from '@/ui/Barbell'
 import { Button } from '@/ui/Button'
 import { Chip, ChipRow } from '@/ui/Chip'
 import { formatWeight } from '@/ui/format'
@@ -98,25 +99,10 @@ function Calculator({
         }
         className="hl rounded-lg border border-line bg-surface-2 px-4 pt-5 pb-4"
       >
-        {/* One side of the bar: shaft, collar, plates from the inside out, the end of the sleeve. */}
-        <div aria-hidden className="flex h-32 items-center">
-          <span className="h-2 w-10 shrink-0 rounded-l-full bg-surface-4" />
-          <span className="h-8 w-2.5 shrink-0 rounded-[3px] border border-line-strong bg-fg-3" />
-          <div className="flex h-full min-w-0 items-center gap-[3px] pl-[3px]">
-            {plates.map((plate, index) => (
-              <span
-                key={index}
-                className="animate-grow-y shrink-0 rounded-[5px] border border-white/20 bg-surface-4 hl-strong"
-                style={{
-                  height: `${Math.round(34 + 66 * Math.sqrt(plate / heaviest))}%`,
-                  width: Math.round(11 + 13 * Math.sqrt(plate / heaviest)),
-                  animationDuration: '260ms',
-                  animationDelay: `${index * 24}ms`,
-                }}
-              />
-            ))}
-          </div>
-          <span className="h-3.5 min-w-6 flex-1 rounded-r-[3px] border border-l-0 border-line-strong bg-surface-4" />
+        {/* The same drawing as the plate calculator in Tools: both sides, each plate numbered. */}
+        {/* The figure carries the description; the drawing itself is decoration. */}
+        <div aria-hidden>
+          <Barbell perSide={result.belowBar ? [] : result.perSide} maxPlateKg={heaviest} unit={unit} noBar={bar === undefined} label="" />
         </div>
         {/* A fixed height: the sheet must not move under the finger as the weight is stepped. */}
         <figcaption className="mt-3 flex h-[4.5rem] flex-col items-center justify-center text-center">

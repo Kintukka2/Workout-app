@@ -6,8 +6,7 @@
  *   assets/app.js      the whole app as one script, started on sample data (src/preview.tsx)
  *   assets/app.css     its stylesheet, plus the fonts and the PDF worker beside it
  *   assets/fake-idb.js in-memory database for frames that have none
- *   media.pack         every exercise picture, end to end
- *   media.index.json   where each picture sits in the pack
+ *   media.json         every exercise picture, base64, one record per line
  *
  *   node scripts/build-preview.mjs
  *
@@ -49,18 +48,12 @@ await build({
 copyFileSync(root + 'preview/index.html', out + 'index.html')
 copyFileSync(root + 'preview/app.html', out + 'app.html')
 
-// 4. The pictures, packed.
-const index = {}
+// 4. The pictures, packed: one JSON array, a record per line.
 const parts = []
-let offset = 0
 for (const name of existsSync(media) ? readdirSync(media).filter((file) => file.endsWith('.webp')).sort() : []) {
-  const bytes = readFileSync(media + name)
-  index[`/media/ex/${name}`] = [offset, bytes.length]
-  parts.push(bytes)
-  offset += bytes.length
+  parts.push(JSON.stringify({ p: `/media/ex/${name}`, d: readFileSync(media + name).toString('base64') }))
 }
-writeFileSync(out + 'media.pack', Buffer.concat(parts))
-writeFileSync(out + 'media.index.json', JSON.stringify(index))
+writeFileSync(out + 'media.json', `[\n${parts.join(',\n')}\n]\n`)
 
 for (const required of ['assets/app.js', 'assets/app.css', 'assets/fake-idb.js', 'app.html', 'index.html']) {
   if (!existsSync(out + required)) {

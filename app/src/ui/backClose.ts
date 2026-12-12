@@ -74,7 +74,9 @@ export function openOverlayCount(): number {
 /** While `open`, Back calls `close` instead of leaving the screen. */
 export function useBackClose(open: boolean, close: Closer): void {
   const latest = useRef(close)
-  latest.current = close
+  useEffect(() => {
+    latest.current = close
+  }, [close])
   useEffect(() => {
     if (!open) return
     return pushBackCloser(() => latest.current())

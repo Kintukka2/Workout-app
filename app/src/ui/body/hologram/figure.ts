@@ -85,8 +85,11 @@ const A2 = 17 // len² - (ra - rb)²
 const C2 = 18 // sign(ra - rb) · (ra - rb)²
 const LIP = 19
 const K = 20
-const INV_K = 21
+const LIP_K = 21 // lip / k: turns a local distance into an exponent
 export const STRIDE = 22
+
+/** Exponent beyond which a primitive's weight is treated as zero. */
+const FAR = 11.5
 
 export interface Figure {
   /** Number of primitives. */
@@ -133,7 +136,7 @@ class Builder {
       axes[0][0] * scale[0], axes[0][1] * scale[0], axes[0][2] * scale[0],
       axes[1][0] * scale[1], axes[1][1] * scale[1], axes[1][2] * scale[1],
       axes[2][0] * scale[2], axes[2][1] * scale[2], axes[2][2] * scale[2],
-      len, ra, rb, sin, Math.sqrt(Math.max(0, 1 - sin * sin)), len * len - rr * rr, Math.sign(rr) * rr * rr, lip, k, 1 / k,
+      len, ra, rb, sin, Math.sqrt(Math.max(0, 1 - sin * sin)), len * len - rr * rr, Math.sign(rr) * rr * rr, lip, k, lip / k,
     )
     this.parts.push(part)
   }
@@ -194,45 +197,70 @@ export function createFigure(build?: HologramBuild | null): Figure {
   const ends = 1 + 0.3 * (L - 1) // hands and feet follow the limbs only a little
   const seat = 1 + 0.35 * (L - 1) + 0.25 * (W - 1)
 
+  const X: V3 = [1, 0, 0]
+  const Y: V3 = [0, 1, 0]
   const Z: V3 = [0, 0, 1]
 
   // ── Trunk ────────────────────────────────────────────────────────────────
-  b.blob(PART_TORSO, 0.014, [0, 0.975, -0.004], [0.163 * hips, 0.125, 0.104 * belly])
-  b.cone(PART_TORSO, 0.014, [0, 1.02, 0.002], [0, 1.15, 0], 0.143 * hips, 0.131 * W, { along: Z, ratio: 0.7 * belly })
-  b.cone(PART_TORSO, 0.014, [0, 1.15, 0], [0, 1.33, -0.014], 0.133 * ribs, 0.151 * chest, { along: Z, ratio: 0.72 })
+  b.blob(PART_TORSO, 0.014, [0, 0.975, -0.004], [0.161 * hips, 0.125, 0.102 * belly])
+  b.cone(PART_TORSO, 0.014, [0, 1.02, 0.002], [0, 1.15, 0], 0.141 * hips, 0.129 * W, { along: Z, ratio: 0.7 * belly })
+  b.cone(PART_TORSO, 0.014, [0, 1.15, 0], [0, 1.33, -0.014], 0.131 * ribs, 0.146 * chest, { along: Z, ratio: 0.73 })
   // Chest and upper back give the trunk its depth in profile.
-  b.blob(PART_TORSO, 0.011, [0.074 * chest, 1.318, 0.058], [0.086 * chest, 0.064, 0.045], [0.95, 0, -0.3], [0, 1, 0])
-  b.blob(PART_TORSO, 0.012, [0.086 * chest, 1.3, -0.082], [0.09 * chest, 0.125, 0.044], [0.96, 0, 0.27], [0, 1, 0])
-  // Shoulder girdle and the slope from the neck.
-  const shoulderX = 0.188 * S
-  b.cone(PART_TORSO, 0.012, [0, 1.438, -0.014], [shoulderX - 0.03, 1.436, -0.014], 0.05, 0.046)
-  b.cone(PART_TORSO, 0.011, [0.03, 1.53, -0.032], [shoulderX - 0.05, 1.468, -0.03], 0.036, 0.034)
-  b.blob(PART_TORSO, 0.012, [0.076, 0.952, -0.07], [0.086 * seat, 0.096, 0.072 * seat])
+  b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.33, 0.06], [0.084 * chest, 0.07, 0.037], [0.95, 0, -0.3], Y)
+  b.blob(PART_TORSO, 0.012, [0.07 * chest, 1.315, -0.08], [0.078 * chest, 0.118, 0.044], [0.96, 0, 0.27], Y)
+  // Shoulder girdle, and the slope of the trapezius from the neck.
+  const shoulderX = 0.178 * S
+  b.cone(PART_TORSO, 0.012, [0, 1.44, -0.014], [shoulderX - 0.028, 1.438, -0.014], 0.05, 0.045)
+  b.cone(PART_TORSO, 0.011, [0.026, 1.542, -0.03], [shoulderX - 0.045, 1.474, -0.028], 0.04, 0.035)
+  b.blob(PART_TORSO, 0.011, [0, 1.5, -0.044], [0.062, 0.062, 0.044])
+  b.blob(PART_TORSO, 0.012, [0.074, 0.94, -0.064], [0.082 * seat, 0.096, 0.064 * seat])
 
   // ── Neck and head ────────────────────────────────────────────────────────
-  b.cone(PART_NONE, 0.009, [0, 1.46, -0.024], [0, 1.605, -0.002], 0.057, 0.05)
-  b.blob(PART_NONE, 0.008, [0, 1.71, -0.01], [0.0775, 0.092, 0.097])
-  b.cone(PART_NONE, 0.009, [0, 1.672, 0.03], [0, 1.602, 0.05], 0.06, 0.034, { along: [1, 0, 0], ratio: 0.92 })
-  b.cone(PART_NONE, 0.005, [0, 1.69, 0.082], [0, 1.66, 0.1], 0.01, 0.012)
+  b.cone(PART_NONE, 0.009, [0, 1.47, -0.026], [0, 1.612, -0.006], 0.06, 0.053)
+  b.blob(PART_NONE, 0.008, [0, 1.715, -0.012], [0.078, 0.088, 0.097])
+  b.blob(PART_NONE, 0.008, [0, 1.655, 0.02], [0.066, 0.084, 0.07])
+  b.cone(PART_NONE, 0.007, [0, 1.63, 0.026], [0, 1.595, 0.052], 0.055, 0.034)
+  b.cone(PART_NONE, 0.004, [0, 1.69, 0.087], [0, 1.664, 0.099], 0.008, 0.011)
 
   // ── Leg ──────────────────────────────────────────────────────────────────
-  b.cone(PART_LEG, 0.011, [0.09, 0.9, 0], [0.099, 0.515, 0.014], 0.086 * L, 0.056 * L)
-  b.cone(PART_LEG, 0.009, [0.099, 0.5, 0.01], [0.106, 0.1, -0.012], 0.053 * L, 0.034 * L)
-  b.blob(PART_LEG, 0.009, [0.103, 0.36, -0.03], [0.05 * L, 0.115, 0.05 * L])
-  b.cone(PART_LEG, 0.007, [0.106, 0.085, -0.008], [0.112, 0.04, 0.09], 0.035 * ends, 0.03 * ends)
-  b.blob(PART_LEG, 0.007, [0.105, 0.04, -0.04], [0.035 * ends, 0.04, 0.045 * ends])
-  b.blob(PART_LEG, 0.006, [0.115, 0.02, 0.135], [0.062 * ends, 0.02, 0.05 * ends], [0.14, 0, 0.99], [0, 1, 0])
+  const hip: V3 = [0.092, 0.905, 0]
+  const knee: V3 = [0.099, 0.512, 0.012]
+  const ankle: V3 = [0.106, 0.1, -0.012]
+  b.cone(PART_LEG, 0.011, hip, knee, 0.087 * L, 0.053 * L)
+  b.blob(PART_LEG, 0.01, [0.058, 0.755, 0.004], [0.043 * L, 0.14, 0.058 * L]) // adductors
+  b.blob(PART_LEG, 0.01, [0.098, 0.735, 0.034], [0.054 * L, 0.17, 0.047 * L]) // quadriceps
+  b.blob(PART_LEG, 0.01, [0.092, 0.71, -0.032], [0.054 * L, 0.18, 0.044 * L]) // hamstrings
+  b.blob(PART_LEG, 0.008, [0.099, 0.508, 0.036], [0.034 * L, 0.04, 0.026 * L]) // kneecap
+  b.cone(PART_LEG, 0.009, [0.099, 0.49, 0.012], ankle, 0.049 * L, 0.033 * L)
+  b.blob(PART_LEG, 0.009, [0.086, 0.355, -0.034], [0.041 * L, 0.105, 0.045 * L]) // calf, inner head
+  b.blob(PART_LEG, 0.009, [0.119, 0.375, -0.03], [0.037 * L, 0.095, 0.041 * L]) // calf, outer head
+  // The foot points a few degrees out.
+  const toeOut = 0.14
+  const foot = (dx: number, y: number, dz: number): V3 => [
+    ankle[0] + dx * Math.cos(toeOut) + dz * Math.sin(toeOut),
+    y,
+    ankle[2] - dx * Math.sin(toeOut) + dz * Math.cos(toeOut),
+  ]
+  const footAxis: V3 = [Math.sin(toeOut), 0, Math.cos(toeOut)]
+  b.blob(PART_LEG, 0.007, foot(-0.002, 0.038, -0.026), [0.042 * ends, 0.038, 0.034 * ends], footAxis, Y) // heel
+  b.cone(PART_LEG, 0.007, foot(0, 0.028, -0.01), foot(0.006, 0.024, 0.13), 0.042 * ends, 0.046 * ends, { along: Y, ratio: 0.6 }) // sole
+  b.cone(PART_LEG, 0.007, foot(0, 0.092, 0.006), foot(0.004, 0.044, 0.09), 0.033 * ends, 0.027 * ends) // instep
+  b.blob(PART_LEG, 0.006, foot(0.008, 0.019, 0.158), [0.052 * ends, 0.019, 0.047 * ends], footAxis, Y) // toes
 
   // ── Arm ──────────────────────────────────────────────────────────────────
   const shoulder: V3 = [shoulderX, 1.437, -0.012]
-  const elbow: V3 = [shoulderX + 0.086, 1.135, -0.006]
-  const wrist: V3 = [shoulderX + 0.128, 0.885, 0.04]
-  b.blob(PART_ARM, 0.011, [shoulderX + 0.01, 1.42, -0.012], [0.08, 0.06 * (1 + 0.5 * (L - 1)), 0.064], [0.2, -0.98, 0], [1, 0, 0])
-  b.cone(PART_ARM, 0.009, along(shoulder, unit(sub(elbow, shoulder)), 0.05), elbow, 0.05 * L, 0.039 * L)
+  const elbow: V3 = [shoulderX + 0.084, 1.135, -0.006]
+  const wrist: V3 = [shoulderX + 0.124, 0.885, 0.04]
+  const upperArm = unit(sub(elbow, shoulder))
+  const foreArm = unit(sub(wrist, elbow))
+  b.blob(PART_ARM, 0.011, [shoulderX + 0.006, 1.425, -0.012], [0.078, 0.055 * (1 + 0.5 * (L - 1)), 0.061], [0.2, -0.98, 0], X)
+  b.cone(PART_ARM, 0.009, along(shoulder, upperArm, 0.05), elbow, 0.045 * L, 0.037 * L)
+  b.blob(PART_ARM, 0.009, add(along(shoulder, upperArm, 0.15), [0, 0, 0.004]), [0.105, 0.044 * L, 0.049 * L], upperArm, X) // biceps and triceps
+  b.blob(PART_ARM, 0.008, add(along(elbow, foreArm, 0.07), [0.002, 0, 0]), [0.085, 0.04 * L, 0.042 * L], foreArm, X) // forearm belly
   // The hand hangs with the thumb forward and the palm turned in towards the thigh.
   const handDown = unit([0.06, -0.985, 0.16])
   const [, handWide, palmIn] = frame(handDown, [-0.35, 0, 0.94])
-  b.cone(PART_ARM, 0.008, along(elbow, unit(sub(wrist, elbow)), 0.018), wrist, 0.0445 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 })
+  b.cone(PART_ARM, 0.008, along(elbow, foreArm, 0.018), wrist, 0.04 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 })
   b.blob(PART_ARM, 0.005, along(wrist, handDown, 0.05), [0.052, 0.041 * ends, 0.015 * ends], handDown, handWide)
   const curl = unit(add(handDown, mul(palmIn, 0.22)))
   b.blob(PART_ARM, 0.004, add(along(wrist, handDown, 0.127), mul(palmIn, 0.008)), [0.054, 0.034 * ends, 0.0115 * ends], curl, handWide)
@@ -251,8 +279,8 @@ export function createFigure(build?: HologramBuild | null): Figure {
 // ── Field ───────────────────────────────────────────────────────────────────
 
 /**
- * Lower bound of the distance from a point to primitive `i` (negative inside).
- * `x` must already be mirrored into the modelled half (x ≥ 0).
+ * Lower bound of the distance from a point to primitive `i` (negative inside),
+ * in metres. `x` must already be mirrored into the modelled half (x ≥ 0).
  */
 export function primitiveDistance(data: Float64Array, i: number, x: number, y: number, z: number): number {
   const p = i * STRIDE
@@ -280,15 +308,15 @@ export function primitiveSoftness(data: Float64Array, i: number): number {
 
 /**
  * S at a point: above 1 inside the body, below 1 outside. `list` restricts
- * the sum to the first `n` primitive indices it holds.
+ * the sum to the primitive indices it holds.
  */
-export function density(figure: Figure, x: number, y: number, z: number, list: Int32Array = figure.all, n: number = list.length): number {
+export function density(figure: Figure, x: number, y: number, z: number, list: Int32Array = figure.all): number {
   const data = figure.data
   const ax = Math.abs(x)
   let sum = 0
-  for (let j = 0; j < n; j++) {
+  for (let j = 0; j < list.length; j++) {
     const i = list[j]
-    sum += Math.exp(-primitiveDistance(data, i, ax, y, z) * data[i * STRIDE + INV_K])
+    sum += Math.exp(-primitiveDistance(data, i, ax, y, z) / data[i * STRIDE + K])
   }
   return sum
 }
@@ -315,7 +343,8 @@ export function sampleField(
   z: number,
   out: Float64Array,
   list: Int32Array = figure.all,
-  n: number = list.length,
+  start = 0,
+  end: number = list.length,
 ): void {
   const data = figure.data
   const side = x < 0 ? -1 : 1
@@ -328,7 +357,7 @@ export function sampleField(
   let best = -1
   let bestWeight = 0
 
-  for (let j = 0; j < n; j++) {
+  for (let j = start; j < end; j++) {
     const i = list[j]
     const p = i * STRIDE
     const dx = ax - data[p + O]
@@ -348,43 +377,41 @@ export function sampleField(
     const lz = m6 * dx + m7 * dy + m8 * dz
     const q = ly * ly + lz * lz
     const len = data[p + LEN]
-
-    // Local distance and its unit gradient (n0 along the axis, n1 and n2 across).
-    let d: number
-    let n0: number
-    let n1: number
-    let n2: number
     const t = s - len
     const kq = data[p + C2] * q
     const a2 = data[p + A2]
+
+    // Local distance `d`, and what its unit gradient is made of: `n0` along
+    // the axis, `across` times (ly, lz) across it.
+    let d: number
+    let n0: number
+    let across: number
     if (len === 0 || a2 * s * Math.abs(s) < kq) {
       const r = Math.sqrt(q + s * s)
-      const inv = r > 1e-12 ? 1 / r : 0
       d = r - data[p + RA]
-      n0 = s * inv
-      n1 = ly * inv
-      n2 = lz * inv
+      across = r > 1e-12 ? 1 / r : 0
+      n0 = s * across
     } else if (a2 * t * Math.abs(t) > kq) {
       const r = Math.sqrt(q + t * t)
-      const inv = r > 1e-12 ? 1 / r : 0
       d = r - data[p + RB]
-      n0 = t * inv
-      n1 = ly * inv
-      n2 = lz * inv
+      across = r > 1e-12 ? 1 / r : 0
+      n0 = t * across
     } else {
       const r = Math.sqrt(q)
       const cos = data[p + COS]
-      const inv = r > 1e-12 ? cos / r : 0
       d = r * cos + s * data[p + SIN] - data[p + RA]
+      across = r > 1e-12 ? cos / r : 0
       n0 = data[p + SIN]
-      n1 = ly * inv
-      n2 = lz * inv
     }
 
-    const lip = data[p + LIP]
-    const invK = data[p + INV_K]
-    const weight = Math.exp(-d * lip * invK)
-    const c = weight * lip * invK
+    const lipK = data[p + LIP_K]
+    const exponent = d * lipK
+    // Too far to matter here: a weight under one part in 10⁵.
+    if (exponent > FAR) continue
+    const weight = Math.exp(-exponent)
+    const c = weight * lipK
+    const n1 = ly * across
+    const n2 = lz * across
     sum += weight
     gx -= c * (m0 * n0 + m3 * n1 + m6 * n2)
     gy -= c * (m1 * n0 + m4 * n1 + m7 * n2)

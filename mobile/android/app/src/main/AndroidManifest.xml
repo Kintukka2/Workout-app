@@ -45,4 +45,6 @@
     <!-- Barcode scanning and progress photos. Asked for at first use. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- The rest-over notification has to fire on the second, also while the phone dozes. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 </manifest>

@@ -123,7 +123,7 @@ export function ExerciseAbout({ exercise, meta }: ExerciseAboutProps) {
           <ol className="flex flex-col gap-3.5">
             {exercise.instructions.map((step, index) => (
               <li key={index} className="flex gap-3.5">
-                <span aria-hidden className="w-5 shrink-0 pt-[3px] font-mono text-label font-medium text-fg-3">
+                <span aria-hidden className="w-5 shrink-0 pt-[3px] font-mono text-label font-medium text-fg-2">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0 flex-1 text-base text-pretty text-fg">{step}</span>

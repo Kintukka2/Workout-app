@@ -1,124 +1,38 @@
 /**
- * The Android package (`mobile/`) runs this same web app inside the system
- * WebView through Capacitor. Nothing from Capacitor is bundled: its native
- * bridge injects `window.Capacitor`, and the few native calls the app needs
- * go through that object directly. In a browser every function here is a
- * no-op or reports that it did nothing.
+ * Shell wiring for the Android package. Each part is best effort: if the
+ * native side refuses, the app carries on exactly as it does in a browser.
+ *
+ * - Back closes the top sheet or dialog, else goes back one screen, else
+ *   puts the app in the background.
+ * - A rest timer that ends while the app is not on screen raises a system
+ *   notification (the in-app cue cannot run while the WebView is paused).
+ * - Once a day a backup file is written to `Documents/SOMA/auto/`, where it
+ *   survives uninstalling the app. The newest seven are kept.
  */
+import { useActiveWorkout } from '@/state'
 import { closeTopOverlay, setNativeBack } from '@/ui/backClose'
+import { isNative, nativeBridge, nativeDeleteFile, nativeListFiles, nativeSaveFile, type CapacitorBridge } from '@/ui/native'
 
-interface CapacitorBridge {
-  isNativePlatform?: () => boolean
-  nativePromise: <T = unknown>(plugin: string, method: string, options?: unknown) => Promise<T>
-  addListener: (plugin: string, event: string, callback: (data: unknown) => void) => { remove: () => Promise<void> }
-}
+const REST_NOTIFICATION_ID = 4201
+const REST_CHANNEL = 'rest'
+const AUTO_FOLDER = 'auto'
+const AUTO_KEEP = 7
+const AUTO_EVERY_MS = 20 * 60 * 60 * 1000
+const AUTO_STAMP_KEY = 'soma.autoBackupAt'
 
-function bridge(): CapacitorBridge | undefined {
-  return (globalThis as { Capacitor?: CapacitorBridge }).Capacitor
-}
-
-/** True inside the Android package, false in any browser. */
-export function isNative(): boolean {
-  return bridge()?.isNativePlatform?.() === true
-}
-
-/** Folder inside the phone's Documents where exports and automatic backups go. */
-export const NATIVE_FOLDER = 'SOMA'
-
-function toBase64(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onerror = () => reject(reader.error ?? new Error('Could not read the file'))
-    reader.onload = () => {
-      const url = String(reader.result)
-      resolve(url.slice(url.indexOf(',') + 1))
-    }
-    reader.readAsDataURL(blob)
-  })
-}
-
-export interface NativeSaveResult {
-  /** Where the file went, in words for a toast: `Documents/SOMA/name.json`. */
-  location: string
-  /** The file's native URI, for sharing. */
-  uri: string
-}
-
-/**
- * Write a file to `Documents/SOMA/` on the phone, where the Files app shows
- * it and where it survives uninstalling the app. Falls back to the app's
- * cache if the shared folder refuses. Throws outside the Android package.
- */
-export async function nativeSaveFile(name: string, blob: Blob, subfolder?: string): Promise<NativeSaveResult> {
-  const cap = bridge()
-  if (!cap || !isNative()) throw new Error('Not running in the Android package')
-  const data = await toBase64(blob)
-  const path = [NATIVE_FOLDER, subfolder, name].filter(Boolean).join('/')
-  try {
-    const written = await cap.nativePromise<{ uri: string }>('Filesystem', 'writeFile', {
-      path,
-      data,
-      directory: 'DOCUMENTS',
-      recursive: true,
-    })
-    return { location: `Documents/${path}`, uri: written.uri }
-  } catch {
-    const written = await cap.nativePromise<{ uri: string }>('Filesystem', 'writeFile', {
-      path: name,
-      data,
-      directory: 'CACHE',
-      recursive: true,
-    })
-    return { location: 'the app cache', uri: written.uri }
-  }
-}
-
-/** Open Android's share sheet for a file written by `nativeSaveFile`. Resolves false if it was dismissed. */
-export async function nativeShareFile(uri: string, title: string): Promise<boolean> {
-  const cap = bridge()
-  if (!cap || !isNative()) return false
-  try {
-    await cap.nativePromise('Share', 'share', { title, files: [uri], dialogTitle: title })
-    return true
-  } catch {
-    return false
-  }
-}
-
-/** Remove a file written by `nativeSaveFile` (used to prune old automatic backups). */
-export async function nativeDeleteFile(path: string): Promise<void> {
-  const cap = bridge()
-  if (!cap || !isNative()) return
-  await cap.nativePromise('Filesystem', 'deleteFile', { path: `${NATIVE_FOLDER}/${path}`, directory: 'DOCUMENTS' })
-}
-
-/** File names in a subfolder of `Documents/SOMA/`, oldest first. Empty outside the Android package. */
-export async function nativeListFiles(subfolder: string): Promise<{ name: string; mtime: number; size: number }[]> {
-  const cap = bridge()
-  if (!cap || !isNative()) return []
-  try {
-    const listing = await cap.nativePromise<{ files: { name: string; mtime: number; size: number; type: string }[] }>(
-      'Filesystem',
-      'readdir',
-      { path: `${NATIVE_FOLDER}/${subfolder}`, directory: 'DOCUMENTS' },
-    )
-    return listing.files
-      .filter((file) => file.type === 'file')
-      .map(({ name, mtime, size }) => ({ name, mtime, size }))
-      .sort((a, b) => a.mtime - b.mtime)
-  } catch {
-    return []
-  }
-}
-
-/**
- * Wire the native shell's Back button: close the top overlay, else go back
- * one screen, else put the app in the background. Call once at start-up.
- */
+/** Call once before the app renders. Does nothing in a browser. */
 export function initNative(): void {
-  const cap = bridge()
+  const cap = nativeBridge()
   if (!cap || !isNative()) return
   document.documentElement.dataset.native = 'android'
+  wireBackButton(cap)
+  wireRestNotification(cap)
+  wireAutoBackup()
+}
+
+// ── Back ────────────────────────────────────────────────────────────────────
+
+function wireBackButton(cap: CapacitorBridge): void {
   setNativeBack(true)
   cap.addListener('App', 'backButton', (data) => {
     if (closeTopOverlay()) return
@@ -126,4 +40,127 @@ export function initNative(): void {
     if (canGoBack) window.history.back()
     else void cap.nativePromise('App', 'minimizeApp').catch(() => undefined)
   })
+}
+
+// ── Rest timer ──────────────────────────────────────────────────────────────
+
+function wireRestNotification(cap: CapacitorBridge): void {
+  let channelReady = false
+  let asked = false
+  let scheduledFor: number | null = null
+
+  const call = <T = unknown>(method: string, options?: unknown) => cap.nativePromise<T>('LocalNotifications', method, options)
+
+  async function allowed(): Promise<boolean> {
+    const state = await call<{ display: string }>('checkPermissions')
+    if (state.display === 'granted') return true
+    // Ask once per app start, the first time a rest is actually running.
+    if (asked || state.display === 'denied') return false
+    asked = true
+    return (await call<{ display: string }>('requestPermissions')).display === 'granted'
+  }
+
+  async function sync(): Promise<void> {
+    const rest = useActiveWorkout.getState().rest
+    const pending = rest && rest.endsAt > Date.now() + 1500 ? rest.endsAt : null
+    // While the app is on screen its own cue (sound, vibration) does the job.
+    const wanted = pending !== null && document.visibilityState === 'hidden' ? pending : null
+    if (wanted === scheduledFor) return
+    try {
+      if (scheduledFor !== null) await call('cancel', { notifications: [{ id: REST_NOTIFICATION_ID }] })
+      scheduledFor = null
+      if (wanted === null || !(await allowed())) return
+      if (!channelReady) {
+        await call('createChannel', {
+          id: REST_CHANNEL,
+          name: 'Rest timer',
+          description: 'Tells you when a rest is over while SOMA is in the background.',
+          importance: 4,
+          visibility: 1,
+          vibration: true,
+        })
+        channelReady = true
+      }
+      await call('schedule', {
+        notifications: [
+          {
+            id: REST_NOTIFICATION_ID,
+            title: 'Rest over',
+            body: 'The next set is ready.',
+            channelId: REST_CHANNEL,
+            schedule: { at: new Date(wanted).toISOString(), allowWhileIdle: true },
+            autoCancel: true,
+          },
+        ],
+      })
+      scheduledFor = wanted
+    } catch {
+      // No notification this time; the timer itself is unaffected.
+    }
+  }
+
+  // Ask for permission while the app is still on screen: the system dialog
+  // cannot be shown from the background.
+  let warmed = false
+  useActiveWorkout.subscribe((state) => {
+    if (state.rest && !warmed) {
+      warmed = true
+      void allowed().catch(() => false)
+    }
+    void sync()
+  })
+  document.addEventListener('visibilitychange', () => void sync())
+}
+
+// ── Automatic backups ───────────────────────────────────────────────────────
+
+function wireAutoBackup(): void {
+  const run = () => void autoBackup().catch(() => undefined)
+  // Not during start-up, and never while a workout is being logged.
+  window.setTimeout(run, 20_000)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') run()
+  })
+}
+
+function lastAutoBackupAt(): number {
+  try {
+    return Number(localStorage.getItem(AUTO_STAMP_KEY)) || 0
+  } catch {
+    return 0
+  }
+}
+
+/** Write today's automatic backup if one is due. Resolves to the file's location, or null when nothing was written. */
+export async function autoBackup(force = false): Promise<string | null> {
+  if (!isNative()) return null
+  if (!force && Date.now() - lastAutoBackupAt() < AUTO_EVERY_MS) return null
+  if (useActiveWorkout.getState().workout && !force) return null
+
+  const [{ exportBackup, serializeBackup, countDataRows, totalDataRows }, { format }] = await Promise.all([
+    import('@/data/io'),
+    import('date-fns'),
+  ])
+  // Nothing worth keeping yet.
+  if (totalDataRows(await countDataRows()) === 0) return null
+
+  // Photos and stored PDFs stay out: they would make every daily file large.
+  const backup = await exportBackup({ includePhotos: false, includeAttachments: false })
+  const blob = new Blob([serializeBackup(backup)], { type: 'application/json' })
+  const saved = await nativeSaveFile(`soma-auto-${format(new Date(), 'yyyy-MM-dd')}.json`, blob, AUTO_FOLDER)
+  try {
+    localStorage.setItem(AUTO_STAMP_KEY, String(Date.now()))
+  } catch {
+    // Without the stamp the next start writes another one; harmless.
+  }
+
+  const files = await nativeListFiles(AUTO_FOLDER)
+  const stale = files.filter((file) => file.name.startsWith('soma-auto-')).slice(0, -AUTO_KEEP)
+  await Promise.all(stale.map((file) => nativeDeleteFile(`${AUTO_FOLDER}/${file.name}`).catch(() => undefined)))
+  return saved.location
+}
+
+/** When the last automatic backup was written (epoch ms), or 0. */
+export function autoBackupAt(): number {
+  return lastAutoBackupAt()
 }

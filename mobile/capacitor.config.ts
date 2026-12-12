@@ -29,6 +29,10 @@ const config: CapacitorConfig = {
       // Light icons on the black interface.
       style: 'DARK',
     },
+    LocalNotifications: {
+      smallIcon: 'ic_stat_soma',
+      iconColor: '#C8FF2E',
+    },
   },
 }
 

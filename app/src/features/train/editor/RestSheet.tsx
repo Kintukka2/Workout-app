@@ -59,7 +59,8 @@ export function RestSheet({ open, onOpenChange, description, value, isDefault, o
         <div className="flex w-full items-center justify-between gap-3 border-t border-line pt-4">
           <p className="min-w-0 text-sm text-fg-2">
             {isDefault ? 'Using the default' : 'Default'}: {formatDuration(defaultSec, 'clock')}
-            <span className="text-fg-3"> · {defaultSource}</span>
+            {' · '}
+            {defaultSource}
           </p>
           <Button size="sm" variant="ghost" disabled={isDefault} onClick={onUseDefault}>
             Use default

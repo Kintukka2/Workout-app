@@ -46,7 +46,7 @@ export function RoutineCard({ routine, typicalSec, onMenu, onStart, starting }: 
           <h3 className="truncate text-md font-semibold text-fg">{routine.name}</h3>
           <p className="mt-1 line-clamp-2 min-h-9 text-sm text-fg-2">
             {names.length === 0 ? 'No exercises yet' : shown.join(', ')}
-            {more > 0 ? <span className="text-fg-3"> +{more}</span> : null}
+            {more > 0 ? ` +${more}` : null}
           </p>
         </div>
         <MuscleFigure levels={facts?.levels} height={66} className="mt-0.5" />

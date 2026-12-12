@@ -2,7 +2,9 @@
  * Routes of the `train` feature. The shell imports this array
  * (src/app/router.tsx). Each screen is lazy: its module exports `Component`.
  *
- * These are placeholders. Replace this folder with the real feature.
+ * - `/train` takes `?tab=routines|programs|exercises` to open on a tab.
+ * - `/train/routine/new/edit` creates a routine (`?folder=<id>` puts it in a folder).
+ * - `/train/program/:id` takes a built-in template id (`upper-lower-4`) or a stored program's id.
  */
 import type { RouteObject } from 'react-router'
 

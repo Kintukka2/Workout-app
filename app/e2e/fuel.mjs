@@ -1023,10 +1023,58 @@ async function empty() {
   await page.getByLabel('Search foods').fill('')
   await settle(500)
   check('the logged food becomes recent', (await page.locator('[data-fuel="recent"] [data-food-row]').count()) === 1)
+
+  // Quick add from the macros alone: 30 g protein, 50 g carbohydrate and 14 g fat are 446 kcal.
+  await dismissToasts()
+  await page.getByRole('button', { name: 'Quick add' }).tap()
+  await settle(700)
+  await sheet().getByRole('button', { name: /^Protein/ }).tap()
+  await settle(600)
+  for (const value of ['30', '50', '14']) {
+    await page.keyboard.type(value)
+    await page.keyboard.press('Enter')
+    await settle(400)
+  }
+  await settle(400)
+  await shot('58b-empty-quick-add')
+  check('energy is worked out from the macros', (await sheet().innerText()).includes('446 kcal from the macros'))
+  await sheet().getByRole('button', { name: /^Add to breakfast/ }).tap()
+  await settle(900)
+  const filled = await footer()
+  // 50 g of oats (189.5 kcal) and the quick add.
+  check('quick add works on a new diary', filled.foods === 2 && Math.abs(filled.kcal - 635.5) <= 1, filled.text)
+
   await dismissToasts()
   await page.getByRole('button', { name: 'Done' }).tap()
   await page.waitForURL(/\/fuel$/)
   await settle(900)
+  check('breakfast lists both', (await entries('breakfast').count()) === 2, `${await entries('breakfast').count()}`)
+
+  // Change the portion: one portion of oats becomes two.
+  await entries('breakfast').filter({ hasText: 'Rolled oats' }).first().locator('button:has-text("Rolled oats")').tap()
+  await settle(800)
+  await sheet().getByRole('button', { name: '2', exact: true }).tap()
+  await settle(400)
+  await shot('58c-empty-edit-portion')
+  await sheet().getByRole('button', { name: 'Save', exact: true }).tap()
+  await settle(900)
+  const oats = (await entries('breakfast').filter({ hasText: 'Rolled oats' }).first().innerText()).replace(/\n/g, ' ')
+  check('a portion can be changed on a new diary', oats.includes('100 g') && oats.includes('379'), oats)
+
+  // Another day and back.
+  const { yesterday } = dayNames()
+  if ((await weekDay(yesterday.label).count()) === 0) {
+    const box = await page.locator('[data-fuel="week"]').boundingBox()
+    await swipe(box.x + 60, box.y + 34, box.x + 320, box.y + 34)
+    await settle(700)
+  }
+  await weekDay(yesterday.label).tap()
+  await settle(900)
+  await shot('58d-empty-diary-yesterday')
+  check('another day starts with nothing', (await page.locator('[data-entry]').count()) === 0 && /yesterday/i.test(await page.locator('.eyebrow').first().innerText()))
+  await page.getByRole('button', { name: 'Back to today' }).tap()
+  await settle(900)
+  check('today keeps what was logged', (await page.locator('[data-entry]').count()) === 2 && /today/i.test(await page.locator('.eyebrow').first().innerText()))
 
   // Water and a first supplement.
   await page.locator('[data-fuel="water"]').getByRole('button', { name: 'Add 330 ml of water' }).tap()

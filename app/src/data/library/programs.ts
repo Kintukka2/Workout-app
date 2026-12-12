@@ -5,7 +5,18 @@
  * Every exercise id here exists in both the generated library and the staple
  * fallback list.
  */
-import type { ExperienceLevel, ProgressionRule, TrainingGoal } from '../types'
+import { defaultSetTargets } from '../builders'
+import type {
+  Exercise,
+  ExperienceLevel,
+  Program,
+  ProgramWeek,
+  ProgressionRule,
+  Routine,
+  RoutineExercise,
+  SetTemplate,
+  TrainingGoal,
+} from '../types'
 
 export interface ProgramTemplateExercise {
   exerciseId: string
@@ -251,4 +262,78 @@ export const PROGRAM_TEMPLATES: readonly ProgramTemplate[] = [
 
 export function getProgramTemplate(id: string): ProgramTemplate | undefined {
   return PROGRAM_TEMPLATES.find((t) => t.id === id)
+}
+
+export interface BuiltProgram {
+  program: Program
+  /** The routines the program's days point at, one per template routine, in template order. */
+  routines: Routine[]
+}
+
+/**
+ * Turn a template into a program and its routines, ready to store. Pure:
+ * pass the exercises by id, an id generator and a timestamp. Exercises the
+ * library does not have are left out of the routines.
+ */
+export function buildProgramFromTemplate(
+  template: ProgramTemplate,
+  library: ReadonlyMap<string, Exercise>,
+  makeId: () => string,
+  now: number,
+): BuiltProgram {
+  const programId = makeId()
+  const routineIds = new Map<string, string>()
+  const routines: Routine[] = template.routines.map((spec, order) => {
+    const exercises: RoutineExercise[] = []
+    for (const item of spec.exercises) {
+      const exercise = library.get(item.exerciseId)
+      if (!exercise) continue
+      const targets = defaultSetTargets(exercise)
+      const usesReps = exercise.tracking !== 'duration' && exercise.tracking !== 'distance_duration'
+      if (usesReps && item.repsMax > 0) {
+        targets.repsMin = item.repsMin
+        targets.repsMax = item.repsMax
+      }
+      const sets: SetTemplate[] = []
+      for (let i = 0; i < (item.warmups ?? 0); i++) sets.push({ id: makeId(), type: 'warmup' })
+      for (let i = 0; i < Math.max(1, item.sets); i++) sets.push({ id: makeId(), type: 'normal', ...targets })
+      const entry: RoutineExercise = { id: makeId(), exerciseId: exercise.id, sets }
+      if (item.restSec !== undefined) entry.restSec = item.restSec
+      if (item.progression) entry.progression = item.progression
+      exercises.push(entry)
+    }
+    const id = makeId()
+    routineIds.set(spec.key, id)
+    return { id, name: spec.name, exercises, order, programId, createdAt: now, updatedAt: now }
+  })
+
+  const weeks: ProgramWeek[] = []
+  for (let w = 0; w < template.weeks; w++) {
+    const pattern = template.schedule[w % template.schedule.length] as string[]
+    const week: ProgramWeek = {
+      id: makeId(),
+      days: pattern.map((key) => ({
+        id: makeId(),
+        name: template.routines.find((r) => r.key === key)?.name ?? key,
+        routineId: routineIds.get(key) as string,
+      })),
+    }
+    if (template.deloadEvery !== undefined && (w + 1) % template.deloadEvery === 0) {
+      Object.assign(week, { name: 'Deload', deload: true, intensity: 0.9, setDelta: -1 })
+    }
+    weeks.push(week)
+  }
+
+  const program: Program = {
+    id: programId,
+    name: template.name,
+    description: template.description,
+    level: template.level,
+    goal: template.goal,
+    weeks,
+    templateId: template.id,
+    createdAt: now,
+    updatedAt: now,
+  }
+  return { program, routines }
 }

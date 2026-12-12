@@ -1,17 +1,9 @@
 import { isValidPosition, nextPosition } from '@/domain/program'
-import { buildRoutineExercise } from '../builders'
 import { db } from '../db'
 import { newId } from '../id'
-import { getProgramTemplate } from '../library/programs'
+import { buildProgramFromTemplate, getProgramTemplate } from '../library/programs'
 import { ensureLibrary, getLibrarySnapshot } from '../library/store'
-import type {
-  ActiveProgram,
-  Program,
-  ProgramDay,
-  ProgramWeek,
-  Routine,
-  RoutineExercise,
-} from '../types'
+import type { ActiveProgram, Program, ProgramDay, ProgramWeek, Routine } from '../types'
 import { RecordNotFoundError } from './util'
 
 const ACTIVE = 'active'
@@ -181,58 +173,7 @@ export const programsRepo = {
     const template = getProgramTemplate(templateId)
     if (!template) throw new RecordNotFoundError('Program template', templateId)
     await ensureLibrary()
-    const library = getLibrarySnapshot().byId
-    const now = Date.now()
-    const programId = newId()
-
-    const routineIds = new Map<string, string>()
-    const routines: Routine[] = template.routines.map((spec, order) => {
-      const exercises: RoutineExercise[] = []
-      for (const item of spec.exercises) {
-        const exercise = library.get(item.exerciseId)
-        if (!exercise) continue
-        const usesReps = exercise.tracking !== 'duration' && exercise.tracking !== 'distance_duration'
-        const entry = buildRoutineExercise(exercise, {
-          sets: item.sets,
-          ...(usesReps && item.repsMax > 0 ? { repsMin: item.repsMin, repsMax: item.repsMax } : {}),
-          ...(item.warmups ? { warmups: item.warmups } : {}),
-          ...(item.restSec !== undefined ? { restSec: item.restSec } : {}),
-        })
-        if (item.progression) entry.progression = item.progression
-        exercises.push(entry)
-      }
-      const id = newId()
-      routineIds.set(spec.key, id)
-      return { id, name: spec.name, exercises, order, programId, createdAt: now, updatedAt: now }
-    })
-
-    const weeks: ProgramWeek[] = []
-    for (let w = 0; w < template.weeks; w++) {
-      const pattern = template.schedule[w % template.schedule.length] as string[]
-      const deload = template.deloadEvery !== undefined && (w + 1) % template.deloadEvery === 0
-      const week: ProgramWeek = {
-        id: newId(),
-        days: pattern.map((key) => ({
-          id: newId(),
-          name: template.routines.find((r) => r.key === key)?.name ?? key,
-          routineId: routineIds.get(key) as string,
-        })),
-      }
-      if (deload) Object.assign(week, { name: 'Deload', deload: true, intensity: 0.9, setDelta: -1 })
-      weeks.push(week)
-    }
-
-    const program: Program = {
-      id: programId,
-      name: template.name,
-      description: template.description,
-      level: template.level,
-      goal: template.goal,
-      weeks,
-      templateId: template.id,
-      createdAt: now,
-      updatedAt: now,
-    }
+    const { program, routines } = buildProgramFromTemplate(template, getLibrarySnapshot().byId, newId, Date.now())
     await db.transaction('rw', db.programs, db.routines, async () => {
       await db.routines.bulkPut(routines)
       await db.programs.put(program)

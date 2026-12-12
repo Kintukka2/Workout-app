@@ -33,7 +33,11 @@ export function preloadSettings(): Promise<Settings> {
  */
 export function useSettings(): Settings {
   const settings = useLiveQuery(read, [], cached)
-  return settings ?? DEFAULT_SETTINGS
+  // `cached` is read at render time on purpose. Each caller has its own live
+  // query, and one of them answers first: without the shared value a component
+  // could see `useSettingsLoaded()` turn true while its own `useSettings()`
+  // still held the defaults for one render.
+  return settings ?? cached ?? DEFAULT_SETTINGS
 }
 
 /**
@@ -43,7 +47,7 @@ export function useSettings(): Settings {
  */
 export function useSettingsLoaded(): boolean {
   const settings = useLiveQuery(read, [], cached)
-  return settings !== undefined
+  return settings !== undefined || cached !== undefined
 }
 
 // After "delete all data" the cache must not hand out the old settings.

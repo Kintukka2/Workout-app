@@ -60,7 +60,7 @@ const SECTIONS_BY_SOURCE: Record<ScanSource, readonly FieldSection[]> = {
 export function sectionHasData(doc: ScanDoc, section: FieldSection): boolean {
   if (section === 'nutrition' && (doc.report?.supplements?.length || doc.report?.goal)) return true
   if (section === 'segments' && doc.report?.balance) return true
-  if (section === 'bone' && doc.dexa?.regions?.length) return true
+  if (section === 'bone' && (doc.dexa?.regions?.length || doc.report?.boneRegions?.length)) return true
   return fieldsOf(section).some((field) => getAt(doc, field.id) !== undefined)
 }
 

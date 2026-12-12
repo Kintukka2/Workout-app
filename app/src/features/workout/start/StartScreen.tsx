@@ -142,11 +142,7 @@ export function StartScreen() {
                 <ListRow
                   key={routine.id}
                   size="lg"
-                  leading={
-                    <IconTile tone={routine.id === programRoutine?.id ? 'accent' : 'neutral'}>
-                      {routine.programId ? <CalendarCheck /> : <Dumbbell />}
-                    </IconTile>
-                  }
+                  leading={<IconTile>{routine.programId ? <CalendarCheck /> : <Dumbbell />}</IconTile>}
                   title={routine.name}
                   subtitle={names(routine)}
                   eyebrow={

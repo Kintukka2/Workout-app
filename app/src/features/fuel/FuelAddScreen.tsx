@@ -84,6 +84,8 @@ export function Component() {
     }
   }, [all, recent])
 
+  const savedBarcodes = useMemo(() => new Set((all ?? []).map((food) => food.barcode).filter((code): code is string => Boolean(code))), [all])
+
   // --- sheets ---
   const [portion, setPortion] = useState<PortionTarget | null>(null)
   const [quickAdd, setQuickAdd] = useState<QuickAddTarget | null>(null)
@@ -208,6 +210,7 @@ export function Component() {
                   emptyLocal={matches !== undefined && matches.length === 0}
                   onCreate={newFood}
                   onQuickAdd={() => setQuickAdd({})}
+                  savedBarcodes={savedBarcodes}
                   renderProduct={(product) => foodRow(productAsFood(product), product)}
                 />
               </section>

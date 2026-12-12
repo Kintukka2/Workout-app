@@ -25,6 +25,7 @@ import { ResultSheet } from './components/ResultSheet'
 import { ChangeMark, StatusBadge } from './components/StatusBadge'
 import {
   barScale,
+  compactName,
   displayUnits,
   historyScale,
   MARKER_CATEGORY_LABELS,
@@ -61,8 +62,7 @@ export function Component() {
   }
 
   // The full name while it fits the header, else the abbreviation.
-  const name = marker?.name ?? def?.name ?? 'Marker'
-  const title = name.length <= 22 ? name : (marker?.short ?? def?.short ?? name)
+  const title = marker ? compactName(marker) : def ? compactName({ name: def.name, short: def.short ?? def.name }) : 'Marker'
   const eyebrow = marker ? MARKER_CATEGORY_LABELS[marker.category] : def ? MARKER_CATEGORY_LABELS[def.category] : undefined
 
   return (
@@ -161,7 +161,7 @@ function MarkerDetail({ marker, reportById, onUnit, onEdit, onDelete }: MarkerDe
   const range = shownRange(evaluation.range)
   const optimal = shownRange(evaluation.optimal)
   const band = rangeBand(range, scale)
-  const barEnds = barScale(shown(latest.value), range) ?? scale
+  const barEnds = barScale(shown(latest.value), range, optimal) ?? scale
   const change = markerChange(marker)
   const valueText = formatResult(def, latest, unit)
   const points = marker.results.map((result) => ({ x: dayStart(result.day), y: shown(result.value) }))

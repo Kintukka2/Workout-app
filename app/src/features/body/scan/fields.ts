@@ -8,7 +8,6 @@
  */
 import {
   BODY_SEGMENT_LABELS,
-  BODY_SEGMENTS,
   SCAN_METRICS,
   type BodySegment,
   type LengthUnit,
@@ -238,7 +237,7 @@ export function fieldsOf(section: FieldSection): FieldDef[] {
   return VALUE_FIELDS.filter((field) => field.section === section)
 }
 
-export { BODY_SEGMENTS, SEGMENT_ORDER }
+export { SEGMENT_ORDER }
 
 // ── Units at the edge ──────────────────────────────────────────────────────
 

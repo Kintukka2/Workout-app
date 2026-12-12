@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BiomarkerResult } from '@/data/types'
-import { barScale, countMarkers, displayUnits, filterMarkers, groupMarkers, historyScale, isUnknownMarkerId, markerName, rangeBand, summarizeMarkers } from './markers'
+import { barScale, compactName, countMarkers, displayUnits, filterMarkers, groupMarkers, historyScale, isUnknownMarkerId, markerName, rangeBand, summarizeMarkers } from './markers'
 
 let counter = 0
 const result = (markerId: string, day: string, value: number, extra: Partial<BiomarkerResult> = {}): BiomarkerResult => ({
@@ -144,6 +144,17 @@ describe('barScale', () => {
     expect(barScale(80, { low: 60 })).toEqual({ min: 30, max: 120 })
   })
 
+  it('shows the whole of an optimal band that ends on the open side', () => {
+    // Open above 50 with a target of 75 to 125: the bar runs past 125.
+    const scale = barScale(96, { low: 50 }, { low: 75, high: 125 })!
+    expect(scale.min).toBe(25)
+    expect(scale.max).toBeCloseTo(136.25, 6)
+    // A target that is open as well changes nothing.
+    expect(barScale(80, { low: 60 }, { low: 90 })).toEqual({ min: 30, max: 120 })
+    // Nor does one that already fits.
+    expect(barScale(80, { low: 60 }, { low: 70, high: 100 })).toEqual({ min: 30, max: 120 })
+  })
+
   it('stretches to hold a value far outside the range', () => {
     const high = barScale(160, { low: 60, high: 100 })!
     expect(high.max).toBeGreaterThan(160)
@@ -183,6 +194,14 @@ describe('marker names', () => {
     expect(markerName('ldl_cholesterol')).toBe('LDL cholesterol')
     expect(markerName('custom:red_cell_folate')).toBe('Red cell folate')
     expect(markerName('custom:mpv', { name: 'MPV' })).toBe('MPV')
+  })
+
+  it('falls back to the abbreviation when the name is too long for a tile', () => {
+    expect(compactName({ name: 'Ferritin', short: 'Ferritin' })).toBe('Ferritin')
+    expect(compactName({ name: 'Alkaline phosphatase', short: 'ALP' })).toBe('Alkaline phosphatase')
+    expect(compactName({ name: 'Mean cell hemoglobin concentration', short: 'MCHC' })).toBe('MCHC')
+    expect(compactName({ name: 'Red cell distribution width', short: 'RDW' })).toBe('RDW')
+    expect(compactName({ name: 'A custom marker with a long name', short: 'A custom marker with a long name' })).toBe('A custom marker with a long name')
   })
 
   it('tells an id that is neither from an id that is one of them', () => {

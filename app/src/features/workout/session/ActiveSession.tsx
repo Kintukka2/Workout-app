@@ -2,7 +2,7 @@ import { ArrowUpDown, ChevronDown, Dumbbell, Plus, StickyNote, Timer, Trash2, ty
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useSettings } from '@/data/hooks'
-import { useActiveWorkout, useElapsedSec, useRestTimer, useWorkoutTotals } from '@/state'
+import { selectNextSet, useActiveWorkout, useElapsedSec, useRestTimer, useWorkoutTotals } from '@/state'
 import { Button } from '@/ui/Button'
 import { cn } from '@/ui/cn'
 import { EmptyState } from '@/ui/EmptyState'
@@ -58,6 +58,19 @@ export function ActiveSession() {
   const letters = useSupersetLetters()
   const padOpen = usePad((state) => state.open)
   const finishing = useRef(false)
+
+  // Arriving in a session that is under way (from the mini-bar, after a reload): open on the set to do next.
+  useEffect(() => {
+    const container = scrollRef.current
+    const next = selectNextSet(useActiveWorkout.getState())
+    // A position restored by going back is left alone.
+    if (!container || !next || container.scrollTop > 0) return
+    const row = container.querySelector<HTMLElement>(`[data-set-id="${next.setId}"]`)
+    if (!row) return
+    const frame = container.getBoundingClientRect()
+    const rect = row.getBoundingClientRect()
+    if (rect.bottom > frame.bottom - 140) container.scrollTop = rect.top - frame.top - frame.height * 0.35
+  }, [])
 
   useEffect(() => {
     useActiveWorkout.getState().resume()
@@ -149,10 +162,13 @@ export function ActiveSession() {
           </div>
         </div>
 
-        {/* Room for what floats over the end of the list: the rest dock, or the number pad. */}
+        {/*
+          Room for what floats over the end of the list: the rest dock, or the number pad. It grows at
+          once, so the row being edited can be scrolled clear of the pad, and eases back when the pad leaves.
+        */}
         <div
           aria-hidden
-          className="transition-[height] duration-(--dur-slow) ease-out"
+          className={cn(!padOpen && 'transition-[height] duration-(--dur-slow) ease-out')}
           style={{ height: padOpen ? PAD_HEIGHT + 24 : DOCK_SPACE }}
         />
       </Screen>

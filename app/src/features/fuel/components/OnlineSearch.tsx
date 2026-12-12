@@ -22,6 +22,8 @@ export interface OnlineSearchProps {
   emptyLocal?: boolean
   /** Log energy and macros without a food. Offered next to "New food" when nothing matches. */
   onQuickAdd?: () => void
+  /** Barcodes of foods already on the device: those products are listed above, not again here. */
+  savedBarcodes?: ReadonlySet<string>
 }
 
 type State =
@@ -38,7 +40,7 @@ const SLOW_AFTER_MS = 3500
  * button, and the request carries the search text only. Slow, empty, failed
  * and offline answers each say what happened and what to do next.
  */
-export function OnlineSearch({ query, renderProduct, onCreate, emptyLocal, onQuickAdd }: OnlineSearchProps) {
+export function OnlineSearch({ query, renderProduct, onCreate, emptyLocal, onQuickAdd, savedBarcodes }: OnlineSearchProps) {
   const [run, setRun] = useState<{ query: string; state: State }>({ query, state: { status: 'idle' } })
   const state: State = run.query === query ? run.state : { status: 'idle' }
   const request = useRef<AbortController | null>(null)
@@ -147,13 +149,23 @@ export function OnlineSearch({ query, renderProduct, onCreate, emptyLocal, onQui
     )
   }
 
-  const { products, savedAt, failure } = state.result
+  const { savedAt, failure } = state.result
+  const products = savedBarcodes ? state.result.products.filter((product) => !savedBarcodes.has(product.code)) : state.result.products
+  const alreadySaved = state.result.products.length - products.length
   const note =
     failure !== undefined && savedAt !== undefined
       ? `${describeOffError(failure).title}. Showing the answer saved ${formatRelativeDay(savedAt).toLowerCase()}.`
       : savedAt !== undefined
         ? `Answer saved ${formatRelativeDay(savedAt).toLowerCase()}.`
         : undefined
+
+  if (products.length === 0 && alreadySaved > 0) {
+    return (
+      <p className="text-center text-sm text-pretty text-fg-2" data-online="results">
+        Open Food Facts has nothing more: what it found is already on this device.
+      </p>
+    )
+  }
 
   if (products.length === 0) {
     return (

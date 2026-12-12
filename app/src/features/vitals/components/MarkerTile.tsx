@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { Card } from '@/ui/Card'
 import { cn } from '@/ui/cn'
 import { haptics } from '@/ui/haptics'
-import { historyScale, markerChange, markerPath, STATUS_LOOK, type MarkerSummary } from '../lib/markers'
+import { compactName, historyScale, markerChange, markerPath, STATUS_LOOK, type MarkerSummary } from '../lib/markers'
 import { formatResult, prettyUnit } from '../lib/units'
 import { MiniTrend } from './MiniTrend'
 import { ChangeMark, StatusBadge } from './StatusBadge'
@@ -40,7 +40,7 @@ export function MarkerTile({ marker, wide }: MarkerTileProps) {
   )
   const heading = (
     <>
-      <div className="truncate text-sm font-medium text-fg-2">{marker.name}</div>
+      <div className="truncate text-sm font-medium text-fg-2">{compactName(marker)}</div>
       <div className="mt-1.5 flex items-baseline gap-1.5">
         <span className="display text-3xl leading-none text-fg">{value}</span>
         {unit ? <span className="unit min-w-0 truncate">{unit}</span> : null}

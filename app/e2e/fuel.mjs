@@ -267,6 +267,19 @@ async function diary() {
   check('diary lists four meals', (await page.locator('[data-meal]').count()) === 4)
   check('tab bar is shown on the diary', (await page.locator('nav').count()) > 0)
 
+  // An empty day offers to start from the day before; the copy can be taken back.
+  if ((await page.locator('[data-fuel="copy-day"]').count()) === 1) {
+    const expected = await data(async ({ nutritionRepo }, { toDay, addDays }) => (await nutritionRepo.entriesForDay(addDays(toDay(), -1))).length)
+    await page.locator('[data-fuel="copy-day"]').getByRole('button', { name: 'Copy day' }).tap()
+    await settle(900)
+    check('an empty day can start as a copy of the day before', (await page.locator('[data-entry]').count()) === expected, `${await page.locator('[data-entry]').count()} of ${expected}`)
+    await shot('01b-diary-copied-day')
+    await page.getByRole('button', { name: 'Undo' }).last().tap()
+    await settle(900)
+    check('the copy can be taken back', (await page.locator('[data-entry]').count()) === 0)
+    await dismissToasts()
+  }
+
   const { yesterday } = dayNames()
   // Yesterday may be in the previous week (on the first day of a week): swipe the strip back first.
   if ((await weekDay(yesterday.label).count()) === 0) {
@@ -301,6 +314,13 @@ async function diary() {
   await settle(900)
   const eyebrow = await page.locator('.eyebrow').first().innerText()
   check('the calendar returns to today', /today/i.test(eyebrow), eyebrow)
+
+  // A link can open the diary on a day.
+  const linked = await data(async (_repos, { toDay, addDays }) => addDays(toDay(), -1))
+  await open(`/fuel?day=${linked}`)
+  check('a link opens the diary on its day', /yesterday/i.test(await page.locator('.eyebrow').first().innerText()) && !page.url().includes('day='), page.url())
+  await page.getByRole('button', { name: 'Back to today' }).tap()
+  await settle(600)
 }
 
 /** Add food from search with a changed portion, by one tap, and by quick add. */
@@ -406,6 +426,20 @@ async function edit() {
   await settle(900)
   const changed = await entries('lunch').filter({ hasText: 'Chicken breast' }).first().innerText()
   check('the portion change is saved', changed.includes('200 g') && changed.includes('330'), changed.replace(/\n/g, ' '))
+
+  // Move the rice to dinner and back again.
+  const dinnerBefore = await entries('dinner').count()
+  await entries('lunch').filter({ hasText: 'White rice' }).first().locator('button:has-text("White rice")').tap()
+  await settle(700)
+  await sheet().getByRole('radio', { name: 'Dinner' }).tap()
+  await sheet().getByRole('button', { name: 'Save', exact: true }).tap()
+  await settle(900)
+  check('an entry can be moved to another meal', (await entries('dinner').filter({ hasText: 'White rice' }).count()) === 1 && (await entries('dinner').count()) === dinnerBefore + 1)
+  await entries('dinner').filter({ hasText: 'White rice' }).first().locator('button:has-text("White rice")').tap()
+  await settle(700)
+  await sheet().getByRole('radio', { name: 'Lunch' }).tap()
+  await sheet().getByRole('button', { name: 'Save', exact: true }).tap()
+  await settle(900)
 
   // Swipe the quick add: part of the way shows Remove, all the way removes. Then bring it back.
   const before = await entries('lunch').count()
@@ -524,7 +558,8 @@ async function online() {
   await page.getByRole('button', { name: 'Search Open Food Facts' }).tap()
   await page.locator('[data-online="results"]').waitFor()
   await shot('25-online-offline-saved-answer')
-  check('offline, an earlier search still answers', (await page.locator('[data-online="results"] [data-food-row]').count()) === 2 && offRequests.length === sent)
+  // The product logged earlier is on the device now, so only the other one is offered from the saved answer.
+  check('offline, an earlier search still answers', (await page.locator('[data-online="results"] [data-food-row]').count()) === 1 && offRequests.length === sent)
   // Offline logging of a food on the device.
   await page.locator('[data-fuel="matches"] [data-food-row="Skyr vanilla"] button[aria-label^="Add"]').tap()
   await settle(800)
@@ -698,6 +733,11 @@ async function waterAndSupplements() {
   check('ticking a supplement extends its streak', (await streak()) === streakBefore + 1, `${streakBefore} -> ${await streak()}`)
   check('the supplement is ticked', (await creatine.locator('[role="checkbox"]').getAttribute('aria-checked')) === 'true')
   await shot('37-supplements')
+  await creatine.locator('[role="checkbox"]').tap()
+  await settle(700)
+  check('unticking takes the day off the streak', (await streak()) === streakBefore)
+  await creatine.locator('[role="checkbox"]').tap()
+  await settle(700)
 
   // Manage: add one for certain weekdays.
   await page.getByRole('button', { name: 'Manage' }).tap()
@@ -843,6 +883,22 @@ async function targets() {
   )
   check('the button says they are in force', (await page.getByRole('button', { name: 'These targets are in force' }).count()) === 1)
   check('history lists the new targets first', /in force/i.test(await page.locator('[data-fuel="targets-history"] [role="list"] > *').first().innerText()))
+
+  // Remove the new row from the history: the previous targets are in force again. Undo brings it back.
+  await dismissToasts()
+  const historyRows = page.locator('[data-fuel="targets-history"] [role="list"] > *')
+  const rowsBefore = await historyRows.count()
+  await historyRows.first().evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await settle(400)
+  const rowBox = await historyRows.first().boundingBox()
+  await swipe(rowBox.x + rowBox.width - 30, rowBox.y + rowBox.height / 2, rowBox.x - 80, rowBox.y + rowBox.height / 2)
+  await settle(1000)
+  await shot('51b-targets-row-removed')
+  check('a set of targets can be removed from the history', (await historyRows.count()) === rowsBefore - 1 && /in force/i.test(await historyRows.first().innerText()))
+  await page.getByRole('button', { name: 'Undo' }).last().tap()
+  await settle(900)
+  const restored = await data(async ({ nutritionRepo }) => (await nutritionRepo.targetsFor())?.plan?.split?.differenceKcal ?? null)
+  check('undo restores the targets with their plan', (await historyRows.count()) === rowsBefore && restored === 300, `${restored}`)
 
   // The diary follows.
   await dismissToasts()

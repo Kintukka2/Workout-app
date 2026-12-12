@@ -534,6 +534,18 @@ async function demoData() {
   await page.getByRole('button', { name: 'Reorder' }).scrollIntoViewIfNeeded()
   await settle(300)
   await shot('18-session-end')
+
+  // The last row of the last exercise: the pad opens and the row is moved clear of it.
+  const lastCard = (await cards.count()) - 1
+  const lastRow = rows(lastCard).last()
+  await cell(lastRow, 'weightKg').tap()
+  await page.getByRole('dialog', { name: /^Weight · / }).waitFor()
+  await settle(900)
+  const rowBox = await lastRow.boundingBox()
+  const padBox = await page.getByRole('dialog', { name: /^Weight · / }).boundingBox()
+  check('the row being edited stays visible above the pad', rowBox.y + rowBox.height <= padBox.y + 1, `${Math.round(rowBox.y + rowBox.height)} vs ${Math.round(padBox.y)}`)
+  await shot('18b-pad-at-end')
+  await dismiss()
   await page.getByRole('button', { name: 'Reorder' }).tap()
   await page.getByRole('dialog', { name: 'Reorder' }).waitFor()
   await settle(700)
@@ -915,6 +927,25 @@ async function emptyDatabase() {
   await toast.getByRole('button', { name: 'Undo' }).tap()
   await settle(700)
   check('and put back', (await activeWorkout()).exercises.length === count)
+
+  // A session under way opens on the set to do next, not at the top.
+  await withApp((app) => {
+    const store = app.useActiveWorkout.getState()
+    const entries = store.workout.exercises
+    for (const entry of entries.slice(0, entries.length - 1)) {
+      for (const set of entry.sets) {
+        if (set.done) continue
+        store.updateSet(entry.id, set.id, { weightKg: 20, reps: 5, durationSec: 30, distanceM: 20 })
+        store.completeSet(entry.id, set.id, { rest: false })
+      }
+    }
+  })
+  await page.reload({ waitUntil: 'networkidle' })
+  await session.waitFor()
+  await settle(1200)
+  const nextBox = await page.locator('[data-set-id][data-next="true"]').boundingBox()
+  check('a session under way opens on the set to do next', nextBox !== null && nextBox.y > 56 && nextBox.y + nextBox.height < VIEWPORT.height - 100, JSON.stringify(nextBox))
+  await shot('38d-opens-on-next-set')
 
   // Rename, then discard asks first.
   await page.evaluate(() => document.querySelector('.screen-body').scrollTo(0, 0))

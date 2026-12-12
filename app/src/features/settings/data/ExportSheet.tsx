@@ -1,7 +1,7 @@
 import { Download, FileJson, FileSpreadsheet, Share2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useSettings } from '@/data/hooks'
-import { backupFileName, exportBackup, exportWorkoutsCsvBlob, serializeBackup, summarizeBackup, type DataRowCounts } from '@/data/io'
+import type { DataRowCounts } from '@/data/io'
 import { META_KEYS, metaRepo } from '@/data/repos'
 import { toDay } from '@/domain/dates'
 import { Button } from '@/ui/Button'
@@ -68,6 +68,8 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
     if (!kind) return
     let cancelled = false
     const prepare = async (): Promise<Prepared> => {
+      // Fetched when an export is asked for, so the Data screen opens without the import and export code.
+      const { backupFileName, exportBackup, exportWorkoutsCsvBlob, serializeBackup, summarizeBackup } = await import('@/data/io')
       if (kind === 'backup') {
         const backup = await exportBackup({ includePhotos, includeAttachments })
         const summary = summarizeBackup(backup)
@@ -75,7 +77,7 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
         return {
           blob: new Blob([serializeBackup(backup)], { type: 'application/json' }),
           fileName: backupFileName(backup.exportedAt),
-          contents: `${formatCount(summary.counts.workouts, 'workout')} and ${formatNumber(Math.max(0, summary.total - summary.counts.workouts))} other rows`,
+          contents: `${formatCount(summary.counts.workouts, 'workout')}, ${formatNumber(summary.total)} rows`,
           exportedAt: backup.exportedAt,
           empty: rows === 0,
         }

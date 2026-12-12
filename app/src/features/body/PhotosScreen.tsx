@@ -171,7 +171,17 @@ function Compare({ photos }: { photos: ProgressPhoto[] }) {
         eyebrow="Before and after"
         trailing={
           comparable.length > 1 ? (
-            <SegmentedControl size="sm" label="Pose" value={current} onChange={(next) => (setPose(next), setBeforeId(null), setAfterId(null))} options={comparable.map((p) => ({ value: p, label: POSE_LABELS[p] }))} />
+            <SegmentedControl
+              size="sm"
+              label="Pose"
+              value={current}
+              onChange={(next) => {
+                setPose(next)
+                setBeforeId(null)
+                setAfterId(null)
+              }}
+              options={comparable.map((p) => ({ value: p, label: POSE_LABELS[p] }))}
+            />
           ) : (
             <span className="tick">{POSE_LABELS[current]}</span>
           )

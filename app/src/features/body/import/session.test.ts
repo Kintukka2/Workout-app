@@ -37,6 +37,14 @@ describe('resolveImport', () => {
     expect(resolved.map((entry) => entry.action)).toEqual(['replace', 'save', 'skip'])
   })
 
+  it('holds back a scan that has no date', () => {
+    const resolved = resolveImport([item('a', undefined), item('b', undefined, { choice: 'save' })], [])
+    expect(resolved.map((entry) => [entry.action, entry.undated])).toEqual([
+      ['skip', true],
+      ['skip', true],
+    ])
+  })
+
   it('never saves a file that is still being read or could not be', () => {
     const resolved = resolveImport([item('a', undefined, { status: 'reading', doc: undefined }), item('b', undefined, { status: 'failed', doc: undefined, error: 'Not a PDF.' })], [])
     expect(resolved.map((entry) => entry.action)).toEqual(['skip', 'skip'])

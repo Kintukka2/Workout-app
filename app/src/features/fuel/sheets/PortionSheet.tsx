@@ -163,7 +163,7 @@ function PortionSheetBody({ open, target, onClose, meal, day, onLogged, onEditFo
                 size="lg"
                 label={byWeight ? `Amount in ${unit}` : 'Servings'}
                 value={portion.quantity}
-                onChange={(quantity) => setPortion({ ...portion, quantity })}
+                onChange={(quantity) => setPortion((current) => ({ ...current, quantity }))}
                 step={step}
                 min={0}
                 max={byWeight ? MAX_GRAMS : MAX_SERVINGS}
@@ -175,7 +175,7 @@ function PortionSheetBody({ open, target, onClose, meal, day, onLogged, onEditFo
 
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {quickQuantities(basis, portion.serving).map((quantity) => (
-                <Chip key={quantity} size="sm" selected={portion.quantity === quantity} onClick={() => setPortion({ ...portion, quantity })}>
+                <Chip key={quantity} size="sm" selected={portion.quantity === quantity} onClick={() => setPortion((current) => ({ ...current, quantity }))}>
                   {byWeight ? `${quantity} ${unit}` : formatQuantity(quantity)}
                 </Chip>
               ))}
@@ -210,7 +210,7 @@ function PortionSheetBody({ open, target, onClose, meal, day, onLogged, onEditFo
         label={byWeight ? (unit === 'ml' ? 'Millilitres' : 'Grams') : 'Servings'}
         unit={byWeight ? unit : `× ${servingBase(serving?.label ?? 'serving')}`}
         value={portion.quantity > 0 ? portion.quantity : null}
-        onChange={(value) => setPortion({ ...portion, quantity: value ?? 0 })}
+        onChange={(value) => setPortion((current) => ({ ...current, quantity: value ?? 0 }))}
         step={step}
         decimals={byWeight ? 1 : 2}
         max={byWeight ? MAX_GRAMS : MAX_SERVINGS}

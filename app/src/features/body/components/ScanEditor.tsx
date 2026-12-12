@@ -245,6 +245,7 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
   const row = (field: FieldDef, label?: string) => <FieldRow key={field.id} field={field} label={label} doc={doc} units={units} issues={byField.get(field.id)} showRange={ranges} set={set} />
   const report = doc.report
   const regions = doc.dexa?.regions ?? []
+  const boneRegions = report?.boneRegions ?? []
 
   const segmentRows = (tissue: 'Lean' | 'Fat') =>
     SEGMENT_ORDER.map((segment: BodySegment) => {
@@ -393,7 +394,7 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
       {sections.includes('bone') ? (
         <Section id="bone" title={SECTION_LABELS.bone}>
           {fieldsOf('bone').map((field) => row(field))}
-          {regions.length > 0 ? (
+          {regions.length > 0 || boneRegions.length > 0 ? (
             <div className="py-2.5">
               <button
                 type="button"
@@ -407,7 +408,7 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
                 <span>
                   <span className="block text-base text-fg">Regional table</span>
                   <span className="block text-xs text-fg-2">
-                    {regions.length} regions, masses in {units.weight}
+                    {regions.length > 0 ? `${regions.length} regions, masses in ${units.weight}` : `Bone density of ${boneRegions.length} regions`}
                   </span>
                 </span>
                 <ChevronDown aria-hidden className={cn('size-5 text-fg-2 transition-transform duration-(--dur-base) ease-out', regionsOpen && 'rotate-180')} />
@@ -434,6 +435,26 @@ export function ScanEditor({ doc, onChange, issues, units, today }: ScanEditorPr
                       </div>
                     </div>
                   ))}
+                  {boneRegions.length > 0 ? (
+                    <div>
+                      <div className="tick mb-1.5">Bone density by region, g/cm²</div>
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {boneRegions.map((region, index) => (
+                          <label key={region.region} className="min-w-0">
+                            <span className="tick mb-1 block truncate text-fg-3">{region.region}</span>
+                            <NumberInput
+                              field={{ unit: 'gcm2', min: 0 }}
+                              stored={region.bmdGCm2}
+                              units={units}
+                              onChange={(value) => set(`report.boneRegions.${index}.bmdGCm2`, value)}
+                              label={`${region.region}, bone density`}
+                              className="w-full px-1.5 text-sm"
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>

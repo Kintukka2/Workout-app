@@ -1,0 +1,9 @@
+node_modules/
+# The built web app, copied in by build-apk.sh.
+www/
+# Signing keys never live in the repository.
+*.p12
+*.jks
+*.keystore
+*.apk
+*.idsig

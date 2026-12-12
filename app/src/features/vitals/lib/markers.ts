@@ -130,6 +130,14 @@ export function summarizeMarkers(results: readonly BiomarkerResult[], options: S
   return out.sort((a, b) => position(a) - position(b) || a.name.localeCompare(b.name))
 }
 
+/**
+ * The name for a narrow place (a tile, a screen header): the full name while
+ * it is short enough, else the abbreviation laboratories print (`MCHC`, `ESR`).
+ */
+export function compactName(marker: Pick<MarkerSummary, 'name' | 'short'>, limit = 21): string {
+  return marker.name.length <= limit ? marker.name : marker.short
+}
+
 /** Path of a marker's own screen. */
 export function markerPath(markerId: string): string {
   return `/body/vitals/${encodeURIComponent(markerId)}`
@@ -239,10 +247,16 @@ export function historyScale(summary: Pick<MarkerSummary, 'results' | 'evaluatio
 /**
  * Ends of the bar that places a value against its range. Both out-of-range
  * sides get room to be seen: a quarter of the range's width past each bound,
- * and for a range open on one side, room in proportion to its one bound. The
- * bar stretches further when the value itself lies beyond that.
+ * and for a range open on one side, room in proportion to its one bound. An
+ * optimal band that ends on the open side is shown whole, so a value in the
+ * middle of it does not look as if it were at the limit. The bar stretches
+ * further when the value itself lies beyond that.
  */
-export function barScale(value: number, range: BiomarkerRange | undefined): { min: number; max: number } | undefined {
+export function barScale(
+  value: number,
+  range: BiomarkerRange | undefined,
+  optimal?: BiomarkerRange,
+): { min: number; max: number } | undefined {
   if (!range || (range.low === undefined && range.high === undefined)) return undefined
   let min: number
   let max: number
@@ -257,6 +271,7 @@ export function barScale(value: number, range: BiomarkerRange | undefined): { mi
     const low = range.low as number
     min = low * 0.5
     max = low * 2
+    if (optimal?.high !== undefined && optimal.high > low) max = Math.max(max, optimal.high + (optimal.high - low) * 0.15)
   }
   if (Number.isFinite(value)) {
     if (value < min) min = Math.max(0, value - (max - value) * 0.06)

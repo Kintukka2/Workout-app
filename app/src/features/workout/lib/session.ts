@@ -99,11 +99,17 @@ export function restoreExercise(removed: RemovedExercise): void {
   refreshRecords(entry.id)
 }
 
-/** Complete a set, first writing in the placeholders it was showing. */
+/**
+ * Complete a set, first writing in the placeholders it was showing. With the
+ * last set of the workout done there is nothing left to rest for, so a rest
+ * still running from the set before is cleared.
+ */
 export function tickSet(entryId: string, setId: string, accept: SetValues = {}): void {
   const { updateSet, completeSet } = actions()
   if (Object.keys(accept).length > 0) updateSet(entryId, setId, accept)
   completeSet(entryId, setId)
+  const workout = actions().workout
+  if (workout && workout.exercises.every((entry) => entry.sets.every((set) => set.done))) actions().skipRest()
 }
 
 /** Fill a row with the values of the matching set of the previous session. */

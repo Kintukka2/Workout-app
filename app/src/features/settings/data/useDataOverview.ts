@@ -4,7 +4,9 @@
  */
 import { useMemo } from 'react'
 import { useLive, useSettings } from '@/data/hooks'
-import { countDataRows, type DataRowCounts } from '@/data/io'
+import type { DataRowCounts } from '@/data/io'
+// From its own module, not the `@/data/io` index: the Settings list uses this hook and should not pull in the importers.
+import { countDataRows } from '@/data/io/overview'
 import { META_KEYS, metaRepo } from '@/data/repos'
 import { useNow } from '@/state'
 import { backupStatus, userDataRows, type BackupStatus } from './backupStatus'

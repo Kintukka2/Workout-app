@@ -28,15 +28,25 @@ export interface ExerciseListProps {
   label: string
 }
 
+const sizeOf = (item: ExerciseListItem | undefined): number => (item?.kind === 'header' ? HEADER_HEIGHT : EXERCISE_ROW_HEIGHT)
+
 /**
  * A virtualised list of exercises under mono section headers. Only the rows
  * near the viewport exist, so the whole library scrolls like a short list.
  */
 export function ExerciseList({ items, scrollElement, scrollMargin = 0, renderRow, label }: ExerciseListProps) {
-  const estimateSize = useCallback(
-    (index: number) => (items[index]?.kind === 'header' ? HEADER_HEIGHT : EXERCISE_ROW_HEIGHT),
-    [items],
-  )
+  // Until the scroll element is known the list holds its full height and no rows. The
+  // screen can then restore its scroll position, and the virtualizer starts from there:
+  // mounted earlier, it would take the offset to be zero and scroll the element back to it.
+  if (!scrollElement) {
+    const height = items.reduce((sum, item) => sum + sizeOf(item), 0)
+    return <div role="list" aria-label={label} aria-busy className="w-full" style={{ height }} />
+  }
+  return <VirtualRows items={items} scrollElement={scrollElement} scrollMargin={scrollMargin} renderRow={renderRow} label={label} />
+}
+
+function VirtualRows({ items, scrollElement, scrollMargin, renderRow, label }: Required<ExerciseListProps> & { scrollElement: HTMLElement }) {
+  const estimateSize = useCallback((index: number) => sizeOf(items[index]), [items])
   // A new function whenever the items change, which is also what makes the
   // virtualizer lay the list out again.
   const getItemKey = useCallback((index: number) => items[index]?.key ?? index, [items])
@@ -48,9 +58,7 @@ export function ExerciseList({ items, scrollElement, scrollMargin = 0, renderRow
     getItemKey,
     overscan: 8,
     scrollMargin,
-    // The virtualizer scrolls its element to this offset when it first gets hold of it.
-    // Starting from where the element already is keeps a restored scroll position.
-    initialOffset: () => scrollElement?.scrollTop ?? 0,
+    initialOffset: () => scrollElement.scrollTop,
   })
 
   return (

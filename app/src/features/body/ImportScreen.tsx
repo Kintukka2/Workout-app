@@ -148,7 +148,7 @@ export function Component() {
 }
 
 function ItemCard({ entry, units, today }: { entry: ResolvedItem; units: { weight: 'kg' | 'lb'; length: 'cm' | 'in' }; today: string }) {
-  const { item, duplicate, repeats, action } = entry
+  const { item, duplicate, repeats, action, undated } = entry
   const { remove, choose } = useScanImport.getState()
 
   if (item.status === 'reading') {
@@ -213,7 +213,11 @@ function ItemCard({ entry, units, today }: { entry: ResolvedItem; units: { weigh
                 All read
               </StatusPill>
             )}
-            {duplicate ? (
+            {undated ? (
+              <StatusPill size="sm" tone="coral">
+                Needs a date
+              </StatusPill>
+            ) : duplicate ? (
               <StatusPill size="sm" variant="outline">
                 Already saved
               </StatusPill>

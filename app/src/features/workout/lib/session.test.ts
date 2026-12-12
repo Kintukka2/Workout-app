@@ -76,6 +76,17 @@ describe('sets', () => {
     expect(store().rest).not.toBeNull()
   })
 
+  it('clears a running rest when the last set of the workout is done', () => {
+    for (const { id } of entries().slice(1)) store().removeExercise(id)
+    const id = entry(0).id
+    const [first, second, third] = entry(0).sets as [ActiveSet, ActiveSet, ActiveSet]
+    tickSet(id, first.id, { weightKg: 60, reps: 8 })
+    tickSet(id, second.id, { weightKg: 60, reps: 8 })
+    expect(store().rest).not.toBeNull()
+    tickSet(id, third.id, { weightKg: 60, reps: 8 })
+    expect(store().rest).toBeNull()
+  })
+
   it('fills a row from the previous session, effort excepted', () => {
     const id = entry(0).id
     const setId = entry(0).sets[0]!.id

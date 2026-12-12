@@ -87,22 +87,11 @@ export function useSelectedDay(today: Day): [Day, (day: Day) => void] {
   return [stored === null || stored === today ? today : stored, setDay]
 }
 
-/** Read the selected day outside React (for links built in handlers). */
-export function peekSelectedDay(): Day | null {
-  return useDayStore.getState().day
-}
-
 // --- reads ------------------------------------------------------------------------------
 
 /** Body weight on or before a day, kg. `null` when none was ever logged by then. */
 export function useWeightOn(day: Day): number | null | undefined {
   return useLive(async () => (await bodyRepo.latestWeight(day)) ?? null, ['fuel.weightOn', day])
-}
-
-/** Days with a logged workout in a range, as a set. Empty while loading. */
-export function useWorkoutDaySet(range: DayRange): ReadonlySet<Day> {
-  const days = useWorkoutDays(range)
-  return useMemo(() => new Set(days ?? []), [days])
 }
 
 /** Every supplement dose logged from a day on. */
@@ -117,8 +106,12 @@ export function useSupplementLogs(from: Day): SupplementLog[] | undefined {
  */
 export function useDayTargets(day: Day): DayTargets | null | undefined {
   const row = useNutritionTargets(day) as FuelTargets | null | undefined
-  const workoutDays = useWorkoutDaySet({ from: day, to: day })
-  return useMemo(() => (row === undefined ? undefined : (dayTargets(row, day, workoutDays) ?? null)), [row, day, workoutDays])
+  const workouts = useWorkoutDays({ from: day, to: day })
+  return useMemo(() => {
+    // Wait for the workouts too: a training day must not show its rest-day target first.
+    if (row === undefined || workouts === undefined) return undefined
+    return dayTargets(row, day, new Set(workouts)) ?? null
+  }, [row, day, workouts])
 }
 
 /**
@@ -127,16 +120,19 @@ export function useDayTargets(day: Day): DayTargets | null | undefined {
  */
 export function useTargetsLookup(range: Required<DayRange>): ((day: Day) => DayTargets | undefined) | undefined {
   const history = useTargetsHistory() as FuelTargets[] | undefined
-  const workoutDays = useWorkoutDaySet(range)
+  const workouts = useWorkoutDays(range)
   return useMemo(() => {
-    if (!history) return undefined
+    if (!history || !workouts) return undefined
+    const workoutDays = new Set(workouts)
     return (day: Day) => dayTargets(targetsOn(history, day), day, workoutDays)
-  }, [history, workoutDays])
+  }, [history, workouts])
 }
+
+const NO_PORTIONS: LastPortions = {}
 
 /** The last portion logged of each food, and a way to record one. */
 export function useLastPortions(): [LastPortions, (foodId: string, portion: Portion) => void] {
-  const [map, setMap] = useUiPref<LastPortions>(LAST_PORTIONS_KEY, {})
+  const [map, setMap] = useUiPref<LastPortions>(LAST_PORTIONS_KEY, NO_PORTIONS)
   const remember = useCallback(
     (foodId: string, portion: Portion) => setMap(rememberPortion(readLastPortions(), foodId, portion)),
     [setMap],

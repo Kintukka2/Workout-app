@@ -108,6 +108,8 @@ export interface ResolvedItem {
   repeats?: ImportItem
   /** What saving will do with it. */
   action: ImportAction
+  /** The scan has no date yet. It is not saved until it has one. */
+  undated?: boolean
 }
 
 /** Work out, for each file, whether it repeats something and what saving will do. */
@@ -116,8 +118,9 @@ export function resolveImport(items: readonly ImportItem[], stored: readonly Bod
   return items.map((item) => {
     if (item.status !== 'ready' || !item.doc) return { item, action: 'skip' as const }
     const doc = item.doc
+    if (!doc.day) return { item, action: 'skip' as const, undated: true }
     const duplicate = findDuplicate(doc, stored)
-    const repeats = doc.day ? seen.find((other) => other.doc?.source === doc.source && other.doc?.day === doc.day) : undefined
+    const repeats = seen.find((other) => other.doc?.source === doc.source && other.doc?.day === doc.day)
     seen.push(item)
     let action: ImportAction = item.choice ?? (duplicate || repeats ? 'skip' : 'save')
     if (action === 'replace' && !duplicate) action = 'save'

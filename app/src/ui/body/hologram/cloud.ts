@@ -7,19 +7,19 @@
  *
  * 1. Octree. Space around the half figure is cut into 10 cm cells and each is
  *    split three times, keeping only cells the surface can pass through. The
- *    field is a sum of bounded terms, so "can pass through" is exact, and each
- *    cell remembers the handful of primitives that matter inside it.
- * 2. Candidates. A random point in every 12.5 mm leaf, on either side of the
- *    body, is dropped onto the surface along the field's gradient (Newton
+ *    field is a sum of bounded terms, so the test is exact, and each cell
+ *    remembers the handful of primitives that matter inside it.
+ * 2. Candidates. Random points in every 12.5 mm leaf, on either side of the
+ *    body, are dropped onto the surface along the field's gradient (Newton
  *    steps on ln S, which is close to linear in distance).
  * 3. Thinning. Leaves are visited in random order and a candidate is kept only
  *    if no kept point lies within `spacing` of it: a Poisson-disc set, with
  *    no clumps and no bald patches.
  *
- * Everything is driven by one seeded generator, so a build always yields the
- * same cloud. The work is a generator function: run it to the end in one go
- * (`createPointCloud`, about 30 ms on a laptop) or in slices that leave the
- * main thread free between frames (`loadPointCloud`).
+ * One seeded generator drives all of it, so a build always yields the same
+ * cloud. The work is a generator function: run it to the end in one go
+ * (`createPointCloud`, 50 ms or so) or in slices of a few milliseconds that
+ * leave the main thread free between frames (`loadPointCloud`).
  */
 import {
   buildKey,
@@ -52,33 +52,52 @@ export interface PointCloud {
   seeds: Float32Array
   /** Smallest distance between two points, metres. */
   spacing: number
+  /**
+   * Levels of detail, coarsest first. The points are ordered so that the first
+   * `count` of them are themselves an even scatter, no two closer than
+   * `spacing`. The last level is the whole cloud.
+   */
+  levels: readonly CloudLevel[]
   /** Height of the figure, metres. */
   height: number
   build: Required<HologramBuild>
 }
 
+export interface CloudLevel {
+  count: number
+  spacing: number
+}
+
 export interface PointCloudOptions {
-  /** Smallest distance between two points, metres. Default 9.5 mm, which gives about 15,000 points. */
+  /** Smallest distance between two points, metres. Default 8 mm, which gives about 14,500 points. */
   spacing?: number
+  /** Candidates tried per leaf on each side of the body. More packs the points tighter and takes longer. Default 3. */
+  candidates?: number
   /** Seed of the random generator. */
   seed?: number
 }
 
-export const DEFAULT_SPACING = 0.0095
+export const DEFAULT_SPACING = 0.008
+const DEFAULT_CANDIDATES = 3
 
 // Half-space grid: x from 0 outwards, the mirror image supplies the other side.
 const ROOT = 0.1
 const LEVELS = 4 // 100, 50, 25, 12.5 mm
-const ORIGIN_X = 0
+const LEAF = ROOT / 2 ** (LEVELS - 1)
 const ORIGIN_Y = -0.06
 const ORIGIN_Z = -0.28
 const ROOT_NX = 5
 const ROOT_NY = 20
 const ROOT_NZ = 6
-/** A primitive further than this many softness lengths from a cell is ignored inside it. */
-const CUT = Number((globalThis as { HOLO_CUT?: number }).HOLO_CUT ?? 5.5)
-/** Candidates tried per leaf on each side of the body. */
-const CANDIDATES = Number((globalThis as { HOLO_CAND?: number }).HOLO_CAND ?? 2)
+const ROOT_CELLS = ROOT_NX * ROOT_NY * ROOT_NZ
+/**
+ * A primitive further than this many softness lengths from a cell is ignored
+ * inside it. Its weight there is under 0.5%, which moves the surface by less
+ * than a tenth of a millimetre.
+ */
+const CUT = 5.5
+/** Spacing of the coarser levels of detail, as multiples of the finest: steps of 2^¼, so each level has about 1.4 times the points of the one before. */
+const LEVEL_FACTORS = [2.38, 2, 1.68, 1.41, 1.19]
 /** Newton steps when dropping a candidate onto the surface. */
 const MAX_STEPS = 5
 /** A candidate is on the surface when its distance estimate is below this, metres. */
@@ -111,8 +130,12 @@ interface Leaves {
   maxZ: number
 }
 
-/** The leaves of the octree that the surface can cross, in the x ≥ 0 half. */
-function collectLeaves(figure: Figure): Leaves {
+/**
+ * Finds the leaves of the octree that the surface can cross, in the x ≥ 0
+ * half. `visitRoots` handles a range of root cells so the search can be spread
+ * over several tasks.
+ */
+function createLeafCollector(figure: Figure): { visitRoots: (from: number, to: number) => void; finish: () => Leaves } {
   const data = figure.data
   const count = figure.count
   const softness = Float64Array.from({ length: count }, (_, i) => primitiveSoftness(data, i))
@@ -129,9 +152,9 @@ function collectLeaves(figure: Figure): Leaves {
     scratch.push(new Int32Array(count))
   }
 
-  let centers = new Float32Array(3 * 4096)
-  let offsets = new Int32Array(4096 + 1)
-  let lists = new Int32Array(4096 * 6)
+  let centers = new Float32Array(3 * 16384)
+  let offsets = new Int32Array(16384 + 1)
+  let lists = new Int32Array(16384 * 8)
   let leafCount = 0
   let listLength = 0
 
@@ -185,28 +208,32 @@ function collectLeaves(figure: Figure): Leaves {
     }
   }
 
-  for (let ix = 0; ix < ROOT_NX; ix++) {
-    for (let iy = 0; iy < ROOT_NY; iy++) {
-      for (let iz = 0; iz < ROOT_NZ; iz++) {
-        visit(0, ORIGIN_X + (ix + 0.5) * ROOT, ORIGIN_Y + (iy + 0.5) * ROOT, ORIGIN_Z + (iz + 0.5) * ROOT, figure.all, count)
+  return {
+    visitRoots(from, to) {
+      for (let root = from; root < to; root++) {
+        const ix = root % ROOT_NX
+        const iy = Math.floor(root / ROOT_NX) % ROOT_NY
+        const iz = Math.floor(root / (ROOT_NX * ROOT_NY))
+        visit(0, (ix + 0.5) * ROOT, ORIGIN_Y + (iy + 0.5) * ROOT, ORIGIN_Z + (iz + 0.5) * ROOT, figure.all, count)
       }
-    }
+    },
+    finish() {
+      const half = LEAF / 2
+      let maxX = 0
+      let minY = Infinity
+      let maxY = -Infinity
+      let minZ = Infinity
+      let maxZ = -Infinity
+      for (let i = 0; i < leafCount; i++) {
+        maxX = Math.max(maxX, centers[i * 3] + half)
+        minY = Math.min(minY, centers[i * 3 + 1] - half)
+        maxY = Math.max(maxY, centers[i * 3 + 1] + half)
+        minZ = Math.min(minZ, centers[i * 3 + 2] - half)
+        maxZ = Math.max(maxZ, centers[i * 3 + 2] + half)
+      }
+      return { count: leafCount, centers, offsets, lists, maxX, minY, maxY, minZ, maxZ }
+    },
   }
-
-  const half = sizes[LEVELS - 1] / 2
-  let maxX = 0
-  let minY = Infinity
-  let maxY = -Infinity
-  let minZ = Infinity
-  let maxZ = -Infinity
-  for (let i = 0; i < leafCount; i++) {
-    maxX = Math.max(maxX, centers[i * 3] + half)
-    minY = Math.min(minY, centers[i * 3 + 1] - half)
-    maxY = Math.max(maxY, centers[i * 3 + 1] + half)
-    minZ = Math.min(minZ, centers[i * 3 + 2] - half)
-    maxZ = Math.max(maxZ, centers[i * 3 + 2] + half)
-  }
-  return { count: leafCount, centers, offsets, lists, maxX, minY, maxY, minZ, maxZ }
 }
 
 /** Everything the thinning pass reads and writes, so that its loop can be a plain function. */
@@ -217,7 +244,8 @@ interface Work {
   order: Int32Array
   random: () => number
   spacing: number
-  leafSize: number
+  /** Candidates per leaf, both sides together. */
+  tries: number
   // Uniform grid over the whole figure for the "is anything within `spacing`" test:
   // each cell heads a chain of the points inside it.
   minX: number
@@ -264,10 +292,10 @@ function crowded(work: Work, x: number, y: number, z: number): boolean {
 
 /** Tries the candidates of the leaves `order[from]` to `order[to - 1]`. */
 function thin(work: Work, from: number, to: number): void {
-  const { figure, leaves, order, random, spacing, leafSize, field, positions, normals, regions, seeds, heads, next } = work
+  const { figure, leaves, order, random, spacing, tries, field, positions, normals, regions, seeds, heads, next } = work
   const { centers, offsets, lists } = leaves
   const { minX, minY, minZ, gy, gz } = work
-  const maxStep = leafSize * 2
+  const maxStep = LEAF * 2
   let count = work.count
 
   for (let o = from; o < to; o++) {
@@ -288,14 +316,14 @@ function thin(work: Work, from: number, to: number): void {
     const centerZ = field[F_GZ]
     const center2 = centerX * centerX + centerY * centerY + centerZ * centerZ
     const steep = Math.sqrt(center2) * field[F_SOFT] // 1 next to a single primitive, less between two
-    const linear = centerLog !== -Infinity && steep > 0.6 && Math.abs(centerLog) * field[F_SOFT] < leafSize * steep
+    const linear = centerLog !== -Infinity && steep > 0.6 && Math.abs(centerLog) * field[F_SOFT] < LEAF * steep
 
-    for (let c = 0; c < CANDIDATES * 2; c++) {
+    for (let c = 0; c < tries; c++) {
       // Work in the modelled half (x ≥ 0); mirror at the end.
       const side = c & 1 ? -1 : 1
-      let x = cx + (random() - 0.5) * leafSize
-      let y = cy + (random() - 0.5) * leafSize
-      let z = cz + (random() - 0.5) * leafSize
+      let x = cx + (random() - 0.5) * LEAF
+      let y = cy + (random() - 0.5) * LEAF
+      let z = cz + (random() - 0.5) * LEAF
 
       if (linear) {
         const scale = (centerLog + centerX * (x - cx) + centerY * (y - cy) + centerZ * (z - cz)) / center2
@@ -351,23 +379,28 @@ function thin(work: Work, from: number, to: number): void {
   }
 }
 
-/** Leaves handled between two yields of the generator. */
-const BATCH = 384
+/** Root cells searched, and leaves thinned, between two yields of the generator. */
+const ROOT_BATCH = 50
+const LEAF_BATCH = 384
 
 /**
  * Builds the cloud step by step. Each `next()` does a bounded amount of work
- * and yields the fraction done; the final value is the cloud.
+ * (a millisecond or two) and yields the fraction done; the final value is the
+ * cloud.
  */
 export function* generatePointCloud(build?: HologramBuild | null, options: PointCloudOptions = {}): Generator<number, PointCloud, void> {
   const spacing = options.spacing ?? DEFAULT_SPACING
+  const tries = 2 * Math.max(1, Math.round(options.candidates ?? DEFAULT_CANDIDATES))
   const random = seededRandom(options.seed ?? 0x50a4)
   const normalized = normalizeBuild(build)
   const figure = createFigure(normalized)
-  yield 0
 
-  const leaves = collectLeaves(figure)
-  const leafSize = ROOT / 2 ** (LEVELS - 1)
-  yield 0.25
+  const collector = createLeafCollector(figure)
+  for (let from = 0; from < ROOT_CELLS; from += ROOT_BATCH) {
+    collector.visitRoots(from, Math.min(ROOT_CELLS, from + ROOT_BATCH))
+    yield (0.25 * from) / ROOT_CELLS
+  }
+  const leaves = collector.finish()
 
   // Visit the leaves in random order, so thinning has no direction.
   const order = new Int32Array(leaves.count)
@@ -379,19 +412,19 @@ export function* generatePointCloud(build?: HologramBuild | null, options: Point
     order[j] = swap
   }
 
-  const pad = 2 * leafSize
+  const pad = 2 * LEAF
   const gx = Math.ceil((2 * (leaves.maxX + pad)) / spacing) + 1
   const gy = Math.ceil((leaves.maxY - leaves.minY + 2 * pad) / spacing) + 1
   const gz = Math.ceil((leaves.maxZ - leaves.minZ + 2 * pad) / spacing) + 1
   // No more points can be kept than candidates are tried.
-  const capacity = leaves.count * CANDIDATES * 2
+  const capacity = leaves.count * tries
   const work: Work = {
     figure,
     leaves,
     order,
     random,
     spacing,
-    leafSize,
+    tries,
     minX: -leaves.maxX - pad,
     minY: leaves.minY - pad,
     minZ: leaves.minZ - pad,
@@ -407,23 +440,114 @@ export function* generatePointCloud(build?: HologramBuild | null, options: Point
     count: 0,
     field: new Float64Array(FIELD_SIZE),
   }
+  yield 0.25
 
-  for (let from = 0; from < order.length; from += BATCH) {
-    thin(work, from, Math.min(order.length, from + BATCH))
+  for (let from = 0; from < order.length; from += LEAF_BATCH) {
+    thin(work, from, Math.min(order.length, from + LEAF_BATCH))
     yield 0.25 + (0.75 * from) / order.length
   }
 
   const count = work.count
-  return {
-    count,
-    positions: work.positions.slice(0, count * 3),
-    normals: work.normals.slice(0, count * 3),
-    regions: work.regions.slice(0, count),
-    seeds: work.seeds.slice(0, count),
-    spacing,
-    height: figure.height,
-    build: normalized,
+  const { order: sequence, levels } = orderByDetail(work.positions, count, spacing)
+  yield 1
+
+  const positions = new Float32Array(count * 3)
+  const normals = new Float32Array(count * 3)
+  const regions = new Uint8Array(count)
+  const seeds = new Float32Array(count)
+  for (let i = 0; i < count; i++) {
+    const from = sequence[i]
+    positions[i * 3] = work.positions[from * 3]
+    positions[i * 3 + 1] = work.positions[from * 3 + 1]
+    positions[i * 3 + 2] = work.positions[from * 3 + 2]
+    normals[i * 3] = work.normals[from * 3]
+    normals[i * 3 + 1] = work.normals[from * 3 + 1]
+    normals[i * 3 + 2] = work.normals[from * 3 + 2]
+    regions[i] = work.regions[from]
+    seeds[i] = work.seeds[from]
   }
+  return { count, positions, normals, regions, seeds, spacing, levels, height: figure.height, build: normalized }
+}
+
+/**
+ * Orders the points from coarse to fine: first a subset no two of which are
+ * closer than 2.38 spacings, then those that keep 2 spacings from everything
+ * before them, and so on down to the full cloud. Drawing a prefix then gives
+ * an even scatter at a lower density, for small or low-resolution canvases.
+ */
+function orderByDetail(positions: Float32Array, count: number, spacing: number): { order: Int32Array; levels: CloudLevel[] } {
+  const order = new Int32Array(count)
+  const taken = new Uint8Array(count)
+  const levels: CloudLevel[] = []
+  let filled = 0
+
+  let minX = Infinity
+  let minY = Infinity
+  let minZ = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  let maxZ = -Infinity
+  for (let i = 0; i < count; i++) {
+    minX = Math.min(minX, positions[i * 3])
+    maxX = Math.max(maxX, positions[i * 3])
+    minY = Math.min(minY, positions[i * 3 + 1])
+    maxY = Math.max(maxY, positions[i * 3 + 1])
+    minZ = Math.min(minZ, positions[i * 3 + 2])
+    maxZ = Math.max(maxZ, positions[i * 3 + 2])
+  }
+
+  const next = new Int32Array(count)
+  for (const factor of LEVEL_FACTORS) {
+    const radius = spacing * factor
+    const radius2 = radius * radius
+    const gx = Math.floor((maxX - minX) / radius) + 1
+    const gy = Math.floor((maxY - minY) / radius) + 1
+    const gz = Math.floor((maxZ - minZ) / radius) + 1
+    const heads = new Int32Array(gx * gy * gz).fill(-1)
+    const insert = (i: number) => {
+      const cell =
+        (Math.floor((positions[i * 3] - minX) / radius) * gy + Math.floor((positions[i * 3 + 1] - minY) / radius)) * gz +
+        Math.floor((positions[i * 3 + 2] - minZ) / radius)
+      next[i] = heads[cell]
+      heads[cell] = i
+    }
+    for (let k = 0; k < filled; k++) insert(order[k])
+
+    for (let i = 0; i < count; i++) {
+      if (taken[i]) continue
+      const x = positions[i * 3]
+      const y = positions[i * 3 + 1]
+      const z = positions[i * 3 + 2]
+      const cx = Math.floor((x - minX) / radius)
+      const cy = Math.floor((y - minY) / radius)
+      const cz = Math.floor((z - minZ) / radius)
+      let free = true
+      for (let ix = Math.max(0, cx - 1); free && ix <= Math.min(gx - 1, cx + 1); ix++) {
+        for (let iy = Math.max(0, cy - 1); free && iy <= Math.min(gy - 1, cy + 1); iy++) {
+          for (let iz = Math.max(0, cz - 1); free && iz <= Math.min(gz - 1, cz + 1); iz++) {
+            for (let p = heads[(ix * gy + iy) * gz + iz]; p >= 0; p = next[p]) {
+              const dx = positions[p * 3] - x
+              const dy = positions[p * 3 + 1] - y
+              const dz = positions[p * 3 + 2] - z
+              if (dx * dx + dy * dy + dz * dz < radius2) {
+                free = false
+                break
+              }
+            }
+          }
+        }
+      }
+      if (!free) continue
+      taken[i] = 1
+      order[filled++] = i
+      insert(i)
+    }
+    levels.push({ count: filled, spacing: radius })
+  }
+
+  for (let i = 0; i < count; i++) if (!taken[i]) order[filled++] = i
+  levels.push({ count, spacing })
+  return { order, levels }
 }
 
 /** The cloud, computed in one go. */

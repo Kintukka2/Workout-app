@@ -34,3 +34,6 @@ coverage
 # Built-in exercise library generated from the RepDB dataset (licensed for in-app use, not for republishing).
 # Rebuild with: node scripts/build-exercise-library.mjs (see src/data/library/README.md)
 src/data/library/exercises.json
+
+# Live preview build (scripts/build-preview.mjs)
+dist-preview

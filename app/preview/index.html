@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOMA live preview</title>
+    <meta
+      name="claude:search"
+      content="SOMA is a personal training, body composition and health tracking app, shown here as a working preview loaded with sample data. Log a workout, browse routines and the exercise library, and read body scans, blood markers, recovery and nutrition. Dark instrument-panel interface with a lime accent, sized like a phone. Also called a workout tracker, gym log or fitness dashboard."
+    />
+    <meta name="color-scheme" content="dark" />
+    <style>
+      :root {
+        --ground: #000;
+        --surface: #0b0c0e;
+        --line: rgb(255 255 255 / 0.12);
+        --line-soft: rgb(255 255 255 / 0.07);
+        --fg: #f4f5f2;
+        --fg-2: #a4a8a1;
+        --accent: #c8ff2e;
+        --mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+        --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: var(--ground);
+        color: var(--fg);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* Phone-sized viewports: a slim label, then the app edge to edge. */
+      .strip {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 26px;
+        border-bottom: 1px solid var(--line-soft);
+        font: 500 10px/1 var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--fg-2);
+      }
+      .strip i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .stage {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+      }
+      .note {
+        display: none;
+      }
+      .device {
+        flex: 1;
+        min-width: 0;
+        background: var(--ground);
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: var(--ground);
+      }
+
+      /* Anything wider: the app in a phone-sized frame beside a short note. */
+      @media (min-width: 760px) {
+        .strip {
+          display: none;
+        }
+        .stage {
+          align-items: center;
+          justify-content: center;
+          gap: clamp(32px, 6vw, 96px);
+          padding: 24px;
+          background: radial-gradient(60% 50% at 62% 50%, rgb(200 255 46 / 0.06), transparent 70%);
+        }
+        .note {
+          display: block;
+          width: min(340px, 34vw);
+        }
+        .device {
+          flex: none;
+          width: 412px;
+          height: min(915px, 100vh - 48px);
+          overflow: hidden;
+          border: 1px solid var(--line);
+          border-radius: 36px;
+          box-shadow:
+            0 0 0 6px #050506,
+            0 0 0 7px var(--line-soft),
+            0 0 80px rgb(200 255 46 / 0.05);
+        }
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand span {
+        font: 600 22px/1 var(--sans);
+        letter-spacing: 0.32em;
+      }
+      .eyebrow {
+        margin: 36px 0 10px;
+        font: 500 11px/1 var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 {
+        margin: 0;
+        font: 600 34px/1.05 var(--sans);
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      p {
+        margin: 14px 0 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--fg-2);
+        text-wrap: pretty;
+      }
+      ul {
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line-soft);
+      }
+      li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line-soft);
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--fg-2);
+      }
+      li b {
+        display: block;
+        margin-bottom: 2px;
+        font-weight: 500;
+        color: var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="strip"><i></i>SOMA preview · sample data</div>
+    <main class="stage">
+      <aside class="note">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              d="M30.8 13.33A7.5 7.5 0 1 0 24 24a7.5 7.5 0 1 1-6.8 10.67"
+              fill="none"
+              stroke="#C8FF2E"
+              stroke-width="5.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>SOMA</span>
+        </div>
+        <div class="eyebrow">Live preview</div>
+        <h1>The app itself, running on sample data.</h1>
+        <p>Training, body and health in one place. Everything on the right is the real interface, not a recording.</p>
+        <ul>
+          <li><b>Use it like a phone</b>Tap, drag sheets down, swipe rows. Start a workout from Train and log a few sets.</li>
+          <li><b>Sample data only</b>A generated training year, scans, labs and meals. What you change stays in this browser.</li>
+          <li><b>Two things are off here</b>Online food search and the camera need the installed app.</li>
+        </ul>
+      </aside>
+      <div class="device">
+        <iframe src="app.html" title="SOMA"></iframe>
+      </div>
+    </main>
+  </body>
+</html>

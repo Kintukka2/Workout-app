@@ -98,17 +98,17 @@ function compositionPages(sample: DexaSample): string {
 Segmental Analysis
                                               %Fat      Total Mass      Fat Mass      Lean Mass       BMC
                           Region               (%)         (kg)            (g)           (g)          (g)
-                          Arms Total          27.0          6.7          1,720         4,650          290
-                           Right              26.3          3.4            850         2,380          150
-                           Left               27.7          3.3            870         2,270          140
-                           Difference         -1.4          0.1            -20           110           10
-                          Legs Total          29.4         22.1          6,240        14,980          860
-                           Right              29.4         11.1          3,150         7,560          435
-                           Left               29.4         10.9          3,090         7,420          425
-                           Difference          0.0          0.2             60           140           10
-                          Trunk               27.1         28.2          7,480        20,120          640
-                          Android             27.6          4.1          1,130         2,960           40
-                          Gynoid              34.0          9.9          3,310         6,420          210
+                          Arms Total          25.3          6.7          1,610         4,750          295
+                           Right              24.8          3.3            780         2,360          165
+                           Left               25.8          3.4            830         2,390          130
+                           Difference         -1.0         -0.1            -50           -30           35
+                          Legs Total          30.8         22.4          6,630        14,880          870
+                           Right              30.5         11.2          3,280         7,460          430
+                           Left               31.1         11.2          3,350         7,420          440
+                           Difference         -0.6          0.0            -70            40          -10
+                          Trunk               26.7         28.1          7,330        20,080          645
+                          Android             27.4          4.8          1,300         3,450           55
+                          Gynoid              34.1         10.1          3,380         6,530          210
                           Total               27.5         61.5         16,280        42,910        2,310
                                                       BMC = Bone Mineral Content
                                               World Health Organization BMI Classification
@@ -126,24 +126,24 @@ Body Composition History (Region: Total)
 BODY COMPOSITION: Total Body (Enhanced Analysis)
                           Tissue       Region       Tissue        Fat        Lean        BMC      Total Mass
    Region                 (%Fat)       (%Fat)         (g)         (g)         (g)        (g)         (kg)
-   Arms                    27.0         25.8        6,370       1,720       4,650        290          6.7
-   Arm Right               26.3         25.1        3,230         850       2,380        150          3.4
-   Arm Left                27.7         26.5        3,140         870       2,270        140          3.3
-   Arms Diff.              -1.4         -1.4           90         -20         110         10          0.1
-   Legs                    29.4         28.3       21,220       6,240      14,980        860         22.1
-   Leg Right               29.4         28.3       10,710       3,150       7,560        435         11.1
-   Leg Left                29.4         28.3       10,510       3,090       7,420        425         10.9
-   Legs Diff.               0.0          0.0          200          60         140         10          0.2
-   Trunk                   27.1         26.5       27,600       7,480      20,120        640         28.2
-   Trunk Right             27.0         26.4       13,710       3,700      10,010        325         14.0
-   Trunk Left              27.2         26.6       13,890       3,780      10,110        315         14.2
-   Trunk Diff.             -0.2         -0.2         -180         -80        -100         10         -0.2
-   Android                 27.6         27.4        4,090       1,130       2,960         40          4.1
-   Gynoid                  34.0         33.3        9,730       3,310       6,420        210          9.9
+   Arms                    25.3         24.2        6,360       1,610       4,750        295          6.7
+   Arm Right               24.8         23.6        3,140         780       2,360        165          3.3
+   Arm Left                25.8         24.8        3,220         830       2,390        130          3.4
+   Arms Diff.              -1.0         -1.2          -80         -50         -30         35         -0.1
+   Legs                    30.8         29.6       21,510       6,630      14,880        870         22.4
+   Leg Right               30.5         29.4       10,740       3,280       7,460        430         11.2
+   Leg Left                31.1         29.9       10,770       3,350       7,420        440         11.2
+   Legs Diff.              -0.6         -0.5          -30         -70          40        -10          0.0
+   Trunk                   26.7         26.1       27,410       7,330      20,080        645         28.1
+   Trunk Right             26.1         25.5       13,390       3,500       9,890        345         13.7
+   Trunk Left              27.3         26.7       14,020       3,830      10,190        300         14.3
+   Trunk Diff.             -1.2         -1.2         -630        -330        -300         45         -0.6
+   Android                 27.4         27.1        4,750       1,300       3,450         55          4.8
+   Gynoid                  34.1         33.4        9,910       3,380       6,530        210         10.1
    Total                   27.5         26.5       59,190      16,280      42,910      2,310         61.5
-   Total Right             27.4         26.4       29,560       8,100      21,460      1,170         30.7
-   Total Left              27.6         26.6       29,630       8,180      21,450      1,140         30.8
-   Total Diff.             -0.2         -0.2          -70         -80          10         30         -0.1
+   Total Right             27.2         26.1       29,160       7,920      21,240      1,185         30.3
+   Total Left              27.8         26.8       30,030       8,360      21,670      1,125         31.2
+   Total Diff.             -0.6         -0.7         -870        -440        -430         60         -0.9
 
 Fat Mass Ratios:
  Trunk Fat Mass/Total Fat Mass      Legs Fat Mass/Total Fat Mass      Limbs Fat Mass/Trunk Fat Mass

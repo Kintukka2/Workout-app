@@ -17,6 +17,8 @@
  *   BASE_URL  default http://127.0.0.1:5187
  *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/fuel
  *   ONLY      comma-separated section ids to run (see `sections` at the end)
+ *   SEED_HOUR seed the demo data as if it were this hour today (0-23), to check
+ *             the flows on a day that already has meals and supplements logged
  */
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -28,6 +30,7 @@ const { chromium } = createRequire(import.meta.url)('playwright')
 const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:5187'
 const SHOTS = process.env.SHOTS ?? '/tmp/claude-0/s/464126820108/scratchpad/shots/fuel'
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
+const SEED_HOUR = process.env.SEED_HOUR ? Number(process.env.SEED_HOUR) : null
 const VIEWPORT = { width: 412, height: 915 }
 
 mkdirSync(SHOTS, { recursive: true })
@@ -170,11 +173,16 @@ const settle = (ms = 600) => page.waitForTimeout(ms)
 /** Replace everything in the database: the demo data set, or nothing at all. */
 async function reset(kind) {
   await page.goto(BASE_URL + '/fuel', { waitUntil: 'networkidle' })
-  await page.evaluate(async (which) => {
-    const seed = await import('/src/data/seed/index.ts')
-    if (which === 'demo') await seed.seedDemoData()
-    else await seed.clearAllData()
-  }, kind)
+  await page.evaluate(
+    async ({ which, hour }) => {
+      const seed = await import('/src/data/seed/index.ts')
+      if (which !== 'demo') return seed.clearAllData()
+      const now = new Date()
+      if (hour !== null) now.setHours(hour, 30, 0, 0)
+      return seed.seedDemoData({ now: now.getTime() })
+    },
+    { which: kind, hour: SEED_HOUR },
+  )
 }
 
 /** Run a function against the data layer inside the page: `fn(repos, dates, arg)`. */
@@ -290,7 +298,9 @@ async function diary() {
   await weekDay(yesterday.label).tap()
   await settle(900)
   await fullShot('02-diary-yesterday')
-  check('yesterday has logged entries', (await page.locator('[data-entry]').count()) >= 6, `${await page.locator('[data-entry]').count()} entries`)
+  // The demo data leaves the odd day unlogged, so compare with what is stored rather than expect a number.
+  const stored = await data(async ({ nutritionRepo }, { toDay, addDays }) => (await nutritionRepo.entriesForDay(addDays(toDay(), -1))).length)
+  check("yesterday shows what was logged", (await page.locator('[data-entry]').count()) === stored, `${await page.locator('[data-entry]').count()} of ${stored}`)
   const ring = await energyRing().getAttribute('aria-label')
   check('yesterday shows energy against the target', /of [\d,]+ kcal eaten/.test(ring ?? ''), ring ?? '')
   check('a way back to today is offered', (await page.getByRole('button', { name: 'Back to today' }).count()) === 1)
@@ -727,6 +737,11 @@ async function waterAndSupplements() {
   await list.scrollIntoViewIfNeeded()
   const creatine = list.locator('[data-supplement="Creatine monohydrate"]')
   const streak = async () => ((await creatine.locator('[aria-label$="day streak"]').count()) ? number(await creatine.locator('[aria-label$="day streak"]').getAttribute('aria-label')) : 0)
+  // Later in the day the demo data has it ticked already: start from unticked.
+  if ((await creatine.locator('[role="checkbox"]').getAttribute('aria-checked')) === 'true') {
+    await creatine.locator('[role="checkbox"]').tap()
+    await settle(700)
+  }
   const streakBefore = await streak()
   await creatine.locator('[role="checkbox"]').tap()
   await settle(800)
@@ -810,12 +825,18 @@ async function meals() {
   await page.getByRole('button', { name: 'Yesterday' }).tap()
   await settle(800)
   await shot('44-copy-yesterday')
-  await sheet().getByRole('button', { name: 'Copy breakfast' }).tap()
-  await settle(900)
-  check("yesterday's breakfast is copied", yesterdays > 0 && (await entriesOn('breakfast')) === breakfastBefore + yesterdays, `${breakfastBefore} + ${yesterdays} -> ${await entriesOn('breakfast')}`)
-  await page.getByRole('button', { name: 'Undo' }).last().tap()
-  await settle(800)
-  check('a copy can be undone', (await entriesOn('breakfast')) === breakfastBefore, `${await entriesOn('breakfast')}`)
+  if (yesterdays > 0) {
+    await sheet().getByRole('button', { name: 'Copy breakfast' }).tap()
+    await settle(900)
+    check("yesterday's breakfast is copied", (await entriesOn('breakfast')) === breakfastBefore + yesterdays, `${breakfastBefore} + ${yesterdays} -> ${await entriesOn('breakfast')}`)
+    await page.getByRole('button', { name: 'Undo' }).last().tap()
+    await settle(800)
+    check('a copy can be undone', (await entriesOn('breakfast')) === breakfastBefore, `${await entriesOn('breakfast')}`)
+  } else {
+    // The demo data happens to have no breakfast yesterday: the sheet says so instead.
+    check('a day with nothing to copy says so', (await sheet().getByRole('button', { name: 'Copy breakfast' }).count()) === 0)
+  }
+  await dismissSheets()
   await dismissToasts()
 }
 

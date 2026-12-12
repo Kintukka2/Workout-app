@@ -11,14 +11,15 @@ import { ProgressBar } from '@/ui/ProgressBar'
 import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
 import { findAdded, LEVEL_LABELS } from './programs'
+import { useLastKnown } from './useLastKnown'
 
 /**
  * The built-in programs, each marked when it has been added or is the one
  * running, followed by any other programs the user holds.
  */
 export function ProgramsTab() {
-  const programs = usePrograms()
-  const active = useActiveProgram()
+  const programs = useLastKnown('programs', usePrograms())
+  const active = useLastKnown('activeProgram', useActiveProgram())
 
   const others = useMemo(() => {
     const templateIds = new Set(PROGRAM_TEMPLATES.map((template) => template.id))

@@ -4,6 +4,12 @@ import { foldersRepo, programsRepo, routinesRepo } from '@/data/repos'
 import { resetDb } from '@/test/db'
 import { addProgram, findAdded, programSuits, removeProgram, viewOfProgram, viewOfTemplate, weekNote } from './programs'
 
+const fmt = {
+  weight: (kg: number) => `${kg} kg`,
+  duration: (sec: number) => `${sec}s`,
+  distance: (m: number) => `${m} m`,
+}
+
 beforeEach(async () => {
   await resetDb()
 })
@@ -33,11 +39,13 @@ describe('viewOfTemplate', () => {
     expect(view.routines[0]?.exercises[0]?.text).toBe('5 × 5')
   })
 
-  it('writes a plain set count for timed exercises', () => {
+  it('reads timed exercises in seconds when it knows the exercise, and as a set count when it does not', () => {
     const template = getProgramTemplate('full-body-3')
     if (!template) throw new Error('template missing')
-    const plank = viewOfTemplate(template).routines[0]?.exercises.find((item) => item.exerciseId === 'plank')
-    expect(plank?.text).toBe('3 sets')
+    const plankOf = (view: ReturnType<typeof viewOfTemplate>) => view.routines[0]?.exercises.find((item) => item.exerciseId === 'plank')
+    expect(plankOf(viewOfTemplate(template))?.text).toBe('3 sets')
+    const index = new Map([['plank', { tracking: 'duration' as const }]])
+    expect(plankOf(viewOfTemplate(template, index, fmt))?.text).toBe('3 × 45s')
   })
 
   it('has a note on who every built-in program suits', () => {
@@ -78,6 +86,10 @@ describe('adding and removing a program', () => {
     expect(view.weeks[3]).toMatchObject({ deload: true, intensity: 0.9, setDelta: -1 })
     expect(view.routines[0]).toMatchObject({ name: 'Upper A', routineId: routines[0]?.id })
     expect(view.routines[0]?.exercises[0]).toEqual({ exerciseId: 'barbell-bench-press', text: '4 × 6–8', warmups: 2 })
+    // With the library at hand, a stored routine reads the same way the routine screen writes it.
+    const hanging = routines[1]?.exercises.at(-1)
+    const index = new Map([[hanging?.exerciseId ?? '', { tracking: 'bodyweight_reps' as const }]])
+    expect(viewOfProgram(program, routines, index, fmt).routines[1]?.exercises.at(-1)?.text).toBe('3 × 8–15')
     expect(findAdded([program], 'upper-lower-4')).toBe(program)
     expect(findAdded([program], 'full-body-3')).toBeUndefined()
   })

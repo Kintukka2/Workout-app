@@ -161,7 +161,9 @@ export function Component() {
               ? 'Choose a sex: the formula differs.'
               : complete
                 ? 'These measurements do not fit the formula. Check the tape: the waist has to be larger than the neck.'
-                : `Enter height, neck and waist${sex === 'female' ? ', and hips' : ''}.`
+                : sex === 'female'
+                  ? 'Enter height, neck, waist and hips.'
+                  : 'Enter height, neck and waist.'
         }
       >
         {sex && scale && percent !== undefined ? (

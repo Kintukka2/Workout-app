@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useNextProgramSession, useRoutines, useSettings, useWorkoutDays, useWorkouts } from '@/data/hooks'
 import type { Routine } from '@/data/types'
-import { startOfWeek } from '@/domain/dates'
+import { addDays, startOfWeek } from '@/domain/dates'
 import { ExerciseLibrary } from '@/features/exercises/ExercisePicker'
 import { useIsWorkoutActive, useUiPref } from '@/state'
 import { Button } from '@/ui/Button'
@@ -13,6 +13,7 @@ import { useToday } from '@/ui/useToday'
 import { NextUpCard } from './NextUpCard'
 import { ProgramsTab } from './ProgramsTab'
 import { RoutinesTab } from './RoutinesTab'
+import { useLastKnown } from './useLastKnown'
 import { useWorkoutStarter } from './useWorkoutStarter'
 
 type TrainTab = 'routines' | 'programs' | 'exercises'
@@ -28,8 +29,9 @@ const isTab = (value: string | null): value is TrainTab => TABS.some((tab) => ta
 /** Height of the pinned tab list, in pixels: what the library pins itself under. */
 const TAB_LIST_HEIGHT = 49
 
-/** How far back the rotation and the typical lengths look. */
+/** How far back the rotation and the typical lengths look: this many workouts, within this many days. */
 const RECENT_WORKOUTS = 60
+const RECENT_DAYS = 180
 
 /**
  * `/train`: what to do next, then routines, programs and the exercise library
@@ -54,15 +56,16 @@ export function Component() {
   const sessionsThisWeek = useWorkoutDays({ from: weekStart, to: today })?.length
   const target = settings.profile.trainingDaysPerWeek
 
-  const routines = useRoutines()
-  const workouts = useWorkouts({ limit: RECENT_WORKOUTS })
+  // Kept across visits, so returning to the tab shows it as it was rather than loading again.
+  const routines = useLastKnown('routines', useRoutines())
+  const workouts = useLastKnown('workouts', useWorkouts({ from: addDays(today, -RECENT_DAYS), limit: RECENT_WORKOUTS }))
   const starter = useWorkoutStarter()
   const workoutActive = useIsWorkoutActive()
   const current = isTab(requested) ? requested : tab
 
   // The routine that is the running program's next day starts as that day,
   // so the program moves on and the week's changes apply.
-  const programDay = useNextProgramSession()
+  const programDay = useLastKnown('programDay', useNextProgramSession())
   const programRoutineId = programDay?.routine?.id
   const startRoutine = (routine: Routine) => {
     if (programDay && routine.id === programRoutineId) void starter.startProgramSession(programDay.day.name || routine.name)
@@ -75,7 +78,7 @@ export function Component() {
       title="Train"
       eyebrow={sessionsThisWeek === undefined ? 'This week' : `This week · ${sessionsThisWeek} of ${target} sessions`}
     >
-      <NextUpCard routines={routines} workouts={workouts} starter={starter} />
+      <NextUpCard routines={routines} workouts={workouts} session={programDay} starter={starter} />
 
       {routines && routines.length > 0 && !workoutActive ? (
         <Button

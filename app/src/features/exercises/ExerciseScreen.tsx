@@ -1,4 +1,4 @@
-import { Dumbbell, Ellipsis, EyeOff, Pencil, Star, Trash2 } from 'lucide-react'
+import { Dumbbell, Ellipsis, Eye, EyeOff, Pencil, Star, Trash2 } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useExerciseHistory, useSettings } from '@/data/hooks'
@@ -111,9 +111,11 @@ function ExerciseDetail({ exercise }: { exercise: Exercise }) {
     toast(favorite ? 'Removed from favourites' : 'Added to favourites')
   }
 
-  const hide = async () => {
-    await exercisesRepo.setHidden(exercise.id, true)
-    toast.undo('Hidden from the library and the picker', () => void exercisesRepo.setHidden(exercise.id, false))
+  const hidden = meta?.hidden === true
+  const toggleHidden = async () => {
+    await exercisesRepo.setHidden(exercise.id, !hidden)
+    if (hidden) toast('Back in the library and the picker')
+    else toast.undo('Hidden from the library and the picker', () => void exercisesRepo.setHidden(exercise.id, false))
   }
 
   const saveEdit = async (input: CustomExerciseInput) => {
@@ -191,12 +193,12 @@ function ExerciseDetail({ exercise }: { exercise: Exercise }) {
             />
           ) : null}
           <MenuItem
-            icon={<EyeOff />}
-            label="Hide from the library"
-            description="It stays in your history and routines."
+            icon={hidden ? <Eye /> : <EyeOff />}
+            label={hidden ? 'Show in the library' : 'Hide from the library'}
+            description={hidden ? 'It is hidden from the library and the picker now.' : 'It stays in your history and routines.'}
             onSelect={() => {
               setMenuOpen(false)
-              void hide()
+              void toggleHidden()
             }}
           />
           {exercise.isCustom ? (

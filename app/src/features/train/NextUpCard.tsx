@@ -1,7 +1,7 @@
 import { ArrowUpRight, Play, Plus } from 'lucide-react'
 import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { useNextProgramSession } from '@/data/hooks'
+import type { ProgramSession } from '@/data/repos'
 import type { Routine, Workout } from '@/data/types'
 import { programProgress } from '@/domain/program'
 import { MuscleFigure } from '@/features/exercises/ExercisePicker'
@@ -24,6 +24,8 @@ export interface NextUpCardProps {
   routines: Routine[] | undefined
   /** Recent finished workouts, for the rotation and for typical lengths; `undefined` while loading. */
   workouts: Workout[] | undefined
+  /** The running program's next session: `null` when no program is running, `undefined` while loading. */
+  session: ProgramSession | null | undefined
   starter: WorkoutStarter
 }
 
@@ -33,9 +35,8 @@ export interface NextUpCardProps {
  * program, the routine whose turn it is, or a quick start when there are no
  * routines yet.
  */
-export function NextUpCard({ routines, workouts, starter }: NextUpCardProps) {
+export function NextUpCard({ routines, workouts, session, starter }: NextUpCardProps) {
   const active = useIsWorkoutActive()
-  const session = useNextProgramSession()
   const rotation = useMemo(
     () => (routines && workouts ? suggestNextRoutine(routines, workouts) : undefined),
     [routines, workouts],

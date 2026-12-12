@@ -22,6 +22,8 @@ function useLiveStatus(): Record<string, string | undefined> {
   if (timer.status === 'running' || timer.status === 'paused') {
     const state = stateAt(timer.phases, timerElapsedMs(timer, now))
     timerText = timer.status === 'paused' ? 'Paused' : formatTimer(secondsLeft(state.totalRemainingMs))
+  } else if (timer.status === 'done') {
+    timerText = 'Finished'
   }
   let stopwatchText: string | undefined
   if (stopwatch.status === 'running') stopwatchText = formatTimer(Math.floor(stopwatchElapsedMs(stopwatch, now) / 1000))

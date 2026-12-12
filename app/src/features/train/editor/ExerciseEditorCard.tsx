@@ -166,63 +166,58 @@ function Details({ entry, partners, onChange, onEditSet, onEditRest, onEditProgr
         />
       </div>
 
-      <div role="table" aria-label="Planned sets">
-        <div role="row" className={cn('grid items-center gap-2 px-1 pb-1.5', columns)}>
-          <span role="columnheader" className="tick">
-            Set
-          </span>
-          <span role="columnheader" className="tick">
-            {targetHeading}
-          </span>
-          {weighted ? (
-            <span role="columnheader" className="tick">
-              {weightHeading}
-            </span>
-          ) : null}
-          <span role="columnheader" className="tick">
-            RPE
-          </span>
+      <div data-testid="planned-sets">
+        <div aria-hidden className={cn('grid items-center gap-2 px-1 pb-1.5', columns)}>
+          <span className="tick">Set</span>
+          <span className="tick">{targetHeading}</span>
+          {weighted ? <span className="tick">{weightHeading}</span> : null}
+          <span className="tick">RPE</span>
           <span />
         </div>
-        {entry.sets.map((set, index) => (
-          <button
-            key={set.id}
-            type="button"
-            role="row"
-            aria-label={`Edit set ${labels[index]}`}
-            onClick={() => {
-              haptics.tap()
-              onEditSet(set.id)
-            }}
-            className={cn(
-              'grid min-h-12 w-full items-center gap-2 rounded-sm border-t border-line px-1 text-left',
-              'transition-colors duration-(--dur-base) ease-out active:bg-white/5',
-              columns,
-            )}
-          >
-            <span
-              role="cell"
-              className={cn(
-                'grid size-6 place-items-center rounded-full font-mono text-label font-medium',
-                set.type === 'normal' ? 'bg-white/8 text-fg' : 'border border-line-strong text-fg-2',
-              )}
-            >
-              {labels[index]}
-            </span>
-            <span role="cell" className="truncate text-base text-fg">
-              {setTargetText(set, tracking, fmt) ?? <span className="text-fg-2">–</span>}
-            </span>
-            {weighted ? (
-              <span role="cell" className={cn('truncate text-base', set.targetWeightKg !== undefined ? 'text-fg' : 'text-fg-2')}>
-                {weightText(set)}
-              </span>
-            ) : null}
-            <span role="cell" className={cn('text-base', set.targetRpe !== undefined ? 'text-fg' : 'text-fg-2')}>
-              {set.targetRpe ?? '–'}
-            </span>
-            <ChevronRight aria-hidden className="size-4 text-fg-3" />
-          </button>
-        ))}
+        <ul aria-label="Planned sets">
+          {entry.sets.map((set, index) => {
+            const target = setTargetText(set, tracking, fmt)
+            return (
+              <li key={set.id}>
+                <button
+                  type="button"
+                  aria-label={[
+                    `Edit set ${labels[index]}`,
+                    target ?? 'no target',
+                    weighted ? `weight ${weightText(set)}` : undefined,
+                    set.targetRpe !== undefined ? `RPE ${set.targetRpe}` : undefined,
+                  ]
+                    .filter((part) => part !== undefined)
+                    .join(', ')}
+                  onClick={() => {
+                    haptics.tap()
+                    onEditSet(set.id)
+                  }}
+                  className={cn(
+                    'grid min-h-12 w-full items-center gap-2 rounded-sm border-t border-line px-1 text-left',
+                    'transition-colors duration-(--dur-base) ease-out active:bg-white/5',
+                    columns,
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'grid size-6 place-items-center rounded-full font-mono text-label font-medium',
+                      set.type === 'normal' ? 'bg-white/8 text-fg' : 'border border-line-strong text-fg-2',
+                    )}
+                  >
+                    {labels[index]}
+                  </span>
+                  <span className={cn('truncate text-base', target ? 'text-fg' : 'text-fg-2')}>{target ?? '–'}</span>
+                  {weighted ? (
+                    <span className={cn('truncate text-base', set.targetWeightKg !== undefined ? 'text-fg' : 'text-fg-2')}>{weightText(set)}</span>
+                  ) : null}
+                  <span className={cn('text-base', set.targetRpe !== undefined ? 'text-fg' : 'text-fg-2')}>{set.targetRpe ?? '–'}</span>
+                  <ChevronRight aria-hidden className="size-4 text-fg-3" />
+                </button>
+              </li>
+            )
+          })}
+        </ul>
       </div>
 
       <div className="-mx-1 flex flex-col">

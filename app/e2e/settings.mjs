@@ -52,8 +52,11 @@ page.setDefaultTimeout(30_000)
 const cdp = await context.newCDPSession(page)
 
 const problems = []
+/** Console warnings: reported at the end, but they do not fail the run. */
+const warnings = new Set()
 page.on('console', (message) => {
   if (message.type() === 'error') problems.push(`console.error: ${message.text()}`)
+  else if (message.type() === 'warning') warnings.add(message.text().slice(0, 300))
 })
 page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`))
 
@@ -110,6 +113,17 @@ const settings = () =>
     return settingsRepo.get()
   })
 
+/** A finger dragging from one point to another; `lift()` ends the touch. */
+async function drag(x0, y0, x1, y1, steps = 10) {
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] })
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t }] })
+    await page.waitForTimeout(16)
+  }
+}
+const lift = () => cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+
 const sheet = () => page.getByRole('dialog').last()
 const closeSheet = async () => {
   await page.keyboard.press('Escape')
@@ -137,6 +151,15 @@ if (runs('sections')) {
   check('settings list shows its groups', (await page.getByRole('link', { name: /Units and formats/ }).count()) === 1)
   check('no backup pill on an empty app', (await page.getByText('Backup due').count()) === 0)
   await fullShot('01-settings-empty')
+
+  // Height in centimetres first, while the app is metric.
+  await open('/settings/profile')
+  await fullShot('01b-profile-empty')
+  await page.getByRole('button', { name: /^Height/ }).tap()
+  await settle(500)
+  await keypad('181')
+  check('height in centimetres', (await settings()).profile.heightCm === 181 && (await page.getByText('181 cm').count()) === 1)
+  await open('/settings')
 
   // Units: pounds and inches, 12-hour clock, Sunday weeks.
   await page.getByRole('link', { name: /Units and formats/ }).tap()
@@ -208,7 +231,18 @@ if (runs('sections')) {
   await shot('08-training-step-sheet')
   await sheet().getByRole('option', { name: /^2\.5 lb/ }).tap()
   await settle(600)
+  // Changing the 1RM formula saves it and recalculates the records.
+  await page.getByRole('button', { name: /Estimated 1RM/ }).tap()
+  await settle(500)
+  await sheet().getByRole('option', { name: /Brzycki/ }).tap()
+  await page.getByText('Records recalculated').waitFor()
+  await page.getByRole('button', { name: /Default rule/ }).tap()
+  await settle(500)
+  await sheet().getByRole('option', { name: /RPE target/ }).tap()
+  await settle(500)
   stored = await settings()
+  check('1RM formula stored', stored.e1rmFormula === 'brzycki')
+  check('progression rule stored with its target', stored.defaultProgression.kind === 'rpe' && stored.defaultProgression.targetRpe === 8, JSON.stringify(stored.defaultProgression))
   check('rest times stored', stored.restTimer.defaultSec === 180 && stored.restTimer.warmupSec === 0)
   check('RPE switched off', stored.showRpe === false)
   check('dumbbell step stored in kg', Math.abs(stored.equipment.incrementsKg.dumbbell - 1.134) < 0.001, JSON.stringify(stored.equipment.incrementsKg))
@@ -237,6 +271,41 @@ if (runs('sections')) {
   check('bar added', stored.equipment.bars.some((bar) => bar.name === 'Safety squat bar' && bar.weightKg === 32))
   check('plate count stepped by a pair', stored.equipment.plates.find((p) => Math.abs(p.weightKg - 45.359) < 0.01)?.count === 4)
   await fullShot('11-equipment')
+
+  // Swipe a plate size away, then take it back.
+  await page.locator('[data-sonner-toast]').first().waitFor({ state: 'detached', timeout: 15_000 }).catch(() => {})
+  const plateRow = page.getByText('45.36 kg', { exact: true })
+  await plateRow.scrollIntoViewIfNeeded()
+  let box = await plateRow.boundingBox()
+  await drag(box.x + 180, box.y + 10, box.x + 40, box.y + 12)
+  await lift()
+  await settle(500)
+  await shot('11b-equipment-swipe')
+  await page.getByRole('button', { name: 'Remove', exact: true }).tap()
+  await settle(700)
+  check('a swiped plate size is removed', !(await settings()).equipment.plates.some((p) => Math.abs(p.weightKg - 45.359) < 0.01))
+  await page.locator('[data-sonner-toast]').getByRole('button', { name: 'Undo' }).tap()
+  await settle(600)
+  check('and Undo brings it back', (await settings()).equipment.plates.some((p) => Math.abs(p.weightKg - 45.359) < 0.01))
+  // Edit a bar, then remove it and undo.
+  await page.getByRole('button', { name: /^Safety squat bar/ }).tap()
+  await settle(500)
+  await sheet().getByLabel('Weight').fill('30')
+  await sheet().getByRole('switch', { name: /Default bar/ }).tap()
+  await sheet().getByRole('button', { name: 'Save' }).tap()
+  await settle(600)
+  stored = await settings()
+  const safety = stored.equipment.bars.find((bar) => bar.name === 'Safety squat bar')
+  check('a bar can be edited and made the default', safety?.weightKg === 30 && stored.equipment.defaultBarId === safety?.id)
+  await page.getByRole('button', { name: /^Safety squat bar/ }).tap()
+  await settle(500)
+  await sheet().getByRole('button', { name: 'Remove this bar' }).tap()
+  await settle(700)
+  stored = await settings()
+  check('removing the default bar hands the default on', !stored.equipment.bars.some((bar) => bar.name === 'Safety squat bar') && stored.equipment.bars.some((bar) => bar.id === stored.equipment.defaultBarId))
+  await page.locator('[data-sonner-toast]').getByRole('button', { name: 'Undo' }).tap()
+  await settle(600)
+  check('and Undo restores the bar as it was', (await settings()).equipment.defaultBarId === safety?.id)
 
   // Feedback: the switches reach the modules straight away.
   await open('/settings/feedback')
@@ -273,7 +342,29 @@ if (runs('sections')) {
 
   await open('/settings/install')
   check('install steps are shown', (await page.getByText('Add to Home screen').count()) > 0)
+  check('no install button until the browser offers one', (await page.getByRole('button', { name: 'Install SOMA' }).count()) === 0)
   await fullShot('14-install')
+  // The browser's offer, as Chrome on Android makes it: the event is kept and becomes a button.
+  await page.evaluate(() => {
+    const offer = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+      prompt: async () => {
+        window.__prompted = true
+      },
+      userChoice: Promise.resolve({ outcome: 'accepted', platform: 'web' }),
+    })
+    window.dispatchEvent(offer)
+    window.__offerKept = offer.defaultPrevented
+  })
+  await settle(500)
+  check('the install offer is kept for this screen', await page.evaluate(() => window.__offerKept === true))
+  check('and becomes a button', await page.getByRole('button', { name: 'Install SOMA' }).isVisible())
+  await fullShot('14b-install-offered')
+  await page.getByRole('button', { name: 'Install SOMA' }).tap()
+  await page.getByText('SOMA is being installed').waitFor()
+  check('the button shows the browser prompt', await page.evaluate(() => window.__prompted === true))
+  await settle(500)
+  check('the screen then says it is installed', (await page.getByText('SOMA is installed').count()) === 1)
+  await fullShot('14c-install-done')
 
   await open('/settings/nowhere')
   check('unknown section says so', await page.getByText('There is no such section').isVisible())
@@ -583,6 +674,34 @@ if (runs('backup')) {
   await page.getByTestId('import-finish').tap()
   await page.waitForURL('**/settings/data')
   await settle(700)
+  // The same file again, merged: nothing is doubled, and nothing asks for confirmation.
+  await page.getByRole('link', { name: /Restore a backup/ }).tap()
+  await page.waitForURL('**/settings/data/import/backup')
+  await settle(500)
+  await chooseFile(backupDownload.suggestedFilename(), backupText, 'application/json')
+  await page.getByTestId('backup-counts').waitFor()
+  await settle(500)
+  check('replacing data that is there is warned about', (await page.getByTestId('restore-warning').count()) === 1)
+  await page.getByTestId('import-commit').tap()
+  await settle(500)
+  check('and has to be confirmed', await page.getByRole('alertdialog').getByText('Erase this device and load the backup?').isVisible())
+  await shot('49b-restore-replace-confirm')
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).tap()
+  await settle(500)
+  await page.getByRole('radio', { name: /^Merge/ }).tap()
+  await settle(300)
+  check('merging carries no warning', (await page.getByTestId('restore-warning').count()) === 0)
+  await page.getByTestId('import-commit').tap()
+  await page.getByTestId('restored-counts').waitFor()
+  await settle(900)
+  const merged = await counts()
+  const changed = Object.keys(before).filter((name) => before[name] !== merged[name])
+  check('merging the same backup doubles nothing', changed.length === 0, changed.map((n) => `${n}: ${before[n]} -> ${merged[n]}`).join(', '))
+  await fullShot('49c-restore-merged')
+  await page.getByTestId('import-finish').tap()
+  await page.waitForURL('**/settings/data')
+  await settle(700)
+
   const settingsAfter = await settings()
   const same = (pick) => JSON.stringify(pick(settingsAfter)) === JSON.stringify(pick(settingsBefore))
   check(
@@ -596,14 +715,20 @@ if (runs('backup')) {
 
 if (runs('demo')) {
   await open('/settings/data')
-  // Start from an empty database so the demo set is the only thing in it.
+  // Start from a database with one entry of the user's own, so loading the demo set has something to replace.
   await page.evaluate(async () => {
     const { clearAllData } = await import('/src/data/seed/index.ts')
+    const { bodyRepo } = await import('/src/data/repos/body.ts')
     await clearAllData()
+    await bodyRepo.logWeight(80)
   })
   await open('/settings/data')
 
   await page.getByRole('button', { name: /Load demo data/ }).tap()
+  await settle(500)
+  check('loading demo data over real data asks first', await page.getByRole('alertdialog').getByText('Replace everything with demo data?').isVisible())
+  await shot('59-demo-confirm')
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Replace' }).tap()
   await page.getByTestId('demo-banner').waitFor({ timeout: 60_000 })
   await settle(900)
   let now = await counts()
@@ -674,6 +799,10 @@ await browser.close()
 
 console.log(`${saved.length} screenshots in ${SHOTS}`)
 console.log(`${passed} checks passed.`)
+if (warnings.size) {
+  console.log(`\n${warnings.size} console warning(s):`)
+  for (const warning of warnings) console.log('  ' + warning)
+}
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`)
   for (const problem of problems) console.error('  ' + problem)

@@ -4,12 +4,13 @@
  *
  * - the in-app "reduce motion" switch, remembered in localStorage like the
  *   haptics and sound switches, and its stylesheet;
- * - the listener that keeps the browser's install offer for the Install screen.
+ * - the listener that keeps the browser's install offer for the Install screen;
+ * - for an installed app, the request that its storage be kept.
  *
  * Imported for its side effects by `routes.tsx`, which the router loads at
  * start, and by `useApplyPreferences()`. Keep it tiny: no database, no UI.
  */
-import './install/installPrompt'
+import { isStandalone } from './install/installPrompt'
 import './motion.css'
 
 const MOTION_STORAGE_KEY = 'soma.motion'
@@ -41,3 +42,21 @@ export function applyReducedMotion(reduce: boolean): void {
 export function isReducedMotionApplied(): boolean {
   return typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduce'
 }
+
+/**
+ * An app opened from the home screen asks the browser to keep its storage.
+ * Chrome grants that to installed apps without a prompt, so the data is no
+ * longer the browser's to clear when the device runs low on space. In a
+ * browser tab nothing is asked here: the Data screen has a button for it.
+ */
+async function keepStorageWhenInstalled(): Promise<void> {
+  try {
+    if (!isStandalone() || typeof navigator === 'undefined' || !navigator.storage?.persist) return
+    if (await navigator.storage.persisted()) return
+    await navigator.storage.persist()
+  } catch {
+    // Declined or unsupported: the app works the same, and the Data screen says where things stand.
+  }
+}
+
+void keepStorageWhenInstalled()

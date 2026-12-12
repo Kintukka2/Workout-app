@@ -4,16 +4,28 @@
  *   npm run dev -- --port 5182          (in another terminal)
  *   node e2e/workout.mjs
  *
- * With the demo data: starts a session from a routine, logs sets across two
- * exercises with the number pad, adds and removes a set, runs and skips a
- * rest timer, opens the sheets (coach, plates, options, rest, superset,
- * reorder), reloads mid-session, minimises to the mini-bar, finishes and
- * lands on the summary. Then, from an empty database: the start screen, an
- * empty session, every tracking type with the stopwatch, pounds, and a first
- * workout saved as a routine. Screenshots are taken at 412x915.
+ * Part 1, with the demo data: the start screen; a session started from a
+ * routine; the coach line (expand, apply); the previous-set ghost; RPE on and
+ * off; the number pad (type, step, Next through the row and on to the next
+ * set, the row kept in view); the plate calculator; ticking sets (haptic, tint,
+ * record badge, placeholders accepted, editing a ticked set); the rest timer
+ * (dock, plus and minus, sheet, skip, running out with its cue); a second
+ * exercise logged; a set added, swiped away and restored; notes; set types;
+ * rest per exercise; warm-up sets; a superset and its bracket; reordering by
+ * drag; a reload in the middle; the mini-bar; finishing, with the question
+ * about unticked sets; the summary (records, effort, notes, the routine
+ * update, the comparison with the last session); and the links that start a
+ * workout.
  *
- * It replaces the data of the dev server's origin with demo data and clears
- * it again at the end. Exits 1 when a check fails or the page logs an error.
+ * Part 2, from an empty database: the start screen and an empty session;
+ * exercises added through the picker; every tracking type; the stopwatch,
+ * across a reload; pounds; replacing and removing an exercise; discard; a
+ * first workout kept as a routine; and a summary that is not there.
+ *
+ * Screenshots are taken at 412x915. Vibrations, tones and wake-lock requests
+ * are recorded, since they cannot be seen. The script replaces the data of
+ * the dev server's origin with demo data and clears it again at the end.
+ * Exits 1 when a check fails or the page logs an error.
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5182
@@ -718,7 +730,6 @@ async function demoData() {
 
 async function emptyDatabase() {
   let workout
-  let box
   await withApp(async (app) => {
     await app.clearAllData()
   })

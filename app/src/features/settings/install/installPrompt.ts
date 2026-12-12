@@ -30,10 +30,12 @@ let installed = false
 let state: InstallState = { available: false, installed: false, standalone: false }
 const listeners = new Set<() => void>()
 
-function isStandalone(): boolean {
+/** True when the app runs from the home screen, in its own window. */
+export function isStandalone(): boolean {
   if (typeof window === 'undefined') return false
-  const iosStandalone = (navigator as Navigator & { standalone?: boolean }).standalone === true
-  return iosStandalone || window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches
+  if ((navigator as Navigator & { standalone?: boolean }).standalone === true) return true
+  if (typeof window.matchMedia !== 'function') return false
+  return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches
 }
 
 function publish(): void {
@@ -56,7 +58,7 @@ if (typeof window !== 'undefined') {
     installed = true
     publish()
   })
-  window.matchMedia('(display-mode: standalone)').addEventListener('change', publish)
+  if (typeof window.matchMedia === 'function') window.matchMedia('(display-mode: standalone)').addEventListener('change', publish)
   state = { available: false, installed: false, standalone: isStandalone() }
 }
 

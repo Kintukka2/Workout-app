@@ -36,6 +36,7 @@ import {
   type ProgramRoutineView,
   type ProgramView,
 } from './programs'
+import { useTargetFormatters } from './useEntrySuggestion'
 import { useWorkoutStarter } from './useWorkoutStarter'
 
 /**
@@ -49,6 +50,8 @@ export function Component() {
   const programs = usePrograms()
   const active = useActiveProgram()
   const routines = useRoutines({ includeArchived: true })
+  const index = useExerciseMap()
+  const fmt = useTargetFormatters()
 
   if (programs === undefined || active === undefined || routines === undefined) {
     return (
@@ -63,7 +66,7 @@ export function Component() {
   }
 
   const stored = programs.find((program) => program.id === id) ?? (template ? findAdded(programs, template.id) : undefined)
-  const view = stored ? viewOfProgram(stored, routines) : template ? viewOfTemplate(template) : undefined
+  const view = stored ? viewOfProgram(stored, routines, index, fmt) : template ? viewOfTemplate(template, index, fmt) : undefined
 
   if (!view) {
     return (

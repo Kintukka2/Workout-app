@@ -28,6 +28,7 @@ import { deleteFolder, deleteRoutine, duplicateRoutine } from './routineActions'
 import { RoutineCard } from './RoutineCard'
 import { typicalDurationSec } from './routineMath'
 import { FolderNameSheet, MoveSheet, ReorderSheet, type RoutineGroup } from './RoutineSheets'
+import { useLastKnown } from './useLastKnown'
 
 export interface RoutinesTabProps {
   /** Routines in display order; `undefined` while loading. */
@@ -50,7 +51,7 @@ export interface RoutinesTabProps {
  */
 export function RoutinesTab({ routines, workouts, onStart, startingId, onBrowsePrograms }: RoutinesTabProps) {
   const navigate = useNavigate()
-  const folders = useFolders()
+  const folders = useLastKnown('folders', useFolders())
 
   const [menuRoutine, setMenuRoutine] = useState<Routine | null>(null)
   const [movingRoutine, setMovingRoutine] = useState<Routine | null>(null)

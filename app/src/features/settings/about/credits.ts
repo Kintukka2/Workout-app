@@ -5,6 +5,9 @@
  * a condition of its licence and must stay visible to users. `LIBRARIES`
  * lists the main open-source packages the app is built from; the licence of
  * each is checked against the installed package in `credits.test.ts`.
+ *
+ * Only packages the app actually imports are listed. When a feature starts
+ * using another one (three.js is installed but unused so far), add it here.
  */
 
 /** The credit line that RepDB's licence requires to stay visible. Do not reword. */
@@ -88,10 +91,7 @@ export const LIBRARIES: readonly Library[] = [
   { name: 'dnd kit', pkg: '@dnd-kit/core', licence: 'MIT', use: 'Drag to reorder' },
   { name: 'TanStack Virtual', pkg: '@tanstack/react-virtual', licence: 'MIT', use: 'Long lists' },
   { name: 'D3 scale and shape', pkg: 'd3-scale', licence: 'ISC', use: 'Charts' },
-  { name: 'three.js', pkg: 'three', licence: 'MIT', use: '3D body view' },
-  { name: 'React Three Fiber', pkg: '@react-three/fiber', licence: 'MIT', use: '3D body view' },
   { name: 'canvas-confetti', pkg: 'canvas-confetti', licence: 'ISC', use: 'Record celebration' },
-  { name: 'fflate', pkg: 'fflate', licence: 'MIT', use: 'Compression' },
   { name: 'Vite', pkg: 'vite', licence: 'MIT', use: 'Build' },
   { name: 'Vite PWA', pkg: 'vite-plugin-pwa', licence: 'MIT', use: 'Offline and install' },
   { name: 'TypeScript', pkg: 'typescript', licence: 'Apache-2.0', use: 'Language' },

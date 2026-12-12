@@ -11,7 +11,7 @@ import { haptics } from '@/ui/haptics'
 import { IconButton } from '@/ui/IconButton'
 import { Num } from '@/ui/Num'
 import { Screen } from '@/ui/Screen'
-import { useSupersetLetters, type SupersetPosition } from '../lib/supersets'
+import { orderKey, supersetRuns, useSupersetLetters, type SupersetPosition } from '../lib/supersets'
 import { openSheet, usePad } from '../lib/ui'
 import { ExerciseCard } from './ExerciseCard'
 import { discardWorkout, finishWorkout, leaveLogger } from './finish'
@@ -22,39 +22,13 @@ import { SessionSheets } from './SessionSheets'
 /** Room left under the last control for the rest dock. */
 const DOCK_SPACE = 96
 
-interface Run {
-  /** Entry ids performed together, in order. One id when the entry is on its own. */
-  ids: string[]
-  superset: boolean
-}
-
-/** Consecutive entries of the same superset, so each group can be drawn as one bracket. */
-function runsOf(order: string): Run[] {
-  const runs: Run[] = []
-  let current: { key: string; run: Run } | undefined
-  for (const part of order === '' ? [] : order.split('|')) {
-    const [id = '', superset = ''] = part.split(':')
-    if (superset !== '' && current?.key === superset) {
-      current.run.ids.push(id)
-      continue
-    }
-    const run: Run = { ids: [id], superset: false }
-    runs.push(run)
-    current = superset === '' ? undefined : { key: superset, run }
-  }
-  for (const run of runs) run.superset = run.ids.length > 1
-  return runs
-}
-
 /** The live session: header, the exercises with their sets, and everything that floats over them. */
 export function ActiveSession() {
   const navigate = useNavigate()
   const scrollRef = useRef<HTMLDivElement>(null)
   // Ids and superset tags in order: changes only when the structure does, not when a set is logged.
-  const order = useActiveWorkout((state) =>
-    (state.workout?.exercises ?? []).map((entry) => `${entry.id}:${entry.supersetId ?? ''}`).join('|'),
-  )
-  const runs = useMemo(() => runsOf(order), [order])
+  const order = useActiveWorkout((state) => orderKey(state.workout?.exercises ?? []))
+  const runs = useMemo(() => supersetRuns(order), [order])
   const letters = useSupersetLetters()
   const padOpen = usePad((state) => state.open)
   const finishing = useRef(false)
@@ -155,7 +129,7 @@ export function ActiveSession() {
             {runs.length === 0 ? 'Add exercises' : 'Add exercise'}
           </Button>
           <div className="grid grid-cols-4 gap-2">
-            <ToolButton icon={ArrowUpDown} label="Reorder" disabled={order.split('|').length < 2} onPress={() => openSheet({ kind: 'reorder' })} />
+            <ToolButton icon={ArrowUpDown} label="Reorder" disabled={runs.reduce((count, run) => count + run.ids.length, 0) < 2} onPress={() => openSheet({ kind: 'reorder' })} />
             <ToolButton icon={StickyNote} label="Note" onPress={() => openSheet({ kind: 'session-note' })} />
             <ToolButton icon={Timer} label="Timer" onPress={() => openSheet({ kind: 'rest' })} />
             <ToolButton icon={Trash2} label="Discard" danger onPress={() => void discardWorkout(navigate)} />

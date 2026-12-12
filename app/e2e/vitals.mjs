@@ -9,8 +9,9 @@
  * Runs every screen at 412x915 on the demo data set and on an empty
  * database, adds a result by hand, imports a pathology PDF and completes a
  * check-in. The PDF is generated here with invented values (see
- * `syntheticReportPdf`). Screenshots go outside the repository. Exits 1 when
- * a check fails or the page logs an error.
+ * `syntheticReportPdf`, which imports the TypeScript fixture directly and so
+ * needs Node 22.18 or later). Screenshots go outside the repository. Exits 1
+ * when a check fails or the page logs an error.
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5186

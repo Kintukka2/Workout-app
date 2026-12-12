@@ -2,10 +2,14 @@
  * Programs as the Train tab shows them: one shape for a built-in template and
  * for a program the user has added, plus adding and removing one.
  */
+import { defaultSetTargets } from '@/data/builders'
 import type { ProgramTemplate } from '@/data/library/programs'
 import { foldersRepo, programsRepo, routinesRepo } from '@/data/repos'
-import type { ExperienceLevel, Program, ProgramWeek, Routine, SetTemplate, TrainingGoal } from '@/data/types'
-import { repRangeText } from './routineMath'
+import type { Exercise, ExperienceLevel, Program, ProgramWeek, Routine, SetTemplate, TrainingGoal } from '@/data/types'
+import { repRangeText, workingSetsText, type TargetFormatters } from './routineMath'
+
+/** Exercises by id, for telling timed work from rep work. */
+type ExerciseIndex = ReadonlyMap<string, Pick<Exercise, 'tracking' | 'mechanics'>>
 
 /** One exercise of a program day, reduced to what the schedule shows. */
 export interface ProgramExerciseView {
@@ -49,8 +53,19 @@ const workingText = (sets: number, min: number | undefined, max: number | undefi
   return range ? `${sets} × ${range}` : `${sets} ${sets === 1 ? 'set' : 'sets'}`
 }
 
-/** A built-in template, before it has been added. */
-export function viewOfTemplate(template: ProgramTemplate): ProgramView {
+/**
+ * A built-in template, before it has been added.
+ *
+ * @param index the exercise library, so that timed exercises read in seconds; without it they read as a set count
+ */
+export function viewOfTemplate(template: ProgramTemplate, index?: ExerciseIndex, fmt?: TargetFormatters): ProgramView {
+  const setsText = (count: number): string => `${count} ${count === 1 ? 'set' : 'sets'}`
+  const timedText = (exerciseId: string, count: number): string => {
+    // A template writes 0 reps for timed exercises: the hold comes from the library's defaults.
+    const exercise = index?.get(exerciseId)
+    const seconds = exercise ? defaultSetTargets(exercise).durationSec : undefined
+    return seconds !== undefined && fmt ? `${count} × ${fmt.duration(seconds)}` : setsText(count)
+  }
   const weeks: ProgramWeekView[] = []
   for (let index = 0; index < template.weeks; index++) {
     const pattern = template.schedule[index % template.schedule.length] ?? []
@@ -75,8 +90,7 @@ export function viewOfTemplate(template: ProgramTemplate): ProgramView {
       name: routine.name,
       exercises: routine.exercises.map((item) => ({
         exerciseId: item.exerciseId,
-        // A template writes 0 reps for timed exercises: the hold comes from the library's defaults.
-        text: item.repsMax > 0 ? workingText(item.sets, item.repsMin, item.repsMax) : `${item.sets} ${item.sets === 1 ? 'set' : 'sets'}`,
+        text: item.repsMax > 0 ? workingText(item.sets, item.repsMin, item.repsMax) : timedText(item.exerciseId, item.sets),
         warmups: item.warmups ?? 0,
       })),
     })),
@@ -86,8 +100,12 @@ export function viewOfTemplate(template: ProgramTemplate): ProgramView {
 
 const isWarmup = (set: SetTemplate): boolean => set.type === 'warmup'
 
-/** A program the user has added, with its routines as they are now. */
-export function viewOfProgram(program: Program, routines: readonly Routine[]): ProgramView {
+/**
+ * A program the user has added, with its routines as they are now.
+ *
+ * @param index the exercise library, so that timed exercises read in seconds
+ */
+export function viewOfProgram(program: Program, routines: readonly Routine[], index?: ExerciseIndex, fmt?: TargetFormatters): ProgramView {
   const byId = new Map(routines.map((routine) => [routine.id, routine]))
   const used: string[] = []
   for (const week of program.weeks) for (const day of week.days) if (!used.includes(day.routineId)) used.push(day.routineId)
@@ -102,9 +120,10 @@ export function viewOfProgram(program: Program, routines: readonly Routine[]): P
       exercises: (routine?.exercises ?? []).map((entry) => {
         const working = entry.sets.filter((set) => !isWarmup(set))
         const first = working[0]
+        const exercise = index?.get(entry.exerciseId)
         return {
           exerciseId: entry.exerciseId,
-          text: workingText(working.length, first?.repsMin, first?.repsMax),
+          text: exercise && fmt ? workingSetsText(entry.sets, exercise.tracking, fmt) : workingText(working.length, first?.repsMin, first?.repsMax),
           warmups: entry.sets.length - working.length,
         }
       }),

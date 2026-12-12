@@ -34,7 +34,7 @@ function useOfflineReady(): boolean | undefined {
 const BENEFITS: { icon: ReactNode; title: string; body: string }[] = [
   { icon: <Maximize2 />, title: 'Full screen', body: 'Opens from the home screen in its own window, without the address bar.' },
   { icon: <WifiOff />, title: 'Works offline', body: 'The app is kept on the device and starts without a connection.' },
-  { icon: <HardDrive />, title: 'Storage that stays', body: 'Chrome keeps the data of an installed app when the device runs low on space.' },
+  { icon: <HardDrive />, title: 'Storage that stays', body: 'Installed, SOMA asks the browser to keep its data even when the device runs low on space.' },
 ]
 
 /** `/settings/install`: how to put SOMA on the home screen, with the browser's own prompt when it offers one. */

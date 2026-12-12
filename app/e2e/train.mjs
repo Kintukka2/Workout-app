@@ -187,18 +187,26 @@ async function browseLibrary() {
   await shot('library-scrolled')
 
   // Opening an exercise and coming back finds the list where it was left.
+  // (A row in the middle of the screen, so that tapping it does not scroll.)
+  const middle = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('[data-testid="library-list"] a')]
+    return rows.findIndex((row) => row.getBoundingClientRect().top > 420)
+  })
+  const opened = (await libraryRows().nth(middle).innerText()).split('\n')[0]
   const leftAt = await page.evaluate(() => document.querySelector('.screen-body').scrollTop)
-  const opened = (await libraryRows().nth(6).innerText()).split('\n')[0]
-  await libraryRows().nth(6).tap()
+  await libraryRows().nth(middle).tap()
   await page.waitForURL('**/exercises/*')
   await wait(700)
   await page.getByRole('button', { name: 'Back' }).tap()
   await page.waitForURL('**/train')
   await libraryRows().first().waitFor()
-  await wait(900)
+  await wait(1200)
   const backAt = await page.evaluate(() => document.querySelector('.screen-body').scrollTop)
-  const stillThere = (await libraryRows().allInnerTexts()).some((text) => text.startsWith(opened))
-  check('the library keeps its place across a visit to an exercise', Math.abs(backAt - leftAt) < 4 && stillThere, `${leftAt} -> ${backAt}`)
+  const sameRow = await page.evaluate((name) => {
+    const row = [...document.querySelectorAll('[data-testid="library-list"] a')].find((item) => item.textContent.startsWith(name))
+    return row ? Math.round(row.getBoundingClientRect().top) : null
+  }, opened)
+  check('the library keeps its place across a visit to an exercise', Math.abs(backAt - leftAt) < 4 && sameRow !== null && sameRow > 400 && sameRow < 500, `${leftAt} -> ${backAt}, row at ${sameRow}`)
   await page.evaluate(() => (document.querySelector('.screen-body').scrollTop = 0))
   await wait(300)
 
@@ -433,7 +441,7 @@ async function buildRoutine(name, { customName }) {
   // Sets: one more working set, a wider rep range on all of them, a target weight and RPE.
   await page.getByRole('button', { name: 'Increase Working sets' }).tap()
   await wait(300)
-  await page.getByRole('row', { name: 'Edit set 1' }).tap()
+  await page.getByRole('button', { name: /^Edit set 1,/ }).tap()
   await wait(700)
   await page.getByRole('button', { name: 'Increase Highest reps' }).tap()
   await page.getByRole('button', { name: 'Increase Highest reps' }).tap()
@@ -451,7 +459,7 @@ async function buildRoutine(name, { customName }) {
   check('the keypad sets the target weight', /62\.5/.test(await page.getByRole('button', { name: /^Target weight: .* Edit$/ }).innerText()))
   await page.getByRole('button', { name: 'Done' }).tap()
   await wait(600)
-  const table = await page.getByRole('table', { name: 'Planned sets' }).innerText()
+  const table = await page.getByTestId('planned-sets').first().innerText()
   check('a set edit reaches every working set', (table.match(/6–12/g) ?? []).length === 4, table.replace(/\n/g, ' '))
 
   // Progression: linear with a 5 kg step, explained and previewed.

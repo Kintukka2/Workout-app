@@ -42,8 +42,11 @@ const page = await context.newPage()
 page.setDefaultTimeout(30_000)
 
 const problems = []
+/** Console warnings: reported at the end, but they do not fail the run. */
+const warnings = new Set()
 page.on('console', (message) => {
   if (message.type() === 'error') problems.push(`console.error: ${message.text()}`)
+  else if (message.type() === 'warning') warnings.add(message.text().slice(0, 300))
 })
 page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`))
 
@@ -206,6 +209,18 @@ await open('/settings/units')
 await page.getByRole('radiogroup', { name: 'Weight' }).getByRole('radio', { name: 'kg' }).tap()
 await settle(600)
 
+// RPE switched off in Settings: the 1RM calculator stops asking for it and reads sets as taken to failure.
+await open('/settings/training')
+await page.getByRole('switch', { name: /RPE/ }).tap()
+await settle(500)
+await open('/tools/one-rep-max')
+check('settings: RPE off removes the effort row', (await page.getByTestId('orm-effort').count()) === 0)
+// 120 kg x 3 to failure by Brzycki: 120 x 36 / 34 = 127.1.
+check('settings: and the estimate ignores the stored RPE', (await figure('orm-result')) === '127.1', await figure('orm-result'))
+await open('/settings/training')
+await page.getByRole('switch', { name: /RPE/ }).tap()
+await settle(500)
+
 // ── Warm-up ─────────────────────────────────────────────────────────────────
 
 await open('/tools/warm-up?kg=100')
@@ -252,6 +267,18 @@ await fullShot('12-rpe')
 
 await open('/tools/timer')
 check('timer: Tabata is 3:50', (await text('timer-total')) === '3:50', await text('timer-total'))
+// The speaker in the header is the app's sound switch.
+const soundOn = () =>
+  page.evaluate(async () => {
+    const { settingsRepo } = await import('/src/data/repos/settings.ts')
+    return (await settingsRepo.get()).sound
+  })
+await page.getByRole('button', { name: 'Mute the timer sounds' }).tap()
+await settle(400)
+check('timer: the speaker button mutes the app', (await soundOn()) === false && (await page.evaluate(() => localStorage.getItem('soma.sound'))) === 'off')
+await page.getByRole('button', { name: 'Turn the timer sounds on' }).tap()
+await settle(400)
+check('timer: and turns sound back on', (await soundOn()) === true)
 await shot('13-timer-tabata')
 await page.getByRole('radio', { name: 'EMOM' }).tap()
 await settle(400)
@@ -415,6 +442,8 @@ await fullShot('30-converter-speed')
 
 await open('/tools/1rm?kg=140&reps=3')
 check('aliases lead to the tool and keep the numbers', page.url().endsWith('/tools/one-rep-max?kg=140&reps=3'), page.url())
+await open('/tools/emom')
+check('the EMOM address opens the timer on EMOM', page.url().endsWith('/tools/timer?mode=emom') && (await text('timer-total')) === '10:00', page.url())
 await open('/tools/abacus')
 check('an unknown tool says so', await page.getByText('There is no such tool').isVisible())
 await shot('31-unknown-tool')
@@ -453,6 +482,10 @@ await browser.close()
 
 console.log(`${saved.length} screenshots in ${SHOTS}`)
 console.log(`${passed} checks passed.`)
+if (warnings.size) {
+  console.log(`\n${warnings.size} console warning(s):`)
+  for (const warning of warnings) console.log('  ' + warning)
+}
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`)
   for (const problem of problems) console.error('  ' + problem)

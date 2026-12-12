@@ -14,7 +14,6 @@ import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { muscleWork, workoutRecap, workoutRecords, type RecordEventLike } from './lib/summary'
 import { CELEBRATED_KEY, useRoutineOffer } from './lib/ui'
 import { Comparison, Hero, Muscles, Recap, Records, Reflection, RoutineSection } from './summary/sections'
-import './workout.css'
 
 /** What the logger hands over when it navigates here after a finish. */
 interface ArrivalState {

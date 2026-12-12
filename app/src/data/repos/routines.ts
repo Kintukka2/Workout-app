@@ -121,11 +121,16 @@ export const routinesRepo = {
     await db.routines.update(id, { archived, updatedAt: Date.now() })
   },
 
-  /** Save a finished workout as a new routine: same exercises, order and sets, performed values as targets. */
-  async createFromWorkout(workout: Pick<Workout, 'name' | 'exercises'>, name?: string): Promise<Routine> {
+  /**
+   * Save a finished workout as a new routine: same exercises, order and sets,
+   * performed values as targets. When the workout's end time is given, the
+   * routine counts as last performed then, rather than as never done.
+   */
+  async createFromWorkout(workout: Pick<Workout, 'name' | 'exercises'> & Partial<Pick<Workout, 'endedAt'>>, name?: string): Promise<Routine> {
     return routinesRepo.create({
       name: name ?? workout.name,
       exercises: routineExercisesFromWorkout(workout.exercises),
+      ...(workout.endedAt !== undefined ? { lastPerformedAt: workout.endedAt } : {}),
     })
   },
 

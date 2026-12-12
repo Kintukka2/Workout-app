@@ -7,6 +7,7 @@ import { describeDuration, durationParts } from '@/domain/dates'
 import { programTitle } from '@/domain/program'
 import type { MuscleRecovery } from '@/domain/recovery'
 import { formatDurationEstimate } from '@/domain/routineDuration'
+import { labelSets } from '@/domain/setLabels'
 import { useActiveWorkout, useElapsedSec, useNextSet, useWorkoutTotals } from '@/state'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
@@ -365,6 +366,11 @@ function Resume({ exercises, settings }: { exercises: ReadonlyMap<string, Exerci
   const startedAt = useActiveWorkout((s) => s.workout?.startedAt)
   const nextSet = useNextSet()
   const nextExerciseId = useActiveWorkout((s) => (nextSet ? s.workout?.exercises[nextSet.exerciseIndex]?.exerciseId : undefined))
+  // Named as the logger names it: "Set 3" counts working sets, warm-ups count on their own.
+  const nextSetName = useActiveWorkout((s) => {
+    const sets = nextSet ? s.workout?.exercises[nextSet.exerciseIndex]?.sets : undefined
+    return sets ? labelSets(sets)[nextSet?.setIndex ?? 0]?.name : undefined
+  })
   const totals = useWorkoutTotals()
   const unit = settings.units.weight
   const nextName = nextExerciseId ? (exercises.get(nextExerciseId)?.name ?? 'Unknown exercise') : undefined
@@ -407,7 +413,7 @@ function Resume({ exercises, settings }: { exercises: ReadonlyMap<string, Exerci
           className="mt-2.5"
         />
         <p className="mt-2.5 truncate text-sm text-fg-2">
-          {nextSet && nextName ? `Next: ${nextName}, set ${nextSet.setIndex + 1}` : totals.plannedSets > 0 ? 'Every planned set is done.' : 'No exercises added yet.'}
+          {nextSet && nextName ? `Next: ${nextName} · ${nextSetName ?? `Set ${nextSet.setIndex + 1}`}` : totals.plannedSets > 0 ? 'Every planned set is done.' : 'No exercises added yet.'}
         </p>
       </div>
 

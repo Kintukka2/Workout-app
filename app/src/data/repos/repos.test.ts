@@ -238,6 +238,10 @@ describe('routinesRepo and foldersRepo', () => {
     ])
     expect(routine.exercises[1]!.sets[0]).toMatchObject({ durationSec: 60 })
     expect((await routinesRepo.createFromWorkout(workout, 'Custom name')).name).toBe('Custom name')
+    // The routine was performed when the workout it came from ended.
+    expect(routine.lastPerformedAt).toBe(workout.endedAt)
+    const { endedAt: _endedAt, ...withoutEnd } = workout
+    expect((await routinesRepo.createFromWorkout(withoutEnd)).lastPerformedAt).toBeUndefined()
   })
 
   it('brings a routine in line with how a workout went', async () => {

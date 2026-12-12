@@ -6,7 +6,7 @@
  * Storage is SI (kg, metres, seconds). Everything here converts at the edge
  * and nothing reads settings: callers pass the units.
  */
-import type { DistanceUnit, EquipmentId, ExerciseMeta, SetType, TrackingType, WeightUnit, WorkoutSet } from '@/data/types'
+import type { DistanceUnit, EquipmentId, ExerciseMeta, TrackingType, WeightUnit, WorkoutSet } from '@/data/types'
 import { resolveIncrementKg } from '@/domain/progression'
 import { clamp, fromDisplayDistance, fromDisplayWeight, round, roundToStep, toDisplayDistance, toDisplayWeight } from '@/domain/units'
 import { formatNumber, formatTimer, formatWeight } from '@/ui/format'
@@ -430,31 +430,5 @@ export function describeSets(
 
 // --- naming sets -----------------------------------------------------------------
 
-/** Sets that are matched and numbered together. */
-export type SetKind = 'warmup' | 'drop' | 'work'
-
-export function kindOf(type: SetType): SetKind {
-  return type === 'warmup' ? 'warmup' : type === 'drop' ? 'drop' : 'work'
-}
-
-export interface SetLabel {
-  /** What the row's badge shows: the working-set number, or `W`, `D`, `F`. */
-  badge: string
-  /** Spoken and written name, unique within the exercise: `Set 2`, `Warm-up 1`, `Drop set 1`. */
-  name: string
-  /** Position among sets of the same kind, from 1. */
-  ordinal: number
-}
-
-/** Badges and names for the sets of one exercise. Working sets count 1, 2, 3; warm-ups and drops do not take a number. */
-export function labelSets(sets: readonly { type: SetType }[]): SetLabel[] {
-  const seen: Record<SetKind, number> = { warmup: 0, drop: 0, work: 0 }
-  return sets.map((set) => {
-    const kind = kindOf(set.type)
-    seen[kind] += 1
-    const ordinal = seen[kind]
-    if (kind === 'warmup') return { badge: 'W', name: `Warm-up ${ordinal}`, ordinal }
-    if (kind === 'drop') return { badge: 'D', name: `Drop set ${ordinal}`, ordinal }
-    return { badge: set.type === 'failure' ? 'F' : String(ordinal), name: `Set ${ordinal}`, ordinal }
-  })
-}
+// Shared with Today and the mini-bar: see @/domain/setLabels.
+export { kindOf, labelSets, type SetKind, type SetLabel } from '@/domain/setLabels'

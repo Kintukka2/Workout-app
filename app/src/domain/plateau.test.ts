@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { MS_PER_DAY } from './dates'
 import { deloadAdvice, detectPlateau, hardWeeksInARow, type PerformancePoint } from './plateau'

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { at, makeSet, makeWorkout, makeWorkoutExercise, resetFactoryIds } from '@/test/factories'
 import { exerciseHistory, historyEntry, toPastSessions, toPerformancePoints } from './history'
@@ -48,6 +49,23 @@ describe('historyEntry', () => {
   it('respects the tracking type', () => {
     const w = makeWorkout([makeWorkoutExercise('pullup', [makeSet(undefined, 10)])])
     expect(historyEntry(w, 'pullup', 'bodyweight_reps')).toMatchObject({ volumeKg: 0, topWeightKg: 0, bestE1rmKg: 0, reps: 10 })
+  })
+})
+
+describe('deload sessions', () => {
+  const light = makeWorkout([makeWorkoutExercise('bench', [[90, 5]])], { startedAt: at(2026, 1, 19), deload: true })
+
+  it('carries the flag into the history and the progression input', () => {
+    const history = exerciseHistory([...workouts(), light], 'bench')
+    expect(history.map((e) => e.deload ?? false)).toEqual([true, false, false])
+    expect(toPastSessions(history).map((s) => s.deload ?? false)).toEqual([true, false, false])
+    expect('deload' in history[1]!).toBe(false)
+  })
+
+  it('leaves lighter sessions out of performance series unless asked', () => {
+    const history = exerciseHistory([...workouts(), light], 'bench')
+    expect(toPerformancePoints(history)).toHaveLength(2)
+    expect(toPerformancePoints(history, 'bestE1rmKg', { includeDeloads: true })).toHaveLength(3)
   })
 })
 

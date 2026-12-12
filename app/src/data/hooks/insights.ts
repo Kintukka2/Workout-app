@@ -9,6 +9,7 @@ import { computeReadiness, type Readiness } from '@/domain/readiness'
 import { muscleRecovery, type MuscleRecovery } from '@/domain/recovery'
 import { consistency, weekStreak, type Consistency, type WeekStreak } from '@/domain/streaks'
 import { dailyLoad, weeklyVolume, type WeekVolume } from '@/domain/volume'
+import { useNow } from '@/state/useNow'
 import { db } from '../db'
 import { useLibrary } from '../library'
 import type { Day, MuscleId } from '../types'
@@ -38,18 +39,21 @@ export function useTrainingStreak(): { streak: WeekStreak; consistency: Consiste
 
 /**
  * Freshness of every muscle right now (0 just trained, 1 fresh), from the
- * last two weeks of workouts. Recomputed when workouts change and when
- * `now` changes; pass a coarse clock (for example one that ticks each
- * minute) to keep it moving while the screen stays open.
+ * last two weeks of workouts. Recomputed when workouts change and once a
+ * minute, so the numbers keep rising while the screen stays open. Pass `now`
+ * to compute it for a fixed moment instead.
  */
 export function useMuscleRecovery(now?: number): Record<MuscleId, MuscleRecovery> | undefined {
   const library = useLibrary()
-  const from = addDays(toDay(now ?? Date.now()), -14)
+  // Without a clock from the caller, keep our own that ticks once a minute.
+  const clock = useNow(60_000, now === undefined)
+  const at = now ?? clock
+  const from = addDays(toDay(at), -14)
   const workouts = useLive(() => db.workouts.where('day').aboveOrEqual(from).toArray(), ['recoveryWorkouts', from])
   return useMemo(() => {
     if (!workouts || !library.ready) return undefined
-    return muscleRecovery(workouts, library.byId, now !== undefined ? { now } : {})
-  }, [workouts, library, now])
+    return muscleRecovery(workouts, library.byId, { now: at })
+  }, [workouts, library, at])
 }
 
 /**

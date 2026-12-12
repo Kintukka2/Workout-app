@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { Macros } from '@/data/types'
 import { addDays } from './dates'

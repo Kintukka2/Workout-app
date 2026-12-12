@@ -23,6 +23,7 @@ import {
   getLibrarySnapshot,
   getNameMatcher,
   getSearchEngine,
+  searchEngineFor,
   subscribeLibrary,
   type LibrarySnapshot,
 } from './store'
@@ -103,9 +104,15 @@ export function useLibraryReady(): boolean {
   return useLibrary().ready
 }
 
-function filtersKey(filters: ExerciseFilters | undefined): string {
-  if (!filters) return ''
-  return JSON.stringify(filters, (_key, value: unknown) => (value instanceof Set ? [...value].sort() : value))
+/**
+ * A copy of the filters that keeps its identity for as long as their content
+ * is the same, so callers can pass a fresh object literal on every render.
+ */
+function useStableFilters(filters: ExerciseFilters | undefined): ExerciseFilters | undefined {
+  const key = filters
+    ? JSON.stringify(filters, (_key, value: unknown) => (value instanceof Set ? [...value].sort() : value))
+    : ''
+  return useMemo(() => (key ? (JSON.parse(key) as ExerciseFilters) : undefined), [key])
 }
 
 /**
@@ -115,11 +122,10 @@ function filtersKey(filters: ExerciseFilters | undefined): string {
  */
 export function useExercises(filters?: ExerciseFilters): Exercise[] | undefined {
   const library = useLibrary()
-  const key = filtersKey(filters)
+  const stable = useStableFilters(filters)
   return useMemo(
-    () => (library.ready ? filterExercises(library.all, filters, library.meta) : undefined),
-    // `key` stands in for `filters`, which is usually a fresh object on every render.
-    [library, key],
+    () => (library.ready ? filterExercises(library.all, stable, library.meta) : undefined),
+    [library, stable],
   )
 }
 
@@ -143,11 +149,10 @@ export function useExerciseMap(): ReadonlyMap<string, Exercise> {
  */
 export function useExerciseSearch(query: string, filters?: ExerciseFilters): Exercise[] | undefined {
   const library = useLibrary()
-  const key = filtersKey(filters)
+  const stable = useStableFilters(filters)
   return useMemo(
-    () => (library.ready ? getSearchEngine().search(query, filters) : undefined),
-    // `key` stands in for `filters`, which is usually a fresh object on every render.
-    [library, query, key],
+    () => (library.ready ? searchEngineFor(library).search(query, stable) : undefined),
+    [library, query, stable],
   )
 }
 

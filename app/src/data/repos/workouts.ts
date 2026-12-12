@@ -31,6 +31,8 @@ export interface FinishedWorkoutInput {
   note?: string
   routineId?: string
   program?: Workout['program']
+  /** Mark the session as a deload (see `Workout.deload`). */
+  deload?: boolean
   /** Default `soma`. */
   source?: WorkoutSource
   /** Default: the latest logged body weight on or before the workout day. */
@@ -53,7 +55,7 @@ export interface WorkoutListOptions extends DayRange {
 }
 
 export type WorkoutPatch = Partial<
-  Pick<Workout, 'name' | 'note' | 'startedAt' | 'endedAt' | 'exercises' | 'routineId' | 'bodyweightKg'>
+  Pick<Workout, 'name' | 'note' | 'startedAt' | 'endedAt' | 'exercises' | 'routineId' | 'bodyweightKg' | 'deload'>
 >
 
 const WORKOUT_TABLES = [db.workouts, db.records, db.exerciseMeta, db.routines, db.programs, db.activeProgram]
@@ -155,6 +157,7 @@ export const workoutsRepo = {
       ...(input.note ? { note: input.note } : {}),
       ...(input.routineId ? { routineId: input.routineId } : {}),
       ...(input.program ? { program: input.program } : {}),
+      ...(input.deload ? { deload: true } : {}),
       ...(bodyweightKg !== undefined ? { bodyweightKg } : {}),
     })
 

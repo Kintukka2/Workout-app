@@ -111,6 +111,11 @@ export interface Workout extends Timestamps {
   routineId?: string
   /** Set when the session was a program day. */
   program?: { programId: string; weekIndex: number; dayIndex: number }
+  /**
+   * A deliberately lighter session (a deload week). Progression and plateau
+   * detection skip it, so the next session picks up from the last normal one.
+   */
+  deload?: boolean
   exercises: WorkoutExercise[]
   note?: string
   /** Distinct exercise ids in the workout. Indexed (multi-entry) for history look-ups. */
@@ -130,6 +135,8 @@ export interface ExerciseHistoryEntry {
   /** Completed sets of the exercise in that workout, in order, warm-ups included. */
   sets: WorkoutSet[]
   note?: string
+  /** The workout was a deload session (see `Workout.deload`). */
+  deload?: boolean
   /** Heaviest working-set weight, kg. */
   topWeightKg: number
   /** Best estimated 1RM among working sets of 1-12 reps, kg. 0 when not applicable. */

@@ -49,6 +49,8 @@ export interface PastSet {
 export interface PastSession {
   ts: Ts
   sets: readonly PastSet[]
+  /** The session was a deliberate lighter one. It is skipped: progression continues from the last normal session. */
+  deload?: boolean
 }
 
 export interface SuggestedSet {
@@ -723,9 +725,13 @@ export function suggestNextSession(input: ProgressionInput): ProgressionSuggesti
   const step = input.incrementKg !== undefined && input.incrementKg > 0 ? input.incrementKg : 2.5
   const fmt = input.formatWeight ?? ((kg: number): string => `${round(kg, 2)} kg`)
   const workingTemplates = input.templates.filter(isWorkingTemplate)
-  const sessions = input.history
-    .map((session) => session.sets.filter(isWorking))
-    .filter((sets) => sets.length > 0)
+  const performed = input.history
+    .map((session) => ({ deload: session.deload === true, sets: session.sets.filter(isWorking) }))
+    .filter((session) => session.sets.length > 0)
+  // Lighter sessions say nothing about what the lifter can do; continue from the last normal one.
+  const normal = performed.filter((session) => !session.deload)
+  const resumedAfterDeload = normal.length > 0 && performed[0]?.deload === true
+  const sessions = (normal.length > 0 ? normal : performed).map((session) => session.sets)
 
   const ctx: Ctx = {
     templates: workingTemplates,
@@ -793,6 +799,10 @@ export function suggestNextSession(input: ProgressionInput): ProgressionSuggesti
     outcome = doubleProgression(ctx, rule.kind === 'double' ? rule : { kind: 'double' })
   }
 
+  if (resumedAfterDeload && rule.kind !== 'none') {
+    outcome.reasons.unshift('The last session was a lighter one, so this picks up from the session before it.')
+  }
+
   // Program-week modifiers.
   const intensity = input.intensity ?? 1
   if (intensity !== 1 && intensity > 0) {
@@ -830,7 +840,9 @@ export function suggestNextSession(input: ProgressionInput): ProgressionSuggesti
     needRamp > 0 && firstWorkWeight !== undefined && tracking === 'weight_reps'
       ? generateWarmupSets(firstWorkWeight, { barKg: input.barKg ?? 0, incrementKg: step, count: needRamp })
       : []
-  const lastSession = input.history.find((s) => s.sets.some((set) => set.done !== false))
+  const lastSession =
+    input.history.find((s) => !s.deload && s.sets.some((set) => set.done !== false)) ??
+    input.history.find((s) => s.sets.some((set) => set.done !== false))
 
   const sets: SuggestedSet[] = []
   let workingIndex = 0

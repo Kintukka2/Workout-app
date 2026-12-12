@@ -112,6 +112,8 @@ export interface ActiveWorkout {
   startedAt: Ts
   routineId?: string
   program?: Workout['program']
+  /** A lighter session (a program's deload week). Saved with the workout so progression skips it later. */
+  deload?: boolean
   note?: string
   exercises: ActiveExercise[]
   prefs: WorkoutPrefs
@@ -537,6 +539,7 @@ export const useActiveWorkout = create<ActiveWorkoutState>()(
             program: { programId: session.program.id, weekIndex: session.weekIndex, dayIndex: session.dayIndex },
             exercises: built.exercises,
             prefs: prefsFrom(settings),
+            ...(session.week.deload || (session.week.intensity ?? 1) < 1 ? { deload: true } : {}),
           })
           return true
         },
@@ -591,6 +594,7 @@ export const useActiveWorkout = create<ActiveWorkoutState>()(
               ...(workout.note ? { note: workout.note } : {}),
               ...(workout.routineId ? { routineId: workout.routineId } : {}),
               ...(workout.program ? { program: workout.program } : {}),
+              ...(workout.deload ? { deload: true } : {}),
             })
             // Only now is it safe to let go of the in-progress copy.
             set({ workout: null, rest: null, minimised: false })

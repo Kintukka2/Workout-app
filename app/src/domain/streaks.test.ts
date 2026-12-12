@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { addDays } from './dates'
 import { consistency, countByDay, dayStreak, weekStreak } from './streaks'

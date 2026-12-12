@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
 import { completeSettings, DEFAULT_SETTINGS } from '../defaults'
+import { onDataReset } from '../events'
 import type { Settings } from '../types'
 
 /** Last settings read from the database, shared by every `useSettings()` so screens never flash defaults. */
@@ -44,6 +45,11 @@ export function useSettingsLoaded(): boolean {
   const settings = useLiveQuery(read, [], cached)
   return settings !== undefined
 }
+
+// After "delete all data" the cache must not hand out the old settings.
+onDataReset(() => {
+  cached = undefined
+})
 
 /** Test hook: forget the cached settings. */
 export function __resetSettingsCacheForTests(): void {

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { ProgressionRule, SetTemplate, SetType } from '@/data/types'
 import {
@@ -560,6 +561,56 @@ describe('warm-ups, drop sets and order', () => {
     const result = suggestNextSession({ templates: [template()], rule: double, history })
     expect(result.action).toBe('add_weight')
     expect(weights(result)).toEqual([82.5])
+  })
+})
+
+describe('deload sessions in the history', () => {
+  const light = (...sets: [number, number][]): PastSession => ({ ...session(...sets), deload: true })
+
+  it('continues from the last normal session, not from the lighter one', () => {
+    const history = [light([72.5, 6], [72.5, 6]), session([80, 8], [80, 8], [80, 8])]
+    const result = suggestNextSession({ templates: three(), rule: double, history })
+    expect(result.action).toBe('add_weight')
+    expect(weights(result)).toEqual([82.5, 82.5, 82.5])
+    expect(result.reasons[0]).toBe('The last session was a lighter one, so this picks up from the session before it.')
+    expect(result.reasons[1]).toContain('80 kg for 8, 8, 8')
+  })
+
+  it('does not count a lighter session as a miss or a failure', () => {
+    const miss = (): PastSession => session([100, 5], [100, 4], [100, 4])
+    const result = suggestNextSession({ templates: three(), rule: double, history: [light([90, 6], [90, 6]), miss(), miss()] })
+    // Two misses in a row still stand, with the deload between then and now ignored.
+    expect(result.action).toBe('reduce')
+    const linear = suggestNextSession({
+      templates: three({ repsMin: 5, repsMax: 5 }),
+      rule: { kind: 'linear' },
+      history: [light([90, 5], [90, 5]), session([100, 5], [100, 5], [100, 5])],
+    })
+    expect(linear.action).toBe('add_weight')
+    expect(weights(linear)).toEqual([102.5, 102.5, 102.5])
+  })
+
+  it('says nothing special when the last session was a normal one', () => {
+    const history = [session([80, 8], [80, 8], [80, 8]), light([72.5, 6], [72.5, 6])]
+    const result = suggestNextSession({ templates: three(), rule: double, history })
+    expect(result.reasons[0]).toContain('Last time you got 80 kg')
+  })
+
+  it('falls back to lighter sessions when there is nothing else', () => {
+    const result = suggestNextSession({ templates: three(), rule: double, history: [light([70, 6], [70, 6], [70, 6])] })
+    expect(result.action).toBe('add_reps')
+    expect(weights(result)).toEqual([70, 70, 70])
+    expect(result.reasons[0]).toContain('Last time you got 70 kg')
+  })
+
+  it('takes warm-ups from the last normal session too', () => {
+    const templates = [template({ type: 'warmup', repsMin: undefined, repsMax: undefined }), template()]
+    const history: PastSession[] = [
+      { ts: 0, deload: true, sets: [{ type: 'warmup', weightKg: 30, reps: 5, done: true }, { type: 'normal', reps: 6, done: true }] },
+      { ts: 0, sets: [{ type: 'warmup', weightKg: 40, reps: 10, done: true }, { type: 'normal', reps: 8, done: true }] },
+    ]
+    const result = suggestNextSession({ templates, rule: double, history })
+    expect(result.sets[0]).toMatchObject({ type: 'warmup', weightKg: 40, reps: 10 })
   })
 })
 

@@ -35,6 +35,7 @@ export {
   useIsWorkoutActive,
   useNextSet,
   useRestTimer,
+  useSupersets,
   useWorkoutTotals,
 } from './activeWorkoutHooks'
 export type { RestTimerView } from './activeWorkoutHooks'

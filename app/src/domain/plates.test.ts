@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { PlateDef } from '@/data/types'
 import { calculatePlates, defaultBars, defaultPlates, loadableWeights } from './plates'

@@ -326,7 +326,7 @@ describe('programsRepo', () => {
     const upperA = (await db.routines.where('programId').equals(program.id).toArray()).find((r) => r.name === 'Upper A')!
     const bench = upperA.exercises[0]!
     expect(bench).toMatchObject({ exerciseId: 'barbell-bench-press', restSec: 180 })
-    expect(bench.sets.map((s) => s.type)).toEqual(['warmup', 'warmup', 'normal', 'normal', 'normal'])
+    expect(bench.sets.map((s) => s.type)).toEqual(['warmup', 'warmup', 'normal', 'normal', 'normal', 'normal'])
     expect(bench.sets[2]).toMatchObject({ repsMin: 6, repsMax: 8 })
     // Every fourth week is a lighter one.
     expect(program.weeks.map((w) => w.deload ?? false)).toEqual([false, false, false, true, false, false, false, true])

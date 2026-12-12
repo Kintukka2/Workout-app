@@ -155,3 +155,20 @@ matters.
    (`seedDemoData()` from `@/data/seed`).
 4. No console errors. Lists of 500+ items stay smooth (virtualise).
 5. Your hand-back lists what you built, what you verified, and what is left.
+
+## Notes for feature workers
+
+- Read `app/src/ui/README.md` and `app/src/data/README.md` before writing code.
+  They are the API you build against.
+- To start a workout from another feature, call the active-workout store action
+  documented in the data README, then navigate to `/workout`.
+- Exercise media are stills (a thumbnail and one or two frames), not animations.
+  Exercises without media show the body map of their primary muscles.
+- The About screen carries the credit "Exercise data by RepDB (repdb.co)".
+- The built-in exercise library and its images are generated, not committed:
+  `node scripts/build-exercise-library.mjs` (see `src/data/library/README.md`).
+- Dev server ports: workout 5182, train 5183, stats 5184, body 5185, vitals 5186,
+  fuel 5187, today 5188, settings 5189.
+- Private reference documents used to tune importers live outside the
+  repository. Never copy them, their text or any value from them into the
+  repository, a fixture, a test or a hand-back. Fixtures use invented values.

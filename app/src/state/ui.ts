@@ -14,6 +14,7 @@
 import { useCallback } from 'react'
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
+import { onDataReset } from '@/data/events'
 
 interface UiState {
   prefs: Record<string, unknown>
@@ -56,6 +57,9 @@ export const useUiStore = create<UiState>()(
     { name: UI_STORAGE_KEY, version: 1, storage: createJSONStorage(storage) },
   ),
 )
+
+// "Delete all data" also forgets how the screens were left.
+onDataReset(() => useUiStore.setState({ prefs: {} }))
 
 /**
  * A persisted UI preference, used like `useState`. Returns `initial` until a

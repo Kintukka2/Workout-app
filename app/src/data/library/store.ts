@@ -43,9 +43,6 @@ let source: LibrarySnapshot['source'] = 'none'
 let builtInLoaded = false
 let dbLoaded = false
 
-let searchCache: { version: number; engine: ExerciseSearch } | undefined
-let matcherCache: { version: number; matcher: NameMatcher } | undefined
-
 const listeners = new Set<() => void>()
 
 function rebuild(): void {
@@ -142,20 +139,37 @@ export function subscribeLibrary(listener: () => void): () => void {
   }
 }
 
-/** The search engine for the current snapshot (rebuilt lazily after changes). */
-export function getSearchEngine(): ExerciseSearch {
-  if (!searchCache || searchCache.version !== snapshot.version) {
-    searchCache = { version: snapshot.version, engine: createExerciseSearch(snapshot.all, snapshot.meta) }
+const engines = new WeakMap<LibrarySnapshot, ExerciseSearch>()
+const matchers = new WeakMap<LibrarySnapshot, NameMatcher>()
+
+/** The search engine for a snapshot, built on first use and kept for as long as the snapshot lives. */
+export function searchEngineFor(state: LibrarySnapshot): ExerciseSearch {
+  let engine = engines.get(state)
+  if (!engine) {
+    engine = createExerciseSearch(state.all, state.meta)
+    engines.set(state, engine)
   }
-  return searchCache.engine
+  return engine
 }
 
-/** The name matcher for the current snapshot (rebuilt lazily after changes). */
-export function getNameMatcher(): NameMatcher {
-  if (!matcherCache || matcherCache.version !== snapshot.version) {
-    matcherCache = { version: snapshot.version, matcher: createNameMatcher(snapshot.all.filter((e) => !e.archived)) }
+/** The name matcher for a snapshot, built on first use. Archived exercises are not matched. */
+export function nameMatcherFor(state: LibrarySnapshot): NameMatcher {
+  let matcher = matchers.get(state)
+  if (!matcher) {
+    matcher = createNameMatcher(state.all.filter((e) => !e.archived))
+    matchers.set(state, matcher)
   }
-  return matcherCache.matcher
+  return matcher
+}
+
+/** The search engine for the current snapshot. */
+export function getSearchEngine(): ExerciseSearch {
+  return searchEngineFor(snapshot)
+}
+
+/** The name matcher for the current snapshot. */
+export function getNameMatcher(): NameMatcher {
+  return nameMatcherFor(snapshot)
 }
 
 /**
@@ -169,8 +183,6 @@ export function __setBuiltInForTests(exercises?: readonly Exercise[]): void {
   custom = []
   meta = new Map()
   dbLoaded = false
-  searchCache = undefined
-  matcherCache = undefined
   if (exercises) {
     builtIn = exercises
     source = 'staples'

@@ -2,6 +2,7 @@
  * Ready-made hooks over the active-workout store. They return stable values,
  * so they are safe to use directly in components.
  */
+import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import {
   selectElapsedSec,
@@ -9,6 +10,7 @@ import {
   selectNextSet,
   selectRestProgress,
   selectRestRemainingSec,
+  selectSupersets,
   selectTotals,
   useActiveWorkout,
   type ActiveExercise,
@@ -26,9 +28,8 @@ export function useIsWorkoutActive(): boolean {
 /** Seconds since the workout started, ticking once a second while one is active. */
 export function useElapsedSec(): number {
   const startedAt = useActiveWorkout((s) => s.workout?.startedAt)
-  // The tick only schedules re-renders; the value is always read from the clock.
-  useNow(1000, startedAt !== undefined)
-  return startedAt === undefined ? 0 : Math.max(0, Math.floor((Date.now() - startedAt) / 1000))
+  const now = useNow(1000, startedAt !== undefined)
+  return startedAt === undefined ? 0 : Math.max(0, Math.floor((now - startedAt) / 1000))
 }
 
 /** Running totals: exercises, sets done and planned, reps, volume, records, completion. */
@@ -39,6 +40,17 @@ export function useWorkoutTotals(): ActiveTotals {
 /** The next open set (superset-aware), or `null`. */
 export function useNextSet(): NextSet | null {
   return useActiveWorkout(useShallow(selectNextSet))
+}
+
+/**
+ * Superset groups in workout order: each is the list of entry ids performed
+ * together. The same array comes back until the grouping itself changes, so
+ * logging sets does not re-render a component that only draws the brackets.
+ */
+export function useSupersets(): string[][] {
+  // The store compares a string; the groups are rebuilt only when it changes.
+  const key = useActiveWorkout((s) => JSON.stringify(selectSupersets(s)))
+  return useMemo(() => JSON.parse(key) as string[][], [key])
 }
 
 /** One entry of the active workout by its entry id. */
@@ -66,9 +78,8 @@ export interface RestTimerView {
  */
 export function useRestTimer(): RestTimerView {
   const timer = useActiveWorkout((s) => s.rest)
-  const now = Date.now()
-  // The tick only schedules re-renders while the timer runs; the value is always read from the clock.
-  useNow(250, timer !== null && timer.endsAt > now)
+  // Ticks only while there is time left on the clock.
+  const now = useNow(250, timer !== null, timer?.endsAt)
   if (!timer) return { active: false, finished: false, remainingSec: 0, totalSec: 0, progress: 0, timer: null }
   const state = { rest: timer }
   const remainingSec = selectRestRemainingSec(state, now)

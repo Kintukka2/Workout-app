@@ -191,6 +191,7 @@ const workout = z.looseObject({
   day,
   durationSec: num,
   routineId: optStr,
+  deload: optBool,
   exercises: z.array(
     z.looseObject({
       id,

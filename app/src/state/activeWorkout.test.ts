@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react'
+import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { STAPLE_EXERCISES } from '@/data/library/staples'
 import { __setBuiltInForTests } from '@/data/library/store'
@@ -21,6 +21,7 @@ import {
   useIsWorkoutActive,
   useNextSet,
   useRestTimer,
+  useSupersets,
   useWorkoutTotals,
   type ActiveExercise,
 } from './index'
@@ -475,9 +476,30 @@ describe('selectors and hooks', () => {
     rest.rerender()
     expect(rest.result.current).toMatchObject({ active: true, finished: false, remainingSec: 120, totalSec: 120 })
     vi.setSystemTime(NOW + 200_000)
-    store().addRest(0)
-    rest.rerender()
-    expect(rest.result.current).toMatchObject({ active: true, finished: true, remainingSec: 0, progress: 1 })
+    await waitFor(() => expect(rest.result.current).toMatchObject({ active: true, finished: true, remainingSec: 0, progress: 1 }))
+    await waitFor(() => expect(elapsed.result.current).toBe(200))
+  })
+
+  it('serves superset groups that keep their identity until the grouping changes', async () => {
+    const supersets = renderHook(() => useSupersets())
+    expect(supersets.result.current).toEqual([])
+
+    await store().startEmpty()
+    await store().addExercises([ex(BENCH), ex(ROW), ex(PLANK)])
+    const [a, b, c] = workout().exercises.map((e) => e.id)
+    act(() => store().createSuperset([a!, b!]))
+    expect(supersets.result.current).toEqual([[a, b]])
+
+    // Logging a set replaces the exercises in the store but not the groups handed to the component.
+    const groups = supersets.result.current
+    act(() => store().completeSet(a!, entry(0).sets[0]!.id))
+    supersets.rerender()
+    expect(supersets.result.current).toBe(groups)
+
+    act(() => store().createSuperset([a!, b!, c!]))
+    expect(supersets.result.current).toEqual([[a, b, c]])
+    act(() => store().discard())
+    expect(supersets.result.current).toEqual([])
   })
 })
 
@@ -587,12 +609,26 @@ describe('starting from a routine', () => {
     expect(entry().sets.map((s) => s.target?.weightKg)).toEqual([90, 90])
     expect(entry().suggestion?.action).toBe('deload')
 
+    expect(workout().deload).toBe(true)
+
     for (const s of entry().sets) store().completeSet(entry().id, s.id)
     const result = await store().finish()
     expect(result.ok).toBe(true)
+    expect(result.ok && result.workout.deload).toBe(true)
     expect(await programsRepo.getActive()).toMatchObject({ weekIndex: 1, dayIndex: 0 })
     expect((await programsRepo.getActive())?.completed).toHaveLength(1)
     expect((await routinesRepo.get(routine.id))?.lastPerformedAt).toBe(NOW)
+
+    // The week after, progression resumes from the last normal session, not from the lighter one.
+    vi.setSystemTime(NOW + 7 * 86_400_000)
+    expect(await store().startProgramSession()).toBe(true)
+    expect(workout().deload).toBeUndefined()
+    expect(entry().sets.map((s) => [s.target?.weightKg, s.target?.reps])).toEqual([
+      [100, 8],
+      [100, 8],
+      [100, 8],
+    ])
+    expect(entry().suggestion?.reasons[0]).toContain('lighter one')
   })
 
   it('repeats a past workout', async () => {

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { WorkoutSet } from '@/data/types'
 import { at, makeSet, resetFactoryIds } from '@/test/factories'

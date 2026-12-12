@@ -13,7 +13,7 @@ import { exerciseVolume } from './volume'
  * are joined in order.
  */
 export function historyEntry(
-  workout: Pick<Workout, 'id' | 'name' | 'startedAt' | 'day' | 'exercises'>,
+  workout: Pick<Workout, 'id' | 'name' | 'startedAt' | 'day' | 'exercises' | 'deload'>,
   exerciseId: string,
   tracking: TrackingType = 'weight_reps',
 ): ExerciseHistoryEntry | undefined {
@@ -38,6 +38,7 @@ export function historyEntry(
     reps: volume.reps,
   }
   if (notes.length > 0) out.note = notes.join('\n')
+  if (workout.deload) out.deload = true
   return out
 }
 
@@ -47,7 +48,7 @@ export function historyEntry(
  * @param before only sessions that started before this instant
  */
 export function exerciseHistory(
-  workouts: readonly Pick<Workout, 'id' | 'name' | 'startedAt' | 'day' | 'exercises'>[],
+  workouts: readonly Pick<Workout, 'id' | 'name' | 'startedAt' | 'day' | 'exercises' | 'deload'>[],
   exerciseId: string,
   options: { tracking?: TrackingType; limit?: number; before?: number } = {},
 ): ExerciseHistoryEntry[] {
@@ -65,19 +66,26 @@ export function exerciseHistory(
 
 /** History entries as input for the progression engine (same order: newest first). */
 export function toPastSessions(history: readonly ExerciseHistoryEntry[]): PastSession[] {
-  return history.map((entry) => ({ ts: entry.startedAt, sets: entry.sets }))
+  return history.map((entry) => ({
+    ts: entry.startedAt,
+    sets: entry.sets,
+    ...(entry.deload ? { deload: true } : {}),
+  }))
 }
 
 /**
  * History entries as a series for charts and plateau detection: one point per
- * session, oldest first. Sessions where the measure is 0 are left out.
+ * session, oldest first. Sessions where the measure is 0 are left out, and so
+ * are deload sessions (which would read as a dip) unless `includeDeloads` is
+ * set.
  */
 export function toPerformancePoints(
   history: readonly ExerciseHistoryEntry[],
   measure: 'bestE1rmKg' | 'topWeightKg' | 'volumeKg' | 'reps' = 'bestE1rmKg',
+  options: { includeDeloads?: boolean } = {},
 ): PerformancePoint[] {
   return history
-    .filter((entry) => entry[measure] > 0)
+    .filter((entry) => entry[measure] > 0 && (options.includeDeloads || !entry.deload))
     .map((entry) => ({ ts: entry.startedAt, value: entry[measure] }))
     .sort((a, b) => a.ts - b.ts)
 }

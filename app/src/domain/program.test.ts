@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { Program } from '@/data/types'
 import { isValidPosition, nextPosition, programProgress, programSessionCount, sessionsBefore } from './program'

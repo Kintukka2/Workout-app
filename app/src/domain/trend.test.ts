@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { BodyEntry } from '@/data/types'
 import { addDays, dayAt } from './dates'

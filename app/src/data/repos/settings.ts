@@ -28,7 +28,9 @@ function merge(current: Settings, patch: SettingsPatch, now: number): Settings {
  */
 export const settingsRepo = {
   /** Current settings, complete. */
-  get: read,
+  get(): Promise<Settings> {
+    return read()
+  },
 
   /**
    * Change settings. Groups (`units`, `profile`, `restTimer`, `equipment`) are

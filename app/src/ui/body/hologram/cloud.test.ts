@@ -22,6 +22,7 @@ import {
   type Figure,
 } from './figure'
 import { computeLook, parseColor, sameLook, type HologramPalette } from './look'
+import { lookAt, multiply, perspective, project, turntable } from './matrix'
 
 /** Where the surface is along +x from `from`, at a height and depth: the half-width of whatever `from` lies in. */
 function halfWidth(figure: Figure, y: number, z = 0, from = 0): number {
@@ -355,7 +356,12 @@ describe('look', () => {
     expect(color(full, torso)).toEqual(Array.from(Float32Array.from(palette.tones.accent)))
     // Out of range values are clamped, a missing one is a half.
     expect(sameLook(computeLook({ tone: 'accent', segments: { torso: { intensity: 7 } } }, palette), full)).toBe(true)
-    expect(sameLook(computeLook({ tone: 'accent', segments: { torso: {} } }, palette), computeLook({ tone: 'accent', segments: { torso: { intensity: 0.5 } } }, palette))).toBe(true)
+    expect(
+      sameLook(
+        computeLook({ tone: 'accent', segments: { torso: {} } }, palette),
+        computeLook({ tone: 'accent', segments: { torso: { intensity: 0.5 } } }, palette),
+      ),
+    ).toBe(true)
   })
 
   it('uses the segment tone over the figure tone', () => {
@@ -377,7 +383,13 @@ describe('look', () => {
   })
 
   it('never gives the head data', () => {
-    const lit = computeLook({ tone: 'coral', segments: { torso: { intensity: 1 }, right_arm: { intensity: 1 }, left_arm: { intensity: 1 }, right_leg: { intensity: 1 }, left_leg: { intensity: 1 } } }, palette)
+    const lit = computeLook(
+      {
+        tone: 'coral',
+        segments: { torso: { intensity: 1 }, right_arm: { intensity: 1 }, left_arm: { intensity: 1 }, right_leg: { intensity: 1 }, left_leg: { intensity: 1 } },
+      },
+      palette,
+    )
     expect(color(lit, 0)).toEqual(Array.from(Float32Array.from(palette.unlit)))
     expect(lit.shape[1]).toBe(0)
   })
@@ -389,5 +401,59 @@ describe('look', () => {
     expect(parseColor('rgb(255 90 82 / 0.5)')).toEqual([1, 90 / 255, 82 / 255])
     expect(parseColor('')).toBeNull()
     expect(parseColor('lime')).toBeNull()
+  })
+})
+
+describe('camera', () => {
+  const at = [0, 0, 0]
+  const apply = (matrix: Float32Array, x: number, y: number, z: number) => [
+    matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12],
+    matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13],
+    matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14],
+  ]
+
+  it('puts what it looks at in the middle of the picture', () => {
+    const view = lookAt(new Float32Array(16), 0, 1.7, 4.8, 0, 0.9, 0)
+    const camera = multiply(new Float32Array(16), perspective(new Float32Array(16), 0.42, 1, 3, 7), view)
+    project(camera, 0, 0.9, 0, at)
+    expect(at[0]).toBeCloseTo(0, 6)
+    expect(at[1]).toBeCloseTo(0, 6)
+    expect(at[2]).toBeCloseTo(Math.hypot(0.8, 4.8), 5)
+    // To the right is +x, up is +y, and what is nearer is larger.
+    project(camera, 0.3, 0.9, 0, at)
+    expect(at[0]).toBeGreaterThan(0.2)
+    project(camera, 0, 1.8, 0, at)
+    expect(at[1]).toBeGreaterThan(0.5)
+    project(camera, 0.3, 0.9, 1, at)
+    const near = at[0]
+    project(camera, 0.3, 0.9, -1, at)
+    expect(near).toBeGreaterThan(at[0])
+  })
+
+  it('turns the figure about its axis and tips it about its middle', () => {
+    const quarter = turntable(new Float32Array(16), Math.PI / 2, 0, 0.9)
+    // A quarter turn brings the front, +z, round to the viewer's right, +x.
+    const front = apply(quarter, 0, 1, 1)
+    expect(front[0]).toBeCloseTo(1, 6)
+    expect(front[1]).toBeCloseTo(1, 6)
+    expect(front[2]).toBeCloseTo(0, 6)
+
+    const tipped = turntable(new Float32Array(16), 0, 0.1, 0.9)
+    const middle = apply(tipped, 0, 0.9, 0)
+    expect(middle[1]).toBeCloseTo(0.9, 6)
+    expect(middle[2]).toBeCloseTo(0, 6)
+    // The head comes towards the viewer, the feet go away.
+    expect(apply(tipped, 0, 1.8, 0)[2]).toBeGreaterThan(0.05)
+    expect(apply(tipped, 0, 0, 0)[2]).toBeLessThan(-0.05)
+  })
+
+  it('multiplies in place', () => {
+    const a = turntable(new Float32Array(16), 0.3, 0.05, 0.9)
+    const b = lookAt(new Float32Array(16), 0, 1.7, 4.8, 0, 0.9, 0)
+    const expected = Array.from(multiply(new Float32Array(16), b, a))
+    expect(Array.from(multiply(a, b, a))).toEqual(expected)
+    const identity = Float32Array.from([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
+    // Adding zero turns -0 into 0, which `toEqual` tells apart.
+    expect(Array.from(multiply(new Float32Array(16), b, identity), (v) => v + 0)).toEqual(Array.from(b, (v) => v + 0))
   })
 })

@@ -1,4 +1,4 @@
-import { ArchiveRestore, Download, FileJson, FileSpreadsheet, FlaskConical, ShieldCheck, Trash2, Upload } from 'lucide-react'
+import { ArchiveRestore, Download, FileJson, FileSpreadsheet, FlaskConical, FolderClock, ShieldCheck, Trash2, Upload } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button } from '@/ui/Button'
@@ -7,6 +7,7 @@ import { confirm } from '@/ui/confirm'
 import { formatDate, formatNumber, formatRelativeTime } from '@/ui/format'
 import { IconTile } from '@/ui/IconTile'
 import { ListRow } from '@/ui/ListRow'
+import { usePlatformStatus } from '@/ui/platformStatus'
 import { ProgressBar } from '@/ui/ProgressBar'
 import { Screen } from '@/ui/Screen'
 import { Skeleton } from '@/ui/Skeleton'
@@ -32,6 +33,7 @@ export function Component() {
   const overview = useDataOverview()
   const backup = useBackupStatus(overview)
   const { facts, refresh } = useStorageFacts(overview?.rows)
+  const platform = usePlatformStatus()
   const [exportKind, setExportKind] = useState<ExportKind | null>(null)
   const [eraseOpen, setEraseOpen] = useState(false)
   const [busy, setBusy] = useState<'seed' | 'clear' | 'persist' | null>(null)
@@ -97,6 +99,16 @@ export function Component() {
       void navigate('/', { replace: true })
     } catch {
       toast.error('Nothing was erased', { description: 'The database could not be cleared. Try again.' })
+    }
+  }
+
+  const backupToDocuments = async () => {
+    try {
+      const where = await platform.backupNow?.()
+      if (where) toast.success('Backup file written', { description: `${where}. Photos and stored PDFs are left out of the daily file.` })
+      else toast('Nothing to back up yet')
+    } catch {
+      toast.error('The backup file could not be written')
     }
   }
 
@@ -180,9 +192,20 @@ export function Component() {
             title="Workouts as CSV"
             subtitle="One row per set, for spreadsheets"
           />
+          {platform.backupNow ? (
+            <ListRow
+              onClick={() => void backupToDocuments()}
+              chevron
+              size="lg"
+              leading={tile(<FolderClock />)}
+              title="Automatic backup"
+              subtitle="A daily file in Documents/SOMA/auto, newest seven kept"
+              trailing={<span data-testid="auto-backup">{platform.autoBackupAt ? formatRelativeTime(platform.autoBackupAt) : 'Not yet'}</span>}
+            />
+          ) : null}
         </Group>
 
-        <StorageCard overview={overview} facts={facts} busy={busy === 'persist'} onKeep={() => void keepStorage()} />
+        <StorageCard overview={overview} facts={facts} busy={busy === 'persist'} onKeep={() => void keepStorage()} media={platform.media} />
 
         {!isDemo ? (
           <Group eyebrow="Demo data" inset="leading">
@@ -226,10 +249,12 @@ interface StorageCardProps {
   facts: StorageFacts | undefined
   busy: boolean
   onKeep: () => void
+  /** Installed web app: exercise pictures held for offline use. */
+  media?: { cached: number; total: number } | undefined
 }
 
 /** Space used, whether the browser will keep it, and what the database holds. */
-function StorageCard({ overview, facts, busy, onKeep }: StorageCardProps) {
+function StorageCard({ overview, facts, busy, onKeep, media }: StorageCardProps) {
   const stored = overview ? listTableCounts(overview.counts) : undefined
   const persisted = facts?.persisted
   return (
@@ -282,6 +307,15 @@ function StorageCard({ overview, facts, busy, onKeep }: StorageCardProps) {
             </dl>
           )}
         </div>
+
+        {media && media.total > 0 ? (
+          <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-3.5 text-sm" data-testid="media-offline">
+            <span className="text-fg-2">Exercise pictures offline</span>
+            <span className="tabular-nums text-fg">
+              {formatNumber(media.cached)} of {formatNumber(media.total)}
+            </span>
+          </div>
+        ) : null}
 
         {persisted === false ? (
           <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">

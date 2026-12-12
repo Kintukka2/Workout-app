@@ -4,12 +4,25 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+/*
+ * Three builds come from this source:
+ *
+ *   vite build                the installable web app, with its service worker
+ *   vite build --mode native  the files that go into the Android package (../mobile);
+ *                             the package holds every file, so no service worker
+ *   vite.preview.config.ts    the self-contained preview on sample data
+ */
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, mode }) => ({
+  define:
+    command === 'build'
+      ? { 'import.meta.env.VITE_SOMA_BUILD': JSON.stringify(new Date().toISOString().slice(0, 10)) }
+      : {},
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'native',
       // The app asks before reloading into a new build (src/app/UpdatePrompt.tsx).
       registerType: 'prompt',
       injectRegister: false,
@@ -90,4 +103,4 @@ export default defineConfig({
   },
   server: { host: '127.0.0.1' },
   preview: { host: '127.0.0.1' },
-})
+}))

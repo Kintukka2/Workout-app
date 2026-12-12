@@ -12,6 +12,7 @@
  */
 import { ensureLibrary, getLibrarySnapshot } from '@/data/library'
 import { isNative } from '@/ui/native'
+import { setPlatformStatus } from '@/ui/platformStatus'
 
 const CACHE = 'soma-media'
 const DONE_KEY = 'soma.mediaWarmed'
@@ -113,8 +114,18 @@ async function warm(): Promise<void> {
   }
 }
 
+async function publish(): Promise<void> {
+  const media = await mediaCacheStatus()
+  if (media) setPlatformStatus({ media })
+}
+
 /** Start the background fill a little after the app has opened. Safe to call anywhere; a no-op where it does not apply. */
 export function warmMediaCache(): void {
   if (!canWarm()) return
-  window.setTimeout(() => void warm().catch(() => undefined), START_AFTER_MS)
+  window.setTimeout(() => {
+    void publish()
+      .then(warm)
+      .catch(() => undefined)
+      .then(publish)
+  }, START_AFTER_MS)
 }

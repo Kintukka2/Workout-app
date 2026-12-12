@@ -1,6 +1,7 @@
 /**
- * The WebGL half of BodyHologram, loaded on demand so that three.js stays out
- * of the main bundle. It owns the engine's lifetime and feeds it props; all
+ * The WebGL half of BodyHologram, loaded on demand: the figure, the code that
+ * scatters points over it and the code that draws them stay out of the main
+ * bundle. This component owns the engine's lifetime and feeds it props; all
  * drawing is in `engine.ts`.
  */
 import { useEffect, useRef } from 'react'
@@ -26,7 +27,7 @@ export interface HologramCanvasProps {
   onStep: (delta: number) => void
   /** The first frame has been drawn. */
   onReady: () => void
-  /** `unavailable`: no WebGL 2 context, or the shaders failed. `lost`: the context was taken away. */
+  /** `unavailable`: no WebGL 2 context, or the driver rejected the shaders. `lost`: the context was taken away. */
   onFail: (reason: 'unavailable' | 'lost') => void
 }
 
@@ -81,10 +82,12 @@ export default function HologramCanvas(props: HologramCanvasProps) {
         onPick: (region) => latest.current.onPick(region > 0 ? SEGMENT_IDS[region - 1] : null),
         onStep: (delta) => latest.current.onStep(delta),
         onReady: () => latest.current.onReady(),
-        onLost: (reason) => latest.current.onFail(reason),
+        onLost: () => latest.current.onFail('lost'),
       })
     } catch (error) {
-      if (!(error instanceof HologramUnavailable) && import.meta.env.DEV) console.error(error)
+      // No context is an expected case. Anything else, rejected shaders included, should be seen while developing.
+      const expected = error instanceof HologramUnavailable && error.message === 'WebGL 2 is not available'
+      if (!expected && import.meta.env.DEV) console.error(error)
       latest.current.onFail('unavailable')
     }
     return () => {

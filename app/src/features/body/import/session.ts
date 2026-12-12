@@ -9,6 +9,7 @@ import { attachmentsRepo, scansRepo } from '@/data/repos'
 import type { BodyScan } from '@/data/types'
 import { dayAt, toDay } from '@/domain/dates'
 import type { ScanDoc } from '../scan/model'
+import { fillProfileFromScans } from '../scan/profile'
 import { findDuplicate, type ParseNotes } from '../scan/review'
 import { extractPdfText, PdfReadError } from './pdfText'
 import { parseScanReportText, type ReportKind } from './report'
@@ -146,6 +147,7 @@ export interface ImportResult {
 /** Write the import to the database and empty it. */
 export async function commitImport(resolved: readonly ResolvedItem[], keepOriginals: boolean): Promise<ImportResult> {
   const result: ImportResult = { saved: 0, replaced: 0, skipped: 0, ids: [] }
+  const saved: ScanDoc[] = []
   for (const { item, duplicate, action } of resolved) {
     if (item.status !== 'ready' || !item.doc) continue
     if (action === 'skip') {
@@ -164,7 +166,10 @@ export async function commitImport(resolved: readonly ResolvedItem[], keepOrigin
       await scansRepo.update(scan.id, { attachmentId: attachment.id })
     }
     result.ids.push(scan.id)
+    saved.push(item.doc)
   }
+  // Height, sex and age from the reports, where the profile has none.
+  if (saved.length > 0) await fillProfileFromScans(saved).catch(() => [])
   useScanImport.getState().clear()
   return result
 }

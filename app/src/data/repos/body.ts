@@ -139,12 +139,23 @@ export const scansRepo = {
     return db.scans.orderBy('ts').last()
   },
 
-  /** Add a scan. `ts` defaults to now and `day` to the day of `ts`. */
+  /**
+   * Add a scan. `ts` defaults to now and `day` to the day of `ts`.
+   *
+   * A scan is also a weigh-in: when it carries a weight and its day has none
+   * yet, that weight is recorded for the day, so the weight trend, the latest
+   * weight and everything worked out from them know about it. A weight already
+   * logged that day is left alone.
+   */
   async add(input: BodyScanInput): Promise<BodyScan> {
     const now = Date.now()
     const ts = input.ts ?? now
     const scan: BodyScan = { ...input, id: newId(), ts, day: input.day ?? toDay(ts), createdAt: now, updatedAt: now }
     await db.scans.put(scan)
+    if (scan.weightKg !== undefined && scan.weightKg > 0) {
+      const sameDay = await db.bodyEntries.where('day').equals(scan.day).toArray()
+      if (!sameDay.some((entry) => entry.weightKg !== undefined)) await bodyRepo.logWeight(scan.weightKg, { day: scan.day, ts: scan.ts })
+    }
     return scan
   },
 

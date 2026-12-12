@@ -8,17 +8,22 @@
 /** Regions a point can belong to: head and neck, then the five segments. */
 export const REGIONS = 6
 
-export const pointsVertex = /* glsl */ `
+/** Attribute locations of the point cloud program. */
+export const AT_POSITION = 0
+export const AT_NORMAL = 1
+export const AT_REGION = 2
+export const AT_SEED = 3
+
+export const pointsVertex = /* glsl */ `#version 300 es
 precision highp float;
 
-in vec3 position;
-in vec3 normal;
-in float region;
-in float seed;
+layout(location = ${AT_POSITION}) in vec3 position;
+layout(location = ${AT_NORMAL}) in vec3 normal;
+layout(location = ${AT_REGION}) in float region;
+layout(location = ${AT_SEED}) in float seed;
 
-uniform mat4 modelViewMatrix;
-uniform mat4 projectionMatrix;
-uniform mat3 normalMatrix;
+uniform mat4 uModelView;   // rotations and translations only, so it also turns normals
+uniform mat4 uProjection;
 
 uniform vec4 uTint[${REGIONS}];   // rgb, brightness
 uniform vec2 uShape[${REGIONS}];  // point size factor, glow
@@ -38,11 +43,11 @@ void main() {
   vec4 tint = uTint[r];
   vec2 shape = uShape[r];
 
-  vec4 view = modelViewMatrix * vec4(position, 1.0);
-  gl_Position = projectionMatrix * view;
+  vec4 view = uModelView * vec4(position, 1.0);
+  gl_Position = uProjection * view;
 
   // Shell lighting: surfaces seen edge-on shine, surfaces turned away recede.
-  vec3 n = normalize(normalMatrix * normal);
+  vec3 n = mat3(uModelView) * normal;
   float facing = dot(n, normalize(-view.xyz));
   float rim = 1.0 - abs(facing);
   rim *= rim;
@@ -74,7 +79,7 @@ void main() {
 }
 `
 
-export const pointsFragment = /* glsl */ `
+export const pointsFragment = /* glsl */ `#version 300 es
 precision highp float;
 
 in vec4 vColor;
@@ -94,23 +99,25 @@ void main() {
 }
 `
 
-export const ringVertex = /* glsl */ `
+export const ringVertex = /* glsl */ `#version 300 es
 precision highp float;
 
-in vec3 position;
+layout(location = 0) in vec2 corner;   // a corner of the unit square, -1 to 1
 
-uniform mat4 modelViewMatrix;
-uniform mat4 projectionMatrix;
+uniform mat4 uModelView;
+uniform mat4 uProjection;
+uniform float uRadius;
 
 out vec2 vPlane;
 
 void main() {
-  vPlane = position.xz;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  // A square on the ground, a little larger than the ring.
+  vPlane = corner * (uRadius + 0.03);
+  gl_Position = uProjection * uModelView * vec4(vPlane.x, 0.0, vPlane.y, 1.0);
 }
 `
 
-export const ringFragment = /* glsl */ `
+export const ringFragment = /* glsl */ `#version 300 es
 precision highp float;
 
 in vec2 vPlane;

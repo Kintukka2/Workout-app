@@ -42,8 +42,18 @@ function supported(): boolean {
   return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
 }
 
+/**
+ * The browser only vibrates once the user has touched the page. Before that a
+ * call is refused and logged as an error, which a toast shown at start-up
+ * (the backup reminder, for one) would otherwise cause every time.
+ */
+function touched(): boolean {
+  const activation = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation
+  return activation ? activation.hasBeenActive : true
+}
+
 function fire(pattern: Pattern): void {
-  if (!enabled || !supported()) return
+  if (!enabled || !supported() || !touched()) return
   try {
     navigator.vibrate(pattern)
   } catch {
@@ -63,7 +73,7 @@ export const haptics = {
 
   /** Stop a vibration that is still running. */
   cancel: () => {
-    if (supported()) navigator.vibrate(0)
+    if (supported() && touched()) navigator.vibrate(0)
   },
 
   isEnabled: () => enabled,

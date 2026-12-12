@@ -10,6 +10,7 @@ import { ScanEditor } from './components/ScanEditor'
 import { withMoment } from './import/session'
 import { blankScan, cleanScan } from './scan/edit'
 import type { ScanDoc } from './scan/model'
+import { fillProfileFromScans } from './scan/profile'
 import { findDuplicate, isEmptyScan, reviewScan } from './scan/review'
 
 /** The fields of a stored scan that are the user's to edit. */
@@ -74,6 +75,8 @@ export function Component() {
         void navigate(`/body/scans/${stored.id}`, { replace: true })
       } else {
         const scan = await scansRepo.add(withMoment(clean))
+        // Height from the scan, where the profile has none.
+        await fillProfileFromScans([clean]).catch(() => [])
         toast.success('Scan saved')
         void navigate(`/body/scans/${scan.id}`, { replace: true })
       }

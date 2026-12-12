@@ -1,6 +1,7 @@
 /**
  * The WebGL side of BodyHologram: one canvas, one point cloud, one ground
- * ring. Plain three.js, no React.
+ * ring. No React here, and no 3D library: two shader programs and a few
+ * matrices are all it takes, which keeps this chunk small.
  *
  * It draws on demand. A frame is requested only while something moves: the
  * scan sweep on arrival, a drag, the inertia after it, a change of look. At
@@ -11,24 +12,10 @@
  * fresh WebGL context and `dispose()` can release it at once (a canvas can
  * never be given a second context, which matters under StrictMode).
  */
-import {
-  AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
-  DoubleSide,
-  GLSL3,
-  Group,
-  Matrix4,
-  Mesh,
-  PerspectiveCamera,
-  Points,
-  RawShaderMaterial,
-  Scene,
-  WebGLRenderer,
-} from 'three'
 import type { PointCloud } from './cloud'
 import type { HologramLook } from './look'
-import { pointsFragment, pointsVertex, ringFragment, ringVertex } from './shaders'
+import { lookAt, multiply, perspective, project, turntable } from './matrix'
+import { AT_NORMAL, AT_POSITION, AT_REGION, AT_SEED, pointsFragment, pointsVertex, ringFragment, ringVertex } from './shaders'
 
 export interface EngineOptions {
   /** Element the canvas fills. It must have a size. */
@@ -50,20 +37,20 @@ export interface EngineOptions {
   onStep: (delta: number) => void
   /** The first frame is on screen. */
   onReady: () => void
-  /** The canvas shows nothing useful any more: the shaders failed (`unavailable`) or the context was taken away (`lost`). */
-  onLost: (reason: 'unavailable' | 'lost') => void
+  /** The context was taken away: the canvas shows nothing useful any more. */
+  onLost: () => void
 }
 
-/** Thrown by the constructor when the browser will not give out a WebGL 2 context. */
+/** Thrown by the constructor when the browser will not give out a WebGL 2 context, or rejects the shaders. */
 export class HologramUnavailable extends Error {
-  constructor() {
-    super('WebGL 2 is not available')
+  constructor(reason: string) {
+    super(reason)
     this.name = 'HologramUnavailable'
   }
 }
 
 // ── Framing ─────────────────────────────────────────────────────────────────
-const FOV = 24 // degrees: a long lens, so the figure barely distorts
+const FOV = (24 * Math.PI) / 180 // a long lens, so the figure barely distorts
 const PITCH = 0.165 // the camera looks down from about eye height
 const CENTER_Y = 0.865 // height at the middle of the canvas, metres
 const VIEW_HEIGHT = 2.1 // metres of the figure's plane visible from top to bottom
@@ -73,7 +60,7 @@ const MAX_PIXEL_RATIO = 2
 
 // ── Points ──────────────────────────────────────────────────────────────────
 /** Neighbouring points are kept at least this many device pixels apart by choosing a level of detail. */
-const MIN_GAP = 2.2
+const MIN_GAP = 2.4
 /** Diameter of a point's core as a fraction of the gap to its neighbours. */
 const FILL = 0.46
 
@@ -95,47 +82,93 @@ const SWEEP_TO = -0.05
 const SETTLE_TIME = 0.45
 const INTRO_TIME = SWEEP_START + SWEEP_TIME + SETTLE_TIME
 const INTRO_TURN = -0.4 // the figure arrives turned a little and settles to the front
-const GHOST = 0.2
+const GHOST = 0.2 // brightness of the figure before the scan reaches it
 const LOOK_TIME = 0.26
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 const easeInOut = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 
+function compile(gl: WebGL2RenderingContext, vertexSource: string, fragmentSource: string): WebGLProgram {
+  const program = gl.createProgram()
+  const shaders = [
+    [gl.VERTEX_SHADER, vertexSource],
+    [gl.FRAGMENT_SHADER, fragmentSource],
+  ] as const
+  for (const [type, source] of shaders) {
+    const shader = gl.createShader(type)
+    if (!shader) throw new HologramUnavailable('a shader could not be created')
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    // Marked for deletion: it goes when the program does.
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  // A driver that rejects the shaders must not leave an empty box: fail here, and the SVG stands in.
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {
+    const log = gl.getProgramInfoLog(program) ?? ''
+    gl.deleteProgram(program)
+    throw new HologramUnavailable(`the shaders did not link: ${log}`)
+  }
+  return program
+}
+
+type Uniforms<Name extends string> = Record<Name, WebGLUniformLocation | null>
+
+function locate<Name extends string>(gl: WebGL2RenderingContext, program: WebGLProgram, names: readonly Name[]): Uniforms<Name> {
+  const result = {} as Uniforms<Name>
+  for (const name of names) result[name] = gl.getUniformLocation(program, name)
+  return result
+}
+
+const POINT_UNIFORMS = ['uModelView', 'uProjection', 'uTint', 'uShape', 'uPoint', 'uScan', 'uBand', 'uBandColor', 'uGhost', 'uOpacity'] as const
+const RING_UNIFORMS = ['uModelView', 'uProjection', 'uLine', 'uAccent', 'uRadius', 'uDraw', 'uOpacity'] as const
+
 export class HologramEngine {
   private readonly host: HTMLElement
   private readonly canvas: HTMLCanvasElement
   private readonly gl: WebGL2RenderingContext
-  private readonly renderer: WebGLRenderer
-  private readonly scene = new Scene()
-  private readonly camera = new PerspectiveCamera(FOV, 1, 1, 10)
-  private readonly pivot = new Group()
-  private readonly turntable = new Group()
-  private readonly geometry = new BufferGeometry()
-  private readonly ringGeometry = new BufferGeometry()
-  private readonly material: RawShaderMaterial
-  private readonly ringMaterial: RawShaderMaterial
-  private readonly points: Points
   private readonly resizeObserver: ResizeObserver
   private readonly intersectionObserver: IntersectionObserver
-  private readonly matrix = new Matrix4()
+
+  // GPU objects.
+  private readonly pointsProgram: WebGLProgram
+  private readonly ringProgram: WebGLProgram
+  private readonly pointsUniforms: Uniforms<(typeof POINT_UNIFORMS)[number]>
+  private readonly ringUniforms: Uniforms<(typeof RING_UNIFORMS)[number]>
+  private readonly pointsArray: WebGLVertexArrayObject
+  private readonly ringArray: WebGLVertexArrayObject
+  private readonly ringBuffer: WebGLBuffer
+  private cloudBuffers: WebGLBuffer[] = []
+
+  // Camera and figure.
+  private readonly projection = new Float32Array(16)
+  private readonly view = new Float32Array(16)
+  private readonly modelView = new Float32Array(16)
+  private readonly scratch = new Float32Array(16)
+  private readonly projected = new Float32Array(3)
 
   private cloud: PointCloud | null = null
   private drawCount = 0
+  private pointSize = 2
   private width = 0
   private height = 0
+  private pixelRatio = 1
 
   private interactive: boolean
   private still: boolean
   private readonly onPick: (region: number) => void
   private readonly onStep: (delta: number) => void
   private readonly onReady: () => void
-  private readonly onLost: (reason: 'unavailable' | 'lost') => void
+  private readonly onLost: () => void
 
   // Look: what is on screen, and what it is moving towards.
   private readonly tint: Float32Array
   private readonly shape: Float32Array
   private readonly accent: Float32Array
+  private readonly line: Float32Array
+  private readonly band = new Float32Array(3)
   private lookFrom: HologramLook
   private lookTo: HologramLook
   private lookTime = 1
@@ -147,26 +180,22 @@ export class HologramEngine {
   private tiltTarget = 0
   private keyTurn = 0 // radians still to turn after an arrow key
 
-  // Arrival.
-  private introTime = -1 // -1 not started; INTRO_TIME or more when finished
+  // Arrival: seconds into it; -1 before it starts, INTRO_TIME once it is over.
+  private introTime = -1
   private introArmed = false
+  private scan = -10
+  private bandStrength = 0
+  private opacity = 1
+  private ringDraw = 1.05
+  private ringOpacity = 1
 
-  // Pointer.
-  private pointer: {
-    id: number
-    x: number
-    y: number
-    yaw: number
-    dragging: boolean
-    lastX: number
-    lastTime: number
-  } | null = null
+  private pointer: { id: number; x: number; y: number; yaw: number; dragging: boolean; lastX: number; lastTime: number } | null = null
 
   private frame = 0
   private lastFrame = 0
   private onScreen = false
   private ready = false
-  private failed = false
+  private lost = false
   private disposed = false
 
   constructor(options: EngineOptions) {
@@ -187,8 +216,7 @@ export class HologramEngine {
     canvas.setAttribute('data-vaul-no-drag', '')
     this.canvas = canvas
 
-    // Ask for the context here: three.js logs an error when it cannot get one,
-    // and a missing context is an expected case with its own fallback.
+    // Transparent and premultiplied: the page shows through wherever no point lights up.
     const gl = canvas.getContext('webgl2', {
       alpha: true,
       antialias: false,
@@ -198,81 +226,38 @@ export class HologramEngine {
       preserveDrawingBuffer: false,
       powerPreference: 'low-power',
     })
-    if (!gl) throw new HologramUnavailable()
+    if (!gl) throw new HologramUnavailable('WebGL 2 is not available')
     this.gl = gl
 
-    const renderer = new WebGLRenderer({ canvas, context: gl })
-    renderer.setClearColor(0x000000, 0)
-    // A shader the driver rejects must not leave an empty box: report it and fall back.
-    renderer.debug.onShaderError = (context, _program, vertex, fragment) => {
-      this.failed = true
-      if (import.meta.env.DEV) console.error('BodyHologram shader error', context.getShaderInfoLog(vertex), context.getShaderInfoLog(fragment))
+    try {
+      this.pointsProgram = compile(gl, pointsVertex, pointsFragment)
+      this.ringProgram = compile(gl, ringVertex, ringFragment)
+    } catch (error) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      throw error
     }
-    this.renderer = renderer
+    this.pointsUniforms = locate(gl, this.pointsProgram, POINT_UNIFORMS)
+    this.ringUniforms = locate(gl, this.ringProgram, RING_UNIFORMS)
+
+    this.pointsArray = gl.createVertexArray()
+    // The ring: one square on the ground, drawn as a strip.
+    this.ringArray = gl.createVertexArray()
+    gl.bindVertexArray(this.ringArray)
+    this.ringBuffer = this.attribute(0, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), 2)
+    gl.bindVertexArray(null)
+
+    // Light only ever adds up, so nothing needs sorting or a depth buffer.
+    gl.disable(gl.DEPTH_TEST)
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE)
+    gl.clearColor(0, 0, 0, 0)
 
     this.lookFrom = options.look
     this.lookTo = options.look
     this.tint = Float32Array.from(options.look.tint)
     this.shape = Float32Array.from(options.look.shape)
     this.accent = Float32Array.from(options.look.accent)
-
-    const shared = {
-      glslVersion: GLSL3,
-      blending: AdditiveBlending,
-      premultipliedAlpha: true,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-    } as const
-    this.material = new RawShaderMaterial({
-      ...shared,
-      vertexShader: pointsVertex,
-      fragmentShader: pointsFragment,
-      uniforms: {
-        uTint: { value: this.tint },
-        uShape: { value: this.shape },
-        uPoint: { value: 2 },
-        uScan: { value: -10 },
-        uBand: { value: 0 },
-        uBandColor: { value: new Float32Array(3) },
-        uGhost: { value: GHOST },
-        uOpacity: { value: 1 },
-      },
-    })
-    this.ringMaterial = new RawShaderMaterial({
-      ...shared,
-      side: DoubleSide,
-      vertexShader: ringVertex,
-      fragmentShader: ringFragment,
-      uniforms: {
-        uLine: { value: Float32Array.from(options.line) },
-        uAccent: { value: this.accent },
-        uRadius: { value: RING_RADIUS },
-        uDraw: { value: 1 },
-        uOpacity: { value: 1 },
-      },
-    })
-
-    const reach = RING_RADIUS + 0.03
-    this.ringGeometry.setAttribute(
-      'position',
-      new BufferAttribute(new Float32Array([-reach, 0, -reach, reach, 0, -reach, -reach, 0, reach, reach, 0, reach]), 3),
-    )
-    this.ringGeometry.setIndex([0, 2, 1, 1, 2, 3])
-    const ring = new Mesh(this.ringGeometry, this.ringMaterial)
-    ring.frustumCulled = false
-    ring.renderOrder = 0
-
-    this.points = new Points(this.geometry, this.material)
-    this.points.frustumCulled = false
-    this.points.renderOrder = 1
-
-    // The figure turns about its own axis and tips about its middle.
-    this.pivot.position.set(0, CENTER_Y, 0)
-    this.turntable.position.set(0, -CENTER_Y, 0)
-    this.turntable.add(ring, this.points)
-    this.pivot.add(this.turntable)
-    this.scene.add(this.pivot)
+    this.line = Float32Array.from(options.line)
 
     // Until the sweep starts the figure is dark; with reduced motion it is simply there.
     this.setIntro(this.still ? INTRO_TIME : 0)
@@ -288,28 +273,31 @@ export class HologramEngine {
     document.addEventListener('visibilitychange', this.onVisibility)
 
     this.resizeObserver = new ResizeObserver(() => this.resize())
-    this.intersectionObserver = new IntersectionObserver((entries) => this.onIntersect(entries[entries.length - 1]), {
-      threshold: [0, 0.3, 0.6],
-    })
+    this.intersectionObserver = new IntersectionObserver((entries) => this.onIntersect(entries[entries.length - 1]), { threshold: [0, 0.3, 0.6] })
   }
 
   // ── Public ────────────────────────────────────────────────────────────────
 
   /**
    * Gives the engine its points. The first cloud puts the canvas on the page
-   * and draws the first frame (`onReady` or `onLost` follows); a later one, for
-   * another build, takes the place of the one before.
+   * and draws the first frame (`onReady` follows); a later one, for another
+   * build, takes the place of the one before.
    */
   setCloud(cloud: PointCloud): void {
+    if (this.disposed) return
     const first = this.cloud === null
     this.cloud = cloud
-    const { positions, normals, regions, seeds } = cloud
-    // Dropping the old buffers first lets the same geometry object be refilled.
-    this.geometry.dispose()
-    this.geometry.setAttribute('position', new BufferAttribute(positions, 3))
-    this.geometry.setAttribute('normal', new BufferAttribute(normals, 3))
-    this.geometry.setAttribute('region', new BufferAttribute(regions, 1))
-    this.geometry.setAttribute('seed', new BufferAttribute(seeds, 1))
+    const gl = this.gl
+    for (const buffer of this.cloudBuffers) gl.deleteBuffer(buffer)
+    gl.bindVertexArray(this.pointsArray)
+    this.cloudBuffers = [
+      this.attribute(AT_POSITION, cloud.positions, 3),
+      this.attribute(AT_NORMAL, cloud.normals, 3),
+      this.attribute(AT_REGION, cloud.regions, 1),
+      this.attribute(AT_SEED, cloud.seeds, 1),
+    ]
+    gl.bindVertexArray(null)
+
     if (first) {
       this.host.appendChild(this.canvas)
       this.resizeObserver.observe(this.host)
@@ -382,30 +370,42 @@ export class HologramEngine {
     canvas.removeEventListener('pointercancel', this.onPointerCancel)
     canvas.removeEventListener('keydown', this.onKeyDown)
     canvas.removeEventListener('webglcontextlost', this.onContextLost)
-    this.geometry.dispose()
-    this.ringGeometry.dispose()
-    this.material.dispose()
-    this.ringMaterial.dispose()
-    this.renderer.dispose()
+    const gl = this.gl
+    for (const buffer of this.cloudBuffers) gl.deleteBuffer(buffer)
+    gl.deleteBuffer(this.ringBuffer)
+    gl.deleteVertexArray(this.pointsArray)
+    gl.deleteVertexArray(this.ringArray)
+    gl.deleteProgram(this.pointsProgram)
+    gl.deleteProgram(this.ringProgram)
     // Give the context back now; browsers allow only a handful at a time.
-    this.gl.getExtension('WEBGL_lose_context')?.loseContext()
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
     canvas.remove()
   }
 
   // ── Geometry ──────────────────────────────────────────────────────────────
 
+  /** Uploads one attribute of the vertex array that is bound. Bytes reach the shader as plain numbers. */
+  private attribute(location: number, data: Float32Array | Uint8Array, size: number): WebGLBuffer {
+    const gl = this.gl
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
+    gl.enableVertexAttribArray(location)
+    gl.vertexAttribPointer(location, size, data instanceof Uint8Array ? gl.UNSIGNED_BYTE : gl.FLOAT, false, 0, 0)
+    return buffer
+  }
+
   /** Picks how many points to draw and how large, from the size of the canvas in device pixels. */
   private chooseDetail(): void {
     if (this.height === 0 || !this.cloud) return
-    const pixelsPerMetre = (this.height * this.renderer.getPixelRatio()) / this.viewHeight()
+    const pixelsPerMetre = (this.height * this.pixelRatio) / this.viewHeight()
     const levels = this.cloud.levels
     let level = levels[0]
     for (const candidate of levels) {
       if (candidate.spacing * pixelsPerMetre >= MIN_GAP) level = candidate
     }
     this.drawCount = level.count
-    this.geometry.setDrawRange(0, level.count)
-    this.material.uniforms.uPoint.value = clamp(level.spacing * pixelsPerMetre * FILL, 1.35, 4)
+    this.pointSize = clamp(level.spacing * pixelsPerMetre * FILL, 1.35, 4)
   }
 
   private viewHeight(): number {
@@ -423,20 +423,16 @@ export class HologramEngine {
     const height = this.host.clientHeight
     if (width === 0 || height === 0) return
     const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)
-    if (width === this.width && height === this.height && ratio === this.renderer.getPixelRatio()) return
+    if (width === this.width && height === this.height && ratio === this.pixelRatio) return
     this.width = width
     this.height = height
-    this.renderer.setPixelRatio(ratio)
-    this.renderer.setSize(width, height, false)
+    this.pixelRatio = ratio
+    this.canvas.width = Math.round(width * ratio)
+    this.canvas.height = Math.round(height * ratio)
 
-    const camera = this.camera
-    const distance = this.viewHeight() / 2 / Math.tan((FOV * Math.PI) / 360)
-    camera.aspect = width / height
-    camera.near = distance - 1.5
-    camera.far = distance + 1.5
-    camera.position.set(0, CENTER_Y + distance * Math.sin(PITCH), distance * Math.cos(PITCH))
-    camera.lookAt(0, CENTER_Y, 0)
-    camera.updateProjectionMatrix()
+    const distance = this.viewHeight() / 2 / Math.tan(FOV / 2)
+    perspective(this.projection, FOV, width / height, distance - 1.5, distance + 1.5)
+    lookAt(this.view, 0, CENTER_Y + distance * Math.sin(PITCH), distance * Math.cos(PITCH), 0, CENTER_Y, 0)
 
     this.chooseDetail()
     // Resizing clears the canvas: draw again before the browser paints.
@@ -446,7 +442,7 @@ export class HologramEngine {
   // ── Frames ────────────────────────────────────────────────────────────────
 
   private get awake(): boolean {
-    return this.onScreen && document.visibilityState === 'visible' && !this.disposed && !this.failed
+    return this.onScreen && document.visibilityState === 'visible' && !this.disposed && !this.lost
   }
 
   private invalidate(): void {
@@ -474,7 +470,7 @@ export class HologramEngine {
     }
 
     if (!this.pointer?.dragging) {
-      if (Math.abs(this.spin) > 0.02) {
+      if (Math.abs(this.spin) > 0.05) {
         this.yaw += this.spin * dt
         this.spin *= Math.exp(-dt / INERTIA_TIME)
         moving = true
@@ -504,15 +500,47 @@ export class HologramEngine {
     else this.lastFrame = 0
   }
 
+  /** Where the figure stands right now, seen from the camera. */
+  private place(): Float32Array {
+    return multiply(this.modelView, this.view, turntable(this.scratch, this.yaw + this.introTurn(), this.tilt, CENTER_Y))
+  }
+
   private render(): void {
-    if (this.disposed || this.failed || this.width === 0 || !this.cloud) return
-    this.turntable.rotation.y = this.yaw + this.introTurn()
-    this.pivot.rotation.x = this.tilt
-    this.renderer.render(this.scene, this.camera)
-    if (this.failed) {
-      this.onLost('unavailable')
-      return
-    }
+    if (this.disposed || this.lost || this.width === 0 || !this.cloud) return
+    const gl = this.gl
+    const modelView = this.place()
+
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+
+    const ring = this.ringUniforms
+    gl.useProgram(this.ringProgram)
+    gl.uniformMatrix4fv(ring.uModelView, false, modelView)
+    gl.uniformMatrix4fv(ring.uProjection, false, this.projection)
+    gl.uniform3fv(ring.uLine, this.line)
+    gl.uniform3fv(ring.uAccent, this.accent)
+    gl.uniform1f(ring.uRadius, RING_RADIUS)
+    gl.uniform1f(ring.uDraw, this.ringDraw)
+    gl.uniform1f(ring.uOpacity, this.ringOpacity)
+    gl.bindVertexArray(this.ringArray)
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+
+    const points = this.pointsUniforms
+    gl.useProgram(this.pointsProgram)
+    gl.uniformMatrix4fv(points.uModelView, false, modelView)
+    gl.uniformMatrix4fv(points.uProjection, false, this.projection)
+    gl.uniform4fv(points.uTint, this.tint)
+    gl.uniform2fv(points.uShape, this.shape)
+    gl.uniform1f(points.uPoint, this.pointSize)
+    gl.uniform1f(points.uScan, this.scan)
+    gl.uniform1f(points.uBand, this.bandStrength)
+    gl.uniform3fv(points.uBandColor, this.band)
+    gl.uniform1f(points.uGhost, GHOST)
+    gl.uniform1f(points.uOpacity, this.opacity)
+    gl.bindVertexArray(this.pointsArray)
+    gl.drawArrays(gl.POINTS, 0, this.drawCount)
+    gl.bindVertexArray(null)
+
     if (!this.ready) {
       this.ready = true
       this.onReady()
@@ -526,33 +554,31 @@ export class HologramEngine {
     return INTRO_TURN * (1 - easeOut(clamp(this.introTime / (SWEEP_START + SWEEP_TIME), 0, 1)))
   }
 
-  /** Sets every uniform of the arrival for a moment `time` seconds into it. */
+  /** Sets everything the arrival animates for a moment `time` seconds into it. */
   private setIntro(time: number): void {
     this.introTime = time
-    const uniforms = this.material.uniforms
-    const ring = this.ringMaterial.uniforms
-    const band = uniforms.uBandColor.value as Float32Array
     // The band is the figure's tone pushed half way to white.
-    for (let i = 0; i < 3; i++) band[i] = 0.5 + 0.5 * this.accent[i]
+    for (let i = 0; i < 3; i++) this.band[i] = 0.5 + 0.5 * this.accent[i]
 
     if (time >= INTRO_TIME) {
-      uniforms.uScan.value = -10
-      uniforms.uBand.value = 0
-      uniforms.uOpacity.value = 1
-      ring.uDraw.value = 1.05
-      ring.uOpacity.value = 1
+      this.scan = -10
+      this.bandStrength = 0
+      this.opacity = 1
+      this.ringDraw = 1.05
+      this.ringOpacity = 1
       return
     }
 
     const sweep = clamp((time - SWEEP_START) / SWEEP_TIME, 0, 1)
     const settle = clamp((time - SWEEP_START - SWEEP_TIME) / SETTLE_TIME, 0, 1)
-    uniforms.uScan.value = SWEEP_FROM + (SWEEP_TO - SWEEP_FROM) * easeInOut(sweep)
+    const pulse = Math.sin(Math.PI * settle) * (1 - settle)
+    this.scan = SWEEP_FROM + (SWEEP_TO - SWEEP_FROM) * easeInOut(sweep)
     // The band fades in as it starts and out once it has landed on the ring.
-    uniforms.uBand.value = clamp((time - SWEEP_START) / 0.12, 0, 1) * (1 - settle)
-    // The whole figure breathes in, and gives one small pulse as the scan lands.
-    uniforms.uOpacity.value = clamp(time / 0.3, 0, 1) * (1 + 0.22 * Math.sin(Math.PI * settle) * (1 - settle))
-    ring.uDraw.value = 1.05 * easeOut(clamp(time / 0.55, 0, 1))
-    ring.uOpacity.value = clamp(time / 0.2, 0, 1) * (1 + 0.9 * Math.sin(Math.PI * settle) * (1 - settle))
+    this.bandStrength = clamp((time - SWEEP_START) / 0.12, 0, 1) * (1 - settle)
+    // The whole figure fades in, and gives one small pulse as the scan lands; the ring answers it.
+    this.opacity = clamp(time / 0.3, 0, 1) * (1 + 0.22 * pulse)
+    this.ringDraw = 1.05 * easeOut(clamp(time / 0.55, 0, 1))
+    this.ringOpacity = clamp(time / 0.2, 0, 1) * (1 + 0.9 * pulse)
   }
 
   // ── Look ──────────────────────────────────────────────────────────────────
@@ -641,8 +667,7 @@ export class HologramEngine {
     const elapsed = event.timeStamp - pointer.lastTime
     if (elapsed > 0) {
       const speed = ((event.clientX - pointer.lastX) * TURN_PER_PIXEL * 1000) / elapsed
-      const blend = Math.min(1, elapsed / 40)
-      this.spin += (speed - this.spin) * blend
+      this.spin += (speed - this.spin) * Math.min(1, elapsed / 40)
       pointer.lastX = event.clientX
       pointer.lastTime = event.timeStamp
     }
@@ -689,9 +714,11 @@ export class HologramEngine {
       return
     }
     let turn = 0
+    const heading = this.yaw + this.keyTurn
     if (event.key === 'ArrowLeft') turn = -KEY_TURN
     else if (event.key === 'ArrowRight') turn = KEY_TURN
-    else if (event.key === 'Home') turn = -(this.yaw + this.keyTurn) + 2 * Math.PI * Math.round((this.yaw + this.keyTurn) / (2 * Math.PI))
+    // Home: the shortest way back to the front.
+    else if (event.key === 'Home') turn = 2 * Math.PI * Math.round(heading / (2 * Math.PI)) - heading
     else return
     event.preventDefault()
     this.spin = 0
@@ -706,49 +733,45 @@ export class HologramEngine {
    * 0 when the tap is not on the figure.
    */
   private pick(clientX: number, clientY: number): number {
+    if (!this.cloud) return 0
     const rect = this.canvas.getBoundingClientRect()
     const x = clientX - rect.left
     const y = clientY - rect.top
-    this.scene.updateMatrixWorld()
-    const m = this.matrix.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse).multiply(this.points.matrixWorld).elements
-    if (!this.cloud) return 0
+    const matrix = multiply(this.scratch, this.projection, this.place())
     const { positions, regions } = this.cloud
-    const halfW = rect.width / 2
-    const halfH = rect.height / 2
+    const at = this.projected
 
     let nearest = Infinity
-    for (let pass = 0; pass < 2; pass++) {
-      // Second pass: among the points about as near to the tap as the nearest one, the front-most.
-      const reach = pass === 0 ? 0 : (Math.sqrt(nearest) + 5) ** 2
-      let best = -1
-      let bestDepth = Infinity
-      for (let i = 0; i < this.drawCount; i++) {
-        const px = positions[i * 3]
-        const py = positions[i * 3 + 1]
-        const pz = positions[i * 3 + 2]
-        const w = m[3] * px + m[7] * py + m[11] * pz + m[15]
-        const sx = ((m[0] * px + m[4] * py + m[8] * pz + m[12]) / w + 1) * halfW - x
-        const sy = (1 - (m[1] * px + m[5] * py + m[9] * pz + m[13]) / w) * halfH - y
-        const d2 = sx * sx + sy * sy
-        if (pass === 0) {
-          if (d2 < nearest) nearest = d2
-        } else if (d2 <= reach && w < bestDepth) {
-          bestDepth = w
-          best = i
-        }
-      }
-      if (pass === 0 && nearest > PICK_RADIUS * PICK_RADIUS) return 0
-      if (pass === 1) return best < 0 ? 0 : regions[best]
+    for (let i = 0; i < this.drawCount; i++) {
+      project(matrix, positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2], at)
+      const dx = (at[0] + 1) * 0.5 * rect.width - x
+      const dy = (1 - at[1]) * 0.5 * rect.height - y
+      if (dx * dx + dy * dy < nearest) nearest = dx * dx + dy * dy
     }
-    return 0
+    if (nearest > PICK_RADIUS * PICK_RADIUS) return 0
+
+    // Among the points about as near to the tap as the nearest one, the front-most.
+    const reach = (Math.sqrt(nearest) + 5) ** 2
+    let best = -1
+    let bestDepth = Infinity
+    for (let i = 0; i < this.drawCount; i++) {
+      project(matrix, positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2], at)
+      const dx = (at[0] + 1) * 0.5 * rect.width - x
+      const dy = (1 - at[1]) * 0.5 * rect.height - y
+      if (dx * dx + dy * dy <= reach && at[2] < bestDepth) {
+        bestDepth = at[2]
+        best = i
+      }
+    }
+    return best < 0 ? 0 : regions[best]
   }
 
   private readonly onContextLost = (event: Event): void => {
     event.preventDefault()
     if (this.disposed) return
-    this.failed = true
+    this.lost = true
     cancelAnimationFrame(this.frame)
     this.frame = 0
-    this.onLost('lost')
+    this.onLost()
   }
 }

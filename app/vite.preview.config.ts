@@ -23,6 +23,7 @@ export default defineConfig({
   },
   define: {
     'import.meta.env.VITE_SOMA_PREVIEW': JSON.stringify('1'),
+    'import.meta.env.VITE_SOMA_BUILD': JSON.stringify(new Date().toISOString().slice(0, 10)),
   },
   build: {
     outDir: 'dist-preview',

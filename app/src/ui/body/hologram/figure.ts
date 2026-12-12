@@ -115,6 +115,12 @@ const unit = (a: V3): V3 => mul(a, 1 / Math.hypot(a[0], a[1], a[2]))
 /** `a` plus `b` scaled: a point reached by walking `s` along `b`. */
 const along = (a: V3, b: V3, s: number): V3 => add(a, mul(b, s))
 
+const UPRIGHT: [V3, V3, V3] = [
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, 0, 1],
+]
+
 /** Orthonormal frame whose first axis is `u` and whose second leans towards `hint`. */
 function frame(u: V3, hint: V3): [V3, V3, V3] {
   const e0 = unit(u)
@@ -131,13 +137,10 @@ class Builder {
   private push(part: number, k: number, o: V3, axes: [V3, V3, V3], scale: V3, len: number, ra: number, rb: number, lip: number) {
     const rr = ra - rb
     const sin = len > 0 ? rr / len : 0
-    this.rows.push(
-      o[0], o[1], o[2],
-      axes[0][0] * scale[0], axes[0][1] * scale[0], axes[0][2] * scale[0],
-      axes[1][0] * scale[1], axes[1][1] * scale[1], axes[1][2] * scale[1],
-      axes[2][0] * scale[2], axes[2][1] * scale[2], axes[2][2] * scale[2],
-      len, ra, rb, sin, Math.sqrt(Math.max(0, 1 - sin * sin)), len * len - rr * rr, Math.sign(rr) * rr * rr, lip, k, lip / k,
-    )
+    const cos = Math.sqrt(Math.max(0, 1 - sin * sin))
+    // In the order of the field offsets above.
+    this.rows.push(...o, ...mul(axes[0], scale[0]), ...mul(axes[1], scale[1]), ...mul(axes[2], scale[2]))
+    this.rows.push(len, ra, rb, sin, cos, len * len - rr * rr, Math.sign(rr) * rr * rr, lip, k, lip / k)
     this.parts.push(part)
   }
 
@@ -151,7 +154,7 @@ class Builder {
     // A cone whose larger end swallows the smaller one is just a sphere.
     if (len <= Math.abs(ra - rb) + 1e-9) {
       const big = ra >= rb ? a : b
-      this.push(part, k, big, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [1, 1, 1], 0, Math.max(ra, rb), Math.max(ra, rb), 1)
+      this.push(part, k, big, UPRIGHT, [1, 1, 1], 0, Math.max(ra, rb), Math.max(ra, rb), 1)
       return
     }
     const ratio = flat?.ratio ?? 1
@@ -259,14 +262,15 @@ export function createFigure(build?: HologramBuild | null): Figure {
   b.cone(PART_ARM, 0.009, along(shoulder, upperArm, 0.05), elbow, 0.045 * L, 0.037 * L)
   b.blob(PART_ARM, 0.009, add(along(shoulder, upperArm, 0.15), [0, 0, 0.004]), [0.105, 0.044 * L, 0.049 * L], upperArm, X) // biceps and triceps
   b.blob(PART_ARM, 0.008, add(along(elbow, foreArm, 0.07), [0.002, 0, 0]), [0.085, 0.04 * L, 0.042 * L], foreArm, X) // forearm belly
-  // The hand hangs with the thumb forward and the palm turned in towards the thigh.
+  // The hand hangs with the thumb forward and the palm turned in and a little back, as a relaxed hand does.
   const handDown = unit([0.06, -0.985, 0.16])
-  const [, handWide, palmIn] = frame(handDown, [-0.35, 0, 0.94])
+  const [, handWide, palmIn] = frame(handDown, [-0.6, 0, 0.8])
   b.cone(PART_ARM, 0.008, along(elbow, foreArm, 0.018), wrist, 0.04 * L, 0.0275 * ends, { along: palmIn, ratio: 0.85 })
   b.blob(PART_ARM, 0.005, along(wrist, handDown, 0.048), [0.05, 0.043 * ends, 0.0155 * ends], handDown, handWide) // palm
-  // Fingers as one slab, curling in a little; the thumb lies along its front edge.
+  // Fingers as one tapering slab, curling in a little; the thumb lies along its front edge.
   const curl = unit(add(handDown, mul(palmIn, 0.3)))
-  b.blob(PART_ARM, 0.004, add(add(along(wrist, handDown, 0.128), mul(palmIn, 0.01)), mul(handWide, -0.004)), [0.05, 0.036 * ends, 0.012 * ends], curl, handWide)
+  const knuckles = add(add(along(wrist, handDown, 0.094), mul(palmIn, 0.004)), mul(handWide, -0.003))
+  b.cone(PART_ARM, 0.004, knuckles, along(knuckles, curl, 0.062), 0.037 * ends, 0.025 * ends, { along: palmIn, ratio: 0.34 })
   b.cone(
     PART_ARM,
     0.004,

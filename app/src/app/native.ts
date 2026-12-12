@@ -12,6 +12,7 @@
 import { useActiveWorkout } from '@/state'
 import { closeTopOverlay, setNativeBack } from '@/ui/backClose'
 import { isNative, nativeBridge, nativeDeleteFile, nativeListFiles, nativeSaveFile, type CapacitorBridge } from '@/ui/native'
+import { setPlatformStatus } from '@/ui/platformStatus'
 
 const REST_NOTIFICATION_ID = 4201
 const REST_CHANNEL = 'rest'
@@ -115,6 +116,7 @@ function wireRestNotification(cap: CapacitorBridge): void {
 // ── Automatic backups ───────────────────────────────────────────────────────
 
 function wireAutoBackup(): void {
+  setPlatformStatus({ autoBackupAt: lastAutoBackupAt(), backupNow: () => autoBackup(true) })
   const run = () => void autoBackup().catch(() => undefined)
   // Not during start-up, and never while a workout is being logged.
   window.setTimeout(run, 20_000)
@@ -153,14 +155,10 @@ export async function autoBackup(force = false): Promise<string | null> {
   } catch {
     // Without the stamp the next start writes another one; harmless.
   }
+  setPlatformStatus({ autoBackupAt: Date.now() })
 
   const files = await nativeListFiles(AUTO_FOLDER)
   const stale = files.filter((file) => file.name.startsWith('soma-auto-')).slice(0, -AUTO_KEEP)
   await Promise.all(stale.map((file) => nativeDeleteFile(`${AUTO_FOLDER}/${file.name}`).catch(() => undefined)))
   return saved.location
-}
-
-/** When the last automatic backup was written (epoch ms), or 0. */
-export function autoBackupAt(): number {
-  return lastAutoBackupAt()
 }

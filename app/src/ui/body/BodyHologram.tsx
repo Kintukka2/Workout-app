@@ -9,9 +9,10 @@ import type { HologramBuild } from './hologram/figure'
 import type { HologramCanvasProps } from './hologram/HologramCanvas'
 
 /*
- * Everything WebGL, three.js included, lives behind this import and arrives in
- * its own chunk the first time a hologram is shown. Only types are imported
- * from `./hologram` above, so none of it reaches the main bundle.
+ * Everything WebGL lives behind this import and arrives in its own chunk the
+ * first time a hologram is shown: the procedural figure, the point sampler
+ * and the renderer. Only types are imported from `./hologram` above, so none
+ * of it reaches the main bundle.
  */
 let canvasModule: ComponentType<HologramCanvasProps> | null = null
 const loadCanvas = () =>
@@ -198,7 +199,13 @@ export function BodyHologram({
       isSelected && 'bg-white/6',
     )
     return onSelect ? (
-      <button key={id} type="button" aria-pressed={isSelected} onClick={() => select(id)} className={cn(classes, 'press pointer-events-auto active:bg-white/8')}>
+      <button
+        key={id}
+        type="button"
+        aria-pressed={isSelected}
+        onClick={() => select(id)}
+        className={cn(classes, 'press pointer-events-auto active:bg-white/8')}
+      >
         {content}
       </button>
     ) : (

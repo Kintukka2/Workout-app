@@ -5,7 +5,8 @@ import { cn } from '@/ui/cn'
 import { haptics } from '@/ui/haptics'
 import { Wordmark } from '@/ui/Logo'
 import { Screen } from '@/ui/Screen'
-import { APP_VERSION } from '../about/appInfo'
+import { formatDate } from '@/ui/format'
+import { APP_BUILD_DAY, APP_VERSION, appPlatform } from '../about/appInfo'
 import { EXERCISE_CREDITS, LIBRARIES, licenceSummary, REPDB_CREDIT, TYPE_CREDITS, type Credit } from '../about/credits'
 import { Group, Groups } from '../components/Group'
 
@@ -44,9 +45,14 @@ export function Component() {
             </div>
             <div>
               <dt className="tick">Build</dt>
-              <dd className="display mt-1 text-2xl leading-7 capitalize">{import.meta.env.MODE}</dd>
+              <dd className="display mt-1 text-2xl leading-7" data-testid="app-build">
+                {APP_BUILD_DAY ? formatDate(APP_BUILD_DAY, 'medium') : 'Development'}
+              </dd>
             </div>
           </dl>
+          <p className="tick mt-3" data-testid="app-platform">
+            {appPlatform()}
+          </p>
         </Card>
 
         <section aria-labelledby="about-privacy">

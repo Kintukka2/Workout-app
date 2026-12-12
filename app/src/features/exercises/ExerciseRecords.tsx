@@ -108,7 +108,7 @@ export function ExerciseRecords({ exercise, history, fmt }: ExerciseRecordsProps
     })
   }
   if (volume) tiles.push({ label: 'Best set volume', value: formatWeight(volume.value, unit, { unit: false, maxDecimals: 0 }), unit: unitLabel(unit), detail: setLine(volume) })
-  if (session) tiles.push({ label: 'Best session', value: formatWeight(session.value, unit, { unit: false, maxDecimals: 0 }), unit: unitLabel(unit), detail: day(session) })
+  if (session) tiles.push({ label: 'Best workout', value: formatWeight(session.value, unit, { unit: false, maxDecimals: 0 }), unit: unitLabel(unit), detail: day(session) })
   // For a lift, "most reps" is kept per weight and the rep-max table shows it; on its own it only means something without load.
   if (reps && !weight) tiles.push({ label: 'Most reps', value: formatNumber(reps.value), unit: 'reps', detail: day(reps) })
   if (duration) tiles.push({ label: 'Longest set', value: fmt.duration(duration.value), detail: day(duration) })
@@ -123,7 +123,7 @@ export function ExerciseRecords({ exercise, history, fmt }: ExerciseRecordsProps
         body={
           history.length === 0
             ? 'Log this exercise and its bests are kept here: heaviest set, best estimated 1RM, most volume.'
-            : 'The first session is the baseline. From the next one on, the best of each kind is kept here.'
+            : 'The first workout is the baseline. From the next one on, the best of each kind is kept here.'
         }
         className="min-h-[46dvh]"
       />

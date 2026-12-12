@@ -22,7 +22,7 @@ import { formatNumber, formatWeight } from '@/ui/format'
 import { Gauge } from '@/ui/Gauge'
 import { StatusPill } from '@/ui/StatusPill'
 import { FieldGrid } from '../components/Fields'
-import { Block, Note, ToolFrame } from '../components/ToolFrame'
+import { Block, Note, SubFigure, ToolFrame } from '../components/ToolFrame'
 import { defaultWeightKg, shownWeight, typedWeight, useToolPref, weightStep } from '../components/toolState'
 
 const SHORT_LIFT: Record<StandardLift, string> = { squat: 'Squat', bench: 'Bench', deadlift: 'Deadlift', ohp: 'Press', row: 'Row' }
@@ -74,7 +74,7 @@ export function Component() {
             </Chip>
           ))}
         </ChipRow>
-        <div className="flex items-center justify-between gap-3 px-1">
+        <div className="flex items-center justify-between gap-3">
           <span className="eyebrow">Sex</span>
           <div role="group" aria-label="Sex" className="flex gap-2">
             <Chip selected={sex === 'male'} onClick={() => setSex('male')}>
@@ -145,18 +145,14 @@ export function Component() {
             </div>
             <p className="mt-1 text-center text-pretty text-sm text-fg-2">{STRENGTH_LEVEL_LABELS[rating.level].summary}.</p>
             <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4">
-              <div className="min-w-0">
-                <dt className="tick truncate">1RM</dt>
-                <dd className="display mt-1 truncate text-2xl leading-7">{formatWeight(rating.oneRmKg, unit, { unit: false, decimals: 1 })}</dd>
-              </div>
-              <div className="min-w-0">
-                <dt className="tick truncate">× body weight</dt>
-                <dd className="display mt-1 truncate text-2xl leading-7">{formatNumber(rating.ratio, { decimals: 2 })}</dd>
-              </div>
-              <div className="min-w-0">
-                <dt className="tick truncate">{rating.next ? `To ${STRENGTH_LEVEL_LABELS[rating.next.level].name}` : 'Next level'}</dt>
-                <dd className="display mt-1 truncate text-2xl leading-7">{rating.next ? `+${formatWeight(rating.next.gapKg, unit, { unit: false, decimals: 1 })}` : '–'}</dd>
-              </div>
+              <SubFigure label="1RM" value={formatWeight(rating.oneRmKg, unit, { unit: false, decimals: 1 })} unit={unit} testId="standards-1rm" />
+              <SubFigure label="× body weight" value={formatNumber(rating.ratio, { decimals: 2 })} />
+              <SubFigure
+                label={rating.next ? `To ${STRENGTH_LEVEL_LABELS[rating.next.level].name}` : 'Next level'}
+                value={rating.next ? `+${formatWeight(rating.next.gapKg, unit, { unit: false, decimals: 1 })}` : '–'}
+                unit={rating.next ? unit : undefined}
+                testId="standards-gap"
+              />
             </dl>
           </>
         ) : (

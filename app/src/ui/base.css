@@ -191,19 +191,49 @@
 
 /* ── Surfaces ───────────────────────────────────────────────────────────── */
 
-/* The faint highlight along the top edge of every card. */
+/* The faint highlight along the top edge of every card. It is the inset layer
+   of Tailwind's shadow stack, so it adds to `shadow-float` or `shadow-glow` on
+   the same element. (As a plain `box-shadow` it replaced them.) */
 @utility hl {
-  box-shadow: var(--inset-shadow-hl);
+  @apply inset-shadow-hl;
 }
 @utility hl-strong {
-  box-shadow: var(--inset-shadow-hl-strong);
+  @apply inset-shadow-hl-strong;
 }
 
-/* Frosted chrome: floating nav, sticky bars. */
+/*
+ * Frosted chrome: floating bars over scrolling content. The recipes are in
+ * tokens.css ("Frosted chrome").
+ *
+ * `backdrop-filter` only sees what is painted behind the element inside its
+ * nearest backdrop root. An ancestor with `view-transition-name`, `filter`,
+ * `opacity` below 1, a mask or a blend mode is such a root, and leaves the
+ * glass with nothing to blur. Put those on the glass element itself or on a
+ * sibling, never on a wrapper around it.
+ */
 @utility glass {
-  background: rgb(17 19 21 / 0.72);
-  backdrop-filter: blur(22px) saturate(1.5);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  background: var(--glass-fill);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+}
+
+/*
+ * Backed glass, for the bar that must never let the page be read through it.
+ * Two siblings of the same shape, the plate first:
+ *
+ *   <span class="glass-plate absolute inset-0 rounded-full" />
+ *   <div class="glass-backed absolute inset-0 rounded-full">…</div>
+ *
+ * The plate is painted before the glass, so the glass blurs the page as the
+ * plate left it. Without the plate the glass is twice too bright.
+ */
+@utility glass-plate {
+  background: var(--glass-plate);
+}
+@utility glass-backed {
+  background: var(--glass-backed-fill);
+  backdrop-filter: var(--glass-backed-filter);
+  -webkit-backdrop-filter: var(--glass-backed-filter);
 }
 
 /* HUD dotted hairline, horizontal. */
@@ -353,24 +383,42 @@
 
 /*
  * Navigations run as document view transitions (started by the router, see
- * src/app/router.tsx). Three regions are captured on their own:
+ * src/app/router.tsx). Five regions are captured on their own:
  *
- *   page      the routed screen: slides or cross-fades by direction
- *   minibar   the active-workout bar: glides to its new position
- *   nav       the tab bar: stays put between tabs, leaves and returns otherwise
+ *   page        the routed screen: slides or cross-fades by direction
+ *   dock-scrim  the fade under the dock: stays put, comes and goes with it
+ *   minibar     the active-workout bar: glides to its new position
+ *   nav         the tab bar: stays put between tabs, leaves and returns otherwise
+ *   toasts      the toast outlet: stays put
  *
- * Everything else (the root) switches at once, with no cross-fade.
+ * Everything else (the root) switches at once, with no cross-fade, and is
+ * drawn under the page while a transition runs. So whatever has to stay
+ * visible over the page throughout needs a name.
  * The direction is `html[data-nav]`: forward, back or tab.
+ *
+ * A named element is a backdrop root: glass inside it has only the element's
+ * own content to blur (see `glass`). So the two bars are named with care.
+ *
+ *   nav       The name is on the glass pill itself (BottomNav), not on a
+ *             wrapper. At rest the pill blurs the page; during a transition
+ *             its group carries the same glass, so the bar stays frosted
+ *             from the first frame to the last.
+ *   minibar   The bar belongs to a feature and sits in a slot of the shell.
+ *             The slot is named only while a transition runs, so at rest the
+ *             bar's own backdrop-filter sees the page.
  */
 
 .vt-page {
   view-transition-name: page;
 }
-.vt-minibar {
-  view-transition-name: minibar;
+.vt-dock-scrim {
+  view-transition-name: dock-scrim;
 }
 .vt-nav {
   view-transition-name: nav;
+}
+:root:active-view-transition .vt-minibar {
+  view-transition-name: minibar;
 }
 [data-sonner-toaster] {
   view-transition-name: toasts;
@@ -422,6 +470,20 @@
     transform: translateY(20px);
   }
 }
+/* The same pair for a group. A group is placed by its `transform`, so these
+   move it with `translate`, which adds to that instead of replacing it. */
+@keyframes group-out {
+  to {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+@keyframes group-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
 
 ::view-transition-group(*) {
   animation-duration: var(--dur-slow);
@@ -462,14 +524,16 @@ html[data-nav='back']::view-transition-new(page) {
   animation: page-in-back 320ms var(--ease-emph) 60ms both;
 }
 
-/* Tab bar and mini-bar: a part that is on both sides does not flicker. */
-::view-transition-old(nav):not(:only-child),
+/* The dock and the toasts: a part that is on both sides does not flicker. */
+::view-transition-old(dock-scrim):not(:only-child),
 ::view-transition-old(minibar):not(:only-child),
+::view-transition-old(nav):not(:only-child),
 ::view-transition-old(toasts):not(:only-child) {
   display: none;
 }
-::view-transition-new(nav):not(:only-child),
+::view-transition-new(dock-scrim):not(:only-child),
 ::view-transition-new(minibar):not(:only-child),
+::view-transition-new(nav):not(:only-child),
 ::view-transition-new(toasts):not(:only-child) {
   animation: none;
 }
@@ -477,18 +541,63 @@ html[data-nav='back']::view-transition-new(page) {
 ::view-transition-group(toasts) {
   animation: none;
 }
-::view-transition-old(nav):only-child,
+
+/* A part that is on one side only slides down and out, or up and in. */
+::view-transition-old(dock-scrim):only-child,
 ::view-transition-old(minibar):only-child {
   animation: nav-out 160ms var(--ease-in) both;
 }
-::view-transition-new(nav):only-child,
+::view-transition-new(dock-scrim):only-child,
 ::view-transition-new(minibar):only-child {
   animation: nav-in 340ms var(--ease-emph) 60ms both;
 }
 
-/* ── Dock: the strip under the mini-bar and tab bar disappears with them ── */
+/*
+ * The tab bar's group stands in for the pill while a transition runs: the
+ * same shape, and the same glass over whatever page is behind it. The pill's
+ * plate is not part of the picture (it is not the named element), so the
+ * group's filter takes the plate's share of the page away itself.
+ *
+ * The bar is on one side only when a navigation enters a pushed screen
+ * (forward: it leaves) or returns from one (back: it arrives). Because the
+ * glass is on the group, the group is what slides and fades; the picture
+ * inside it holds still.
+ */
+::view-transition-group(nav) {
+  border-radius: 9999px;
+  backdrop-filter: var(--glass-backed-filter-bare);
+  -webkit-backdrop-filter: var(--glass-backed-filter-bare);
+}
+::view-transition-old(nav):only-child,
+::view-transition-new(nav):only-child {
+  animation: none;
+}
+html[data-nav='forward']::view-transition-group(nav) {
+  animation: group-out 160ms var(--ease-in) both;
+}
+html[data-nav='back']::view-transition-group(nav) {
+  animation: group-in 340ms var(--ease-emph) 60ms both;
+}
 
-.dock:not(:has(> :not(.dock-foot):not(:empty))) > .dock-foot {
+/* ── Dock ───────────────────────────────────────────────────────────────── */
+
+/*
+ * Under the lowest docked bar the page fades to black, from the middle of the
+ * bar down to the edge of the screen: nothing is left peeking out below a
+ * floating pill, however tall the safe area is. It sits behind the bars, so
+ * the tab bar's glass blurs the page as the fade left it.
+ */
+.dock-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: calc(var(--dock-foot) + 2rem);
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.92));
+  pointer-events: none;
+}
+
+/* The fade and the strip under the bars disappear with them. */
+.dock:not(:has(> :not(.dock-foot, .dock-scrim):not(:empty))) > :is(.dock-foot, .dock-scrim) {
   display: none;
 }
 

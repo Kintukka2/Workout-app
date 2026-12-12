@@ -221,7 +221,7 @@ export function Component() {
         ) : null}
 
         <section aria-labelledby="data-danger">
-          <h2 id="data-danger" className="eyebrow mb-2.5 px-1">
+          <h2 id="data-danger" className="eyebrow mb-2.5">
             Danger zone
           </h2>
           <Card padding="md">
@@ -259,7 +259,7 @@ function StorageCard({ overview, facts, busy, onKeep, media }: StorageCardProps)
   const persisted = facts?.persisted
   return (
     <section aria-labelledby="data-storage">
-      <h2 id="data-storage" className="eyebrow mb-2.5 px-1">
+      <h2 id="data-storage" className="eyebrow mb-2.5">
         Storage
       </h2>
       <Card padding="lg" data-testid="storage-card">

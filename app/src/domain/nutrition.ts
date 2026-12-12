@@ -13,6 +13,18 @@ import { clamp } from './units'
 
 export const KCAL_PER_G_PROTEIN = 4
 export const KCAL_PER_G_CARBS = 4
+
+/** Water per kg of body weight that the default goal is built on, ml. */
+export const WATER_ML_PER_KG = 35
+
+/**
+ * The water goal for a day when no target sets one: 35 ml per kg of body
+ * weight, rounded to 50 ml, or 2.5 litres when the weight is not known.
+ * Today and Fuel both use this, so they show the same goal.
+ */
+export function defaultWaterGoalMl(weightKg: number | null | undefined): number {
+  return weightKg != null && weightKg > 0 ? Math.round((weightKg * WATER_ML_PER_KG) / 50) * 50 : 2500
+}
 export const KCAL_PER_G_FAT = 9
 /** Energy in a kilogram of body-weight change, the usual planning figure. */
 export const KCAL_PER_KG_BODY_WEIGHT = 7700

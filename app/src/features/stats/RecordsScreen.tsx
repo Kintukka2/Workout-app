@@ -30,7 +30,7 @@ import {
   Tabs,
 } from '@/ui'
 import { useStatsData } from './data'
-import { RecordPill, StatsSkeleton } from './parts'
+import { RecordPill, StatsSkeleton, Value } from './parts'
 import { formatRecordDetail, formatRecordValue, RECORD_SHORT } from './text'
 import { VirtualRows } from './VirtualRows'
 
@@ -165,7 +165,7 @@ export function Component() {
           size="page"
           icon={<Trophy />}
           title="No records yet"
-          body="The first session of an exercise sets the baseline. Beat its heaviest weight, estimated 1RM, set volume or reps and the record is kept here."
+          body="The first workout with an exercise sets the baseline. Beat its heaviest weight, estimated 1RM, set volume or reps and the record is kept here."
         />
       ) : (
         <div data-screen="records" data-tab={tab} data-exercises={byExercise.length} data-events={events.length}>
@@ -221,10 +221,13 @@ export function Component() {
                           return (
                             <div key={record.id} className="min-w-0" data-record={record.type} data-value={record.value}>
                               <dt className="eyebrow truncate">{record.type === 'reps' ? 'Most reps' : RECORD_SHORT[record.type]}</dt>
-                              <dd className="display mt-1 truncate text-xl leading-6 text-fg">{formatRecordValue(record.type, record.value, units)}</dd>
-                              <dd className="tick mt-0.5 truncate">
-                                {detail ? `${detail} · ` : ''}
-                                {formatDate(record.day, 'auto', today)}
+                              <dd className="display mt-1 truncate text-xl leading-6 text-fg">
+                                <Value text={formatRecordValue(record.type, record.value, units)} />
+                              </dd>
+                              {/* What it was set with keeps its units' case; the date is a caps annotation. */}
+                              <dd className="mt-0.5 flex min-w-0 items-baseline gap-1.5">
+                                {detail ? <span className="unit truncate text-micro">{detail} ·</span> : null}
+                                <span className="tick shrink-0">{formatDate(record.day, 'auto', today)}</span>
                               </dd>
                             </div>
                           )
@@ -287,19 +290,19 @@ function TimelineEntry({ group, name, units }: { group: RecordGroup; name: strin
       data-timeline-entry={group.exerciseId}
       className="flex items-start gap-3 border-t border-line py-3 active:bg-white/5"
     >
-      <IconTile tone="accent" className="mt-0.5">
+      <IconTile className="mt-0.5">
         <Trophy />
       </IconTile>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-3">
           <span className="truncate text-base font-medium text-fg">{name}</span>
-          <span className="shrink-0 font-medium text-fg">{formatRecordValue(lead.type, lead.value, units)}</span>
+          <span className="shrink-0 font-medium text-fg tabular-nums">{formatRecordValue(lead.type, lead.value, units)}</span>
         </div>
         <div className="mt-0.5 flex items-baseline justify-between gap-3 text-sm text-fg-2">
           <span className="truncate">
             {formatDate(group.day, 'weekday')} · {group.workoutName}
           </span>
-          {detail ? <span className="shrink-0 text-xs">{detail}</span> : null}
+          {detail ? <span className="shrink-0 text-xs tabular-nums">{detail}</span> : null}
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {kinds.map((type) => (

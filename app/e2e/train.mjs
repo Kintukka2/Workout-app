@@ -6,11 +6,12 @@
  *   node e2e/train.mjs
  *
  * Runs the main flows twice, on the demo data set and on an empty database,
- * at 412x915 with touch input: browse and search the library, open an
- * exercise, create a custom exercise, build a routine with the picker, edit
- * its sets and a progression rule, start it (landing on /workout), add a
- * program. Screenshots every state and exits 1 when a check fails or one of
- * these screens logs an error.
+ * at 412x915 with touch input: the lead card folding to one line off the
+ * Routines tab and the pinned tab list, browse and search the library, open
+ * an exercise, create a custom exercise, build a routine with the picker,
+ * edit its sets and a progression rule, start it (landing on /workout), add
+ * a program. Screenshots every state and exits 1 when a check fails or one
+ * of these screens logs an error.
  *
  * Environment:
  *   BASE_URL  default http://127.0.0.1:5183
@@ -155,6 +156,17 @@ const toastsGone = () =>
 
 const tab = (name) => page.getByRole('tab', { name, exact: true })
 const libraryRows = () => page.locator('[data-testid="library-list"] a')
+const scrollTop = () => page.evaluate(() => Math.round(document.querySelector('.screen-body').scrollTop))
+/** Where the tab list is on screen: at 0 it is pinned to the top. */
+const tabListTop = () => page.evaluate(() => Math.round(document.querySelector('[role="tablist"]').getBoundingClientRect().top))
+/** Library rows that show in full between the top of the screen and the bottom navigation, and where the first one starts. */
+const rowsInView = () =>
+  page.evaluate(() => {
+    const nav = document.querySelector('nav[aria-label="Main"]')
+    const limit = nav ? nav.getBoundingClientRect().top : window.innerHeight
+    const boxes = [...document.querySelectorAll('[data-testid="library-list"] a')].map((row) => row.getBoundingClientRect())
+    return { first: boxes[0] ? Math.round(boxes[0].top) : null, whole: boxes.filter((box) => box.top >= 0 && box.bottom <= limit).length }
+  })
 const pickerRows = () => page.locator('[data-testid="picker-list"] button[aria-pressed]')
 const heroTitle = () => page.locator('h2.heading').first()
 
@@ -166,6 +178,14 @@ async function browseLibrary() {
   await libraryRows().first().waitFor()
   await wait(400)
   await shot('library')
+
+  // A link to the tab lands on a list, not on the lead card: the card is one line, and the list starts under the tabs.
+  check('a link to a tab is honoured and then dropped from the address', pathname() === '/train' && new URL(page.url()).search === '' && (await tab('Exercises').getAttribute('aria-selected')) === 'true')
+  check('off the Routines tab the lead card is one line', (await page.locator('[data-next-up="compact"]').count()) === 1 && (await page.locator('[data-next-up="card"]').count()) === 0)
+  const lineBox = await page.locator('[data-next-up="compact"]').boundingBox()
+  check('and that line is no taller than a button row', lineBox !== null && lineBox.height <= 60, JSON.stringify(lineBox))
+  const arrival = await rowsInView()
+  check('the library shows six or more exercises on arrival', arrival.whole >= 6 && arrival.first !== null && arrival.first < 460, JSON.stringify(arrival))
 
   const countLabel = await page.locator('[data-testid="library-list"]').locator('xpath=preceding-sibling::div[1]').innerText()
   const total = Number((countLabel.match(/([\d,]+)\s+exercises/i)?.[1] ?? '0').replace(/,/g, ''))
@@ -185,6 +205,7 @@ async function browseLibrary() {
     })
   })
   check('rows are drawn deep in the list', deepRows > 5 && firstVisible, `${deepRows} rows`)
+  check('the tab list is pinned to the top once the screen is scrolled', (await tabListTop()) === 0, String(await tabListTop()))
   await shot('library-scrolled')
 
   // Opening an exercise and coming back finds the list where it was left.
@@ -310,7 +331,7 @@ async function exerciseScreen({ hasHistory }) {
   await tab('Charts').tap()
   await wait(1500)
   const charts = await page.locator('[role="tabpanel"] svg').count()
-  check(hasHistory ? 'charts are drawn' : 'charts are empty without sessions', hasHistory ? charts >= 3 : await page.getByText('No sessions to chart').isVisible())
+  check(hasHistory ? 'charts are drawn' : 'charts are empty without sessions', hasHistory ? charts >= 3 : await page.getByText('No workouts to chart').isVisible())
   await shotFull('exercise-charts')
   if (hasHistory) {
     await page.getByRole('radio', { name: 'All' }).tap()
@@ -472,8 +493,8 @@ async function buildRoutine(name, { customName }) {
   await page.getByRole('dialog').getByRole('button', { name: '5', exact: true }).tap()
   await wait(400)
   const sheetText = await page.getByRole('dialog').innerText()
-  check('the rule is explained in one line', /Add 5 kg after every session where each set reaches 6\./.test(sheetText))
-  check('the next session is previewed', /Next session/i.test(sheetText))
+  check('the rule is explained in one line', /Add 5 kg after every workout where each set reaches 6\./.test(sheetText))
+  check('the next workout is previewed', /Next workout/i.test(sheetText))
   await shot('editor-progression-sheet')
   await page.getByRole('dialog').locator('.scroll-y').evaluate((node) => (node.scrollTop = node.scrollHeight))
   await wait(300)
@@ -804,10 +825,10 @@ async function housekeeping() {
   const before = await app(async ({ programsRepo }) => (await programsRepo.getActive())?.dayIndex)
   await page.getByRole('button', { name: 'More actions' }).tap()
   await wait(600)
-  await page.getByRole('menuitem', { name: 'Skip this session' }).tap()
+  await page.getByRole('menuitem', { name: 'Skip this workout' }).tap()
   await wait(800)
   const after = await app(async ({ programsRepo }) => (await programsRepo.getActive())?.dayIndex)
-  check('a program session is skipped', after !== before, `${before} -> ${after}`)
+  check('a program workout is skipped', after !== before, `${before} -> ${after}`)
   await toastsGone()
   await page.getByRole('button', { name: 'More actions' }).tap()
   await wait(600)
@@ -853,8 +874,8 @@ if (!ONLY || ONLY === 'demo') {
   await page.getByRole('region', { name: 'Upper / Lower' }).getByRole('link', { name: 'Open Upper A' }).tap()
   await page.waitForURL(/\/train\/routine\/[^/]+$/)
   await wait(1500)
-  check('a routine shows its exercises with next-session targets', (await page.locator('a[href^="/exercises/"]').count()) === 7 && (await page.getByText(/^(Add weight|Add reps|Repeat|Lighter)$/i).count()) >= 5)
-  check('and its recent sessions', (await page.locator('a[href^="/history/"]').count()) >= 3)
+  check('a routine shows its exercises with next-session targets', (await page.locator('a[href^="/exercises/"]').count()) === 7 && (await page.getByText(/^(Add weight|Add reps|Repeat|Deload)$/i).count()) >= 5)
+  check('and its recent workouts', (await page.locator('a[href^="/history/"]').count()) >= 3)
   await shotFull('routine-demo')
   await page.getByRole('button', { name: 'More actions' }).tap()
   await wait(600)
@@ -876,7 +897,7 @@ if (!ONLY || ONLY === 'demo') {
   await page.getByRole('button', { name: 'More actions' }).tap()
   await wait(600)
   await shot('program-actions-sheet')
-  await page.getByRole('menuitem', { name: 'Move to another session' }).tap()
+  await page.getByRole('menuitem', { name: 'Move to another workout' }).tap()
   await wait(700)
   await shot('program-jump-sheet')
   await page.getByRole('group', { name: 'Week 2' }).getByRole('button').nth(1).tap()
@@ -885,7 +906,7 @@ if (!ONLY || ONLY === 'demo') {
     const active = await programsRepo.getActive()
     return active ? [active.weekIndex, active.dayIndex] : null
   })
-  check('the program can be moved to another session', position?.[0] === 1 && position?.[1] === 1, JSON.stringify(position))
+  check('the program can be moved to another workout', position?.[0] === 1 && position?.[1] === 1, JSON.stringify(position))
   await toastsGone()
   await shotFull('program-moved')
 
@@ -915,12 +936,20 @@ if (!ONLY || ONLY === 'empty') {
 
   // Screens for things that do not exist say so.
   await open('/train/routine/nothing-here')
-  check('a missing routine says so', await page.getByText('This routine is gone').isVisible())
+  // Each says what is not here and why, and offers one plain button back to the list it belongs to.
+  const missing = async (thing, list) => {
+    const link = page.locator('.screen-body a')
+    const state = { href: await link.getAttribute('href'), links: await link.count(), lime: await link.evaluate((node) => getComputedStyle(node).backgroundColor === 'rgb(200, 255, 46)') }
+    check(`a missing ${thing} says so`, await page.getByText(`This ${thing} is not here`).isVisible())
+    check(`and offers one plain button back to its list`, state.links === 1 && state.href === list && !state.lime, JSON.stringify(state))
+  }
+  await missing('routine', '/train?tab=routines')
   await shot('routine-missing')
   await open('/train/program/nothing-here')
-  check('a missing program says so', await page.getByText('This program is gone').isVisible())
+  await missing('program', '/train?tab=programs')
+  await shot('program-missing')
   await open('/exercises/nothing-here')
-  check('a missing exercise says so', await page.getByText('This exercise is not in the library').isVisible())
+  await missing('exercise', '/train?tab=exercises')
   await shot('exercise-missing')
 
   await browseLibrary()

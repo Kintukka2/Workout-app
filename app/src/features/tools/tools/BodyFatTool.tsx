@@ -133,7 +133,7 @@ export function Component() {
       }
     >
       <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3 px-1">
+        <div className="flex items-center justify-between gap-3">
           <span className="eyebrow">Sex</span>
           <div role="group" aria-label="Sex" className="flex gap-2">
             <Chip selected={sex === 'male'} onClick={() => setSex('male')}>

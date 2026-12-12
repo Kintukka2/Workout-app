@@ -5,7 +5,7 @@ import { useExerciseHistory, useSettings } from '@/data/hooks'
 import { useExercise, useExerciseMeta, useLibraryReady } from '@/data/library'
 import { exercisesRepo, type CustomExerciseInput } from '@/data/repos'
 import type { Exercise } from '@/data/types'
-import { EQUIPMENT } from '@/data/types'
+import { EQUIPMENT, MUSCLES } from '@/data/types'
 import { Button } from '@/ui/Button'
 import { cn } from '@/ui/cn'
 import { confirm } from '@/ui/confirm'
@@ -24,7 +24,6 @@ import { ExerciseCharts } from './ExerciseCharts'
 import { ExerciseHistory } from './ExerciseHistory'
 import { ExerciseRecords } from './ExerciseRecords'
 import type { SetFormatters } from './history'
-import { CATEGORY_LABELS } from './labels'
 
 type ExerciseTab = 'about' | 'history' | 'charts' | 'records'
 
@@ -36,9 +35,6 @@ const TABS: { value: ExerciseTab; label: string }[] = [
 ]
 
 const isTab = (value: string | null): value is ExerciseTab => TABS.some((tab) => tab.value === value)
-
-/** `Bench Press (Barbell)` without the equipment, which the eyebrow carries. */
-const shortName = (name: string): string => name.replace(/\s*\([^)]*\)\s*$/, '').trim() || name
 
 /**
  * `/exercises/:id`: what an exercise is, and the user's history, charts and
@@ -67,11 +63,11 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<Dumbbell />}
-          title="This exercise is not in the library"
+          title="This exercise is not here"
           body="It may have been a custom exercise that was deleted."
           action={
             <Button asChild>
-              <Link to="/train?tab=exercises">Browse the library</Link>
+              <Link to="/train?tab=exercises">See exercises</Link>
             </Button>
           }
         />
@@ -105,6 +101,7 @@ function ExerciseDetail({ exercise }: { exercise: Exercise }) {
     [units.weight, units.distance],
   )
 
+  const primary = exercise.primary[0]
   const favorite = meta?.favorite === true
   const toggleFavorite = () => {
     void exercisesRepo.setFavorite(exercise.id, !favorite)
@@ -143,8 +140,9 @@ function ExerciseDetail({ exercise }: { exercise: Exercise }) {
 
   return (
     <Screen
-      title={shortName(exercise.name)}
-      eyebrow={`${EQUIPMENT[exercise.equipment].name} · ${exercise.isCustom ? 'Custom' : CATEGORY_LABELS[exercise.category]}`}
+      // The name as the library writes it, under its primary muscle and equipment: the same heading as in Stats.
+      title={exercise.name}
+      eyebrow={[primary ? MUSCLES[primary].name : undefined, EQUIPMENT[exercise.equipment].name].filter(Boolean).join(' · ')}
       back="/train"
       actions={
         <>

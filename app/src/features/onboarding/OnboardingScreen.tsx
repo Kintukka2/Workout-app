@@ -5,6 +5,7 @@ import { preloadSettings, useLatestWeight, useLive, useNextProgramSession, useSe
 import { PROGRAM_TEMPLATES } from '@/data/library/programs'
 import { bodyRepo, programsRepo, settingsRepo } from '@/data/repos'
 import type { Settings } from '@/data/types'
+import { programTitle } from '@/domain/program'
 import { Button } from '@/ui/Button'
 import { haptics } from '@/ui/haptics'
 import { Mark } from '@/ui/Logo'
@@ -196,8 +197,10 @@ function Flow({ settings, latestWeightKg, runningProgram }: FlowProps) {
   const position = FORM_STEPS.indexOf(step) + 1
   const last = step === 'start'
   const unit = settings.units.weight
-  const startName =
+  // Names are shown as `programTitle()` writes them: `5 × 5 Strength`, with the multiplication sign.
+  const storedName =
     start.kind === 'template' ? PROGRAM_TEMPLATES.find((t) => t.id === start.templateId)?.name : start.kind === 'keep' ? runningProgram : undefined
+  const startName = storedName === undefined ? undefined : programTitle(storedName)
   const finishLabel = importing
     ? 'Finish and import'
     : start.kind === 'empty'

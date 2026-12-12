@@ -111,7 +111,7 @@ export function CsvDone({ frame, source, fileName, result, offer, summary }: Csv
       <Groups>
         <DoneHero
           count={result.workouts}
-          noun={result.workouts === 1 ? 'session imported' : 'sessions imported'}
+          noun={result.workouts === 1 ? 'workout imported' : 'workouts imported'}
           caption={range ? `From ${IMPORT_SOURCE_LABELS[source]}, ${range}.` : `From ${IMPORT_SOURCE_LABELS[source]}.`}
         />
 
@@ -126,14 +126,14 @@ export function CsvDone({ frame, source, fileName, result, offer, summary }: Csv
             ]}
           />
           {result.duplicates > 0 ? (
-            <p className="mt-3 text-xs text-fg-2">Skipped sessions were already in SOMA, with the same name and start time.</p>
+            <p className="mt-3 text-xs text-fg-2">Skipped workouts were already in SOMA, with the same name and start time.</p>
           ) : null}
         </Card>
 
         {offer.length > 0 ? (
           <section aria-labelledby="import-routines" data-testid="routine-offer">
-            <h2 id="import-routines" className="eyebrow mb-2.5 px-1">
-              Routines from your latest sessions
+            <h2 id="import-routines" className="eyebrow mb-2.5">
+              Routines from your latest workouts
             </h2>
             {created === null ? (
               <>
@@ -158,7 +158,7 @@ export function CsvDone({ frame, source, fileName, result, offer, summary }: Csv
                   })}
                 </List>
                 <p className="mt-2.5 px-1 text-pretty text-xs leading-[1.5] text-fg-2">
-                  One routine per workout name, built from the most recent session with that name: the same exercises in the same order, with its sets
+                  One routine per workout name, built from the most recent workout with that name: the same exercises in the same order, with its sets
                   and rep ranges as the plan.
                 </p>
               </>
@@ -178,9 +178,9 @@ export function CsvDone({ frame, source, fileName, result, offer, summary }: Csv
         <Notes notes={notes} />
 
         <section>
-          <h2 className="eyebrow mb-2.5 px-1">See it</h2>
+          <h2 className="eyebrow mb-2.5">See it</h2>
           <List>
-            <ListRow to="/history" title="History" subtitle="Every imported session, by date" />
+            <ListRow to="/history" title="History" subtitle="Every imported workout, by date" />
             <ListRow to="/train" title="Train" subtitle={created ? 'Your new routines' : 'Routines and the exercise library'} />
           </List>
         </section>

@@ -270,6 +270,8 @@
   /* Height of whatever is docked to the bottom edge (mini-bar + tab bar),
      written by AppShell. Scroll areas pad their end by this much. */
   --dock-h: 0px;
+  /* The strip between the lowest docked bar and the bottom edge of the screen. */
+  --dock-foot: max(0.75rem, var(--safe-bottom));
 
   /* Layers. */
   --z-header: 20;
@@ -280,6 +282,39 @@
   --z-toast: 80;
   --z-tooltip: 90;
 
+  /*
+   * Frosted chrome. What hides the page is kept apart from what makes the
+   * glass, so a bar is legible whether or not the blur is drawn.
+   *
+   * The hiding is plain paint: a fill (and, for backed glass, a dark plate
+   * under it) lets only a few percent of the page through, too little to
+   * read by. The glass is the backdrop filter: it blurs what is behind and
+   * lifts it by the factor the paint took away, so with the filter the page
+   * shows as a soft haze at about a quarter strength, and without it the bar
+   * is all but solid. The lift clips on bright content, which caps the haze:
+   * labels keep their contrast over a white photo.
+   *
+   *   glass          one element. Fill 95%, lift 5.5: 5% of the page without
+   *                  the filter, haze up to 13 levels with it.
+   *   backed glass   a plate behind the glass takes half of the page first.
+   *                  Fill 94.5%, lift 11: under 3% without the filter, haze
+   *                  up to 14 levels with it. The tab bar uses this.
+   *
+   * Keep lift times (1 - fill alpha) at or under 0.6. The filter works on
+   * 8-bit colour: one step of the page behind becomes that many steps of the
+   * bar, and above about one the haze shows contour lines and colour fringes.
+   *
+   * `--glass-backed-filter-bare` is the backed filter with the plate folded
+   * in, for the one place the plate cannot be: the tab bar's group during a
+   * page transition (base.css).
+   */
+  --glass-fill: rgb(17 19 21 / 0.95);
+  --glass-filter: blur(24px) saturate(1.6) brightness(5.5);
+  --glass-plate: rgb(0 0 0 / 0.5);
+  --glass-backed-fill: rgb(17 19 21 / 0.945);
+  --glass-backed-filter: blur(24px) saturate(1.6) brightness(11);
+  --glass-backed-filter-bare: brightness(0.5) blur(24px) saturate(1.6) brightness(11);
+
   /* Tints of the accent and the data hues, for soft fills. */
   --tint-accent: rgb(200 255 46 / 0.12);
   --tint-cyan: rgb(92 225 230 / 0.13);
@@ -287,4 +322,15 @@
   --tint-amber: rgb(255 181 71 / 0.13);
   --tint-coral: rgb(255 90 82 / 0.14);
   --tint-mint: rgb(61 255 168 / 0.12);
+}
+
+/* "Reduce transparency" in the system settings: glass becomes a plain surface. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: var(--color-surface-2);
+    --glass-filter: none;
+    --glass-backed-fill: var(--color-surface-2);
+    --glass-backed-filter: none;
+    --glass-backed-filter-bare: none;
+  }
 }

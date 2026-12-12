@@ -149,7 +149,7 @@ interface TestBenchProps {
 function TestBench({ label, disabled, tests, before }: TestBenchProps) {
   return (
     <div className="-mt-3">
-      <div className="tick mb-2 px-1">{label}</div>
+      <div className="tick mb-2">{label}</div>
       <div className="flex flex-wrap gap-2">
         {tests.map((test) => (
           <Chip

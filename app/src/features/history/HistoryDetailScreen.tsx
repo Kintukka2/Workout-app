@@ -30,6 +30,7 @@ import {
   type WorkoutExercise,
   type WorkoutSet,
 } from '@/data/types'
+import { describeDuration, durationParts } from '@/domain/dates'
 import { resolveIncrementKg } from '@/domain/progression'
 import { fromDisplayDistance, fromDisplayWeight, round, toDisplayDistance, toDisplayWeight } from '@/domain/units'
 import { exerciseVolume, isWorkingSet, muscleSets } from '@/domain/volume'
@@ -42,7 +43,6 @@ import {
   EmptyState,
   formatCount,
   formatDateTime,
-  formatDuration,
   formatNumber,
   formatWeight,
   haptics,
@@ -63,7 +63,7 @@ import {
   toast,
 } from '@/ui'
 import { BodyMap, type MuscleIntensity } from '@/ui/body'
-import { formatVolume } from './text'
+import { formatSets, formatVolume } from './text'
 
 /** Short names for the records a set can hold, for the badges beside it. */
 const RECORD_BADGE: Record<SetRecordType, string> = {
@@ -152,11 +152,11 @@ export function Component() {
         <EmptyState
           size="page"
           icon={<History />}
-          title="Workout not found"
-          body="It may have been deleted. The history has every workout that is still stored."
+          title="This workout is not here"
+          body="It may have been deleted, or the data on this phone was replaced since the link was made."
           action={
             <Button asChild>
-              <Link to="/history">Open history</Link>
+              <Link to="/history">Back to history</Link>
             </Button>
           }
         />
@@ -394,8 +394,8 @@ export function Component() {
       <div className="stagger flex flex-col gap-6 pt-2" data-screen="workout-detail" data-workout={workout.id} data-busy={busy}>
         {/* Totals */}
         <Card data-block="detail-totals">
-          <div className="grid grid-cols-[1fr_1.45fr_0.8fr_0.8fr] gap-3">
-            <Total name="duration" raw={workout.durationSec} label="Time" text={formatDuration(workout.durationSec)} />
+          <div className="flex justify-between gap-x-3">
+            <Total name="duration" raw={workout.durationSec} label="Time" seconds={workout.durationSec} />
             <Total name="volume" raw={totals.volumeKg} label="Volume" value={Math.round(toDisplayWeight(totals.volumeKg, unit))} unit={unit} />
             <Total name="sets" raw={totals.sets} label="Sets" value={totals.sets} />
             <Total name="reps" raw={totals.reps} label="Reps" value={totals.reps} />
@@ -403,7 +403,7 @@ export function Component() {
           {totals.prs > 0 || workout.deload || workout.effort !== undefined || workout.source !== 'soma' || workout.bodyweightKg !== undefined ? (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3">
               {totals.prs > 0 ? (
-                <StatusPill tone="accent" icon={<Trophy />}>
+                <StatusPill icon={<Trophy />}>
                   <span data-stat="records" data-value={totals.prs}>
                     {formatCount(totals.prs, 'record')}
                   </span>
@@ -421,7 +421,10 @@ export function Component() {
                 </StatusPill>
               ) : null}
               {workout.bodyweightKg !== undefined ? (
-                <span className="tick ml-auto">Body weight {formatWeight(workout.bodyweightKg, unit, { maxDecimals: 1 })}</span>
+                <span className="ml-auto flex items-baseline gap-1.5">
+                  <span className="tick">Body weight</span>
+                  <span className="unit text-micro">{formatWeight(workout.bodyweightKg, unit, { decimals: 1 })}</span>
+                </span>
               ) : null}
             </div>
           ) : null}
@@ -456,7 +459,9 @@ export function Component() {
                 {muscles.top.slice(0, 6).map((m) => (
                   <li key={m.id} className="flex items-baseline justify-between gap-2 text-sm" data-muscle={m.id} data-value={m.sets}>
                     <span className="truncate text-fg-2">{MUSCLES[m.id].name}</span>
-                    <span className="font-mono text-xs font-medium text-fg tabular-nums">{formatNumber(m.sets, { maxDecimals: 1 })}</span>
+                    <span data-col="muscles-worked" className="font-mono text-xs font-medium text-fg tabular-nums">
+                      {formatSets(m.sets)}
+                    </span>
                   </li>
                 ))}
                 {muscles.top.length > 6 ? <li className="tick">+{formatNumber(muscles.top.length - 6)} more</li> : null}
@@ -483,14 +488,18 @@ export function Component() {
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-base font-semibold text-fg">{exercise?.name ?? 'Unknown exercise'}</span>
-                      <span className="tick mt-0.5 block truncate">
-                        {formatCount(volume.sets, 'set')}
-                        {volume.volumeKg > 0 ? ` · ${formatVolume(volume.volumeKg, unit)}` : volume.reps > 0 ? ` · ${formatCount(volume.reps, 'rep')}` : ''}
+                      {/* The count is a caps annotation; a volume keeps its unit's case. */}
+                      <span className="mt-0.5 flex min-w-0 items-baseline gap-1.5">
+                        <span className="tick truncate">
+                          {formatCount(volume.sets, 'set')}
+                          {volume.volumeKg > 0 ? ' ·' : volume.reps > 0 ? ` · ${formatCount(volume.reps, 'rep')}` : ''}
+                        </span>
+                        {volume.volumeKg > 0 ? <span className="unit shrink-0 text-micro">{formatVolume(volume.volumeKg, unit)}</span> : null}
                       </span>
                     </span>
                     {entry.sessionVolumePR ? (
-                      <StatusPill tone="accent" size="sm" icon={<Trophy />}>
-                        Session
+                      <StatusPill size="sm" icon={<Trophy />}>
+                        Workout volume
                       </StatusPill>
                     ) : null}
                     <ChevronRight aria-hidden className="-mr-1 size-[18px] shrink-0 text-fg-3" />
@@ -534,7 +543,8 @@ export function Component() {
                                       onClick={() => openPad({ entryId: entry.id, setId: set.id, field })}
                                       className={cn(
                                         'press min-h-12 rounded-sm px-2 text-left font-mono text-sm font-medium text-fg tabular-nums active:bg-white/8',
-                                        padOpen && editing?.setId === set.id && editing.field === field && 'bg-accent/15',
+                                        // The number on the keypad: a selected state, so off-white.
+                                        padOpen && editing?.setId === set.id && editing.field === field && 'bg-white/12',
                                       )}
                                     >
                                       {fieldText(set, field, tracking, units)}
@@ -548,7 +558,7 @@ export function Component() {
                               {set.prs && set.prs.length > 0 ? (
                                 <span className="ml-auto flex flex-wrap justify-end gap-1 py-1.5 pl-12" data-set-records={set.prs.length}>
                                   {set.prs.map((type) => (
-                                    <StatusPill key={type} tone="accent" size="sm" icon={<Trophy />}>
+                                    <StatusPill key={type} size="sm" icon={<Trophy />}>
                                       {RECORD_BADGE[type]}
                                     </StatusPill>
                                   ))}
@@ -634,8 +644,8 @@ export function Component() {
           <ListRow leading={<BookmarkPlus className="size-5 text-fg-2" />} title="Save as routine" subtitle="Same exercises, sets and weights as targets" onClick={saveAsRoutine} />
           <ListRow
             leading={<Feather className="size-5 text-fg-2" />}
-            title={workout.deload ? 'Count as a normal session' : 'Mark as a deload'}
-            subtitle="Deload sessions are left out of progression and trends"
+            title={workout.deload ? 'Count as a normal workout' : 'Mark as a deload'}
+            subtitle="Deload workouts are left out of progression and trends"
             onClick={() => {
               setMenu(false)
               void save({ deload: !workout.deload })
@@ -693,7 +703,7 @@ function fieldText(set: WorkoutSet, field: Field, tracking: TrackingType, units:
     case 'reps':
       return set.reps === undefined ? '– reps' : formatCount(set.reps, 'rep')
     case 'duration':
-      return set.durationSec === undefined ? '– s' : formatDuration(set.durationSec, 'full')
+      return set.durationSec === undefined ? '– s' : describeDuration(set.durationSec, 's')
     case 'distance':
       if (set.distanceM === undefined) return '–'
       return tracking === 'weight_distance'
@@ -702,14 +712,19 @@ function fieldText(set: WorkoutSet, field: Field, tracking: TrackingType, units:
   }
 }
 
-function Total({ name, raw, label, value, text, unit }: { name: string; raw: number; label: string; value?: number; text?: string; unit?: string }) {
+/** One total of the workout. A length of time (`seconds`) is written in hours and minutes, each number with its unit. */
+function Total({ name, raw, label, value, seconds, unit }: { name: string; raw: number; label: string; value?: number; seconds?: number; unit?: string }) {
   return (
     <div className="min-w-0" data-stat={name} data-value={raw}>
       <div className="eyebrow truncate">{label}</div>
-      <div className="mt-1.5 flex items-baseline gap-1">
-        {text !== undefined ? (
-          // The padding matches the rolling numbers beside it, which carry a little room for their digits to move.
-          <span className="display py-[0.125em] text-2xl leading-none text-fg">{text}</span>
+      <div className="mt-1.5 flex items-baseline gap-1 whitespace-nowrap">
+        {seconds !== undefined ? (
+          durationParts(seconds).map((part) => (
+            <span key={part.unit} className="flex items-baseline gap-1">
+              <Num value={part.value} className="display text-2xl leading-none text-fg" />
+              <span className="unit">{part.unit}</span>
+            </span>
+          ))
         ) : (
           <Num value={value} className="display text-2xl leading-none text-fg" />
         )}

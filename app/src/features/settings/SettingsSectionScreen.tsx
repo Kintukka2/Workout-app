@@ -17,12 +17,12 @@ export function Component() {
         size="page"
         icon={<Compass />}
         eyebrow={section ? `/settings/${section}` : undefined}
-        title="There is no such section"
-        body="Settings has Profile, Units, Training, Feedback, Data, Install and About."
+        title="This section is not here"
+        body="Settings has no section at this address, so the link is old or mistyped."
         action={
-          <Button asChild variant="primary">
+          <Button asChild>
             <Link to="/settings" replace>
-              Open Settings
+              All settings
             </Link>
           </Button>
         }

@@ -8,9 +8,8 @@ import { useMemo } from 'react'
 import { useExercise, useExerciseMeta, useLastPerformance, useLibraryReady, useSettings } from '@/data/hooks'
 import { UNKNOWN_EXERCISE_NAME } from '@/data/library'
 import type { Exercise, ExerciseHistoryEntry, WorkoutSet } from '@/data/types'
-import { resolveIncrementKg } from '@/domain/progression'
 import { useActiveExercise, type ActiveExercise } from '@/state'
-import { columnsFor, hasLoad, labelSets, type ColumnDef, type SessionUnits, type SetLabel } from './fields'
+import { columnsFor, hasLoad, labelSets, weightStepKg, type ColumnDef, type SessionUnits, type SetLabel } from './fields'
 import { matchPrevious } from './previous'
 
 /** Equipment loaded with plates on a bar. */
@@ -22,7 +21,7 @@ export interface EntryModel {
   exercise: Exercise | undefined
   name: string
   units: SessionUnits
-  /** Smallest weight step for the exercise's equipment, kg. */
+  /** Smallest weight step for the exercise, kg: the user's own for it, else that of its equipment. */
   incrementKg: number
   columns: ColumnDef[]
   labels: SetLabel[]
@@ -46,8 +45,7 @@ export function useEntryModel(entryId: string | undefined): EntryModel | undefin
   const weightUnit = settings.units.weight
   const distanceUnit = settings.units.distance
   const equipment = exercise?.equipment ?? 'other'
-  // The user's own step for this exercise, else the step of its equipment.
-  const incrementKg = meta?.incrementKg ?? resolveIncrementKg(equipment, settings.equipment.incrementsKg, weightUnit)
+  const incrementKg = weightStepKg(meta, equipment, settings.equipment.incrementsKg, weightUnit)
   const tracking = entry?.tracking
   // RPE is offered unless it was switched off in settings. An RPE rule sets its
   // targets from logged efforts, so its exercises show the column regardless.

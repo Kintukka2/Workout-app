@@ -78,7 +78,9 @@ export function waterToMl(value: number, unit: VolumeUnit): number {
   return Math.round(fromDisplayVolume(value, unit))
 }
 
-/** Water goal when no target sets one: 35 ml per kg of body weight, else 2.5 litres. */
-export function defaultWaterGoalMl(weightKg: number | null | undefined): number {
-  return weightKg != null && weightKg > 0 ? Math.round((weightKg * 35) / 50) * 50 : 2500
-}
+/**
+ * Water goal when no target sets one. The rule lives in the domain layer, so
+ * Fuel and Today work it out the same way; it is passed on here for the
+ * fuel screens, which take their units from this module.
+ */
+export { defaultWaterGoalMl } from '@/domain/nutrition'

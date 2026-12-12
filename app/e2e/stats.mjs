@@ -16,6 +16,13 @@
  * adding and deleting a set, repeating a workout, saving it as a routine,
  * deleting it and undoing that.
  *
+ * Every screen is also held to the formatting rules of these two features
+ * (`formatting()`): a unit is never upper-cased by a caps label, a negative
+ * number carries a minus sign and not a hyphen, a column of numbers has one
+ * precision and is right-aligned in tabular numerals, and time is written in
+ * hours and minutes. The height of the dashboard is printed, with data and
+ * without.
+ *
  * Screens carry their exact values as `data-stat` / `data-value` attributes,
  * so the comparison never parses formatted text. Exits 1 when a check fails
  * or one of these screens logs an error.
@@ -151,6 +158,89 @@ async function sane(name) {
   check(`${name}: nothing wider than the screen`, result.overflow <= 1 && result.page <= 1, `body +${result.overflow}px, page +${result.page}px`)
 }
 
+/**
+ * What the formatting rules find wrong on the screen that is showing. Runs in
+ * the page. Text for screen readers only (`.sr-only`) is left out: it is never
+ * seen, so it has no case, column or typeface to get wrong.
+ */
+function formatProbe() {
+  const seen = (el) => {
+    if (el.closest('.sr-only')) return false
+    const box = el.getBoundingClientRect()
+    return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== 'hidden'
+  }
+  const texts = []
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent.trim()
+    if (text && node.parentElement && seen(node.parentElement)) texts.push({ text, el: node.parentElement })
+  }
+  const where = (el) => `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') ?? '').split(' ').slice(0, 3).join('.')}`
+
+  // A unit straight after a number: kg, lb, km, min, h, s, ... as a whole word, in its own case.
+  const UNIT = /\d\s?(kg|lb|km|mi|kcal|kJ|ml|cm|min|sec|pts?|wk|h|m|s|g|L)(?![A-Za-z])/
+  const upperCased = texts
+    .filter(({ text, el }) => getComputedStyle(el).textTransform === 'uppercase' && UNIT.test(text))
+    .map(({ text, el }) => `"${text}" in ${where(el)}`)
+
+  // A hyphen where a minus sign belongs: at the start, or after a space or a separator, straight before a digit.
+  const hyphens = texts.filter(({ text }) => /(^|[\s(·:×])-\d/.test(text)).map(({ text, el }) => `"${text}" in ${where(el)}`)
+
+  // Decimal hours ("11.8 h") and the squeezed style ("5h 15m", "46m", "1m 20s").
+  const durations = texts
+    .filter(({ text }) => /\d\.\d+\s?h(?![A-Za-z])/.test(text) || /(^|[^\w.])\d+[hms](?![A-Za-z0-9])/.test(text))
+    .map(({ text, el }) => `"${text}" in ${where(el)}`)
+
+  // Columns: cells marked `data-col` share a precision, a right edge and tabular numerals.
+  const decimalsOf = (text) => {
+    const number = /\d[\d,]*(\.\d+)?/.exec(text)
+    return number ? (number[1] ?? '.').length - 1 : null
+  }
+  const groups = (attribute) => {
+    const map = new Map()
+    for (const el of document.querySelectorAll(`[${attribute}]`)) {
+      if (!seen(el)) continue
+      const key = el.getAttribute(attribute)
+      map.set(key, [...(map.get(key) ?? []), el])
+    }
+    return map
+  }
+  const columns = []
+  let cells = 0
+  for (const [name, list] of groups('data-col')) {
+    cells += list.length
+    const decimals = new Set(list.map((el) => decimalsOf(el.textContent)).filter((d) => d !== null))
+    if (decimals.size > 1) columns.push(`${name}: mixed decimals (${list.map((el) => el.textContent.trim()).slice(0, 6).join(', ')})`)
+    const rights = list.map((el) => el.getBoundingClientRect().right)
+    if (Math.max(...rights) - Math.min(...rights) > 1) columns.push(`${name}: not right-aligned (${Math.round(Math.min(...rights))} to ${Math.round(Math.max(...rights))}px)`)
+    if (list.some((el) => !getComputedStyle(el).fontVariantNumeric.includes('tabular-nums'))) columns.push(`${name}: not in tabular numerals`)
+  }
+  // A row of numbers side by side (`data-series`) shares a precision too.
+  for (const [name, list] of groups('data-series')) {
+    cells += list.length
+    const decimals = new Set(list.map((el) => decimalsOf(el.textContent)).filter((d) => d !== null))
+    if (decimals.size > 1) columns.push(`${name}: mixed decimals (${list.map((el) => el.textContent.trim()).join(', ')})`)
+  }
+  return { upperCased, hyphens, durations, columns, cells }
+}
+
+/** The formatting rules, checked on the screen that is showing. Returns the number of column cells it looked at. */
+async function formatting(name) {
+  const found = await page.evaluate(formatProbe)
+  check(`${name}: no unit is upper-cased by a caps label`, found.upperCased.length === 0, found.upperCased.slice(0, 4).join(' | '))
+  check(`${name}: negative numbers carry a minus sign, not a hyphen`, found.hyphens.length === 0, found.hyphens.slice(0, 4).join(' | '))
+  check(`${name}: time is written in hours and minutes`, found.durations.length === 0, found.durations.slice(0, 4).join(' | '))
+  check(`${name}: each column of numbers has one precision, right-aligned in tabular numerals`, found.columns.length === 0, found.columns.slice(0, 4).join(' | '))
+  return found.cells
+}
+
+/** Height of the screen that is showing, as a full-height screenshot of it comes out. */
+const screenHeight = () =>
+  page.evaluate(() => {
+    const body = document.querySelector('.screen-body')
+    return body ? Math.ceil(body.scrollHeight + body.getBoundingClientRect().top + 8) : 0
+  })
+
 /** A point inside a muscle of the body map, in viewport coordinates. */
 async function musclePoint(block, muscle) {
   return page.evaluate(
@@ -281,17 +371,22 @@ async function expectations() {
       const window = s.statsWindow(period, today, firstDay)
       const list = between(window.range.from, window.range.to)
       const sets = s.muscleSets(list, index)
+      const muscles = Object.fromEntries(
+        s.MUSCLE_IDS.map((m) => {
+          const weekly = s.round(sets[m] / window.weeks, 1)
+          return [m, { sets: sets[m], weekly, status: s.volumeStatus(weekly) }]
+        }),
+      )
+      // The dashboard names the five trained muscles furthest under the band, lowest first; the lowest of all when none is under it.
+      const lowestFirst = s.MUSCLE_IDS.filter((m) => muscles[m].sets > 0).sort((a, b) => muscles[a].weekly - muscles[b].weekly)
+      const under = lowestFirst.filter((m) => muscles[m].status === 'low')
       periods[period] = {
         ...totals(list),
         from: window.range.from,
         to: window.range.to,
         bars: window.buckets.length,
-        muscles: Object.fromEntries(
-          s.MUSCLE_IDS.map((m) => {
-            const weekly = s.round(sets[m] / window.weeks, 1)
-            return [m, { sets: sets[m], weekly, status: s.volumeStatus(weekly) }]
-          }),
-        ),
+        muscles,
+        underBand: (under.length > 0 ? under : lowestFirst).slice(0, 5),
         shares: Object.fromEntries(s.groupBalance(sets).map((g) => [g.group, g.share])),
       }
     }
@@ -321,7 +416,10 @@ async function expectations() {
     // One exercise.
     const history = s.exerciseHistory(workouts, bench, { tracking: 'weight_reps' })
     const working = history.flatMap((entry) => entry.sets.filter(s.isWorkingSet))
+    const benchExercise = index.get(bench)
     const exercise = {
+      name: benchExercise.name,
+      eyebrow: `${s.MUSCLES[benchExercise.primary[0]].name} · ${s.EQUIPMENT[benchExercise.equipment].name}`,
       sessions: history.length,
       sessions12w: history.filter((entry) => entry.day >= s.addDays(today, -83)).length,
       bestE1rm: Math.max(0, ...history.filter((e) => !e.deload).map((entry) => entry.bestE1rmKg)),
@@ -386,6 +484,29 @@ async function expectations() {
   }, BENCH)
 }
 
+/**
+ * The screen for something that is no longer there: it says so, gives one
+ * reason in a sentence, and offers one way back to the list the thing belongs
+ * to, on a button that is not the lime primary.
+ */
+async function missing(thing, label, href) {
+  const body = (await page.locator('.screen-body p').first().innerText()).trim()
+  check(`missing ${thing}: one sentence says why`, body.length > 20 && (body.match(/[.!?](\s|$)/g) ?? []).length === 1, body)
+  const actions = page.locator('.screen-body a[href], .screen-body button')
+  check(`missing ${thing}: one way back, to the list it belongs to`, (await actions.count()) === 1 && (await actions.first().innerText()) === label && (await actions.first().getAttribute('href')) === href, `${await actions.count()} actions`)
+  const lime = await actions.first().evaluate((el) => {
+    const probe = document.createElement('span')
+    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--color-accent')
+    document.body.append(probe)
+    const accent = getComputedStyle(probe).color
+    probe.remove()
+    return getComputedStyle(el).backgroundColor === accent
+  })
+  check(`missing ${thing}: the button is neutral, not lime`, !lime)
+  await sane(`missing ${thing}`)
+  await shot(`missing-${thing}`)
+}
+
 // ── Screens ─────────────────────────────────────────────────────────────────
 
 async function pickPeriod(name, code) {
@@ -407,6 +528,7 @@ async function demoRun() {
   await open('/stats')
   await page.waitForSelector('[data-screen="stats"]')
   const seen = {}
+  const heights = {}
   for (const [code, name] of PERIODS) {
     if (code !== '4w') await pickPeriod(name, code)
     const want = x.periods[code]
@@ -419,32 +541,37 @@ async function demoRun() {
     same(`${label}: records is the sum of totals.prs`, await stat('records'), want.prs)
     same(`${label}: bars add up to the headline volume`, await stat('bars-total'), want.volumeKg, 1e-9)
 
-    // Sets per muscle against the band: every row and the three counts.
-    const rows = await page.$$eval('[data-block="muscle-band"] [data-muscle]', (nodes) =>
+    // Muscles: the five furthest under the band, lowest first, and the count of muscles by standing.
+    const rows = await page.$$eval('[data-block="muscles"] [data-muscle]', (nodes) =>
       nodes.map((node) => ({ muscle: node.dataset.muscle, weekly: Number(node.dataset.value), status: node.dataset.status })),
     )
-    const trained = Object.entries(want.muscles).filter(([, m]) => m.sets > 0)
-    check(`${label}: a row for every trained muscle`, rows.length === trained.length, `${rows.length} rows, ${trained.length} trained`)
     check(
-      `${label}: weekly sets and band status per muscle match muscleSets() and volumeStatus()`,
+      `${label}: the muscles named are the five furthest under the band, lowest first`,
+      rows.map((row) => row.muscle).join() === want.underBand.join(),
+      `${rows.map((row) => row.muscle).join()} against ${want.underBand.join()}`,
+    )
+    check(
+      `${label}: their weekly sets and band status match muscleSets() and volumeStatus()`,
       rows.every((row) => near(row.weekly, want.muscles[row.muscle].weekly) && row.status === want.muscles[row.muscle].status),
       JSON.stringify(rows.find((row) => !near(row.weekly, want.muscles[row.muscle].weekly) || row.status !== want.muscles[row.muscle].status)),
     )
     for (const status of ['in_range', 'low', 'high']) {
-      const shown = want.workouts === 0 ? 0 : Number(await attr(`[data-band-count="${status}"]`, 'data-value'))
-      same(`${label}: muscles ${status}`, shown, trained.filter(([, m]) => m.status === status).length)
+      const shown = want.workouts === 0 ? 0 : Number(await attr(`[data-block="muscles"] [data-band-count="${status}"]`, 'data-value'))
+      same(`${label}: muscles ${status}`, shown, Object.values(want.muscles).filter((m) => m.status === status).length)
     }
-    const balance = JSON.parse(await attr('[data-block="balance"]', 'data-balance'))
-    check(
-      `${label}: muscle-group shares are groupBalance()`,
-      Object.entries(want.shares).every(([group, share]) => near(balance[group], share)),
-      JSON.stringify(balance),
-    )
-    same(`${label}: shares add up to one`, want.workouts === 0 ? 1 : Object.values(balance).reduce((a, b) => a + b, 0), 1)
     await sane(label)
+    await formatting(label)
     await shot(`demo-stats-${code}`)
     await shotFull(`demo-stats-${code}-full`)
+    heights[code] = await screenHeight()
   }
+  console.log(`dashboard height with demo data: ${PERIODS.map(([code]) => `${code} ${heights[code]}px`).join(', ')}`)
+  check('stats: the dashboard is under 3,000 px at every period (it was 4,616)', Object.values(heights).every((h) => h > 0 && h < 3000), JSON.stringify(heights))
+  check(
+    'stats: one headline card, then five blocks, each under one label',
+    (await page.locator('[data-screen="stats"] > [data-block="headline"]').count()) === 1 && (await page.locator('[data-screen="stats"] > section').count()) === 5,
+    `${await page.locator('[data-screen="stats"] > section').count()} sections`,
+  )
   check('stats: the periods nest (7d <= 4w <= 12w <= 1y <= all)', seen['7d'].volume <= seen['4w'].volume && seen['4w'].volume <= seen['12w'].volume && seen['12w'].volume <= seen['1y'].volume && seen['1y'].volume <= seen.all.volume)
 
   // Period-independent blocks.
@@ -477,42 +604,37 @@ async function demoRun() {
   check('stats: scrubbing the bars shows a readout', (await page.locator('[data-block="volume-bars"] [role="status"]').count()) > 0)
   await lift()
 
-  // Body map: trained, then freshness.
-  let point = await musclePoint('[data-block="body"]', 'Quads')
-  await page.waitForTimeout(300)
-  await page.touchscreen.tap(point.x, point.y)
-  await page.waitForTimeout(350)
-  let caption = await page.locator('[data-block="body"] [aria-live="polite"]').innerText()
-  check('stats: body map reads sets for a muscle', /quads/i.test(caption) && /sets/.test(caption), caption)
-  same('stats: body map sets match the period', Number(/([\d.]+) sets/.exec(caption)?.[1]), x.periods['4w'].muscles.quads.sets)
-  await page.getByRole('radio', { name: 'Freshness', exact: true }).tap()
-  await page.waitForSelector('[data-block="body"][data-layer="freshness"]')
-  await page.waitForTimeout(700)
-  caption = await page.locator('[data-block="body"] [aria-live="polite"]').innerText()
-  check('stats: freshness layer reads a percentage', /% fresh/.test(caption), caption)
-  await page.locator('[data-block="body"]').scrollIntoViewIfNeeded()
-  await shot('demo-stats-freshness')
-  await page.getByRole('radio', { name: 'Trained', exact: true }).tap()
-  // A selected muscle leads to its own screen.
-  await page.getByRole('link', { name: 'Quads in detail' }).tap()
-  await page.waitForURL('**/stats/muscles?muscle=quads')
-  const drilled = await page
-    .waitForSelector('[data-screen="muscles"][data-selected="quads"]', { timeout: 10_000 })
-    .then(() => true, () => false)
-  check('stats: a muscle on the body map opens in the muscles screen', drilled)
-  await page.goBack()
-  await page.waitForSelector('[data-screen="stats"]')
-  await page.waitForTimeout(900)
+  // Lime is the newest bar of the headline card and the lit body: nothing else on the dashboard is drawn in the accent.
+  const lime = await page.evaluate(() => {
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim().toLowerCase()
+    const probe = document.createElement('span')
+    probe.style.color = accent
+    document.body.append(probe)
+    const rgb = getComputedStyle(probe).color
+    probe.remove()
+    const blocks = new Set()
+    for (const el of document.querySelectorAll('[data-screen="stats"] *')) {
+      const style = getComputedStyle(el)
+      const box = el.getBoundingClientRect()
+      if (box.width === 0 || box.height === 0) continue
+      const painted = [style.backgroundColor, style.fill, style.stroke, style.color, style.borderTopColor].includes(rgb)
+      const owned = el.closest('svg') ? [style.fill, style.stroke].includes(rgb) : painted && (style.backgroundColor === rgb || el.childElementCount === 0)
+      if (owned) blocks.add(el.closest('[data-block]')?.dataset.block ?? 'none')
+    }
+    return [...blocks]
+  })
+  check('stats: lime is kept to the newest bar of the headline card and the lit body', lime.sort().join() === 'muscles,volume-bars', lime.join())
 
   // Every block leads somewhere.
   const links = await page.$$eval('[data-screen="stats"] a[href], header a[href]', (nodes) => nodes.map((node) => node.getAttribute('href')))
   for (const target of ['/history', '/stats/reports', '/stats/muscles', '/stats/records']) {
     check(`stats: links to ${target}`, links.includes(target))
   }
-  check('stats: top exercises and records link to exercise analytics', links.filter((href) => href.startsWith('/stats/exercise/')).length >= 6)
+  check('stats: strength, records and most trained link to exercise analytics', links.filter((href) => href.startsWith('/stats/exercise/')).length >= 8)
 
   // ── /stats/muscles ────────────────────────────────────────────────────────
-  await page.locator('[data-block="muscle-band"]').tap()
+  // The muscles block is one link: the body, the five rows and the counts all open the muscles screen.
+  await page.locator('[data-block="muscles"] [data-muscle]').first().tap()
   await page.waitForURL('**/stats/muscles')
   await page.waitForSelector('[data-screen="muscles"]')
   await page.waitForTimeout(1200)
@@ -532,6 +654,7 @@ async function demoRun() {
   for (const [group, count] of Object.entries(inBand)) {
     same(`muscles: ${group} muscles in band`, Number(await attr(`[data-block="muscle-list"] [data-group="${group}"]`, 'data-value')), count)
   }
+  await formatting('muscles')
   await shot('demo-muscles')
   await shotFull('demo-muscles-full')
 
@@ -549,16 +672,53 @@ async function demoRun() {
   await shot('demo-muscles-chest')
 
   // Pick on the body map.
-  point = await musclePoint('[data-block="muscle-map"]', 'Lats')
+  let point = await musclePoint('[data-block="muscle-map"]', 'Lats')
   await page.waitForTimeout(300)
   await page.touchscreen.tap(point.x, point.y)
   await page.waitForSelector('[data-block="muscle-detail"][data-muscle="lats"]')
   same('muscles: tapping the map selects, lats per week', await stat('muscle-weekly'), m4.lats.weekly)
+  let caption = await page.locator('[data-block="muscle-map"] [aria-live="polite"]').innerText()
+  check('muscles: the map reads weekly sets for the muscle', /lats/i.test(caption) && /sets a week/.test(caption), caption)
+  same('muscles: the map caption is the weekly sets of the period', Number(/([\d.]+) sets/.exec(caption)?.[1]), m4.lats.weekly)
 
-  await pickPeriod('12 weeks', '12w')
-  same('muscles: follows the period switch', await stat('muscle-weekly'), x.periods['12w'].muscles.lats.weekly)
-  await sane('muscles')
-  await shot('demo-muscles-12w')
+  // The map's second layer: freshness, from the recovery model.
+  await page.locator('.screen-body').evaluate((el) => el.scrollTo(0, 0))
+  await page.getByRole('radio', { name: 'Freshness', exact: true }).tap()
+  await page.waitForSelector('[data-block="muscle-map"][data-layer="freshness"]')
+  await page.waitForTimeout(700)
+  caption = await page.locator('[data-block="muscle-map"] [aria-live="polite"]').innerText()
+  check('muscles: the freshness layer reads a percentage', /% fresh/.test(caption), caption)
+  await formatting('muscles freshness')
+  await shot('demo-muscles-freshness')
+  await page.getByRole('radio', { name: 'Trained', exact: true }).tap()
+  await page.waitForSelector('[data-block="muscle-map"][data-layer="trained"]')
+
+  // Every period: the list, the balance between the groups, and the formatting.
+  for (const [code, name] of PERIODS) {
+    if (code !== '4w') await pickPeriod(name, code)
+    const want = x.periods[code]
+    const shown = await page.$$eval('[data-block="muscle-list"] [data-muscle]', (nodes) =>
+      nodes.map((node) => ({ muscle: node.dataset.muscle, weekly: Number(node.dataset.value), status: node.dataset.status })),
+    )
+    check(
+      `muscles ${code}: weekly sets and band status of all twenty match muscleSets() and volumeStatus()`,
+      shown.length === 20 && shown.every((row) => near(row.weekly, want.muscles[row.muscle].weekly) && row.status === want.muscles[row.muscle].status),
+      JSON.stringify(shown.find((row) => !near(row.weekly, want.muscles[row.muscle].weekly) || row.status !== want.muscles[row.muscle].status)),
+    )
+    const balance = Object.fromEntries(
+      await page.$$eval('[data-block="balance"] [data-group]', (nodes) => nodes.map((node) => [node.dataset.group, Number(node.dataset.value)])),
+    )
+    check(
+      `muscles ${code}: muscle-group shares are groupBalance()`,
+      Object.entries(want.shares).every(([group, share]) => near(balance[group], share)),
+      JSON.stringify(balance),
+    )
+    same(`muscles ${code}: shares add up to one`, want.workouts === 0 ? 1 : Object.values(balance).reduce((a, b) => a + b, 0), 1)
+    if (code === '12w') same('muscles: the selected muscle follows the period switch', await stat('muscle-weekly'), want.muscles.lats.weekly)
+    await sane(`muscles ${code}`)
+    await formatting(`muscles ${code}`)
+    if (code === '12w') await shot('demo-muscles-12w')
+  }
   await pickPeriod('4 weeks', '4w')
 
   // ── /stats/exercise/:id ───────────────────────────────────────────────────
@@ -574,8 +734,26 @@ async function demoRun() {
     same(`exercise: ${reps}RM lifted is achievedRepMaxes()`, Number(await attr(`[data-block="rep-maxes"] tr[data-reps="${reps}"]`, 'data-achieved')), kg)
   }
   check('exercise: charts for 1RM, top set and volume', (await page.locator('[data-screen="exercise-stats"] [role="group"]').count()) === 3)
-  check('exercise: sessions link to the workout', (await page.locator('[data-block="exercise-sessions"] a[href^="/history/"]').count()) > 0)
+  check('exercise: workouts link to the workout', (await page.locator('[data-block="exercise-sessions"] a[href^="/history/"]').count()) > 0)
+  // What this screen and /exercises/:id agree on: the full library name, the primary muscle and the equipment, the same four ranges.
+  check('exercise: the title is the full library name', (await page.getByRole('heading', { level: 1 }).innerText()).toLowerCase() === x.exercise.name.toLowerCase(), await page.getByRole('heading', { level: 1 }).innerText())
+  const exerciseEyebrow = await page.locator('header .tick').first().innerText()
+  check('exercise: the eyebrow is the primary muscle and the equipment', exerciseEyebrow.toLowerCase() === x.exercise.eyebrow.toLowerCase(), exerciseEyebrow)
+  const ranges = await page.getByRole('radiogroup', { name: 'Range' }).getByRole('radio').allInnerTexts()
+  check('exercise: the ranges are 12W, 6M, 1Y and All', ranges.map((r) => r.toUpperCase()).join(' ') === '12W 6M 1Y ALL', ranges.join(' '))
+  // Only the first chart is lime; the ones under it are off-white.
+  const chartInk = await page.$$eval('[data-screen="exercise-stats"] [role="group"]', (charts) => {
+    const probe = document.createElement('span')
+    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--color-accent')
+    document.body.append(probe)
+    const accent = getComputedStyle(probe).color
+    probe.remove()
+    return charts.map((chart) => [...chart.querySelectorAll('svg path, svg circle')].some((node) => [getComputedStyle(node).stroke, getComputedStyle(node).fill].includes(accent)))
+  })
+  check('exercise: the first chart is lime and the others are not', chartInk.join() === 'true,false,false', chartInk.join())
+  same('exercise: the strength level is rateStrength() of the record', Number(await attr('[data-block="exercise-strength"]', 'data-score')), x.strength.lifts.bench.score)
   await sane('exercise')
+  await formatting('exercise')
   await shot('demo-exercise')
   await shotFull('demo-exercise-full')
   await page.getByRole('radio', { name: '12 weeks', exact: true }).tap()
@@ -592,10 +770,12 @@ async function demoRun() {
     check(`exercise ${id}: leads with ${measure}`, (await attr('[data-stat="lead-current"]', 'data-measure')) === measure)
     check(`exercise ${id}: no rep-max table`, (await page.locator('[data-block="rep-maxes"]').count()) === 0)
     await sane(`exercise ${id}`)
+    await formatting(`exercise ${id}`)
     await shotFull(`demo-exercise-${id}`)
   }
   await open('/stats/exercise/no-such-exercise')
-  check('exercise: an unknown id says so', await page.getByText('Exercise not found').isVisible())
+  check('exercise: an unknown id says so', await page.getByText('This exercise is not here').isVisible())
+  await missing('exercise', 'Back to exercises', '/train?tab=exercises')
 
   // ── /stats/records ────────────────────────────────────────────────────────
   await open('/stats/records')
@@ -604,6 +784,7 @@ async function demoRun() {
   same('records: exercises with a record', Number(await attr('[data-screen="records"]', 'data-exercises')), x.records.exercises)
   same('records: records broken is the sum of totals.prs', Number(await attr('[data-screen="records"]', 'data-events')), x.records.events)
   same('records: agrees with the dashboard (all time)', seen.all.records, x.records.events)
+  await formatting('records')
   await shot('demo-records')
   await page.getByPlaceholder('Search exercises').fill('bench')
   await page.waitForTimeout(500)
@@ -627,6 +808,7 @@ async function demoRun() {
   check('records: timeline entries link to the workout', (await page.locator('a[data-timeline-entry][href^="/history/"]').count()) > 0)
   const drawn = await page.locator('[data-timeline-entry]').count()
   check('records: the timeline is virtualised', drawn > 0 && drawn < 40, `${drawn} rows in the DOM for ${x.records.events} records`)
+  await formatting('records timeline')
   await shot('demo-records-timeline')
   await page.getByRole('button', { name: 'Est. 1RM', exact: true }).tap()
   await page.waitForTimeout(500)
@@ -656,6 +838,7 @@ async function demoRun() {
     if (x.reports.month.workouts > 0) same(`reports: ${group} share this month is groupBalance()`, Number(await attr(`[data-block="group-bars"] [data-group="${group}"]`, 'data-value')), share)
   }
   await sane('reports month')
+  await formatting('reports month')
   await shot('demo-reports-month')
   await shotFull('demo-reports-month-full')
   await page.getByRole('button', { name: 'Previous month' }).tap()
@@ -670,11 +853,17 @@ async function demoRun() {
   await page.getByRole('radio', { name: 'Week', exact: true }).tap()
   await page.waitForSelector('[data-screen="reports"][data-mode="week"]')
   await report('this week', x.reports.week)
+  // The day bars say what they count, and the card under them names sets, not volume.
+  const weekText = await page.locator('[data-screen="reports"]').innerText()
+  check('reports week: the day bars are labelled sets per day', /SETS · PER DAY/i.test(await page.locator('[data-block="report-days"]').innerText()) || x.reports.week.workouts === 0)
+  check('reports week: the muscle-group card is titled by what it shows', x.reports.week.workouts === 0 || (/SETS BY MUSCLE GROUP/i.test(weekText) && !/VOLUME BY MUSCLE GROUP/i.test(weekText)))
   await sane('reports week')
+  await formatting('reports week')
   await shot('demo-reports-week')
   await shotFull('demo-reports-week-full')
   await page.getByRole('button', { name: 'Previous week' }).tap()
   await report('last week', x.reports.lastWeek)
+  await formatting('reports last week')
   await shotFull('demo-reports-last-week-full')
   await page.getByRole('radio', { name: 'Month', exact: true }).tap()
 
@@ -693,6 +882,7 @@ async function demoRun() {
   const cards = await page.locator('[data-workout]').count()
   check('history: the list is virtualised', cards > 0 && cards < 30, `${cards} cards in the DOM for ${x.history.count} workouts`)
   await sane('history')
+  await formatting('history')
   await shot('demo-history')
   await shotFull('demo-history-full')
   // The end of the list is reachable. Rows are measured as they are drawn, so the bottom moves a little at first.
@@ -727,7 +917,8 @@ async function demoRun() {
   await page.waitForTimeout(700)
   check('history: calendar opens on the latest workout', (await attr('[data-screen="history"]', 'data-selected')) === x.history.newest.day)
   same('history: calendar month summary', Number(await attr('[data-month-summary]', 'data-workouts')), x.history.months[firstMonth].workouts)
-  check('history: the selected day shows its session', (await page.locator(`[data-workout="${x.history.newest.id}"]`).count()) === 1)
+  check('history: the selected day shows its workout', (await page.locator(`[data-workout="${x.history.newest.id}"]`).count()) === 1)
+  await formatting('history calendar')
   await shot('demo-history-calendar')
   // A day without a workout: today, unless something was logged today.
   if (x.history.newest.day !== x.today) {
@@ -780,6 +971,7 @@ async function editRun(x) {
   check('detail: muscles are muscleSets() of the workout', shownMuscles.length > 0 && shownMuscles.every(([muscle, sets]) => near(sets, w.muscles[muscle])))
   check('detail: record badges on sets', (await page.locator('[data-set-records]').count()) > 0)
   await sane('detail')
+  await formatting('detail')
   await shot('demo-detail')
   await shotFull('demo-detail-full')
 
@@ -876,7 +1068,7 @@ async function editRun(x) {
   check('detail: note', w.note === 'Belt on the top sets.' && (await page.locator('[data-block="detail-note"]').innerText()).includes('Belt on the top sets.'))
   const wasDeload = w.deload
   await actions.tap()
-  await page.getByRole('dialog').getByRole('button', { name: /deload|normal session/i }).tap()
+  await page.getByRole('dialog').getByRole('button', { name: /deload|normal workout/i }).tap()
   await settled()
   w = await stored()
   check('detail: deload flag toggles', w.deload === !wasDeload)
@@ -900,7 +1092,7 @@ async function editRun(x) {
     const workout = window.soma.useActiveWorkout.getState().workout
     return workout ? { name: workout.name, exercises: workout.exercises.length } : null
   })
-  check('detail: repeat starts a session from the workout', active !== null && active.exercises === w.entries && active.name === 'Lower A, heavy', JSON.stringify(active))
+  check('detail: repeat starts a workout from this one', active !== null && active.exercises === w.entries && active.name === 'Lower A, heavy', JSON.stringify(active))
   await soma(() => window.soma.useActiveWorkout.getState().discard())
 
   // Delete, then undo.
@@ -923,7 +1115,8 @@ async function editRun(x) {
   check('detail: undo brings the workout back with its totals', w !== null && JSON.stringify(w.totals) === JSON.stringify(w.domain))
 
   await open('/history/no-such-workout')
-  check('detail: an unknown id says so', await page.getByText('Workout not found').isVisible())
+  check('detail: an unknown id says so', await page.getByText('This workout is not here').isVisible())
+  await missing('workout', 'Back to history', '/history')
 }
 
 const ROUTES = [
@@ -945,7 +1138,7 @@ async function emptyRun() {
   const titles = {
     stats: 'Your training, measured',
     muscles: 'No sets to map yet',
-    exercise: 'No sessions yet',
+    exercise: 'Not logged yet',
     records: 'No records yet',
     reports: 'No report yet',
     history: 'No workouts yet',
@@ -954,22 +1147,28 @@ async function emptyRun() {
     await open(route)
     check(`empty ${name}: says what the screen is for`, await page.getByText(titles[name]).first().isVisible())
     await sane(`empty ${name}`)
+    await formatting(`empty ${name}`)
     await shot(`empty-${name}`)
     if (name === 'stats') await shotFull('empty-stats-full')
   }
-  // On the dashboard every block explains itself, and nothing claims a number it does not have.
+  // The empty dashboard is three things: what the tab is for with the first action, the heat map waiting to be lit,
+  // and one list of what fills in. Nothing claims a number it does not have.
   await open('/stats')
   const blocks = await page.$$eval('[data-screen="stats"] [data-block]', (nodes) => nodes.map((node) => node.dataset.block))
-  for (const block of ['welcome', 'consistency', 'volume-bars', 'muscle-band', 'balance', 'body', 'strength', 'top-exercises', 'record-feed']) {
-    check(`empty stats: ${block} block is present`, blocks.includes(block))
-  }
-  check('empty stats: no chart is drawn from nothing', (await page.locator('[data-block="volume-bars"] [role="group"], [data-block="balance"] [role="group"]').count()) === 0)
+  check('empty stats: the welcome, the heat map and one list of what fills in', blocks.join() === 'welcome,consistency,fills-in', blocks.join())
+  const fills = await page.locator('[data-block="fills-in"] > *').count()
+  check('empty stats: the list names the five blocks to come', fills === 5, `${fills} rows`)
+  const lit = await page.$$eval('[data-block="consistency"] svg circle', (dots) => dots.filter((dot) => getComputedStyle(dot).fill !== 'rgba(255, 255, 255, 0.07)').length)
+  check(
+    'empty stats: no chart is drawn from nothing: the heat map is the only one, and none of its days is lit',
+    (await page.locator('[data-screen="stats"] [role="group"]').count()) === 1 && lit === 0,
+    `${await page.locator('[data-screen="stats"] [role="group"]').count()} charts, ${lit} lit days`,
+  )
+  check('empty stats: nothing to scope, so no period switch', (await page.getByRole('radiogroup', { name: 'Period' }).count()) === 0)
   check('empty stats: offers the first action', await page.getByRole('button', { name: 'Start a workout' }).isVisible())
-  for (const [code, name] of PERIODS.slice(1)) {
-    await pickPeriod(name, code)
-    await sane(`empty stats ${code}`)
-  }
-  await pickPeriod('4 weeks', '4w')
+  const emptyHeight = await screenHeight()
+  console.log(`dashboard height with no data: ${emptyHeight}px`)
+  check('empty stats: under 1,800 px (it was 2,957)', emptyHeight > 0 && emptyHeight < 1800, `${emptyHeight}px`)
   // The first action starts a workout.
   await page.getByRole('button', { name: 'Start a workout' }).tap()
   await page.waitForURL('**/workout')
@@ -984,6 +1183,7 @@ async function sparseRun() {
   for (const [name, route] of ROUTES) {
     await open(route)
     await sane(`first week ${name}`)
+    await formatting(`first week ${name}`)
     await shot(`sparse-${name}`)
     await shotFull(`sparse-${name}-full`)
   }
@@ -993,18 +1193,28 @@ async function sparseRun() {
     if (code !== '4w') await pickPeriod(name, code)
     same(`first week ${code}: volume`, await stat('volume'), x.periods[code].volumeKg)
     same(`first week ${code}: bars add up`, await stat('bars-total'), x.periods[code].volumeKg, 1e-9)
-    // With a week of history, a weekly average is that week, whatever the period.
-    const chest = Number(await attr('[data-block="muscle-band"] [data-muscle="chest"]', 'data-value'))
-    same(`first week ${code}: chest sets a week`, chest, x.periods[code].muscles.chest.weekly)
-    check(`first week ${code}: averages are not diluted by weeks before training began`, chest === x.periods['7d'].muscles.chest.weekly, `${chest}`)
+    const named = await page.$$eval('[data-block="muscles"] [data-muscle]', (nodes) => nodes.map((node) => node.dataset.muscle))
+    check(`first week ${code}: the muscles named are the furthest under the band`, named.join() === x.periods[code].underBand.join(), named.join())
     check(`first week ${code}: no change shown against an empty earlier period`, (await page.locator('[data-block="headline"]').innerText()).includes('vs') === false)
     await sane(`first week stats ${code}`)
+    await formatting(`first week stats ${code}`)
     await shotFull(`sparse-stats-${code}-full`)
+  }
+  await pickPeriod('4 weeks', '4w')
+  // With a week of history, a weekly average is that week, whatever the period.
+  await open('/stats/muscles')
+  await page.waitForSelector('[data-screen="muscles"]')
+  for (const [code, name] of PERIODS) {
+    if (code !== '4w') await pickPeriod(name, code)
+    const chest = Number(await attr('[data-block="muscle-list"] [data-muscle="chest"]', 'data-value'))
+    same(`first week ${code}: chest sets a week`, chest, x.periods[code].muscles.chest.weekly)
+    check(`first week ${code}: averages are not diluted by weeks before training began`, chest === x.periods['7d'].muscles.chest.weekly, `${chest}`)
   }
   await pickPeriod('4 weeks', '4w')
   const detail = x.history.newest.id
   await open(`/history/${detail}`)
   await sane('first week detail')
+  await formatting('first week detail')
   await shotFull('sparse-detail-full')
 }
 
@@ -1042,11 +1252,13 @@ async function unloadedRun() {
   same('no load: bars add up to the sets', await stat('bars-total'), x.periods['4w'].sets)
   check('no load: volume cannot be picked', await page.getByRole('radio', { name: 'Volume', exact: true }).isDisabled())
   await sane('no load stats')
+  await formatting('no load stats')
   await shot('unloaded-stats')
   await shotFull('unloaded-stats-full')
   for (const [name, route] of [['exercise', '/stats/exercise/push-up'], ['records', '/stats/records'], ['history', '/history']]) {
     await open(route)
     await sane(`no load ${name}`)
+    await formatting(`no load ${name}`)
     await shot(`unloaded-${name}`)
   }
 }

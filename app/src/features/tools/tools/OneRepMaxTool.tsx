@@ -135,7 +135,7 @@ export function Component() {
                     <span className="flex items-center gap-3">
                       <span className={cn('min-w-0 flex-1 truncate text-base font-medium', selected ? 'text-fg' : 'text-fg-2')}>{row.name}</span>
                       {/* Where this estimate sits between the lowest and the highest. */}
-                      <span aria-hidden className="relative h-4 w-24 shrink-0">
+                      <span aria-hidden className="relative h-4 w-20 shrink-0">
                         <span className="absolute inset-x-0 top-1/2 h-px bg-line-strong" />
                         <span
                           className={cn(
@@ -145,11 +145,13 @@ export function Component() {
                           style={{ left: `${position * 100}%` }}
                         />
                       </span>
-                      <span className={cn('w-14 shrink-0 text-right font-mono text-sm', selected ? 'text-fg' : 'text-fg-2')}>
+                      <span className={cn('shrink-0 text-right font-mono text-sm', selected ? 'text-fg' : 'text-fg-2')}>
                         {formatWeight(row.value, unit, { unit: false, decimals: 1 })}
+                        <span className="unit ml-1">{unit}</span>
                       </span>
                     </span>
-                    <span className="mt-1 block truncate font-mono text-micro text-fg-3">{row.expression}</span>
+                    {/* Meant to be read: the secondary ink, not the decoration grey. */}
+                    <span className="mt-1 block truncate font-mono text-micro text-fg-2">{row.expression}</span>
                   </span>
                 )
                 return selectable ? (

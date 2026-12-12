@@ -173,9 +173,15 @@ function PortionSheetBody({ open, target, onClose, meal, day, onLogged, onEditFo
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {/* Five equal segments across the sheet: each a full target, none crowding its neighbour. */}
+            <div role="group" aria-label="Common amounts" data-fuel="quick-amounts" className="mt-4 grid grid-cols-5 gap-2">
               {quickQuantities(basis, portion.serving).map((quantity) => (
-                <Chip key={quantity} size="sm" selected={portion.quantity === quantity} onClick={() => setPortion((current) => ({ ...current, quantity }))}>
+                <Chip
+                  key={quantity}
+                  className="h-11 justify-center px-0 text-sm"
+                  selected={portion.quantity === quantity}
+                  onClick={() => setPortion((current) => ({ ...current, quantity }))}
+                >
                   {byWeight ? `${quantity} ${unit}` : formatQuantity(quantity)}
                 </Chip>
               ))}

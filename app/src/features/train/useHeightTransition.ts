@@ -9,6 +9,10 @@ const RELEASE_AFTER_MS = 700
  * transition: between changes the element keeps its natural height, so
  * nothing here stands in the way of layout.
  *
+ * The element must wrap exactly one child that stays mounted: that child is
+ * what is measured, so content that arrives a moment after the change (a
+ * second render, an image) moves the target instead of ending in a jump.
+ *
  * @param skip read at the change; while it holds `true` the new height applies at once
  */
 export function useHeightTransition(ref: RefObject<HTMLElement | null>, key: string, skip?: RefObject<boolean>): void {
@@ -16,24 +20,27 @@ export function useHeightTransition(ref: RefObject<HTMLElement | null>, key: str
   const height = useRef<number | null>(null)
   const lastKey = useRef(key)
 
-  // Follow the natural height while nothing is being eased.
+  // Follow the content: remember its height while nothing is eased, retarget while something is.
   useLayoutEffect(() => {
     const element = ref.current
-    if (!element) return
+    const content = element?.firstElementChild
+    if (!element || !(content instanceof HTMLElement)) return
     const observer = new ResizeObserver(() => {
-      if (element.style.height === '') height.current = element.offsetHeight
+      if (element.style.height === '') height.current = content.offsetHeight
+      else element.style.height = `${content.offsetHeight}px`
     })
-    observer.observe(element)
-    height.current = element.offsetHeight
+    observer.observe(content)
+    height.current = content.offsetHeight
     return () => observer.disconnect()
   }, [ref])
 
   useLayoutEffect(() => {
     const element = ref.current
-    if (!element || lastKey.current === key) return
+    const content = element?.firstElementChild
+    if (!element || !(content instanceof HTMLElement) || lastKey.current === key) return
     lastKey.current = key
     const from = height.current
-    const to = element.offsetHeight
+    const to = content.offsetHeight
     height.current = to
     if (from === null || Math.abs(from - to) < 1 || skip?.current) return
 
@@ -41,6 +48,7 @@ export function useHeightTransition(ref: RefObject<HTMLElement | null>, key: str
       element.style.transition = ''
       element.style.height = ''
       element.style.overflow = ''
+      height.current = content.offsetHeight
     }
     element.style.overflow = 'clip'
     element.style.height = `${from}px`
@@ -57,9 +65,12 @@ export function useHeightTransition(ref: RefObject<HTMLElement | null>, key: str
     return () => {
       element.removeEventListener('transitionend', onEnd)
       window.clearTimeout(timer)
-      // Interrupted by another change: that one starts from where this one got to.
-      height.current = element.offsetHeight
+      // Still under way when the next change arrives: that one starts from where this one got to.
+      // (Once it has ended there is nothing to do, and the element already holds the next content.)
+      if (element.style.height === '') return
+      const reached = element.offsetHeight
       release()
+      height.current = reached
     }
   }, [ref, key, skip])
 }

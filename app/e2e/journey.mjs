@@ -167,7 +167,11 @@ async function shot(name) {
   saved.push(file)
 }
 
-/** A short pause for a sheet, a page or a number to finish moving before it is photographed. */
+/**
+ * A short pause, at most 800 ms, for a sheet, a page or a dial to finish
+ * moving before it is photographed. Nothing is checked on the strength of a
+ * pause: checks wait on what they read.
+ */
 const rest = (ms = 500) => page.waitForTimeout(ms)
 
 /** Whether an element shows up within a few seconds. */
@@ -291,8 +295,8 @@ const figureBecomes = (scope, label, expected) => eventually(() => figure(scope,
 // ── Getting around ──────────────────────────────────────────────────────────
 
 /** The screen has loaded what it shows: its title is up and nothing on it is still marked busy. */
-async function screen(title, level = 1) {
-  await page.getByRole('heading', { name: title, level, exact: true }).first().waitFor()
+async function screen(title) {
+  await page.getByRole('heading', { name: title, level: 1, exact: true }).first().waitFor()
   await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'), null, { timeout: TIMEOUT })
 }
 
@@ -310,8 +314,14 @@ async function back(route) {
 }
 
 const body = () => page.locator('.screen-body')
-/** A card of a tab root, found by the link that covers it or sits in it. */
-const cardWith = (linkName) => page.locator('div', { has: page.getByRole('link', { name: linkName, exact: true }) }).last()
+/** The nearest box around a link: the card it covers or sits in. */
+const boxOf = (link) => link.locator('xpath=ancestor::div[1]')
+/**
+ * A card of Today, found by the screen it opens. Looked for inside the
+ * screen, where the bottom navigation and its links to the same places are
+ * not.
+ */
+const cardTo = (route) => boxOf(body().locator(`a[href="${route}"]`).first())
 
 const toasts = () => page.locator('[data-sonner-toast]')
 /** Wait for a toast that says `text`; resolves to all of what it says. */
@@ -364,29 +374,35 @@ async function todayReady() {
   await screen('Today')
 }
 
-/** What Today says about the session, the weight, the energy eaten and readiness. Absent parts read as `null`. */
+/**
+ * What Today says about the session, the weight, the energy eaten and
+ * readiness. Absent parts read as `null`. Cards and links are found by where
+ * they lead, which the route map fixes, rather than by their wording.
+ */
 async function readToday() {
   const text = flat(await body().innerText())
-  const session = page.getByRole('link', { name: 'View session', exact: true })
+  // The training card links to the session once one is done today: the first link to a workout on the screen.
+  const session = body().locator('a[href^="/history/"]').first()
   const energy = page.getByRole('img', { name: /^Energy / })
   const readiness = page.getByRole('link', { name: /^Readiness \d+ of 100/ })
-  const weightCard = cardWith('Open body')
-  const weekCard = cardWith('Open workout history')
+  const weightCard = cardTo('/body')
+  const weekCard = cardTo('/history')
   const weighedToday = has(flat(await weightCard.innerText()), 'Weight · today')
-  const insights = (await page.getByRole('region', { name: 'Insights', exact: true }).getByRole('link').allInnerTexts()).map(flat)
-  const records = insights.find((insight) => insight.startsWith('records ·'))
+  // The insight about records is the one that leads to them.
+  const records = (await page.locator('section[aria-labelledby="today-insights"] a[href="/stats/records"]').allInnerTexts()).map(flat)[0]
   return {
     text,
-    done: (await session.count()) === 1 ? { href: await session.getAttribute('href'), card: flat(await cardWith('View session').innerText()) } : null,
+    done: (await session.count()) === 1 ? { href: await session.getAttribute('href'), card: flat(await boxOf(session).innerText()) } : null,
     // Lifts the feed says a record was set on: `New best on Bench press`, `New bests on 2 lifts`.
-    newBests: records === undefined ? 0 : Number(/new bests on (\d+) lifts/.exec(records)?.[1] ?? 1),
+    newBests: records === undefined ? 0 : Number(/ on (\d+) lifts/.exec(records)?.[1] ?? 1),
     recordsInsight: records ?? '',
-    weekSessions: await figure(weekCard, 'Sessions'),
+    // The week card leads with how much of the week's goal is done, then gives the week's volume.
+    weekSessions: await figure(weekCard),
     weekVolume: await figure(weekCard, 'Volume'),
     weightToday: weighedToday ? await figure(weightCard, /^weight · today$/i) : null,
     energyKcal: (await energy.count()) === 1 ? numberIn(await energy.getAttribute('aria-label')) : null,
     // `Water 0 / 2.5 L` on the fuel card.
-    waterGoalMl: goalMl(/water [\d.,]+ \/ [\d.,]+ ?(?:ml|l)\b/.exec(flat(await cardWith('Open fuel').innerText()))?.[0]),
+    waterGoalMl: goalMl(/water [\d.,]+ \/ [\d.,]+ ?(?:ml|l)\b/.exec(flat(await cardTo('/fuel').innerText()))?.[0]),
     readiness: (await readiness.count()) === 1 ? numberIn(await readiness.getAttribute('aria-label')) : null,
     // `Readiness 80 of 100, high. …`: the word after the score.
     readinessLevel: (await readiness.count()) === 1 ? levelIn(await readiness.getAttribute('aria-label')) : null,
@@ -422,14 +438,15 @@ step('first run', async () => {
 
   await skip.tap()
   await todayReady()
-  await rest(700)
-  const text = flat(await body().innerText())
+  const said = ['No check-in yet', 'No plan yet', 'Insights start with data']
+  const text = await eventually(async () => flat(await body().innerText()), (words) => has(words, ...said))
   check('skipping lands on Today and stays there', pathOf() === '/')
-  check('an empty Today says what each part is for', has(text, 'No check-in yet', 'No plan yet', 'Insights start with data'), text.slice(0, 120))
+  check('an empty Today says what each part is for', has(text, ...said), text.slice(0, 120))
   check('and offers the first actions', (await page.getByRole('button', { name: 'Start empty workout', exact: true }).count()) === 1 && (await page.getByRole('navigation', { name: 'Quick actions' }).getByRole('button', { name: 'Log weight' }).count()) === 1)
   const after = await data(async (app) => ({ counts: await app.countDataRows(), onboarded: (await app.settingsRepo.get()).onboardedAt !== undefined }))
   const rows = Object.entries(after.counts).filter(([name, count]) => name !== 'settings' && count > 0)
   check('the skip is remembered, and nothing else was written', after.onboarded && rows.length === 0, rows.map(([name, count]) => `${name}: ${count}`).join(', '))
+  await rest(500)
   await shot('01-today-empty')
 })
 
@@ -632,20 +649,21 @@ step('workout', async () => {
 step('session', async () => {
   // Today.
   const today = await eventually(readToday, (state) => state.done !== null && state.weekVolume === VOLUME_KG)
-  check('Today shows the session as done today', today.done !== null && /today · finished \d{1,2}:\d\d/.test(today.done.card) && has(today.done.card, ROUTINE) && today.done.href === `/history/${seen.workoutId}`, today.done?.card.slice(0, 80))
+  check('Today shows the session as done today, at its time', today.done !== null && today.done.href === `/history/${seen.workoutId}` && has(today.done.card, 'Today', 'Done', ROUTINE) && /\b\d{1,2}:\d\d\b/.test(today.done.card), today.done?.card.slice(0, 80))
   check('with the same sets and volume as the summary', today.done !== null && new RegExp(`sets ${SETS}\\b`).test(today.done.card) && has(today.done.card, `volume ${grouped(seen.summary.volume)} kg`), today.done?.card)
-  check('and the week counts one session and its volume', today.weekSessions === 1 && today.weekVolume === seen.summary.volume, `${today.weekSessions} sessions, ${today.weekVolume} kg`)
+  check('and the week counts one session and its volume', today.weekSessions === 1 && today.weekVolume === seen.summary.volume, `${today.weekSessions} in the week, ${today.weekVolume} kg`)
   await rest(600)
   await shot('04-today-done')
 
   // History, from the week on Today.
-  await page.getByRole('link', { name: 'Open workout history', exact: true }).tap()
+  await body().locator('a[href="/history"]').tap()
   await page.waitForURL('**/history')
   await screen('History')
-  const entry = page.getByRole('link', { name: new RegExp(`^${escapeRegExp(ROUTINE)}`) })
+  // Every card of the list leads to its workout.
+  const entry = body().locator('a[href^="/history/"]')
   await entry.first().waitFor()
   const listed = flat(await entry.first().innerText())
-  check('History lists the session, once', (await entry.count()) === 1 && (await entry.getAttribute('href')) === `/history/${seen.workoutId}`, `${await entry.count()} cards`)
+  check('History lists the session, once, under its name', (await entry.count()) === 1 && (await entry.getAttribute('href')) === `/history/${seen.workoutId}` && listed.startsWith(ROUTINE.toLowerCase()), `listed ${await entry.count()}`)
   check(
     'its card carries the same volume and sets, and both exercises',
     has(listed, `${grouped(seen.summary.volume)} kg`, `${SETS} sets`) && LIFTS.every((lift) => new RegExp(`${lift.sets.length}× ?${escapeRegExp(lift.name.toLowerCase())}`).test(listed)),
@@ -692,7 +710,7 @@ step('session', async () => {
     records: await figure(headline('records')),
   }
   check('Stats shows a volume for the period, and it is this session', stats.volume > 0 && stats.volume === seen.summary.volume, `${stats.volume} kg`)
-  check('with one workout and its four sets', stats.workouts === 1 && stats.sets === SETS, `${stats.workouts} workouts, ${stats.sets} sets`)
+  check('with one workout and its four sets', stats.workouts === 1 && stats.sets === SETS, `workouts ${stats.workouts}, sets ${stats.sets}`)
   check('and as many records as the workout holds', stats.records === seen.workout.totals.prs, `Stats ${stats.records}, stored ${seen.workout.totals.prs}`)
   check(
     'Today\'s insights announce a new best only where Stats counts a record',
@@ -704,7 +722,7 @@ step('session', async () => {
 
   // The exercise's own history: Train, the routine, the exercise.
   await tab('Train', '/train')
-  check('Train counts the session in its week', /this week · 1 of \d+ sessions/.test(flat(await body().innerText())), flat(await body().innerText()).slice(0, 60))
+  check('Train counts the session in its week', /this week · 1 of \d+ /.test(flat(await body().innerText())), flat(await body().innerText()).slice(0, 60))
   await page.getByRole('link', { name: `Open ${ROUTINE}`, exact: true }).first().tap()
   await page.waitForURL(`**/train/routine/${seen.routineId}`)
   await screen(ROUTINE)
@@ -719,10 +737,10 @@ step('session', async () => {
   await page.waitForURL(`**/exercises/${seen.exerciseIds[0]}`)
   await page.getByRole('tab', { name: 'History', exact: true }).tap()
   await page.waitForURL(/\/exercises\/[^/]+\?tab=history$/)
-  const session = page.getByRole('link', { name: new RegExp(escapeRegExp(ROUTINE)) })
+  const session = page.getByRole('tabpanel').locator('a[href^="/history/"]')
   await session.first().waitFor()
   const history = flat(await page.getByRole('tabpanel').innerText())
-  check(`the history of ${LIFTS[0].name} lists the session`, (await session.count()) === 1 && (await session.getAttribute('href')) === `/history/${seen.workoutId}` && /\b1 session\b/.test(history), history.slice(0, 120))
+  check(`the history of ${LIFTS[0].name} lists the session, and only it`, (await session.count()) === 1 && (await session.getAttribute('href')) === `/history/${seen.workoutId}` && has(history, ROUTINE), history.slice(0, 120))
   check('with the sets that were logged', has(history, ...LIFTS[0].sets.map(([kg, reps]) => `${kg} kg × ${reps}`)), history.slice(0, 160))
   await rest(500)
   await shot('04-exercise-history')
@@ -749,7 +767,7 @@ step('body', async () => {
 
   const today = await eventually(readToday, (state) => state.weightToday === WEIGHT_KG)
   check('Today shows it as today\'s weight', today.weightToday === WEIGHT_KG, String(today.weightToday))
-  await cardWith('Open body').scrollIntoViewIfNeeded()
+  await cardTo('/body').scrollIntoViewIfNeeded()
   await rest(500)
   await shot('05-today-weight')
 
@@ -833,7 +851,7 @@ step('fuel', async () => {
   check('the diary total is the food that was added', diary === FOOD.kcal, `${diary} kcal`)
   check('lunch lists it with its amount and energy', (await meal.getByRole('listitem').count()) === 1 && has(mealText, FOOD.name, `${FOOD.grams} g`, FOOD.kcal), mealText)
   const diaryText = flat(await body().innerText())
-  check('the diary reads the protein against the weight logged from Today', has(diaryText, `at ${WEIGHT_KG} kg`, '1 weigh-in'), /protein .{0,40}/.exec(diaryText)?.[0])
+  check('the diary reads the protein against the weight logged from Today', has(diaryText, `at ${WEIGHT_KG} kg`, '1 weigh-in'), /\S+ at [\d.]+ kg/.exec(diaryText)?.[0])
   // `0 ml of 2.9 L water`: what the diary holds the day's water against.
   const waterBar = page.getByRole('img', { name: / water$/ })
   const waterGoal = goalMl(await waterBar.getAttribute('aria-label'))
@@ -849,9 +867,10 @@ step('fuel', async () => {
   await tab('Today', '/')
   const today = await eventually(readToday, (state) => state.energyKcal === FOOD.kcal)
   check('Today\'s fuel card shows the same energy as the diary and the database', today.energyKcal === diary && today.energyKcal === stored.kcal, `Today ${today.energyKcal}, diary ${diary}, stored ${stored.kcal}`)
-  check('and the protein that came with it', has(flat(await cardWith('Open fuel').innerText()), `Protein ${FOOD.proteinG} g`), flat(await cardWith('Open fuel').innerText()).slice(0, 80))
+  const fuelCard = flat(await cardTo('/fuel').innerText())
+  check('and the protein that came with it', has(fuelCard, `Protein ${FOOD.proteinG} g`), fuelCard.slice(0, 80))
   check('Today and the diary hold the day\'s water against the same goal', today.waterGoalMl > 0 && today.waterGoalMl === waterGoal, `Today ${today.waterGoalMl / 1000} L, diary ${waterGoal / 1000} L`)
-  await cardWith('Open fuel').scrollIntoViewIfNeeded()
+  await cardTo('/fuel').scrollIntoViewIfNeeded()
   await rest(500)
   await shot('06-today-fuel')
   await body().evaluate((el) => el.scrollTo(0, 0))
@@ -909,7 +928,7 @@ step('recovery', async () => {
     today.readiness === recovery && today.readinessLevel !== undefined && today.readinessLevel === level && has(said, level) && !has(today.text, 'No check-in yet'),
     `Today ${today.readiness} ${today.readinessLevel}, Recovery ${recovery} ${level}`,
   )
-  await rest(900)
+  await rest(800)
   await shot('07-today-readiness')
 
   // The Body tab carries the score too, on its way in to Recovery.
@@ -1066,7 +1085,7 @@ step('data', async () => {
     today.done?.href === `/history/${seen.workoutId}` && today.weekVolume === VOLUME_KG && today.weightToday === WEIGHT_KG && today.energyKcal === FOOD.kcal && today.readiness === seen.readiness,
     JSON.stringify({ ...today, text: undefined }),
   )
-  await rest(900)
+  await rest(800)
   await shot('08-today-restored')
 })
 
@@ -1085,17 +1104,17 @@ step('reload', async () => {
   const counts = await rowCounts()
   check('and every table still holds what it held', tablesThatDiffer(seen.counts, counts).length === 0, describeDiffering(seen.counts, counts))
 
-  await page.getByRole('link', { name: 'Open workout history', exact: true }).tap()
+  await body().locator('a[href="/history"]').tap()
   await page.waitForURL('**/history')
   await screen('History')
-  const entry = page.getByRole('link', { name: new RegExp(`^${escapeRegExp(ROUTINE)}`) })
+  const entry = body().locator('a[href^="/history/"]')
   await entry.first().waitFor()
   const listed = flat(await entry.first().innerText())
-  check('History still lists the session with its volume and sets', (await entry.count()) === 1 && has(listed, `${grouped(VOLUME_KG)} kg`, `${SETS} sets`), listed.slice(0, 120))
+  check('History still lists the session with its volume and sets', (await entry.count()) === 1 && (await entry.getAttribute('href')) === `/history/${seen.workoutId}` && has(listed, `${grouped(VOLUME_KG)} kg`, `${SETS} sets`), listed.slice(0, 120))
   await back('/')
   await todayReady()
   await body().evaluate((el) => el.scrollTo(0, 0))
-  await rest(900)
+  await rest(800)
   await shot('09-today-after-reload')
 })
 

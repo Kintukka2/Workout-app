@@ -84,7 +84,7 @@ export function Component() {
             setPadOpen(true)
           }}
         />
-        <span className="tick mt-1 text-fg-3">Tap the number to type it</span>
+        <span className="tick mt-1">Tap the number to type it</span>
       </Card>
 
       <ChipRow aria-label="Bar">
@@ -106,7 +106,10 @@ export function Component() {
           ) : result.exact ? (
             <StatusPill tone="mint">Exact</StatusPill>
           ) : (
-            <StatusPill tone="amber">{formatWeight(result.remainderKg, unit)} short</StatusPill>
+            // The pill sets its label in capitals; the unit inside it keeps its own case.
+            <StatusPill tone="amber">
+              {formatWeight(result.remainderKg, unit, { unit: false })} <span className="normal-case">{unit}</span> short
+            </StatusPill>
           )}
         </div>
         <div

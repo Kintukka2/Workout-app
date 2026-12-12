@@ -8,12 +8,14 @@ import {
   bucketTitle,
   bucketUnit,
   deltaOf,
+  formatE1rm,
   formatHoursAhead,
   formatRecordDetail,
   formatRecordValue,
   formatSet,
-  formatSpan,
+  formatSets,
   formatVolume,
+  furthestUnderBand,
   periodCode,
   previousLabel,
   volumeIn,
@@ -32,7 +34,7 @@ describe('formatSet', () => {
     expect(formatSet({ weightKg: 10, reps: 8 }, 'weighted_bodyweight', metric)).toBe('+10 kg × 8')
     expect(formatSet({ reps: 9 }, 'weighted_bodyweight', metric)).toBe('9 reps')
     expect(formatSet({ weightKg: 20, reps: 6 }, 'assisted_bodyweight', metric)).toBe('6 reps · 20 kg assist')
-    expect(formatSet({ durationSec: 75 }, 'duration', metric)).toBe('1m 15s')
+    expect(formatSet({ durationSec: 75 }, 'duration', metric)).toBe('1 min 15 s')
     expect(formatSet({ distanceM: 5200, durationSec: 1500 }, 'distance_duration', metric)).toBe('5.2 km · 25:00')
     expect(formatSet({ weightKg: 60, distanceM: 20 }, 'weight_distance', metric)).toBe('60 kg × 20 m')
   })
@@ -47,11 +49,13 @@ describe('records', () => {
   it('writes a record value in its own unit', () => {
     expect(formatRecordValue('weight', 102.5, metric)).toBe('102.5 kg')
     expect(formatRecordValue('e1rm', 116.6667, metric)).toBe('116.7 kg')
+    // Worked-out values keep one precision, so a column of them lines up.
+    expect(formatRecordValue('e1rm', 98, metric)).toBe('98.0 kg')
     expect(formatRecordValue('volume', 2392.5, metric)).toBe('2,393 kg')
     expect(formatRecordValue('session_volume', 6480, imperial)).toBe('14,286 lb')
     expect(formatRecordValue('reps', 12, metric)).toBe('12 reps')
     expect(formatRecordValue('reps', 1, metric)).toBe('1 rep')
-    expect(formatRecordValue('duration', 80, metric)).toBe('1m 20s')
+    expect(formatRecordValue('duration', 80, metric)).toBe('1 min 20 s')
     expect(formatRecordValue('distance', 5240, metric)).toBe('5.24 km')
   })
 
@@ -68,13 +72,28 @@ describe('records', () => {
 })
 
 describe('volume', () => {
-  it('rounds to whole units and goes compact when asked or huge', () => {
+  it('rounds to whole units and is written in full', () => {
     expect(volumeIn(1234.56, 'kg')).toBe(1235)
     expect(volumeIn(100, 'lb')).toBe(220)
     expect(formatVolume(153185.4, 'kg')).toBe('153,185 kg')
-    expect(formatVolume(153185.4, 'kg', true)).toBe('153K kg')
-    expect(formatVolume(8940, 'kg', true)).toBe('8,940 kg')
+    // One rule for a column: no value is shortened while its neighbours are not.
+    expect([34012, 22913.4, 21004, 9996].map((kg) => formatVolume(kg, 'kg'))).toEqual(['34,012 kg', '22,913 kg', '21,004 kg', '9,996 kg'])
+    expect(formatVolume(672, 'kg')).toBe('672 kg')
+    expect(formatVolume(100, 'lb')).toBe('220 lb')
+    // Only past ten million, and then with a fixed decimal.
     expect(formatVolume(12_345_678, 'kg')).toBe('12.3M kg')
+    expect(formatVolume(20_000_000, 'kg')).toBe('20.0M kg')
+  })
+})
+
+describe('worked-out values', () => {
+  it('gives every estimated 1RM one decimal', () => {
+    expect([104.5, 98, 95, 92.2].map((kg) => formatE1rm(kg, 'kg'))).toEqual(['104.5 kg', '98.0 kg', '95.0 kg', '92.2 kg'])
+    expect(formatE1rm(100, 'lb')).toBe('220.5 lb')
+  })
+
+  it('gives every count of credited sets one decimal', () => {
+    expect([14.4, 13, 8, 5, 7.5].map(formatSets)).toEqual(['14.4', '13.0', '8.0', '5.0', '7.5'])
   })
 })
 
@@ -120,28 +139,26 @@ describe('periods and buckets', () => {
 })
 
 describe('small formatters', () => {
-  it('drops the empty parts of a duration', () => {
-    expect(formatSpan(45)).toBe('45s')
-    expect(formatSpan(80)).toBe('1m 20s')
-    expect(formatSpan(120)).toBe('2m')
-    expect(formatSpan(3600)).toBe('1h')
-    expect(formatSpan(5400)).toBe('1h 30m')
-    expect(formatSpan(0)).toBe('0s')
-  })
-
   it('rounds a recovery time to what the model can know', () => {
     expect(formatHoursAhead(0.4)).toBe('under an hour')
-    expect(formatHoursAhead(13.6)).toBe('14h')
-    expect(formatHoursAhead(47.4)).toBe('47h')
-    expect(formatHoursAhead(60)).toBe('3d')
+    expect(formatHoursAhead(13.6)).toBe('14 h')
+    expect(formatHoursAhead(47.4)).toBe('47 h')
+    expect(formatHoursAhead(60)).toBe('3 days')
   })
 
   it('turns a change into a delta, or nothing when there is nothing to compare', () => {
     expect(deltaOf(undefined, 'percent')).toBeUndefined()
     expect(deltaOf({ delta: 5 }, 'percent')).toBeUndefined()
-    expect(deltaOf({ delta: 5 }, 'count')).toEqual({ value: 5 })
-    expect(deltaOf({ delta: -3, percent: -7.24 }, 'percent', 'vs last')).toEqual({ value: -7.24, unit: '%', decimals: 1, label: 'vs last' })
-    expect(deltaOf({ delta: 30, percent: 33.3 }, 'percent')).toEqual({ value: 33.3, unit: '%', decimals: 0 })
+    expect(deltaOf({ delta: 5 }, 'count')).toEqual({ value: 5, good: 'neutral' })
+    expect(deltaOf({ delta: -3, percent: -7.24 }, 'percent', 'vs last')).toEqual({ value: -7.24, unit: '%', decimals: 1, good: 'neutral', label: 'vs last' })
+    expect(deltaOf({ delta: 30, percent: 33.3 }, 'percent')).toEqual({ value: 33.3, unit: '%', decimals: 0, good: 'neutral' })
+  })
+
+  it('never colours a change against the period before: there is no goal to judge it by', () => {
+    for (const change of [{ delta: 5, percent: 12 }, { delta: -5, percent: -12 }]) {
+      expect(deltaOf(change, 'percent')?.good).toBe('neutral')
+      expect(deltaOf(change, 'count')?.good).toBe('neutral')
+    }
   })
 
   it('scales the band chart to its rows, never below the band', () => {
@@ -149,5 +166,34 @@ describe('small formatters', () => {
     expect(bandScaleMax([])).toBe(24)
     expect(bandScaleMax([row(8), row(14.7)])).toBe(24)
     expect(bandScaleMax([row(31)])).toBe(36)
+  })
+})
+
+describe('the muscles the dashboard names', () => {
+  const row = (muscle: MuscleVolume['muscle'], weeklySets: number): MuscleVolume => ({
+    muscle,
+    sets: weeklySets * 4,
+    weeklySets,
+    status: weeklySets <= 0 ? 'none' : weeklySets < 10 ? 'low' : weeklySets > 20 ? 'high' : 'in_range',
+  })
+
+  it('lists the five furthest under the band, lowest first', () => {
+    const muscles = [row('quads', 14), row('chest', 6.6), row('obliques', 1.6), row('traps', 5.4), row('adductors', 3.3), row('side_delts', 4), row('calves', 8.3), row('lats', 22)]
+    const { rows, under } = furthestUnderBand(muscles)
+    expect(under).toBe(true)
+    expect(rows.map((m) => m.muscle)).toEqual(['obliques', 'adductors', 'side_delts', 'traps', 'chest'])
+    expect(furthestUnderBand(muscles, 2).rows.map((m) => m.muscle)).toEqual(['obliques', 'adductors'])
+  })
+
+  it('leaves out muscles with no sets at all: they are counted, not listed', () => {
+    const { rows } = furthestUnderBand([row('neck', 0), row('abductors', 0), row('chest', 6), row('quads', 12)])
+    expect(rows.map((m) => m.muscle)).toEqual(['chest'])
+  })
+
+  it('shows the lowest as they stand when nothing is under the band', () => {
+    const { rows, under } = furthestUnderBand([row('quads', 14), row('lats', 22), row('chest', 11), row('neck', 0)])
+    expect(under).toBe(false)
+    expect(rows.map((m) => m.muscle)).toEqual(['chest', 'quads', 'lats'])
+    expect(furthestUnderBand([])).toEqual({ rows: [], under: false })
   })
 })

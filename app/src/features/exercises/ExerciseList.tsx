@@ -51,6 +51,8 @@ function VirtualRows({ items, scrollElement, scrollMargin, renderRow, label }: R
   // virtualizer lay the list out again.
   const getItemKey = useCallback((index: number) => items[index]?.key ?? index, [items])
 
+  // TanStack Virtual hands out functions that cannot be memoised, which is fine here: nothing below is memoised.
+  // oxlint-disable-next-line react/incompatible-library
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => scrollElement,

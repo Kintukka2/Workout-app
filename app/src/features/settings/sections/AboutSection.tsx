@@ -56,7 +56,7 @@ export function Component() {
         </Card>
 
         <section aria-labelledby="about-privacy">
-          <h2 id="about-privacy" className="eyebrow mb-2.5 px-1">
+          <h2 id="about-privacy" className="eyebrow mb-2.5">
             Your data
           </h2>
           <Card padding="none">
@@ -78,7 +78,7 @@ export function Component() {
         </section>
 
         <section aria-labelledby="about-exercises">
-          <h2 id="about-exercises" className="eyebrow mb-2.5 px-1">
+          <h2 id="about-exercises" className="eyebrow mb-2.5">
             Exercise library
           </h2>
           <Card padding="none">
@@ -99,7 +99,7 @@ export function Component() {
         </section>
 
         <section aria-labelledby="about-type">
-          <h2 id="about-type" className="eyebrow mb-2.5 px-1">
+          <h2 id="about-type" className="eyebrow mb-2.5">
             Type and icons
           </h2>
           <Card padding="none">

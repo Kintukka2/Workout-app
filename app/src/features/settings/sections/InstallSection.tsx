@@ -99,7 +99,7 @@ export function Component() {
 
         {!done ? (
           <section aria-labelledby="install-steps">
-            <h2 id="install-steps" className="eyebrow mb-2.5 px-1">
+            <h2 id="install-steps" className="eyebrow mb-2.5">
               In Chrome on Android
             </h2>
             <Card padding="none">
@@ -116,7 +116,7 @@ export function Component() {
         ) : null}
 
         <section aria-labelledby="install-why">
-          <h2 id="install-why" className="eyebrow mb-2.5 px-1">
+          <h2 id="install-why" className="eyebrow mb-2.5">
             {done ? 'What you get' : 'Why install'}
           </h2>
           <Card padding="none">

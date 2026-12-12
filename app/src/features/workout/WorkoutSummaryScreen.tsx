@@ -14,6 +14,7 @@ import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { muscleWork, workoutRecap, workoutRecords, type RecordEventLike } from './lib/summary'
 import { CELEBRATED_KEY, useRoutineOffer } from './lib/ui'
 import { Comparison, Hero, Muscles, Recap, Records, Reflection, RoutineSection } from './summary/sections'
+import './workout.css'
 
 /** What the logger hands over when it navigates here after a finish. */
 interface ArrivalState {
@@ -65,7 +66,7 @@ export function Component() {
           size="page"
           icon={<SearchX />}
           title="This workout is not here"
-          body="It may have been deleted. Your finished workouts are in History."
+          body="It may have been deleted."
           action={
             <Button asChild>
               <Link to="/history">Open History</Link>

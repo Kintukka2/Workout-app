@@ -51,9 +51,8 @@ export function VolumeBars({ stats, unit }: { stats: PeriodStats; unit: WeightUn
     <div data-block="volume-bars">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0" data-stat="bars-total" data-metric={metric} data-value={total}>
-          <div className="eyebrow truncate">
-            {name} per {bucketUnit(window)} · average
-          </div>
+          {/* The unit beside the number says which measure it is. */}
+          <div className="eyebrow truncate">Average per {bucketUnit(window)}</div>
           <div className="mt-1.5 flex items-baseline gap-1.5">
             {metric === 'time' ? (
               <Duration seconds={average} className="display text-xl leading-none text-fg" />

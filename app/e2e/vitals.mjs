@@ -177,7 +177,9 @@ async function syntheticReportPdf() {
 }
 
 const toastText = async () => (await page.locator('[data-sonner-toast]').allInnerTexts()).join(' | ')
-const tile = (name) => page.locator('a[aria-label^="' + name + ',"]')
+/** A marker's tile in its category. (A marker out of range has a second tile in the group pinned above the categories.) */
+const tile = (name) => page.locator('[data-vitals-group] a[aria-label^="' + name + ',"]')
+const top = async (locator) => (await locator.boundingBox())?.y ?? Infinity
 const sheet = (name) => page.getByRole('dialog', { name })
 
 // ── Demo data: every screen ─────────────────────────────────────────────────
@@ -189,15 +191,28 @@ if (run('demo')) {
   await shot('vitals-overview')
   await shotFull('vitals-overview-full')
   check('overview states that ranges are not medical advice', await page.getByText('not medical advice').first().isVisible())
-  const tiles = await page.locator('a[href^="/body/vitals/"]').count()
+  const tiles = await page.locator('[data-vitals-group] a[href^="/body/vitals/"]').count()
   check('one tile per marker of the demo data', tiles === 47, String(tiles))
   check('the in-range bar is drawn', await page.getByRole('img', { name: /of 47 markers in range/ }).isVisible())
   check('creatinine reads high', /High/.test((await tile('Creatinine').getAttribute('aria-label')) ?? ''))
+
+  // The one result that needs attention is not left for the reader to find among 47 tiles.
+  const pinned = page.locator('[data-vitals="pinned"]')
+  const pinnedTiles = pinned.locator('a[href^="/body/vitals/"]')
+  check('the out-of-range markers are pinned in a group of their own', (await pinned.getByText('Out of range · 1').count()) === 1 && (await pinnedTiles.count()) === 1)
+  check('the pinned group holds creatinine', /^Creatinine, .*High/.test((await pinnedTiles.first().getAttribute('aria-label')) ?? ''))
+  check('the pinned group sits under the filters, above every category', (await top(page.getByRole('radiogroup', { name: 'Show' }))) < (await top(pinned)) && (await top(pinned)) < (await top(page.locator('[data-vitals-group]').first())))
+  check('the pinned tile is on the first screen', (await top(pinnedTiles.first())) < VIEWPORT.height - 100, String(await top(pinnedTiles.first())))
+  check('the categories below keep every marker', (await tile('Creatinine').count()) === 1)
+  check('the summary names the marker that is out of range', (await page.locator('[data-vitals="out-of-range-names"]').innerText()) === 'Creatinine is high.', await page.locator('[data-vitals="out-of-range-names"]').innerText())
+  // Adding is not this screen's primary action: the header button is the neutral one.
+  check('the header add button is not lime', !(await page.getByRole('button', { name: 'Add results' }).evaluate((el) => getComputedStyle(el).backgroundColor.includes('200, 255, 46'))))
 
   await page.getByRole('radio', { name: /Out of range/ }).tap()
   await settle(500)
   await shot('vitals-filter-out')
   check('out-of-range filter leaves only those markers', (await page.locator('a[href^="/body/vitals/"]').count()) === 1)
+  check('a filtered list has no pinned group', (await pinned.count()) === 0)
   await page.getByRole('radio', { name: /Improving/ }).tap()
   await settle(500)
   await shot('vitals-filter-improving')
@@ -246,6 +261,10 @@ if (run('demo')) {
   }
   await open('/body/vitals/creatinine')
   check('marker screen shows the history chart', await page.getByRole('group', { name: /Creatinine over time/ }).isVisible())
+  // The chart agrees with the summary above it: the latest result carries the colour of its status.
+  const latestTone = async () => [await page.locator('[data-history-point]').getAttribute('data-history-point'), await page.locator('[data-history-value]').getAttribute('data-history-value')].join()
+  check('an out-of-range result is coral on its chart', (await latestTone()) === 'coral,coral', await latestTone())
+  check('its value label is drawn in coral', await page.locator('[data-history-value]').evaluate((el) => getComputedStyle(el).backgroundColor === 'rgb(255, 90, 82)'))
   check('marker screen explains the marker', await page.getByText('A waste product of muscle').isVisible())
   // The catalogue's other unit.
   await page.getByRole('radio', { name: 'mg/dL' }).tap()
@@ -262,6 +281,8 @@ if (run('demo')) {
   await page.waitForURL('**/body/vitals/ferritin')
   await settle(700)
   check('a tile opens its marker', await page.getByRole('heading', { name: 'Ferritin', level: 1 }).isVisible())
+  const ferritinTone = await page.locator('[data-history-value]').getAttribute('data-history-value')
+  check('an in-range result is mint on its chart', ferritinTone === 'mint', String(ferritinTone))
   await page.getByRole('button', { name: 'Back' }).tap()
   await page.waitForURL('**/body/vitals')
 
@@ -500,7 +521,8 @@ if (run('empty')) {
   check('a marker without results explains itself', await page.getByText('No results for Ferritin yet').isVisible())
   await open('/body/vitals/not-a-marker')
   await shot('empty-marker-unknown')
-  check('an unknown marker is handled', await page.getByText('No such marker').isVisible())
+  check('an unknown marker is handled', await page.getByText('This marker is not here').isVisible())
+  check('and offers the way back to the markers, not in lime', await page.getByRole('link', { name: 'All markers' }).evaluate((el) => !getComputedStyle(el).backgroundColor.includes('200, 255, 46')))
 
   await open('/body/recovery')
   await shot('empty-recovery')

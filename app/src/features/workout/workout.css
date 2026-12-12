@@ -1,7 +1,8 @@
 /*
- * Styles of the workout logger that utilities cannot express: the states of a
- * set row and the few keyframes the logger owns. Colours, radii and timings
- * all come from the design tokens (src/ui/tokens.css).
+ * Styles of the workout logger and its summary that utilities cannot express:
+ * the states of a set row, the few keyframes the logger owns and the grouping
+ * of a dot-matrix number. Colours, radii and timings all come from the design
+ * tokens (src/ui/tokens.css).
  *
  * Everything sits in the `components` layer, below utilities, so a utility
  * class on the same element still wins.
@@ -90,21 +91,38 @@
     position: absolute;
     inset: -4px 0;
   }
-  .wk-cell:active {
-    transform: scale(0.97);
-    transition-duration: 70ms, var(--dur-base), var(--dur-base), var(--dur-base);
-    background: var(--color-surface-4);
-  }
+  /*
+   * Three states, told apart by the box and never by dimness:
+   *   dashed outline  nothing typed. The number in it is the suggestion that ticking the set accepts.
+   *   filled          a value the user typed.
+   *   no box          the set is ticked (further down).
+   * A suggestion is something to read, so it never drops to the decoration
+   * grey: secondary on the sets still to come, primary on the set to do next,
+   * which is the number the bar is loaded from.
+   */
   .wk-cell[data-empty='true'] {
-    color: var(--color-fg-3);
+    border-style: dashed;
+    border-color: var(--color-line-strong);
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-fg-2);
   }
-  /* Effort is the optional field of a row: a size down, and no fill until it holds a value. */
+  /* A planned effort is a target to aim for, not a value that ticking fills in: it stays secondary on every row. */
+  .wk-row[data-next='true'] .wk-cell[data-empty='true']:not([data-field='rpe']) {
+    color: var(--color-fg);
+  }
+  /* Effort is the optional field of a row: a size down, and a fainter outline until it holds a value. */
   .wk-cell[data-field='rpe'] {
     font-size: var(--text-lg);
   }
   .wk-cell[data-field='rpe'][data-empty='true'] {
-    background: transparent;
-    box-shadow: none;
+    border-color: var(--color-line);
+  }
+  /* Pressed: the field dips and lights up, typed in or not. */
+  .wk-row .wk-cell:active {
+    transform: scale(0.97);
+    transition-duration: 70ms, var(--dur-base), var(--dur-base), var(--dur-base);
+    background: var(--color-surface-4);
   }
   /* A completed set drops the field chrome: the numbers stand on the row. */
   .wk-row[data-done='true'] .wk-cell {
@@ -112,11 +130,25 @@
     background: transparent;
     box-shadow: none;
   }
-  /* The field the number pad is editing. */
-  .wk-cell[data-active='true'] {
+  /* The field the number pad is editing, whatever state it was in. */
+  .wk-row .wk-cell[data-active='true'] {
+    border-style: solid;
     border-color: color-mix(in oklab, var(--color-accent) 70%, transparent);
     background: var(--color-surface-3);
     box-shadow: 0 0 0 3px rgb(200 255 46 / 0.14);
+  }
+
+  /* ── Dot-matrix numbers ───────────────────────────────────────────────────── */
+
+  /*
+   * The dot-matrix face has digits only. A number set in it marks its
+   * thousands with a narrow gap where the comma would stand: the separator
+   * keeps its place in the number (and in what a screen reader is told) but
+   * is not drawn.
+   */
+  .wk-dot-grouped::part(group) {
+    width: 0.16em;
+    visibility: hidden;
   }
 
   /* ── Stopwatch ────────────────────────────────────────────────────────────── */

@@ -164,7 +164,7 @@ export function BackupRestore({ frame, fileName, parsed, onChooseAnother }: Back
             <CountGroups title="In this backup" counts={summary.counts} testId="backup-counts" />
 
             <section aria-labelledby="restore-mode">
-              <h2 id="restore-mode" className="eyebrow mb-2.5 px-1">
+              <h2 id="restore-mode" className="eyebrow mb-2.5">
                 How to restore
               </h2>
               <div role="radiogroup" aria-labelledby="restore-mode" className="flex flex-col gap-2">
@@ -223,7 +223,7 @@ function CountGroups({ title, counts, testId }: { title: string; counts: Partial
   if (groups.length === 0) return null
   return (
     <section data-testid={testId}>
-      <h2 className="eyebrow mb-2.5 px-1">{title}</h2>
+      <h2 className="eyebrow mb-2.5">{title}</h2>
       <Card padding="none">
         {groups.map((group) => (
           <div key={group.group} className="border-b border-line px-4 py-3.5 last:border-b-0">

@@ -117,6 +117,7 @@ const counts = () =>
 
 await open('/tools')
 check('the grid lists ten tools', (await page.locator('[data-tool]').count()) === 10)
+check('group headings start at the page gutter', (await page.locator('h2.eyebrow').first().boundingBox())?.x === 20, String((await page.locator('h2.eyebrow').first().boundingBox())?.x))
 await fullShot('01-tools')
 
 // ── 1RM calculator ──────────────────────────────────────────────────────────
@@ -149,6 +150,11 @@ check('1RM: effort reads as reps in reserve', (await text('orm-effort')) === 'RP
 // 3 reps with 2 in reserve is a 5-rep max: Brzycki 120 x 36 / 32 = 135.0.
 check('1RM: RPE 8 is read as two more reps', (await figure('orm-result')) === '135.0', await figure('orm-result'))
 check('1RM: the RPE chart joins the formulas', (await page.getByText('RPE chart', { exact: true }).count()) === 1)
+// Each formula's expression is text to be read, so it is in the secondary ink (4.5:1 and more), not the decoration grey.
+const expressionInk = await page.locator('[data-formula="epley"] .font-mono').last().evaluate((el) => getComputedStyle(el).color)
+check('1RM: the formulas are set in a readable ink', expressionInk === 'rgb(164, 168, 161)', expressionInk)
+const epleyRow = (await page.locator('[data-formula="epley"]').innerText()).replace(/\s+/g, ' ')
+check('1RM: every estimate names its unit', /^Epley [\d.]+ ?kg /.test(epleyRow), epleyRow)
 await fullShot('03-orm')
 
 // A row of the table opens the plate calculator on that weight.
@@ -172,6 +178,9 @@ await settle(450)
 await type('101')
 check('plates: 101 kg loads to 100', (await figure('plates-total')) === '100', await figure('plates-total'))
 check('plates: and says how far short', (await page.getByTestId('plates-result').getByText('1 kg short').count()) === 1)
+// The pill is set in capitals; the unit in it is not. `innerText` is the text as drawn.
+const shortPill = (await page.getByTestId('plates-result').getByText('1 kg short').innerText()).replace(/\s+/g, ' ')
+check('plates: the unit keeps its case inside the pill', shortPill === '1 kg SHORT', shortPill)
 await shot('05-plates-short')
 await page.getByRole('button', { name: '102.5 kg', exact: true }).tap()
 await settle(500)
@@ -247,6 +256,9 @@ await settle(600)
 check('standards: 116.7 kg bench at 80 kg is intermediate', (await text('standards-level')).toLowerCase() === 'intermediate', await text('standards-level'))
 const levels = (await text('standards-levels')).replace(/\s+/g, ' ')
 check('standards: thresholds are listed in the unit', levels.includes('100.0 kg') && levels.includes('140.0 kg'), levels)
+// Every figure under the result names its unit; the ratio has none.
+const standardsFigures = (await page.getByTestId('standards-result').locator('dl').innerText()).replace(/\s+/g, ' ')
+check('standards: the 1RM and the gap to the next level carry their unit', standardsFigures === '1RM 116.7 kg × BODY WEIGHT 1.46 TO ADVANCED +23.3 kg', standardsFigures)
 check('standards: labelled as an estimate', (await page.getByText('Estimate', { exact: true }).count()) >= 1 && (await page.getByText(/not on a competition standard/).count()) === 1)
 await fullShot('11-standards')
 await page.getByRole('button', { name: 'Deadlift', exact: true }).tap()
@@ -395,6 +407,21 @@ await type('180', 'Next')
 await type('80')
 // Mifflin-St Jeor: 800 + 1125 - 160 + 5 = 1770; x 1.55 = 2743.5; rounded to 10.
 check('energy: maintenance is 2,744 and the target 2,740', (await text('energy-tdee')) === '2,744' && (await figure('energy-result')) === '2,740', `${await text('energy-tdee')} / ${await figure('energy-result')}`)
+// Resting and maintenance energy name their unit, in its own case.
+const energyFigures = (await page.getByTestId('energy-tdee').locator('xpath=ancestor::dl[1]').innerText()).replace(/\s+/g, ' ')
+check('energy: resting and maintenance carry their unit', energyFigures === 'RESTING 1,770 kcal MAINTENANCE 2,744 kcal', energyFigures)
+// The macro split is one hue, the nutrition one, in three steps: no lime, no violet.
+const swatches = await page.locator('[data-macro-swatch]').evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor))
+// A mixed colour is reported in OKLab: lightness, then the two colour axes. Amber sits near 73 degrees on them.
+const oklab = (color) => {
+  const [l, a, b] = (color.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number)
+  return { l, hue: (Math.atan2(b, a) * 180) / Math.PI }
+}
+const steps = swatches.map(oklab)
+check('energy: the three macros are three steps of one colour', steps.length === 3 && steps[0].l > steps[1].l + 0.1 && steps[1].l > steps[2].l + 0.1, swatches.join(' / '))
+check('energy: and that colour is amber, the nutrition hue', steps.every((step) => step.hue > 65 && step.hue < 82), steps.map((step) => step.hue.toFixed(1)).join(' / '))
+check('energy: the ring is drawn in the same three steps', (await page.locator('path[data-part]').evaluateAll((els) => els.map((el) => getComputedStyle(el).fill))).join() === swatches.join(), swatches.join(' / '))
+check('energy: a unit in a caption keeps its case', (await page.getByText('Protein per kg').innerText()).replace(/\s+/g, ' ') === 'PROTEIN PER kg', await page.getByText('Protein per kg').innerText())
 await fullShot('25-energy-maintain')
 await page.getByRole('button', { name: 'Cut', exact: true }).tap()
 await settle(500)
@@ -446,7 +473,8 @@ check('aliases lead to the tool and keep the numbers', page.url().endsWith('/too
 await open('/tools/emom')
 check('the EMOM address opens the timer on EMOM', page.url().endsWith('/tools/timer?mode=emom') && (await text('timer-total')) === '10:00', page.url())
 await open('/tools/abacus')
-check('an unknown tool says so', await page.getByText('There is no such tool').isVisible())
+check('an unknown tool says so', await page.getByText('This tool is not here').isVisible())
+check('and offers the way back to the tools, not in lime', await page.getByRole('link', { name: 'All tools' }).evaluate((el) => !getComputedStyle(el).backgroundColor.includes('200, 255, 46')))
 await shot('31-unknown-tool')
 
 // ── With the demo data: tools start from what the app knows ─────────────────

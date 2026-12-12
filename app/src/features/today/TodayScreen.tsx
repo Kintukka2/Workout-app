@@ -40,7 +40,7 @@ export function Component() {
 
 /**
  * "How am I, and what do I do today" in the first screen: readiness, the
- * next session with Start, and the four quick actions. Below it, the week,
+ * next workout with Start, and the four quick actions. Below it, the week,
  * fuel, body, muscle freshness and the insights feed.
  */
 function Today({ settings }: { settings: Settings }) {

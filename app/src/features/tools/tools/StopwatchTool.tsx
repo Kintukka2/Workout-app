@@ -72,7 +72,7 @@ export function Component() {
         </Card>
 
         <section aria-labelledby="stopwatch-laps">
-          <div className="mb-2.5 flex items-center justify-between gap-3 px-1">
+          <div className="mb-2.5 flex items-center justify-between gap-3">
             <h2 id="stopwatch-laps" className="eyebrow">
               Laps{laps.length > 0 ? ` · ${laps.length}` : ''}
             </h2>

@@ -44,7 +44,7 @@ export function Notes({ title = 'Notes from the file', notes }: { title?: string
   if (notes.length === 0) return null
   return (
     <section>
-      <h2 className="eyebrow mb-2.5 px-1">{title}</h2>
+      <h2 className="eyebrow mb-2.5">{title}</h2>
       <ul className="hl flex flex-col gap-2.5 rounded-lg border border-line bg-surface-1 p-4">
         {notes.map((note) => (
           <li key={note} className="flex gap-2.5 text-pretty text-sm text-fg-2">

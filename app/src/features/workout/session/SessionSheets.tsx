@@ -1,10 +1,10 @@
 /**
- * Sheets that belong to the session as a whole: adding and replacing
- * exercises through the picker, reordering, and the session note.
+ * Sheets that belong to the workout as a whole: adding and replacing
+ * exercises through the picker, reordering, and the workout's note.
  */
 import { useEffect, useRef, useState } from 'react'
 import { useExerciseMap } from '@/data/hooks'
-import { getLibrarySnapshot, UNKNOWN_EXERCISE_NAME } from '@/data/library'
+import { UNKNOWN_EXERCISE_NAME } from '@/data/library'
 import type { Exercise } from '@/data/types'
 import { ExercisePicker, ExerciseThumb } from '@/features/exercises/ExercisePicker'
 import { useActiveWorkout } from '@/state'
@@ -30,20 +30,6 @@ function revealEntry(entryId: string): void {
   }, 80)
 }
 
-/**
- * Give entries the rest their exercise usually gets (set on the exercise's own
- * page), as the routine editor does when an exercise is added to a routine.
- */
-function applyOwnRest(entryIds: readonly string[]): void {
-  const { meta } = getLibrarySnapshot()
-  const store = useActiveWorkout.getState()
-  for (const id of entryIds) {
-    const entry = store.workout?.exercises.find((candidate) => candidate.id === id)
-    const restSec = entry ? meta.get(entry.exerciseId)?.restSec : undefined
-    if (restSec !== undefined) store.setExerciseRest(id, restSec)
-  }
-}
-
 /** One picker for both jobs: adding exercises (several at once) and replacing one. */
 function Pickers() {
   const add = useSheet('add')
@@ -61,16 +47,16 @@ function Pickers() {
     const store = useActiveWorkout.getState()
     if (replacing) {
       const exercise = exercises[0]
-      if (exercise && target) void store.replaceExercise(target, exercise).then(() => applyOwnRest([target]))
+      if (exercise && target) void store.replaceExercise(target, exercise)
       return
     }
+    // The store gives each new entry the rest the user keeps for its exercise; its weight step follows the exercise too.
     void store.addExercises(exercises).then((added) => {
       const first = added[0]
       if (!first) {
         toast.error('Could not add the exercise')
         return
       }
-      applyOwnRest(added)
       revealEntry(first)
     })
   }
@@ -130,11 +116,11 @@ function SessionNoteSheet() {
   }, [open])
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} title="Session note" description="Saved with the workout.">
+    <Sheet open={open} onOpenChange={onOpenChange} title="Workout note" description="Saved with the workout.">
       <div className="flex flex-col gap-4 pb-1">
         <TextArea
           ref={field}
-          aria-label="Session note"
+          aria-label="Workout note"
           placeholder="Sleep, energy, anything worth remembering"
           value={note}
           onChange={(value) => useActiveWorkout.getState().setNote(value)}

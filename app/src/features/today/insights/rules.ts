@@ -131,7 +131,7 @@ export function liftInsights(lifts: readonly LiftSeries[], options: { now: Ts; u
       tone: 'coral',
       eyebrow: 'Lift trend',
       title: `${worst.lift.name} is slipping`,
-      body: `The last ${PLATEAU_WINDOW} sessions average ${percent(worst.recentVsBest, 1)} under the best of ${weight(worst.result.best)}.${alsoLine('slipping', slipping.slice(1))} Fatigue is outrunning recovery: check sleep and food, or take a lighter week.`,
+      body: `The last ${PLATEAU_WINDOW} workouts average ${percent(worst.recentVsBest, 1)} under the best of ${weight(worst.result.best)}.${alsoLine('slipping', slipping.slice(1))} Fatigue is outrunning recovery: check sleep and food, or take a lighter week.`,
       to: link(worst),
       priority: 75,
     })
@@ -151,7 +151,7 @@ export function liftInsights(lifts: readonly LiftSeries[], options: { now: Ts; u
       category: 'training',
       tone: 'neutral',
       eyebrow: 'Plateau',
-      title: `${longest.lift.name} has stalled for ${sessions} ${plural(sessions, 'session')}`,
+      title: `${longest.lift.name} has stalled for ${sessions} ${plural(sessions, 'workout')}`,
       body: `The best estimated 1RM is still ${weight(longest.result.best)}${ago}.${alsoLine('stalled', stalled.slice(1))} Change the rep range, add a set or take a lighter week.`,
       to: link(longest),
       priority: 65 + Math.min(8, Math.max(0, sessions - PLATEAU_WINDOW)),
@@ -170,7 +170,7 @@ export function liftInsights(lifts: readonly LiftSeries[], options: { now: Ts; u
       tone: 'mint',
       eyebrow: 'Lift trend',
       title: `${fastest.lift.name} e1RM is up ${percent(fastest.result.change, 1)}`,
-      body: `Now ${weight(fastest.result.best)}, the best of the last ${PLATEAU_WINDOW} sessions.${alsoLine('up', rising.slice(1), (row) => percent(row.result.change, 1))} Load and recovery are in step: leave the progression alone.`,
+      body: `Now ${weight(fastest.result.best)}, the best of the last ${PLATEAU_WINDOW} workouts.${alsoLine('up', rising.slice(1), (row) => percent(row.result.change, 1))} Load and recovery are in step: leave the progression alone.`,
       to: link(fastest),
       priority: 50 + Math.min(12, Math.round(fastest.result.change * 200)),
     })
@@ -392,7 +392,7 @@ export function streakInsights(
 ): Insight[] {
   const { today, weekStartsOn, trainedToday } = options
   const base = { category: 'habit', eyebrow: 'Streak', to: '/stats' } as const
-  const goal = `${streak.target} ${plural(streak.target, 'session')}`
+  const goal = `${streak.target} training ${plural(streak.target, 'day')}`
 
   if (!streak.thisWeekMet) {
     if (streak.current < 2) return []
@@ -406,7 +406,7 @@ export function streakInsights(
         id: 'streak_at_risk',
         kind: 'streak_at_risk',
         tone: 'neutral',
-        title: `${needed} ${plural(needed, 'session')} to keep a ${streak.current}-week streak`,
+        title: `${needed} training ${plural(needed, 'day')} to keep a ${streak.current}-week streak`,
         body:
           spare === 0
             ? `${daysLeft} ${plural(daysLeft, 'day')} left in the week, so ${daysLeft === 1 ? 'it has to be today' : 'every one of them counts'}. The streak stands at ${streak.current} weeks of ${goal} or more.`

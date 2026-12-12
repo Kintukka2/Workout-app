@@ -1,12 +1,11 @@
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Bookmark, History, PackagePlus, ScanBarcode, Search, Zap } from 'lucide-react'
+import { PackagePlus, ScanBarcode, Search, Zap } from 'lucide-react'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { useFoods, useNutritionDay, useRecentFoods, useSettings } from '@/data/hooks'
 import { MEAL_SLOT_LABELS, type Day, type Food, type MealSlot } from '@/data/types'
 import { isDay } from '@/domain/dates'
 import { Button } from '@/ui/Button'
-import { ChipRow } from '@/ui/Chip'
 import { cn } from '@/ui/cn'
 import { EmptyState } from '@/ui/EmptyState'
 import { formatCount, formatEnergy, formatRelativeDay } from '@/ui/format'
@@ -41,6 +40,8 @@ import { YesterdaySheet } from './sheets/YesterdaySheet'
 const SEARCH_LIMIT = 60
 /** Rows in the recent and the frequent list. */
 const SHORT_LIST = 6
+/** One of the four ways to add besides search: a quarter of the row, its label small enough to fit it. */
+const ADD_ACTION = 'min-w-0 px-1 text-xs'
 
 /** `/fuel/add`: find a food and log it, for a meal of a day. */
 export function Component() {
@@ -234,20 +235,26 @@ export function Component() {
           </>
         ) : (
           <>
-            <ChipRow aria-label="Other ways to add" data-fuel="add-actions">
-              <Button size="sm" leading={<Zap className="size-4" />} onClick={() => setQuickAdd({})}>
+            {/* Four equal segments from gutter to gutter: all of them in view, none cut by the edge of the screen. */}
+            <div role="group" aria-label="Other ways to add" data-fuel="add-actions" className="grid grid-cols-4 gap-2">
+              <Button size="sm" className={ADD_ACTION} onClick={() => setQuickAdd({})}>
                 Quick add
               </Button>
-              <Button size="sm" leading={<Bookmark className="size-4" />} onClick={() => setMealsSheet({})}>
-                Saved meals{savedMeals.length > 0 ? ` · ${savedMeals.length}` : ''}
+              <Button
+                size="sm"
+                className={ADD_ACTION}
+                aria-label={savedMeals.length > 0 ? `Saved meals, ${savedMeals.length}` : undefined}
+                onClick={() => setMealsSheet({})}
+              >
+                Saved meals
               </Button>
-              <Button size="sm" leading={<History className="size-4" />} onClick={() => setYesterday(true)}>
+              <Button size="sm" className={ADD_ACTION} onClick={() => setYesterday(true)}>
                 {day === today ? 'Yesterday' : 'Day before'}
               </Button>
-              <Button size="sm" leading={<PackagePlus className="size-4" />} onClick={newFood}>
+              <Button size="sm" className={ADD_ACTION} onClick={newFood}>
                 New food
               </Button>
-            </ChipRow>
+            </div>
 
             {all === undefined ? (
               <ListSkeleton />

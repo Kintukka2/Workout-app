@@ -84,7 +84,7 @@ export function Component() {
             sheetDescription="Sets how cautious the first suggestions are."
           />
           <StepperRow
-            title="Sessions a week"
+            title="Workouts a week"
             subtitle="The target for streaks"
             value={profile.trainingDaysPerWeek}
             onChange={(trainingDaysPerWeek) => updateProfile({ trainingDaysPerWeek })}

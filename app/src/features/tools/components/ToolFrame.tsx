@@ -70,11 +70,30 @@ export function ResultHero({ label, value, unit, format, caption, glow, trailing
   )
 }
 
+/**
+ * A secondary figure under a result: mono label, the number in the display
+ * face, and its unit beside it in the unit's own case. A figure without a
+ * unit (a ratio, a score) leaves it out.
+ */
+export function SubFigure({ label, value, unit, testId }: { label: ReactNode; value: ReactNode; unit?: ReactNode; testId?: string }) {
+  return (
+    <div className="min-w-0">
+      <dt className="tick truncate">{label}</dt>
+      <dd className="mt-1 flex items-baseline gap-1">
+        <span className="display truncate text-2xl leading-7" data-testid={testId}>
+          {value}
+        </span>
+        {unit ? <span className="unit shrink-0">{unit}</span> : null}
+      </dd>
+    </div>
+  )
+}
+
 /** A titled block of a tool: mono heading, then content. */
 export function Block({ title, trailing, children, className }: { title: ReactNode; trailing?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={className}>
-      <div className="mb-2.5 flex min-h-5 items-center justify-between gap-3 px-1">
+      <div className="mb-2.5 flex min-h-5 items-center justify-between gap-3">
         <h2 className="eyebrow truncate">{title}</h2>
         {trailing}
       </div>

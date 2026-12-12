@@ -1,7 +1,7 @@
 /**
  * The sections of the finish summary, top to bottom: the headline numbers,
  * records, effort and notes, the routine offer, the comparison with the last
- * session, the muscles worked and the recap of each exercise.
+ * workout of the routine, the muscles worked and the recap of each exercise.
  */
 import { ArrowRight, BookmarkPlus, ChevronRight, ClipboardCheck, Trophy } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -47,6 +47,8 @@ import {
   compareSessions,
   effortLabel,
   previousSession,
+  workoutLength,
+  workoutLengthChange,
   type Change,
   type ExerciseRecap,
   type MuscleWork,
@@ -74,11 +76,9 @@ export interface HeroProps {
 export function Hero({ workout, unit, fresh, counted, hour12 }: HeroProps) {
   const { totals } = workout
   const records = totals.prs
-  // Under a minute and a half, minutes say nothing.
-  const short = workout.durationSec < 90
   const show = (value: number): number => (counted ? value : 0)
 
-  const time = { label: 'Time', value: short ? workout.durationSec : Math.round(workout.durationSec / 60), unit: short ? 'sec' : 'min' }
+  const time = { label: 'Time', ...workoutLength(workout.durationSec) }
   const sets = { label: 'Sets', value: totals.sets, unit: undefined }
   const reps = { label: 'Reps', value: totals.reps, unit: undefined }
   const volume = { label: 'Volume', value: Math.round(toDisplayWeight(totals.volumeKg, unit)), unit }
@@ -104,8 +104,8 @@ export function Hero({ workout, unit, fresh, counted, hour12 }: HeroProps) {
       <div className="mt-6">
         <div className="eyebrow">{headline.label}</div>
         <div className="mt-2 flex items-baseline gap-2">
-          {/* The showpiece number of the screen, in dot-matrix: digits only, so no grouping. */}
-          <Num value={show(headline.value)} group={false} className="dot text-5xl leading-none text-fg" />
+          {/* The showpiece number of the screen, in dot-matrix. The face has digits only: thousands are set apart by a gap. */}
+          <Num value={show(headline.value)} className="dot wk-dot-grouped text-5xl leading-none text-fg" />
           {headline.unit ? <span className="unit">{headline.unit}</span> : null}
         </div>
       </div>
@@ -248,7 +248,7 @@ export function Reflection({ workout }: { workout: Workout }) {
         </div>
         {/* The scale starts at 0, which stands for "not rated": any tap from 1 to 10 is then a change. */}
         <Slider
-          label="Session effort"
+          label="Workout effort"
           value={effort ?? 0}
           min={0}
           max={10}
@@ -324,7 +324,7 @@ export function RoutineSection({ workout, library, offer, onOfferDone }: Routine
             </IconTile>
             <div className="min-w-0 flex-1">
               <h3 className="text-base font-semibold text-fg">Update {routine.name}?</h3>
-              <p className="mt-0.5 text-sm text-fg-2">This session changed its structure.</p>
+              <p className="mt-0.5 text-sm text-fg-2">This workout changed its structure.</p>
             </div>
           </div>
           <ul className="mt-3 flex flex-col gap-1.5">
@@ -420,7 +420,7 @@ function CompareRow({ label, value, unit, change, good, deltaUnit, decimals }: {
   )
 }
 
-/** This session against the last one of the same routine. */
+/** This workout against the last one of the same routine. */
 export function Comparison({ workout, routineId, unit }: { workout: Workout; routineId: string; unit: WeightUnit }) {
   const sessions = useWorkouts({ routineId, limit: 40 })
   const previous = useMemo(() => (sessions ? previousSession(workout, sessions) : undefined), [sessions, workout])
@@ -432,7 +432,7 @@ export function Comparison({ workout, routineId, unit }: { workout: Workout; rou
         <SectionHeader eyebrow="Compared with last time" />
         <Card>
           <p className="text-sm text-fg-2">
-            The first session of this routine. The next one is measured against today.
+            The first workout of this routine. The next one is measured against today.
           </p>
         </Card>
       </section>
@@ -440,7 +440,9 @@ export function Comparison({ workout, routineId, unit }: { workout: Workout; rou
   }
 
   const comparison = compareSessions(workout, previous)
-  const minutes = (seconds: number): number => Math.round(seconds / 60)
+  // The length reads as it does in the headline.
+  const length = workoutLength(workout.durationSec)
+  const lengthChange = workoutLengthChange(workout.durationSec, previous.durationSec)
   const volumePct = comparison.volumeKg.pct
   return (
     <section aria-label="Compared with last time">
@@ -465,10 +467,10 @@ export function Comparison({ workout, routineId, unit }: { workout: Workout; rou
           <CompareRow label="Reps" value={formatNumber(workout.totals.reps)} change={comparison.reps} />
           <CompareRow
             label="Time"
-            value={formatNumber(minutes(workout.durationSec))}
-            unit="min"
-            change={{ ...comparison.durationSec, delta: minutes(workout.durationSec) - minutes(previous.durationSec) }}
-            deltaUnit=" min"
+            value={formatNumber(length.value)}
+            unit={length.unit}
+            change={{ ...comparison.durationSec, delta: lengthChange.value }}
+            deltaUnit={` ${lengthChange.unit}`}
             good="neutral"
           />
         </div>
@@ -494,7 +496,7 @@ export function Muscles({ work }: { work: MuscleWork }) {
       <SectionHeader eyebrow="Muscles worked" />
       <Card>
         <BodyMap
-          label="Muscles worked in this session"
+          label="Muscles worked in this workout"
           intensity={work.intensity}
           height={228}
           selected={selected}

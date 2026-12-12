@@ -65,16 +65,22 @@ export function AppShell() {
         </Suspense>
       </div>
 
+      {/*
+        Nothing that wraps the bars may be a backdrop root (a view-transition
+        name, a filter, opacity below 1): their glass would have nothing to
+        blur. See "Page transitions" in base.css for how each bar is named.
+      */}
       <div ref={dockRef} className="dock pointer-events-none absolute inset-x-0 bottom-0 z-(--z-dock) flex flex-col">
+        <div aria-hidden className="dock-scrim vt-dock-scrim" />
         <div className="vt-minibar pointer-events-auto empty:hidden">
           <MiniBar />
         </div>
         {showNav ? (
-          <div className="vt-nav px-4 pt-2">
+          <div className="px-4 pt-2">
             <BottomNav />
           </div>
         ) : null}
-        <div aria-hidden className="dock-foot h-[max(0.75rem,var(--safe-bottom))]" />
+        <div aria-hidden className="dock-foot h-(--dock-foot)" />
       </div>
     </div>
   )

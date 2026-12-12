@@ -116,6 +116,38 @@ export function muscleWork(workout: Pick<Workout, 'exercises'>, library: Library
   return { intensity, ranked }
 }
 
+// --- length ----------------------------------------------------------------------
+
+export interface WorkoutLength {
+  value: number
+  unit: 'sec' | 'min'
+}
+
+/**
+ * A workout's length as the summary writes it, wherever it writes it: whole
+ * minutes, or seconds for a workout of under a minute and a half, where
+ * minutes say nothing.
+ */
+export function workoutLength(durationSec: number): WorkoutLength {
+  const seconds = Math.max(0, durationSec)
+  return seconds < 90 ? { value: Math.round(seconds), unit: 'sec' } : { value: Math.round(seconds / 60), unit: 'min' }
+}
+
+/**
+ * How much longer (positive) or shorter a workout was than an earlier one,
+ * written like the lengths themselves. Two lengths in the same unit differ by
+ * the difference of the numbers shown, so `62 min` against `61 min` is one
+ * minute whatever the seconds were. A workout of seconds against one of
+ * minutes has no such pair of numbers: the gap is written as a length of its own.
+ */
+export function workoutLengthChange(durationSec: number, beforeSec: number): WorkoutLength {
+  const now = workoutLength(durationSec)
+  const before = workoutLength(beforeSec)
+  if (now.unit === before.unit) return { value: now.value - before.value, unit: now.unit }
+  const gap = workoutLength(Math.abs(durationSec - beforeSec))
+  return { value: durationSec < beforeSec ? -gap.value : gap.value, unit: gap.unit }
+}
+
 // --- comparison ------------------------------------------------------------------
 
 export interface Change {

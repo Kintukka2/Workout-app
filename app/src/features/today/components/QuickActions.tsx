@@ -35,7 +35,7 @@ export interface QuickActionsProps {
 }
 
 /**
- * The four things done most days, one tap each: a session outside the plan,
+ * The four things done most days, one tap each: a workout outside the plan,
  * a weigh-in, a meal and the check-in.
  */
 export function QuickActions({ onLogWeight, className }: QuickActionsProps) {

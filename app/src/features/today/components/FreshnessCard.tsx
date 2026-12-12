@@ -86,7 +86,7 @@ export function FreshnessCard({ recovery }: FreshnessCardProps) {
               <p className="mt-2 text-pretty text-xs text-fg-2">
                 {trained
                   ? 'Every muscle has recovered: whatever comes next lands on fresh ground.'
-                  : 'Nothing trained in the last two weeks. After a session, the muscles it hit dim here and brighten as they recover.'}
+                  : 'Nothing trained in the last two weeks. After a workout, the muscles it hit dim here and brighten as they recover.'}
               </p>
             </>
           )}

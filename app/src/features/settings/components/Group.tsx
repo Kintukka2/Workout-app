@@ -20,7 +20,7 @@ export function Group({ eyebrow, trailing, footnote, inset, children, className 
   return (
     <section className={className}>
       {eyebrow || trailing ? (
-        <div className="mb-2.5 flex min-h-5 items-center justify-between gap-3 px-1">
+        <div className="mb-2.5 flex min-h-5 items-center justify-between gap-3">
           {eyebrow ? <h2 className="eyebrow truncate">{eyebrow}</h2> : <span />}
           {trailing}
         </div>

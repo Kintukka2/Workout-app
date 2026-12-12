@@ -17,6 +17,9 @@ export function useScreenScroller(): HTMLDivElement | null {
   return element
 }
 
+/** How long the layout above a list has to hold still before the list takes its new position, in milliseconds. */
+const SETTLE_MS = 80
+
 /**
  * Distance from the top of the scrolled content to the top of `target`, kept
  * up to date as the content above it changes size. A virtualised list that
@@ -32,15 +35,25 @@ export function useScrollMargin(target: RefObject<HTMLElement | null>, scroller:
       setMargin((previous) => (Math.abs(previous - next) < 1 ? previous : next))
     }
     measure()
-    // Anything above (or the list itself) changing height moves the list.
-    const observer = new ResizeObserver(measure)
+    // Anything above (or the list itself) changing height moves the list. While something above is
+    // still moving (a card easing open or shut, frame after frame) the list waits for it to come to
+    // rest rather than laying itself out again on every frame: its rows keep their places in the
+    // meantime, and the rows it keeps ready beyond the screen cover the difference.
+    let timer: number | undefined
+    const observer = new ResizeObserver(() => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(measure, SETTLE_MS)
+    })
     for (const child of Array.from(scroller.children)) observer.observe(child)
     let parent = element.parentElement
     while (parent && parent !== scroller) {
       for (const sibling of Array.from(parent.children)) observer.observe(sibling)
       parent = parent.parentElement
     }
-    return () => observer.disconnect()
+    return () => {
+      window.clearTimeout(timer)
+      observer.disconnect()
+    }
   }, [target, scroller])
   return margin
 }

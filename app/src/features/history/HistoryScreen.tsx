@@ -2,18 +2,18 @@ import { CalendarDays, History, List as ListIcon, Play, SearchX } from 'lucide-r
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useExerciseMap, useLibraryReady, useSettings, useWorkouts } from '@/data/hooks'
-import type { Day, Workout } from '@/data/types'
-import { monthKey, startOfMonth } from '@/domain/dates'
+import type { Day, WeightUnit, Workout } from '@/data/types'
+import { describeDuration, monthKey, startOfMonth } from '@/domain/dates'
 import { groupByMonth, searchWorkouts, trainingTotals, type TrainingTotals } from '@/domain/trainingStats'
 import { useActiveWorkout, useUiPref } from '@/state'
 import {
   Button,
   Calendar,
   Card,
+  cn,
   EmptyState,
   formatCount,
   formatDate,
-  formatDuration,
   Screen,
   SearchField,
   SectionHeader,
@@ -74,7 +74,7 @@ export function Component() {
     [groups],
   )
 
-  // Calendar: a dot on every trained day; the selected day's sessions under it.
+  // Calendar: a dot on every trained day; the selected day's workouts under it.
   const marks = useMemo<DayMarks>(() => Object.fromEntries(workouts.map((w) => [w.day, 'done' as const])), [workouts])
   const latestDay = workouts[0]?.day
   const selectedDay = picked ?? latestDay ?? today
@@ -95,9 +95,6 @@ export function Component() {
 
   const loading = loaded === undefined || !libraryReady
   const empty = !loading && workouts.length === 0
-  const summary = (totals: TrainingTotals) =>
-    `${formatCount(totals.workouts, 'workout')} · ${formatDuration(totals.durationSec)} · ${formatVolume(totals.volumeKg, units.weight, true)}`
-
   return (
     <Screen
       title="History"
@@ -165,21 +162,16 @@ export function Component() {
               items={rows}
               gap={12}
               getKey={(row) => (row.kind === 'month' ? `m-${row.month}` : row.workout.id)}
-              // As measured: 41 for a month header; a card is 123 plus 24 a line, and 20 for the "+n more" line.
+              // As measured: 58 for a month header; a card is 123 plus 24 a line, and 20 for the "+n more" line.
               estimateSize={(row) =>
-                row.kind === 'month' ? 41 : 123 + 24 * Math.min(row.workout.exercises.length, CARD_LINES) + (row.workout.exercises.length > CARD_LINES ? 20 : 0)
+                row.kind === 'month' ? 58 : 123 + 24 * Math.min(row.workout.exercises.length, CARD_LINES) + (row.workout.exercises.length > CARD_LINES ? 20 : 0)
               }
             >
               {(row) =>
                 row.kind === 'month' ? (
-                  <div
-                    className="flex items-baseline justify-between gap-3 pt-4"
-                    data-month={row.month}
-                    data-workouts={row.totals.workouts}
-                    data-volume={row.totals.volumeKg}
-                  >
-                    <h2 className="heading shrink-0 text-xl leading-6">{formatDate(`${row.month}-01`, 'month')}</h2>
-                    <span className="tick truncate">{summary(row.totals)}</span>
+                  <div className="pt-4" data-month={row.month} data-workouts={row.totals.workouts} data-volume={row.totals.volumeKg}>
+                    <h2 className="heading text-xl leading-6">{formatDate(`${row.month}-01`, 'month')}</h2>
+                    <MonthSummary totals={row.totals} unit={units.weight} className="mt-1" />
                   </div>
                 ) : (
                   <WorkoutCard workout={row.workout} index={index} units={units} formula={formula} hour12={hour12} />
@@ -201,9 +193,13 @@ export function Component() {
               max={today}
               today={today}
             />
-            <p className="tick mt-3 border-t border-line pt-3" data-month-summary data-workouts={monthTotals.workouts}>
-              {monthTotals.workouts > 0 ? summary(monthTotals) : `No workouts in ${formatDate(shownMonth, 'month')}`}
-            </p>
+            <div className="mt-3 border-t border-line pt-3" data-month-summary data-workouts={monthTotals.workouts}>
+              {monthTotals.workouts > 0 ? (
+                <MonthSummary totals={monthTotals} unit={units.weight} />
+              ) : (
+                <p className="tick">No workouts in {formatDate(shownMonth, 'month')}</p>
+              )}
+            </div>
           </Card>
 
           <section>
@@ -223,5 +219,26 @@ export function Component() {
         </div>
       )}
     </Screen>
+  )
+}
+
+/**
+ * A month in three numbers: workouts, time and volume. The count is a caps
+ * annotation; the time and the volume keep their units' case, so they are
+ * set in the `unit` face at the annotation's size.
+ */
+function MonthSummary({ totals, unit, className }: { totals: TrainingTotals; unit: WeightUnit; className?: string }) {
+  return (
+    <p className={cn('flex flex-wrap items-baseline gap-x-1.5', className)}>
+      <span className="tick">{formatCount(totals.workouts, 'workout')}</span>
+      <span className="tick" aria-hidden>
+        ·
+      </span>
+      <span className="unit text-micro">{describeDuration(totals.durationSec)}</span>
+      <span className="tick" aria-hidden>
+        ·
+      </span>
+      <span className="unit text-micro">{formatVolume(totals.volumeKg, unit)}</span>
+    </p>
   )
 }

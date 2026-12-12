@@ -23,6 +23,15 @@
  *                offers to resume the session in progress
  *   motion       with reduced motion asked for, nothing waits on an animation
  *
+ * Every state of the dashboard and every step of the flow is also held to the
+ * formatting rules (`formatting()`, the same probe as in `stats.mjs`): a unit
+ * is never upper-cased by a caps label, a negative number carries a minus sign
+ * and not a hyphen, a column of numbers has one precision, and time is written
+ * in hours and minutes. On the dashboard it checks that each readiness tag
+ * says in signed points what it did to the score, that readiness is cyan (and
+ * coral when low), and that a change is coloured only where a goal or a
+ * reference makes its direction good or bad.
+ *
  * Screenshots of every state are saved for review. Exits 1 when a check fails
  * or one of these two features logs an error.
  *
@@ -30,7 +39,7 @@
  *   BASE_URL  default http://127.0.0.1:5188
  *   SHOTS     output folder, default e2e/.shots/today
  *   DSF       device scale factor, default 1
- *   ONLY      comma-separated scenario names to run: first-run, skip, import, demo, variants, session, motion
+ *   ONLY      comma-separated scenario names to run: first-run, skip, import, five-by-five, demo, variants, session, motion
  */
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -167,6 +176,11 @@ function seedDemo(page, shape) {
         })
       }
       if (shape === 'lighter-week') await data.programsRepo.setPosition(3, 1)
+      if (shape === 'goal-maintain' || shape === 'goal-cut') {
+        // The same targets with another goal: the weight trend is then judged differently.
+        const { id: _id, createdAt: _createdAt, effectiveFrom: _effectiveFrom, ...targets } = await data.nutritionRepo.targetsFor(today)
+        await data.nutritionRepo.setTargets({ ...targets, goal: shape === 'goal-cut' ? 'cut' : 'maintain' })
+      }
       if (shape === 'imperial') {
         await data.settingsRepo.setWeightUnit('lb')
         await data.settingsRepo.update({ units: { length: 'in', distance: 'mi', volume: 'fl_oz', energy: 'kJ' } })
@@ -244,9 +258,192 @@ async function keypad(page, digits, then) {
   if (then) await pad.getByRole('button', { name: then, exact: true }).last().tap()
 }
 
+/**
+ * What the formatting rules find wrong on the screen that is showing. Runs in
+ * the page. Text for screen readers only (`.sr-only`) is left out: it is never
+ * seen, so it has no case, column or typeface to get wrong.
+ */
+function formatProbe() {
+  const seen = (el) => {
+    if (el.closest('.sr-only')) return false
+    const box = el.getBoundingClientRect()
+    return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== 'hidden'
+  }
+  const texts = []
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent.trim()
+    if (text && node.parentElement && seen(node.parentElement)) texts.push({ text, el: node.parentElement })
+  }
+  const where = (el) => `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') ?? '').split(' ').slice(0, 3).join('.')}`
+
+  // A unit straight after a number: kg, lb, km, min, h, s, ... as a whole word, in its own case.
+  const UNIT = /\d\s?(kg|lb|km|mi|kcal|kJ|ml|cm|min|sec|pts?|wk|h|m|s|g|L)(?![A-Za-z])/
+  const upperCased = texts
+    .filter(({ text, el }) => getComputedStyle(el).textTransform === 'uppercase' && UNIT.test(text))
+    .map(({ text, el }) => `"${text}" in ${where(el)}`)
+
+  // A hyphen where a minus sign belongs: at the start, or after a space or a separator, straight before a digit.
+  const hyphens = texts.filter(({ text }) => /(^|[\s(·:×])-\d/.test(text)).map(({ text, el }) => `"${text}" in ${where(el)}`)
+
+  // Decimal hours ("11.8 h") and the squeezed style ("5h 15m", "46m", "1m 20s").
+  const durations = texts
+    .filter(({ text }) => /\d\.\d+\s?h(?![A-Za-z])/.test(text) || /(^|[^\w.])\d+[hms](?![A-Za-z0-9])/.test(text))
+    .map(({ text, el }) => `"${text}" in ${where(el)}`)
+
+  // Columns: cells marked `data-col` share a precision, a right edge and tabular numerals.
+  const decimalsOf = (text) => {
+    const number = /\d[\d,]*(\.\d+)?/.exec(text)
+    return number ? (number[1] ?? '.').length - 1 : null
+  }
+  const groups = (attribute) => {
+    const map = new Map()
+    for (const el of document.querySelectorAll(`[${attribute}]`)) {
+      if (!seen(el)) continue
+      const key = el.getAttribute(attribute)
+      map.set(key, [...(map.get(key) ?? []), el])
+    }
+    return map
+  }
+  const columns = []
+  let cells = 0
+  for (const [name, list] of groups('data-col')) {
+    cells += list.length
+    const decimals = new Set(list.map((el) => decimalsOf(el.textContent)).filter((d) => d !== null))
+    if (decimals.size > 1) columns.push(`${name}: mixed decimals (${list.map((el) => el.textContent.trim()).slice(0, 6).join(', ')})`)
+    const rights = list.map((el) => el.getBoundingClientRect().right)
+    if (Math.max(...rights) - Math.min(...rights) > 1) columns.push(`${name}: not right-aligned (${Math.round(Math.min(...rights))} to ${Math.round(Math.max(...rights))}px)`)
+    if (list.some((el) => !getComputedStyle(el).fontVariantNumeric.includes('tabular-nums'))) columns.push(`${name}: not in tabular numerals`)
+  }
+  // A row of numbers side by side (`data-series`) shares a precision too.
+  for (const [name, list] of groups('data-series')) {
+    cells += list.length
+    const decimals = new Set(list.map((el) => decimalsOf(el.textContent)).filter((d) => d !== null))
+    if (decimals.size > 1) columns.push(`${name}: mixed decimals (${list.map((el) => el.textContent.trim()).join(', ')})`)
+  }
+  return { upperCased, hyphens, durations, columns, cells }
+}
+
+/** The formatting rules, checked on the screen that is showing. */
+async function formatting(page, name) {
+  const found = await page.evaluate(formatProbe)
+  check(`${name}: no unit is upper-cased by a caps label`, found.upperCased.length === 0, found.upperCased.slice(0, 4).join(' | '))
+  check(`${name}: negative numbers carry a minus sign, not a hyphen`, found.hyphens.length === 0, found.hyphens.slice(0, 4).join(' | '))
+  check(`${name}: time is written in hours and minutes`, found.durations.length === 0, found.durations.slice(0, 4).join(' | '))
+  check(`${name}: each column of numbers has one precision`, found.columns.length === 0, found.columns.slice(0, 4).join(' | '))
+}
+
+/** The colour something is painted in, as one of the palette's names (or the raw value when it is none of them). */
+function inkOf(locator, property = 'color') {
+  return locator.first().evaluate((el, property) => {
+    const value = getComputedStyle(el)[property]
+    const probe = document.createElement('span')
+    document.body.append(probe)
+    let name = value
+    for (const token of ['accent', 'cyan', 'violet', 'amber', 'coral', 'mint', 'fg', 'fg-2', 'fg-3']) {
+      probe.style.color = `var(--color-${token})`
+      if (getComputedStyle(probe).color === value) name = token
+    }
+    probe.remove()
+    return name
+  }, property)
+}
+
 const pathOf = (page) => {
   const url = new URL(page.url())
   return url.pathname + url.search
+}
+
+/**
+ * The tags under the readiness score: each names an input and says, in signed
+ * points, what it did to the score. No arrows: an arrow beside "soreness"
+ * reads as soreness itself going up or down. Mint adds, coral takes away.
+ */
+async function readinessTags(page) {
+  const tags = await page.getByRole('list', { name: 'What moved the score' }).locator('li').evaluateAll((items) =>
+    items.map((li) => {
+      const [value, unit] = [...li.querySelectorAll('[aria-hidden] span')]
+      const ink = getComputedStyle(value).color
+      const probe = document.createElement('span')
+      document.body.append(probe)
+      const named = Object.fromEntries(
+        ['mint', 'coral', 'fg-2'].map((token) => {
+          probe.style.color = `var(--color-${token})`
+          return [getComputedStyle(probe).color, token]
+        }),
+      )
+      probe.remove()
+      return {
+        name: li.querySelector('.tick').innerText,
+        points: Number(li.dataset.points),
+        value: value.innerText,
+        unit: unit.innerText,
+        ink: named[ink] ?? ink,
+        arrows: li.querySelectorAll('svg').length,
+        spoken: li.querySelector('.sr-only').textContent,
+      }
+    }),
+  )
+  const written = (points) => (points > 0 ? `+${points}` : points < 0 ? `−${-points}` : '0')
+  check(
+    'each readiness tag says what it did to the score, in signed points',
+    tags.length >= 1 && tags.every((tag) => tag.value === written(tag.points) && tag.unit === 'pts' && tag.arrows === 0),
+    tags.map((tag) => `${tag.name} ${tag.value} ${tag.unit}`).join(' · '),
+  )
+  check(
+    'a tag is mint when it adds to the score, coral when it takes from it, and grey at zero',
+    tags.every((tag) => tag.ink === (tag.points > 0 ? 'mint' : tag.points < 0 ? 'coral' : 'fg-2')),
+    tags.map((tag) => `${tag.value} ${tag.ink}`).join(' · '),
+  )
+  check(
+    'a screen reader hears the same: adds, takes off, or leaves the score where it is',
+    tags.every((tag) => (tag.points > 0 ? /adds \d+ points/ : tag.points < 0 ? /takes \d+ points off/ : /leaves the score/).test(tag.spoken)),
+    tags.map((tag) => tag.spoken.trim()).join(' | '),
+  )
+  return tags
+}
+
+/** Readiness belongs to recovery: its pill is cyan like the dial, amber for a moderate score and coral for a low one. */
+async function readinessInk(page) {
+  const hero = page.getByRole('link', { name: /^Readiness \d+ of 100/ })
+  const level = /of 100, (\w+)\./.exec((await hero.getAttribute('aria-label')) ?? '')?.[1]
+  const pill = await inkOf(hero.locator('span.uppercase.rounded-full'))
+  const expected = { high: 'cyan', good: 'cyan', moderate: 'amber', low: 'coral' }[level]
+  check(`the readiness pill is ${expected} for a ${level} score`, pill === expected, pill)
+  const lit = await hero.getByRole('img', { name: /^Readiness \d+ of 100/ }).locator('svg line').evaluateAll((ticks) => ticks.filter((tick) => tick.style.stroke.includes('cyan')).length)
+  check('the dial is lit in cyan', lit > 0, `${lit} ticks`)
+}
+
+/**
+ * Changes on the body card. A change is drawn with the kit's arrow and its
+ * size, never a hyphen. It is mint or coral only where something says which
+ * direction is good: more lean mass and less fat between two scans, and for
+ * the weight trend the goal of the nutrition targets (up on a bulk, down on a
+ * cut). With no such goal the weight trend is neutral.
+ */
+async function deltas(page) {
+  const palette = (locator) => inkOf(locator)
+  const scans = page.locator('[data-scan-delta]')
+  const good = { Lean: 'up', Fat: 'down', 'Body fat': 'down' }
+  for (let i = 0; i < (await scans.count()); i++) {
+    const figure = scans.nth(i)
+    const label = await figure.getAttribute('data-scan-delta')
+    const value = Number(await figure.getAttribute('data-value'))
+    const ink = await palette(figure.locator('dd span.font-medium'))
+    const expected = value === 0 ? 'fg-2' : (value > 0) === (good[label] === 'up') ? 'mint' : 'coral'
+    const text = (await figure.locator('dd').innerText()).replace(/\s+/g, ' ').trim()
+    check(`scan change, ${label}: an arrow and the size, ${expected}`, ink === expected && (await figure.locator('svg').count()) === 1 && !/[-−+]/.test(text), `${text} in ${ink}`)
+  }
+  const rate = page.locator('[data-weight-rate]')
+  if ((await rate.count()) === 1) {
+    const value = Number(await rate.getAttribute('data-value'))
+    const direction = await rate.getAttribute('data-good')
+    const ink = await palette(rate.locator('span.font-medium'))
+    const expected = direction === 'neutral' || Math.abs(value) < 0.005 ? 'fg-2' : (value > 0) === (direction === 'up') ? 'mint' : 'coral'
+    check(`weight trend: ${expected} when the goal's good direction is ${direction}`, ink === expected, `${(await rate.innerText()).replace(/\s+/g, ' ')} in ${ink}`)
+    return { direction, ink }
+  }
+  return {}
 }
 
 const scenarios = {}
@@ -289,6 +486,7 @@ scenarios['first-run'] = async () => {
   const profileText = await page.locator('.screen-body').innerText()
   check('two digits become a birth year, and height and weight are kept', /1990/.test(profileText) && /181 cm/.test(profileText) && /82\.4 kg/.test(profileText), profileText.replace(/\s+/g, ' ').slice(-90))
   await shot(page, 'onboarding-1-profile')
+  await formatting(page, 'onboarding profile')
   await page.getByRole('button', { name: 'Continue' }).tap()
 
   // Experience and goals.
@@ -299,6 +497,7 @@ scenarios['first-run'] = async () => {
   await page.waitForTimeout(500)
   check('the first goal picked is marked as the main one', (await page.getByRole('button', { name: /Build muscle.*main goal/ }).count()) === 1)
   await shot(page, 'onboarding-2-experience')
+  await formatting(page, 'onboarding experience')
   await page.getByRole('button', { name: 'Continue' }).tap()
 
   // Days, bar and plates.
@@ -309,6 +508,7 @@ scenarios['first-run'] = async () => {
   const scheduleText = await page.locator('.screen-body').innerText()
   check('four days a week, and the smallest jump follows the plates', /Smallest jump on the bar: 5 kg/.test(scheduleText) && (await page.getByLabel('4 days a week').count()) === 1)
   await shot(page, 'onboarding-3-week')
+  await formatting(page, 'onboarding week')
   await page.getByRole('button', { name: 'Continue' }).tap()
 
   // Data to import: nothing this time. Back and forward once, the way a thumb would.
@@ -330,6 +530,9 @@ scenarios['first-run'] = async () => {
   await page.waitForTimeout(600)
   const best = page.getByRole('radio', { name: /Best fit/ })
   check('the program that fits the answers is recommended and preselected', /Upper \/ Lower/.test(await best.innerText()) && (await best.getAttribute('aria-checked')) === 'true')
+  const startText = await page.locator('.screen-body').innerText()
+  check('the 5 × 5 program is spelled with the multiplication sign', /5 × 5 Strength/.test(startText) && !/5 x 5/i.test(startText), (startText.match(/5 .{1,3}5[^\n]*/) ?? [''])[0])
+  await formatting(page, 'onboarding start')
   await shot(page, 'onboarding-5-start')
   await fullShot(page, 'onboarding-5-start-full')
   await page.getByRole('button', { name: 'Start Upper / Lower' }).tap()
@@ -339,7 +542,8 @@ scenarios['first-run'] = async () => {
   await todayReady(page)
   check('finishing lands on Today and stays there', pathOf(page) === '/')
   const card = await page.locator('.screen-body').innerText()
-  check('Today offers the first session of the program', /UPPER A/i.test(card) && (await page.getByRole('button', { name: 'Start Upper A' }).count()) === 1)
+  check('Today offers the first workout of the program', /UPPER A/i.test(card) && (await page.getByRole('button', { name: 'Start Upper A' }).count()) === 1)
+  await formatting(page, 'today after onboarding')
   await shot(page, 'today-after-onboarding')
   await fullShot(page, 'today-after-onboarding-full')
 
@@ -393,6 +597,7 @@ scenarios.skip = async () => {
   const text = await page.locator('.screen-body').innerText()
   check('skipping setup lands on a dashboard that says what each part is for', /No check-in yet/.test(text) && /NO PLAN YET/i.test(text) && /Insights start with data/.test(text))
   check('with nothing to plan, the first action is still one tap away', (await page.getByRole('button', { name: 'Start empty workout' }).count()) === 1)
+  await formatting(page, 'today empty')
   await shot(page, 'today-empty')
   await fullShot(page, 'today-empty-full')
   await open(page, '/')
@@ -421,6 +626,29 @@ scenarios.import = async () => {
   await context.close()
 }
 
+// ── The 5 × 5 program, by its name ──────────────────────────────────────────
+
+scenarios['five-by-five'] = async () => {
+  const { context, page } = await session()
+  await wipe(page)
+  await open(page, '/onboarding?step=start')
+  const choice = page.getByRole('radio', { name: /5 × 5 Strength/ })
+  await choice.waitFor()
+  await choice.tap()
+  await page.waitForTimeout(400)
+  const finish = page.getByRole('button', { name: 'Start 5 × 5 Strength' })
+  check('onboarding names the program 5 × 5 Strength, on its card and on the button that starts it', (await choice.count()) === 1 && (await finish.count()) === 1)
+  await shot(page, 'onboarding-5-start-5x5')
+  await finish.tap()
+  await page.waitForURL(`${BASE_URL}/`)
+  await todayReady(page)
+  const text = await page.locator('.screen-body').innerText()
+  check('Today names the running program 5 × 5 Strength', /5 × 5 STRENGTH · WEEK 1 OF/i.test(text) && !/5 x 5/i.test(text), (text.match(/[^\n]*STRENGTH[^\n]*/i) ?? [''])[0])
+  await formatting(page, 'today on 5 × 5')
+  await shot(page, 'today-5x5')
+  await context.close()
+}
+
 // ── Demo data ───────────────────────────────────────────────────────────────
 
 scenarios.demo = async () => {
@@ -437,8 +665,12 @@ scenarios.demo = async () => {
   const text = await body.innerText()
   const score = Number((await page.getByRole('img', { name: /^Readiness \d+ of 100/ }).getAttribute('aria-label'))?.match(/\d+/)?.[0])
   check('the hero shows a readiness score and what moved it', score > 0 && score <= 100 && (await page.getByRole('list', { name: 'What moved the score' }).locator('li').count()) >= 1, `score ${score}`)
-  check('the training card names the next session', /Upper A|Upper B|Lower A|Lower B/.test(text))
-  check('the week shows sessions against the goal and volume against last week', /SESSIONS/i.test(text) && /VOLUME/i.test(text) && /last week/.test(text))
+  await readinessTags(page)
+  await readinessInk(page)
+  check('the training card names the next workout', /Upper A|Upper B|Lower A|Lower B/.test(text))
+  check('the week shows days trained against the goal and volume against last week', /DAYS TRAINED/i.test(text) && /VOLUME/i.test(text) && /last week/.test(text))
+  await deltas(page)
+  await formatting(page, 'today')
 
   const insights = page.locator('section[aria-labelledby="today-insights"] li a')
   const count = await insights.count()
@@ -523,7 +755,10 @@ scenarios.variants = async () => {
   })
 
   await variant('partial-checkin', 'today-partial-checkin', async (page, text) => {
-    check('a check-in with two fields still scores, and says the score is partial', (await page.getByRole('img', { name: /^Readiness \d+ of 100/ }).count()) === 1 && /PARTIAL/i.test(text))
+    check('a check-in with two fields still scores, and says the score is partial', (await page.getByRole('img', { name: /^Readiness \d+ of 100/ }).count()) === 1 && /READINESS · PARTIAL/i.test(text))
+    await readinessTags(page)
+    await readinessInk(page)
+    await formatting(page, 'today partial check-in')
   })
 
   await variant(
@@ -531,25 +766,44 @@ scenarios.variants = async () => {
     'today-training-only',
     async (page, text) => {
       const insights = await page.locator('section[aria-labelledby="today-insights"] li a').count()
-      check('training data alone still gives a week, a plan and insights', /SESSIONS/i.test(text) && insights >= 1 && /Set targets/.test(text) && /Log weight/.test(text), `${insights} insights`)
+      check('training data alone still gives a week, a plan and insights', /DAYS TRAINED/i.test(text) && insights >= 1 && /Set targets/.test(text) && /Log weight/.test(text), `${insights} insights`)
+      await formatting(page, 'today training only')
     },
     { full: true },
   )
 
   await variant('low-readiness', 'today-rest-low-readiness', async (page, text) => {
-    check('low readiness calls a rest day, and the session can still be started', /LOW READINESS/i.test(text) && /Readiness is low today/.test(text) && (await page.getByRole('button', { name: /^Start .* anyway$/ }).count()) === 1)
+    check('low readiness calls a rest day, and the workout can still be started', /LOW READINESS/i.test(text) && /Readiness is low today/.test(text) && (await page.getByRole('button', { name: /^Start .* anyway$/ }).count()) === 1)
+    const tags = await readinessTags(page)
+    check('on a bad day the tags name what cost the score', tags.some((tag) => tag.points < 0), tags.map((tag) => `${tag.name} ${tag.value}`).join(' · '))
+    await readinessInk(page)
+    await formatting(page, 'today low readiness')
   })
 
   await variant('not-recovered', 'today-rest-not-recovered', async (page, text) => {
-    check('muscles that are not recovered call a rest day, by name and by hours', /RECOVERING/i.test(text) && /The next session leans on/.test(text) && /more hours?\./.test(text))
+    check('muscles that are not recovered call a rest day, by name and by hours', /RECOVERING/i.test(text) && /The next workout leans on/.test(text) && /more hours?\./.test(text))
+    await formatting(page, 'today not recovered')
   })
 
   await variant('trained-today', 'today-done', async (page, text) => {
-    check('a session finished today is summed up with a link to it', /DONE/i.test(text) && /FINISHED \d\d:\d\d/i.test(text) && ((await page.getByRole('link', { name: 'View session' }).getAttribute('href')) ?? '').startsWith('/history/'))
+    check('a workout finished today is summed up with a link to it', /DONE/i.test(text) && /FINISHED \d\d:\d\d/i.test(text) && ((await page.getByRole('link', { name: 'View workout' }).getAttribute('href')) ?? '').startsWith('/history/'))
+    check('its time is written in hours and minutes', /TIME\s+(\d+\s+h\s+)?\d+\s+min/i.test(text), (text.match(/TIME[\s\S]{0,24}/i) ?? [''])[0].replace(/\s+/g, ' '))
+    await formatting(page, 'today done')
   })
 
   await variant('lighter-week', 'today-lighter-week', async (page, text) => {
-    check('a program\'s lighter week is announced and its sets are previewed as they will be done', /LIGHTER WEEK/i.test(text) && /This week: weights at 90%, one set fewer per exercise\./.test(text) && /13 sets in all/.test(text))
+    check('a program\'s lighter week carries the DELOAD pill and its sets are previewed as they will be done', /DELOAD/.test(text) && !/LIGHTER WEEK/i.test(text) && /This week: weights at 90%, one set fewer per exercise\./.test(text) && /13 sets in all/.test(text))
+    await formatting(page, 'today deload week')
+  })
+
+  await variant('goal-maintain', 'today-goal-maintain', async (page) => {
+    const { direction, ink } = await deltas(page)
+    check('with a goal that names no direction for body weight, its trend is neutral', direction === 'neutral' && ink === 'fg-2', `${direction}, ${ink}`)
+  })
+
+  await variant('goal-cut', 'today-goal-cut', async (page) => {
+    const { direction } = await deltas(page)
+    check('on a cut the good direction for body weight is down', direction === 'down', String(direction))
   })
 
   await variant(
@@ -557,6 +811,8 @@ scenarios.variants = async () => {
     'today-imperial',
     async (page, text) => {
       check('pounds, kilojoules and fluid ounces are used throughout', /\blb\b/.test(text) && /kJ/.test(text) && /fl oz/.test(text) && !/\d kg\b/.test(text) && !/kcal/.test(text), (text.match(/[^\n]*\d kg\b[^\n]*/) ?? [''])[0].slice(0, 80))
+      await deltas(page)
+      await formatting(page, 'today imperial')
     },
     { full: true },
   )
@@ -572,7 +828,8 @@ scenarios.session = async () => {
   const start = page.getByRole('button', { name: /^Start (Upper|Lower) [AB]$/ })
   check('a training day offers Start in the first screen', (await start.count()) === 1 && (await start.boundingBox()).y + 56 < VIEWPORT.height - 80)
   const text = await page.locator('.screen-body').innerText()
-  check('the session is previewed with its duration and the freshness of its muscles', /MIN/.test(text) && /MUSCLES · FRESHNESS/i.test(text) && /sets in all/.test(text))
+  check('the workout is previewed with its duration and the freshness of its muscles', /≈ \d+ min/.test(text) && /MUSCLES · FRESHNESS/i.test(text) && /sets in all/.test(text))
+  await formatting(page, 'today training day')
   await shot(page, 'today-training-day')
   await fullShot(page, 'today-training-day-full')
 
@@ -584,7 +841,8 @@ scenarios.session = async () => {
 
   await open(page, '/')
   await todayReady(page)
-  check('with a session running, Today offers to resume it', (await page.getByRole('button', { name: 'Resume workout' }).count()) === 1 && /IN PROGRESS/i.test(await page.locator('.screen-body').innerText()))
+  check('with a workout running, Today offers to resume it', (await page.getByRole('button', { name: 'Resume workout' }).count()) === 1 && /IN PROGRESS/i.test(await page.locator('.screen-body').innerText()))
+  await formatting(page, 'today workout in progress')
   await shot(page, 'today-session-in-progress')
   await fullShot(page, 'today-session-in-progress-full')
   await page.getByRole('button', { name: 'Resume workout' }).tap()

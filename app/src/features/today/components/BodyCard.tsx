@@ -7,7 +7,7 @@ import { diffDays } from '@/domain/dates'
 import type { WeightTrend } from '@/domain/trend'
 import { Card } from '@/ui/Card'
 import { Sparkline } from '@/ui/charts'
-import { convertWeight, formatDate, formatNumber, formatWeight, MINUS, type WeightUnit } from '@/ui/format'
+import { convertWeight, formatDate, formatNumber, formatWeight, type WeightUnit } from '@/ui/format'
 import { haptics } from '@/ui/haptics'
 import { Num } from '@/ui/Num'
 import { Delta } from '@/ui/Stat'
@@ -27,7 +27,11 @@ export interface BodyCardProps {
   onLogWeight: () => void
 }
 
-/** Which direction of body weight the goal is after. */
+/**
+ * Which direction of body weight the goal is after. Without a goal that names
+ * one (maintenance, a recomposition, no targets at all) a change in weight is
+ * neither good nor bad, and the rate is shown in neutral ink.
+ */
 function goodDirection(goal: NutritionGoal | undefined): 'up' | 'down' | 'neutral' {
   if (goal === 'cut') return 'down'
   if (goal === 'bulk' || goal === 'lean_bulk') return 'up'
@@ -61,14 +65,15 @@ export function BodyCard({ weight, scan, goal, today, settings, onLogWeight }: B
                 <span className="unit">{unit}</span>
               </div>
               {weight.ratePerWeekKg !== undefined && weight.points.length >= 3 ? (
-                <Delta
-                  value={Number(convertWeight(weight.ratePerWeekKg, unit).toFixed(2))}
-                  unit={` ${unit}`}
-                  label="per week"
-                  good={goodDirection(goal)}
-                  decimals={unit === 'kg' ? 2 : 1}
-                  className="mt-2"
-                />
+                <div className="mt-2" data-weight-rate data-value={weight.ratePerWeekKg} data-good={goodDirection(goal)}>
+                  <Delta
+                    value={Number(convertWeight(weight.ratePerWeekKg, unit).toFixed(2))}
+                    unit={` ${unit}`}
+                    label="per week"
+                    good={goodDirection(goal)}
+                    decimals={unit === 'kg' ? 2 : 1}
+                  />
+                </div>
               ) : (
                 <p className="mt-2 text-xs text-fg-2">A few more weigh-ins and the trend appears.</p>
               )}
@@ -122,11 +127,8 @@ export function BodyCard({ weight, scan, goal, today, settings, onLogWeight }: B
   )
 }
 
-/** A signed change as text: `+0.8 kg`, with a real minus sign. */
-function signed(kg: number, unit: WeightUnit): string {
-  const value = formatWeight(Math.abs(kg), unit, { maxDecimals: 1, minDecimals: 1 })
-  return `${kg < 0 ? MINUS : '+'}${value}`
-}
+/** A change in kilograms as the number `Delta` shows, in the user's unit, to one decimal. */
+const shown = (kg: number, unit: WeightUnit): number => Number(convertWeight(kg, unit).toFixed(1))
 
 function ScanLine({
   latest,
@@ -149,8 +151,8 @@ function ScanLine({
         <div className="tick truncate">{head}</div>
         <p className="mt-1.5 text-sm text-fg">
           {[
-            core.leanKg !== undefined ? `Lean ${formatWeight(core.leanKg, unit, { maxDecimals: 1 })}` : undefined,
-            core.bodyFatPct !== undefined ? `Body fat ${formatNumber(core.bodyFatPct, { maxDecimals: 1 })}%` : undefined,
+            core.leanKg !== undefined ? `Lean ${formatWeight(core.leanKg, unit, { decimals: 1 })}` : undefined,
+            core.bodyFatPct !== undefined ? `Body fat ${formatNumber(core.bodyFatPct, { decimals: 1 })}%` : undefined,
           ]
             .filter(Boolean)
             .join(' · ') || 'Stored.'}
@@ -167,28 +169,25 @@ function ScanLine({
         {head}
         {previous ? ` · since ${formatDate(previous.day, 'short')}` : ''}
       </div>
-      <dl className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-        {delta.leanKg !== undefined ? <ScanFigure label="Lean" value={signed(delta.leanKg, unit)} good={delta.leanKg > 0.3} bad={delta.leanKg < -0.3} /> : null}
-        {delta.fatKg !== undefined ? <ScanFigure label="Fat" value={signed(delta.fatKg, unit)} good={delta.fatKg < -0.3} bad={delta.fatKg > 0.3} /> : null}
-        {delta.bodyFatPct !== undefined ? (
-          <ScanFigure
-            label="Body fat"
-            value={`${delta.bodyFatPct < 0 ? MINUS : '+'}${formatNumber(Math.abs(delta.bodyFatPct), { decimals: 1 })} pt`}
-            good={delta.bodyFatPct < -0.25}
-            bad={delta.bodyFatPct > 0.25}
-          />
-        ) : null}
+      {/* The same arrows, colours and directions as on the Body screen: more lean mass is good, less fat is good. */}
+      <dl className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+        {delta.leanKg !== undefined ? <ScanFigure label="Lean" value={shown(delta.leanKg, unit)} unit={` ${unit}`} good="up" /> : null}
+        {delta.fatKg !== undefined ? <ScanFigure label="Fat" value={shown(delta.fatKg, unit)} unit={` ${unit}`} good="down" /> : null}
+        {delta.bodyFatPct !== undefined ? <ScanFigure label="Body fat" value={Number(delta.bodyFatPct.toFixed(1))} unit=" pt" good="down" /> : null}
       </dl>
       {stable ? <p className="mt-1.5 text-xs text-fg-2">Within scan-to-scan noise: about where it was.</p> : null}
     </>
   )
 }
 
-function ScanFigure({ label, value, good, bad }: { label: string; value: string; good: boolean; bad: boolean }) {
+/** One change between two scans: what changed, then the kit's `Delta` (an arrow and the size of the change). */
+function ScanFigure({ label, value, unit, good }: { label: string; value: number; unit: string; good: 'up' | 'down' }) {
   return (
-    <div className="flex items-baseline gap-1.5">
+    <div className="flex items-center gap-1.5" data-scan-delta={label} data-value={value}>
       <dt className="text-xs text-fg-2">{label}</dt>
-      <dd className={`font-mono text-sm font-medium ${good ? 'text-mint' : bad ? 'text-coral' : 'text-fg'}`}>{value}</dd>
+      <dd>
+        <Delta value={value} unit={unit} good={good} decimals={1} />
+      </dd>
     </div>
   )
 }

@@ -6,7 +6,6 @@ import { Card } from '@/ui/Card'
 import { cn } from '@/ui/cn'
 import { formatEnergy, formatNumber } from '@/ui/format'
 import { Num } from '@/ui/Num'
-import { ProgressBar } from '@/ui/ProgressBar'
 import { Ring } from '@/ui/Ring'
 import { StatusPill } from '@/ui/StatusPill'
 import type { DayTargets } from '../lib/plan'
@@ -106,20 +105,62 @@ export function EnergyCard({ totals, targets, energyUnit }: EnergyCardProps) {
               <span className="mt-0.5 block truncate text-xs text-fg-2">
                 {macro.target !== undefined ? `of ${formatNumber(macro.target)} g` : 'g'}
               </span>
-              {macro.target !== undefined ? (
-                <ProgressBar
-                  className="mt-2"
-                  size="xs"
-                  tone="amber"
-                  value={macro.value}
-                  max={macro.target}
-                  ariaLabel={`${macro.label}: ${formatNumber(macro.value)} of ${formatNumber(macro.target)} grams`}
-                />
-              ) : null}
+              {macro.target !== undefined ? <MacroMeter label={macro.label} value={Math.round(macro.value)} target={Math.round(macro.target)} /> : null}
             </dd>
           </div>
         ))}
       </dl>
     </Card>
+  )
+}
+
+const AMBER = 'var(--color-amber)'
+
+/**
+ * One macro against its target, in whole grams as the figures above it show
+ * them. Up to the target it is the kit's thin progress bar. Past the target a
+ * full bar would hide by how much: the bar is rescaled so the whole amount
+ * fits, a tick marks where the target is, what lies beyond the tick is drawn
+ * in the primary ink, and the overshoot is spelled out under it.
+ *
+ * Over is not coloured as an alert: more protein than planned is no warning.
+ */
+function MacroMeter({ label, value, target }: { label: string; value: number; target: number }) {
+  const over = Math.max(0, value - target)
+  const whole = Math.max(value, target, 1)
+  const reached = Math.min(value, target) / whole
+  const tick = target / whole
+  return (
+    <>
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={whole}
+        aria-valuenow={value}
+        aria-valuetext={`${formatNumber(value)} of ${formatNumber(target)} grams${over > 0 ? `, ${formatNumber(over)} over` : ''}`}
+        data-over={over > 0 ? over : undefined}
+        className="relative mt-2 h-[3px]"
+      >
+        <div className="absolute inset-0 overflow-hidden rounded-full" style={{ background: `color-mix(in oklab, ${AMBER} 16%, var(--color-surface-3))` }}>
+          <div className="absolute inset-y-0 left-0 transition-[width] duration-(--dur-spring) ease-spring" style={{ width: `${reached * 100}%`, background: AMBER }} />
+          {over > 0 ? <div data-meter="overflow" className="absolute inset-y-0 right-0 bg-fg" style={{ left: `${tick * 100}%` }} /> : null}
+        </div>
+        {over > 0 ? (
+          // The target: a tick through the bar, ringed in the card's own colour so it parts the two stretches.
+          <span
+            data-meter="target"
+            aria-hidden
+            className="absolute top-1/2 h-[9px] w-0.5 -translate-1/2 rounded-full bg-fg shadow-[0_0_0_1.5px_var(--color-surface-2)]"
+            style={{ left: `${tick * 100}%` }}
+          />
+        ) : null}
+      </div>
+      {over > 0 ? (
+        <span data-meter="over" className="mt-1.5 block truncate text-right font-mono text-micro leading-none font-medium text-fg tabular-nums">
+          +{formatNumber(over)} <span className="unit text-micro">g</span>
+        </span>
+      ) : null}
+    </>
   )
 }

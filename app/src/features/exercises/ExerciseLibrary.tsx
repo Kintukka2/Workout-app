@@ -182,7 +182,7 @@ export function ExerciseLibrary({ stickyTop = 0 }: ExerciseLibraryProps) {
                     sort === 'recent' && meta?.lastUsedAt ? (
                       <span className="tick">{formatRelativeTime(meta.lastUsedAt)}</span>
                     ) : count > 0 ? (
-                      <span className="tick" aria-label={formatCount(count, 'session')}>
+                      <span className="tick" aria-label={formatCount(count, 'workout')}>
                         {count}×
                       </span>
                     ) : null

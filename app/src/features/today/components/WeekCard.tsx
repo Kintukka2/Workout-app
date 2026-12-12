@@ -19,7 +19,11 @@ export interface WeekCardProps {
 
 /**
  * The training week: a strip of its seven days with a bar for each day
- * trained, sessions against the weekly goal, and volume against last week.
+ * trained, days trained against the weekly goal, and volume against last week.
+ *
+ * The lime of the card is the day bars. The goal and the volume are off-white:
+ * the goal is counted, not charted, and volume against last week is a fact
+ * with no goal behind it, so nothing about it is coloured.
  */
 export function WeekCard({ week, streak, unit }: WeekCardProps) {
   if (!week) return <CardSkeleton height={228} label="Loading the week" />
@@ -38,14 +42,14 @@ export function WeekCard({ week, streak, unit }: WeekCardProps) {
 
       <div className="mt-4 grid grid-cols-2 gap-5 border-t border-line pt-4">
         <div className="min-w-0">
-          <div className="eyebrow">Sessions</div>
+          <div className="eyebrow">Days trained</div>
           <div className="mt-1.5 flex items-baseline gap-1.5">
             <Num value={week.sessions} className="display text-3xl leading-none text-fg" />
             <span className="unit">/ {week.target}</span>
           </div>
           <div aria-hidden className="mt-2.5 flex gap-1">
             {Array.from({ length: week.target }, (_, i) => (
-              <span key={i} className={cn('h-1 min-w-0 flex-1 rounded-full', i < week.sessions ? 'bg-accent' : 'bg-surface-4')} />
+              <span key={i} className={cn('h-1 min-w-0 flex-1 rounded-full', i < week.sessions ? 'bg-fg' : 'bg-surface-4')} />
             ))}
           </div>
           <p className="mt-2 flex items-start gap-1 text-xs text-fg-2">
@@ -63,7 +67,7 @@ export function WeekCard({ week, streak, unit }: WeekCardProps) {
             <Num value={convertWeight(week.volumeKg, unit)} className="display text-3xl leading-none text-fg" />
             <span className="unit">{unit}</span>
           </div>
-          <Meter value={week.shareOfLastWeek ?? 0} tone="accent" className="mt-2.5" />
+          <Meter value={week.shareOfLastWeek ?? 0} tone="neutral" className="mt-2.5" />
           <Verdict verdict={week.verdict} unit={unit} />
         </div>
       </div>
@@ -75,7 +79,7 @@ function DayColumn({ day, max, index }: { day: WeekDay; max: number; index: numb
   const trained = day.workouts > 0
   const height = trained ? Math.round(BAR_MIN + (BAR_MAX - BAR_MIN) * Math.min(1, day.sets / max)) : 0
   const summary = trained
-    ? `${formatCount(day.sets, 'set')}${day.workouts > 1 ? ` in ${day.workouts} sessions` : ''}`
+    ? `${formatCount(day.sets, 'set')}${day.workouts > 1 ? ` in ${day.workouts} workouts` : ''}`
     : day.isFuture
       ? 'to come'
       : day.isToday
@@ -118,23 +122,20 @@ function DayColumn({ day, max, index }: { day: WeekDay; max: number; index: numb
 function Verdict({ verdict, unit }: { verdict: VolumeVerdict; unit: WeightUnit }) {
   const weight = (kg: number): string => formatWeight(Math.abs(kg), unit, { maxDecimals: 0 })
   let Icon: typeof Minus | undefined
-  let tone = 'text-fg-2'
   let text: string
   switch (verdict.kind) {
     case 'no_baseline':
-      text = 'No sessions last week'
+      text = 'No workouts last week'
       break
     case 'not_started':
       text = `Last week ${weight(verdict.lastWeekKg)}`
       break
     case 'beaten':
       Icon = ArrowUpRight
-      tone = 'text-mint'
       text = verdict.fraction < 0.005 ? 'Level with last week' : `${formatPercent(verdict.fraction * 100)} over last week`
       break
     case 'ahead':
       Icon = ArrowUpRight
-      tone = 'text-mint'
       text = `${weight(verdict.differenceKg)} ahead of last week's pace`
       break
     case 'behind':
@@ -148,7 +149,7 @@ function Verdict({ verdict, unit }: { verdict: VolumeVerdict; unit: WeightUnit }
   }
   return (
     <p className="mt-2 flex items-start gap-1 text-xs text-fg-2">
-      {Icon ? <Icon aria-hidden className={cn('mt-px size-3.5 shrink-0', tone)} strokeWidth={2.25} /> : null}
+      {Icon ? <Icon aria-hidden className="mt-px size-3.5 shrink-0" strokeWidth={2.25} /> : null}
       <span className="min-w-0 text-pretty">{text}</span>
     </p>
   )

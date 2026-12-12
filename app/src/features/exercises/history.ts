@@ -55,7 +55,7 @@ export interface ChartSeries {
   /** Mono title of the chart: `Estimated 1RM`. */
   title: string
   unit: SeriesUnit
-  /** One point per session, oldest first; sessions where the measure is 0 are left out. */
+  /** One point per workout, oldest first; workouts where the measure is 0 are left out. */
   points: { ts: number; value: number }[]
 }
 
@@ -89,11 +89,11 @@ const CHARTS: Record<TrackingType, string[]> = {
 }
 
 /**
- * The series an exercise's charts draw, headline first. Lighter (deload)
- * sessions are left out, as they would read as dips.
+ * The series an exercise's charts draw, headline first. Deload workouts are
+ * left out, as they would read as dips.
  *
  * @param history newest first, as `useExerciseHistory` returns it
- * @param from only sessions at or after this instant
+ * @param from only workouts at or after this instant
  */
 export function chartSeries(history: readonly ExerciseHistoryEntry[], tracking: TrackingType, from?: number): ChartSeries[] {
   const sessions = history
@@ -110,20 +110,35 @@ export function chartSeries(history: readonly ExerciseHistoryEntry[], tracking: 
   })
 }
 
-export type ChartRange = '3m' | '6m' | '1y' | 'all'
+/** The ranges an exercise is charted over: the same four, in whole weeks, as on its page in Stats. */
+export type ChartRange = '12w' | '6m' | '1y' | 'all'
 
-export const CHART_RANGES: { value: ChartRange; label: string }[] = [
-  { value: '3m', label: '3M' },
-  { value: '6m', label: '6M' },
-  { value: '1y', label: '1Y' },
-  { value: 'all', label: 'All' },
+export const CHART_RANGES: { value: ChartRange; label: string; ariaLabel: string }[] = [
+  { value: '12w', label: '12W', ariaLabel: '12 weeks' },
+  { value: '6m', label: '6M', ariaLabel: '6 months' },
+  { value: '1y', label: '1Y', ariaLabel: '1 year' },
+  { value: 'all', label: 'All', ariaLabel: 'All time' },
 ]
 
-const RANGE_DAYS: Record<Exclude<ChartRange, 'all'>, number> = { '3m': 91, '6m': 183, '1y': 365 }
+const RANGE_DAYS: Record<Exclude<ChartRange, 'all'>, number> = { '12w': 84, '6m': 182, '1y': 364 }
 
-/** The instant a chart range starts at, or `undefined` for all time. */
+/** A stored range, read safely: an unknown value (the `3m` this screen used to offer) falls back. */
+export function toChartRange(value: unknown, fallback: ChartRange = '6m'): ChartRange {
+  if (value === '3m') return '12w'
+  return CHART_RANGES.some((range) => range.value === value) ? (value as ChartRange) : fallback
+}
+
+/**
+ * The instant a chart range starts at, or `undefined` for all time. A range
+ * counts whole days and ends with today: `12w` is today and the 83 days
+ * before it, from their first midnight.
+ */
 export function rangeStart(range: ChartRange, now: number): number | undefined {
-  return range === 'all' ? undefined : now - RANGE_DAYS[range] * 86_400_000
+  if (range === 'all') return undefined
+  const start = new Date(now)
+  start.setHours(0, 0, 0, 0)
+  start.setDate(start.getDate() - (RANGE_DAYS[range] - 1))
+  return start.getTime()
 }
 
 // --- rep maxes -----------------------------------------------------------------

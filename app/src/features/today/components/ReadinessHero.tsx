@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ChevronRight, Minus } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { DailyCheckin } from '@/data/types'
@@ -12,7 +12,7 @@ import {
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
 import { cn } from '@/ui/cn'
-import { formatPercent } from '@/ui/format'
+import { formatNumber, formatPercent } from '@/ui/format'
 import { Gauge } from '@/ui/Gauge'
 import { haptics } from '@/ui/haptics'
 import { Num } from '@/ui/Num'
@@ -29,8 +29,12 @@ const GAUGE_SIZE = 148
  */
 const DIAL_CENTRE = 'flex h-[60px] items-center justify-center'
 
-/** The level says whether today is a day to push: mint for go, amber for care, coral for hold back. */
-const LEVEL_TONE: Record<ReadinessLevel, Tone> = { high: 'mint', good: 'mint', moderate: 'amber', low: 'coral' }
+/**
+ * Readiness belongs to recovery, whose hue is cyan: the dial, the glow and
+ * the pill of a good day share it, here as on the recovery screen. Amber says
+ * take care and coral says hold back.
+ */
+const LEVEL_TONE: Record<ReadinessLevel, Tone> = { high: 'cyan', good: 'cyan', moderate: 'amber', low: 'coral' }
 
 /** Names short enough for three to share a line. */
 const SHORT_NAME: Record<ReadinessContributorId, string> = {
@@ -44,27 +48,31 @@ const SHORT_NAME: Record<ReadinessContributorId, string> = {
   mood: 'Mood',
 }
 
-/** Points of the score a contributor has to move before it counts as helping or holding back. */
-const IMPACT_NOISE = 0.5
-
 /** The three contributors that move the score most, strongest first. */
 function topContributors(readiness: Readiness): ReadinessContributor[] {
   return [...readiness.contributors].sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact)).slice(0, 3)
 }
 
+/**
+ * What one input did to the score, in points of it: `SLEEP +6 pts`,
+ * `SORENESS −4 pts`. The sign and the unit say it; an arrow beside a name
+ * would read as the input itself going up or down. The recovery screen shows
+ * the same whole points for every input. Mint adds to readiness, coral takes
+ * from it. Set in the text face, where a minus sign is not mistaken for a hyphen.
+ */
 function Contributor({ contributor }: { contributor: ReadinessContributor }) {
-  const direction = contributor.impact > IMPACT_NOISE ? 'up' : contributor.impact < -IMPACT_NOISE ? 'down' : 'flat'
-  const Icon = direction === 'up' ? ArrowUp : direction === 'down' ? ArrowDown : Minus
+  const points = Math.round(contributor.impact)
   return (
-    <li className="flex min-w-0 items-center gap-1">
-      <Icon
-        aria-hidden
-        strokeWidth={2.5}
-        className={cn('size-3 shrink-0', direction === 'up' ? 'text-mint' : direction === 'down' ? 'text-coral' : 'text-fg-3')}
-      />
-      <span className="tick truncate text-fg">{SHORT_NAME[contributor.id]}</span>
+    <li className="flex shrink-0 items-baseline gap-1.5" data-contributor={contributor.id} data-points={points}>
+      <span className="tick text-fg">{SHORT_NAME[contributor.id]}</span>
+      <span aria-hidden className="flex items-baseline gap-1">
+        <span className={cn('text-xs font-medium tabular-nums', points > 0 ? 'text-mint' : points < 0 ? 'text-coral' : 'text-fg-2')}>
+          {formatNumber(points, { sign: true })}
+        </span>
+        <span className="unit text-micro">pts</span>
+      </span>
       <span className="sr-only">
-        {direction === 'up' ? ' is helping' : direction === 'down' ? ' is holding the score back' : ' is neutral'}: {contributor.detail}
+        {points > 0 ? ` adds ${points} points` : points < 0 ? ` takes ${-points} points off` : ' leaves the score where it is'}: {contributor.detail}
       </span>
     </li>
   )
@@ -123,7 +131,15 @@ function Scored({ readiness, yesterday }: { readiness: Readiness; yesterday: Rea
         className="block"
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="eyebrow">Readiness</span>
+          <span className="eyebrow truncate">
+            Readiness
+            {partial ? (
+              <>
+                {' · partial'}
+                <span className="sr-only">: {formatPercent(readiness.coverage * 100)} of what the score weighs has data today</span>
+              </>
+            ) : null}
+          </span>
           <StatusPill tone={LEVEL_TONE[readiness.level]}>{level.name}</StatusPill>
         </div>
 
@@ -137,23 +153,20 @@ function Scored({ readiness, yesterday }: { readiness: Readiness; yesterday: Rea
             <p className="text-pretty text-md leading-6 font-medium text-fg">{level.advice}</p>
             <p className="mt-1 text-pretty text-sm text-fg-2">{readiness.summary}</p>
             {yesterday && yesterday.score !== readiness.score ? (
-              <Delta value={readiness.score - yesterday.score} label="vs yesterday" decimals={0} className="mt-2" />
+              // Coloured: the score is built so that higher is readier.
+              <Delta value={readiness.score - yesterday.score} label="vs yesterday" decimals={0} good="up" className="mt-2" />
             ) : null}
           </div>
         </div>
 
         <div aria-hidden className="dotted-x mt-4" />
         <div className="mt-3 flex items-center gap-3">
-          <ul className="flex min-w-0 flex-1 items-center gap-x-4" aria-label="What moved the score">
+          {/* One line: a tag that does not fit wraps under it and is cut off, rather than squeezing the others. */}
+          <ul className="flex h-5 min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-3 overflow-hidden" aria-label="What moved the score">
             {contributors.map((contributor) => (
               <Contributor key={contributor.id} contributor={contributor} />
             ))}
           </ul>
-          {partial ? (
-            <span className="tick shrink-0">
-              Partial<span className="sr-only">: {formatPercent(readiness.coverage * 100)} of what the score weighs has data today</span>
-            </span>
-          ) : null}
           <ChevronRight aria-hidden className="-mr-1 size-4 shrink-0 text-fg-3" />
         </div>
       </Link>

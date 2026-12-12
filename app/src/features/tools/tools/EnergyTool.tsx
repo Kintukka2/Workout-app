@@ -24,16 +24,15 @@ import {
 import { toDisplayEnergy } from '@/domain/units'
 import { Button } from '@/ui/Button'
 import { Card } from '@/ui/Card'
-import { Donut } from '@/ui/charts'
 import { Chip, ChipRow } from '@/ui/Chip'
 import { confirm } from '@/ui/confirm'
 import { formatEnergy, formatNumber, formatVolume, formatWeight, unitLabel } from '@/ui/format'
 import { Select } from '@/ui/Select'
 import { SwitchRow } from '@/ui/Switch'
 import { toast } from '@/ui/toast'
-import { toneVar } from '@/ui/tone'
 import { FieldGrid } from '../components/Fields'
-import { Block, Note, ResultHero, ToolFrame } from '../components/ToolFrame'
+import { shareColor, ShareRing } from '../components/ShareRing'
+import { Block, Note, ResultHero, SubFigure, ToolFrame } from '../components/ToolFrame'
 import { shownLength, shownWeight, typedLength, typedWeight, useToolPref } from '../components/toolState'
 
 /** Goals in order of energy, from the largest deficit to the largest surplus. */
@@ -79,11 +78,12 @@ export function Component() {
   })
   const tdee = bmr ? tdeeFromBmr(bmr.kcal, activity) : undefined
   const targets = tdee !== undefined && weightKg !== null && weightKg > 0 ? macroTargets({ tdeeKcal: tdee, weightKg, goal }) : undefined
+  // One hue, the nutrition one, in three strengths: the macros are parts of the same thing, not three different things.
   const macros = targets
     ? [
-        { key: 'protein', label: 'Protein', grams: targets.proteinG, kcal: targets.proteinG * KCAL_PER_G_PROTEIN, tone: 'accent' as const },
-        { key: 'carbs', label: 'Carbs', grams: targets.carbsG, kcal: targets.carbsG * KCAL_PER_G_CARBS, tone: 'amber' as const },
-        { key: 'fat', label: 'Fat', grams: targets.fatG, kcal: targets.fatG * KCAL_PER_G_FAT, tone: 'violet' as const },
+        { key: 'protein', label: 'Protein', grams: targets.proteinG, kcal: targets.proteinG * KCAL_PER_G_PROTEIN, strength: 100 },
+        { key: 'carbs', label: 'Carbs', grams: targets.carbsG, kcal: targets.carbsG * KCAL_PER_G_CARBS, strength: 64 },
+        { key: 'fat', label: 'Fat', grams: targets.fatG, kcal: targets.fatG * KCAL_PER_G_FAT, strength: 38 },
       ]
     : []
   const macroKcal = macros.reduce((sum, macro) => sum + macro.kcal, 0) || 1
@@ -140,7 +140,7 @@ export function Component() {
       }
     >
       <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3 px-1">
+        <div className="flex items-center justify-between gap-3">
           <span className="eyebrow">Sex</span>
           <div role="group" aria-label="Sex" className="flex gap-2">
             <Chip selected={sex === 'male'} onClick={() => setSex('male')}>
@@ -227,16 +227,8 @@ export function Component() {
       >
         {bmr && tdee !== undefined ? (
           <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4">
-            <div className="min-w-0">
-              <dt className="tick truncate">Resting</dt>
-              <dd className="display mt-1 truncate text-2xl leading-7">{formatEnergy(bmr.kcal, energyUnit, { unit: false })}</dd>
-            </div>
-            <div className="min-w-0">
-              <dt className="tick truncate">Maintenance</dt>
-              <dd className="display mt-1 truncate text-2xl leading-7" data-testid="energy-tdee">
-                {formatEnergy(tdee, energyUnit, { unit: false })}
-              </dd>
-            </div>
+            <SubFigure label="Resting" value={formatEnergy(bmr.kcal, energyUnit, { unit: false })} unit={unitLabel(energyUnit)} testId="energy-bmr" />
+            <SubFigure label="Maintenance" value={formatEnergy(tdee, energyUnit, { unit: false })} unit={unitLabel(energyUnit)} testId="energy-tdee" />
           </dl>
         ) : null}
       </ResultHero>
@@ -246,14 +238,13 @@ export function Component() {
           <Card padding="lg">
             <div className="flex items-center gap-5">
               {/* The ring splits the energy, not the grams: a gram of fat carries more than twice a gram of the others. */}
-              <Donut
+              <ShareRing
                 label="Share of the day's energy from each macro"
+                tone="amber"
                 size={132}
                 thickness={14}
-                legend={false}
-                className="shrink-0"
                 formatValue={(kcal) => formatEnergy(kcal, energyUnit)}
-                segments={macros.map((macro) => ({ key: macro.key, label: macro.label, value: macro.kcal, tone: macro.tone }))}
+                parts={macros.map((macro) => ({ key: macro.key, label: macro.label, value: macro.kcal, strength: macro.strength }))}
               >
                 {(active) => (
                   <div className="text-center">
@@ -263,11 +254,11 @@ export function Component() {
                     <div className="unit mt-1">{active ? 'of energy' : unitLabel(energyUnit)}</div>
                   </div>
                 )}
-              </Donut>
+              </ShareRing>
               <ul className="flex min-w-0 flex-1 flex-col gap-3" data-testid="energy-macros">
                 {macros.map((macro) => (
                   <li key={macro.key} className="flex items-start gap-2">
-                    <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-[2px]" style={{ background: toneVar[macro.tone] }} />
+                    <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-[2px]" data-macro-swatch={macro.key} style={{ background: shareColor('amber', macro.strength) }} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-fg-2">{macro.label}</span>
                       <span className="flex items-baseline gap-1.5">
@@ -281,7 +272,9 @@ export function Component() {
             </div>
             <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4">
               <div className="min-w-0">
-                <dt className="tick truncate">Protein per kg</dt>
+                <dt className="tick truncate">
+                  Protein per <span className="unit text-micro normal-case">kg</span>
+                </dt>
                 <dd className="mt-1 text-base font-medium text-fg">{formatNumber(GOAL_PROTEIN_G_PER_KG[goal], { maxDecimals: 1 })} g</dd>
               </div>
               <div className="min-w-0">

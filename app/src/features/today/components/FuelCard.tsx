@@ -21,13 +21,17 @@ function glassMl(unit: VolumeUnit): number {
   return unit === 'fl_oz' ? fromDisplayVolume(8, 'fl_oz') : 250
 }
 
-/** `1.33 / 3.2 L`, `750 / 900 ml`, `45 / 108 fl oz`: both numbers in one unit, named once. */
+/**
+ * `1.3 / 3.2 L`, `750 / 900 ml`, `45 / 108 fl oz`: both numbers in one unit,
+ * named once, and to one precision. In litres that is one decimal: a glass of
+ * 250 ml always moves it.
+ */
 function volumePair(ml: number, targetMl: number, unit: VolumeUnit): { value: string; rest: string } {
   if (unit === 'fl_oz') {
     return { value: formatNumber(toDisplayVolume(ml, unit)), rest: ` / ${formatNumber(toDisplayVolume(targetMl, unit))} fl oz` }
   }
   if (targetMl >= 1000) {
-    return { value: formatNumber(ml / 1000, { maxDecimals: 2 }), rest: ` / ${formatNumber(targetMl / 1000, { maxDecimals: 2 })} L` }
+    return { value: formatNumber(ml / 1000, { decimals: 1 }), rest: ` / ${formatNumber(targetMl / 1000, { decimals: 1 })} L` }
   }
   return { value: formatNumber(ml), rest: ` / ${formatNumber(targetMl)} ml` }
 }

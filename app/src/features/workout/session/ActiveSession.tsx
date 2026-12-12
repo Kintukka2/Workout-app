@@ -154,14 +154,30 @@ export function ActiveSession() {
   )
 }
 
-/** Finish, in lime. Once every set is ticked it glows: the one thing left to do. */
+/**
+ * Finish grows with the workout. With nothing ticked there is nothing to
+ * finish, so it waits as a plain button; the first ticked set makes it the
+ * screen's one lime action; once every set is ticked it glows, the one thing
+ * left to do.
+ */
 function FinishButton({ onPress }: { onPress: () => void }) {
-  const allDone = useActiveWorkout((state) => {
+  // 0 nothing ticked · 1 under way · 2 every set ticked. A number, so the selector stays stable.
+  const progress = useActiveWorkout((state) => {
     const sets = state.workout?.exercises.flatMap((entry) => entry.sets) ?? []
-    return sets.length > 0 && sets.every((set) => set.done)
+    const done = sets.filter((set) => set.done).length
+    return done === 0 ? 0 : done === sets.length ? 2 : 1
   })
+  const started = progress > 0
   return (
-    <Button variant="primary" size="sm" onClick={onPress} data-all-done={allDone} className={cn('px-4.5', allDone && 'shadow-glow')}>
+    <Button
+      variant={started ? 'primary' : 'secondary'}
+      size="sm"
+      onClick={onPress}
+      data-started={started}
+      data-all-done={progress === 2}
+      // The hairline of the plain button is kept, unseen, on the lime one: the button does not change size as it lights up.
+      className={cn('px-4.5', started && 'border border-transparent', progress === 2 && 'shadow-glow')}
+    >
       Finish
     </Button>
   )
@@ -248,14 +264,14 @@ function NameField() {
   )
 }
 
-/** The session note, pinned over the first exercise once there is one. */
+/** The workout's note, pinned over the first exercise once there is one. */
 function SessionNoteLine() {
   const note = useActiveWorkout((state) => state.workout?.note)
   if (!note) return null
   return (
     <button
       type="button"
-      aria-label={`Session note: ${note}. Edit`}
+      aria-label={`Workout note: ${note}. Edit`}
       onClick={() => {
         haptics.tap()
         openSheet({ kind: 'session-note' })

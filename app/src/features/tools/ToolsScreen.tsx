@@ -41,7 +41,7 @@ export function Component() {
           const tools = TOOLS.filter((tool) => tool.group === group.id)
           return (
             <section key={group.id} aria-labelledby={`tools-${group.id}`}>
-              <h2 id={`tools-${group.id}`} className="eyebrow mb-2.5 px-1">
+              <h2 id={`tools-${group.id}`} className="eyebrow mb-2.5">
                 {group.name}
               </h2>
               <div className="grid grid-cols-2 gap-3">

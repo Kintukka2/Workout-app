@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { SetTemplate } from '@/data/types'
 import { makeExercise, makeRoutine, makeRoutineExercise, makeSetTemplate } from '@/test/factories'
+import { planRoutineDurationSec } from '@/domain/routineDuration'
 import {
+  draftDurationSec,
   draftOf,
   emptyDraft,
   entryFor,
@@ -19,6 +21,32 @@ import {
 
 const warmup = (overrides: Partial<SetTemplate> = {}): SetTemplate => ({ id: `w${Math.random()}`, type: 'warmup', ...overrides })
 const types = (sets: readonly SetTemplate[]): string[] => sets.map((set) => set.type)
+
+describe('draftDurationSec', () => {
+  const prefs = { defaultRestSec: 120, warmupRestSec: 60 }
+  const saved = [makeRoutineExercise('a', 3), makeRoutineExercise('b', 3)]
+  const longer = [makeRoutineExercise('a', 4), makeRoutineExercise('b', 3)]
+
+  it('goes by the plan for a new routine, and for one without two workouts to judge by', () => {
+    expect(draftDurationSec(saved, undefined, prefs)).toBe(planRoutineDurationSec(saved, prefs))
+    expect(draftDurationSec(longer, saved, prefs, [3000])).toBe(planRoutineDurationSec(longer, prefs))
+  })
+
+  it('reads as the routine usually takes while nothing has changed', () => {
+    expect(draftDurationSec(saved, saved, prefs, [3000, 3600])).toBe(3300)
+  })
+
+  it('scales what the routine usually takes by how much the edit changes the plan', () => {
+    const share = planRoutineDurationSec(longer, prefs) / planRoutineDurationSec(saved, prefs)
+    expect(share).toBeGreaterThan(1)
+    expect(draftDurationSec(longer, saved, prefs, [3000, 3600])).toBe(Math.round(3300 * share))
+    expect(draftDurationSec([], saved, prefs, [3000, 3600])).toBe(0)
+  })
+
+  it('goes by the plan when the stored routine had nothing to scale from', () => {
+    expect(draftDurationSec(saved, [], prefs, [3000, 3600])).toBe(planRoutineDurationSec(saved, prefs))
+  })
+})
 
 describe('drafts', () => {
   it('starts from a routine, or empty in a folder', () => {

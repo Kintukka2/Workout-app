@@ -32,13 +32,29 @@ export function StepProgress({ current, total }: { current: number; total: numbe
   )
 }
 
-/** A labelled block of a step. The label is a mono eyebrow; `hint` sits at the end of its line. */
-export function Field({ label, hint, children, className }: { label: string; hint?: ReactNode; children: ReactNode; className?: string }) {
+/**
+ * A labelled block of a step. The label is a mono eyebrow; at the end of its
+ * line sits a `hint` (a caps annotation) or the `unit` the block's numbers
+ * are in, which keeps its own case.
+ */
+export function Field({
+  label,
+  hint,
+  unit,
+  children,
+  className,
+}: {
+  label: string
+  hint?: ReactNode
+  unit?: string
+  children: ReactNode
+  className?: string
+}) {
   return (
     <section className={className}>
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <h2 className="eyebrow">{label}</h2>
-        {hint ? <span className="tick">{hint}</span> : null}
+        {unit ? <span className="unit">{unit}</span> : hint ? <span className="tick">{hint}</span> : null}
       </div>
       {children}
     </section>

@@ -35,12 +35,14 @@ export interface SegmentRowProps<T extends string> {
   value: T
   onChange: (value: T) => void
   options: readonly SegmentOption<T>[]
-  /** Mono caps labels, for unit codes. Default true. */
+  /** The labels are unit codes: set in the mono face and in their own case (`kg`, `kJ`, `fl oz`). Default true. */
   mono?: boolean
 }
 
 /** A setting with two or three options, switched in place. */
 export function SegmentRow<T extends string>({ title, subtitle, leading, label, value, onChange, options, mono = true }: SegmentRowProps<T>) {
+  // The control's mono style upper-cases its labels, which is wrong for a unit: `kJ` is not `KJ`.
+  const shown = mono ? options.map((option) => ({ ...option, label: <span className="tracking-normal normal-case">{option.label}</span> })) : options
   return (
     <div className={rowBase}>
       {leading ? <span className="grid shrink-0 place-items-center">{leading}</span> : null}
@@ -51,7 +53,7 @@ export function SegmentRow<T extends string>({ title, subtitle, leading, label, 
         label={label ?? (typeof title === 'string' ? title : 'Option')}
         value={value}
         onChange={onChange}
-        options={options}
+        options={shown}
       />
     </div>
   )

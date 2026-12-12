@@ -368,6 +368,13 @@ async function add() {
   await settle(400)
   await shot('05-add-start')
   const start = await footer()
+  // The other ways to add: four equal segments that stop at the page gutters, none cut by the edge of the screen.
+  const actions = await page.locator('[data-fuel="add-actions"] button').evaluateAll((els) =>
+    els.map((el) => ({ left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right, width: el.getBoundingClientRect().width, cut: el.scrollWidth > el.clientWidth, text: el.innerText })),
+  )
+  check('four other ways to add are offered', actions.map((action) => action.text).join(' / ') === 'Quick add / Saved meals / Yesterday / New food', actions.map((action) => action.text).join(' / '))
+  check('they stay inside the page gutters', actions[0]?.left === 20 && actions.every((action) => action.right <= 392), JSON.stringify(actions.map((action) => [action.left, action.right])))
+  check('they are equal segments with whole labels', actions.every((action) => Math.abs(action.width - actions[0].width) < 0.5 && !action.cut), JSON.stringify(actions.map((action) => [action.width, action.cut])))
   check('recent foods are listed', (await page.locator('[data-fuel="recent"] [data-food-row]').count()) >= 3)
   check('frequent foods are listed', (await page.locator('[data-fuel="frequent"] [data-food-row]').count()) >= 3)
   const allCount = await page.locator('[data-fuel="all-foods"] .tick').first().innerText()
@@ -384,6 +391,24 @@ async function add() {
   await shot('07-portion-sheet')
   const opening = await numberBecomes(sheet().locator('dl dd').first(), 248)
   check('the portion sheet starts at one serving', opening === 248, `${opening}`)
+
+  // The one-tap amounts: five equal segments across the sheet, each a full target with clear room around it.
+  const amounts = sheet().locator('[data-fuel="quick-amounts"] button')
+  const segments = await amounts.evaluateAll((els) => els.map((el) => ({ left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right, height: el.getBoundingClientRect().height, text: el.innerText })))
+  check('five one-tap amounts are offered', segments.map((segment) => segment.text).join(' ') === '½ 1 1½ 2 3', segments.map((segment) => segment.text).join(' '))
+  // The read-out above them spans the sheet between its gutters: the segments span the same.
+  const across = await sheet().locator('dl').first().boundingBox()
+  check('they run across the sheet from gutter to gutter', Math.abs(segments[0]?.left - across.x) < 0.5 && Math.abs(segments[4]?.right - (across.x + across.width)) < 0.5, JSON.stringify(segments.map((segment) => [segment.left, segment.right])))
+  const widths = segments.map((segment) => segment.right - segment.left)
+  check('the five segments are equal', widths.every((width) => Math.abs(width - widths[0]) < 0.5) && widths[0] >= 60, widths.join(' '))
+  check('each is at least 44 px tall', segments.every((segment) => segment.height >= 44), segments.map((segment) => segment.height).join(' '))
+  check('and at least 8 px from its neighbour', segments.every((segment, i) => i === 0 || segment.left - segments[i - 1].right >= 8), JSON.stringify(segments.map((segment) => [segment.left, segment.right])))
+  await amounts.nth(3).tap()
+  // Two servings of 150 g at 165 kcal per 100 g.
+  const doubled = await numberBecomes(sheet().locator('dl dd').first(), 495)
+  check('an amount is set by one tap', doubled === 495 && (await amounts.nth(3).getAttribute('aria-pressed')) === 'true', `${doubled}`)
+  await amounts.nth(1).tap()
+  await numberBecomes(sheet().locator('dl dd').first(), 248)
 
   await sheet().getByRole('button', { name: 'Grams' }).tap()
   await settle(300)
@@ -446,6 +471,37 @@ async function add() {
   check('lunch shows the new entries', (await entries('lunch').count()) === lunchBefore + 3, `${await entries('lunch').count()}`)
   const total = await meal('lunch').locator('.display').first().innerText()
   check('lunch totals the entries', number(total) === start.kcal + 297 + 208 + 320, total)
+}
+
+/** A macro past its target: the meter marks the target, draws what lies beyond it and says by how much. */
+async function over() {
+  // Three days back, so the days the other sections log on are left alone.
+  const day = await data(async ({ nutritionRepo }, { toDay, addDays }) => {
+    const target = addDays(toDay(), -3)
+    await nutritionRepo.quickAdd({ name: 'Fried breakfast', macros: { kcal: 1500, proteinG: 20, carbsG: 30, fatG: 140 }, meal: 'breakfast', day: target })
+    return target
+  })
+  await open(`/fuel?day=${day}`)
+  const cell = (id) => page.locator(`[data-fuel="energy"] [data-macro="${id}"]`)
+  const fat = await readNumber(cell('fat'))
+  const fatTarget = number(/of ([\d,.]+) g/.exec(await cell('fat').innerText())?.[1])
+  check('the day has more fat than its target', fat > fatTarget && fatTarget > 0, `${fat} of ${fatTarget}`)
+  const meter = cell('fat').locator('[role="progressbar"]')
+  check('the meter says how far over', (await meter.getAttribute('data-over')) === String(fat - fatTarget) && (await meter.getAttribute('aria-valuetext'))?.endsWith(`${fat - fatTarget} over`) === true, `${await meter.getAttribute('data-over')} · ${await meter.getAttribute('aria-valuetext')}`)
+  const overText = (await cell('fat').locator('[data-meter="over"]').innerText()).replace(/\s+/g, ' ')
+  check('the overshoot is spelled out with its unit', overText === `+${fat - fatTarget} g`, overText)
+  // The tick stands where the target is on a bar that now spans the whole amount; the overflow runs from it to the end.
+  const bar = await meter.boundingBox()
+  const tick = await cell('fat').locator('[data-meter="target"]').boundingBox()
+  const overflow = await cell('fat').locator('[data-meter="overflow"]').boundingBox()
+  const tickAt = (tick.x + tick.width / 2 - bar.x) / bar.width
+  check('a tick marks the target', Math.abs(tickAt - fatTarget / fat) < 0.03 && tick.height > bar.height, `${tickAt.toFixed(3)} against ${(fatTarget / fat).toFixed(3)}`)
+  check('the overflow is drawn past the tick, to the end of the bar', Math.abs(overflow.x - (tick.x + tick.width / 2)) < 1.5 && Math.abs(overflow.x + overflow.width - (bar.x + bar.width)) < 1, JSON.stringify(overflow))
+  check('a macro under its target is a plain bar', (await cell('fibre').locator('[data-over]').count()) === 0 && (await cell('fibre').locator('[data-meter]').count()) === 0)
+  await page.locator('[data-fuel="energy"]').scrollIntoViewIfNeeded()
+  await shot('15b-macro-over-target')
+  await page.getByRole('button', { name: 'Back to today' }).tap()
+  await settle(600)
 }
 
 /** Change a portion from the diary, remove an entry by swiping, and undo. */
@@ -1123,7 +1179,7 @@ async function empty() {
   check('empty trends say what will appear', (await page.locator('.screen-body').innerText()).includes('Nothing to chart yet'))
 }
 
-const sections = { diary, add, edit, online, barcode, scanner, water: waterAndSupplements, meals, targets, trends, empty }
+const sections = { diary, add, edit, over, online, barcode, scanner, water: waterAndSupplements, meals, targets, trends, empty }
 
 // ── Run ─────────────────────────────────────────────────────────────────────
 

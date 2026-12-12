@@ -56,7 +56,7 @@ export function Component() {
       <Block title="Share of 1RM, %">
         <Card padding="sm">
           <div role="grid" aria-label="Share of one-rep max by reps and RPE" className="grid gap-[3px]" style={{ gridTemplateColumns: `2rem repeat(${REPS.length}, minmax(0, 1fr))` }}>
-            <span className="tick grid h-6 place-items-center text-fg-3" aria-hidden>
+            <span className="tick grid h-6 place-items-center" aria-hidden>
               RPE
             </span>
             {REPS.map((reps) => (
@@ -69,8 +69,8 @@ export function Component() {
             ))}
           </div>
           <div className="mt-2 flex items-center justify-between px-1">
-            <span className="tick text-fg-3">Columns: reps</span>
-            <span className="tick text-fg-3">Brighter is heavier</span>
+            <span className="tick">Columns: reps</span>
+            <span className="tick">Brighter is heavier</span>
           </div>
         </Card>
       </Block>

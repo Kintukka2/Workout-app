@@ -155,12 +155,12 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
       setStage({ step: 'done', result, offer, summary })
     } catch {
       setStage({ step: 'preview' })
-      toast.error('The import did not finish', { description: 'Importing the same file again is safe: sessions already stored are skipped.' })
+      toast.error('The import did not finish', { description: 'Importing the same file again is safe: workouts already stored are skipped.' })
     }
   }
 
   if (stage.step === 'working') {
-    return <WorkingScreen frame={frame} count={stage.sessions} noun={stage.sessions === 1 ? 'session' : 'sessions'} detail="Writing sessions and rebuilding records" />
+    return <WorkingScreen frame={frame} count={stage.sessions} noun={stage.sessions === 1 ? 'workout' : 'workouts'} detail="Writing workouts and rebuilding records" />
   }
   if (stage.step === 'done') {
     return <CsvDone frame={frame} source={source} fileName={fileName} result={stage.result} offer={stage.offer} summary={stage.summary} />
@@ -186,7 +186,7 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
           </Button>
         ) : (
           <Button variant="primary" block disabled={loading || fresh === 0} onClick={() => void run()} data-testid="import-commit">
-            {loading ? 'Reading the file' : fresh === 0 ? 'Nothing new to import' : `Import ${formatCount(fresh, 'session')}`}
+            {loading ? 'Reading the file' : fresh === 0 ? 'Nothing new to import' : `Import ${formatCount(fresh, 'workout')}`}
           </Button>
         )
       }
@@ -198,14 +198,14 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
             <span className="display text-5xl leading-none" data-testid="preview-sessions">
               {summary ? formatNumber(summary.sessions) : '–'}
             </span>
-            <span className="eyebrow">{summary?.sessions === 1 ? 'session' : 'sessions'}</span>
+            <span className="eyebrow">{summary?.sessions === 1 ? 'workout' : 'workouts'}</span>
           </div>
           <p className="mt-2 text-sm text-fg-2" data-testid="preview-range">
             {summary?.firstAt !== undefined && summary.lastAt !== undefined
               ? summary.sessions === 1
                 ? formatDate(summary.firstAt, 'medium')
                 : `${formatDate(summary.firstAt, 'medium')} – ${formatDate(summary.lastAt, 'medium')}`
-              : 'No dated sessions were found'}
+              : 'No dated workouts were found'}
           </p>
           {summary && !empty ? (
             <Figures
@@ -232,13 +232,13 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
 
         {duplicates > 0 ? (
           <p className="-mt-3 px-1 text-pretty text-sm text-fg-2" data-testid="preview-duplicates">
-            {formatCount(duplicates, 'session')} {duplicates === 1 ? 'is' : 'are'} already in SOMA and will be left as {duplicates === 1 ? 'it is' : 'they are'}.
+            {formatCount(duplicates, 'workout')} {duplicates === 1 ? 'is' : 'are'} already in SOMA and will be left as {duplicates === 1 ? 'it is' : 'they are'}.
           </p>
         ) : null}
 
         {!unitStated && !empty ? (
           <section aria-labelledby="import-unit">
-            <h2 id="import-unit" className="eyebrow mb-2.5 px-1">
+            <h2 id="import-unit" className="eyebrow mb-2.5">
               Weights in this file
             </h2>
             <Card padding="md">
@@ -282,7 +282,7 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
           <>
             {rows.custom.length > 0 ? (
               <section aria-labelledby="import-custom" data-testid="names-custom">
-                <div className="mb-2.5 flex items-center justify-between gap-3 px-1">
+                <div className="mb-2.5 flex items-center justify-between gap-3">
                   <h2 id="import-custom" className="eyebrow">
                     Not in the library · {rows.custom.length}
                   </h2>
@@ -301,7 +301,7 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
 
             {rows.matched.length > 0 ? (
               <section aria-labelledby="import-matched" data-testid="names-matched">
-                <h2 id="import-matched" className="eyebrow mb-2.5 px-1">
+                <h2 id="import-matched" className="eyebrow mb-2.5">
                   Matched to the library · {rows.matched.length}
                 </h2>
                 <List>

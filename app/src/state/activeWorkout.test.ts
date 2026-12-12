@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { STAPLE_EXERCISES } from '@/data/library/staples'
 import { __setBuiltInForTests } from '@/data/library/store'
-import { programsRepo, recordsRepo, routinesRepo, settingsRepo, workoutsRepo } from '@/data/repos'
+import { exercisesRepo, programsRepo, recordsRepo, routinesRepo, settingsRepo, workoutsRepo } from '@/data/repos'
 import type { Exercise } from '@/data/types'
 import { resetDb, waitUntil } from '@/test/db'
 import { at, makeRoutineExercise, makeSet, makeSetTemplate, makeWorkoutExercise, resetFactoryIds } from '@/test/factories'
@@ -113,6 +113,20 @@ describe('starting', () => {
       ['normal', 102.5, 4],
     ])
     expect(entry().sets.every((s) => s.weightKg === undefined && !s.done)).toBe(true)
+  })
+
+  it('gives an added exercise the rest the user keeps for it', async () => {
+    await exercisesRepo.setDefaults(BENCH, { restSec: 195, incrementKg: 1.25 })
+    await store().startEmpty()
+    await store().addExercises([ex(BENCH), ex(ROW)])
+    expect(entry(0).restSec).toBe(195)
+    // An exercise without a rest of its own is left to the settings default.
+    expect('restSec' in entry(1)).toBe(false)
+
+    // The rest timer runs for it.
+    store().updateSet(entry(0).id, entry(0).sets[0]!.id, { weightKg: 80, reps: 8 })
+    store().completeSet(entry(0).id, entry(0).sets[0]!.id)
+    expect(store().rest?.totalSec).toBe(195)
   })
 
   it('does nothing when adding exercises without a workout', async () => {
@@ -352,6 +366,17 @@ describe('exercises and supersets', () => {
     expect(entry(0).sets).toHaveLength(3)
     expect(entry(0).sets.every((s) => s.weightKg === undefined && !s.done)).toBe(true)
     expect(entry(0).supersetId).toBe(entry(1).supersetId)
+  })
+
+  it('swaps in the rest the user keeps for the new exercise, and otherwise keeps the rest of its place', async () => {
+    const { id } = entry(0)
+    store().setExerciseRest(id, 150)
+    await store().replaceExercise(id, ex(PULLUP))
+    expect(entry(0)).toMatchObject({ exerciseId: PULLUP, restSec: 150 })
+
+    await exercisesRepo.setDefaults(ROW, { restSec: 90 })
+    await store().replaceExercise(id, ex(ROW))
+    expect(entry(0)).toMatchObject({ exerciseId: ROW, restSec: 90 })
   })
 
   it('creates and dissolves supersets', () => {

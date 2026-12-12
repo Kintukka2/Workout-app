@@ -67,7 +67,7 @@ export function Insights({ day, today, totals, targets, weightKg, expenditure }:
           </div>
           <p className="mt-2 text-xs text-pretty text-fg-2">
             {weight
-              ? `${proteinTarget !== undefined ? `Target ${formatProteinRate(proteinTarget, units.weight, false)} · ` : ''}at ${formatWeight(weight, units.weight, { maxDecimals: 1 })}`
+              ? `${proteinTarget !== undefined ? `Target ${formatProteinRate(proteinTarget, units.weight)} · ` : ''}at ${formatWeight(weight, units.weight, { maxDecimals: 1 })}`
               : 'Log a body weight to see protein per kilogram.'}
           </p>
         </Card>

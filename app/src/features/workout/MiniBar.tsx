@@ -2,13 +2,13 @@
  * Active-workout mini-bar.
  *
  * The shell renders this in the dock, directly above the bottom navigation,
- * on every screen. It shows the running session at a glance (time, the
+ * on every screen. It shows the running workout at a glance (time, the
  * exercise and set that are next, or the rest countdown) and returns to
  * `/workout` on tap. It renders nothing when no workout is in progress and
  * on `/workout` itself.
  *
  * Because the shell keeps it mounted everywhere, it also hosts the effects a
- * session needs on every screen: the end-of-rest cue and the wake lock.
+ * workout needs on every screen: the end-of-rest cue and the wake lock.
  */
 import { ChevronUp } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
@@ -53,12 +53,10 @@ function Bar() {
     setName = labelSets(entry.sets)[next.setIndex]?.name ?? ''
   }
 
-  const title = resting ? 'Rest' : entry ? (exercise?.name ?? 'Next set') : totals.plannedSets > 0 ? 'All sets done' : 'Workout'
-  const detail = entry
-    ? [resting ? `Next · ${exercise?.name ?? ''}` : null, setName, target].filter(Boolean).join(' · ')
-    : totals.plannedSets > 0
-      ? 'Finish when you are ready'
-      : 'Add an exercise'
+  // The first line is the exercise that is next, resting or not: a long name is cut there, where there is
+  // room for it, and never crowds out the set. The ring says whether it is a rest that is running.
+  const title = entry ? (exercise?.name ?? 'Next set') : resting ? 'Rest' : totals.plannedSets > 0 ? 'All sets done' : 'Workout'
+  const fallback = totals.plannedSets > 0 ? 'Finish when you are ready' : 'Add an exercise'
 
   return (
     <div className="px-3">
@@ -78,8 +76,23 @@ function Bar() {
           </Ring>
         )}
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm leading-[1.15rem] font-semibold text-fg">{title}</span>
-          <span className="tick mt-0.5 block truncate normal-case">{detail}</span>
+          <span data-minibar-title className="block truncate text-sm leading-[1.15rem] font-semibold text-fg">
+            {title}
+          </span>
+          <span data-minibar-detail className="tick mt-0.5 flex min-w-0 normal-case">
+            {entry ? (
+              <>
+                {/* The set keeps its full width; only what it asks for may be cut, at its end. */}
+                <span data-minibar-set className="shrink-0 whitespace-pre">
+                  {[resting ? 'Rest, then' : null, setName].filter(Boolean).join(' ')}
+                  {setName && target ? ' · ' : ''}
+                </span>
+                <span className="min-w-0 truncate">{target}</span>
+              </>
+            ) : (
+              <span className="min-w-0 truncate">{fallback}</span>
+            )}
+          </span>
         </span>
         <span className="flex shrink-0 items-center gap-1.5">
           <span role="timer" aria-hidden className="font-mono text-sm font-medium text-fg">

@@ -1,5 +1,6 @@
 import { PROGRAM_TEMPLATES, type ProgramTemplate } from '@/data/library/programs'
 import type { ExperienceLevel } from '@/data/types'
+import { programTitle } from '@/domain/program'
 import { StatusPill } from '@/ui/StatusPill'
 import { rankPrograms, type Draft, type StartChoice } from './onboarding'
 import { Field, OptionCard } from './parts'
@@ -37,7 +38,7 @@ export function StartStep({ draft, choice, onChoose, runningProgram }: StartStep
         <div role="radiogroup" aria-label="Starting point" className="flex flex-col gap-2.5">
           {runningProgram ? (
             <OptionCard
-              title={`Keep ${runningProgram}`}
+              title={`Keep ${programTitle(runningProgram)}`}
               description="The program that is already running carries on from where it is."
               selected={choice.kind === 'keep'}
               onSelect={() => onChoose({ kind: 'keep' })}
@@ -46,7 +47,7 @@ export function StartStep({ draft, choice, onChoose, runningProgram }: StartStep
           {ranked.map(({ template, recommended, fit }) => (
             <OptionCard
               key={template.id}
-              title={template.name}
+              title={programTitle(template.name)}
               meta={meta(template)}
               description={
                 <>
@@ -66,7 +67,7 @@ export function StartStep({ draft, choice, onChoose, runningProgram }: StartStep
           ))}
           <OptionCard
             title="Empty start"
-            description="No program. Build your own routines, or log sessions as they come."
+            description="No program. Build your own routines, or log workouts as they come."
             selected={choice.kind === 'empty'}
             onSelect={() => onChoose({ kind: 'empty' })}
           />

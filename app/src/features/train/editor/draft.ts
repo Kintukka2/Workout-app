@@ -4,6 +4,7 @@
  */
 import { buildRoutineExercise, buildSetTemplate, defaultSetTargets } from '@/data/builders'
 import type { Exercise, ExerciseMeta, ProgressionRule, Routine, RoutineExercise, SetTemplate } from '@/data/types'
+import { estimateRoutineDuration, planRoutineDurationSec, type RoutineDurationPrefs } from '@/domain/routineDuration'
 
 export interface RoutineDraft {
   name: string
@@ -23,6 +24,31 @@ export function emptyDraft(folderId: string | null = null): RoutineDraft {
 /** True when two drafts would save the same routine. */
 export function sameDraft(a: RoutineDraft, b: RoutineDraft): boolean {
   return JSON.stringify(a) === JSON.stringify(b)
+}
+
+/**
+ * How long the routine in the editor is likely to take, in seconds.
+ *
+ * A new routine goes by its plan. One that has been done goes by what its
+ * workouts took, scaled by how much the edit has lengthened or shortened the
+ * plan: unchanged, it reads exactly as on the routine's own screen, and a set
+ * more moves it by that set's share.
+ *
+ * @param saved the exercises of the routine as stored; `undefined` for a new routine
+ * @param pastDurationsSec how long its recent workouts took, newest first (`routineSessionDurations()`)
+ */
+export function draftDurationSec(
+  draft: readonly RoutineExercise[],
+  saved: readonly RoutineExercise[] | undefined,
+  prefs: RoutineDurationPrefs,
+  pastDurationsSec: readonly number[] = [],
+): number {
+  const plan = planRoutineDurationSec(draft, prefs)
+  if (!saved) return plan
+  const usual = estimateRoutineDuration(saved, prefs, pastDurationsSec)
+  const savedPlan = planRoutineDurationSec(saved, prefs)
+  if (usual.basis !== 'history' || !(savedPlan > 0)) return plan
+  return Math.round(usual.seconds * (plan / savedPlan))
 }
 
 const isWarmup = (set: Pick<SetTemplate, 'type'>): boolean => set.type === 'warmup'

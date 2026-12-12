@@ -6,7 +6,8 @@
  * Storage is SI (kg, metres, seconds). Everything here converts at the edge
  * and nothing reads settings: callers pass the units.
  */
-import type { DistanceUnit, SetType, TrackingType, WeightUnit, WorkoutSet } from '@/data/types'
+import type { DistanceUnit, EquipmentId, ExerciseMeta, SetType, TrackingType, WeightUnit, WorkoutSet } from '@/data/types'
+import { resolveIncrementKg } from '@/domain/progression'
 import { clamp, fromDisplayDistance, fromDisplayWeight, round, roundToStep, toDisplayDistance, toDisplayWeight } from '@/domain/units'
 import { formatNumber, formatTimer, formatWeight } from '@/ui/format'
 
@@ -70,6 +71,24 @@ export interface FieldOptions {
   incrementKg: number
   /** Add the RPE column. */
   showRpe?: boolean
+}
+
+/**
+ * The smallest weight step of an exercise in the logger, kg: the step the
+ * user set for the exercise itself (`ExerciseMeta.incrementKg`, on its page),
+ * else the step of its equipment. It applies to every entry of a workout,
+ * whether it came from a routine or was added on the way.
+ *
+ * @param equipmentStepsKg the user's steps per kind of equipment (`settings.equipment.incrementsKg`)
+ */
+export function weightStepKg(
+  meta: Pick<ExerciseMeta, 'incrementKg'> | undefined,
+  equipment: EquipmentId,
+  equipmentStepsKg: Partial<Record<EquipmentId, number>> | undefined,
+  unit: WeightUnit,
+): number {
+  const own = meta?.incrementKg
+  return own !== undefined && own > 0 ? own : resolveIncrementKg(equipment, equipmentStepsKg, unit)
 }
 
 const EMPTY_CELL = ''

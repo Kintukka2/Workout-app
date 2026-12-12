@@ -1,14 +1,15 @@
 /**
  * Small building blocks shared by the stats screens.
  */
-import { Trophy } from 'lucide-react'
+import { ChevronRight, Trophy } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { MUSCLES, type MuscleId, type RecordType } from '@/data/types'
 import { durationParts } from '@/domain/dates'
 import { STRENGTH_LEVELS } from '@/domain/standards'
 import { STATS_PERIOD_LABELS, STATS_PERIODS, type MuscleVolume, type StatsPeriod } from '@/domain/trainingStats'
 import { WEEKLY_SET_TARGET } from '@/domain/volume'
-import { cn, Delta, formatNumber, Num, SegmentedControl, Skeleton, SkeletonGroup, StatusPill, toneVar, type StatDelta } from '@/ui'
+import { cn, Delta, formatNumber, haptics, Num, SegmentedControl, Skeleton, SkeletonGroup, StatusPill, toneVar, type StatDelta } from '@/ui'
 import { bandScaleMax, formatSets, RECORD_SHORT, VOLUME_STATUS_TEXT } from './text'
 
 // ── Period ─────────────────────────────────────────────────────────────────
@@ -55,6 +56,29 @@ export function Duration({
         </span>
       ))}
     </span>
+  )
+}
+
+/**
+ * A formatted value such as `58.1 kg`, `12 reps` or `1 min 20 s` with its
+ * units set apart: the numbers keep the type of the line they are in, the
+ * units after them go in the small mono `unit` face, in their own case.
+ */
+export function Value({ text }: { text: string }) {
+  // A unit is a run of letters straight after a number, with at most one space between.
+  const pieces = text.split(/(?<=\d)( ?[A-Za-zµ]+)/)
+  return (
+    <>
+      {pieces.map((piece, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="unit ml-1">
+            {piece.trim()}
+          </span>
+        ) : (
+          piece
+        ),
+      )}
+    </>
   )
 }
 
@@ -311,6 +335,20 @@ export function BandLegend({ muscles, className }: { muscles: readonly MuscleVol
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Where a block leads, at the end of its first line: a short name and a chevron, as `SectionHeader` draws its action. */
+export function BlockLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Link
+      to={to}
+      onClick={() => haptics.tap()}
+      className="hit -mr-1 flex shrink-0 items-center gap-0.5 rounded-full py-1 pl-2 text-sm font-medium text-fg-2 active:text-fg"
+    >
+      {children}
+      <ChevronRight aria-hidden className="size-4 text-fg-3" />
+    </Link>
   )
 }
 

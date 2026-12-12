@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import type { Exercise, MuscleId, Settings } from '@/data/types'
 import { MUSCLES } from '@/data/types'
+import { describeDuration, durationParts } from '@/domain/dates'
+import { programTitle } from '@/domain/program'
 import type { MuscleRecovery } from '@/domain/recovery'
 import { useActiveWorkout, useElapsedSec, useNextSet, useWorkoutTotals } from '@/state'
 import { Button } from '@/ui/Button'
@@ -42,8 +44,8 @@ export interface TrainingCardProps {
 }
 
 /**
- * What to do today: the next session with Start, a session in progress with
- * Resume, the session already done, a rest day, or the first step when there
+ * What to do today: the next workout with Start, one in progress with
+ * Resume, the workout already done, a rest day, or the first step when there
  * is no plan yet. Which one is decided by `planToday()`.
  */
 export function TrainingCard({ plan, duration, recovery, exercises, settings }: TrainingCardProps) {
@@ -64,7 +66,7 @@ export function TrainingCard({ plan, duration, recovery, exercises, settings }: 
 
 // ── Starting ───────────────────────────────────────────────────────────────
 
-/** Start a session through the store, then open the logger. Returns the busy flag and the starter. */
+/** Start a workout through the store, then open the logger. Returns the busy flag and the starter. */
 function useStart(): [boolean, (start: () => Promise<boolean>) => void] {
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
@@ -121,11 +123,11 @@ function Train({ next, duration, recovery, exercises }: SessionProps) {
   return (
     <Card variant="raised" padding="lg">
       <CardHead
-        eyebrow={program ? `${program.programName} · Week ${program.week} of ${program.weeks}` : 'Next in rotation'}
+        eyebrow={program ? `${programTitle(program.programName)} · Week ${program.week} of ${program.weeks}` : 'Next in rotation'}
         trailing={
           program?.deload ? (
             <StatusPill tone="cyan" size="sm">
-              Lighter week
+              Deload
             </StatusPill>
           ) : undefined
         }
@@ -134,12 +136,13 @@ function Train({ next, duration, recovery, exercises }: SessionProps) {
       <div className="mt-1.5 flex items-end justify-between gap-3">
         <h2 className="heading min-w-0 truncate text-2xl leading-8">{name}</h2>
         {minutes ? (
-          <span className="tick mb-1.5 flex shrink-0 items-center gap-1">
+          // `unit`, not a caps annotation: minutes keep their case.
+          <span className="unit mb-1.5 flex shrink-0 items-center gap-1">
             <Timer aria-hidden className="size-3.5" />
             <span className="sr-only">About </span>
             <span aria-hidden>≈ </span>
             {minutes}
-            <span className="sr-only">{duration?.basis === 'history' ? ', going by your recent sessions' : ', going by the planned sets and rests'}</span>
+            <span className="sr-only">{duration?.basis === 'history' ? ', going by your recent workouts' : ', going by the planned sets and rests'}</span>
           </span>
         ) : null}
       </div>
@@ -226,13 +229,13 @@ function restCopy(reason: RestReason): { tag: string; title: string; body: strin
       return {
         tag: 'Goal met',
         title: 'Rest day',
-        body: `The week's goal is met: ${reason.sessions} of ${reason.target} ${reason.target === 1 ? 'session' : 'sessions'}. Recovery is where the work turns into progress.`,
+        body: `The week's goal is met: ${reason.sessions} of ${reason.target} training ${reason.target === 1 ? 'day' : 'days'}. Recovery is where the work turns into progress.`,
       }
     case 'low_readiness':
       return {
         tag: 'Low readiness',
         title: 'Rest, or keep it light',
-        body: `Readiness is low today at ${reason.score}. A hard session now costs more than it gives; the plan can wait a day.`,
+        body: `Readiness is low today at ${reason.score}. A hard workout now costs more than it gives; the plan can wait a day.`,
       }
     case 'not_recovered': {
       const muscles = reason.muscles.map(lower)
@@ -241,7 +244,7 @@ function restCopy(reason: RestReason): { tag: string; title: string; body: strin
       return {
         tag: 'Recovering',
         title: 'Rest day',
-        body: `The next session leans on ${names}, which are about ${formatPercent(reason.freshness * 100)} fresh. Give them roughly ${hours} more ${hours === 1 ? 'hour' : 'hours'}.`,
+        body: `The next workout leans on ${names}, which are about ${formatPercent(reason.freshness * 100)} fresh. Give them roughly ${hours} more ${hours === 1 ? 'hour' : 'hours'}.`,
       }
     }
   }
@@ -308,10 +311,10 @@ function Done({ workout, next, settings }: { workout: TodayWorkout; next: NextSe
       />
       <h2 className="heading mt-1.5 truncate text-2xl leading-8">{workout.name}</h2>
 
-      <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-line pt-3">
-        <DoneStat label="Time" value={formatDuration(workout.durationSec)} />
-        <DoneStat label="Sets" value={formatNumber(workout.totals.sets)} />
-        <DoneStat label="Volume" value={formatNumber(convertWeight(workout.totals.volumeKg, unit))} unit={unit} />
+      <dl className="mt-3 flex justify-between gap-x-4 border-t border-line pt-3">
+        <DoneStat label="Time" parts={durationParts(workout.durationSec)} />
+        <DoneStat label="Sets" parts={[{ value: workout.totals.sets }]} />
+        <DoneStat label="Volume" parts={[{ value: convertWeight(workout.totals.volumeKg, unit), unit }]} />
       </dl>
 
       <p className="mt-3 text-sm text-fg-2">
@@ -320,19 +323,24 @@ function Done({ workout, next, settings }: { workout: TodayWorkout; next: NextSe
       </p>
 
       <Button asChild block className="mt-4">
-        <Link to={`/history/${workout.id}`}>View session</Link>
+        <Link to={`/history/${workout.id}`}>View workout</Link>
       </Button>
     </Card>
   )
 }
 
-function DoneStat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+/** One number of the finished workout. Time comes as hours and minutes: each number with its unit. */
+function DoneStat({ label, parts }: { label: string; parts: readonly { value: number; unit?: string }[] }) {
   return (
     <div className="min-w-0">
       <dt className="tick">{label}</dt>
-      <dd className="mt-1 flex items-baseline gap-1">
-        <span className="display text-2xl leading-none text-fg">{value}</span>
-        {unit ? <span className="unit">{unit}</span> : null}
+      <dd className="mt-1 flex items-baseline gap-1.5 whitespace-nowrap">
+        {parts.map((part, i) => (
+          <span key={i} className="flex items-baseline gap-1">
+            <span className="display text-2xl leading-none text-fg">{formatNumber(part.value)}</span>
+            {part.unit ? <span className="unit">{part.unit}</span> : null}
+          </span>
+        ))}
       </dd>
     </div>
   )
@@ -344,7 +352,7 @@ function DoneStat({ label, value, unit }: { label: string; value: string; unit?:
 function Elapsed() {
   const elapsed = useElapsedSec()
   return (
-    <span className="display text-3xl leading-none text-fg tabular-nums" aria-label={`Elapsed ${formatDuration(elapsed, 'long')}`}>
+    <span className="display text-3xl leading-none text-fg tabular-nums" aria-label={`Elapsed ${describeDuration(elapsed)}`}>
       {formatDuration(elapsed, 'clock')}
     </span>
   )
@@ -419,8 +427,8 @@ function NoPlan() {
       <CardHead eyebrow="Today" />
       <h2 className="heading mt-1.5 text-2xl leading-8">No plan yet</h2>
       <p className="mt-1 text-pretty text-sm text-fg-2">
-        Pick a program or build a routine and the next session waits here, with its exercises and how long it takes. Or log a
-        session as it comes.
+        Pick a program or build a routine and the next workout waits here, with its exercises and how long it takes. Or log
+        one as it comes.
       </p>
       <Button
         variant="primary"

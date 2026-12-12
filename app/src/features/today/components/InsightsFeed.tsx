@@ -75,7 +75,7 @@ export function InsightsFeed({ insights, hasHistory }: InsightsFeedProps) {
             body={
               hasHistory
                 ? 'Training, body and fuel are tracking as planned. When a lift stalls, a target slips or a result moves, it shows up here.'
-                : 'Log a few sessions, weigh-ins or meals. What changed, and why it matters, is listed here as the picture fills in.'
+                : 'Log a few workouts, weigh-ins or meals. What changed, and why it matters, is listed here as the picture fills in.'
             }
           />
         </div>

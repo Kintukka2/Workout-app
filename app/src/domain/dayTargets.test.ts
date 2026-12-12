@@ -78,3 +78,18 @@ describe('uniqueWeekdays', () => {
     expect(uniqueWeekdays([5, 1, 1, 7, -1, 2.5, 0])).toEqual([0, 1, 5])
   })
 })
+
+describe('defaultWaterGoalMl', () => {
+  it('is 35 ml per kg, rounded to 50 ml', async () => {
+    const { defaultWaterGoalMl } = await import('./nutrition')
+    expect(defaultWaterGoalMl(82.4)).toBe(2900)
+    expect(defaultWaterGoalMl(60)).toBe(2100)
+  })
+
+  it('falls back to 2.5 litres without a weight', async () => {
+    const { defaultWaterGoalMl } = await import('./nutrition')
+    expect(defaultWaterGoalMl(undefined)).toBe(2500)
+    expect(defaultWaterGoalMl(null)).toBe(2500)
+    expect(defaultWaterGoalMl(0)).toBe(2500)
+  })
+})

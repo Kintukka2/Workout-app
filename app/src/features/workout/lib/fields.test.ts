@@ -1,9 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import { TRACKING_TYPES } from '@/data/types'
-import { columnsFor, describeSet, describeSets, findStep, hasLoad, isTimed, labelSets, padSteps, type FieldOptions } from './fields'
+import { columnsFor, describeSet, describeSets, findStep, hasLoad, isTimed, labelSets, padSteps, weightStepKg, type FieldOptions } from './fields'
 
 const kg: FieldOptions = { units: { weight: 'kg', distance: 'km' }, incrementKg: 2.5 }
 const lb: FieldOptions = { units: { weight: 'lb', distance: 'mi' }, incrementKg: 2.26796185 }
+
+describe('weightStepKg', () => {
+  it('is the step the user set for the exercise itself', () => {
+    expect(weightStepKg({ incrementKg: 1.25 }, 'barbell', undefined, 'kg')).toBe(1.25)
+    // It outranks the step set for the kind of equipment.
+    expect(weightStepKg({ incrementKg: 1.25 }, 'barbell', { barbell: 5 }, 'kg')).toBe(1.25)
+  })
+
+  it('falls back to the step of the equipment', () => {
+    expect(weightStepKg(undefined, 'barbell', undefined, 'kg')).toBe(2.5)
+    expect(weightStepKg({}, 'barbell', { barbell: 5 }, 'kg')).toBe(5)
+    expect(weightStepKg({ incrementKg: 0 }, 'barbell', undefined, 'kg')).toBe(2.5)
+    // Five pounds, in kilograms.
+    expect(weightStepKg(undefined, 'barbell', undefined, 'lb')).toBeCloseTo(2.268, 3)
+  })
+
+  it('becomes the step of the weight field on the pad', () => {
+    const step = weightStepKg({ incrementKg: 1.25 }, 'barbell', undefined, 'kg')
+    const weight = columnsFor('weight_reps', { ...kg, incrementKg: step })[0]
+    expect(weight?.steps[0]?.step).toBe(1.25)
+  })
+})
 
 describe('columnsFor', () => {
   it('gives every tracking type at least one column and a pad stop for each', () => {

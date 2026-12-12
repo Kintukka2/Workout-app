@@ -77,7 +77,7 @@ export function ScheduleStep({ draft, update, equipment, defaults, unit }: Sched
         </div>
       </Field>
 
-      <Field label="Plates you have" hint={unit}>
+      <Field label="Plates you have" unit={unit}>
         <div role="group" aria-label="Plates you have" className="flex flex-wrap gap-2">
           {equipment.plates.map((plate) => (
             <Chip key={plate.weightKg} selected={!missing(plate.weightKg)} onClick={() => togglePlate(plate.weightKg)} className="min-w-13 justify-center font-mono">

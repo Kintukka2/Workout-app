@@ -21,7 +21,7 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 import { onDataReset } from '@/data/events'
 import { ensureLibrary, peekExercise } from '@/data/library'
 import { newId } from '@/data/id'
-import { programsRepo, recordsRepo, routinesRepo, settingsRepo, workoutsRepo } from '@/data/repos'
+import { exercisesRepo, programsRepo, recordsRepo, routinesRepo, settingsRepo, workoutsRepo } from '@/data/repos'
 import type { WorkoutRecordEvent } from '@/data/repos'
 import type {
   E1rmFormulaId,
@@ -192,14 +192,20 @@ export interface ActiveWorkoutState {
   // exercises
   /**
    * Append exercises (what `ExercisePicker` hands to `onPick`). Each gets the
-   * sets of its last session as targets, or three empty sets if it is new.
+   * sets of its last session as targets, or three empty sets if it is new,
+   * and the rest the user set for the exercise (`ExerciseMeta.restSec`), as a
+   * routine entry does when the exercise is added in the editor.
    * Resolves to the ids of the new entries.
    */
   addExercises(exercises: readonly Exercise[]): Promise<string[]>
   removeExercise(id: string): void
   /** Move an entry from one position to another (for drag and drop). */
   moveExercise(fromIndex: number, toIndex: number): void
-  /** Swap an entry for another exercise, keeping its position, set count and superset. */
+  /**
+   * Swap an entry for another exercise, keeping its position, set count and
+   * superset. The new exercise's own rest (`ExerciseMeta.restSec`) takes over;
+   * when it has none, the rest the entry already had stays.
+   */
   replaceExercise(id: string, exercise: Exercise): Promise<void>
   setExerciseNote(id: string, note: string): void
   /** Rest after each working set of an entry, seconds. `undefined` returns to the default. */
@@ -632,13 +638,16 @@ export const useActiveWorkout = create<ActiveWorkoutState>()(
           if (!get().workout) return []
           const built: ActiveExercise[] = []
           for (const exercise of exercises) {
-            const last = await workoutsRepo.lastPerformance(exercise.id)
-            built.push({
+            const [last, meta] = await Promise.all([workoutsRepo.lastPerformance(exercise.id), exercisesRepo.getMeta(exercise.id)])
+            const entry: ActiveExercise = {
               id: newId(),
               exerciseId: exercise.id,
               tracking: exercise.tracking,
               sets: setsFromHistory(exercise.tracking, last),
-            })
+            }
+            // The rest the user keeps for this exercise comes with it, as it does into a routine.
+            if (meta?.restSec !== undefined) entry.restSec = meta.restSec
+            built.push(entry)
           }
           let added: string[] = []
           set((state) => {
@@ -684,7 +693,7 @@ export const useActiveWorkout = create<ActiveWorkoutState>()(
         },
 
         async replaceExercise(id, exercise) {
-          const last = await workoutsRepo.lastPerformance(exercise.id)
+          const [last, meta] = await Promise.all([workoutsRepo.lastPerformance(exercise.id), exercisesRepo.getMeta(exercise.id)])
           set((state) => {
             if (!state.workout) return state
             return {
@@ -696,7 +705,10 @@ export const useActiveWorkout = create<ActiveWorkoutState>()(
                   return blankSet(template.type, template.target)
                 })
                 const { suggestion: _suggestion, ...rest } = current
-                return { ...rest, exerciseId: exercise.id, tracking: exercise.tracking, sets }
+                const next: ActiveExercise = { ...rest, exerciseId: exercise.id, tracking: exercise.tracking, sets }
+                // Its own rest takes over; without one, the rest planned for this place in the workout stays.
+                if (meta?.restSec !== undefined) next.restSec = meta.restSec
+                return next
               }),
             }
           })

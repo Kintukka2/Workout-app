@@ -164,6 +164,66 @@ async function type(keys) {
   for (const name of keys) await key(name).tap()
 }
 
+/**
+ * How a value cell is drawn: its text colour, what is painted behind the text
+ * (every background from the page up, blended), the WCAG contrast between the
+ * two, and the box around it.
+ */
+function look(locator) {
+  return locator.evaluate((element) => {
+    const read = (value) => {
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 1
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+      context.fillStyle = value
+      context.fillRect(0, 0, 1, 1)
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
+      return [r, g, b, a / 255]
+    }
+    const blend = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3])).concat(1)
+    const luminance = (colour) => {
+      const [r, g, b] = colour.map((channel) => {
+        const share = channel / 255
+        return share <= 0.03928 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const hex = (colour) => '#' + colour.slice(0, 3).map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('')
+    const layers = []
+    for (let node = element; node; node = node.parentElement) layers.unshift(getComputedStyle(node).backgroundColor)
+    let behind = [0, 0, 0, 1]
+    for (const layer of layers) behind = blend(read(layer), behind)
+    const style = getComputedStyle(element)
+    const text = blend(read(style.color), behind)
+    const [lighter, darker] = [luminance(text), luminance(behind)].sort((a, b) => b - a)
+    return {
+      text: hex(text),
+      behind: hex(behind),
+      contrast: Math.round(((lighter + 0.05) / (darker + 0.05)) * 100) / 100,
+      filled: read(style.backgroundColor)[3] > 0,
+      border: read(style.borderTopColor)[3] > 0 ? style.borderTopStyle : 'none',
+    }
+  })
+}
+
+/** The Finish button: whether it is the lime primary action yet. */
+function finishButton() {
+  return page.getByRole('button', { name: 'Finish', exact: true }).evaluate((button) => {
+    const box = button.getBoundingClientRect()
+    return { started: button.dataset.started === 'true', lime: getComputedStyle(button).backgroundColor === 'rgb(200, 255, 46)', width: Math.round(box.width * 10) / 10 }
+  })
+}
+
+/** The mini-bar's two lines, and whether either is cut short. */
+function miniBar() {
+  return page.getByRole('link', { name: /Workout in progress/ }).evaluate((bar) => {
+    const cut = (element) => (element ? element.scrollWidth > element.clientWidth : null)
+    const title = bar.querySelector('[data-minibar-title]')
+    const set = bar.querySelector('[data-minibar-set]')
+    return { title: title?.textContent ?? '', titleCut: cut(title), set: set?.textContent ?? '', setCut: cut(set), detail: bar.querySelector('[data-minibar-detail]')?.textContent ?? '' }
+  })
+}
+
 /** Close whatever sheet or pad is open. */
 async function dismiss() {
   await page.keyboard.press('Escape')
@@ -210,6 +270,9 @@ async function demoData() {
   check('the header shows the name', (await page.getByLabel('Workout name').inputValue()) === 'Upper A')
   check('the clock is running', /^\d+:\d\d$/.test(await page.locator('[data-elapsed]').innerText()))
   check('each exercise has a coach line', (await card(0).getByRole('button', { name: /^Coach:/ }).count()) === 1)
+  // With nothing ticked there is nothing to finish: the button waits, plain.
+  const finishAtStart = await finishButton()
+  check('Finish is a plain button until a set is ticked', !finishAtStart.started && !finishAtStart.lime, JSON.stringify(finishAtStart))
   await shot('02-session')
 
   // ── Coach line ──────────────────────────────────────────────────────────────
@@ -284,6 +347,18 @@ async function demoData() {
   const suggested = (await cell(benchRow, 'weightKg').innerText()).trim()
   check('an empty field shows the suggestion as a placeholder', suggested !== '' && (await cell(benchRow, 'weightKg').getAttribute('data-empty')) === 'true', suggested)
 
+  // The numbers the bar is loaded from are for reading: the set to do next at full strength, the later ones at
+  // secondary strength, none in the decoration grey. A suggestion sits in a dashed outline.
+  const nextRow = page.locator('[data-set-id][data-next="true"]')
+  check('one set is marked as the one to do next', (await nextRow.count()) === 1 && (await rows(0).nth(0).getAttribute('data-next')) === 'true')
+  const suggestedNext = { kg: await look(cell(nextRow, 'weightKg')), reps: await look(cell(nextRow, 'reps')) }
+  const suggestedLater = { kg: await look(cell(benchRow, 'weightKg')), reps: await look(cell(benchRow, 'reps')) }
+  console.log(`contrast, set to do next, suggested: kg ${suggestedNext.kg.contrast}:1 (${suggestedNext.kg.text} on ${suggestedNext.kg.behind}), reps ${suggestedNext.reps.contrast}:1`)
+  console.log(`contrast, later open set, suggested: kg ${suggestedLater.kg.contrast}:1 (${suggestedLater.kg.text} on ${suggestedLater.kg.behind}), reps ${suggestedLater.reps.contrast}:1`)
+  check('the set to do next reads at full strength', suggestedNext.kg.text === '#f4f5f2' && suggestedNext.reps.text === '#f4f5f2' && suggestedNext.kg.contrast >= 7 && suggestedNext.reps.contrast >= 7, JSON.stringify(suggestedNext))
+  check('later open sets read at secondary strength, never in the decoration grey', suggestedLater.kg.text === '#a4a8a1' && suggestedLater.reps.text === '#a4a8a1' && suggestedLater.kg.contrast >= 4.5 && suggestedLater.reps.contrast >= 4.5, JSON.stringify(suggestedLater))
+  check('a suggestion sits in a dashed outline', suggestedNext.kg.border === 'dashed' && !suggestedNext.kg.filled && suggestedLater.kg.border === 'dashed' && !suggestedLater.kg.filled, JSON.stringify([suggestedNext.kg, suggestedLater.kg]))
+
   await cell(benchRow, 'weightKg').tap()
   await pad('Weight · Set 1').waitFor()
   await settle(600)
@@ -332,15 +407,32 @@ async function demoData() {
   await type(['8', '7', 'Decimal point', '5'])
   await dismiss()
 
+  // A typed value is a filled field beside the outlined suggestions.
+  const typed = await look(cell(benchRow, 'weightKg'))
+  const stillSuggested = await look(cell(benchRow, 'reps'))
+  console.log(`contrast, typed value: ${typed.contrast}:1 (${typed.text} on ${typed.behind})`)
+  check('a typed value is told from a suggestion by its filled box', typed.filled && typed.border === 'solid' && typed.text === '#f4f5f2' && typed.contrast >= 7 && !stillSuggested.filled && stillSuggested.border === 'dashed', JSON.stringify([typed, stillSuggested]))
+  await shot('07c-typed-and-suggested')
+
   // ── Tick sets: tint, rest timer, placeholders accepted ──────────────────────
 
   for (let i = 0; i < work0; i++) {
     await rows(0).nth(i).getByRole('checkbox').tap()
     await settle(250)
   }
+  // The first tick makes Finish the screen's lime action, without changing its size.
+  await settle(300)
+  const finishStarted = await finishButton()
+  check('the first ticked set turns Finish lime', work0 === 0 || (finishStarted.started && finishStarted.lime && finishStarted.width === finishAtStart.width), JSON.stringify([finishAtStart, finishStarted]))
   await benchRow.getByRole('checkbox').tap()
   await settle(700)
   check('a ticked row is marked done', (await benchRow.getAttribute('data-done')) === 'true')
+  check('and Finish is lime from then on', (await finishButton()).lime)
+  const ticked = await look(cell(benchRow, 'weightKg'))
+  console.log(`contrast, ticked set: ${ticked.contrast}:1 (${ticked.text} on ${ticked.behind})`)
+  check('a ticked set drops its boxes and keeps full strength', ticked.border === 'none' && !ticked.filled && ticked.contrast >= 7, JSON.stringify(ticked))
+  const nowNext = await look(cell(page.locator('[data-set-id][data-next="true"]'), 'weightKg'))
+  check('the next open set takes over as the one at full strength', nowNext.text === '#f4f5f2' && nowNext.contrast >= 7, JSON.stringify(nowNext))
   check('ticking starts the rest timer', await dock.isVisible())
   check('ticking gives a success haptic', await page.evaluate(() => window.__vibrations.some((p) => Array.isArray(p) && p.length === 3)))
   await benchRow.getByRole('button', { name: /^Record:/ }).waitFor()
@@ -364,6 +456,8 @@ async function demoData() {
   await page.getByRole('dialog', { name: 'Rest timer' }).waitFor()
   await settle(900)
   check('the rest sheet shows the ring', await page.getByRole('img', { name: /^Rest, / }).last().isVisible())
+  const restSheet = page.getByRole('dialog', { name: 'Rest timer' })
+  check('the rest sheet words the screen switch as the settings do', (await restSheet.getByRole('switch', { name: 'Keep the screen on' }).count()) === 1 && (await restSheet.getByText('While a workout is open').isVisible()))
   await shot('09-rest-sheet')
   await dismiss()
   await dock.getByRole('button', { name: 'Skip rest' }).tap()
@@ -463,7 +557,7 @@ async function demoData() {
   await page.getByRole('button', { name: /Add note/ }).tap()
   await page.getByRole('dialog', { name: 'Notes' }).waitFor()
   await settle(700)
-  await page.getByRole('textbox', { name: 'This session' }).fill('Straps on the last set.')
+  await page.getByRole('textbox', { name: 'This workout' }).fill('Straps on the last set.')
   await page.getByRole('textbox', { name: 'Pinned' }).fill('Flat back, pull to the hip.')
   await shot('11c-notes')
   await page.getByRole('button', { name: 'Done', exact: true }).tap()
@@ -537,9 +631,9 @@ async function demoData() {
 
   await page.getByRole('button', { name: 'Note', exact: true }).scrollIntoViewIfNeeded()
   await page.getByRole('button', { name: 'Note', exact: true }).tap()
-  await page.getByRole('dialog', { name: 'Session note' }).waitFor()
+  await page.getByRole('dialog', { name: 'Workout note' }).waitFor()
   await settle(700)
-  await page.getByRole('textbox', { name: 'Session note' }).fill('Slept badly, kept it short.')
+  await page.getByRole('textbox', { name: 'Workout note' }).fill('Slept badly, kept it short.')
   await page.getByRole('button', { name: 'Done', exact: true }).tap()
   await settle(700)
   check('the session note is kept with the workout', (await activeWorkout()).note === 'Slept badly, kept it short.')
@@ -602,10 +696,15 @@ async function demoData() {
   const bar = page.getByRole('link', { name: /Workout in progress/ })
   check('the mini-bar shows on other screens', await bar.isVisible())
   check('the mini-bar shows the rest', /Rest/.test(await bar.innerText()), await bar.innerText())
+  // While resting the bar still names the exercise and the set that are next, and the set is never the part that is cut.
+  const resting = await miniBar()
+  check('while resting the mini-bar names the next exercise on its first line', resting.title !== '' && resting.title !== 'Rest' && /\(.+\)$/.test(resting.title), JSON.stringify(resting))
+  check('and the set that is next, in full', /^Rest, then (Set|Warm-up|Drop set) \d+/.test(resting.set) && resting.setCut === false, JSON.stringify(resting))
   await shot('21-minibar-rest')
   await withApp((app) => app.useActiveWorkout.getState().skipRest())
   await settle(500)
   check('the mini-bar shows the next set', /Set \d/.test(await bar.innerText()), await bar.innerText())
+  check('with the same exercise on its first line as while resting', (await miniBar()).title === resting.title)
   await shot('22-minibar')
   await bar.tap()
   await session.waitFor()
@@ -655,7 +754,7 @@ async function demoData() {
   await settle(400)
 
   // Effort and notes are saved with the workout.
-  const slider = page.getByRole('slider', { name: 'Session effort' })
+  const slider = page.getByRole('slider', { name: 'Workout effort' })
   await slider.scrollIntoViewIfNeeded()
   box = await slider.boundingBox()
   const track = await page.locator('[data-vaul-no-drag]').filter({ has: slider }).boundingBox()
@@ -759,6 +858,42 @@ async function emptyDatabase() {
   const pickedNames = await withApp((app, ids) => ids.map((id) => app.exerciseName(id)), workout.exercises.map((e) => e.exerciseId))
   check('the picker adds the chosen exercises in order', pickedNames.length === 2 && pickedNames.join('|') === picked.join('|'), `${pickedNames.join('|')} vs ${picked.join('|')}`)
   await shot('32b-exercises-added')
+
+  // An exercise added on the way brings the rest and the weight step set for it on its own page.
+  await withApp((app) => app.exercisesRepo.setDefaults('barbell-bench-press', { restSec: 195, incrementKg: 1.25 }))
+  await withApp((app) => {
+    const entry = app.useActiveWorkout.getState().workout.exercises.find((e) => e.exerciseId === 'barbell-bench-press')
+    if (entry) app.useActiveWorkout.getState().removeExercise(entry.id)
+  })
+  await page.getByRole('button', { name: 'Add exercise', exact: true }).tap()
+  await pickerRows.first().waitFor()
+  await settle(600)
+  await page.getByLabel('Search exercises').fill('bench press barbell')
+  await settle(500)
+  await pickerRows.first().tap()
+  await page.locator('[data-testid="picker-add"]').tap()
+  await settle(1200)
+  workout = await activeWorkout()
+  const ownBench = workout.exercises.findIndex((e) => e.exerciseId === 'barbell-bench-press')
+  check('an exercise added on the way brings its own rest', ownBench >= 0 && workout.exercises[ownBench].restSec === 195, JSON.stringify(workout.exercises[ownBench]))
+  const ownHeader = ownBench >= 0 ? await card(ownBench).locator('header').innerText() : ''
+  check('and its card shows that rest', /Rest 3:15/i.test(ownHeader), ownHeader.replace(/\n/g, ' '))
+  await cell(rows(ownBench).nth(0), 'weightKg').tap()
+  await pad('Weight · Set 1').waitFor()
+  await settle(500)
+  await type(['6', '0'])
+  await key('Add 1.25').tap()
+  await settle(300)
+  const stepped = (await cell(rows(ownBench).nth(0), 'weightKg').innerText()).trim()
+  check('and steps its weight by its own step', stepped === '61.25', stepped)
+  await shot('32c-own-defaults')
+  await dismiss()
+  // The rest timer runs for it.
+  await rows(ownBench).nth(0).getByRole('checkbox').tap()
+  await settle(600)
+  check('and rests for that long', (await withApp((app) => app.useActiveWorkout.getState().rest?.totalSec)) === 195)
+  await withApp((app) => app.useActiveWorkout.getState().removeExercise(app.useActiveWorkout.getState().workout.exercises.find((e) => e.exerciseId === 'barbell-bench-press').id))
+  await settle(500)
 
   // One of each tracking type, so every kind of row is on screen.
   await withApp(async (app) => {
@@ -990,10 +1125,31 @@ async function emptyDatabase() {
   check('a workout without a routine can be kept as one', routines.length === 1 && routines[0].name === 'First session', JSON.stringify(routines.map((r) => r.name)))
   await shot('41-saved-as-routine')
 
-  // A workout that is not there.
+  // A workout that is not there: what is missing, why, and one plain button to where workouts are.
   await open('/workout/summary/nothing-here')
   check('an unknown workout shows a designed state', await page.getByText('This workout is not here').isVisible())
+  const back = page.locator('.screen-body a')
+  check('with one plain button to History', (await back.count()) === 1 && (await back.getAttribute('href')) === '/history' && (await back.evaluate((node) => getComputedStyle(node).backgroundColor !== 'rgb(200, 255, 46)')))
   await shot('42-summary-missing')
+
+  // The mini-bar with a long exercise name, while resting: the name is cut, the set never is.
+  await withApp(async (app) => {
+    await app.ensureLibrary()
+    const store = app.useActiveWorkout.getState()
+    await store.startEmpty({ name: 'Long names' })
+    await app.useActiveWorkout.getState().addExercises([app.peekExercise('dumbbell-single-arm-overhead-triceps-extension')])
+    const entry = app.useActiveWorkout.getState().workout.exercises[0]
+    for (const set of entry.sets) app.useActiveWorkout.getState().updateSet(entry.id, set.id, { weightKg: 102.5, reps: 12 })
+    app.useActiveWorkout.getState().completeSet(entry.id, entry.sets[0].id)
+  })
+  await open('/train')
+  await page.getByRole('link', { name: /Workout in progress/ }).waitFor()
+  await settle(600)
+  const long = await miniBar()
+  check('a long exercise name is cut on the mini-bar', long.titleCut === true && long.title.startsWith('Single Arm Overhead'), JSON.stringify(long))
+  check('and the set under it never is', long.setCut === false && /^Rest, then Set 2/.test(long.set) && /102\.5 kg × 12$/.test(long.detail), JSON.stringify(long))
+  await shot('43-minibar-long-name')
+  await withApp((app) => app.useActiveWorkout.getState().discard())
 
   // Discard for real, from a fresh session.
   await open('/workout?start=empty')

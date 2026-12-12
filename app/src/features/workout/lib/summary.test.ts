@@ -7,6 +7,8 @@ import {
   exerciseRecap,
   muscleWork,
   previousSession,
+  workoutLength,
+  workoutLengthChange,
   workoutRecap,
   workoutRecords,
 } from './summary'
@@ -122,6 +124,36 @@ describe('comparison with the session before', () => {
   it('leaves the share out when there was nothing before', () => {
     const empty = makeWorkout([makeWorkoutExercise('plank', [makeSet(undefined, undefined, { durationSec: 60 })])], { startedAt: at(2026, 12, 2) }, library)
     expect(compareSessions(current, empty).volumeKg.pct).toBeUndefined()
+  })
+})
+
+describe('the length of a workout', () => {
+  it('is written in whole minutes', () => {
+    expect(workoutLength(3720)).toEqual({ value: 62, unit: 'min' })
+    expect(workoutLength(3749)).toEqual({ value: 62, unit: 'min' })
+    expect(workoutLength(3750)).toEqual({ value: 63, unit: 'min' })
+    expect(workoutLength(90)).toEqual({ value: 2, unit: 'min' })
+  })
+
+  it('is written in seconds under a minute and a half', () => {
+    expect(workoutLength(72)).toEqual({ value: 72, unit: 'sec' })
+    expect(workoutLength(89)).toEqual({ value: 89, unit: 'sec' })
+    expect(workoutLength(0)).toEqual({ value: 0, unit: 'sec' })
+    expect(workoutLength(-5)).toEqual({ value: 0, unit: 'sec' })
+  })
+
+  it('changes by the difference of the numbers shown when both are in the same unit', () => {
+    // 62 min against 61 min, though only 31 seconds apart.
+    expect(workoutLengthChange(3720, 3689)).toEqual({ value: 1, unit: 'min' })
+    expect(workoutLengthChange(3600, 4500)).toEqual({ value: -15, unit: 'min' })
+    expect(workoutLengthChange(72, 65)).toEqual({ value: 7, unit: 'sec' })
+    expect(workoutLengthChange(3600, 3600)).toEqual({ value: 0, unit: 'min' })
+  })
+
+  it('writes the gap between a workout of seconds and one of minutes as a length of its own', () => {
+    expect(workoutLengthChange(72, 3720)).toEqual({ value: -61, unit: 'min' })
+    expect(workoutLengthChange(3720, 72)).toEqual({ value: 61, unit: 'min' })
+    expect(workoutLengthChange(60, 120)).toEqual({ value: -60, unit: 'sec' })
   })
 })
 

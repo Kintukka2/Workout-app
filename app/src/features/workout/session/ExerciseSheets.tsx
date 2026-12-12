@@ -77,7 +77,7 @@ export function ExerciseMenuSheet() {
         <ListRow
           leading={<IconTile size="sm"><StickyNote /></IconTile>}
           title={entry?.note ? 'Edit note' : 'Add note'}
-          subtitle="For this session, or pinned to the exercise"
+          subtitle="For this workout, or pinned to the exercise"
           onClick={() => openSheet({ kind: 'note', entryId })}
         />
         <ListRow
@@ -164,7 +164,7 @@ function NoteForm({ entryId, exerciseId, note }: { entryId: string; exerciseId: 
   return (
     <div className="flex flex-col gap-4 pb-1">
       <TextArea
-        label="This session"
+        label="This workout"
         placeholder="How it felt, a setup detail"
         value={note}
         onChange={(value) => useActiveWorkout.getState().setExerciseNote(entryId, value)}

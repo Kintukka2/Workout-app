@@ -69,7 +69,7 @@ describe('liftInsights', () => {
 
   it('reports a plateau with how long it has lasted', () => {
     const [insight] = liftInsights([lift([98, 100, 99, 99.5, 100, 99, 99.5, 100], 'Back squat', 'barbell-squat')], options)
-    expect(insight).toMatchObject({ kind: 'lift_plateau', tone: 'neutral', title: 'Back squat has stalled for 6 sessions' })
+    expect(insight).toMatchObject({ kind: 'lift_plateau', tone: 'neutral', title: 'Back squat has stalled for 6 workouts' })
     expect(insight?.body).toContain('100 kg')
     expect(insight?.body).toContain('49 days ago')
     expect(insight?.priority).toBe(67)
@@ -271,13 +271,13 @@ describe('streakInsights', () => {
 
   it('warns when every remaining day is needed', () => {
     const [insight] = streakInsights(streak({ thisWeek: 2 }), options)
-    expect(insight).toMatchObject({ kind: 'streak_at_risk', category: 'habit', title: '2 sessions to keep a 7-week streak', priority: 72 })
+    expect(insight).toMatchObject({ kind: 'streak_at_risk', category: 'habit', title: '2 training days to keep a 7-week streak', priority: 72 })
     expect(insight?.body).toContain('2 days left in the week, so every one of them counts.')
   })
 
   it('is gentler with a day to spare', () => {
     const [insight] = streakInsights(streak({ thisWeek: 3 }), options)
-    expect(insight).toMatchObject({ title: '1 session to keep a 7-week streak', priority: 56 })
+    expect(insight).toMatchObject({ title: '1 training day to keep a 7-week streak', priority: 56 })
     expect(insight?.body).toContain('one to spare')
   })
 

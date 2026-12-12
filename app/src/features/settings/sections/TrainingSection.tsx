@@ -116,8 +116,8 @@ export function Component() {
             onChange={(showRpe) => update({ showRpe })}
           />
           <SwitchRow
-            title="Keep the screen awake"
-            subtitle="While a session is running"
+            title="Keep the screen on"
+            subtitle="While a workout is open"
             checked={settings.keepAwake}
             onChange={(keepAwake) => update({ keepAwake })}
           />
@@ -130,7 +130,7 @@ export function Component() {
             onChange={(kind) => update({ defaultProgression: ruleFor(kind, settings.defaultProgression) })}
             options={PROGRESSION_OPTIONS}
             sheetTitle="Default progression"
-            sheetDescription="How next session's targets follow from the last."
+            sheetDescription="How the next workout's targets follow from the last."
           />
           <ChoiceRow
             title="Estimated 1RM"

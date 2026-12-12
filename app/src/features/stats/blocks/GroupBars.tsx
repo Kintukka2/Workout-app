@@ -10,6 +10,11 @@ export interface GroupBarsProps {
   /** Names of the two stretches, for the key: `December`, `November`. */
   label: string
   beforeLabel?: string
+  /**
+   * Colour of the largest bar. `accent` (default) where the bars are the point
+   * of the screen; `neutral` where something else already carries the lime.
+   */
+  lead?: 'accent' | 'neutral'
 }
 
 /**
@@ -17,14 +22,15 @@ export interface GroupBarsProps {
  * first, each with a tick where the stretch before stood. Shares rather than
  * counts: a set works several muscles, so sets per group would add up to more
  * than the sets that were done. Bars on one baseline compare more exactly
- * than a radar when the question is "how much".
+ * than a radar when the question is "how much", and every share is printed.
  */
-export function GroupBars({ balance, before, label, beforeLabel }: GroupBarsProps) {
+export function GroupBars({ balance, before, label, beforeLabel, lead = 'accent' }: GroupBarsProps) {
   const rows = balance
     .map((group) => ({ id: group.group, share: group.share, before: before?.find((b) => b.group === group.group)?.share }))
     .sort((a, b) => b.share - a.share)
   const top = Math.max(0.01, ...rows.map((r) => Math.max(r.share, r.before ?? 0)))
   const at = (share: number) => `${(share / top) * 100}%`
+  const leadColor = lead === 'accent' ? 'var(--color-accent)' : 'var(--color-fg)'
 
   return (
     <div data-block="group-bars">
@@ -43,7 +49,7 @@ export function GroupBars({ balance, before, label, beforeLabel }: GroupBarsProp
                 className="absolute top-1/2 left-0 h-2 origin-left -translate-y-1/2 animate-grow-x rounded-r-[4px] transition-[width] duration-(--dur-spring) ease-spring"
                 style={{
                   width: at(row.share),
-                  background: i === 0 ? 'var(--color-accent)' : 'rgb(255 255 255 / 0.2)',
+                  background: i === 0 ? leadColor : 'rgb(255 255 255 / 0.2)',
                   animationDelay: `${i * 24}ms`,
                 }}
               />
@@ -54,7 +60,9 @@ export function GroupBars({ balance, before, label, beforeLabel }: GroupBarsProp
                 />
               ) : null}
             </span>
-            <span className="w-11 shrink-0 text-right font-mono text-xs font-medium text-fg tabular-nums">{formatPercent(row.share * 100)}</span>
+            <span data-col="group-share" className="w-11 shrink-0 text-right font-mono text-xs font-medium text-fg tabular-nums">
+              {formatPercent(row.share * 100)}
+            </span>
           </li>
         ))}
       </ul>

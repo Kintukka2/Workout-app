@@ -17,7 +17,7 @@ import { Sheet } from '@/ui/Sheet'
 import { Stepper } from '@/ui/Stepper'
 import { TextArea } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
-import { TRACKING_LABELS, usesWeight } from './labels'
+import { CATEGORY_LABELS, TRACKING_LABELS, usesWeight } from './labels'
 import { exerciseFrames } from './media'
 import { MediaLoop } from './MediaLoop'
 import { exerciseLevels, muscleNames } from './muscles'
@@ -46,6 +46,7 @@ export function ExerciseAbout({ exercise, meta }: ExerciseAboutProps) {
   const unit = settings.units.weight
   const equipmentStepKg = resolveIncrementKg(exercise.equipment, settings.equipment.incrementsKg, unit)
   const facts = [
+    exercise.isCustom ? 'Custom' : CATEGORY_LABELS[exercise.category],
     exercise.mechanics ? titleCase(exercise.mechanics) : undefined,
     exercise.force ? titleCase(exercise.force) : undefined,
     exercise.level ? titleCase(exercise.level) : undefined,
@@ -174,7 +175,7 @@ export function ExerciseAbout({ exercise, meta }: ExerciseAboutProps) {
             />
           ) : null}
         </List>
-        <p className="mt-2 px-1 text-xs text-pretty text-fg-2">Applied when this exercise is added to a routine. Routines that already hold it keep their own values.</p>
+        <p className="mt-2 px-1 text-xs text-pretty text-fg-2">Applied when this exercise is added to a routine or to a workout under way. Routines that already hold it keep their own values.</p>
       </section>
 
       <List>

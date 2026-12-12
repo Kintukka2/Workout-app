@@ -37,10 +37,10 @@ interface Guide {
 }
 
 const CSV_BRINGS = [
-  'Every session with its sets: weight, reps, RPE, time and distance',
+  'Every workout with its sets: weight, reps, RPE, time and distance',
   'Warm-up, drop and failure sets, and your notes',
   'Exercise names matched to the library. You decide the rest.',
-  'Sessions already here are skipped, so a newer export can be added later',
+  'Workouts already here are skipped, so a newer export can be added later',
 ]
 
 const GUIDES: Record<ImportFileKind, Guide> = {
@@ -233,7 +233,7 @@ export function Component() {
           </Card>
 
           <section aria-labelledby="import-brings">
-            <h2 id="import-brings" className="eyebrow mb-2.5 px-1">
+            <h2 id="import-brings" className="eyebrow mb-2.5">
               What comes across
             </h2>
             <Card padding="none">
@@ -249,7 +249,7 @@ export function Component() {
             <p className="mt-2.5 px-1 text-pretty text-xs leading-[1.5] text-fg-2">
               {kind === 'backup'
                 ? 'You will see what the file holds, and choose between replacing and merging, before anything changes.'
-                : 'You will see the sessions, the date range and every exercise name before anything is written.'}
+                : 'You will see the workouts, the date range and every exercise name before anything is written.'}
             </p>
           </section>
         </Groups>

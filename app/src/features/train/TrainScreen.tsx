@@ -32,6 +32,9 @@ const isTab = (value: string | null): value is TrainTab => TABS.some((tab) => ta
 /** Height of the pinned tab list, in pixels: what the library pins itself under. */
 const TAB_LIST_HEIGHT = 49
 
+/** How long a tab chosen from the pinned list is held in place while its content arrives, in milliseconds. */
+const SETTLE_MS = 600
+
 /**
  * `/train`: what to do next, then routines, programs and the exercise library
  * as tabs. `/train?tab=programs` (or `exercises`, `routines`) opens on a tab.
@@ -107,8 +110,27 @@ export function Component() {
   useLayoutEffect(() => {
     if (!pinned.current) return
     pinned.current = false
-    const offset = pinOffset()
-    if (scrollRef.current && offset !== undefined) scrollRef.current.scrollTop = offset
+    const scroller = scrollRef.current
+    if (!scroller) return
+    const place = () => {
+      const offset = pinOffset()
+      if (offset !== undefined) scroller.scrollTop = offset
+    }
+    place()
+    // The tab's content is rendered a moment after the switch, and the lead card above changes size:
+    // hold the place until both have settled, or the screen is touched.
+    const observer = new ResizeObserver(place)
+    for (const child of Array.from(scroller.children)) observer.observe(child)
+    const stop = () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      scroller.removeEventListener('pointerdown', stop)
+      scroller.removeEventListener('wheel', stop)
+    }
+    const timer = window.setTimeout(stop, SETTLE_MS)
+    scroller.addEventListener('pointerdown', stop, { passive: true })
+    scroller.addEventListener('wheel', stop, { passive: true })
+    return stop
   }, [current])
 
   return (
@@ -118,19 +140,22 @@ export function Component() {
       scrollRef={scrollRef}
     >
       <div ref={leadRef}>
-        <div key={compact ? 'line' : 'card'} className="animate-fade-in">
-          <NextUpCard routines={routines} workouts={workouts} session={programDay} starter={starter} compact={compact} />
-          {routines && routines.length > 0 && !workoutActive && !compact ? (
-            <Button
-              block
-              className="mt-3"
-              leading={<Plus className="size-5" />}
-              loading={starter.starting === 'empty'}
-              onClick={() => void starter.startEmpty()}
-            >
-              Start empty workout
-            </Button>
-          ) : null}
+        {/* This box stays mounted: it is what the height transition measures. */}
+        <div>
+          <div key={compact ? 'line' : 'card'} className="animate-fade-in">
+            <NextUpCard routines={routines} workouts={workouts} session={programDay} starter={starter} compact={compact} />
+            {routines && routines.length > 0 && !workoutActive && !compact ? (
+              <Button
+                block
+                className="mt-3"
+                leading={<Plus className="size-5" />}
+                loading={starter.starting === 'empty'}
+                onClick={() => void starter.startEmpty()}
+              >
+                Start empty workout
+              </Button>
+            ) : null}
+          </div>
         </div>
       </div>
 

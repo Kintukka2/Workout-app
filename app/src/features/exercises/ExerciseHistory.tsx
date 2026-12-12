@@ -15,12 +15,12 @@ import { usesWeight } from './labels'
 
 export interface ExerciseHistoryProps {
   exercise: Exercise
-  /** Every session, newest first; `undefined` while loading. */
+  /** Every workout the exercise was part of, newest first; `undefined` while loading. */
   history: ExerciseHistoryEntry[] | undefined
   fmt: SetFormatters
 }
 
-/** Sessions rendered at first, and added each time the end of the list comes into view. */
+/** Workouts rendered at first, and added each time the end of the list comes into view. */
 const PAGE = 20
 
 const RECORD_SHORT: Record<SetRecordType, string> = {
@@ -32,7 +32,7 @@ const RECORD_SHORT: Record<SetRecordType, string> = {
   distance: 'Distance',
 }
 
-/** Every past session of the exercise with its sets, newest first. Each opens its workout. */
+/** Every past workout with the exercise and its sets in it, newest first. Each opens its workout. */
 export function ExerciseHistory({ exercise, history, fmt }: ExerciseHistoryProps) {
   const [shown, setShown] = useState(PAGE)
   const sentinel = useRef<HTMLDivElement>(null)
@@ -67,7 +67,7 @@ export function ExerciseHistory({ exercise, history, fmt }: ExerciseHistoryProps
       <EmptyState
         size="page"
         icon={<HistoryIcon />}
-        title="No sessions yet"
+        title="No workouts yet"
         body="Every workout that includes this exercise shows up here with its sets, newest first."
         className="min-h-[46dvh]"
       />
@@ -76,7 +76,7 @@ export function ExerciseHistory({ exercise, history, fmt }: ExerciseHistoryProps
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="tick">{formatCount(history.length, 'session')}</p>
+      <p className="tick">{formatCount(history.length, 'workout')}</p>
       {history.slice(0, shown).map((entry) => (
         <SessionCard key={entry.workoutId} entry={entry} exercise={exercise} fmt={fmt} />
       ))}
@@ -124,7 +124,7 @@ function SessionCard({ entry, exercise, fmt }: { entry: ExerciseHistoryEntry; ex
         </div>
         {entry.deload ? (
           <StatusPill size="sm" dot={false}>
-            Lighter
+            Deload
           </StatusPill>
         ) : summary ? (
           <div className="shrink-0 text-right">
@@ -148,7 +148,7 @@ function SessionCard({ entry, exercise, fmt }: { entry: ExerciseHistoryEntry; ex
             <span className="min-w-0 flex-1 truncate text-base text-fg">{setText(set, tracking, fmt)}</span>
             {set.rpe !== undefined ? <span className="tick shrink-0">RPE {set.rpe}</span> : null}
             {set.prs && set.prs.length > 0 ? (
-              <StatusPill tone="mint" size="sm" icon={<Trophy />}>
+              <StatusPill tone="accent" size="sm" icon={<Trophy />}>
                 {set.prs.length === 1 ? `${RECORD_SHORT[set.prs[0] as SetRecordType]} PR` : `${set.prs.length} PRs`}
               </StatusPill>
             ) : null}

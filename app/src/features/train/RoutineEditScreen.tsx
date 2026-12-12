@@ -2,11 +2,12 @@ import { ClipboardList, Dumbbell, Plus } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useBlocker, useNavigate, useParams, useSearchParams } from 'react-router'
 import { newId } from '@/data/db'
-import { useFolders, useRoutine, useSettings } from '@/data/hooks'
+import { useFolders, useRoutine, useSettings, useWorkouts } from '@/data/hooks'
 import { useExerciseMap, useExerciseMetaMap } from '@/data/library'
 import { RecordNotFoundError, routinesRepo } from '@/data/repos'
 import type { Exercise, ProgressionRule, Routine, RoutineExercise } from '@/data/types'
-import { formatDurationEstimate, planRoutineDurationSec } from '@/domain/routineDuration'
+import { addDays } from '@/domain/dates'
+import { formatDurationEstimate, ROUTINE_HISTORY_DAYS, routineSessionDurations } from '@/domain/routineDuration'
 import { ExercisePicker } from '@/features/exercises/ExercisePicker'
 import { Button } from '@/ui/Button'
 import { confirm } from '@/ui/confirm'
@@ -19,7 +20,8 @@ import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { SortableItem, SortableList } from '@/ui/Sortable'
 import { TextArea, TextField } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
-import { draftOf, emptyDraft, entryFor, sameDraft, withEntry, withField, withoutSet, type RoutineDraft } from './editor/draft'
+import { useToday } from '@/ui/useToday'
+import { draftDurationSec, draftOf, emptyDraft, entryFor, sameDraft, withEntry, withField, withoutSet, type RoutineDraft } from './editor/draft'
 import { ExerciseEditorCard } from './editor/ExerciseEditorCard'
 import { ProgressionSheet } from './editor/ProgressionSheet'
 import { RestSheet } from './editor/RestSheet'
@@ -79,6 +81,9 @@ type Panel =
 
 /** How long a sheet takes to leave: a set is removed from the table once its sheet is out of the way. */
 const SHEET_EXIT_MS = 240
+
+/** Stands in for the id of a routine that is not stored yet: no workout was started from it. */
+const NO_ROUTINE = 'new'
 
 function Editor({ routine, folderId }: { routine: Routine | null; folderId: string | null }) {
   const navigate = useNavigate()
@@ -188,11 +193,18 @@ function Editor({ routine, folderId }: { routine: Routine | null; folderId: stri
 
   const letters = useMemo(() => supersetLetters(draft.exercises), [draft.exercises])
   const sets = countSets(draft.exercises)
-  // The plan alone: a routine being edited is not the one its past workouts were timed on.
-  const duration = planRoutineDurationSec(draft.exercises, {
-    defaultRestSec: settings.restTimer.defaultSec,
-    warmupRestSec: settings.restTimer.warmupSec,
-  })
+  // How long the routine's workouts took, to judge the edit by. A new routine has none and goes by its plan.
+  const today = useToday()
+  const sessions = useWorkouts({ routineId: routine?.id ?? NO_ROUTINE, from: addDays(today, -ROUTINE_HISTORY_DAYS) })
+  const duration = useMemo(() => {
+    if (routine && sessions === undefined) return undefined
+    return draftDurationSec(
+      draft.exercises,
+      routine?.exercises,
+      { defaultRestSec: settings.restTimer.defaultSec, warmupRestSec: settings.restTimer.warmupSec },
+      routine && sessions ? routineSessionDurations(sessions, routine.id) : [],
+    )
+  }, [draft.exercises, routine, sessions, settings.restTimer.defaultSec, settings.restTimer.warmupSec])
 
   const panelEntry = panel ? draft.exercises.find((entry) => entry.id === panel.entryId) : undefined
   const panelExercise = panelEntry ? index.get(panelEntry.exerciseId) : undefined
@@ -247,7 +259,7 @@ function Editor({ routine, folderId }: { routine: Routine | null; folderId: stri
               <span className="tick">
                 {formatCount(sets.working, 'set')}
                 {/* The estimate keeps its own case: `min` is a unit. */}
-                {sets.working > 0 ? <> · <span className="normal-case">{formatDurationEstimate(duration)}</span></> : null}
+                {sets.working > 0 && duration !== undefined ? <> · <span className="normal-case">{formatDurationEstimate(duration)}</span></> : null}
               </span>
             ) : null}
           </div>

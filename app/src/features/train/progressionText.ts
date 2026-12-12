@@ -84,7 +84,7 @@ export function describeRule(rule: ProgressionRule, context: RuleContext): strin
   }
 
   if (rule.kind === 'rpe' && !assisted) {
-    return `Sets the weight so your working sets land at RPE ${rule.targetRpe}, moving at most ${percent(rule.maxStepPct ?? 0.1)} a workout.`
+    return `Sets the weight so your working sets land at RPE ${rule.targetRpe}, moving at most ${percent(rule.maxStepPct ?? 0.1)} from one workout to the next.`
   }
 
   const double = rule.kind === 'double' ? rule : { kind: 'double' as const }

@@ -1,9 +1,10 @@
 import { Clock, Layers, StickyNote, Trophy, Weight } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Exercise, UnitPrefs, Workout } from '@/data/types'
+import { describeDuration } from '@/domain/dates'
 import { bestSet } from '@/domain/trainingStats'
 import { isWorkingSet } from '@/domain/volume'
-import { formatCount, formatDate, formatDuration, formatNumber, formatTime, haptics, StatusPill } from '@/ui'
+import { formatCount, formatDate, formatNumber, formatTime, haptics, StatusPill } from '@/ui'
 import { formatSet, formatVolume } from './text'
 
 /** Exercises listed on a card before the rest are folded into a count. */
@@ -20,7 +21,8 @@ export interface WorkoutCardProps {
 
 /**
  * One past workout: name, when, how long, how much, records, and the best
- * set of each exercise. Opens the full session.
+ * set of each exercise. Opens the workout in full. Records are marked in
+ * off-white: a history holds hundreds of them.
  */
 export function WorkoutCard({ workout, index, units, formula, hour12 }: WorkoutCardProps) {
   const entries = workout.exercises.filter((entry) => entry.sets.some((set) => set.done))
@@ -44,8 +46,9 @@ export function WorkoutCard({ workout, index, units, formula, hour12 }: WorkoutC
         <div className="flex shrink-0 items-center gap-1.5">
           {workout.deload ? <StatusPill size="sm" dot={false}>Deload</StatusPill> : null}
           {workout.totals.prs > 0 ? (
-            <StatusPill tone="accent" size="sm" icon={<Trophy />}>
+            <StatusPill size="sm" icon={<Trophy />}>
               <span data-card-records={workout.totals.prs}>{formatNumber(workout.totals.prs)}</span>
+              <span className="sr-only">{workout.totals.prs === 1 ? ' record' : ' records'}</span>
             </StatusPill>
           ) : null}
         </div>
@@ -55,7 +58,7 @@ export function WorkoutCard({ workout, index, units, formula, hour12 }: WorkoutC
         <div className="flex items-center gap-1.5">
           <Clock aria-hidden />
           <dt className="sr-only">Duration</dt>
-          <dd>{formatDuration(workout.durationSec)}</dd>
+          <dd>{describeDuration(workout.durationSec)}</dd>
         </div>
         <div className="flex items-center gap-1.5">
           <Weight aria-hidden />

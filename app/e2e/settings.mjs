@@ -167,6 +167,11 @@ if (runs('sections')) {
   await page.waitForURL('**/settings/units')
   await settle(700)
   await shot('02-units-metric')
+  // A unit keeps its case on its own toggle: kJ is not KJ. `innerText` is the text as drawn, upper-casing included.
+  const drawn = async (name) => (await page.getByRole('radiogroup', { name }).innerText()).replace(/\s+/g, ' ').trim()
+  const toggles = [await drawn('Weight'), await drawn('Length'), await drawn('Distance'), await drawn('Energy'), await drawn('Water')].join(' | ')
+  check('unit toggles show units in their own case', toggles === 'kg lb | cm in | km mi | kcal kJ | ml fl oz', toggles)
+  check('section headings start at the page gutter', (await page.locator('h2.eyebrow').first().boundingBox())?.x === 20, String((await page.locator('h2.eyebrow').first().boundingBox())?.x))
   await page.getByRole('radiogroup', { name: 'Weight' }).getByRole('radio', { name: 'lb' }).tap()
   await page.getByRole('radiogroup', { name: 'Length' }).getByRole('radio', { name: 'in' }).tap()
   await page.getByRole('radiogroup', { name: 'Clock' }).getByRole('radio', { name: '12h' }).tap()
@@ -201,7 +206,7 @@ if (runs('sections')) {
   await settle(500)
   await page.getByRole('checkbox', { name: /Build muscle/ }).tap()
   await page.getByRole('checkbox', { name: /Get stronger/ }).tap()
-  await page.getByRole('button', { name: 'Increase Sessions a week' }).tap()
+  await page.getByRole('button', { name: 'Increase Workouts a week' }).tap()
   await page.getByLabel('Name').fill('Sam')
   await page.getByLabel('Name').blur()
   await settle(600)
@@ -209,12 +214,14 @@ if (runs('sections')) {
   check('profile is stored', stored.profile.sex === 'male' && stored.profile.birthYear === 1994 && stored.profile.experience === 'intermediate')
   check('height from feet and inches', Math.abs(stored.profile.heightCm - 180.3) < 0.2, String(stored.profile.heightCm))
   check('goals keep their order', stored.profile.goals.join(',') === 'hypertrophy,strength', stored.profile.goals.join(','))
-  check('sessions a week stepped', stored.profile.trainingDaysPerWeek === 4)
+  check('workouts a week stepped', stored.profile.trainingDaysPerWeek === 4)
   check('name saved on blur', stored.profile.name === 'Sam')
   await fullShot('06-profile-filled')
 
   // Training: rest times, RPE off, a weight step, then the plate inventory.
   await open('/settings/training')
+  // The same words as the switch in the workout's own sheet.
+  check('the wake setting is worded as in the workout sheet', (await page.getByRole('switch', { name: 'Keep the screen on While a workout is open' }).count()) === 1)
   await page.getByRole('button', { name: /Working sets/ }).tap()
   await settle(500)
   await sheet().getByRole('button', { name: '3:00', exact: true }).tap()
@@ -368,7 +375,8 @@ if (runs('sections')) {
   await fullShot('14c-install-done')
 
   await open('/settings/nowhere')
-  check('unknown section says so', await page.getByText('There is no such section').isVisible())
+  check('unknown section says so', await page.getByText('This section is not here').isVisible())
+  check('and offers the way back to Settings, not in lime', await page.getByRole('link', { name: 'All settings' }).evaluate((el) => !getComputedStyle(el).backgroundColor.includes('200, 255, 46')))
   await shot('15-unknown-section')
 }
 
@@ -441,9 +449,9 @@ if (runs('import')) {
   await fullShot('26-import-strong-mapped')
 
   const commit = page.getByTestId('import-commit')
-  check('the button names the number of sessions', (await commit.innerText()) === `Import ${strong.sessions} sessions`, await commit.innerText())
+  check('the button names the number of workouts', (await commit.innerText()) === `Import ${strong.sessions} workouts`, await commit.innerText())
   await commit.tap()
-  await page.getByText('Writing sessions and rebuilding records').waitFor()
+  await page.getByText('Writing workouts and rebuilding records').waitFor()
   await shot('27-import-working')
   await page.getByTestId('import-summary').waitFor()
   await settle(900)

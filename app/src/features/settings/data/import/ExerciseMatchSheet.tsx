@@ -95,7 +95,7 @@ export function ExerciseMatchSheet({ row, onClose, customPreview, onDecide }: Ex
       open={row !== null}
       onOpenChange={(open) => !open && onClose()}
       title="Which exercise is this?"
-      description={shown ? `“${shown.name}” · ${formatCount(shown.sets, 'set')} in ${formatCount(shown.sessions, 'session')}` : undefined}
+      description={shown ? `“${shown.name}” · ${formatCount(shown.sets, 'set')} in ${formatCount(shown.sessions, 'workout')}` : undefined}
       size="full"
       padded={false}
     >

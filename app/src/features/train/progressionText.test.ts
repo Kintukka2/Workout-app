@@ -34,16 +34,16 @@ describe('describeRule', () => {
 
   it('explains linear progression with its deload', () => {
     expect(describeRule({ kind: 'linear' }, context({ sets: sets(5, 5) }))).toBe(
-      'Add 2.5 kg after every session where each set reaches 5. 3 misses in a row: deload 10%.',
+      'Add 2.5 kg after every workout where each set reaches 5. 3 misses in a row: deload 10%.',
     )
     expect(describeRule({ kind: 'linear', incrementKg: 5, failuresBeforeDeload: 2, deloadPct: 0.15 }, context({ sets: sets(5, 5) }))).toBe(
-      'Add 5 kg after every session where each set reaches 5. 2 misses in a row: deload 15%.',
+      'Add 5 kg after every workout where each set reaches 5. 2 misses in a row: deload 15%.',
     )
   })
 
   it('explains the RPE rule', () => {
     expect(describeRule({ kind: 'rpe', targetRpe: 8 }, context())).toBe(
-      'Sets the weight so your working sets land at RPE 8, moving at most 10% a session.',
+      'Sets the weight so your working sets land at RPE 8, moving at most 10% from one workout to the next.',
     )
   })
 

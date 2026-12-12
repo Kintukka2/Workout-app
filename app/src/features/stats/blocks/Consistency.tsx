@@ -66,12 +66,11 @@ export const ConsistencyBlock = memo(function ConsistencyBlock({ data }: { data:
           </span>
         </div>
         <div aria-hidden className="flex shrink-0 items-center gap-1.5">
-          <span className="tick mr-0.5">Fewer sets</span>
           <span className="size-2 rounded-full bg-white/7" />
           {LEVELS.map((level) => (
             <span key={level} className="size-2 rounded-full" style={{ background: toneVar.neutral, opacity: level }} />
           ))}
-          <span className="tick ml-0.5">More</span>
+          <span className="tick ml-0.5">More sets</span>
         </div>
       </div>
 

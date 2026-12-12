@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ExerciseHistoryEntry, WorkoutSet } from '@/data/types'
 import { at, makeSet } from '@/test/factories'
-import { chartSeries, rangeStart, repMaxRows, setText } from './history'
+import { chartSeries, rangeStart, repMaxRows, setText, toChartRange } from './history'
 
 const fmt = {
   weight: (kg: number) => `${kg} kg`,
@@ -86,11 +86,37 @@ describe('chartSeries', () => {
 })
 
 describe('rangeStart', () => {
-  it('goes back the length of the range, or not at all', () => {
-    const now = at(2026, 6, 30)
+  it('goes back whole days, today included, or not at all', () => {
+    const now = at(2026, 6, 30, 18, 45)
     expect(rangeStart('all', now)).toBeUndefined()
-    expect(rangeStart('3m', now)).toBe(now - 91 * 86_400_000)
-    expect(rangeStart('1y', now)).toBe(now - 365 * 86_400_000)
+    // 12 weeks: today and the 83 days before it, from midnight.
+    expect(rangeStart('12w', now)).toBe(at(2026, 4, 8, 0))
+    expect(rangeStart('6m', now)).toBe(at(2025, 12, 31, 0))
+    expect(rangeStart('1y', now)).toBe(at(2025, 7, 2, 0))
+  })
+
+  it('takes in a workout from the first morning of the range, and not one from the evening before', () => {
+    const now = at(2026, 6, 30, 7)
+    const start = rangeStart('12w', now) as number
+    expect(at(2026, 4, 8, 6)).toBeGreaterThanOrEqual(start)
+    expect(at(2026, 4, 7, 22)).toBeLessThan(start)
+  })
+})
+
+describe('toChartRange', () => {
+  it('keeps a range that is offered', () => {
+    expect(toChartRange('12w')).toBe('12w')
+    expect(toChartRange('all')).toBe('all')
+  })
+
+  it('reads the three months this screen used to offer as twelve weeks', () => {
+    expect(toChartRange('3m')).toBe('12w')
+  })
+
+  it('falls back for anything else', () => {
+    expect(toChartRange('2y')).toBe('6m')
+    expect(toChartRange(undefined)).toBe('6m')
+    expect(toChartRange(null, 'all')).toBe('all')
   })
 })
 

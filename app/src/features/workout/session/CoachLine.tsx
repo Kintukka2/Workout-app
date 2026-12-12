@@ -12,15 +12,18 @@ import { spring } from '@/ui/motion'
 import { describeSet, describeSets, kindOf, type ColumnDef, type SessionUnits } from '../lib/fields'
 import { applyTargets, canApplyTargets } from '../lib/session'
 
-/** How each suggestion is named. A step forward reads in mint, the hue of positive change. */
+/**
+ * How each suggestion is named, in the words the routine screen uses for the
+ * same suggestion. A step forward reads in mint, the hue of positive change.
+ */
 const ACTIONS: Record<ProgressionAction, { label: string; icon: LucideIcon; forward?: boolean }> = {
-  start: { label: 'First session', icon: Flag },
+  start: { label: 'First time', icon: Flag },
   add_weight: { label: 'Add weight', icon: TrendingUp, forward: true },
   add_reps: { label: 'Add reps', icon: TrendingUp, forward: true },
   add_set: { label: 'Add a set', icon: TrendingUp, forward: true },
   add_time: { label: 'Add time', icon: TrendingUp, forward: true },
   repeat: { label: 'Repeat', icon: Repeat2 },
-  reduce: { label: 'Ease off', icon: TrendingDown },
+  reduce: { label: 'Reduce', icon: TrendingDown },
   deload: { label: 'Deload', icon: TrendingDown },
 }
 

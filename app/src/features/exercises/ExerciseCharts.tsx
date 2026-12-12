@@ -14,27 +14,29 @@ import { Skeleton, SkeletonGroup } from '@/ui/Skeleton'
 import { Delta } from '@/ui/Stat'
 import { StatusPill } from '@/ui/StatusPill'
 import type { Tone } from '@/ui/tone'
-import { CHART_RANGES, chartSeries, rangeStart, type ChartRange, type ChartSeries, type SeriesUnit } from './history'
+import { CHART_RANGES, chartSeries, rangeStart, toChartRange, type ChartRange, type ChartSeries, type SeriesUnit } from './history'
 
 export interface ExerciseChartsProps {
   exercise: Exercise
-  /** Every session, newest first; `undefined` while loading. */
+  /** Every workout the exercise was part of, newest first; `undefined` while loading. */
   history: ExerciseHistoryEntry[] | undefined
 }
 
+/** The same words and hues as the exercise's page in Stats: a plateau is one to watch (amber), a slide an alert (coral). */
 const PLATEAU_LABELS: Record<Exclude<PlateauStatus, 'insufficient_data'>, { label: string; tone: Tone }> = {
   progressing: { label: 'Progressing', tone: 'mint' },
-  plateau: { label: 'Plateau', tone: 'neutral' },
-  regressing: { label: 'Slipping', tone: 'amber' },
+  plateau: { label: 'Plateau', tone: 'amber' },
+  regressing: { label: 'Slipping', tone: 'coral' },
 }
 
 /**
  * How the exercise has moved over time: its headline measure in lime (the
  * estimated 1RM for a lift) and the supporting ones in grey, over a range the
- * user picks. Lighter sessions are left out.
+ * user picks. Deload workouts are left out.
  */
 export function ExerciseCharts({ exercise, history }: ExerciseChartsProps) {
-  const [range, setRange] = useUiPref<ChartRange>('exercises.chartRange', '6m')
+  const [stored, setRange] = useUiPref<ChartRange>('exercises.chartRange', '6m')
+  const range = toChartRange(stored)
   // Fixed while the tab is open, so the range does not creep as time passes.
   const [now] = useState(() => Date.now())
 
@@ -64,25 +66,25 @@ export function ExerciseCharts({ exercise, history }: ExerciseChartsProps) {
       <EmptyState
         size="page"
         icon={<ChartSpline />}
-        title="No sessions to chart"
+        title="No workouts to chart"
         body="Once this exercise has been logged a few times, its progress is drawn here."
         className="min-h-[46dvh]"
       />
     )
   }
 
-  const sessions = series[0]?.points.length ?? 0
+  const workouts = series[0]?.points.length ?? 0
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
-        <span className="tick">{formatCount(sessions, 'session')} in range</span>
+        <span className="tick">{formatCount(workouts, 'workout')} in range</span>
         <SegmentedControl label="Chart range" size="sm" mono value={range} onChange={setRange} options={CHART_RANGES} />
       </div>
 
       {series.length === 0 ? (
         <Card>
-          <EmptyState title="Nothing in this range" body="No sessions fall inside it. Try a longer range." />
+          <EmptyState title="Nothing in this range" body="No workouts fall inside it. Try a longer range." />
         </Card>
       ) : (
         series.map((item, index) => (
@@ -149,7 +151,7 @@ function SeriesCard({ series, hero, name, children }: SeriesCardProps) {
 
       {data.length >= 2 ? (
         <Chart
-          label={`${series.title} of ${name} per session`}
+          label={`${series.title} of ${name} per workout`}
           data={data}
           height={hero ? 188 : 132}
           tone={hero ? 'accent' : 'neutral'}
@@ -165,7 +167,7 @@ function SeriesCard({ series, hero, name, children }: SeriesCardProps) {
         />
       ) : (
         <p className="mt-3 rounded-md border border-dashed border-line-strong px-3 py-3 text-sm text-pretty text-fg-2">
-          One session in this range. A line needs two.
+          One workout in this range. A line needs two.
         </p>
       )}
       {children}

@@ -9,7 +9,7 @@ import { findTool } from './registry'
  * `/tools/:tool` for an address that is not a tool's own. Every tool has its
  * own route (see routes.tsx); this one sends the well-known alternatives
  * (`/tools/1rm`, `/tools/tabata`) to the tool they mean, keeping any numbers
- * passed in the address, and says so when there is no such tool.
+ * passed in the address, and says so when no tool has that address.
  */
 export function Component() {
   const { tool: segment } = useParams()
@@ -28,12 +28,12 @@ export function Component() {
         size="page"
         icon={<Wrench />}
         eyebrow={segment ? `/tools/${segment}` : undefined}
-        title="There is no such tool"
-        body="The calculators and timers are listed on the Tools screen."
+        title="This tool is not here"
+        body="There is no tool at this address, so the link is old or mistyped."
         action={
-          <Button asChild variant="primary">
+          <Button asChild>
             <Link to="/tools" replace>
-              Open Tools
+              All tools
             </Link>
           </Button>
         }

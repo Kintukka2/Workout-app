@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, ClipboardList } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Day, DayRange } from '@/data/types'
-import { addDays, addMonths, diffDays, eachDay, endOfMonth, endOfWeek, startOfMonth, startOfWeek } from '@/domain/dates'
+import { addDays, addMonths, describeDuration, diffDays, eachDay, endOfMonth, endOfWeek, startOfMonth, startOfWeek } from '@/domain/dates'
 import {
   exerciseTotals,
   groupRecordEvents,
@@ -19,7 +19,6 @@ import {
   formatCount,
   formatDate,
   formatDayRange,
-  formatDuration,
   formatNumber,
   IconButton,
   List,
@@ -105,6 +104,7 @@ export function Component() {
 
   const daysInRange = elapsed
   const target = settings.profile.trainingDaysPerWeek
+  const weekDays = mode === 'week' ? eachDay(range.from, range.to) : []
 
   return (
     <Screen
@@ -131,7 +131,7 @@ export function Component() {
           size="page"
           icon={<ClipboardList />}
           title="No report yet"
-          body="After your first workout, each month and week gets a review here: days trained, totals against the one before, sets by muscle group, records and most trained lifts."
+          body="After your first workout, each month and week gets a review here: days trained, totals against the one before, sets by muscle group, records and most trained exercises."
         />
       ) : (
         <div className="stagger flex flex-col gap-8 pt-2" data-screen="reports" data-mode={mode} data-from={range.from} data-to={range.to}>
@@ -162,19 +162,30 @@ export function Component() {
                   </div>
                 </div>
                 {totals.workouts > 0 ? (
-                  <BarChart
-                    key={range.from}
-                    className="mt-1"
-                    label={`Working sets per day, ${formatDayRange(range.from, range.to)}`}
-                    data={eachDay(range.from, range.to).map((d) => ({
-                      label: formatDate(d, 'weekday').slice(0, 3),
-                      title: formatDate(d, 'weekday'),
-                      value: report.setsByDay.get(d) ?? 0,
-                    }))}
-                    unit="sets"
-                    highlight="max"
-                    height={150}
-                  />
+                  <>
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <span className="eyebrow">Sets · per day</span>
+                      {isCurrent ? (
+                        <span className="flex items-center gap-1.5">
+                          <span aria-hidden className="size-2 rounded-[2px] bg-accent" />
+                          <span className="tick">Today</span>
+                        </span>
+                      ) : null}
+                    </div>
+                    {/* The lime bar is today, in the week still running. A finished week has no day to single out. */}
+                    <BarChart
+                      key={range.from}
+                      label={`Working sets per day, ${formatDayRange(range.from, range.to)}`}
+                      data={weekDays.map((d) => ({
+                        label: formatDate(d, 'weekday').slice(0, 3),
+                        title: formatDate(d, 'weekday'),
+                        value: report.setsByDay.get(d) ?? 0,
+                      }))}
+                      unit="sets"
+                      highlight={isCurrent ? weekDays.indexOf(today) : false}
+                      height={150}
+                    />
+                  </>
                 ) : null}
               </>
             )}
@@ -191,7 +202,7 @@ export function Component() {
                 <span className="flex items-center gap-2" data-stat="week-target" data-value={target}>
                   <span aria-hidden className="flex gap-[3px]">
                     {Array.from({ length: Math.max(target, totals.days) }, (_, i) => (
-                      <span key={i} className={cn('h-2 w-3.5 rounded-[2px]', i < totals.days ? 'bg-accent' : 'bg-white/10')} />
+                      <span key={i} className={cn('h-2 w-3.5 rounded-[2px]', i < totals.days ? 'bg-fg' : 'bg-white/10')} />
                     ))}
                   </span>
                   <span className="tick">Target {formatNumber(target)}</span>
@@ -226,7 +237,7 @@ export function Component() {
               </section>
 
               <section>
-                <SectionHeader eyebrow="Volume by muscle group" action="Muscles" to="/stats/muscles" />
+                <SectionHeader eyebrow="Sets by muscle group" action="Muscles" to="/stats/muscles" />
                 <Card>
                   <GroupBars
                     balance={report.balance}
@@ -254,7 +265,7 @@ export function Component() {
               </section>
 
               <section>
-                <SectionHeader eyebrow={`Sessions · ${formatNumber(totals.workouts)}`} action="History" to="/history" />
+                <SectionHeader eyebrow={`Workouts · ${formatNumber(totals.workouts)}`} action="History" to="/history" />
                 {mode === 'week' || report.current.length <= 6 ? (
                   <List data-block="report-sessions">
                     {[...report.current].reverse().map((workout) => (
@@ -262,9 +273,11 @@ export function Component() {
                         key={workout.id}
                         to={`/history/${workout.id}`}
                         title={workout.name}
-                        subtitle={`${formatDate(workout.day, 'weekday')} · ${formatDuration(workout.durationSec)} · ${formatCount(workout.totals.sets, 'set')}`}
+                        subtitle={`${formatDate(workout.day, 'weekday')} · ${describeDuration(workout.durationSec)} · ${formatCount(workout.totals.sets, 'set')}`}
                         trailing={
-                          <span className="font-mono text-xs font-medium text-fg tabular-nums">{formatVolume(workout.totals.volumeKg, units.weight, true)}</span>
+                          <span data-col="report-volume" className="font-mono text-xs font-medium text-fg tabular-nums">
+                            {formatVolume(workout.totals.volumeKg, units.weight)}
+                          </span>
                         }
                       />
                     ))}
@@ -275,8 +288,8 @@ export function Component() {
                       {formatCount(totals.workouts, 'workout')} on {formatCount(totals.days, 'day')}
                     </CardEyebrow>
                     <p className="mt-1 text-sm text-fg-2">
-                      {formatDuration(totals.durationSec / totals.workouts)} and {formatVolume(totals.volumeKg / totals.workouts, units.weight)} a
-                      session on average. The history has each one.
+                      {describeDuration(totals.durationSec / totals.workouts)} and {formatVolume(totals.volumeKg / totals.workouts, units.weight)} a
+                      workout on average. The history has each one.
                     </p>
                   </Card>
                 )}

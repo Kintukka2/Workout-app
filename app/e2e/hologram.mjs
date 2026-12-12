@@ -179,31 +179,64 @@ async function session(options = {}) {
      * before it lifts so that nothing is thrown. Returns the times of the
      * frames drawn while the finger moved.
      */
-    async turn(id, degrees) {
-      const box = await api.specimen(id).locator('canvas').boundingBox()
-      const distance = (degrees / 180) * HALF_TURN_PX
-      const direction = Math.sign(distance)
-      const y = box.y + box.height * 0.45
-      let x = box.x + box.width / 2 - distance / 2 - direction * 10
-      await api.touchStart(x, y)
-      // The first 10 px take up the slop: the figure starts turning from where the finger is then.
-      x += direction * 10
-      await api.touchMove(x, y)
-      await page.waitForTimeout(24)
+    /**
+     * Puts a finger on the middle of the figure, `back` pixels to the side,
+     * and moves it until the figure has taken hold of the drag. Returns where
+     * the finger is then: the figure turns from that point on.
+     */
+    async grab(id, back = 0) {
       const selector = `[data-kit="${id}"] canvas`
+      const box = await api.specimen(id).locator('canvas').boundingBox()
+      const y = box.y + box.height * 0.45
+      const direction = back < 0 ? -1 : 1
+      let x = box.x + box.width / 2 - back
+      await api.touchStart(x - direction * 10, y)
+      // The first 10 px take up the slop. Under load a move can arrive late, so make sure of it.
+      for (let i = 0; i < 6; i++) {
+        await api.touchMove(x, y)
+        await page.waitForTimeout(24)
+        if (await page.evaluate((s) => document.querySelector(s).style.cursor === 'grabbing', selector)) break
+        x += direction
+      }
+      return { x, y, selector }
+    },
+    /**
+     * A finger turning the figure by `degrees`, at a steady pace, resting
+     * before it lifts so that nothing is thrown. Returns the times of the
+     * frames drawn while the finger moved.
+     */
+    async turn(id, degrees) {
+      const distance = (degrees / 180) * HALF_TURN_PX
+      const { x, y, selector } = await api.grab(id, distance / 2)
       const before = await page.evaluate((s) => document.querySelector(s).__times?.length ?? 0, selector)
-      await page.evaluate(() => (window.__raf.length = 0))
       const steps = Math.max(6, Math.round(Math.abs(distance) / 8))
       for (let i = 1; i <= steps; i++) {
         await api.touchMove(x + (distance * i) / steps, y)
         await page.waitForTimeout(16)
       }
       const times = await page.evaluate(({ s, from }) => document.querySelector(s).__times.slice(from), { s: selector, from: before })
+      await page.waitForTimeout(220)
+      await api.touchEnd()
+      await api.rest(id)
+      return { times }
+    },
+    /**
+     * A finger sweeping back and forth as fast as events can be sent, to see
+     * what the renderer does when moves arrive faster than frames. It ends
+     * where it began. Returns the gaps between the frames drawn and the time
+     * each animation-frame callback took.
+     */
+    async scrub(id, moves = 120) {
+      const { x, y, selector } = await api.grab(id)
+      const before = await page.evaluate((s) => document.querySelector(s).__times?.length ?? 0, selector)
+      await page.evaluate(() => (window.__raf.length = 0))
+      for (let i = 1; i <= moves; i++) await api.touchMove(x + 70 * Math.sin((i / moves) * 2 * Math.PI), y)
+      const times = await page.evaluate(({ s, from }) => document.querySelector(s).__times.slice(from), { s: selector, from: before })
       const callbacks = await page.evaluate(() => window.__raf.slice())
       await page.waitForTimeout(220)
       await api.touchEnd()
       await api.rest(id)
-      return { times, callbacks }
+      return { gaps: intervals(times), callbacks }
     },
   }
   return api
@@ -315,18 +348,20 @@ const intervals = (times) => times.slice(1).map((time, i) => time - times[i])
   const round = await differs(front, await s.pixels('hologram-figure'))
   check('a full turn comes back to the front', round < 0.003, `${(round * 100).toFixed(1)}% of the picture differs`)
 
-  // A frame is drawn per touch move, and the moves are sent 16 ms apart plus the round trip to the browser.
-  const frameTimes = stats([...intervals(drag.times), ...intervals(long.times)])
-  const callbackTimes = stats([...drag.callbacks, ...long.callbacks])
-  notes.push(
-    `drag at 1x: ${frameTimes.count} frames, ${frameTimes.mean.toFixed(1)} ms between frames (p95 ${frameTimes.p95.toFixed(1)}, max ${frameTimes.max.toFixed(1)}); ` +
-      `script per frame ${callbackTimes.mean.toFixed(2)} ms (max ${callbackTimes.max.toFixed(2)})`,
-  )
-  check(
-    'dragging draws a frame for about every move',
-    frameTimes.count > 20 && frameTimes.mean < 40,
-    `${frameTimes.count} frames, mean ${frameTimes.mean.toFixed(1)} ms`,
-  )
+  // A frame is drawn per touch move; in these drags the moves are sent 16 ms apart plus the round trip to the browser.
+  const paced = stats([...intervals(drag.times), ...intervals(long.times)])
+  check('dragging draws a frame for about every move', paced.count > 20 && paced.mean < 40, `${paced.count} frames, mean ${paced.mean.toFixed(1)} ms`)
+  // Moves sent as fast as they will go: the frame time of a drag.
+  {
+    const fast = await s.scrub('hologram-figure')
+    const gaps = stats(fast.gaps)
+    const script = stats(fast.callbacks)
+    notes.push(
+      `drag at 1x: ${gaps.count} frames, ${gaps.mean.toFixed(1)} ms between frames (p95 ${gaps.p95.toFixed(1)}, max ${gaps.max.toFixed(1)}); ` +
+        `script per frame ${script.mean.toFixed(2)} ms (max ${script.max.toFixed(2)})`,
+    )
+    check('a fast drag is drawn at the display rate', gaps.count > 20 && gaps.mean < 25, `${gaps.count} frames, mean ${gaps.mean.toFixed(1)} ms`)
+  }
 
   // A throw: the figure keeps turning after the finger lifts, slows down and stops.
   {
@@ -424,32 +459,31 @@ const intervals = (times) => times.slice(1).map((time, i) => time - times[i])
     await s.show('hologram-segments')
     await s.rest('hologram-segments')
     await s.shotOf('10-segments', 'hologram-segments')
-    const box = await card.locator('canvas').boundingBox()
-    const center = box.x + box.width / 2
     const pressed = async () => (await card.locator('button[aria-pressed="true"]').allInnerTexts()).map((text) => text.split('\n')[0]).join(',')
+    /** Tap the figure: `across` from its axis and `down` from the top of the canvas, both as fractions of its height. */
+    const tapFigure = async (across, down) => {
+      const box = await card.locator('canvas').boundingBox()
+      await page.touchscreen.tap(box.x + box.width / 2 + across * box.height, box.y + down * box.height)
+      await s.rest('hologram-segments')
+    }
 
-    await page.touchscreen.tap(center, box.y + box.height * 0.38)
-    await s.rest('hologram-segments')
+    await tapFigure(0, 0.38)
     check('a tap on the trunk selects it', (await pressed()) === 'TRUNK', await pressed())
     await s.shotOf('11-selected-trunk', 'hologram-segments')
 
     // The figure faces the viewer: its right arm is on the left of the screen.
-    await page.touchscreen.tap(center - 0.155 * box.height, box.y + box.height * 0.42)
-    await s.rest('hologram-segments')
+    await tapFigure(-0.155, 0.42)
     check('a tap on the arm at the left selects the right arm', (await pressed()) === 'RIGHT ARM', await pressed())
-    await page.touchscreen.tap(center + 0.048 * box.height, box.y + box.height * 0.7)
-    await s.rest('hologram-segments')
+    await tapFigure(0.048, 0.7)
     check('a tap on the leg at the right selects the left leg', (await pressed()) === 'LEFT LEG', await pressed())
     await s.shotOf('12-selected-left-leg', 'hologram-segments')
-    await page.touchscreen.tap(center + 0.048 * box.height, box.y + box.height * 0.7)
-    await s.rest('hologram-segments')
+    await tapFigure(0.048, 0.7)
     check('a second tap clears the selection', (await pressed()) === '', await pressed())
 
     await card.getByRole('button', { name: /Left arm/ }).tap()
     await s.rest('hologram-segments')
     check('a label selects its segment', (await pressed()) === 'LEFT ARM', await pressed())
-    await page.touchscreen.tap(center, box.y + box.height * 0.1)
-    await s.rest('hologram-segments')
+    await tapFigure(0, 0.1)
     check('a tap on the head, which has no data, clears it', (await pressed()) === '', await pressed())
 
     // Keys: down and up walk through the segments, left and right turn the figure.
@@ -475,12 +509,10 @@ const intervals = (times) => times.slice(1).map((time, i) => time - times[i])
     // Seen from behind, the arm at the left of the screen is the body's left arm.
     await s.turn('hologram-segments', 90)
     await s.turn('hologram-segments', 90)
-    await page.touchscreen.tap(center - 0.155 * box.height, box.y + box.height * 0.42)
-    await s.rest('hologram-segments')
+    await tapFigure(-0.155, 0.42)
     check('from behind, a tap on the arm at the left selects the left arm', (await pressed()) === 'LEFT ARM', await pressed())
     await s.shotOf('12-selected-from-behind', 'hologram-segments')
-    await page.touchscreen.tap(center - 0.155 * box.height, box.y + box.height * 0.42)
-    await s.rest('hologram-segments')
+    await tapFigure(-0.155, 0.42)
     check('and a second tap clears it', (await pressed()) === '', await pressed())
   }
 
@@ -597,16 +629,19 @@ const intervals = (times) => times.slice(1).map((time, i) => time - times[i])
   notes.push(`points drawn at 2x, 380 px tall: ${points}`)
   check('at 2x the whole cloud is drawn', points > 12000 && points < 18000, String(points))
 
-  const quarter = await s.turn('hologram-figure', 90)
+  await s.turn('hologram-figure', 90)
   await s.shotOf('20-side-2x', 'hologram-figure')
-  const back = await s.turn('hologram-figure', 90)
+  await s.turn('hologram-figure', 90)
   await s.shotOf('21-back-2x', 'hologram-figure')
-  const frameTimes = stats([...intervals(quarter.times), ...intervals(back.times)])
-  const callbackTimes = stats([...quarter.callbacks, ...back.callbacks])
-  notes.push(
-    `drag at 2x: ${frameTimes.count} frames, ${frameTimes.mean.toFixed(1)} ms between frames (p95 ${frameTimes.p95.toFixed(1)}, max ${frameTimes.max.toFixed(1)}); ` +
-      `script per frame ${callbackTimes.mean.toFixed(2)} ms (max ${callbackTimes.max.toFixed(2)})`,
-  )
+  {
+    const fast = await s.scrub('hologram-figure')
+    const gaps = stats(fast.gaps)
+    const script = stats(fast.callbacks)
+    notes.push(
+      `drag at 2x: ${gaps.count} frames, ${gaps.mean.toFixed(1)} ms between frames (p95 ${gaps.p95.toFixed(1)}, max ${gaps.max.toFixed(1)}); ` +
+        `script per frame ${script.mean.toFixed(2)} ms (max ${script.max.toFixed(2)})`,
+    )
+  }
   {
     const y = box.y + box.height * 0.45
     let x = center - 60

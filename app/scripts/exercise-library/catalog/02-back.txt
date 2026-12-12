@@ -19,9 +19,9 @@ Reverse Hyperextension (Machine) | gl,lb / ham | Il L2 | f:Reverse_Hyperextensio
 Superman | lb / gl | Il L1 | r:superman | Superman Hold; Superman Raise
 
 # --- pull-ups
-Pull Up | lat / bi,ub,rd,fa | Cl L2 t=wbw pop=96 | r:pull-up | Pull-Up; Pullup; Pull Ups; Overhand Pull Up; Pull Up (Weighted); Weighted Pull Up
+Pull Up | lat / bi,ub,rd,fa | Cl L2 t=wbw pop=96 | r:pull-up | Pull-Up; Pullup; Pull Ups; Overhand Pull Up; Pull Up (Weighted); Weighted Pull Up; Ring Pull Up
 Chin Up | lat,bi / ub,fa | Cl L2 t=wbw pop=88 | r:chin-ups | Chin-Up; Chinup; Chin Ups; Underhand Pull Up; Chin Up (Weighted); Weighted Chin Up
-Wide Grip Pull Up | lat / ub,bi,rd | Cl L3 t=wbw pop=60 | r:wide-grip-pull-ups | Wide Pull Up; Wide-Grip Pull-Up
+Wide Grip Pull Up | lat / ub,bi,rd | Cl L2 t=wbw pop=60 | r:wide-grip-pull-ups | Wide Pull Up; Wide-Grip Pull-Up
 Neutral Grip Pull Up | lat,bi / ub,fa | Cl L2 t=wbw pop=60 | r:neutral-grip-pull-ups | Hammer Grip Pull Up; Parallel Grip Pull Up; Neutral-Grip Pull-Up
 Archer Pull Up | lat / bi,ub,fa | Cl L3 | r:archer-pull-ups | Archer Pull-Up
 Pull Up (Assisted) | lat / bi,ub,rd | Cl L1 pop=64 | r:assisted-pull-ups | Assisted Pull Up; Machine Assisted Pull Up; Assisted Pull-Up

@@ -103,24 +103,45 @@ export function ListRow({
   )
 }
 
+/**
+ * Hairlines between the children of a list. Drawn by each child after the
+ * first as a pseudo-element, so they can be inset and so they stay above rows
+ * that paint their own background (swipe and drag rows).
+ */
+export const listSeparators =
+  '[&>*]:relative [&>*+*]:before:pointer-events-none [&>*+*]:before:absolute [&>*+*]:before:top-0 [&>*+*]:before:right-0 [&>*+*]:before:z-10 [&>*+*]:before:h-px [&>*+*]:before:bg-line [&>*+*]:before:content-[""]'
+
+const SEPARATOR_INSET = {
+  none: '[&>*+*]:before:left-0',
+  text: '[&>*+*]:before:left-4',
+  leading: '[&>*+*]:before:left-17',
+}
+
 export interface ListProps extends HTMLAttributes<HTMLDivElement> {
-  /** `card` wraps the rows in a surface with hairline separators; `plain` only separates. */
+  /**
+   * `card` (default) wraps the rows in a surface. `plain` draws only the
+   * separators and removes the rows' side padding, for lists that sit in an
+   * already padded container such as a sheet.
+   */
   variant?: 'card' | 'plain'
-  /** Indent the separators past a 40px leading tile so they align with the text. */
-  inset?: boolean
+  /**
+   * Where the separators start: `text` at the row padding (default for
+   * cards), `leading` past a 40px leading tile, `none` edge to edge (default
+   * for plain lists).
+   */
+  inset?: keyof typeof SEPARATOR_INSET
 }
 
 /** Groups `ListRow`s (or anything else) with hairlines between them. */
-export function List({ variant = 'card', inset = false, className, children, ...rest }: ListProps) {
+export function List({ variant = 'card', inset, className, children, ...rest }: ListProps) {
   return (
     <div
       role="list"
       className={cn(
-        'flex flex-col [&>*]:relative',
-        // The separator is drawn by each row after the first, so it can be inset.
-        '[&>*+*]:before:absolute [&>*+*]:before:top-0 [&>*+*]:before:right-0 [&>*+*]:before:h-px [&>*+*]:before:bg-line [&>*+*]:before:content-[""]',
-        inset ? '[&>*+*]:before:left-17' : '[&>*+*]:before:left-4',
-        variant === 'card' && 'hl overflow-hidden rounded-lg border border-line bg-surface-1',
+        'flex flex-col',
+        listSeparators,
+        SEPARATOR_INSET[inset ?? (variant === 'plain' ? 'none' : 'text')],
+        variant === 'card' ? 'hl overflow-hidden rounded-lg border border-line bg-surface-1' : '[&>*]:px-0!',
         className,
       )}
       {...rest}

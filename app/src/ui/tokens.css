@@ -89,7 +89,7 @@
   --tracking-tight: -0.015em;
   --tracking-normal: 0em;
   --tracking-wide: 0.04em;
-  --tracking-hud: 0.09em; /* mono caps */
+  --tracking-hud: 0.07em; /* mono caps */
 
   /* ── Shape ───────────────────────────────────────────────────────────── */
   --radius-*: initial;

@@ -134,6 +134,15 @@ export function roundWeightForUnit(kg: number, unit: WeightUnit, stepInUnit: num
   return fromDisplayWeight(roundToStep(toDisplayWeight(kg, unit), stepInUnit), unit)
 }
 
+/**
+ * A weight as plain text in the user's unit, for explanations generated in
+ * the domain layer: `81.25 kg`, `225 lb`. At most two decimals, no trailing
+ * zeros. Screens should use the formatters in `@/ui/format` instead.
+ */
+export function describeWeight(kg: number, unit: WeightUnit = 'kg'): string {
+  return `${round(toDisplayWeight(kg, unit), unit === 'lb' ? 1 : 2)} ${unit}`
+}
+
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }

@@ -16,7 +16,7 @@ Goblet Squat (Dumbbell) | q,gl / abs | Cp L1 pop=78 | r:db-goblet-squat | Goblet
 Goblet Squat (Kettlebell) | q,gl / abs | Cp L1 pop=66 | r:goblet-squat | Kettlebell Goblet Squat; Kettlebell Squat
 Front Squat (Dumbbell) | q,gl / abs | Cp L2 | r:dumbbell-front-squat | Dumbbell Front Squat
 Sumo Squat (Dumbbell) | q,gl / add | Cp L1 | r:db-sumo-squat | Sumo Squat; Dumbbell Sumo Squat; Plie Squat (Dumbbell)
-Sumo Deadlift (Kettlebell) | gl,q / add,ham,lb | Cl L1 | r:kettlebell-sumo-deadlift | Kettlebell Sumo Deadlift
+Sumo Deadlift (Kettlebell) | gl,q / add,ham,lb | Cl L1 | r:kettlebell-sumo-deadlift | Kettlebell Sumo Deadlift; Sumo Squat (Kettlebell)
 Squat (Bodyweight) | q,gl / ham | Cp L1 pop=70 | r:bodyweight-squat | Air Squat; Bodyweight Squat
 Squat (Band) | q,gl / abd | Cp L1 | r:banded-squat | Banded Squat; Band Squat
 Squat (Suspension) | q,gl / ham | Cp L1 | r:trx-squat | TRX Squat
@@ -92,7 +92,7 @@ Hip Thrust (Smith Machine) | gl / ham | Cp L1 | r:smith-machine-hip-thrust | Smi
 Hip Thrust (Dumbbell) | gl / ham | Cp L1 | r:dumbbell-hip-thrust | Dumbbell Hip Thrust
 Hip Thrust (Band) | gl / ham,abd | Cp L1 | r:banded-hip-thrust | Banded Hip Thrust
 Hip Thrust (Bodyweight) | gl / ham | Cp L1 | - | Hip Thrust; Bodyweight Hip Thrust
-Single Leg Hip Thrust | gl / ham | Cp L2 uni | r:single-leg-hip-thrust | Single-Leg Hip Thrust; One Leg Hip Thrust
+Single Leg Hip Thrust | gl / ham | Cp L2 uni | r:single-leg-hip-thrust | Single-Leg Hip Thrust; One Leg Hip Thrust; Single Leg Hip Thrust (Dumbbell)
 Glute Bridge | gl / ham | Ip L1 pop=66 | r:glute-bridge | Hip Bridge; Glute Bridges; Bodyweight Glute Bridge
 Glute Bridge (Barbell) | gl / ham | Cp L1 | r:barbell-glute-bridge | Barbell Glute Bridge; Partial Glute Bridge (Barbell)
 Glute Bridge (Band) | gl / ham,abd | Ip L1 | r:banded-glute-bridge | Banded Glute Bridge
@@ -137,7 +137,7 @@ Standing Calf Raise (Smith Machine) | cal / | Ip L1 | r:smith-machine-calf-raise
 Standing Calf Raise (Barbell) | cal / | Ip L2 | r:barbell-calf-raise | Barbell Calf Raise
 Standing Calf Raise (Dumbbell) | cal / | Ip L1 | r:dumbbell-calf-raise | Dumbbell Calf Raise
 Standing Calf Raise (Bodyweight) | cal / | Ip L1 pop=60 | r:bodyweight-calf-raise | Standing Calf Raise; Bodyweight Calf Raise; Calf Raise; Calf Raises
-Single Leg Standing Calf Raise | cal / | Ip L1 uni | r:single-leg-calf-raise | Single Leg Calf Raise; One Leg Calf Raise; Single Leg Standing Calf Raise (Dumbbell)
+Single Leg Standing Calf Raise | cal / | Ip L1 uni t=wbw | r:single-leg-calf-raise | Single Leg Calf Raise; One Leg Calf Raise; Single Leg Standing Calf Raise (Dumbbell)
 Donkey Calf Raise (Machine) | cal / | Ip L1 | r:plate-loaded-donkey-calf-raise | Donkey Calf Raise; Plate-Loaded Donkey Calf Raise
 Tibialis Raise (Kettlebell) | cal / | Ip L1 uni | r:kettlebell-tibialis-raise | Tibialis Raise; Tib Raise; Kettlebell Tibialis Raise
 
@@ -169,3 +169,5 @@ Hack Squat Calf Raise (Machine) | cal / | Ip L1 | r:hack-squat-calf-raise | Calf
 Seated Calf Raise (Dumbbell) | cal / | Ip L1 | - | Dumbbell Seated Calf Raise
 Hip Thrust (Kettlebell) | gl / ham | Cp L1 | r:kettlebell-hip-thrust | Kettlebell Hip Thrust
 Tibialis Raise (Bodyweight) | cal / | Ip L1 | - | Wall Tibialis Raise; Wall Tib Raise; Toe Raise
+Single Leg Romanian Deadlift (Barbell) | ham,gl / lb | Cl L3 uni | - | Barbell Single Leg Deadlift; Single Leg RDL (Barbell)
+Single Leg Standing Calf Raise (Machine) | cal / | Ip L1 uni | - | Single Leg Calf Raise (Machine); One Leg Machine Calf Raise

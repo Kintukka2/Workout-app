@@ -152,6 +152,19 @@
   font-feature-settings: 'zero' 0, 'calt' 0;
 }
 
+/* A unit beside a number: kg, kcal, µg/L. Mono and small like an eyebrow, but
+   never uppercased. Case carries meaning in units, and uppercasing turns the
+   micro sign into what reads as an M. */
+@utility unit {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--color-fg-2);
+  font-feature-settings: 'zero' 0, 'calt' 0;
+}
+
 /* Display numerals and headings. Pair with a display size (`text-4xl`). */
 @utility display {
   font-family: var(--font-display);

@@ -71,7 +71,7 @@ export function Foundations() {
       <Demo label="Display · Barlow Condensed 600">
         <div className="flex items-baseline gap-2">
           <span className="display text-6xl leading-none">82.4</span>
-          <span className="eyebrow">kg</span>
+          <span className="unit">kg</span>
         </div>
         <div className="flex items-baseline gap-4">
           <span className="display text-5xl leading-none">6,480</span>

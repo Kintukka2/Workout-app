@@ -69,6 +69,27 @@ const MECH = { C: 'compound', I: 'isolation' }
 const FORCE = { p: 'push', l: 'pull', s: 'static' }
 const LEVEL = { L1: 'beginner', L2: 'intermediate', L3: 'advanced' }
 
+/** Strict label key: case and punctuation do not count. */
+export function labelKey(label) {
+  return label.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+/**
+ * Loose label key: word order and plurals do not count either, so
+ * "Barbell Bench Press" equals "Bench Press (Barbell)". The app's importer
+ * matches names this way (src/data/library/names.ts), so two exercises must
+ * not share a loose key.
+ */
+export function looseKey(label) {
+  const singular = (w) => (w.length > 3 && w.endsWith('s') && !/(ss|us|is)$/.test(w) ? w.slice(0, w.endsWith('ies') ? -3 : -1) + (w.endsWith('ies') ? 'y' : '') : w)
+  return labelKey(label)
+    .split(' ')
+    .filter((w) => w && w !== 'the')
+    .map(singular)
+    .sort()
+    .join(' ')
+}
+
 export function slugify(text) {
   return text
     .normalize('NFKD')

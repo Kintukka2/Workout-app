@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { readCatalog, readTexts } from './exercise-library/lib.mjs'
+import { labelKey, looseKey, readCatalog, readTexts } from './exercise-library/lib.mjs'
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_JSON = join(APP, 'src/data/library/exercises.json')
@@ -71,7 +71,7 @@ const TERSE_STEP = {
 }
 
 function cleanSentence(text) {
-  let s = text.replace(/\s+/g, ' ').trim()
+  let s = text.replace(/\s+/g, ' ').replace(/ -- /g, ' \u2014 ').trim()
   if (!/[.?)]$/.test(s)) s += '.'
   return s
 }
@@ -134,7 +134,6 @@ function defaultTracking(entry, category) {
 /** Frame sources for one entry: [{ kind: 'repdb' | 'fedb', file }]. */
 function frameSources(entry, record) {
   const { sources } = entry
-  if (sources.noMedia) return []
   const fromRecord = (id, key) => {
     const rec = repdb.get(id)
     if (!rec) throw new Error(`${entry.where}: media refers to unknown RepDB id "${id}"`)
@@ -146,7 +145,8 @@ function frameSources(entry, record) {
     })
   }
   if (sources.media) return sources.media.flatMap(({ id, key }) => fromRecord(id, key))
-  if (record) return fromRecord(record.id, null)
+  // "nomedia" drops the picture of the r: record only (its art shows something else).
+  if (record && !sources.noMedia) return fromRecord(record.id, null)
   if (sources.fedb && WITH_FEDB_MEDIA) {
     return [0, 1].map((n) => ({ kind: 'fedb', file: join(FEDB_DIR, 'exercises', sources.fedb, `${n}.jpg`), fedb: `${sources.fedb}/${n}.jpg` }))
   }
@@ -189,12 +189,13 @@ const exercises = readCatalog().map((entry) => {
     media = { thumb: `${MEDIA_URL}/${entry.id}.webp`, frames: frames.map((_, i) => `${MEDIA_URL}/${entry.id}_${i + 1}.webp`) }
     jobs.push({ id: entry.id, frames })
   }
-  const usesRepdb = Boolean(record) || frames.some((f) => f.kind === 'repdb')
+  const usesRepdbText = Boolean(record) && !(override?.steps.length && override?.tips.length)
+  const usesRepdb = usesRepdbText || frames.some((f) => f.kind === 'repdb')
   const source = usesRepdb ? 'repdb' : frames.some((f) => f.kind === 'fedb') ? 'free-exercise-db' : 'soma'
 
-  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-  const seen = new Set([norm(entry.name)])
-  const aliases = entry.aliases.filter((a) => (seen.has(norm(a)) ? false : seen.add(norm(a))))
+  // An alias that only repeats the name in other punctuation adds nothing.
+  const seen = new Set([labelKey(entry.name)])
+  const aliases = entry.aliases.filter((a) => (seen.has(labelKey(a)) ? false : seen.add(labelKey(a))))
 
   const ex = {
     id: entry.id,
@@ -221,18 +222,18 @@ const exercises = readCatalog().map((entry) => {
 // ------------------------------------------------------------ sanity checks
 
 {
-  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
   const ids = new Map()
-  const labels = new Map() // normalised name or alias -> exercise name
+  const labels = new Map() // loose key of a name or alias -> [label, exercise name]
   for (const ex of exercises) {
     if (ids.has(ex.id)) problems.push(`duplicate id "${ex.id}" ("${ids.get(ex.id)}" and "${ex.name}")`)
     ids.set(ex.id, ex.name)
     for (const label of [ex.name, ...(ex.aliases ?? [])]) {
-      const key = norm(label)
-      if (labels.has(key) && labels.get(key) !== ex.name) {
-        problems.push(`"${label}" names both "${labels.get(key)}" and "${ex.name}"`)
+      const key = looseKey(label)
+      const other = labels.get(key)
+      if (other && other[1] !== ex.name) {
+        problems.push(`"${label}" (${ex.name}) reads the same as "${other[0]}" (${other[1]})`)
       }
-      labels.set(key, ex.name)
+      labels.set(key, [label, ex.name])
     }
   }
   for (const name of texts.keys()) {
@@ -283,11 +284,12 @@ async function writeMedia() {
 
 // ------------------------------------------------------------------- output
 
+// Pictures first, so the JSON never points at files a failed run did not write.
+if (WRITE_MEDIA) await writeMedia()
+
 exercises.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
 mkdirSync(dirname(OUT_JSON), { recursive: true })
 writeFileSync(OUT_JSON, `[\n${exercises.map((e) => JSON.stringify(e)).join(',\n')}\n]\n`)
-
-if (WRITE_MEDIA) await writeMedia()
 
 const files = existsSync(OUT_MEDIA) ? readdirSync(OUT_MEDIA).filter((f) => f.endsWith('.webp')) : []
 const bytes = files.reduce((sum, f) => sum + statSync(join(OUT_MEDIA, f)).size, 0)

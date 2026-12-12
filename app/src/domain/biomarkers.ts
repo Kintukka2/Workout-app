@@ -193,8 +193,12 @@ export function fromCanonicalUnit(def: BiomarkerDef, value: number, unit: string
   return alt ? (value - (alt.offset ?? 0)) / alt.factor : undefined
 }
 
-/** Specimen prefixes used on Nordic lab reports: `fP-`, `P-`, `S-`, `B-`, `E-`, `U-`, `Pt-` ... */
-const SPECIMEN_PREFIX = /^\s*(?:f?[pbseu]|pt|l)\s*-\s*/i
+/**
+ * Specimen prefixes used on Nordic lab reports for blood tests: `fP-`, `P-`,
+ * `fS-`, `S-`, `B-`, `E-`, `Pt-`. Urine (`U-`) and fasting erythrocyte (`fE-`)
+ * prefixes are deliberately left alone: those are different tests.
+ */
+const SPECIMEN_PREFIX = /^\s*(?:f?[pbs]|e|pt)\s*-\s*/i
 
 /** Reduce a marker name to letters and digits, dropping any specimen prefix. */
 export function normalizeMarkerName(name: string): string {

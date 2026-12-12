@@ -30,7 +30,7 @@ export function SectionHeader({ eyebrow, title, action, to, onAction, trailing, 
   )
 
   return (
-    <div className={cn('mb-3 flex items-end justify-between gap-3', className)}>
+    <div className={cn('mb-3 flex justify-between gap-3', title ? 'items-end' : 'items-center', className)}>
       <div className="min-w-0">
         {eyebrow ? <div className="eyebrow truncate">{eyebrow}</div> : null}
         {title ? <h2 className={cn('truncate text-lg font-semibold text-fg', eyebrow && 'mt-1')}>{title}</h2> : null}

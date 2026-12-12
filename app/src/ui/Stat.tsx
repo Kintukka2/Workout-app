@@ -21,7 +21,7 @@ export interface StatProps {
   label: ReactNode
   /** A number rolls on change; a string (a duration, a range) is shown as is. */
   value: number | string | null | undefined
-  /** Mono unit after the value: KG, KCAL, BPM. */
+  /** Unit after the value, in mono and in its own case: kg, kcal, µg/L. */
   unit?: ReactNode
   delta?: StatDelta
   /** Icon tile before the label. */
@@ -60,7 +60,7 @@ export function Stat({ label, value, unit, delta, icon, footer, size = 'md', for
         ) : (
           <span className={cn('display leading-none text-fg', VALUE_SIZE[size])}>{value}</span>
         )}
-        {unit ? <span className="eyebrow shrink-0">{unit}</span> : null}
+        {unit ? <span className="unit shrink-0">{unit}</span> : null}
       </div>
       {delta ? <Delta {...delta} className="mt-2" /> : null}
       {footer ? <div className="mt-3">{footer}</div> : null}

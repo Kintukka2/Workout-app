@@ -46,7 +46,7 @@ Reverse Fly (Machine) | rd / ub,tr | Il L1 pop=80 | r:machine-reverse-fly | Rear
 Face Pull (Cable) | rd,ub / tr | Cl L1 pop=86 | r:face-pull | Face Pull; Cable Face Pull; Rope Face Pull; Face Pulls
 Face Pull (Suspension) | rd,ub / tr | Cl L1 | r:trx-face-pull | TRX Face Pull
 Rear Delt Row (Barbell) | rd,ub / bi,tr | Cl L2 | r:barbell-rear-delt-row | Barbell Rear Delt Row; Wide Grip Row to Chest
-Band Pull Apart | rd,ub / tr | Il L1 | r:band-pull-apart | Band Pullaparts; Band Pull-Apart; Pull Apart (Band)
+Band Pull Apart | rd,ub / tr | Il L1 eq=band | r:band-pull-apart | Band Pullaparts; Band Pull-Apart; Pull Apart (Band)
 Y Raise (Dumbbell) | tr,rd / sd,ub | Il L1 | - | Chest Supported Y Raise (Dumbbell); Incline Y Raise; Prone Y Raise
 Y Raise (Cable) | sd,tr / rd | Il L2 | - | Standing Y Raise (Cable); Cable Y Raise; Cable Y-Raise
 Y Raise (Suspension) | tr,rd / sd,ub | Il L2 | r:trx-y-fly | TRX Y-Fly; TRX Y Raise

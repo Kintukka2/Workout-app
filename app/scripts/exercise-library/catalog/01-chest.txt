@@ -19,7 +19,7 @@ Decline Bench Press (Barbell) | ch / tri,fd | Cp L2 pop=64 | r:decline-bench-pre
 Wide Grip Bench Press (Barbell) | ch / fd,tri | Cp L2 | r:wide-grip-bench-press | Bench Press - Wide Grip (Barbell); Wide-Grip Bench Press
 Paused Bench Press (Barbell) | ch / fd,tri | Cp L3 | r:paused-bench-press | Pause Bench Press; Competition Bench Press
 Spoto Press (Barbell) | ch / fd,tri | Cp L3 | r:spoto-press |
-Floor Press (Barbell) | ch,tri / fd | Cp L2 | r:floor-press nomedia f:Floor_Press | Barbell Floor Press
+Floor Press (Barbell) | ch,tri / fd | Cp L2 | f:Floor_Press | Barbell Floor Press
 Reverse Grip Bench Press (Barbell) | ch / tri,fd | Cp L3 | - | Reverse-Grip Bench Press; Underhand Bench Press
 
 # --- dumbbell
@@ -50,7 +50,7 @@ Pec Deck (Machine) | ch / fd | Ip L1 pop=78 | r:pec-deck | Butterfly (Pec Deck);
 Dip (Assisted) | ch,tri / fd | Cp L1 pop=60 | r:assisted-dips | Chest Dip (Assisted); Triceps Dip (Assisted); Assisted Dip; Machine Assisted Dip; Assisted Dips
 
 # --- cable
-Cable Crossover | ch / fd | Ip L2 eq=cable pop=82 | r:cable-fly | Cable Fly Crossovers; Cable Fly; High to Low Cable Fly; Cable Crossovers; Decline Cable Fly; Cable Chest Fly
+Cable Crossover | ch / fd | Ip L2 eq=cable pop=82 | r:cable-fly | Cable Fly Crossovers; Cable Fly; Cable Crossovers; Decline Cable Fly; High Cable Fly
 Low to High Cable Fly | ch / fd | Ip L2 eq=cable pop=62 | f:Low_Cable_Crossover | Low Cable Fly Crossovers; Low To High Chest Fly; Low Cable Crossover; Low to High Cable Crossover; Low Cable Fly
 Chest Fly (Cable) | ch / fd | Ip L1 | - | Mid Cable Fly; Standing Cable Fly; Seated Chest Flys (Cable); Seated Cable Fly
 Single Arm Chest Fly (Cable) | ch / fd,obl | Ip L2 uni | f:Single-Arm_Cable_Crossover | Single Arm Cable Crossover; One Arm Cable Fly
@@ -58,7 +58,7 @@ Chest Press (Cable) | ch / fd,tri | Cp L2 | r:cable-chest-press | Bench Press (C
 
 # --- smith machine
 Bench Press (Smith Machine) | ch / fd,tri | Cp L1 pop=62 | r:smith-machine-bench-press | Smith Machine Bench Press; Smith Bench Press
-Incline Bench Press (Smith Machine) | ch / fd,tri | Cp L1 pop=60 | r:smith-machine-incline-bench-press | Smith Machine Incline Bench Press; Incline Smith Press
+Incline Bench Press (Smith Machine) | ch / fd,tri | Cp L1 pop=60 | r:smith-machine-incline-bench-press nomedia | Smith Machine Incline Bench Press; Incline Smith Press
 Decline Bench Press (Smith Machine) | ch / tri,fd | Cp L2 | r:smith-machine-decline-bench-press | Smith Machine Decline Bench Press
 
 # --- bodyweight

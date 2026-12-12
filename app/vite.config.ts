@@ -13,7 +13,8 @@ export default defineConfig({
       // The app asks before reloading into a new build (src/app/UpdatePrompt.tsx).
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'icons/*.png'],
+      // Icons and the favicon are already matched by `workbox.globPatterns` below.
+      includeManifestIcons: false,
       manifest: {
         id: '/',
         name: 'SOMA',
@@ -60,7 +61,7 @@ export default defineConfig({
       workbox: {
         // Precache the shell: code, styles, fonts, icons and static data.
         // Exercise media is large and fetched on demand instead (below).
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,json}'],
         globIgnores: ['media/**'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',

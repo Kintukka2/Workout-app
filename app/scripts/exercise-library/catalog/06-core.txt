@@ -20,7 +20,7 @@ Crunch | abs / obl | Il L1 t=wbw pop=80 | r:crunches | Crunches; Ab Crunch; Crun
 Decline Crunch | abs / obl | Il L2 t=wbw | r:decline-crunch | Decline Crunch (Weighted); Decline Sit Up; Decline Sit-Up
 Bicycle Crunch | abs,obl / | Il L1 pop=62 | r:bicycle-crunch | Bicycle Crunches; Bicycle Crunch Raised Legs; Bicycle Kicks
 Reverse Crunch | abs / | Il L1 | r:reverse-crunches | Reverse Crunches
-Cross Body Crunch | obl,abs / | Il L1 | r:cross-body-crunch | Cross-Body Crunch; Elbow to Knee
+Cross Body Crunch | obl,abs / | Il L1 | r:cross-body-crunch | Cross-Body Crunch; Criss Cross Crunch
 Oblique Crunch | obl / abs | Il L1 uni | f:Oblique_Crunches_-_On_The_Floor | Oblique Crunches; Side Crunch
 Heel Touches | obl,abs / | Il L1 | r:heel-touches | Heel Taps; Alternate Heel Touchers; Heel Touch
 Sit Up | abs / | Il L1 t=wbw pop=72 | r:sit-ups | Sit-Up; Situp; Sit Ups; Sit Up (Weighted)
@@ -40,7 +40,7 @@ Lying Knee Raise | abs / | Il L1 | - | Flat Knee Raise; Lying Knee Tuck
 Seated Knee Tuck | abs / | Il L1 | r:bench-leg-pull-in | Seated Leg Tucks; Bench Leg Pull-In; Seated Knee Tucks
 Flutter Kicks | abs / | Il L1 | r:flutter-kicks | Flutter Kick
 Scissor Kicks | abs / | Il L1 | r:scissor-kicks | Ab Scissors; Scissor Kick
-Windshield Wipers | obl / abs | Il L3 | r:supine-windshield-wipers | Supine Windshield Wipers; Lying Windshield Wipers
+Windshield Wipers | obl / abs | Il L2 | r:supine-windshield-wipers | Supine Windshield Wipers; Lying Windshield Wipers
 Hanging Leg Raise | abs / fa | Il L2 pop=80 | r:hanging-leg-raise m:dead-hang.main,hanging-l-sit.main | Hanging Leg Raises; Hanging Straight Leg Raise
 Hanging Knee Raise | abs / fa | Il L1 pop=72 | r:hanging-knee-raise | Hanging Knee Raises; Hanging Knee Tuck
 Toes to Bar | abs / lat,fa | Cl L3 | r:toes-to-bar m:hanging-pike | Toes To Bar; T2B

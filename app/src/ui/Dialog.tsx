@@ -4,7 +4,7 @@ import { X } from 'lucide-react'
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { Button } from './Button'
 import { cn } from './cn'
-import { haptics } from './haptics'
+import { confirmStore } from './confirm'
 import { IconButton } from './IconButton'
 
 const overlayClass =
@@ -133,67 +133,19 @@ export function ConfirmDialog({
   )
 }
 
-// ── Imperative confirm() ───────────────────────────────────────────────────
-
-export interface ConfirmOptions {
-  title: string
-  description?: string
-  confirmLabel?: string
-  cancelLabel?: string
-  tone?: 'default' | 'danger'
-}
-
-interface ConfirmState {
-  open: boolean
-  options: ConfirmOptions
-  resolve?: (ok: boolean) => void
-}
-
-let state: ConfirmState = { open: false, options: { title: '' } }
-const listeners = new Set<() => void>()
-
-function setState(next: ConfirmState): void {
-  state = next
-  for (const listener of listeners) listener()
-}
-
-function settle(ok: boolean): void {
-  state.resolve?.(ok)
-  // Keep the text while the dialog animates out.
-  setState({ open: false, options: state.options })
-}
-
 /**
- * Ask a yes/no question from anywhere and await the answer.
- *
- *   if (await confirm({ title: 'Delete this routine?', confirmLabel: 'Delete', tone: 'danger' })) { … }
- *
- * Needs `<ConfirmHost />`, which the app shell already mounts.
+ * Renders the dialog behind `confirm()` (see ./confirm.ts). Mounted once by
+ * the app shell.
  */
-export function confirm(options: ConfirmOptions): Promise<boolean> {
-  state.resolve?.(false)
-  if (options.tone === 'danger') haptics.warning()
-  return new Promise<boolean>((resolve) => {
-    setState({ open: true, options, resolve })
-  })
-}
-
-/** Renders the dialog behind `confirm()`. Mounted once by the shell. */
 export function ConfirmHost() {
-  const current = useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener)
-      return () => listeners.delete(listener)
-    },
-    () => state,
-  )
+  const current = useSyncExternalStore(confirmStore.subscribe, confirmStore.get)
   return (
     <ConfirmDialog
       open={current.open}
       onOpenChange={(open) => {
-        if (!open) settle(false)
+        if (!open) confirmStore.settle(false)
       }}
-      onConfirm={() => settle(true)}
+      onConfirm={() => confirmStore.settle(true)}
       {...current.options}
     />
   )

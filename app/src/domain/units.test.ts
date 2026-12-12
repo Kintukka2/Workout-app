@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   clamp,
   cmToFeetInches,
+  describeWeight,
   feetInchesToCm,
   fromDisplayDistance,
   fromDisplayEnergy,
@@ -79,6 +80,13 @@ describe('units', () => {
     const kg = roundWeightForUnit(102.3, 'lb', 5)
     expect(kgToLb(kg)).toBeCloseTo(225, 6)
     expect(roundWeightForUnit(81.3, 'kg', 2.5)).toBe(82.5)
+  })
+
+  it('describes a weight in plain text', () => {
+    expect(describeWeight(81.25)).toBe('81.25 kg')
+    expect(describeWeight(80)).toBe('80 kg')
+    expect(describeWeight(102.05828325, 'lb')).toBe('225 lb')
+    expect(describeWeight(100, 'lb')).toBe('220.5 lb')
   })
 
   it('clamps', () => {

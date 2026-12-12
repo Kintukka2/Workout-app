@@ -31,14 +31,14 @@ export function EmptyState({ icon, title, body, action, eyebrow, size = 'inline'
       )}
     >
       {icon ? (
-        <div aria-hidden className="relative mb-5 grid size-20 place-items-center text-fg-2 [&_svg]:size-7">
+        <div aria-hidden className="relative mb-5 grid size-20 place-items-center text-fg-2">
           {/* Reticle: a dotted ring with four ticks, quiet enough to sit on any surface. */}
           <svg viewBox="0 0 80 80" className="absolute inset-0 size-full" fill="none">
             <circle cx="40" cy="40" r="31" stroke="var(--color-line-strong)" strokeWidth="1" />
             <circle cx="40" cy="40" r="38.5" stroke="var(--color-fg-3)" strokeWidth="1" strokeDasharray="1 5" strokeLinecap="round" />
             <path d="M40 1v7M40 72v7M1 40h7M72 40h7" stroke="var(--color-fg-3)" strokeWidth="1" strokeLinecap="round" />
           </svg>
-          {icon}
+          <span className="relative grid place-items-center [&>svg]:size-7">{icon}</span>
         </div>
       ) : null}
       {eyebrow ? <div className="eyebrow mb-2">{eyebrow}</div> : null}

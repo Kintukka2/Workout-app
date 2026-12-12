@@ -1,6 +1,10 @@
-import { cn } from './cn'
 import { formatNumber } from './format'
 import { toneVar, type Tone } from './tone'
+
+/** `neutral` means "the rest": remaining, not done. It is drawn muted, not light. */
+function fill(tone: Tone | undefined): string {
+  return tone === 'neutral' ? 'rgb(255 255 255 / 0.16)' : toneVar[tone ?? 'accent']
+}
 
 export interface BarSegment {
   /** Name of the part: "In range". */
@@ -62,7 +66,9 @@ export function SegmentedBar({ segments, count, height = 28, ramp = true, legend
   )
   const summary = ariaLabel ?? segments.map((s) => `${s.label} ${formatNumber(s.value)}`).join(', ')
 
-  let index = 0
+  // Position of each group's first capsule in the whole row, for the stagger.
+  const offsets = shares.map((_, s) => shares.slice(0, s).reduce((sum, n) => sum + n, 0))
+
   return (
     <div className={className}>
       <div role="img" aria-label={summary} className="flex w-full gap-[3px]" style={{ height }}>
@@ -70,13 +76,13 @@ export function SegmentedBar({ segments, count, height = 28, ramp = true, legend
           Array.from({ length: shares[s] }, (_, i) => {
             const n = shares[s]
             const strength = !ramp || n === 1 ? 1 : 0.34 + (0.66 * i) / (n - 1)
-            const delay = index++ * 14
+            const delay = (offsets[s] + i) * 14
             return (
               <span
                 key={`${s}-${i}`}
                 className="min-w-0 flex-1 origin-bottom animate-grow-y rounded-[4px]"
                 style={{
-                  background: toneVar[segment.tone ?? 'accent'],
+                  background: fill(segment.tone),
                   opacity: strength,
                   animationDelay: `${delay}ms`,
                 }}
@@ -94,7 +100,7 @@ export function SegmentedBar({ segments, count, height = 28, ramp = true, legend
                 <span
                   key={segment.label}
                   className="h-0.5 rounded-full"
-                  style={{ flexGrow: shares[s], flexBasis: 0, background: toneVar[segment.tone ?? 'accent'] }}
+                  style={{ flexGrow: shares[s], flexBasis: 0, background: fill(segment.tone) }}
                 />
               ) : null,
             )}
@@ -102,8 +108,8 @@ export function SegmentedBar({ segments, count, height = 28, ramp = true, legend
           <ul aria-hidden className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5">
             {segments.map((segment) => (
               <li key={segment.label} className="flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full" style={{ background: toneVar[segment.tone ?? 'accent'] }} />
-                <span className={cn('tick')}>{segment.label}</span>
+                <span className="size-1.5 rounded-full" style={{ background: segment.tone === 'neutral' ? 'var(--color-fg-3)' : fill(segment.tone) }} />
+                <span className="tick">{segment.label}</span>
                 <span className="font-mono text-micro font-medium text-fg">{formatNumber(segment.value)}</span>
               </li>
             ))}

@@ -12,6 +12,7 @@ import { List, ListRow } from '@/ui/ListRow'
 import { Screen, TabScreen } from '@/ui/Screen'
 import { SectionHeader } from '@/ui/SectionHeader'
 import { StatusPill } from '@/ui/StatusPill'
+import { useToday } from '@/ui/useToday'
 
 export interface PlaceholderLink {
   to: string
@@ -79,8 +80,9 @@ export interface PlaceholderTabProps extends PlaceholderBodyProps {
 
 /** Placeholder for one of the five tab roots. */
 export function PlaceholderTab({ title, actions, ...body }: PlaceholderTabProps) {
+  const today = useToday()
   return (
-    <TabScreen title={title} eyebrow={formatDate(Date.now(), 'weekday')} actions={actions}>
+    <TabScreen title={title} eyebrow={formatDate(today, 'weekday')} actions={actions}>
       <PlaceholderBody {...body} />
     </TabScreen>
   )

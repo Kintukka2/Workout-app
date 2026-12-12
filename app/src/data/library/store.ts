@@ -63,15 +63,26 @@ function rebuild(): void {
 // `import.meta.glob` keeps the build working whether or not the generated file exists.
 const generated = import.meta.glob<Exercise[]>('./exercises.json', { import: 'default' })
 
+let mediaResolver: ((path: string) => string | undefined) | undefined
+
+/**
+ * Hand the library a function that turns a stored media path into the URL to
+ * load it from. The preview build uses it to serve pictures out of one packed
+ * file. Call it before the library is first loaded.
+ */
+export function setMediaResolver(resolver: (path: string) => string | undefined): void {
+  mediaResolver = resolver
+}
+
 /**
  * Media paths are stored from the site root (`/media/ex/x.webp`). A build that
- * is served from a folder (`base: './'`, as the live preview is) needs them
- * relative to the page instead.
+ * is served from a folder (`base: './'`) needs them relative to the page
+ * instead, and a resolver, when one is set, decides outright.
  */
 function withBase(exercises: Exercise[]): Exercise[] {
   const base = import.meta.env.BASE_URL
-  if (!base || base === '/') return exercises
-  const fix = (path: string) => (path.startsWith('/') ? base + path.slice(1) : path)
+  if (!mediaResolver && (!base || base === '/')) return exercises
+  const fix = (path: string) => mediaResolver?.(path) ?? (path.startsWith('/') && base && base !== '/' ? base + path.slice(1) : path)
   return exercises.map((exercise) => {
     const media = exercise.media
     if (!media) return exercise

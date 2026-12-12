@@ -6,6 +6,7 @@ import { preloadSettings } from '@/data/hooks'
 import { countDataRows, totalDataRows } from '@/data/io/overview'
 import { demoSeededAt, seedDemoData } from '@/data/seed'
 import { toDay } from '@/domain/dates'
+import { loadMediaPack } from './media'
 
 /**
  * The preview always opens on a full, current data set: seeded on the first
@@ -21,6 +22,8 @@ async function prepareSampleData(): Promise<void> {
 
 export async function start(): Promise<void> {
   try {
+    // Before anything loads the exercise library: its pictures come out of one packed file.
+    await loadMediaPack().catch((error: unknown) => console.warn('Exercise pictures could not be loaded', error))
     await prepareSampleData()
     await preloadSettings()
   } catch (error) {

@@ -39,7 +39,7 @@ export {
   type ExerciseSearch,
   type ExerciseUsage,
 } from './search'
-export { ensureLibrary, getLibrarySnapshot, subscribeLibrary, type LibrarySnapshot } from './store'
+export { ensureLibrary, getLibrarySnapshot, setMediaResolver, subscribeLibrary, type LibrarySnapshot } from './store'
 
 /** Shown wherever an exercise id no longer resolves (a deleted custom exercise, for example). */
 export const UNKNOWN_EXERCISE_NAME = 'Unknown exercise'

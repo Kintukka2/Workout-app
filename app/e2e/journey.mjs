@@ -786,7 +786,9 @@ step('fuel', async () => {
   await page.getByLabel('Search foods').fill(FOOD.search)
   const found = page.getByRole('button', { name: new RegExp(`^${escapeRegExp(FOOD.name)}`) })
   await found.waitFor()
-  check('search finds a built-in food, and only that one', (await eventually(() => found.count(), (count) => count === 1, 4000)) === 1 && has(flat(await body().innerText()), 'On this device', '1 food'))
+  const matches = await eventually(() => found.count(), (count) => count === 1, 4000)
+  const results = flat(await body().innerText())
+  check('search finds a built-in food, and only that one', matches === 1 && has(results, 'On this device', '1 food'), `${matches} rows; ${results.slice(0, 160)}`)
   await rest(400)
   await shot('06-fuel-search')
 
@@ -1076,6 +1078,7 @@ step('reload', async () => {
   check('History still lists the session with its volume and sets', (await entry.count()) === 1 && has(listed, `${grouped(VOLUME_KG)} kg`, `${SETS} sets`), listed.slice(0, 120))
   await back('/')
   await todayReady()
+  await body().evaluate((el) => el.scrollTo(0, 0))
   await rest(900)
   await shot('09-today-after-reload')
 })
@@ -1091,9 +1094,10 @@ try {
     reached = index + 1
   }
 } catch (error) {
-  failed += 1
-  const stopped = steps[reached]
-  console.log(`FAIL the journey stopped in step ${reached + 1} (${stopped?.name}) on ${pathOf()}: ${String(error?.message ?? error).split('\n')[0]}`)
+  // A later step builds on the ones before it, so the journey ends where it cannot go on.
+  const stopped = `the journey stopped in step ${reached + 1} (${steps[reached]?.name}) on ${pathOf()}`
+  failures.push(stopped)
+  console.log(`FAIL ${stopped}: ${String(error?.message ?? error).split('\n')[0]}`)
   await shot(`error-step-${reached + 1}`).catch(() => undefined)
 }
 
@@ -1108,7 +1112,8 @@ check('no console error or page error anywhere in the run', problems.length === 
 await browser.close()
 rmSync(downloads, { recursive: true, force: true })
 
-console.log(`\n${passed} passed, ${failed} failed, ${reached} of ${Math.min(UNTIL, steps.length)} steps, ${saved.length} screenshots in ${SHOTS}`)
+console.log(`\n${passed} passed, ${failures.length} failed, ${reached} of ${Math.min(UNTIL, steps.length)} steps, ${saved.length} screenshots in ${SHOTS}`)
+for (const name of failures) console.log(`  FAIL ${name}`)
 if (server.hotUpdates > 0 || server.connectionLost || loads.seen !== loads.asked) {
   const what = [
     server.hotUpdates > 0 ? `${server.hotUpdates} hot update(s)` : '',
@@ -1121,4 +1126,4 @@ if (problems.length > 0) {
   console.log(`\n${problems.length} error(s) logged by the page:`)
   for (const problem of [...new Set(problems)].slice(0, 20)) console.log(`  ${problem.slice(0, 400)}`)
 }
-process.exit(failed > 0 ? 1 : 0)
+process.exit(failures.length > 0 ? 1 : 0)

@@ -1,11 +1,11 @@
 /**
- * Build of the live preview: the app as static files that run from any
- * folder inside a sandboxed frame. Differences from the normal build:
+ * Build of the live preview: the app as a handful of static files that run
+ * from any folder inside a sandboxed frame. Differences from the normal build:
  *
- * - relative asset paths (`base: './'`), entry `app.html` (src/preview.tsx);
+ * - one script and one stylesheet with fixed names (`assets/app.js`,
+ *   `assets/app.css`), loaded by `preview/app.html` with relative paths;
  * - no service worker (the plugin stays, disabled, so its virtual module resolves);
- * - `VITE_SOMA_PREVIEW` switches the router to memory history and the
- *   exercise media to relative URLs.
+ * - `VITE_SOMA_PREVIEW` switches the router to memory history.
  *
  *   node scripts/build-preview.mjs
  */
@@ -17,6 +17,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   base: './',
+  // Nothing from public/ belongs in the preview: its pictures are packed by the build script.
+  publicDir: false,
   plugins: [react(), tailwindcss(), VitePWA({ disable: true })],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
@@ -28,6 +30,15 @@ export default defineConfig({
   build: {
     outDir: 'dist-preview',
     emptyOutDir: true,
-    rolldownOptions: { input: fileURLToPath(new URL('./app.html', import.meta.url)) },
+    cssCodeSplit: false,
+    rolldownOptions: {
+      input: fileURLToPath(new URL('./src/preview.tsx', import.meta.url)),
+      output: {
+        codeSplitting: false,
+        entryFileNames: 'assets/app.js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: (asset) => (asset.names.some((name) => name.endsWith('.css')) ? 'assets/app.css' : 'assets/[name][extname]'),
+      },
+    },
   },
 })

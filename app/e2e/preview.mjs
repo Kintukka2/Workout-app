@@ -9,7 +9,7 @@
  * an opaque origin (no IndexedDB, no localStorage, no service worker). It then
  * repeats the run with a normal origin. In both it checks that the sample data
  * loads, the five tabs render, a workout can be started and a set logged, and
- * exercise pictures load from relative paths.
+ * exercise pictures load out of the packed file.
  *
  * Environment:
  *   SHOTS  output folder, default e2e/.shots/preview
@@ -118,15 +118,15 @@ async function run(label, { sandbox, viewport }) {
   await app.getByRole('link', { name: 'Train', exact: true }).click()
   await app.getByRole('tab', { name: 'Exercises' }).click()
   await page.waitForTimeout(1500)
-  // The list loads pictures lazily, so only the rows on screen have theirs;
-  // a wrong path would show up below as a failed request.
+  // The list loads pictures lazily, so only the rows on screen have theirs.
+  // Every picture comes out of the one packed file, as a blob URL.
   const pictures = await app.locator('img').evaluateAll((images) => ({
     total: images.length,
     loaded: images.filter((image) => image.complete && image.naturalWidth > 0).length,
-    absolute: images.filter((image) => (image.getAttribute('src') ?? '').startsWith('/')).length,
+    packed: images.filter((image) => (image.getAttribute('src') ?? '').startsWith('blob:')).length,
   }))
   check('exercise pictures load', pictures.loaded >= 2, JSON.stringify(pictures))
-  check('none is addressed from the site root', pictures.absolute === 0)
+  check('all of them from the picture pack', pictures.total > 0 && pictures.packed === pictures.total, JSON.stringify(pictures))
   await shot('03-exercises')
 
   // Start the next workout and tick a set.

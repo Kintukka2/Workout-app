@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" style="background: #000">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="noindex" />
+    <title>SOMA</title>
+    <link rel="stylesheet" href="./assets/app.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        color: #f4f5f2;
+      }
+      /* Shown until the app has loaded its sample data and drawn its first screen. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        background: #000;
+      }
+      #boot div {
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+        font: 500 10px/1 ui-monospace, Menlo, Consolas, monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #a4a8a1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot">
+      <div>
+        <svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true">
+          <path
+            d="M30.8 13.33A7.5 7.5 0 1 0 24 24a7.5 7.5 0 1 1-6.8 10.67"
+            fill="none"
+            stroke="#C8FF2E"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span id="boot-text">Loading sample data</span>
+      </div>
+    </div>
+    <script>
+      // A sandboxed frame may have no working IndexedDB. The database library
+      // reads it the moment its code runs, so the check, and the in-memory
+      // stand-in when it is needed, have to come before the app's script.
+      ;(function () {
+        var decided = false
+        function load(src, type, then) {
+          var script = document.createElement('script')
+          if (type) script.type = type
+          script.src = src
+          script.onload = then || null
+          script.onerror = function () {
+            if (then) then()
+            else document.getElementById('boot-text').textContent = 'The preview could not load'
+          }
+          document.body.appendChild(script)
+        }
+        function start() {
+          load('./assets/app.js', 'module')
+        }
+        function decide(works) {
+          if (decided) return
+          decided = true
+          if (works) start()
+          else load('./assets/fake-idb.js', '', start)
+        }
+        try {
+          var request = indexedDB.open('soma-preview-probe')
+          request.onsuccess = function () {
+            request.result.close()
+            decide(true)
+          }
+          request.onerror = function () {
+            decide(false)
+          }
+          request.onblocked = function () {
+            decide(false)
+          }
+          setTimeout(function () {
+            decide(false)
+          }, 2000)
+        } catch (error) {
+          decide(false)
+        }
+      })()
+    </script>
+  </body>
+</html>

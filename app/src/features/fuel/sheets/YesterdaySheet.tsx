@@ -12,7 +12,7 @@ import { IconTile } from '@/ui/IconTile'
 import { List, ListRow } from '@/ui/ListRow'
 import { Sheet } from '@/ui/Sheet'
 import { SkeletonRow } from '@/ui/Skeleton'
-import { MEAL_ICONS } from '../components/parts'
+import { MEAL_ICONS } from '../components/mealIcons'
 import { announceAdded, reportFailure } from '../lib/entries'
 
 export interface YesterdaySheetProps {

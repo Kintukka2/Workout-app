@@ -460,6 +460,26 @@ if (run('recovery')) {
   check('the session shows with its pace', await page.getByText(/Today · 35m · 5:39 \/km · 148 bpm/).isVisible())
   await page.getByText(/Today · 35m/).scrollIntoViewIfNeeded()
   await shot('recovery-cardio')
+
+  // Change it, then delete it and undo.
+  await page.getByRole('button', { name: /Today · 35m/ }).tap()
+  await sheet('Edit session').waitFor()
+  await settle(500)
+  await shot('cardio-sheet-edit')
+  await sheet('Edit session').getByRole('button', { name: 'Ride' }).tap()
+  await sheet('Edit session').getByLabel('Distance').fill('14.5')
+  await page.getByRole('button', { name: 'Save changes' }).tap()
+  await settle(900)
+  check('an edited session shows its new type and speed', await page.getByText(/Today · 35m · 24\.9 km\/h · 148 bpm/).isVisible())
+  await page.getByRole('button', { name: /Today · 35m/ }).tap()
+  await sheet('Edit session').waitFor()
+  await settle(400)
+  await page.getByRole('button', { name: 'Delete session' }).tap()
+  await settle(900)
+  check('a deleted session leaves the list', (await page.getByText(/Today · 35m/).count()) === 0)
+  await page.locator('[data-sonner-toast]').getByRole('button', { name: 'Undo' }).tap()
+  await settle(900)
+  check('undo restores the session', await page.getByText(/Today · 35m/).isVisible())
 }
 
 // ── Empty database ──────────────────────────────────────────────────────────

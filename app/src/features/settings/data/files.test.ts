@@ -76,14 +76,12 @@ describe('downloadBlob', () => {
     const createObjectURL = vi.fn(() => 'blob:soma/1')
     const revokeObjectURL = vi.fn()
     vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }))
-    let clicked: HTMLAnchorElement | undefined
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
-      clicked = this
-    })
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
     downloadBlob(json, 'soma-backup-2026-12-12.json')
     expect(click).toHaveBeenCalledTimes(1)
-    expect(clicked?.download).toBe('soma-backup-2026-12-12.json')
-    expect(clicked?.getAttribute('href')).toBe('blob:soma/1')
+    const clicked = click.mock.contexts[0] as HTMLAnchorElement
+    expect(clicked.download).toBe('soma-backup-2026-12-12.json')
+    expect(clicked.getAttribute('href')).toBe('blob:soma/1')
     expect(document.querySelector('a[download]')).toBeNull()
   })
 })

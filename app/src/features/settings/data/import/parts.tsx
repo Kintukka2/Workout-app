@@ -1,7 +1,6 @@
 /** Pieces shared by the steps of the import flow. */
 import { TriangleAlert } from 'lucide-react'
-import { useEffect, type ReactNode } from 'react'
-import { useBlocker } from 'react-router'
+import type { ReactNode } from 'react'
 import { cn } from '@/ui/cn'
 import { formatNumber } from '@/ui/format'
 import { Screen } from '@/ui/Screen'
@@ -14,20 +13,6 @@ export interface ImportFrame {
   eyebrow: string
   /** Where Back goes when there is no history: the Data screen. */
   back: string
-}
-
-/** Keep the user on the screen while something is being written. */
-export function useBlockLeaving(active: boolean): void {
-  const blocker = useBlocker(active)
-  useEffect(() => {
-    if (blocker.state === 'blocked') blocker.reset()
-  }, [blocker])
-}
-
-/** A little longer than the work itself when that was instant, so the step is seen rather than flashed. */
-export async function atLeast<T>(ms: number, work: Promise<T>): Promise<T> {
-  const [result] = await Promise.all([work, new Promise((resolve) => window.setTimeout(resolve, ms))])
-  return result
 }
 
 /** Which file is being imported: its kind and its name. */

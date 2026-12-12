@@ -97,9 +97,7 @@ export function ActiveSession() {
             <IconButton label="Minimise" onClick={() => leaveLogger(navigate)}>
               <ChevronDown />
             </IconButton>
-            <Button variant="primary" size="sm" onClick={() => void finish()} className="px-4.5">
-              Finish
-            </Button>
+            <FinishButton onPress={() => void finish()} />
           </div>
         }
         bodyClassName="pt-3 pb-0"
@@ -163,6 +161,19 @@ export function ActiveSession() {
       <SessionPad scrollRef={scrollRef} />
       <SessionSheets />
     </div>
+  )
+}
+
+/** Finish, in lime. Once every set is ticked it glows: the one thing left to do. */
+function FinishButton({ onPress }: { onPress: () => void }) {
+  const allDone = useActiveWorkout((state) => {
+    const sets = state.workout?.exercises.flatMap((entry) => entry.sets) ?? []
+    return sets.length > 0 && sets.every((set) => set.done)
+  })
+  return (
+    <Button variant="primary" size="sm" onClick={onPress} data-all-done={allDone} className={cn('px-4.5', allDone && 'shadow-glow')}>
+      Finish
+    </Button>
   )
 }
 

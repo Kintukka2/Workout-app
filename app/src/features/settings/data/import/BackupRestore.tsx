@@ -17,7 +17,8 @@ import { hour12Of } from '../../preferences'
 import { syncFeedbackFromSettings } from '../syncFeedback'
 import { groupTableCounts } from '../tables'
 import { useDataOverview } from '../useDataOverview'
-import { atLeast, DoneHero, Figures, FileLine, Notes, useBlockLeaving, WorkingScreen, type ImportFrame } from './parts'
+import { atLeast, useBlockLeaving } from './flow'
+import { DoneHero, Figures, FileLine, Notes, WorkingScreen, type ImportFrame } from './parts'
 
 type RestoreMode = 'replace' | 'merge'
 

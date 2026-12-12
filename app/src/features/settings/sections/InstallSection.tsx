@@ -11,12 +11,10 @@ import { promptInstall, useInstallState } from '../install/installPrompt'
 
 /** True once a service worker controls the page, which is when the app opens without a connection. */
 function useOfflineReady(): boolean | undefined {
-  const [ready, setReady] = useState<boolean | undefined>(undefined)
+  // Without service workers the answer is known at once; otherwise it is looked up.
+  const [ready, setReady] = useState<boolean | undefined>(() => ('serviceWorker' in navigator ? undefined : false))
   useEffect(() => {
-    if (!('serviceWorker' in navigator)) {
-      setReady(false)
-      return
-    }
+    if (!('serviceWorker' in navigator)) return
     let cancelled = false
     void navigator.serviceWorker.getRegistration().then(
       (registration) => {

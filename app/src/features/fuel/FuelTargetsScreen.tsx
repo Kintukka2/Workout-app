@@ -37,7 +37,7 @@ import { toast } from '@/ui/toast'
 import { useToday } from '@/ui/useToday'
 import { Field, PadField } from './components/parts'
 import { reportFailure } from './lib/entries'
-import { ADAPTIVE_NEEDS, CONFIDENCE_LABELS, RESTING_METHOD_LABELS, type ExpenditureSource } from './lib/expenditure'
+import { ADAPTIVE_NEEDS, CONFIDENCE_LABELS, CONFIDENCE_TONES, RESTING_METHOD_LABELS, type ExpenditureSource } from './lib/expenditure'
 import { useKeep } from './lib/hooks'
 import { macroLine } from './lib/meals'
 import {
@@ -69,7 +69,7 @@ import {
   waterValue,
 } from './lib/units'
 import { useExpenditure, type Expenditure } from './lib/useExpenditure'
-import { CONFIDENCE_TONES, ExpenditureSheet } from './sheets/ExpenditureSheet'
+import { ExpenditureSheet } from './sheets/ExpenditureSheet'
 
 /** `/fuel/targets`: the goal, the expenditure behind it, the macro split and the history of targets. */
 export function Component() {

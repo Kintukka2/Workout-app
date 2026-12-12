@@ -1,6 +1,6 @@
 import { SkipForward } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useExercise, useSettings } from '@/data/hooks'
 import { settingsRepo } from '@/data/repos'
 import { useActiveExercise, useActiveWorkout, useNextSet, useRestTimer } from '@/state'
@@ -152,6 +152,16 @@ export function RestSheet() {
   const defaultSec = prefs?.defaultRestSec ?? settings.restTimer.defaultSec
   const entryRest = entry?.restSec ?? defaultSec
 
+  // Starting or ending a rest swaps the controls in the middle of the sheet. A
+  // second tap that was already on its way must not land on the new ones.
+  const swappedAt = useRef(0)
+  useEffect(() => {
+    swappedAt.current = performance.now()
+  }, [rest.active])
+  const settled = (action: () => void) => () => {
+    if (performance.now() - swappedAt.current > 350) action()
+  }
+
   return (
     <Sheet open={open} onOpenChange={(value) => !value && closeSheet()} title="Rest timer" hideHeader>
       <div className="flex flex-col items-center pt-4">
@@ -180,13 +190,13 @@ export function RestSheet() {
 
         {rest.active ? (
           <div className="mt-5 grid w-full grid-cols-3 gap-2">
-            <Button onClick={() => subtractRest(step)} aria-label={`${step} seconds less`} className="font-mono">
+            <Button onClick={settled(() => subtractRest(step))} aria-label={`${step} seconds less`} className="font-mono">
               −{step}
             </Button>
-            <Button onClick={skipRest} leading={<SkipForward className="size-4" />}>
+            <Button onClick={settled(skipRest)} leading={<SkipForward className="size-4" />}>
               Skip
             </Button>
-            <Button onClick={() => addRest(step)} aria-label={`${step} seconds more`} className="font-mono">
+            <Button onClick={settled(() => addRest(step))} aria-label={`${step} seconds more`} className="font-mono">
               +{step}
             </Button>
           </div>
@@ -195,10 +205,10 @@ export function RestSheet() {
             {PRESETS.map((seconds) => (
               <Chip
                 key={seconds}
-                onClick={() => {
+                onClick={settled(() => {
                   sound.unlock()
                   startRest(seconds)
-                }}
+                })}
               >
                 {formatTimer(seconds)}
               </Chip>

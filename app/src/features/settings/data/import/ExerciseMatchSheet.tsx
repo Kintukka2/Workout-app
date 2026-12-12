@@ -1,5 +1,5 @@
 import { Check, Dumbbell, PencilLine } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useExerciseSearch } from '@/data/hooks'
 import { matchExerciseByName, searchExercises } from '@/data/library'
 import { EQUIPMENT, MUSCLES, type Exercise } from '@/data/types'
@@ -65,10 +65,11 @@ export function ExerciseMatchSheet({ row, onClose, customPreview, onDecide }: Ex
   const [query, setQuery] = useState('')
   // Keep the last row while the sheet slides away.
   const [shown, setShown] = useState<NameRow | null>(row)
-  if (row && row !== shown) setShown(row)
-  useEffect(() => {
-    if (row) setQuery('')
-  }, [row])
+  if (row && row !== shown) {
+    setShown(row)
+    // A new name starts from its suggestions, not from the last search.
+    setQuery('')
+  }
 
   const name = shown?.name ?? ''
   const auto = useMemo(() => (name ? matchExerciseByName(name) : undefined), [name])

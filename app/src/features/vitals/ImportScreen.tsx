@@ -353,7 +353,8 @@ function RowItem({ row, sex, onToggle, onOpen }: { row: ReviewRow; sex: Sex | un
     badge = <StatusPill size="sm">Own marker</StatusPill>
   }
 
-  const notes = row.notes.map((note) => NOTE_TEXT[note])
+  // An assumed unit is named, so the owner can see what the value was read as.
+  const notes = row.notes.map((note) => (note === 'unit_assumed' && resolved ? `No unit printed, read as ${prettyUnit(resolved.unit)}` : NOTE_TEXT[note]))
   if (row.historical) notes.unshift('Earlier column')
   const detail = [printedName, row.kind === 'quantitative' && (row.refLow !== undefined || row.refHigh !== undefined) ? rangeText(row) : null, ...notes].filter(Boolean).join(' · ')
   const value = row.kind === 'qualitative' ? row.text : `${row.comparator ?? ''}${row.value ?? ''}`

@@ -43,7 +43,7 @@ import { MiniFigure, SegmentFigure } from './components/SegmentFigure'
 import { TrendChart } from './components/TrendChart'
 import { useObjectUrl } from './components/useObjectUrl'
 import { WeightPad } from './components/WeightPad'
-import { hasSegments, numberAt, previousScan, TREND_METRICS, type TrendMetric } from './scan/derive'
+import { hasSegments, numberAt, previousScan, relativeDay, TREND_METRICS, type TrendMetric } from './scan/derive'
 import { changeDecimals, formatField, toDisplay, unitText } from './scan/fields'
 import { asStored, scanMethod } from './scan/model'
 import { scanSegments, type Tissue } from './scan/segments'
@@ -248,7 +248,7 @@ function CompositionHero({ scan, scans, units }: { scan: BodyScan; scans: BodySc
           />
           <Stat
             size="sm"
-            label="Lean mass"
+            label={scan.source === 'dexa' ? 'Lean tissue' : 'Lean mass'}
             value={show(core.leanKg)}
             unit={massUnit}
             format={{ decimals: 1 }}
@@ -502,7 +502,7 @@ function WeightCard({ entries, today, units, onWeigh }: { entries: BodyEntry[]; 
           />
         ) : (
           <p className="mt-3 text-sm text-fg-2">
-            {latest ? `One weigh-in so far, ${formatRelativeDay(latest.day).toLowerCase()}. The trend appears from the second.` : null}
+            {latest ? `One weigh-in so far, ${relativeDay(latest.day)}. The trend appears from the second.` : null}
           </p>
         )}
       </Card>
@@ -579,7 +579,7 @@ function PhotosCard({ photos }: { photos: ProgressPhoto[] }) {
             ))}
           </div>
           <div className="mt-2.5 flex items-center justify-between px-1 pb-0.5">
-            <span className="text-sm text-fg-2">Latest {formatRelativeDay(photos[0].day).toLowerCase()}</span>
+            <span className="text-sm text-fg-2">Latest {relativeDay(photos[0].day)}</span>
             <span className="tick">On this device only</span>
           </div>
         </Link>

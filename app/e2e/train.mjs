@@ -146,6 +146,12 @@ const app = (fn, arg) =>
     { source: fn.toString(), arg },
   )
 
+/** Wait for toasts to leave, so they do not sit over a screenshot. */
+const toastsGone = () =>
+  page
+    .waitForFunction(() => document.querySelectorAll('[data-sonner-toast]').length === 0, null, { timeout: 9000 })
+    .catch(() => undefined)
+
 const tab = (name) => page.getByRole('tab', { name, exact: true })
 const libraryRows = () => page.locator('[data-testid="library-list"] a')
 const pickerRows = () => page.locator('[data-testid="picker-list"] button[aria-pressed]')
@@ -179,6 +185,20 @@ async function browseLibrary() {
   })
   check('rows are drawn deep in the list', deepRows > 5 && firstVisible, `${deepRows} rows`)
   await shot('library-scrolled')
+
+  // Opening an exercise and coming back finds the list where it was left.
+  const leftAt = await page.evaluate(() => document.querySelector('.screen-body').scrollTop)
+  const opened = (await libraryRows().nth(6).innerText()).split('\n')[0]
+  await libraryRows().nth(6).tap()
+  await page.waitForURL('**/exercises/*')
+  await wait(700)
+  await page.getByRole('button', { name: 'Back' }).tap()
+  await page.waitForURL('**/train')
+  await libraryRows().first().waitFor()
+  await wait(900)
+  const backAt = await page.evaluate(() => document.querySelector('.screen-body').scrollTop)
+  const stillThere = (await libraryRows().allInnerTexts()).some((text) => text.startsWith(opened))
+  check('the library keeps its place across a visit to an exercise', Math.abs(backAt - leftAt) < 4 && stillThere, `${leftAt} -> ${backAt}`)
   await page.evaluate(() => (document.querySelector('.screen-body').scrollTop = 0))
   await wait(300)
 
@@ -421,6 +441,14 @@ async function buildRoutine(name, { customName }) {
   await page.getByRole('switch', { name: 'Set a target RPE' }).tap()
   await wait(400)
   await shot('editor-set-sheet')
+  // Typing the weight on the keypad, over the sheet.
+  await page.getByRole('button', { name: /^Target weight: .* Edit$/ }).tap()
+  await wait(700)
+  for (const key of ['6', '2', 'Decimal point', '5']) await page.getByRole('button', { name: key, exact: true }).tap()
+  await shot('editor-number-pad')
+  await page.getByRole('button', { name: 'Done' }).last().tap()
+  await wait(600)
+  check('the keypad sets the target weight', /62\.5/.test(await page.getByRole('button', { name: /^Target weight: .* Edit$/ }).innerText()))
   await page.getByRole('button', { name: 'Done' }).tap()
   await wait(600)
   const table = await page.getByRole('table', { name: 'Planned sets' }).innerText()
@@ -485,17 +513,27 @@ async function buildRoutine(name, { customName }) {
   await wait(500)
   check('and brought back', (await cards.count()) === 4)
 
+  // Leaving with unsaved changes asks first.
+  await page.getByRole('button', { name: 'Back' }).tap()
+  await wait(600)
+  check('leaving an unsaved routine asks first', await page.getByText('Discard your changes?').isVisible())
+  await shot('editor-discard-confirm')
+  await page.getByRole('button', { name: 'Keep editing' }).tap()
+  await wait(400)
+  check('and keeps the edit when asked to', pathname() === '/train/routine/new/edit' && (await cards.count()) === 4)
+
   await page.getByRole('button', { name: 'Save' }).tap()
   await page.waitForURL(/\/train\/routine\/(?!new)[^/]+$/)
   await wait(1500)
   check('saving opens the routine', await page.getByRole('heading', { name }).isVisible())
+  await toastsGone()
   await shot('routine')
   await shotFull('routine-full')
 
   const stored = await app(async ({ routinesRepo }, routineName) => (await routinesRepo.list()).find((routine) => routine.name === routineName), name)
   const bench = stored?.exercises.find((entry) => entry.exerciseId === 'barbell-bench-press')
   check('the routine is stored with its edits', stored?.exercises.length === 4 && bench?.sets.length === 4 && bench?.restSec === 150 && bench?.progression?.kind === 'linear' && bench?.progression?.incrementKg === 5, JSON.stringify(bench?.progression))
-  check('the first working set carries its targets', bench?.sets[0]?.repsMin === 6 && bench?.sets[0]?.repsMax === 12 && bench?.sets[0]?.targetRpe === 8 && bench?.sets[0]?.targetWeightKg > 0)
+  check('the first working set carries its targets', bench?.sets[0]?.repsMin === 6 && bench?.sets[0]?.repsMax === 12 && bench?.sets[0]?.targetRpe === 8 && bench?.sets[0]?.targetWeightKg === 62.5, JSON.stringify(bench?.sets[0]))
 
   // Start it.
   await page.getByRole('button', { name: /^Start/ }).tap()
@@ -524,7 +562,7 @@ async function buildRoutine(name, { customName }) {
 }
 
 /** Routine actions on the Routines tab: duplicate, move, reorder, delete. */
-async function routineActions(name) {
+async function routineActions(name, reorder) {
   await open('/train')
   await tab('Routines').tap()
   await wait(500)
@@ -558,9 +596,26 @@ async function routineActions(name) {
   await wait(600)
 
   // Reorder sheet.
+  await toastsGone()
   await page.getByRole('button', { name: 'Reorder routines and folders' }).tap()
   await wait(700)
   await shot('routine-reorder-sheet')
+  if (reorder) {
+    // Drag the first routine of the folder below the second; the order is saved as it changes.
+    const sheet = page.getByRole('dialog')
+    const group = sheet.locator('section', { hasText: reorder.folder })
+    const firstGrip = group.getByRole('button', { name: 'Reorder' }).first()
+    const box = await firstGrip.boundingBox()
+    await drag(box.x + box.width / 2, box.y + box.height / 2, box.x + box.width / 2, box.y + box.height / 2 + 70)
+    await wait(700)
+    const order = await app(async ({ routinesRepo, foldersRepo }, folderName) => {
+      const folder = (await foldersRepo.list()).find((item) => item.name === folderName)
+      return (await routinesRepo.list()).filter((routine) => routine.folderId === folder?.id).map((routine) => routine.name)
+    }, reorder.folder)
+    check('dragging in the reorder sheet saves the new order', order[0] === reorder.second && order[1] === reorder.first, order.join(', '))
+    check('and the sheet stays open while dragging', await sheet.isVisible())
+    await shot('routine-reordered')
+  }
   await dismiss()
 
   // Delete the copy, then undo.
@@ -655,7 +710,7 @@ if (!ONLY || ONLY === 'demo') {
   await customExercise('Kettlebell Hike Pass')
   const routineId = await buildRoutine('Push day', { customName: 'Plate Pinch Hold' })
   check('the new routine has an id', typeof routineId === 'string')
-  await routineActions('Push day')
+  await routineActions('Push day', { folder: 'Upper / Lower', first: 'Upper A', second: 'Lower A' })
   await addProgram({ switching: true })
 
   // The stored program reads the same through its own id.
@@ -665,7 +720,18 @@ if (!ONLY || ONLY === 'demo') {
   await page.getByRole('button', { name: 'More actions' }).tap()
   await wait(600)
   await shot('program-actions-sheet')
-  await dismiss()
+  await page.getByRole('menuitem', { name: 'Move to another session' }).tap()
+  await wait(700)
+  await shot('program-jump-sheet')
+  await page.getByRole('group', { name: 'Week 2' }).getByRole('button').nth(1).tap()
+  await wait(800)
+  const position = await app(async ({ programsRepo }) => {
+    const active = await programsRepo.getActive()
+    return active ? [active.weekIndex, active.dayIndex] : null
+  })
+  check('the program can be moved to another session', position?.[0] === 1 && position?.[1] === 1, JSON.stringify(position))
+  await toastsGone()
+  await shotFull('program-moved')
 }
 
 // ── Pass 2: empty database ──────────────────────────────────────────────────

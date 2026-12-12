@@ -126,7 +126,9 @@ export function collectInsights(input: InsightInput): Insight[] {
   }
   add(proteinInsight(input.intake, input.targets))
   add(energyInsight(input.intake, input.targets, units.energy))
-  if (input.weight) add(weightRateInsight({ ...input.weight, goal: input.weight.goal ?? input.targets?.goal }, units.weight))
+  if (input.weight) {
+    add(weightRateInsight({ ...input.weight, goal: input.weight.goal ?? input.targets?.goal }, units.weight, units.energy))
+  }
   if (input.scan) add(scanInsight(input.scan.delta, input.scan.latest, { today, unit: units.weight }))
   add(biomarkerInsight(input.markers, today))
   add(sleepInsight(input.sleep))

@@ -57,7 +57,7 @@ export function Component() {
   return (
     <Screen
       title="Measurements"
-      eyebrow={measured.length > 0 ? `Last ${formatRelativeDay(measured[measured.length - 1].day).toLowerCase()}` : undefined}
+      eyebrow={measured.length > 0 ? `Last ${formatRelativeDay(measured[measured.length - 1].day)}` : undefined}
       back="/body"
       footer={
         measured.length > 0 ? (
@@ -202,7 +202,7 @@ function SpotSheet({ spot: s, series, unit, onClose }: { spot: Spot | null; seri
       {current ? (
         <>
           {chart.some((line) => line.data.length > 1) ? (
-            <TrendChart height={210} curve="linear" label={`${current.label} over time`} unit={unit} formatY={(value) => formatNumber(value, { decimals: 1 })} formatX={(x) => formatDate(x, 'monthShort')} series={chart} />
+            <TrendChart height={210} curve="linear" label={`${current.label} over time`} unit={unit} formatY={(value) => formatNumber(value, { decimals: 1 })} formatX={(x) => formatDate(x, 'monthShort')} formatReadoutX={(x) => formatDate(x, 'medium')} series={chart} />
           ) : (
             <p className="text-sm text-fg-2">One measurement so far. The chart appears from the second.</p>
           )}

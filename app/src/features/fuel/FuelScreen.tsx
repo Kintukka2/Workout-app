@@ -1,5 +1,4 @@
 import { CalendarDays, CornerUpLeft, Copy, Plus, SlidersHorizontal } from 'lucide-react'
-import { motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useDailyIntake, useLive, useNutritionDay, useSettings, useSupplements } from '@/data/hooks'
@@ -10,11 +9,11 @@ import { scaleMacros } from '@/domain/nutrition'
 import { Button } from '@/ui/Button'
 import type { DayMarks } from '@/ui/Calendar'
 import { Card } from '@/ui/Card'
+import { cn } from '@/ui/cn'
 import { FAB } from '@/ui/FAB'
 import { formatCount, formatDate, formatEnergy, formatRelativeDay } from '@/ui/format'
 import { haptics } from '@/ui/haptics'
 import { IconButton } from '@/ui/IconButton'
-import { transition } from '@/ui/motion'
 import { TabScreen } from '@/ui/Screen'
 import { SectionHeader } from '@/ui/SectionHeader'
 import { Skeleton, SkeletonGroup, SkeletonRow } from '@/ui/Skeleton'
@@ -152,52 +151,48 @@ export function Component() {
       {view === undefined ? (
         <DiarySkeleton />
       ) : (
-        <motion.div
-          key={view.day}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: view.day === day ? 1 : 0.5 }}
-          transition={transition.fade}
-          className="mt-4 flex flex-col gap-7 pb-20"
-          data-fuel-day={view.day}
-        >
-          <EnergyCard totals={view.data.totals} targets={view.targets} energyUnit={units.energy} />
+        // The day just left is held, dimmed, for the moment the next one takes to load; then its sections rise in one after another.
+        <div className={cn('mt-4 transition-opacity duration-(--dur-base) ease-out', view.day !== day && 'opacity-50')}>
+          <div key={view.day} className="stagger flex flex-col gap-7 pb-20" data-fuel-day={view.day}>
+            <EnergyCard totals={view.data.totals} targets={view.targets} energyUnit={units.energy} />
 
-          <section>
-            <SectionHeader eyebrow="Meals" />
-            <div className="flex flex-col gap-3">
-              {view.data.entries.length === 0 ? <CopyDayCard day={view.day} today={today} /> : null}
-              <MealCards view={view} onOpenMeal={setMealSheet} onOpenEntry={(entry) => void openEntry(entry)} />
-            </div>
-          </section>
+            <section>
+              <SectionHeader eyebrow="Meals" />
+              <div className="flex flex-col gap-3">
+                {view.data.entries.length === 0 ? <CopyDayCard day={view.day} today={today} /> : null}
+                <MealCards view={view} onOpenMeal={setMealSheet} onOpenEntry={(entry) => void openEntry(entry)} />
+              </div>
+            </section>
 
-          <WaterCard
-            day={view.day}
-            waterMl={view.data.waterMl}
-            goalMl={view.targets?.waterMl ?? defaultWaterGoalMl(view.weightKg ?? expenditure?.weightKg)}
-            drinks={view.data.water.length}
-            volumeUnit={units.volume}
-          />
-
-          <section>
-            <SectionHeader
-              eyebrow="Supplements"
-              action={supplements && supplements.length > 0 ? 'Manage' : undefined}
-              onAction={() => setSupplementsSheet({ startNew: false })}
-            />
-            <SupplementsCard
+            <WaterCard
               day={view.day}
-              items={view.data.supplements}
-              streaks={streaks}
-              none={supplements !== undefined && supplements.length === 0}
-              onAdd={() => setSupplementsSheet({ startNew: true })}
+              waterMl={view.data.waterMl}
+              goalMl={view.targets?.waterMl ?? defaultWaterGoalMl(view.weightKg ?? expenditure?.weightKg)}
+              drinks={view.data.water.length}
+              volumeUnit={units.volume}
             />
-          </section>
 
-          <section>
-            <SectionHeader eyebrow="Insights" action="7 and 30 days" to="/fuel/trends" />
-            <Insights day={view.day} today={today} totals={view.data.totals} targets={view.targets} weightKg={view.weightKg} expenditure={expenditure} />
-          </section>
-        </motion.div>
+            <section>
+              <SectionHeader
+                eyebrow="Supplements"
+                action={supplements && supplements.length > 0 ? 'Manage' : undefined}
+                onAction={() => setSupplementsSheet({ startNew: false })}
+              />
+              <SupplementsCard
+                day={view.day}
+                items={view.data.supplements}
+                streaks={streaks}
+                none={supplements !== undefined && supplements.length === 0}
+                onAdd={() => setSupplementsSheet({ startNew: true })}
+              />
+            </section>
+
+            <section>
+              <SectionHeader eyebrow="Insights" action="7 and 30 days" to="/fuel/trends" />
+              <Insights day={view.day} today={today} totals={view.data.totals} targets={view.targets} weightKg={view.weightKg} expenditure={expenditure} />
+            </section>
+          </div>
+        </div>
       )}
 
       <FAB asChild icon={<Plus />}>

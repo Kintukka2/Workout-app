@@ -18,7 +18,7 @@
  *   BASE_URL  default http://127.0.0.1:5185
  *   SHOTS     output folder, default /tmp/claude-0/s/464126820108/scratchpad/shots/body
  *   DSF       device scale factor, default 1
- *   ONLY      comma-separated parts to run: demo, empty, import
+ *   ONLY      comma-separated parts to run: demo, import, units, empty
  */
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -474,6 +474,37 @@ if (runs('import')) {
   await page.waitForURL('**/body/scans')
   await settle(600)
   check('delete: the scan is removed', (await scanCount()) === stored + 2)
+}
+
+// ── Pounds and inches ───────────────────────────────────────────────────────
+
+if (runs('units')) {
+  await prepare('demo')
+  await page.evaluate(async () => (await import('/src/data/repos/index.ts')).settingsRepo.update({ units: { weight: 'lb', length: 'in' } }))
+  const id = await page.evaluate(async () => (await (await import('/src/data/repos/index.ts')).scansRepo.latest()).id)
+  await open('/body')
+  check('units: the hero is in pounds', (await text('a[aria-label="Open the latest scan"]')).includes('lb'))
+  await fullShot('units-body')
+  await open(`/body/scans/${id}`)
+  check('units: no kilograms left on a scan', !(await text('.screen-body')).includes(' kg'))
+  await fullShot('units-scan')
+  await open('/body/weight')
+  await shot('units-weight')
+  await open('/body/measurements')
+  check('units: tape measurements are in inches', (await text('.screen-body')).includes(' in'))
+  await fullShot('units-measurements')
+  // A weight typed in pounds is stored in kilograms.
+  await open('/body/weight')
+  await page.getByRole('button', { name: /today’s weight|Log weight/ }).tap()
+  await page.waitForTimeout(600)
+  await page.keyboard.type('186.5')
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(900)
+  const kg = await page.evaluate(async () => (await import('/src/data/repos/index.ts')).bodyRepo.latestWeight())
+  check('units: a weight typed in pounds is stored in kilograms', Math.abs(kg - 84.595) < 0.01, String(kg))
+  await open(`/body/scans/${id}/edit`)
+  check('units: the editor shows pounds', (await page.getByLabel('Body weight', { exact: true }).inputValue()).startsWith('18'))
+  await shot('units-edit')
 }
 
 // ── Empty database ──────────────────────────────────────────────────────────

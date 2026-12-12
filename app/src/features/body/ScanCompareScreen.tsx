@@ -9,7 +9,7 @@ import { formatCount, formatDate, formatNumber } from '@/ui/format'
 import type { Tone } from '@/ui/tone'
 import { Change, Fact } from './components/parts'
 import { SegmentFigure } from './components/SegmentFigure'
-import { ffmiOf, numberAt, previousScan } from './scan/derive'
+import { changeSummary, ffmiOf, numberAt, previousScan } from './scan/derive'
 import { changeDecimals, fieldById, formatField, toDisplay, unitText } from './scan/fields'
 import { scanMethod } from './scan/model'
 import { changeSegments, type Tissue } from './scan/segments'
@@ -108,7 +108,7 @@ export function Component() {
           </Card>
         ) : null}
 
-        <Summary delta={delta} />
+        <Summary delta={delta} unit={units.weight} />
         <LeanVersusFat delta={delta} units={units} />
         <SegmentChange delta={delta} units={units} />
         <Ffmi a={a} b={b} profileHeightCm={settings.profile.heightCm} sex={settings.profile.sex} />
@@ -118,7 +118,7 @@ export function Component() {
   )
 }
 
-function Summary({ delta }: { delta: ScanDelta }) {
+function Summary({ delta, unit }: { delta: ScanDelta; unit: Units['weight'] }) {
   const kind = KIND[delta.kind]
   const weeks = delta.days / 7
   return (
@@ -130,7 +130,7 @@ function Summary({ delta }: { delta: ScanDelta }) {
           {delta.days >= 14 ? ` · ${formatNumber(weeks, { maxDecimals: 0 })} weeks` : ''}
         </span>
       </div>
-      <p className="mt-3 text-lg font-semibold text-pretty text-fg">{delta.summary}</p>
+      <p className="mt-3 text-lg font-semibold text-pretty text-fg">{changeSummary(delta, unit)}</p>
     </Card>
   )
 }

@@ -126,8 +126,8 @@ function Overview({ markers, reports, results, filter, onFilter, category, onCat
         <span>{BIOMARKER_DISCLAIMER}</span>
       </p>
 
-      {/* Sticks under the header once the summary has scrolled away. */}
-      <div className="sticky top-0 z-(--z-header) -mx-gutter mt-4 bg-ground px-gutter pt-2 pb-1">
+      {/* Sticks under the header once the summary has scrolled away. The offset takes up the scroll area's own top padding. */}
+      <div className="sticky -top-2 z-(--z-header) -mx-gutter mt-4 bg-ground px-gutter pt-2 pb-1">
         <SegmentedControl
           label="Show"
           size="sm"

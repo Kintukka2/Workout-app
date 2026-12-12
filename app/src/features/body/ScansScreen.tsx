@@ -166,6 +166,7 @@ export function Component() {
                 unit={unit}
                 formatY={(value) => formatNumber(value, { maxDecimals: Math.min(metric.field.decimals, 1) })}
                 formatX={(x) => formatDate(x, 'monthShort')}
+                formatReadoutX={(x) => formatDate(x, 'medium')}
                 series={series}
                 legend={series.length > 1}
                 onScrub={setScrubbed}

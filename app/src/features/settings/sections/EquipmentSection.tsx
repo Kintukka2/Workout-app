@@ -1,5 +1,5 @@
 import { Check, Plus, RotateCcw, Trash2 } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { newId } from '@/data/db'
 import { defaultEquipment } from '@/data/defaults'
 import { useSettings } from '@/data/hooks'
@@ -262,16 +262,17 @@ function BarSheet({ state, onClose, unit, equipment }: BarSheetProps) {
   const [isDefault, setIsDefault] = useState(false)
   const [touched, setTouched] = useState(false)
 
-  // Load the bar being edited each time the sheet opens.
-  useEffect(() => {
-    if (!state) return
-    setName(bar?.name ?? '')
-    setWeight(bar ? String(round(toDisplayWeight(bar.weightKg, unit), unit === 'kg' ? 2 : 1)) : '')
-    setIsDefault(bar ? bar.id === equipment.defaultBarId : equipment.bars.length === 0)
-    setTouched(false)
-    // Only when the sheet opens for another bar, not on every equipment change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state])
+  // Load the bar being edited each time the sheet opens (the parent passes a new `state` object per opening).
+  const [loaded, setLoaded] = useState(state)
+  if (state !== loaded) {
+    setLoaded(state)
+    if (state) {
+      setName(bar?.name ?? '')
+      setWeight(bar ? String(round(toDisplayWeight(bar.weightKg, unit), unit === 'kg' ? 2 : 1)) : '')
+      setIsDefault(bar ? bar.id === equipment.defaultBarId : equipment.bars.length === 0)
+      setTouched(false)
+    }
+  }
 
   const parsed = Number(weight.replace(',', '.'))
   const weightError = weight.trim() === '' || !Number.isFinite(parsed) || parsed <= 0 || parsed > 200 ? `Enter the bar's weight in ${unit}` : undefined

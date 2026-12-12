@@ -48,6 +48,9 @@ export function ExerciseList({ items, scrollElement, scrollMargin = 0, renderRow
     getItemKey,
     overscan: 8,
     scrollMargin,
+    // The virtualizer scrolls its element to this offset when it first gets hold of it.
+    // Starting from where the element already is keeps a restored scroll position.
+    initialOffset: () => scrollElement?.scrollTop ?? 0,
   })
 
   return (

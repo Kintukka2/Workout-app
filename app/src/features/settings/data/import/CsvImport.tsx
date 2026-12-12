@@ -36,7 +36,8 @@ import {
 } from '../importModel'
 import { CsvDone } from './CsvDone'
 import { ExerciseMatchSheet } from './ExerciseMatchSheet'
-import { atLeast, Figures, FileLine, Notes, useBlockLeaving, WorkingScreen, type ImportFrame } from './parts'
+import { atLeast, useBlockLeaving } from './flow'
+import { Figures, FileLine, Notes, WorkingScreen, type ImportFrame } from './parts'
 
 /** Matched names shown before "Show all": enough to judge the matching, short enough to reach the button. */
 const MATCHED_PREVIEW = 6
@@ -79,7 +80,8 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
   const libraryReady = useLibraryReady()
   const library = useExerciseMap()
   const [weightUnit, setWeightUnit] = useState<WeightUnit>(settings.units.weight)
-  const [decisions, setDecisions] = useState<ReadonlyMap<string, NameDecision>>(() => new Map())
+  // What the user chose in this preview. `auto` undoes a mapping remembered from an earlier import.
+  const [choices, setChoices] = useState<ReadonlyMap<string, NameDecision | 'auto'>>(() => new Map())
   const [stored, setStored] = useState<StoredContext | undefined>(undefined)
   const [matching, setMatching] = useState<NameRow | null>(null)
   const [matchedShown, setMatchedShown] = useState(MATCHED_PREVIEW)
@@ -109,39 +111,35 @@ export function CsvImport({ frame: outerFrame, fileName, text, source, expected,
   const summary = useMemo(() => (parsed ? summarizeImport(parsed) : undefined), [parsed])
   const usage = useMemo(() => (parsed ? nameUsage(parsed) : undefined), [parsed])
 
-  // Start from the mappings made in earlier imports, once, as soon as they can be checked against the library.
-  const [recalled, setRecalled] = useState(false)
-  useEffect(() => {
-    if (recalled || !stored || !libraryReady || !usage) return
-    setRecalled(true)
-    const earlier = rememberedDecisions(usage.keys(), stored.remembered, (id) => library.has(id))
-    if (earlier.size > 0) setDecisions((current) => new Map([...earlier, ...current]))
-  }, [recalled, stored, libraryReady, usage, library])
+  // The decisions in force: the mappings remembered from earlier imports, overridden by this preview's choices.
+  const decisions = useMemo(() => {
+    if (!stored || !libraryReady || !usage) return undefined
+    const merged = rememberedDecisions(usage.keys(), stored.remembered, (id) => library.has(id))
+    for (const [name, choice] of choices) {
+      if (choice === 'auto') merged.delete(name)
+      else merged.set(name, choice)
+    }
+    return merged
+  }, [stored, libraryReady, usage, library, choices])
 
   const plan: ImportPlan | undefined = useMemo(() => {
-    if (!recalled) return undefined
-    if (!parsed || !stored || !libraryReady) return undefined
+    if (!parsed || !stored || !libraryReady || !decisions) return undefined
     return buildImportPlan(parsed, {
       match: decisionMatcher(decisions, matchExerciseByName, (id) => library.get(id)),
       existingRoutineNames: stored.routineNames,
       inferRoutines: true,
     })
-  }, [parsed, stored, libraryReady, library, decisions, recalled])
+  }, [parsed, stored, libraryReady, library, decisions])
 
   const split = useMemo(() => (plan && stored ? splitDuplicates(plan.workouts, stored.existingKeys) : undefined), [plan, stored])
-  const rows = useMemo(() => (plan && usage ? nameRows(plan, usage, decisions) : undefined), [plan, usage, decisions])
+  const rows = useMemo(() => (plan && usage && decisions ? nameRows(plan, usage, decisions) : undefined), [plan, usage, decisions])
 
   const decide = (name: string, decision: NameDecision | null) => {
-    setDecisions((current) => {
-      const next = new Map(current)
-      if (decision) next.set(name, decision)
-      else next.delete(name)
-      return next
-    })
+    setChoices((current) => new Map(current).set(name, decision ?? 'auto'))
   }
 
   const run = async () => {
-    if (!plan || !split || !summary || !stored || !usage || split.fresh.length === 0) return
+    if (!plan || !split || !summary || !stored || !usage || !decisions || split.fresh.length === 0) return
     const committed = plan
     setStage({ step: 'working', sessions: split.fresh.length })
     try {

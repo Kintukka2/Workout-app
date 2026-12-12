@@ -421,6 +421,14 @@ describe('weightRateInsight', () => {
   it('writes the rate in pounds for a pound user', () => {
     expect(weightRateInsight({ ...base, ratePerWeekKg: -1.0, goal: 'cut' }, 'lb')?.title).toBe('Weight is falling 2.2 lb a week')
   })
+
+  it('suggests the adjustment in the owner units', () => {
+    expect(weightRateInsight({ ...base, ratePerWeekKg: -0.1, goal: 'bulk' }, 'kg')?.body).toContain('Another 200 kcal a day')
+    expect(weightRateInsight({ ...base, ratePerWeekKg: -0.1, goal: 'bulk' }, 'kg', 'kJ')?.body).toContain('Another 850 kJ a day')
+    expect(weightRateInsight({ ...base, ratePerWeekKg: -0.5, goal: 'maintain' }, 'lb', 'kJ')?.body).toBe(
+      'At maintenance the trend should hold within half a pound. Shift intake by about 850 kJ a day, or change the goal.',
+    )
+  })
 })
 
 function scan(day: Day, weightKg: number, leanKg: number, fatKg: number): BodyScan {

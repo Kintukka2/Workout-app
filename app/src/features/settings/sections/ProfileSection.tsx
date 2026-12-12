@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSettings } from '@/data/hooks'
 import { settingsRepo } from '@/data/repos'
 import {
@@ -23,6 +23,7 @@ import { NumberPad } from '@/ui/NumberPad'
 import { Screen } from '@/ui/Screen'
 import { TextField } from '@/ui/TextField'
 import { toast } from '@/ui/toast'
+import { useToday } from '@/ui/useToday'
 import { Group, Groups } from '../components/Group'
 import type { Option } from '../components/OptionSheet'
 import { ChoiceRow, NumberRow, StepperRow } from '../components/rows'
@@ -47,7 +48,7 @@ function updateProfile(patch: Partial<Profile>): void {
 export function Component() {
   const settings = useSettings()
   const { profile, units } = settings
-  const thisYear = new Date().getFullYear()
+  const thisYear = Number(useToday().slice(0, 4))
 
   return (
     <Screen title="Profile" eyebrow="Settings" back="/settings">
@@ -127,7 +128,11 @@ function SexRow({ sex }: { sex: Sex | undefined }) {
 function NameField({ name }: { name: string | undefined }) {
   const [draft, setDraft] = useState(name ?? '')
   // Follow the stored value when it changes underneath (a restore, another tab).
-  useEffect(() => setDraft(name ?? ''), [name])
+  const [stored, setStored] = useState(name)
+  if (name !== stored) {
+    setStored(name)
+    setDraft(name ?? '')
+  }
   const commit = () => {
     const next = draft.trim()
     if (next === (name ?? '')) return

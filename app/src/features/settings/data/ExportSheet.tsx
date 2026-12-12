@@ -44,19 +44,29 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
   const settings = useSettings()
   const [includePhotos, setIncludePhotos] = useState(true)
   const [includeAttachments, setIncludeAttachments] = useState(true)
-  const [prepared, setPrepared] = useState<Prepared | null>(null)
-  const [failed, setFailed] = useState(false)
+  // The prepared file, tagged with the request it answers, so an answer to an earlier request is never shown.
+  const [result, setResult] = useState<{ key: string; prepared?: Prepared; failed?: boolean } | null>(null)
   const [sharing, setSharing] = useState(false)
   const weightUnit = settings.units.weight
   // Keep showing the last kind while the sheet slides away, so its text does not change on the way out.
   const [shown, setShown] = useState<ExportKind>('backup')
   if (kind && kind !== shown) setShown(kind)
 
+  // Changes with every opening, so a file is never reused from an earlier one (the data may have changed).
+  const [opening, setOpening] = useState(0)
+  const [wasOpen, setWasOpen] = useState(kind !== null)
+  if ((kind !== null) !== wasOpen) {
+    setWasOpen(kind !== null)
+    if (kind !== null) setOpening((n) => n + 1)
+  }
+  const requestKey = kind ? `${opening}|${kind}|${includePhotos}|${includeAttachments}|${weightUnit}` : ''
+  const current = result?.key === requestKey ? result : null
+  const prepared = current?.prepared ?? null
+  const failed = current?.failed === true
+
   useEffect(() => {
     if (!kind) return
     let cancelled = false
-    setPrepared(null)
-    setFailed(false)
     const prepare = async (): Promise<Prepared> => {
       if (kind === 'backup') {
         const backup = await exportBackup({ includePhotos, includeAttachments })
@@ -82,16 +92,16 @@ export function ExportSheet({ kind, onClose, counts }: ExportSheetProps) {
     }
     prepare().then(
       (next) => {
-        if (!cancelled) setPrepared(next)
+        if (!cancelled) setResult({ key: requestKey, prepared: next })
       },
       () => {
-        if (!cancelled) setFailed(true)
+        if (!cancelled) setResult({ key: requestKey, failed: true })
       },
     )
     return () => {
       cancelled = true
     }
-  }, [kind, includePhotos, includeAttachments, weightUnit])
+  }, [kind, includePhotos, includeAttachments, weightUnit, requestKey])
 
   const finish = async (title: string, description: string) => {
     if (!prepared) return

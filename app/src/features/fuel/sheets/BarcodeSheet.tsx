@@ -1,6 +1,6 @@
 import { CameraOff, Flashlight, FlashlightOff, PackagePlus, RotateCcw, ScanBarcode } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Food } from '@/data/types'
 import { Button } from '@/ui/Button'
 import { cn } from '@/ui/cn'
@@ -12,7 +12,8 @@ import { Spinner } from '@/ui/Spinner'
 import { TextField } from '@/ui/TextField'
 import { cleanBarcode, hasValidCheckDigit, isBarcodeLength } from '../lib/barcode'
 import { reportFailure } from '../lib/entries'
-import { resolveBarcode } from '../lib/lookup'
+import { useSheetTarget } from '../lib/hooks'
+import { resolveBarcode, type BarcodeResult } from '../lib/lookup'
 import { describeOffError, type OffErrorKind, type OffProduct } from '../lib/off'
 import { canScanBarcodes, createBarcodeDetector, hasTorch, openCamera, pageWasTouched, readBarcode, setTorch, stopCamera, type CameraFailure } from '../lib/scanner'
 
@@ -43,66 +44,84 @@ type CameraState = 'starting' | 'live' | CameraFailure | 'unsupported'
  * or type the number printed under the bars. Foods already on the device are
  * found without a connection; anything else is looked up on Open Food Facts.
  */
-export function BarcodeSheet({ open, onOpenChange, initialCode, onFood, onProduct, onCreate }: BarcodeSheetProps) {
-  const [phase, setPhase] = useState<Phase>({ step: 'scan' })
-  const [typed, setTyped] = useState('')
+export function BarcodeSheet({ open, initialCode, ...rest }: BarcodeSheetProps) {
+  const target = useMemo(() => (open ? { code: initialCode } : null), [open, initialCode])
+  const sheet = useSheetTarget(target)
+  if (!sheet) return null
+  // Keyed by opening: every opening starts over.
+  return <BarcodeSheetBody key={sheet.seq} open={sheet.open} initialCode={sheet.target.code} {...rest} />
+}
+
+function BarcodeSheetBody({ open, onOpenChange, initialCode, onFood, onProduct, onCreate }: BarcodeSheetProps) {
+  const [phase, setPhase] = useState<Phase>(initialCode ? { step: 'lookup', code: initialCode } : { step: 'scan' })
+  const [typed, setTyped] = useState(initialCode ?? '')
   const [camera, setCamera] = useState<CameraState>(() => (canScanBarcodes() ? 'starting' : 'unsupported'))
   const [torch, setTorchOn] = useState<'none' | 'off' | 'on'>('none')
   const reduced = useReducedMotion()
-  // The video element arrives a moment after the sheet opens (it is rendered through a portal), so it is state, not a ref.
-  const [video, setVideo] = useState<HTMLVideoElement | null>(null)
+  // The video element arrives a moment after the sheet opens (it is rendered through a portal).
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const [videoMounted, setVideoMounted] = useState(false)
+  const attachVideo = useCallback((element: HTMLVideoElement | null) => {
+    videoRef.current = element
+    setVideoMounted(element !== null)
+  }, [])
   const streamRef = useRef<MediaStream | null>(null)
   const requestRef = useRef<AbortController | null>(null)
 
-  const lookup = async (code: string) => {
+  /** Ask what a barcode is. Resolves to nothing when the question was dropped (the sheet closed, or another one was asked). */
+  const ask = async (code: string): Promise<BarcodeResult | undefined> => {
     requestRef.current?.abort()
     const controller = new AbortController()
     requestRef.current = controller
-    setPhase({ step: 'lookup', code })
     try {
       const result = await resolveBarcode(code, { signal: controller.signal })
-      if (controller.signal.aborted) return
-      if (result.kind === 'food') {
-        onOpenChange(false)
-        onFood(result.food)
-      } else if (result.kind === 'product') {
-        onOpenChange(false)
-        onProduct(result.product)
-      } else if (result.kind === 'missing') {
-        if (pageWasTouched()) haptics.warning()
-        setPhase({ step: 'missing', code })
-      } else {
-        if (pageWasTouched()) haptics.error()
-        setPhase({ step: 'error', code, kind: result.error })
-      }
+      return controller.signal.aborted ? undefined : result
     } catch (error) {
-      if (controller.signal.aborted) return
-      reportFailure(error)
-      setPhase({ step: 'scan' })
+      if (!controller.signal.aborted) reportFailure(error)
+      return controller.signal.aborted ? undefined : { kind: 'error', error: 'unavailable' }
     }
   }
 
-  // Each opening starts over; a barcode handed in is looked up at once.
-  const [wasOpen, setWasOpen] = useState(false)
-  if (open !== wasOpen) {
-    setWasOpen(open)
-    if (open) {
-      setTyped(initialCode ?? '')
-      setPhase(initialCode ? { step: 'lookup', code: initialCode } : { step: 'scan' })
-      setCamera(canScanBarcodes() ? 'starting' : 'unsupported')
-      setTorchOn('none')
+  /** Act on the answer: open the food or the product, or say why there is none. */
+  const settleLookup = (code: string, result: BarcodeResult | undefined) => {
+    if (!result) return
+    if (result.kind === 'food') {
+      onOpenChange(false)
+      onFood(result.food)
+    } else if (result.kind === 'product') {
+      onOpenChange(false)
+      onProduct(result.product)
+    } else if (result.kind === 'missing') {
+      if (pageWasTouched()) haptics.warning()
+      setPhase({ step: 'missing', code })
+    } else {
+      if (pageWasTouched()) haptics.error()
+      setPhase({ step: 'error', code, kind: result.error })
     }
   }
+
+  const lookup = (code: string) => {
+    setPhase({ step: 'lookup', code })
+    void ask(code).then((result) => settleLookup(code, result))
+  }
+
+  // A barcode handed in is looked up as the sheet opens. A request still running when it closes is dropped.
   useEffect(() => {
-    if (open && initialCode) void lookup(initialCode)
-    if (!open) requestRef.current?.abort()
-    // Runs once per opening; `lookup` reads only refs and setters.
+    if (initialCode) void ask(initialCode).then((result) => settleLookup(initialCode, result))
+    return () => requestRef.current?.abort()
+    // Once per opening: the body is keyed by it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, initialCode])
+  }, [])
+
+  // Closing the sheet drops a look-up that is still on its way, so nothing opens after it.
+  useEffect(() => {
+    if (!open) requestRef.current?.abort()
+  }, [open])
 
   // The camera runs only while the sheet is waiting for a barcode.
-  const scanning = open && phase.step === 'scan' && camera !== 'unsupported'
+  const scanning = open && phase.step === 'scan' && camera !== 'unsupported' && videoMounted
   useEffect(() => {
+    const video = videoRef.current
     if (!scanning || !video) return
     let cancelled = false
     let timer: number | undefined
@@ -129,7 +148,7 @@ export function BarcodeSheet({ open, onOpenChange, initialCode, onFood, onProduc
           if (code) {
             if (pageWasTouched()) haptics.success()
             setTyped(code)
-            void lookup(code)
+            lookup(code)
             return
           }
           timer = window.setTimeout(() => void tick(), 160)
@@ -149,7 +168,7 @@ export function BarcodeSheet({ open, onOpenChange, initialCode, onFood, onProduc
     }
     // `lookup` reads only refs and setters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scanning, video])
+  }, [scanning])
 
   const toggleTorch = async () => {
     const stream = streamRef.current
@@ -176,7 +195,12 @@ export function BarcodeSheet({ open, onOpenChange, initialCode, onFood, onProduc
       <div className="flex flex-col gap-4 pt-1">
         {camera === 'unsupported' ? null : (
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line-strong bg-ground" data-scanner={camera}>
-            <video ref={setVideo} muted playsInline className={cn('size-full object-cover', camera !== 'live' && 'opacity-0')} />
+            <video
+              ref={attachVideo}
+              muted
+              playsInline
+              className={cn('size-full object-cover', camera !== 'live' && 'opacity-0')}
+            />
 
             {camera === 'live' && phase.step === 'scan' ? (
               <>
@@ -237,7 +261,7 @@ export function BarcodeSheet({ open, onOpenChange, initialCode, onFood, onProduc
               className="flex items-end gap-3"
               onSubmit={(event) => {
                 event.preventDefault()
-                if (typedValid) void lookup(code)
+                if (typedValid) lookup(code)
               }}
             >
               <TextField
@@ -293,7 +317,7 @@ export function BarcodeSheet({ open, onOpenChange, initialCode, onFood, onProduc
                 Add this food
               </Button>
               {phase.step === 'error' ? (
-                <Button size="sm" leading={<RotateCcw className="size-4" />} onClick={() => void lookup(phase.code)}>
+                <Button size="sm" leading={<RotateCcw className="size-4" />} onClick={() => lookup(phase.code)}>
                   Try again
                 </Button>
               ) : null}

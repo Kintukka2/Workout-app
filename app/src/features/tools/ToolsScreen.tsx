@@ -32,7 +32,6 @@ function useLiveStatus(): Record<string, string | undefined> {
 /** `/tools`: the calculators and timers, as a grid. */
 export function Component() {
   const live = useLiveStatus()
-  let index = 0
   return (
     <Screen title="Tools" back="/">
       <div className="stagger flex flex-col gap-7 pt-2 pb-4">
@@ -44,10 +43,10 @@ export function Component() {
                 {group.name}
               </h2>
               <div className="grid grid-cols-2 gap-3">
-                {tools.map((tool) => {
-                  index += 1
-                  return <ToolCard key={tool.id} tool={tool} number={index} live={live[tool.id]} />
-                })}
+                {tools.map((tool) => (
+                  // Numbered in the order of the registry, which is the order of the grid.
+                  <ToolCard key={tool.id} tool={tool} number={TOOLS.indexOf(tool) + 1} live={live[tool.id]} />
+                ))}
               </div>
             </section>
           )

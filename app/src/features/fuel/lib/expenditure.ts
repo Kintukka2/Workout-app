@@ -188,6 +188,9 @@ export const CONFIDENCE_LABELS: Record<AdaptiveTdee['confidence'], string> = {
   high: 'High confidence',
 }
 
+/** How a confidence level is coloured: mint when it can be relied on, amber when it should be watched. */
+export const CONFIDENCE_TONES: Record<AdaptiveTdee['confidence'], 'mint' | 'neutral' | 'amber'> = { high: 'mint', medium: 'neutral', low: 'amber' }
+
 /** What each confidence level rests on, for the explanation. */
 export const CONFIDENCE_NEEDS: Record<AdaptiveTdee['confidence'], string> = {
   low: 'Fewer than 14 logged days or 7 weigh-ins over two weeks. Treat it as a rough guide.',

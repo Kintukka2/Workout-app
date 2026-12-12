@@ -18,6 +18,7 @@ import { Spinner } from '@/ui/Spinner'
 import { StatusPill } from '@/ui/StatusPill'
 import { toast } from '@/ui/toast'
 import { useToday } from '@/ui/useToday'
+import { emptyWorkoutName } from '../lib/session'
 
 /** How many routines the start screen lists before sending the user to Train. */
 const RECENT_LIMIT = 8
@@ -56,7 +57,7 @@ export function StartScreen() {
     }
   }
   const store = useActiveWorkout.getState()
-  const startEmpty = () => start('empty', () => store.startEmpty(), 'The workout could not be started')
+  const startEmpty = () => start('empty', () => store.startEmpty({ name: emptyWorkoutName() }), 'The workout could not be started')
   const startProgram = () => start('program', () => store.startProgramSession(), 'The program session could not be started')
   const startRoutine = (routine: Routine) =>
     start(routine.id, () => store.startFromRoutine(routine.id), `${routine.name} could not be started`)

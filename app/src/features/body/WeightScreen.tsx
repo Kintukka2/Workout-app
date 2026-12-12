@@ -129,6 +129,7 @@ export function Component() {
                 unit={unit}
                 formatY={(value) => formatNumber(value, { decimals: 1 })}
                 formatX={(x) => formatDate(x, days && days <= 180 ? 'short' : 'monthShort')}
+                formatReadoutX={(x) => formatDate(x, 'medium')}
                 target={goal ? { value: show(goal.targetValue), label: `Goal ${formatNumber(show(goal.targetValue), { maxDecimals: 1 })}` } : undefined}
                 series={[
                   { id: 'trend', label: 'Trend', data: points.map((point) => ({ x: dayStart(point.day), y: show(point.trend) })) },

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button } from '@/ui/Button'
 import { Chip } from '@/ui/Chip'
 import { formatTimer } from '@/ui/format'
@@ -42,9 +42,11 @@ export function DurationSheet({
 }: DurationSheetProps) {
   const [draft, setDraft] = useState(value)
   // Start from the stored value every time the sheet opens.
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
     if (open) setDraft(value)
-  }, [open, value])
+  }
 
   const format = (seconds: number) => (seconds === 0 && zeroLabel ? zeroLabel : formatTimer(seconds))
   const confirm = () => {

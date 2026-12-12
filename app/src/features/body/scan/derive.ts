@@ -3,8 +3,8 @@
  * range, the scan before it, fat-free mass, and the metrics worth charting.
  */
 import { SCAN_METRICS, type BodyScan, type BodySegment, type ScanMetricKey, type ScanReferenceRange } from '@/data/types'
-import { ffmi, scanCore, type Ffmi, type ScanCore } from '@/domain/bodycomp'
-import { formatNumber } from '@/ui/format'
+import { ffmi, scanCore, type Ffmi, type ScanCore, type ScanDelta } from '@/domain/bodycomp'
+import { formatNumber, formatRelativeDay, formatWeight, type WeightUnit } from '@/ui/format'
 import type { Tone } from '@/ui/tone'
 import { fieldById, rangePath, type FieldDef } from './fields'
 import { scanMethod, type ScanDoc, type ScanFlag, type ScanMethod, type StoredScan } from './model'
@@ -149,4 +149,40 @@ export function hasSegments(scan: AnyScan): boolean {
 /** A file size for people: `574 KB`, `2.1 MB`. */
 export function formatBytes(bytes: number): string {
   return bytes < 1_048_576 ? `${formatNumber(Math.max(1, bytes / 1024), { maxDecimals: 0 })} KB` : `${formatNumber(bytes / 1_048_576, { maxDecimals: 1 })} MB`
+}
+
+/**
+ * One sentence on what changed between two scans, in the user's weight unit.
+ * It says what `ScanDelta.summary` says, which is always in kilograms.
+ */
+export function changeSummary(delta: Pick<ScanDelta, 'kind' | 'leanKg' | 'fatKg'>, unit: WeightUnit): string {
+  const mass = (kg: number | undefined) => formatWeight(Math.abs(kg ?? 0), unit, { decimals: 1 })
+  const lean = mass(delta.leanKg)
+  const fat = mass(delta.fatKg)
+  // The same threshold the comparison uses to call a change real.
+  const moved = (kg: number | undefined) => Math.abs(kg ?? 0) > 0.3
+  switch (delta.kind) {
+    case 'recomposition':
+      return `Gained ${lean} lean mass and lost ${fat} fat.`
+    case 'lean_gain':
+      return `Gained ${lean} lean mass with fat about level.`
+    case 'fat_loss':
+      return `Lost ${fat} fat while holding lean mass.`
+    case 'bulk':
+      return moved(delta.leanKg) ? `Gained ${lean} lean mass and ${fat} fat.` : `Gained ${fat} fat with lean mass about level.`
+    case 'cut':
+      return `Lost ${fat} fat and ${lean} lean mass.`
+    case 'regression':
+      return moved(delta.fatKg) ? `Lost ${lean} lean mass and gained ${fat} fat.` : `Lost ${lean} lean mass with fat about level.`
+    case 'stable':
+      return 'Lean mass and fat are about where they were.'
+    case 'unknown':
+      return 'Not enough data in both scans to compare lean mass and fat.'
+  }
+}
+
+/** A relative day for the middle of a sentence: `today`, `yesterday`, `3d ago`, `2 Dec`. */
+export function relativeDay(day: string): string {
+  const text = formatRelativeDay(day)
+  return /^[A-Z][a-z]+$/.test(text) ? text.toLowerCase() : text
 }

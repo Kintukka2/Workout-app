@@ -16,6 +16,16 @@ import type { SessionEntry } from './structure'
 
 const actions = () => useActiveWorkout.getState()
 
+/** A name for a workout started from nothing, by the time of day: `Evening workout`. */
+export function emptyWorkoutName(now: Date = new Date()): string {
+  const hour = now.getHours()
+  if (hour >= 5 && hour < 11) return 'Morning workout'
+  if (hour >= 11 && hour < 14) return 'Midday workout'
+  if (hour >= 14 && hour < 18) return 'Afternoon workout'
+  if (hour >= 18 && hour < 23) return 'Evening workout'
+  return 'Night workout'
+}
+
 function findEntry(entryId: string): ActiveExercise | undefined {
   return actions().workout?.exercises.find((entry) => entry.id === entryId)
 }

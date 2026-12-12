@@ -30,7 +30,7 @@ import { BalanceRow } from './components/BalanceRow'
 import { Change, DotNumber, Fact, FlagPill, SourceBadge, SplitBar } from './components/parts'
 import { RangeRow } from './components/RangeRow'
 import { SegmentFigure } from './components/SegmentFigure'
-import { ffmiOf, flagOf, formatBytes, hasSegments, numberAt, previousScan, rangeOf } from './scan/derive'
+import { changeSummary, ffmiOf, flagOf, formatBytes, hasSegments, numberAt, previousScan, rangeOf } from './scan/derive'
 import { formatField, formatFieldWithUnit, toDisplay, unitText } from './scan/fields'
 import { asStored, BALANCE_LABELS, SCAN_GOAL_LABELS, type ScanNutrition, type Span, type StoredScan } from './scan/model'
 import { scanSegments, type Tissue } from './scan/segments'
@@ -227,7 +227,7 @@ function SincePrevious({ scan, previous, units }: { scan: StoredScan; previous: 
     <section>
       <SectionHeader eyebrow={`Since ${formatDate(previous.day, 'medium')} · ${formatCount(delta.days, 'day')}`} action="Compare" to={`/body/scans/compare?a=${previous.id}&b=${scan.id}`} />
       <Card padding="md">
-        <p className="text-base text-pretty text-fg">{delta.summary}</p>
+        <p className="text-base text-pretty text-fg">{changeSummary(delta, units.weight)}</p>
         <div className="mt-4 grid grid-cols-4 gap-2">
           <ChangeCell label="Weight" value={show(delta.weightKg)} unit={unit} />
           <ChangeCell label="Lean" value={show(delta.leanKg)} unit={unit} better="higher" />

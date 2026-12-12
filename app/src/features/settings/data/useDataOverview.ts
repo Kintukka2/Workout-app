@@ -6,7 +6,7 @@ import { useMemo } from 'react'
 import { useLive, useSettings } from '@/data/hooks'
 import { countDataRows, type DataRowCounts } from '@/data/io'
 import { META_KEYS, metaRepo } from '@/data/repos'
-import { useToday } from '@/ui/useToday'
+import { useNow } from '@/state'
 import { backupStatus, userDataRows, type BackupStatus } from './backupStatus'
 
 export interface DataOverview {
@@ -34,10 +34,10 @@ export function useDataOverview(): DataOverview | undefined {
   }, 'settings.data-overview')
 }
 
-/** Whether a backup is due. `undefined` while loading. Re-evaluated when the day changes. */
+/** Whether a backup is due. `undefined` while loading. Re-evaluated every hour while the screen is open. */
 export function useBackupStatus(overview: DataOverview | undefined): BackupStatus | undefined {
   const { createdAt } = useSettings()
-  const today = useToday()
+  const now = useNow(3_600_000)
   return useMemo(() => {
     if (!overview) return undefined
     return backupStatus({
@@ -45,9 +45,7 @@ export function useBackupStatus(overview: DataOverview | undefined): BackupStatu
       firstUseAt: createdAt,
       rows: overview.rows,
       demo: overview.demoSeededAt !== undefined,
-      now: Date.now(),
+      now,
     })
-    // `today` is a dependency on purpose: the answer changes at midnight.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [overview, createdAt, today])
+  }, [overview, createdAt, now])
 }

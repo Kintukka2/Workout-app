@@ -1,4 +1,4 @@
-import { Bike, Footprints, HeartPulse, Mountain, MountainSnow, PersonStanding, Plus, Ship, Trophy, Waves, Zap, type LucideIcon } from 'lucide-react'
+import { Bike, Footprints, HeartPulse, Mountain, MountainSnow, PersonStanding, Plus, Ship, Trash2, Trophy, Waves, Zap, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useCardioSessions, useSettings } from '@/data/hooks'
 import { cardioRepo, type CardioInput } from '@/data/repos'
@@ -130,7 +130,13 @@ export function CardioSection({ today }: { today: Day }) {
         </>
       )}
 
-      <CardioSheet open={sheet.open} editing={sheet.editing} today={today} onOpenChange={(open) => setSheet((current) => ({ ...current, open }))} />
+      <CardioSheet
+        open={sheet.open}
+        editing={sheet.editing}
+        today={today}
+        onOpenChange={(open) => setSheet((current) => ({ ...current, open }))}
+        onDelete={(session) => void remove(session)}
+      />
     </section>
   )
 }
@@ -140,17 +146,19 @@ interface CardioSheetProps {
   onOpenChange: (open: boolean) => void
   editing?: CardioSession
   today: Day
+  /** Offers "Delete session" while editing. */
+  onDelete?: (session: CardioSession) => void
 }
 
-function CardioSheet({ open, onOpenChange, editing, today }: CardioSheetProps) {
+function CardioSheet({ open, onOpenChange, editing, today, onDelete }: CardioSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title={editing ? 'Edit session' : 'Log cardio'} padded={false} bodyClassName={FORM_SHEET_BODY}>
-      {open ? <CardioForm key={editing?.id ?? 'new'} editing={editing} today={today} onOpenChange={onOpenChange} /> : null}
+      {open ? <CardioForm key={editing?.id ?? 'new'} editing={editing} today={today} onOpenChange={onOpenChange} onDelete={onDelete} /> : null}
     </Sheet>
   )
 }
 
-function CardioForm({ editing, today, onOpenChange }: Omit<CardioSheetProps, 'open'>) {
+function CardioForm({ editing, today, onOpenChange, onDelete }: Omit<CardioSheetProps, 'open'>) {
   const settings = useSettings()
   const unit = settings.units.distance
   const [activity, setActivity] = useState<CardioActivity>(editing?.activity ?? 'run')
@@ -244,6 +252,21 @@ function CardioForm({ editing, today, onOpenChange }: Omit<CardioSheetProps, 'op
         </div>
 
         <DayField label="Day" value={day} onChange={setDay} nested weekStartsOn={settings.weekStartsOn} />
+
+        {editing && onDelete ? (
+          <Button
+            variant="danger"
+            size="sm"
+            className="self-start"
+            leading={<Trash2 className="size-4" />}
+            onClick={() => {
+              onOpenChange(false)
+              onDelete(editing)
+            }}
+          >
+            Delete session
+          </Button>
+        ) : null}
       </div>
 
       <div className={FORM_ACTIONS}>

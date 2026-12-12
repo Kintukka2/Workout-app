@@ -3,17 +3,14 @@ import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { useSettings } from '@/data/hooks'
 import { ACTIVITY_LEVEL_LABELS, SCAN_SOURCE_LABELS } from '@/data/types'
-import { ACTIVITY_FACTORS, type AdaptiveTdee } from '@/domain/nutrition'
+import { ACTIVITY_FACTORS } from '@/domain/nutrition'
 import { Button } from '@/ui/Button'
 import { cn } from '@/ui/cn'
 import { formatCount, formatDate, formatEnergy, formatNumber, formatWeight, MINUS } from '@/ui/format'
 import { Sheet } from '@/ui/Sheet'
 import { StatusPill } from '@/ui/StatusPill'
-import type { Tone } from '@/ui/tone'
-import { ADAPTIVE_NEEDS, ADAPTIVE_WINDOW_DAYS, CONFIDENCE_LABELS, CONFIDENCE_NEEDS, RESTING_METHOD_LABELS, storedKcalPerDay } from '../lib/expenditure'
+import { ADAPTIVE_NEEDS, ADAPTIVE_WINDOW_DAYS, CONFIDENCE_LABELS, CONFIDENCE_NEEDS, CONFIDENCE_TONES, RESTING_METHOD_LABELS, storedKcalPerDay } from '../lib/expenditure'
 import type { Expenditure } from '../lib/useExpenditure'
-
-export const CONFIDENCE_TONES: Record<AdaptiveTdee['confidence'], Tone> = { high: 'mint', medium: 'neutral', low: 'amber' }
 
 export interface ExpenditureSheetProps {
   open: boolean

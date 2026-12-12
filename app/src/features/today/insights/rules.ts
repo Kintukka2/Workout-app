@@ -563,14 +563,18 @@ const MIN_WEIGH_INS = 6
  * - lean bulk: rising faster than 0.5%, or not rising (under 0.05%)
  * - bulk: rising faster than 1%, or not rising
  * - maintain: drifting more than 0.5% either way
+ *
+ * @param energyUnit the unit the suggested adjustment to intake is written in
  */
-export function weightRateInsight(input: WeightRateInput, unit: WeightUnit): Insight | undefined {
+export function weightRateInsight(input: WeightRateInput, unit: WeightUnit, energyUnit: EnergyUnit = 'kcal'): Insight | undefined {
   const { ratePerWeekKg: rate, trendKg, goal } = input
   if (rate === undefined || trendKg === undefined || !(trendKg > 0) || !goal || input.weighIns < MIN_WEIGH_INS) return undefined
   const share = rate / trendKg
   const amount = formatWeight(Math.abs(rate), unit, { maxDecimals: 1, minDecimals: 1 })
   const moved = `${rate > 0 ? 'up' : 'down'} ${amount} a week`
   const base = { category: 'body', eyebrow: 'Weight · 14 days', to: '/body/weight' } as const
+  // The usual size of an adjustment, 200 kcal, as a round number in the owner's energy unit.
+  const nudge = energyUnit === 'kJ' ? '850 kJ' : '200 kcal'
 
   const fastLoss = (limit: string): Insight => ({
     ...base,
@@ -587,7 +591,7 @@ export function weightRateInsight(input: WeightRateInput, unit: WeightUnit): Ins
     kind: 'weight_rate',
     tone: 'amber',
     title: 'Weight is not moving on a bulk',
-    body: `The trend is ${Math.abs(share) < 0.0005 ? 'flat' : moved} over the last two weeks, so the surplus is not there yet. Another 150 to 200 kcal a day usually does it.`,
+    body: `The trend is ${Math.abs(share) < 0.0005 ? 'flat' : moved} over the last two weeks, so the surplus is not there yet. Another ${nudge} a day usually does it.`,
     priority: 62,
   }
   const fastGain = (limit: string): Insight => ({
@@ -631,7 +635,7 @@ export function weightRateInsight(input: WeightRateInput, unit: WeightUnit): Ins
         kind: 'weight_rate',
         tone: 'amber',
         title: `Weight is drifting ${moved}`,
-        body: 'At maintenance the trend should hold within a few hundred grams. Shift intake by about 200 kcal a day, or change the goal.',
+        body: `At maintenance the trend should hold within ${unit === 'lb' ? 'half a pound' : 'a few hundred grams'}. Shift intake by about ${nudge} a day, or change the goal.`,
         priority: 55,
       }
   }

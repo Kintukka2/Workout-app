@@ -5,6 +5,7 @@ import { confirm } from '@/ui/confirm'
 import { Spinner } from '@/ui/Spinner'
 import { toast } from '@/ui/toast'
 import { hasInteracted } from './lib/effects'
+import { emptyWorkoutName } from './lib/session'
 import { useSessionUi } from './lib/ui'
 import { ActiveSession } from './session/ActiveSession'
 import { StartScreen } from './start/StartScreen'
@@ -42,7 +43,7 @@ function begin(intent: Intent, replace: boolean): Promise<boolean> {
     case 'program':
       return store.startProgramSession({ replace })
     case 'empty':
-      return store.startEmpty({ replace })
+      return store.startEmpty({ replace, name: emptyWorkoutName() })
   }
 }
 
@@ -75,8 +76,8 @@ function useStartIntent(): boolean {
       if (running) {
         replace = await confirm({
           title: 'A workout is in progress',
-          description: `Discard ${running.name} and start a new one?`,
-          confirmLabel: 'Discard and start',
+          description: `Discard ${running.name} and start the new one?`,
+          confirmLabel: 'Discard it',
           cancelLabel: 'Keep going',
           tone: 'danger',
         })

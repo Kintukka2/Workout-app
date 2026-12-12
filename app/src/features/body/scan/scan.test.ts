@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { SCAN_METRICS, type BodyScan } from '@/data/types'
+import { compareScans } from '@/domain/bodycomp'
 import { dayAt } from '@/domain/dates'
-import { betterOf, coreOf, fatFreeMassKg, ffmiOf, flagOf, flagTone, previousScan, TREND_METRICS } from './derive'
+import { betterOf, changeSummary, coreOf, fatFreeMassKg, ffmiOf, flagOf, flagTone, formatBytes, previousScan, TREND_METRICS } from './derive'
 import { blankScan, cleanScan, hasRanges, setField, setMoment, timeOf, visibleSections } from './edit'
 import { changeDecimals, fieldById, formatField, formatFieldWithUnit, fromDisplay, rangePath, SCAN_FIELDS, toDisplay, unitText, VALUE_FIELDS } from './fields'
 import type { ScanDoc } from './model'
@@ -248,6 +249,20 @@ describe('derived values', () => {
     expect(ffmiOf({ source: 'manual', leanBodyMassKg: 60 }, 180)?.ffmi).toBeCloseTo(18.52, 2)
     expect(ffmiOf({ source: 'manual', leanBodyMassKg: 60 })).toBeUndefined()
     expect(coreOf({ source: 'manual', weightKg: 80, bodyFatPct: 20 })).toMatchObject({ fatKg: 16, leanKg: 64 })
+  })
+
+  it('words a change in the user\'s unit, as the comparison words it in kilograms', () => {
+    const before = { id: 'a', source: 'evolt', day: '2025-05-14', ts: 1, weightKg: 80, leanBodyMassKg: 64, fatMassKg: 16, createdAt: 0, updatedAt: 0 } as BodyScan
+    const after = { ...before, id: 'b', day: '2025-06-14', ts: 2, weightKg: 80.2, leanBodyMassKg: 65.2, fatMassKg: 15 }
+    const delta = compareScans(before, after)
+    expect(changeSummary(delta, 'kg')).toBe(delta.summary)
+    expect(changeSummary(delta, 'lb')).toBe('Gained 2.6 lb lean mass and lost 2.2 lb fat.')
+    for (const [lean, fat] of [[1, 1], [-1, -1], [-1, 1], [-1, 0], [0, -1], [0, 1], [1, 0], [0, 0]]) {
+      const other = compareScans(before, { ...after, leanBodyMassKg: 64 + lean, fatMassKg: 16 + fat, weightKg: 80 + lean + fat })
+      expect(changeSummary(other, 'kg'), other.kind).toBe(other.summary)
+    }
+    expect(formatBytes(574_000)).toBe('561 KB')
+    expect(formatBytes(2_200_000)).toBe('2.1 MB')
   })
 
   it('offers only metrics the catalogue knows for the trend chart', () => {

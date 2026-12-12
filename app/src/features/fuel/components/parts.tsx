@@ -2,7 +2,6 @@
  * Small pieces shared by the fuel screens and sheets: the macro read-out, the
  * meal selector, a tappable number field and the meal icons.
  */
-import { Apple, Coffee, Sandwich, Utensils, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { MEAL_SLOT_LABELS, MEAL_SLOTS, type EnergyUnit, type Macros, type MealSlot } from '@/data/types'
 import { cn } from '@/ui/cn'
@@ -11,13 +10,6 @@ import { haptics } from '@/ui/haptics'
 import { Num } from '@/ui/Num'
 import { SegmentedControl } from '@/ui/SegmentedControl'
 import { energyLabel, energyValue } from '../lib/units'
-
-export const MEAL_ICONS: Record<MealSlot, LucideIcon> = {
-  breakfast: Coffee,
-  lunch: Sandwich,
-  dinner: Utensils,
-  snack: Apple,
-}
 
 export interface MacroReadoutProps {
   macros: Pick<Macros, 'kcal' | 'proteinG' | 'carbsG' | 'fatG'>

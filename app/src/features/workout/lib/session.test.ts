@@ -7,6 +7,7 @@ import {
   addWarmups,
   applyTargets,
   canApplyTargets,
+  emptyWorkoutName,
   fillFromPrevious,
   insertSets,
   pairSuperset,
@@ -197,5 +198,18 @@ describe('sessionEntries', () => {
     expect(first?.sets).toHaveLength(3)
     expect(first?.sets[0]).toMatchObject({ weightKg: 60, reps: 8, type: 'normal' })
     expect(first?.supersetId).toBe(second?.supersetId)
+  })
+})
+
+describe('emptyWorkoutName', () => {
+  it('names a workout by the time of day', () => {
+    const at = (hour: number) => emptyWorkoutName(new Date(2026, 11, 12, hour, 30))
+    expect([6, 12, 16, 20, 2].map(at)).toEqual([
+      'Morning workout',
+      'Midday workout',
+      'Afternoon workout',
+      'Evening workout',
+      'Night workout',
+    ])
   })
 })

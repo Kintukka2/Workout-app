@@ -9,13 +9,13 @@ import { haptics } from '@/ui/haptics'
 import { Num } from '@/ui/Num'
 import { Skeleton } from '@/ui/Skeleton'
 import { StatusPill } from '@/ui/StatusPill'
-import { ADAPTIVE_NEEDS, CONFIDENCE_LABELS } from '../lib/expenditure'
+import { ADAPTIVE_NEEDS, CONFIDENCE_LABELS, CONFIDENCE_TONES } from '../lib/expenditure'
 import { useTargetsLookup } from '../lib/hooks'
 import { fullDaysWindow, intakeAverage, proteinPerKg } from '../lib/insights'
 import type { DayTargets } from '../lib/plan'
 import { energyLabel, energyValue, formatProteinRate, proteinRateLabel, proteinRateValue } from '../lib/units'
 import type { Expenditure } from '../lib/useExpenditure'
-import { CONFIDENCE_TONES, ExpenditureSheet } from '../sheets/ExpenditureSheet'
+import { ExpenditureSheet } from '../sheets/ExpenditureSheet'
 
 export interface InsightsProps {
   /** The selected day. */

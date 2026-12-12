@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { DataRowCounts } from '@/data/io'
 import { Button } from '@/ui/Button'
 import { formatNumber } from '@/ui/format'
@@ -25,9 +25,12 @@ export interface EraseSheetProps {
 export function EraseSheet({ open, onOpenChange, counts, onErase }: EraseSheetProps) {
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
-  useEffect(() => {
+  // Each opening starts with an empty field: the word has to be typed anew.
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
     if (open) setTyped('')
-  }, [open])
+  }
 
   const armed = typed.trim().toUpperCase() === ERASE_WORD
   const stored = counts ? listTableCounts(counts).slice(0, 4) : []

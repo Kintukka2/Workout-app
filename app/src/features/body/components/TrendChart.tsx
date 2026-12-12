@@ -49,6 +49,8 @@ export interface TrendChartProps {
   unit?: string
   formatY?: (y: number) => string
   formatX?: (x: number) => string
+  /** The date in the readout and the table, when the axis labels are too short for it. Default `formatX`. */
+  formatReadoutX?: (x: number) => string
   /** Shaded reference range. */
   band?: { from: number; to: number; label?: string; tone?: Tone }
   /** Dashed reference line with its name. */
@@ -73,6 +75,7 @@ export function TrendChart({
   unit,
   formatY,
   formatX,
+  formatReadoutX,
   band,
   target,
   highlightLast = true,
@@ -86,7 +89,8 @@ export function TrendChart({
 
   const fmtX = formatX ?? ((x: number) => formatDate(x, 'short'))
   const fmtY = formatY ?? ((y: number) => formatNumber(y, { maxDecimals: Math.abs(y) < 100 ? 1 : 0 }))
-  const fmtValue = (y: number) => (unit ? `${fmtY(y)} ${unit}` : fmtY(y))
+  const fmtValue = (y: number) => (!unit ? fmtY(y) : unit === '%' ? `${fmtY(y)}%` : `${fmtY(y)} ${unit}`)
+  const fmtAt = formatReadoutX ?? fmtX
 
   const model = useMemo(() => {
     const ys = series.flatMap((s) => s.data.map((p) => p.y))
@@ -323,7 +327,7 @@ export function TrendChart({
           <Readout
             x={x(activeX)}
             width={width}
-            title={fmtX(activeX)}
+            title={fmtAt(activeX)}
             rows={series
               .map((s) => {
                 const point = at(s, activeX)
@@ -337,7 +341,7 @@ export function TrendChart({
           caption={label}
           columns={['Date', ...series.map((s) => s.label)]}
           rows={xs.map((value) => [
-            fmtX(value),
+            fmtAt(value),
             ...series.map((s) => {
               const point = at(s, value)
               return point ? fmtValue(point.y) : ''

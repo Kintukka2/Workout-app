@@ -13,7 +13,7 @@ import { SwipeRow } from '@/ui/SwipeRow'
 import { addFoodPath, macroLine } from '../lib/meals'
 import { describeAmount } from '../lib/portions'
 import { energyLabel } from '../lib/units'
-import { MEAL_ICONS } from './parts'
+import { MEAL_ICONS } from './mealIcons'
 
 export interface MealCardProps {
   slot: MealSlot
